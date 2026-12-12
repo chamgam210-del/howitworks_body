@@ -1,0 +1,44 @@
+package com.howitworks.body.ui
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+/** The only things the app remembers, stored privately on the device. */
+class Settings(context: Context) {
+    private val prefs = context.applicationContext.getSharedPreferences("how_it_works_prefs", Context.MODE_PRIVATE)
+
+    var readAloud by mutableStateOf(prefs.getBoolean(KEY_READ_ALOUD, false))
+        private set
+    var skinToneIndex by mutableIntStateOf(prefs.getInt(KEY_SKIN, 1).coerceIn(0, SKIN_TONES.lastIndex))
+        private set
+
+    fun toggleReadAloud() {
+        readAloud = !readAloud
+        prefs.edit().putBoolean(KEY_READ_ALOUD, readAloud).apply()
+    }
+
+    fun updateReadAloud(value: Boolean) {
+        if (readAloud == value) return
+        readAloud = value
+        prefs.edit().putBoolean(KEY_READ_ALOUD, value).apply()
+    }
+
+    fun nextSkinTone() {
+        skinToneIndex = (skinToneIndex + 1) % SKIN_TONES.size
+        prefs.edit().putInt(KEY_SKIN, skinToneIndex).apply()
+    }
+
+    val skinColor: Int get() = SKIN_TONES[skinToneIndex]
+
+    companion object {
+        private const val KEY_READ_ALOUD = "read_aloud"
+        private const val KEY_SKIN = "skin_tone"
+        val SKIN_TONES = intArrayOf(
+            0xFFFFDDBE.toInt(), 0xFFFFCBA4.toInt(), 0xFFE8B48A.toInt(),
+            0xFFC68642.toInt(), 0xFF8D5524.toInt(), 0xFF5C3A21.toInt(),
+        )
+    }
+}
