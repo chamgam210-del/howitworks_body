@@ -30,9 +30,15 @@
     <string name="cd_stop_speaking">Stop reading</string>
     <string name="cd_step">Step %1$d of %2$d</string>
     <string name="cd_animation">Animation showing how the %1$s works</string>
+    <string name="cd_language">Change language</string>
     <string name="did_you_know">Did you know?</string>
     <string name="tts_unavailable">Read aloud is not available on this device.</string>
-    <string name="loading">Getting the body ready...</string>
+    <string name="language_title">Pick your language</string>
+    <string name="language_auto">Phone language</string>
+    <string name="tts_no_voice">This phone needs a voice to read to you in this language.</string>
+    <string name="tts_get_voice">Get the voice</string>
+    <string name="not_now">Not now</string>
+    <string name="loading">Getting the body ready…</string>
 
     <!-- part names -->
     <string name="part_skin">Skin</string>

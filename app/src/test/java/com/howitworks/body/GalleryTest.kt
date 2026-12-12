@@ -35,7 +35,7 @@ class GalleryTest {
         rule.mainClock.autoAdvance = false
         rule.setContent {
             HowItWorksTheme {
-                val speaker = remember { Speaker(rule.activity) }
+                val speaker = remember { Speaker(rule.activity, java.util.Locale.US) }
                 ExplainScreen(PartCatalog[current], speaker, false, {}, {})
             }
         }

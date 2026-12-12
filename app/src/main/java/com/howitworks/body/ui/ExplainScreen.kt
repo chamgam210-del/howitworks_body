@@ -58,7 +58,7 @@ fun ExplainScreen(
     info: PartInfo,
     speaker: Speaker,
     readAloud: Boolean,
-    onReadAloudChange: (Boolean) -> Unit,
+    onToggleReadAloud: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -110,12 +110,8 @@ fun ExplainScreen(
                 RoundButton(
                     description = stringResource(if (readAloud) R.string.cd_stop_speaking else R.string.cd_say_it),
                     onClick = {
-                        if (!speaker.ready) {
-                            android.widget.Toast.makeText(context, R.string.tts_unavailable, android.widget.Toast.LENGTH_SHORT).show()
-                        } else {
-                            if (!readAloud) time = 0f
-                            onReadAloudChange(!readAloud)
-                        }
+                        if (!readAloud) time = 0f
+                        onToggleReadAloud()
                     },
                     size = 64.dp,
                     color = if (readAloud) Brand.Sun else Color.White,
@@ -176,7 +172,7 @@ fun ExplainScreen(
                         .padding(horizontal = 18.dp, vertical = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(captions[step], fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, color = Brand.Ink, textAlign = TextAlign.Center)
+                    Text(captions[step], fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, color = Brand.Ink, textAlign = TextAlign.Center, style = androidx.compose.ui.text.TextStyle(lineBreak = KidLineBreak))
                 }
                 FactChip(showFact, fact, info.accent) { showFact = !showFact }
             }
@@ -222,7 +218,7 @@ private fun FactChip(open: Boolean, fact: String, accent: Color, onToggle: () ->
             color = accent,
         )
         if (open) {
-            Text(fact, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = Brand.Ink, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
+            Text(fact, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = Brand.Ink, textAlign = TextAlign.Center, style = androidx.compose.ui.text.TextStyle(lineBreak = KidLineBreak), modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
         }
     }
 }

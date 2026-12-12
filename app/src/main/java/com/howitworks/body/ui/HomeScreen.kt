@@ -84,6 +84,9 @@ fun HomeScreen(
     readAloud: Boolean,
     onToggleReadAloud: () -> Unit,
     onNextSkin: () -> Unit,
+    languageFlag: String,
+    onOpenLanguage: () -> Unit,
+    letterSpacing: Boolean,
     onPartTap: (PartId) -> Unit,
     viewerActive: Boolean,
     modifier: Modifier = Modifier,
@@ -94,7 +97,7 @@ fun HomeScreen(
         val landscape = maxWidth > maxHeight
         SkyBackground(Modifier.fillMaxSize())
         val bar: @Composable () -> Unit = {
-            TopBar(readAloud, onToggleReadAloud, skinColor, onNextSkin)
+            TopBar(readAloud, onToggleReadAloud, skinColor, onNextSkin, languageFlag, onOpenLanguage, letterSpacing)
         }
         val viewer: @Composable (Modifier) -> Unit = { mod ->
             Box(mod) {
@@ -147,22 +150,40 @@ fun HomeScreen(
 }
 
 @Composable
-private fun TopBar(readAloud: Boolean, onToggleReadAloud: () -> Unit, skinColor: Int, onNextSkin: () -> Unit) {
+private fun TopBar(
+    readAloud: Boolean,
+    onToggleReadAloud: () -> Unit,
+    skinColor: Int,
+    onNextSkin: () -> Unit,
+    languageFlag: String,
+    onOpenLanguage: () -> Unit,
+    letterSpacing: Boolean,
+) {
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.title), fontSize = 26.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold, color = Brand.Pink, lineHeight = 28.sp)
-            Text(stringResource(R.string.subtitle).uppercase(), fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold, color = Brand.Violet, letterSpacing = 4.sp, lineHeight = 20.sp)
+            Text(stringResource(R.string.title), fontSize = 24.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold, color = Brand.Pink, lineHeight = 26.sp, maxLines = 2)
+            Text(
+                stringResource(R.string.subtitle).uppercase(),
+                fontSize = 17.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+                color = Brand.Violet,
+                letterSpacing = if (letterSpacing) 4.sp else 0.sp,
+                lineHeight = 20.sp,
+                maxLines = 1,
+            )
         }
-        RoundButton(stringResource(R.string.cd_skin_tone), onNextSkin, size = 60.dp) {
+        RoundButton(stringResource(R.string.cd_language), onOpenLanguage, size = 56.dp) { Text(languageFlag, fontSize = 28.sp) }
+        Spacer(Modifier.width(8.dp))
+        RoundButton(stringResource(R.string.cd_skin_tone), onNextSkin, size = 56.dp) {
             Box(Modifier.size(36.dp).clip(CircleShape).background(Color(skinColor)).border(3.dp, Color.White, CircleShape).border(1.dp, Color(0x33000000), CircleShape))
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(8.dp))
         RoundButton(
             description = stringResource(if (readAloud) R.string.cd_read_aloud_on else R.string.cd_read_aloud_off),
             onClick = onToggleReadAloud,
-            size = 60.dp,
+            size = 56.dp,
             color = if (readAloud) Brand.Sun else Color.White,
-        ) { Text(if (readAloud) "\uD83D\uDD0A" else "\uD83D\uDD07", fontSize = 28.sp) }
+        ) { Text(if (readAloud) "\uD83D\uDD0A" else "\uD83D\uDD07", fontSize = 26.sp) }
     }
 }
 
@@ -175,7 +196,7 @@ private fun HintBubble(text: String, modifier: Modifier = Modifier) {
             .background(Color.White.copy(alpha = 0.95f))
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Text(text, fontSize = 17.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = Brand.Ink, textAlign = TextAlign.Center)
+        Text(text, fontSize = 17.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = Brand.Ink, textAlign = TextAlign.Center, style = androidx.compose.ui.text.TextStyle(lineBreak = KidLineBreak))
     }
 }
 

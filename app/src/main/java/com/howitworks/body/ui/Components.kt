@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -55,7 +56,8 @@ fun RoundButton(
 
 @Composable
 fun BackArrowIcon(color: Color = Brand.Ink, modifier: Modifier = Modifier.size(30.dp)) {
-    Canvas(modifier) {
+    val flip = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    Canvas(if (flip) modifier.scale(-1f, 1f) else modifier) {
         val w = size.width
         val p = Path().apply {
             moveTo(w * 0.85f, w * 0.5f); lineTo(w * 0.15f, w * 0.5f)

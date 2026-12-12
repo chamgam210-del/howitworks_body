@@ -45,3 +45,10 @@ private val typography = Typography(
 fun HowItWorksTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = colors, typography = typography, content = content)
 }
+
+/** Balanced, phrase-aware line breaking so short captions wrap evenly (and Japanese breaks between phrases, not mid-word). */
+val KidLineBreak = androidx.compose.ui.text.style.LineBreak(
+    strategy = androidx.compose.ui.text.style.LineBreak.Strategy.Balanced,
+    strictness = androidx.compose.ui.text.style.LineBreak.Strictness.Normal,
+    wordBreak = androidx.compose.ui.text.style.LineBreak.WordBreak.Phrase,
+)
