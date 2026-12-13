@@ -142,4 +142,14 @@
     <string name="cheer_d">Wusch!</string>
     <string name="cheer_e">Juhu!</string>
     <string name="cheer_f">Tada!</string>
+    <string name="cd_back">Zurück</string>
+    <string name="part_arm">Arm</string>
+    <string name="sys_blood">Blut</string>
+    <string name="sys_nerves">Nerven</string>
+    <string name="sys_seeing">Sehen</string>
+    <string name="sys_pump">Pumpe</string>
+    <string name="coming_soon">Bald da!</string>
+    <string name="cd_open_part">Schau hinein: %1$s</string>
+    <string name="cd_inside">Im Inneren: %1$s. Tippe auf ein Bild, um zu sehen, wie es funktioniert.</string>
+    <string name="cd_open_system">%1$s: sieh, wie es funktioniert</string>
 </resources>

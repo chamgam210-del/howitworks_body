@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,7 +24,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,27 +45,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.howitworks.body.R
-import com.howitworks.body.content.PartCatalog
-import com.howitworks.body.engine.Layer
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.Exploration
+import com.howitworks.body.content.RegionInfo
 import com.howitworks.body.engine.Part3D
-import com.howitworks.body.engine.PartId
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-
-private data class LayerStyle(val layer: Layer, val emoji: String, val color: Color, val label: Int)
-
-private val layerStyles = listOf(
-    LayerStyle(Layer.BODY, "\uD83E\uDDD2", Color(0xFFFFB02E), R.string.layer_body),
-    LayerStyle(Layer.INSIDE, "\u2764\uFE0F", Color(0xFFFF5C8A), R.string.layer_inside),
-    LayerStyle(Layer.BONES, "\uD83E\uDDB4", Color(0xFF7C6CF2), R.string.layer_bones),
-    LayerStyle(Layer.MUSCLES, "\uD83D\uDCAA", Color(0xFF19B5A5), R.string.layer_muscles),
-)
 
 @Composable
 fun SkyBackground(modifier: Modifier = Modifier) {
@@ -82,79 +80,88 @@ fun SkyBackground(modifier: Modifier = Modifier) {
 
 
 /**
- * The home screen. Designed for 3 to 11 year olds: no text to read to get started, big picture buttons, every part
- * also reachable from a strip of pictures (so a missed tap on the 3D body never leaves a child stuck), visible turn
- * buttons instead of a hidden drag, and the grown-up settings tucked behind a gate.
+ * The home screen: one rotatable body, no tabs. Parts the child can open wear a glowing picture badge and also have
+ * a big button in the dock, so a missed tap on the 3D body never leaves anyone stuck. Turn buttons replace hidden
+ * drag-only gestures, and the grown-up settings stay behind a gate.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
-    layer: Layer,
-    onLayerChange: (Layer) -> Unit,
     parts: List<Part3D>?,
     camera: ViewerCamera,
     skinColor: Int,
-    pressed: PartId?,
+    pressed: BodyRegion?,
+    focusing: Boolean,
     readAloud: Boolean,
     onToggleReadAloud: () -> Unit,
     onNextSkin: () -> Unit,
     onOpenSettings: () -> Unit,
-    onPartTap: (PartId) -> Unit,
+    onRegionTap: (BodyRegion, Int) -> Unit,
     viewerActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
+    var soon by remember { mutableStateOf<Offset?>(null) }
+    LaunchedEffect(soon) { if (soon != null) { delay(1700); soon = null } }
+    val chrome by animateFloatAsState(if (focusing) 0f else 1f, tween(350), label = "chrome")
+
     BoxWithConstraints(modifier.fillMaxSize()) {
         val landscape = maxWidth > maxHeight
         SkyBackground(Modifier.fillMaxSize())
-        val bar: @Composable () -> Unit = { TopBar(readAloud, onToggleReadAloud, skinColor, onNextSkin, onOpenSettings) }
+        val bar: @Composable () -> Unit = { Box(Modifier.graphicsLayer { alpha = chrome }) { TopBar(readAloud, onToggleReadAloud, skinColor, onNextSkin, onOpenSettings) } }
         val viewer: @Composable (Modifier) -> Unit = { mod ->
             Box(mod) {
                 if (parts == null) {
                     Text(stringResource(R.string.loading), Modifier.align(Alignment.Center), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Brand.Ink)
                 } else {
                     BodyViewer(
-                        layer = layer,
                         parts = parts,
                         camera = camera,
                         skinColor = skinColor,
                         pressed = pressed,
                         describe = stringResource(R.string.cd_viewer),
-                        onPartTap = onPartTap,
-                        onEmptyTap = {},
+                        onRegionTap = { r, side, _ -> soon = null; onRegionTap(r, side) },
+                        onElsewhere = { soon = it },
                         active = viewerActive,
                     )
                 }
-                // turn buttons are always drawn on the physical left and right, whatever the language direction
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = chrome }) {
+                    // turn buttons are always drawn on the physical left and right, whatever the language direction
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        RoundButton(
+                            description = stringResource(R.string.cd_rotate_left),
+                            onClick = { scope.launch { camera.animateYawBy(-0.8f) } },
+                            modifier = Modifier.align(Alignment.CenterStart).padding(4.dp),
+                            size = 68.dp,
+                            color = Color.White.copy(alpha = 0.92f),
+                        ) { SpinIcon(false, Brand.Violet) }
+                        RoundButton(
+                            description = stringResource(R.string.cd_rotate_right),
+                            onClick = { scope.launch { camera.animateYawBy(0.8f) } },
+                            modifier = Modifier.align(Alignment.CenterEnd).padding(4.dp),
+                            size = 68.dp,
+                            color = Color.White.copy(alpha = 0.92f),
+                        ) { SpinIcon(true, Brand.Violet) }
+                    }
                     RoundButton(
-                        description = stringResource(R.string.cd_rotate_left),
-                        onClick = { scope.launch { camera.animateYawBy(-0.8f) } },
-                        modifier = Modifier.align(Alignment.CenterStart).padding(4.dp),
-                        size = 68.dp,
-                        color = Color.White.copy(alpha = 0.92f),
-                    ) { SpinIcon(false, Brand.Violet) }
-                    RoundButton(
-                        description = stringResource(R.string.cd_rotate_right),
-                        onClick = { scope.launch { camera.animateYawBy(0.8f) } },
-                        modifier = Modifier.align(Alignment.CenterEnd).padding(4.dp),
-                        size = 68.dp,
-                        color = Color.White.copy(alpha = 0.92f),
-                    ) { SpinIcon(true, Brand.Violet) }
+                        description = stringResource(R.string.cd_reset_view),
+                        onClick = { scope.launch { camera.animateReset() } },
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(4.dp),
+                        size = 56.dp,
+                        color = Color.White.copy(alpha = 0.85f),
+                    ) { HomeIcon(Brand.Violet, Modifier.size(28.dp)) }
                 }
-                RoundButton(
-                    description = stringResource(R.string.cd_reset_view),
-                    onClick = { scope.launch { camera.animateReset() } },
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(4.dp),
-                    size = 56.dp,
-                    color = Color.White.copy(alpha = 0.85f),
-                ) { HomeIcon(Brand.Violet, Modifier.size(28.dp)) }
+                soon?.let { SoonBubble(it) }
             }
         }
-        val tiles = PartCatalog.partsIn(layer)
-        val strip: @Composable (Modifier) -> Unit = { mod ->
-            Row(mod, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-                tiles.forEach { PartTile(it, pressed == it, { onPartTap(it) }, Modifier.weight(1f).heightIn(max = 84.dp)) }
+        val dock: @Composable (Modifier, Boolean) -> Unit = { mod, vertical ->
+            val tiles: @Composable () -> Unit = {
+                Exploration.ordered.forEach { info ->
+                    RegionTile(info, pressed == info.region, { onRegionTap(info.region, 1) }, Modifier.size(width = 92.dp, height = 96.dp))
+                }
+            }
+            Box(mod.graphicsLayer { alpha = chrome }) {
+                if (vertical) Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) { tiles() }
+                else Row(horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) { tiles() }
             }
         }
         if (landscape) {
@@ -164,29 +171,37 @@ fun HomeScreen(
                     viewer(Modifier.weight(1f).fillMaxWidth())
                 }
                 Spacer(Modifier.width(12.dp))
-                Column(Modifier.width(250.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)) {
-                    for (pair in layerStyles.chunked(2)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            pair.forEach { LayerButton(it, it.layer == layer, { onLayerChange(it.layer) }, Modifier.weight(1f).height(76.dp)) }
-                        }
-                    }
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
-                        tiles.forEach { PartTile(it, pressed == it, { onPartTap(it) }, Modifier.size(74.dp)) }
-                    }
-                }
+                Box(Modifier.width(110.dp).fillMaxHeight(), contentAlignment = Alignment.Center) { dock(Modifier, true) }
             }
         } else {
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
                 bar()
                 viewer(Modifier.weight(1f).fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
-                strip(Modifier.fillMaxWidth())
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    layerStyles.forEach { LayerButton(it, it.layer == layer, { onLayerChange(it.layer) }, Modifier.weight(1f).height(84.dp)) }
-                }
+                dock(Modifier.fillMaxWidth(), false)
+                Spacer(Modifier.height(4.dp))
             }
         }
+    }
+}
+
+/** A cartoon speech bubble for body parts that cannot be opened yet. */
+@Composable
+private fun SoonBubble(at: Offset) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val w = 170.dp; val h = 56.dp
+    val shape = RoundedCornerShape(28.dp)
+    Box(
+        Modifier
+            .offset { androidx.compose.ui.unit.IntOffset((at.x - with(density) { w.toPx() } / 2f).toInt().coerceAtLeast(4), (at.y - with(density) { h.toPx() } - 28.dp.roundToPx()).toInt().coerceAtLeast(4)) }
+            .size(w, h)
+            .shadow(6.dp, shape)
+            .clip(shape)
+            .background(Color.White)
+            .border(3.dp, Brand.Violet, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("\uD83D\uDE34 " + stringResource(R.string.coming_soon), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Brand.Violet, maxLines = 1)
     }
 }
 
@@ -214,38 +229,22 @@ private fun TopBar(readAloud: Boolean, onToggleReadAloud: () -> Unit, skinColor:
 }
 
 @Composable
-private fun PartTile(id: PartId, pressed: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val info = PartCatalog[id]
+private fun RegionTile(info: RegionInfo, pressed: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val name = stringResource(info.name)
-    val shape = RoundedCornerShape(24.dp)
-    Box(
-        modifier
-            .shadow(if (pressed) 1.dp else 5.dp, shape)
-            .clip(shape)
-            .background(if (pressed) info.accent.copy(alpha = 0.35f) else Color.White)
-            .border(3.dp, info.accent, shape)
-            .semantics { contentDescription = name; role = Role.Button }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { PartIcon(id, 56.dp) }
-}
-
-@Composable
-private fun LayerButton(style: LayerStyle, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val label = stringResource(style.label)
+    val description = stringResource(R.string.cd_open_part, name)
     val shape = RoundedCornerShape(26.dp)
     Column(
         modifier
-            .shadow(if (selected) 2.dp else 6.dp, shape)
+            .shadow(if (pressed) 1.dp else 6.dp, shape)
             .clip(shape)
-            .background(if (selected) style.color else Color.White)
-            .border(3.dp, style.color, shape)
-            .semantics { contentDescription = label; role = Role.Tab; this.selected = selected }
+            .background(if (pressed) info.accent.copy(alpha = 0.3f) else Color.White)
+            .border(3.dp, info.accent, shape)
+            .semantics { contentDescription = description; role = Role.Button }
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(style.emoji, fontSize = 34.sp)
-        Text(label, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = if (selected) Color.White else Brand.Ink, maxLines = 1)
+        PartIcon(info.icon, 54.dp)
+        Text(name, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Brand.Ink, maxLines = 1)
     }
 }

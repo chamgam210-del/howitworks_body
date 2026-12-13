@@ -11,6 +11,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.Exploration
+import com.howitworks.body.content.PartCatalog
+import com.howitworks.body.content.SystemInfo
+import com.howitworks.body.engine.PartId
 import com.howitworks.body.engine.BodyModel
 import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.speech.SoundFx
@@ -75,37 +81,56 @@ class KidUiTest {
         }
     }
 
+    private fun openRegion(region: BodyRegion) {
+        rule.onNodeWithContentDescription(string(R.string.cd_open_part, string(Exploration[region].name))).performClick()
+        settle(1600)
+    }
+
+    private fun openSystem(system: SystemInfo) {
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(system.name))).performClick()
+        settle(900)
+    }
+
     @Test
     fun homeButtonsAreAllBigEnoughForSmallFingers() {
         start()
         shot("01-home")
         assertTargetsAreBigEnough("home")
-        desc(R.string.layer_inside).performClick(); settle(500)
-        shot("02-home-inside")
-        assertTargetsAreBigEnough("home/inside")
+        openRegion(BodyRegion.ARM)
+        shot("02-arm-inside")
+        assertTargetsAreBigEnough("inside")
     }
 
     @Test
-    fun everyPartCanBeOpenedFromThePictureStrip() {
+    fun noViewTabsAreLeft() {
         start()
-        val body = com.howitworks.body.content.PartCatalog
-        for (layer in com.howitworks.body.engine.Layer.entries) {
-            desc(com.howitworks.body.content.PartCatalog.layerLabels.getValue(layer)).performClick(); settle(400)
-            for (id in body.partsIn(layer)) {
-                rule.onNodeWithContentDescription(string(body[id].name)).performClick()
-                settle(900)
-                rule.onNodeWithText(string(body[id].steps[0])).assertIsDisplayed()
-                desc(R.string.cd_close).performClick()
+        for (old in listOf(R.string.layer_body, R.string.layer_inside, R.string.layer_bones, R.string.layer_muscles)) {
+            assertTrue(rule.onAllNodesWithContentDescription(string(old)).fetchSemanticsNodes().isEmpty())
+        }
+    }
+
+    @Test
+    fun everySystemOfEveryPartCanBeOpenedAndClosed() {
+        start()
+        for (info in Exploration.ordered) {
+            openRegion(info.region)
+            for (system in info.systems) {
+                openSystem(system)
+                rule.onNodeWithText(string(PartCatalog[system.animation].steps[0])).assertIsDisplayed()
+                desc(R.string.cd_back).performClick()
                 settle(700)
             }
+            desc(R.string.cd_home).performClick()
+            settle(900)
+            desc(R.string.cd_viewer).assertIsDisplayed()
         }
     }
 
     @Test
     fun stepControlsLetTheChildReplayAndStepThrough() {
         start()
-        desc(R.string.layer_inside).performClick(); settle(400)
-        rule.onNodeWithContentDescription(string(R.string.part_heart)).performClick(); settle(900)
+        openRegion(BodyRegion.HEART)
+        openSystem(Exploration[BodyRegion.HEART].systems.first { it.animation == PartId.HEART })
         rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
         assertTargetsAreBigEnough("explain")
         shot("10-heart-explain")
@@ -120,7 +145,7 @@ class KidUiTest {
         desc(R.string.cd_play).assertIsDisplayed()
         desc(R.string.cd_replay).performClick(); settle(150)
         rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
-        desc(R.string.cd_close).performClick(); settle(700)
+        desc(R.string.cd_home).performClick(); settle(900)
         desc(R.string.cd_viewer).assertIsDisplayed()
     }
 

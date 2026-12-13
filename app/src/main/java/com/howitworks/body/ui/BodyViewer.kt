@@ -40,6 +40,9 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.CameraFocus
+import com.howitworks.body.content.Exploration
 import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.Part3D
@@ -50,7 +53,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.graphics.drawscope.withTransform
+import com.howitworks.body.engine.V3
 import kotlin.math.PI
+import kotlin.math.hypot
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -109,39 +115,59 @@ class ViewerCamera {
         yaw = DEFAULT_YAW
     }
 
+    /** Size of the viewer in pixels, set by [BodyViewer] so the camera can fly to a point on the body. */
+    var viewW = 0f
+    var viewH = 0f
+
+    /** Flies the camera in on a part of the body with an ease-in-out swoop. */
+    suspend fun flyTo(focus: CameraFocus, durationMs: Int = 850) {
+        if (viewW <= 0f || viewH <= 0f) return
+        val fromYaw = yaw; val fromPitch = pitch; val fromZoom = zoom; val fromX = panX; val fromY = panY
+        val twoPi = 2 * PI.toFloat()
+        val toYaw = focus.yaw + Math.round((fromYaw - focus.yaw) / twoPi) * twoPi
+        val (toX, toY) = SceneRenderer.panToCentre(focus.target, toYaw, focus.pitch, focus.zoom, viewW, viewH)
+        Animatable(0f).animateTo(1f, tween(durationMs, easing = androidx.compose.animation.core.FastOutSlowInEasing)) {
+            val t = value
+            yaw = fromYaw + (toYaw - fromYaw) * t
+            pitch = fromPitch + (focus.pitch - fromPitch) * t
+            zoom = fromZoom + (focus.zoom - fromZoom) * t
+            panX = fromX + (toX - fromX) * t
+            panY = fromY + (toY - fromY) * t
+        }
+    }
+
     companion object {
         const val DEFAULT_YAW = 0.45f
         const val DEFAULT_PITCH = 0.08f
     }
 }
 
+/** One body part's badge as it sits on screen right now. */
+class BadgeSpot(val region: BodyRegion, val x: Float, val y: Float, val side: Int)
+
+/**
+ * The one rotatable body. Only the [Layer.BODY] picture is drawn. Parts the child can open wear a pulsing picture
+ * badge; any other tap on the body calls [onElsewhere] (the home screen shows a friendly "coming soon").
+ */
 @Composable
 fun BodyViewer(
-    layer: Layer,
     parts: List<Part3D>,
     camera: ViewerCamera,
     skinColor: Int,
-    pressed: PartId?,
+    pressed: BodyRegion?,
     describe: String,
-    onPartTap: (PartId) -> Unit,
-    onEmptyTap: () -> Unit,
+    onRegionTap: (BodyRegion, Int, Offset) -> Unit,
+    onElsewhere: (Offset) -> Unit,
     modifier: Modifier = Modifier,
     active: Boolean = true,
 ) {
-    val renderers = remember(parts) { Layer.entries.associateWith { SceneRenderer(LayerScene(it, parts)) } }
-    val renderer = renderers.getValue(layer)
+    val renderer = remember(parts) { SceneRenderer(LayerScene(Layer.BODY, parts)) }
     val density = androidx.compose.ui.platform.LocalDensity.current.density
-    val fade = remember { Animatable(1f) }
-    LaunchedEffect(layer) {
-        fade.snapTo(0f)
-        fade.animateTo(1f, tween(280))
-    }
     val slop = LocalViewConfiguration.current.touchSlop
-    val currentLayer by rememberUpdatedState(layer)
     val currentPressed by rememberUpdatedState(pressed)
     val currentSkin by rememberUpdatedState(skinColor)
-    val onTap by rememberUpdatedState(onPartTap)
-    val onEmpty by rememberUpdatedState(onEmptyTap)
+    val onTap by rememberUpdatedState(onRegionTap)
+    val onOther by rememberUpdatedState(onElsewhere)
 
     if (!active) {
         Box(modifier.fillMaxSize())
@@ -152,7 +178,7 @@ fun BodyViewer(
     if (!RenderConfig.synchronousFull) {
         // while the body is being turned a quick low-resolution picture is shown; once it holds still a smooth one is made off the main thread
         LaunchedEffect(renderer) {
-            snapshotFlow { listOf(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, currentLayer, currentSkin, currentPressed) }
+            snapshotFlow { listOf(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, currentSkin) }
                 .collectLatest {
                     delay(110)
                     val job = renderer.fullJob() ?: return@collectLatest
@@ -168,6 +194,20 @@ fun BodyViewer(
         animationSpec = infiniteRepeatable(tween(1300, easing = LinearEasing), RepeatMode.Restart),
         label = "pulse",
     )
+
+    fun update(w: Float, h: Float) {
+        camera.viewW = w; camera.viewH = h
+        renderer.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, w, h, currentSkin, null)
+    }
+
+    fun badgesNow(): List<BadgeSpot> = buildList {
+        for (info in Exploration.ordered) info.badges.forEachIndexed { i, b ->
+            val side = if (info.region == BodyRegion.ARM) (if (b.x > 0) 1 else -1) else 0
+            val n = if (info.region == BodyRegion.ARM) V3(side * 0.8f, 0f, 0.6f) else V3.Z
+            val p = renderer.project(b, n)
+            if (p.facing > 0.12f) add(BadgeSpot(info.region, p.x, p.y, side))
+        }
+    }
 
     Box(
         modifier
@@ -200,32 +240,78 @@ fun BodyViewer(
             }
             .pointerInput(Unit) {
                 detectTapGestures { pos ->
-                    val r = renderers.getValue(currentLayer)
-                    r.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, size.width.toFloat(), size.height.toFloat(), currentSkin, currentPressed)
-                    val hit = r.hitTest(pos.x, pos.y, 52f * density)
-                    if (hit != null) onTap(hit) else onEmpty()
+                    update(size.width.toFloat(), size.height.toFloat())
+                    val hit = hitRegion(renderer, pos, density)
+                    if (hit != null) onTap(hit.first, hit.second, pos)
+                    else if (renderer.partAt(pos.x, pos.y) != null) onOther(pos)
                 }
             },
     ) {
-        Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
+        Canvas(Modifier.fillMaxSize()) {
             fineTick.intValue
-            renderer.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, size.width, size.height, skinColor, pressed)
+            update(size.width, size.height)
             drawIntoCanvas { renderer.draw(it.nativeCanvas) }
         }
-        Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
-            renderer.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, size.width, size.height, skinColor, pressed)
-            val r = 11.dp.toPx()
-            for (a in renderer.anchors()) {
-                if (!a.visible) continue
-                val c = Offset(a.x, a.y)
-                val ringR = r * (1.1f + 1.3f * pulse)
-                drawCircle(Color.White.copy(alpha = 0.75f * (1f - pulse)), ringR, c, style = Stroke(3.dp.toPx()))
-                val bob = 1f + 0.12f * sin(pulse * 2f * PI.toFloat())
-                drawPath(sparkle(c, r * 1.25f * bob), Color(0xFF7A4DFF))
-                drawPath(sparkle(c, r * 0.95f * bob), Color(0xFFFFE347))
+        Canvas(Modifier.fillMaxSize()) {
+            update(size.width, size.height)
+            val r = 26.dp.toPx()
+            for (b in badgesNow()) {
+                val info = Exploration[b.region]
+                val c = Offset(b.x, b.y)
+                val ringR = r * (1.05f + 0.7f * pulse)
+                drawCircle(info.accent.copy(alpha = 0.7f * (1f - pulse)), ringR, c, style = Stroke(4.dp.toPx()))
+                val bob = 1f + 0.06f * sin(pulse * 2f * PI.toFloat())
+                val rr = r * bob * (if (b.region == pressed) 1.2f else 1f)
+                drawCircle(Color(0x33000000), rr + 2.dp.toPx(), c + Offset(0f, 3.dp.toPx()))
+                drawCircle(Color.White, rr, c)
+                drawCircle(info.accent, rr, c, style = Stroke(3.dp.toPx()))
+                val s = rr * 1.5f
+                withTransform({ translate(c.x - s / 2f, c.y - s / 2f); scale(s / 100f, s / 100f, Offset.Zero) }) { drawPartIcon(info.icon) }
             }
         }
     }
+}
+
+/** Which body part, and which side of the body, did the finger land on? Generous with arms and the small badges. */
+private fun hitRegion(renderer: SceneRenderer, pos: Offset, density: Float): Pair<BodyRegion, Int>? {
+    val badgeSnap = 36f * density
+    // 1. the glowing badges themselves
+    var best: Pair<BodyRegion, Int>? = null
+    var bestD = badgeSnap
+    for (info in Exploration.ordered) info.badges.forEach { b ->
+        val side = if (info.region == BodyRegion.ARM) (if (b.x > 0) 1 else -1) else 0
+        val n = if (info.region == BodyRegion.ARM) V3(side * 0.8f, 0f, 0.6f) else V3.Z
+        val p = renderer.project(b, n)
+        if (p.facing <= 0.12f) return@forEach
+        val d = hypot(p.x - pos.x, p.y - pos.y)
+        if (d < bestD) { bestD = d; best = info.region to side }
+    }
+    if (best != null) return best
+    // 2. the picture: eyes, then close to the heart or an arm
+    val part = renderer.partAt(pos.x, pos.y)
+    if (part == PartId.EYES) return BodyRegion.EYE to 0
+    if (part == null) return null
+    for (info in Exploration.ordered) {
+        info.pickLines.forEachIndexed { i, line ->
+            val pts = line.map { renderer.project(it) }
+            val rad = info.pickRadius * renderer.scale
+            for (k in 0 until maxOf(1, pts.size - 1)) {
+                val a = pts[k]; val b = pts[minOf(k + 1, pts.lastIndex)]
+                if (distToSegment(pos.x, pos.y, a.x, a.y, b.x, b.y) <= rad && (info.region != BodyRegion.HEART || a.depth > -0.1f)) {
+                    val side = if (info.region == BodyRegion.ARM) (if (line.first().x > 0) 1 else -1) else 0
+                    return info.region to side
+                }
+            }
+        }
+    }
+    return null
+}
+
+private fun distToSegment(px: Float, py: Float, ax: Float, ay: Float, bx: Float, by: Float): Float {
+    val dx = bx - ax; val dy = by - ay
+    val l2 = dx * dx + dy * dy
+    val t = if (l2 < 1e-6f) 0f else (((px - ax) * dx + (py - ay) * dy) / l2).coerceIn(0f, 1f)
+    return hypot(px - (ax + dx * t), py - (ay + dy * t))
 }
 
 private fun sparkle(c: Offset, r: Float): Path {

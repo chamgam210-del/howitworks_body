@@ -142,4 +142,14 @@
     <string name="cheer_d">ज़ूम!</string>
     <string name="cheer_e">हुर्रे!</string>
     <string name="cheer_f">ता-दा!</string>
+    <string name="cd_back">वापस</string>
+    <string name="part_arm">बाँह</string>
+    <string name="sys_blood">खून</string>
+    <string name="sys_nerves">तंत्रिकाएँ</string>
+    <string name="sys_seeing">देखना</string>
+    <string name="sys_pump">पंप</string>
+    <string name="coming_soon">जल्द आ रहा है!</string>
+    <string name="cd_open_part">अंदर देखो: %1$s</string>
+    <string name="cd_inside">%1$s के अंदर। काम देखने के लिए किसी चित्र को छुओ।</string>
+    <string name="cd_open_system">%1$s: देखो यह कैसे काम करता है</string>
 </resources>

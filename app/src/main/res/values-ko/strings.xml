@@ -142,4 +142,14 @@
     <string name="cheer_d">슝!</string>
     <string name="cheer_e">야호!</string>
     <string name="cheer_f">짠!</string>
+    <string name="cd_back">뒤로</string>
+    <string name="part_arm">팔</string>
+    <string name="sys_blood">피</string>
+    <string name="sys_nerves">신경</string>
+    <string name="sys_seeing">보기</string>
+    <string name="sys_pump">펌프</string>
+    <string name="coming_soon">곧 만나요!</string>
+    <string name="cd_open_part">안을 들여다봐요: %1$s</string>
+    <string name="cd_inside">%1$s 안. 그림을 눌러서 어떻게 움직이는지 봐요.</string>
+    <string name="cd_open_system">%1$s: 어떻게 움직이는지 봐요</string>
 </resources>

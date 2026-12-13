@@ -251,6 +251,22 @@ class SceneRenderer(val scene: LayerScene) {
 
     private fun exactHit(px: Float, py: Float): PartId? = pickAt(px, py)
 
+    /** What [project] says about one world point: where it lands on screen and how it faces the viewer. */
+    class Projected(val x: Float, val y: Float, val depth: Float, val facing: Float)
+
+    /** Screen position of a world point for the last [update]; [facing] is > 0 when [normal] points at the viewer. */
+    fun project(p: V3, normal: V3 = V3.Z): Projected {
+        val vx = m[0] * p.x + m[1] * p.y + m[2] * p.z
+        val vy = m[3] * p.x + m[4] * p.y + m[5] * p.z
+        val vz = m[6] * p.x + m[7] * p.y + m[8] * p.z
+        val f = Rasterizer.DIST / (Rasterizer.DIST - vz)
+        val facing = m[6] * normal.x + m[7] * normal.y + m[8] * normal.z
+        return Projected(centerX + vx * scale * f, centerY - vy * scale * f, vz, facing)
+    }
+
+    /** Which body part's pixels are under the point (any part, tappable or not), from the last picture. */
+    fun partAt(px: Float, py: Float): PartId? = pickAt(px, py)
+
     /** Finds the part the child meant to touch, being generous with small parts. */
     fun hitTest(px: Float, py: Float, snapRadius: Float): PartId? {
         val exact = exactHit(px, py)
@@ -265,6 +281,20 @@ class SceneRenderer(val scene: LayerScene) {
     }
 
     companion object {
+        /**
+         * The pan that puts world point [p] in the middle of a [width] x [height] view at the given spin and [zoom],
+         * so the camera can fly to a body part.
+         */
+        fun panToCentre(p: V3, yaw: Float, pitch: Float, zoom: Float, width: Float, height: Float): Pair<Float, Float> {
+            val cy = cos(yaw); val sy0 = sin(yaw); val cp = cos(pitch); val sp = sin(pitch)
+            val vx = cy * p.x + sy0 * p.z
+            val vy = -sp * -sy0 * p.x + cp * p.y + -sp * cy * p.z
+            val vz = cp * -sy0 * p.x + sp * p.y + cp * cy * p.z
+            val scale = min(height * 0.9f / 4.5f, width * 0.92f / 2.5f) * zoom
+            val f = Rasterizer.DIST / (Rasterizer.DIST - vz)
+            return (-vx * scale * f) to (vy * scale * f + 0.05f * scale)
+        }
+
         const val FULL_LONG_SIDE = 1000f
         const val FAST_LONG_SIDE = 560f
 

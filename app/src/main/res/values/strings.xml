@@ -168,4 +168,14 @@
     <string name="cheer_d">Zoom!</string>
     <string name="cheer_e">Yay!</string>
     <string name="cheer_f">Ta-da!</string>
+    <string name="cd_back">Back</string>
+    <string name="part_arm">Arm</string>
+    <string name="sys_blood">Blood</string>
+    <string name="sys_nerves">Nerves</string>
+    <string name="sys_seeing">Seeing</string>
+    <string name="sys_pump">Pump</string>
+    <string name="coming_soon">Coming soon!</string>
+    <string name="cd_open_part">Look inside: %1$s</string>
+    <string name="cd_inside">Inside: %1$s. Tap a picture to see how it works.</string>
+    <string name="cd_open_system">%1$s: see how it works</string>
 </resources>
