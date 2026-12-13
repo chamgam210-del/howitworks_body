@@ -107,8 +107,12 @@ class Section(val offset: Float, val rx: Float, val rz: Float = rx, val cx: Floa
 object Meshes {
     private const val POLE_EPS = 1e-4f
 
+    /** Every shape is built with this many times the segments asked for, so curved surfaces look round. */
+    const val DETAIL = 2
+
     /** Surface of revolution (elliptical cross-sections) placed in [frame]. Sections must go bottom to top. */
     fun lathe(frame: Frame, sections: List<Section>, segments: Int = 14): Mesh {
+        val segments = (segments * DETAIL).coerceAtMost(64)
         val sb = SurfaceBuilder(segments)
         for (s in sections) {
             if (s.rx < POLE_EPS && s.rz < POLE_EPS) {
@@ -134,6 +138,7 @@ object Meshes {
         rings: Int = 8,
         frame: Frame = Frame.of(center),
     ): Mesh {
+        val rings = rings * DETAIL
         val sections = (0..rings).map { k ->
             val phi = PI.toFloat() * k / rings
             val s = sin(phi)
@@ -160,7 +165,7 @@ object Meshes {
         val axis = b - a
         val len = axis.length()
         val sections = ArrayList<Section>()
-        val capRings = 4
+        val capRings = 4 * DETAIL
         for (j in 0..capRings) {
             val ang = (PI.toFloat() / 2f) * j / capRings
             sections += Section(-ra * cos(ang), ra * sin(ang))
@@ -185,6 +190,7 @@ object Meshes {
         var normal = tangents[0].cross(V3.Y)
         if (normal.length() < 0.2f) normal = tangents[0].cross(V3.X)
         normal = normal.normalized()
+        val segments = (segments * DETAIL).coerceAtMost(48)
         val sb = SurfaceBuilder(segments)
         val r0 = radiusAt(0f)
         sb.pole(points[0] - tangents[0] * (r0 * 0.9f))

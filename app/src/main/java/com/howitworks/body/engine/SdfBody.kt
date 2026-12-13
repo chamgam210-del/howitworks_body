@@ -12,20 +12,39 @@ import kotlin.math.sqrt
  * field itself (so shading is smooth at any tessellation), and clothes are simply the same surface pushed out a little
  * and trimmed, which makes the cut lines clean. Everything here is original, generated in code.
  */
+/** A scalar field: negative inside a shape, positive outside, zero on its surface. */
+fun interface ScalarField {
+    fun at(x: Float, y: Float, z: Float): Float
+}
+
+/** Axis-aligned box that bounds a shape, plus the sampling [cell] size used to turn it into triangles. */
+class FieldGrid(val field: ScalarField, val x0: Float, val y0: Float, val z0: Float, x1: Float, y1: Float, z1: Float, val cell: Float) {
+    val nx = ((x1 - x0) / cell).toInt() + 2
+    val ny = ((y1 - y0) / cell).toInt() + 2
+    val nz = ((z1 - z0) / cell).toInt() + 2
+    val v = FloatArray(nx * ny * nz)
+
+    init {
+        for (iz in 0 until nz) for (iy in 0 until ny) for (ix in 0 until nx) {
+            v[(iz * ny + iy) * nx + ix] = field.at(x0 + ix * cell, y0 + iy * cell, z0 + iz * cell)
+        }
+    }
+}
+
 internal object SdfBody {
-    private fun smin(a: Float, b: Float, k: Float): Float {
+    internal fun smin(a: Float, b: Float, k: Float): Float {
         val h = max(k - abs(a - b), 0f) / k
         return min(a, b) - h * h * k * 0.25f
     }
 
-    private fun ellipsoid(px: Float, py: Float, pz: Float, cx: Float, cy: Float, cz: Float, rx: Float, ry: Float, rz: Float): Float {
+    internal fun ellipsoid(px: Float, py: Float, pz: Float, cx: Float, cy: Float, cz: Float, rx: Float, ry: Float, rz: Float): Float {
         val x = px - cx; val y = py - cy; val z = pz - cz
         val k0 = sqrt((x / rx) * (x / rx) + (y / ry) * (y / ry) + (z / rz) * (z / rz))
         val k1 = sqrt((x / (rx * rx)) * (x / (rx * rx)) + (y / (ry * ry)) * (y / (ry * ry)) + (z / (rz * rz)) * (z / (rz * rz)))
         return if (k1 < 1e-6f) -min(rx, min(ry, rz)) else k0 * (k0 - 1f) / k1
     }
 
-    private fun capsule(px: Float, py: Float, pz: Float, ax: Float, ay: Float, az: Float, bx: Float, by: Float, bz: Float, ra: Float, rb: Float): Float {
+    internal fun capsule(px: Float, py: Float, pz: Float, ax: Float, ay: Float, az: Float, bx: Float, by: Float, bz: Float, ra: Float, rb: Float): Float {
         val pax = px - ax; val pay = py - ay; val paz = pz - az
         val bax = bx - ax; val bay = by - ay; val baz = bz - az
         val h = ((pax * bax + pay * bay + paz * baz) / (bax * bax + bay * bay + baz * baz)).coerceIn(0f, 1f)
@@ -88,56 +107,45 @@ internal object SdfBody {
         return d
     }
 
-    private const val X0 = -1.30f
-    private const val Y0 = -2.30f
-    private const val Z0 = -0.80f
+    val skinField = ScalarField { x, y, z -> skin(x, y, z) }
 
-    /** One sampled copy of the skin field, shared by every surface that is cut out of it. */
-    class Grid(val cell: Float) {
-        val nx = ((1.30f - X0) / cell).toInt() + 2
-        val ny = ((2.25f - Y0) / cell).toInt() + 2
-        val nz = ((0.85f - Z0) / cell).toInt() + 2
-        val v = FloatArray(nx * ny * nz)
-
-        init {
-            for (iz in 0 until nz) for (iy in 0 until ny) for (ix in 0 until nx) {
-                v[(iz * ny + iy) * nx + ix] = skin(X0 + ix * cell, Y0 + iy * cell, Z0 + iz * cell)
-            }
-        }
-    }
+    fun grid(cell: Float) = FieldGrid(skinField, -1.30f, -2.30f, -0.80f, 1.30f, 2.25f, 0.85f, cell)
 
     class Raw(val pos: FloatArray, val nrm: FloatArray, val ao: FloatArray, val idx: IntArray)
 
-    private fun gradient(x: Float, y: Float, z: Float, out: FloatArray) {
+    private fun gradient(f: ScalarField, x: Float, y: Float, z: Float, out: FloatArray) {
         val h = 0.008f
-        out[0] = skin(x + h, y, z) - skin(x - h, y, z)
-        out[1] = skin(x, y + h, z) - skin(x, y - h, z)
-        out[2] = skin(x, y, z + h) - skin(x, y, z - h)
+        out[0] = f.at(x + h, y, z) - f.at(x - h, y, z)
+        out[1] = f.at(x, y + h, z) - f.at(x, y - h, z)
+        out[2] = f.at(x, y, z + h) - f.at(x, y, z - h)
         val l = sqrt(out[0] * out[0] + out[1] * out[1] + out[2] * out[2])
+        out[3] = l / (2f * h)
         if (l > 1e-8f) { out[0] /= l; out[1] /= l; out[2] /= l } else { out[0] = 0f; out[1] = 1f; out[2] = 0f }
     }
 
-    private fun occlusion(x: Float, y: Float, z: Float, nx: Float, ny: Float, nz: Float): Float {
+    private fun occlusion(f: ScalarField, x: Float, y: Float, z: Float, nx: Float, ny: Float, nz: Float, strength: Float): Float {
         var occ = 0f
         var w = 1f
         for (i in 1..4) {
             val h = 0.055f * i
-            val d = skin(x + nx * h, y + ny * h, z + nz * h)
+            val d = f.at(x + nx * h, y + ny * h, z + nz * h)
             occ += (h - d) * w
             w *= 0.62f
         }
-        return (1f - 2.0f * occ).coerceIn(0.45f, 1f)
+        return (1f - strength * occ).coerceIn(0.45f, 1f)
     }
 
     /** Extracts the surface at distance [iso] outside the skin, sampling the grid every [step] cells. */
-    fun surface(grid: Grid, iso: Float, step: Int = 1): Raw {
+    fun surface(grid: FieldGrid, iso: Float, step: Int = 1, aoStrength: Float = 2.0f): Raw {
+        val field = grid.field
+        val X0 = grid.x0; val Y0 = grid.y0; val Z0 = grid.z0
         val nx = grid.nx; val ny = grid.ny; val nz = grid.nz
         val c = grid.cell
         val mx = (nx - 1) / step; val my = (ny - 1) / step; val mz = (nz - 1) / step
         fun g(ix: Int, iy: Int, iz: Int) = grid.v[(iz * step * ny + iy * step) * nx + ix * step] - iso
         val cellVertex = IntArray(mx * my * mz) { -1 }
         val pos = ArrayList<Float>()
-        val grad = FloatArray(3)
+        val grad = FloatArray(4)
         val cornerX = intArrayOf(0, 1, 0, 1, 0, 1, 0, 1)
         val cornerY = intArrayOf(0, 0, 1, 1, 0, 0, 1, 1)
         val cornerZ = intArrayOf(0, 0, 0, 0, 1, 1, 1, 1)
@@ -165,9 +173,10 @@ internal object SdfBody {
             var py = Y0 + (iy + sy / n) * step * c
             var pz = Z0 + (iz + sz / n) * step * c
             repeat(2) {
-                val f = skin(px, py, pz) - iso
-                gradient(px, py, pz, grad)
-                px -= f * grad[0]; py -= f * grad[1]; pz -= f * grad[2]
+                val f = field.at(px, py, pz) - iso
+                gradient(field, px, py, pz, grad)
+                val stepLen = f / max(grad[3], 1e-3f)
+                px -= stepLen * grad[0]; py -= stepLen * grad[1]; pz -= stepLen * grad[2]
             }
             cellVertex[(iz * my + iy) * mx + ix] = pos.size / 3
             pos.add(px); pos.add(py); pos.add(pz)
@@ -206,9 +215,9 @@ internal object SdfBody {
         val nr = FloatArray(vc * 3)
         val ao = FloatArray(vc)
         for (i in 0 until vc) {
-            gradient(p[i * 3], p[i * 3 + 1], p[i * 3 + 2], grad)
+            gradient(field, p[i * 3], p[i * 3 + 1], p[i * 3 + 2], grad)
             nr[i * 3] = grad[0]; nr[i * 3 + 1] = grad[1]; nr[i * 3 + 2] = grad[2]
-            ao[i] = occlusion(p[i * 3], p[i * 3 + 1], p[i * 3 + 2], grad[0], grad[1], grad[2])
+            ao[i] = occlusion(field, p[i * 3], p[i * 3 + 1], p[i * 3 + 2], grad[0], grad[1], grad[2], aoStrength)
         }
         // make every triangle face the same way as the field's outward normal
         val ix = idx.toIntArray()

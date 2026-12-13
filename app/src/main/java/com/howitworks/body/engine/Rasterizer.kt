@@ -176,7 +176,7 @@ class Rasterizer(private val scene: LayerScene) {
                             val nl = 1f / sqrt(nx * nx + ny * ny + nz * nz + 1e-12f)
                             nz *= nl; nx *= nl; ny *= nl
                             val rim = 1f - abs(nz)
-                            val al = (0.16f + 0.42f * rim * rim).coerceIn(0f, 1f)
+                            val al = (0.22f + 0.45f * rim * rim).coerceIn(0f, 1f)
                             gz[row] = wInv
                             val gr = br + (1f - br) * 0.15f
                             val gg = bg + (1f - bg) * 0.15f

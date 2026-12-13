@@ -44,8 +44,8 @@ object BodyModel {
         fun add(id: PartId?, mesh: Mesh, color: Int, layer: Layer, anchor: V3? = null, zBias: Float = 0f, gloss: Float = 0.25f) =
             add(id, listOf(mesh), color, setOf(layer), emptySet(), anchor, false, zBias, gloss)
 
-        fun add(id: PartId?, meshes: List<Mesh>, color: Int, layer: Layer) =
-            add(id, meshes, color, setOf(layer), emptySet(), null, false, 0f)
+        fun add(id: PartId?, meshes: List<Mesh>, color: Int, layer: Layer, anchor: V3? = null, zBias: Float = 0f, gloss: Float = 0.25f) =
+            add(id, meshes, color, setOf(layer), emptySet(), anchor, false, zBias, gloss)
 
         // ---------------------------------------------------------------- skin & clothes
         private fun headZ(x: Float, y: Float): Float {
@@ -56,7 +56,7 @@ object BodyModel {
         fun skinAndClothes() {
             val skin = PartId.SKIN
             val skinTone = c(0xFFFFCBA4)
-            val grid = SdfBody.Grid(0.05f)
+            val grid = SdfBody.grid(0.05f)
 
             add(skin, listOf(SdfBody.clip(SdfBody.surface(grid, 0f)) { _, _, _ -> 1f }), skinTone, setOf(Layer.BODY), emptySet(), null, isSkin = true, gloss = 0.05f)
             add(null, listOf(SdfBody.clip(SdfBody.surface(grid, 0f, 2)) { _, _, _ -> 1f }), skinTone, emptySet(), ALL_GHOST, null, isSkin = true)
@@ -140,70 +140,66 @@ object BodyModel {
         // ---------------------------------------------------------------- organs
         fun organs() {
             val inside = Layer.INSIDE
+            val pink = c(0xFFFFD0DB)
+
             for (s in listOf(-1f, 1f)) {
-                val ctr = V3(s * 0.27f, 0.40f, 0f)
-                val lung = Meshes.ellipsoid(ctr, 0.24f, 0.33f, 0.2f, 16, 10, Frame.tiltedZ(ctr, s * 0.1f))
-                val bronchus = Meshes.tube(listOf(V3(0f, 0.45f, -0.01f), V3(s * 0.1f, 0.38f, 0f), V3(s * 0.2f, 0.34f, 0f)), 0.035f, 6)
-                add(PartId.LUNGS, listOf(lung), c(0xFFFF8CA6), setOf(inside), emptySet(), V3(s * 0.28f, 0.45f, 0.21f))
-                add(PartId.LUNGS, bronchus, c(0xFFFFD0DB), inside)
+                add(PartId.LUNGS, listOf(Shapes.lung(s, withNotch = s > 0f)), c(0xFFFF8CA6), setOf(inside), emptySet(), V3(s * 0.28f, 0.45f, 0.21f), gloss = 0.3f)
+                val bronchus = Meshes.tube(listOf(V3(s * 0.02f, 0.47f, -0.02f), V3(s * 0.09f, 0.42f, -0.01f), V3(s * 0.19f, 0.37f, 0f)), 0.034f, 7)
+                add(PartId.LUNGS, bronchus, pink, inside, gloss = 0.2f)
             }
-            add(PartId.LUNGS, Meshes.tube(listOf(V3(0f, 0.85f, -0.02f), V3(0f, 0.62f, -0.02f), V3(0f, 0.45f, -0.01f)), 0.055f, 8), c(0xFFFFD0DB), Layer.INSIDE)
+            add(PartId.LUNGS, Meshes.tube(listOf(V3(0f, 0.9f, -0.02f), V3(0f, 0.68f, -0.02f), V3(0f, 0.47f, -0.02f)), 0.052f, 8), pink, Layer.INSIDE, gloss = 0.2f)
 
-            val hc = V3(0.09f, 0.14f, 0.14f)
-            add(PartId.HEART, listOf(Meshes.ellipsoid(hc, 0.17f, 0.2f, 0.15f, 16, 10, Frame.tiltedZ(hc, -0.4f)), Meshes.ellipsoid(V3(-0.04f, 0.26f, 0.13f), 0.11f, 0.1f, 0.1f, 10, 7)), c(0xFFEF3E55), setOf(inside), emptySet(), V3(0.08f, 0.14f, 0.3f), zBias = 0.05f)
-            add(PartId.HEART, Meshes.tube(listOf(V3(0.0f, 0.3f, 0.1f), V3(0.0f, 0.44f, 0.1f), V3(-0.08f, 0.5f, 0.08f), V3(-0.16f, 0.44f, 0.06f)), 0.05f, 8), c(0xFFD92B3F), Layer.INSIDE, zBias = 0.05f)
-            add(PartId.HEART, Meshes.tube(listOf(V3(-0.1f, 0.3f, 0.1f), V3(-0.12f, 0.5f, 0.08f), V3(-0.1f, 0.6f, 0.06f)), 0.042f, 8), c(0xFF4F83E8), Layer.INSIDE, zBias = 0.05f)
+            add(PartId.HEART, listOf(Shapes.heart(V3(0.085f, 0.145f, 0.13f), 0.44f, 0.3f)), c(0xFFEF3E55), setOf(inside), emptySet(), V3(0.08f, 0.14f, 0.30f), zBias = 0.05f, gloss = 0.5f)
+            add(PartId.HEART, Meshes.tube(listOf(V3(0.0f, 0.28f, 0.08f), V3(0.0f, 0.44f, 0.08f), V3(-0.08f, 0.52f, 0.06f), V3(-0.17f, 0.45f, 0.04f)), 0.05f, 8), c(0xFFD92B3F), Layer.INSIDE, zBias = 0.05f, gloss = 0.4f)
+            add(PartId.HEART, Meshes.tube(listOf(V3(-0.1f, 0.26f, 0.08f), V3(-0.12f, 0.5f, 0.07f), V3(-0.1f, 0.64f, 0.05f)), 0.042f, 8), c(0xFF4F83E8), Layer.INSIDE, zBias = 0.05f, gloss = 0.4f)
 
-            val sc = V3(0.2f, -0.1f, 0.12f)
-            add(PartId.STOMACH, listOf(Meshes.ellipsoid(sc, 0.2f, 0.14f, 0.13f, 16, 10, Frame.tiltedZ(sc, 1.1f)), Meshes.tube(listOf(V3(0.04f, 0.4f, 0f), V3(0.07f, 0.15f, 0.04f), V3(0.12f, 0.0f, 0.1f)), 0.04f, 8)), c(0xFFFFA05E), setOf(inside), emptySet(), V3(0.2f, -0.1f, 0.26f), zBias = 0.02f)
+            add(PartId.STOMACH, listOf(Shapes.stomach()), c(0xFFFFA05E), setOf(inside), emptySet(), V3(0.2f, -0.1f, 0.27f), zBias = 0.02f, gloss = 0.4f)
+            add(PartId.STOMACH, Meshes.tube(listOf(V3(0.0f, 0.45f, -0.01f), V3(0.04f, 0.22f, 0.04f), V3(0.13f, 0.06f, 0.1f), V3(0.2f, 0.0f, 0.12f)), 0.032f, 8), c(0xFFFFC08E), Layer.INSIDE, zBias = 0.02f, gloss = 0.3f)
 
             val small = ArrayList<V3>()
-            val rows = listOf(-0.30f, -0.42f, -0.54f)
-            rows.forEachIndexed { k, y ->
-                for (i in 0..8) {
-                    val f = i / 8f
-                    val x = if (k % 2 == 0) -0.3f + 0.6f * f else 0.3f - 0.6f * f
-                    small += V3(x, y + 0.035f * sin(i * PI.toFloat()), 0.1f + 0.03f * cos(i * 2f))
+            val rows = 5
+            for (k in 0 until rows) {
+                val y = -0.27f - 0.072f * k
+                for (i in 0..11) {
+                    val f = i / 11f
+                    val x = if (k % 2 == 0) -0.27f + 0.54f * f else 0.27f - 0.54f * f
+                    small += V3(x, y + 0.03f * sin(f * 3f * PI.toFloat() + k), 0.1f + 0.035f * cos(f * 5f + k))
                 }
             }
-            add(PartId.INTESTINES, Meshes.tube(small, 0.06f, 7), c(0xFFFFB6A3), Layer.INSIDE, V3(0f, -0.42f, 0.2f), zBias = 0.02f)
+            add(PartId.INTESTINES, Meshes.tube(small, 0.04f, 8), c(0xFFFFB6A3), Layer.INSIDE, V3(0f, -0.42f, 0.2f), zBias = 0.02f, gloss = 0.4f)
             val large = listOf(
-                V3(-0.36f, -0.64f, 0.08f), V3(-0.42f, -0.45f, 0.08f), V3(-0.42f, -0.25f, 0.08f), V3(-0.3f, -0.17f, 0.08f),
-                V3(0f, -0.15f, 0.08f), V3(0.3f, -0.17f, 0.08f), V3(0.42f, -0.25f, 0.08f), V3(0.42f, -0.45f, 0.08f), V3(0.36f, -0.64f, 0.08f),
+                V3(-0.36f, -0.66f, 0.08f), V3(-0.43f, -0.48f, 0.08f), V3(-0.43f, -0.27f, 0.08f), V3(-0.33f, -0.16f, 0.08f),
+                V3(-0.15f, -0.13f, 0.09f), V3(0.15f, -0.13f, 0.09f), V3(0.33f, -0.16f, 0.08f), V3(0.43f, -0.27f, 0.08f), V3(0.43f, -0.48f, 0.08f), V3(0.36f, -0.66f, 0.08f),
             )
-            add(PartId.INTESTINES, Meshes.tube(large, 0.075f, 8), c(0xFFE0896B), Layer.INSIDE, zBias = 0.01f)
+            add(PartId.INTESTINES, Shapes.segmentedTube(large, 0.07f, 15), c(0xFFE0896B), Layer.INSIDE, zBias = 0.01f, gloss = 0.3f)
 
             // brain, brain stem and nerves
-            val brain = ArrayList<Mesh>()
-            val bc = V3(0f, 1.64f, 0f)
-            brain += Meshes.ellipsoid(bc, 0.44f, 0.33f, 0.42f, 18, 12)
-            val bumps = 30
-            for (i in 0 until bumps) {
-                val th = i * 2.39996f
-                val ph = acosApprox(1f - 2f * ((i + 0.5f) / bumps))
-                val p = V3(bc.x + 0.41f * sin(ph) * cos(th), bc.y + 0.3f * cos(ph), bc.z + 0.39f * sin(ph) * sin(th))
-                brain += Meshes.sphere(p, 0.085f, 8, 5)
-            }
-            add(PartId.BRAIN, brain, c(0xFFFF9DBB), setOf(inside), emptySet(), V3(0f, 1.74f, 0.34f), zBias = 0.02f)
-            add(PartId.BRAIN, listOf(Meshes.ellipsoid(V3(0f, 1.38f, -0.25f), 0.2f, 0.12f, 0.14f, 10, 7), Meshes.capsule(V3(0f, 1.4f, -0.1f), V3(0f, 1.2f, -0.2f), 0.06f)), c(0xFFF57FA6), Layer.INSIDE)
+            val (brain, stem) = Shapes.brain(V3(0f, 1.64f, 0f))
+            add(PartId.BRAIN, listOf(brain), c(0xFFFF9DBB), setOf(inside), emptySet(), V3(0f, 1.76f, 0.34f), zBias = 0.02f, gloss = 0.4f)
+            add(PartId.BRAIN, listOf(stem), c(0xFFF57FA6), Layer.INSIDE, gloss = 0.3f)
             val nerveColor = c(0xFFFFD54F)
-            add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, 1.2f, -0.2f), V3(0f, 0.7f, -0.2f), V3(0f, 0.0f, -0.19f), V3(0f, -0.55f, -0.18f)), 0.035f, 6), nerveColor, Layer.INSIDE)
+            add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, 1.24f, -0.2f), V3(0f, 0.7f, -0.2f), V3(0f, 0.0f, -0.19f), V3(0f, -0.55f, -0.18f)), 0.04f, 7), nerveColor, Layer.INSIDE, gloss = 0.4f)
             for (s in listOf(-1f, 1f)) {
-                add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, 0.5f, -0.19f), V3(s * 0.3f, 0.52f, -0.1f), V3(s * 0.62f, 0.45f, -0.02f), V3(s * 0.82f, -0.06f, 0f), V3(s * 0.94f, -0.58f, 0.06f), V3(s * 0.97f, -0.7f, 0.08f)), 0.022f, 5), nerveColor, Layer.INSIDE)
-                add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, -0.5f, -0.18f), V3(s * 0.26f, -0.62f, -0.05f), V3(s * 0.30f, -1.25f, 0f), V3(s * 0.31f, -1.8f, 0.02f)), 0.025f, 5), nerveColor, Layer.INSIDE)
+                add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, 0.5f, -0.19f), V3(s * 0.3f, 0.52f, -0.1f), V3(s * 0.62f, 0.45f, -0.02f), V3(s * 0.82f, -0.06f, 0f), V3(s * 0.94f, -0.58f, 0.06f), V3(s * 0.97f, -0.7f, 0.08f)), 0.024f, 6), nerveColor, Layer.INSIDE, gloss = 0.4f)
+                add(PartId.BRAIN, Meshes.tube(listOf(V3(0f, -0.5f, -0.18f), V3(s * 0.26f, -0.62f, -0.05f), V3(s * 0.30f, -1.25f, 0f), V3(s * 0.31f, -1.8f, 0.02f)), 0.027f, 6), nerveColor, Layer.INSIDE, gloss = 0.4f)
             }
         }
-
-        private fun acosApprox(x: Float) = kotlin.math.acos(x.coerceIn(-1f, 1f))
 
         // ---------------------------------------------------------------- bones
         fun bones() {
             val bone = c(0xFFF6EDD6)
             val dark = c(0xFF3B3B4F)
             val b = Layer.BONES
-            add(PartId.SKULL, listOf(Meshes.ellipsoid(V3(0f, 1.5f, -0.02f), 0.5f, 0.52f, 0.48f, 18, 12), Meshes.ellipsoid(V3(0f, 1.05f, 0.2f), 0.27f, 0.13f, 0.22f, 12, 8)), bone, setOf(b), emptySet(), V3(0f, 1.8f, 0.32f))
-            add(PartId.SKULL, listOf(Meshes.ellipsoid(V3(-0.2f, 1.5f, 0.38f), 0.12f, 0.13f, 0.1f, 10, 7), Meshes.ellipsoid(V3(0.2f, 1.5f, 0.38f), 0.12f, 0.13f, 0.1f, 10, 7), Meshes.ellipsoid(V3(0f, 1.3f, 0.45f), 0.045f, 0.065f, 0.04f, 8, 5)), dark, setOf(b), zBias = 0.06f)
-            add(PartId.SKULL, Meshes.ellipsoid(V3(0f, 1.13f, 0.36f), 0.2f, 0.04f, 0.06f, 10, 5), c(0xFFFFFFFF), b, zBias = 0.05f)
+            add(PartId.SKULL, listOf(Meshes.ellipsoid(V3(0f, 1.53f, -0.02f), 0.53f, 0.54f, 0.5f, 20, 14), Meshes.ellipsoid(V3(0f, 1.22f, 0.19f), 0.32f, 0.19f, 0.26f, 16, 10), Meshes.ellipsoid(V3(0f, 1.03f, 0.18f), 0.27f, 0.11f, 0.22f, 14, 8)), bone, setOf(b), emptySet(), V3(0f, 1.82f, 0.32f), gloss = 0.3f)
+            add(PartId.SKULL, listOf(Meshes.ellipsoid(V3(-0.2f, 1.5f, 0.38f), 0.13f, 0.14f, 0.1f, 14, 9), Meshes.ellipsoid(V3(0.2f, 1.5f, 0.38f), 0.13f, 0.14f, 0.1f, 14, 9), Meshes.ellipsoid(V3(0f, 1.3f, 0.45f), 0.05f, 0.07f, 0.04f, 10, 6)), dark, setOf(b), zBias = 0.06f, gloss = 0.05f)
+            val teeth = ArrayList<Mesh>()
+            for (i in -3..3) {
+                val x = i * 0.062f
+                val z = 0.43f - 0.012f * i * i
+                teeth += Meshes.ellipsoid(V3(x, 1.135f, z), 0.03f, 0.042f, 0.024f, 8, 6)
+                teeth += Meshes.ellipsoid(V3(x, 1.085f, z - 0.01f), 0.028f, 0.036f, 0.022f, 8, 6)
+            }
+            add(PartId.SKULL, teeth, c(0xFFFFFFFF), setOf(b), zBias = 0.05f, gloss = 0.4f)
 
             val vert = ArrayList<Mesh>()
             val disc = ArrayList<Mesh>()
@@ -212,59 +208,61 @@ object BodyModel {
                 val y = 0.95f - 0.085f * i
                 val z = -0.17f - 0.05f * sin(i / (n - 1f) * 2f * PI.toFloat())
                 val grow = 0.07f + 0.05f * (i / (n - 1f))
-                vert += Meshes.ellipsoid(V3(0f, y, z), grow + 0.03f, 0.03f, grow, 10, 5)
-                disc += Meshes.ellipsoid(V3(0f, y - 0.0425f, z), grow, 0.016f, grow - 0.01f, 8, 4)
+                vert += Meshes.ellipsoid(V3(0f, y, z), grow + 0.03f, 0.033f, grow, 12, 6)
+                vert += Meshes.ellipsoid(V3(0f, y - 0.01f, z - grow - 0.02f), 0.028f, 0.03f, 0.04f, 8, 5)
+                disc += Meshes.ellipsoid(V3(0f, y - 0.0425f, z), grow, 0.016f, grow - 0.01f, 10, 4)
             }
             val lumbarY = 0.95f - 0.085f * 12
-            add(PartId.SPINE, vert, bone, setOf(b), emptySet(), V3(0f, lumbarY, -0.17f - 0.05f * sin(12f / (n - 1f) * 2f * PI.toFloat()) + 0.1f))
+            add(PartId.SPINE, vert, bone, setOf(b), emptySet(), V3(0f, lumbarY, -0.17f - 0.05f * sin(12f / (n - 1f) * 2f * PI.toFloat()) + 0.1f), gloss = 0.3f)
             add(PartId.SPINE, disc, c(0xFFE7B86B), b)
-            val pelvis = listOf(-1f, 1f).map { s ->
-                val ctr = V3(s * 0.2f, -0.52f, -0.02f)
-                Meshes.ellipsoid(ctr, 0.22f, 0.17f, 0.18f, 12, 8, Frame.tiltedZ(ctr, s * -0.3f))
+            val pelvis = ArrayList<Mesh>()
+            for (s in listOf(-1f, 1f)) {
+                val ctr = V3(s * 0.2f, -0.5f, -0.02f)
+                pelvis += Meshes.ellipsoid(ctr, 0.22f, 0.16f, 0.15f, 16, 10, Frame.tiltedZ(ctr, s * -0.35f))
             }
-            add(PartId.SPINE, pelvis, c(0xFFEBDDB8), b)
+            pelvis += Meshes.ellipsoid(V3(0f, -0.66f, -0.14f), 0.1f, 0.1f, 0.05f, 10, 8)
+            add(PartId.SPINE, pelvis, c(0xFFEBDDB8), b, gloss = 0.3f)
 
             val ribs = ArrayList<Mesh>()
             for (k in 0 until 6) {
-                val y0 = 0.56f - 0.1f * k
+                val y0 = 0.58f - 0.1f * k
                 val rx = 0.27f + 0.025f * minOf(k, 4)
                 for (s in listOf(-1f, 1f)) {
-                    val pts = (0..12).map { j ->
-                        val a = PI.toFloat() * j / 12f
+                    val pts = (0..14).map { j ->
+                        val a = PI.toFloat() * j / 14f
                         V3(s * (0.05f + (rx - 0.05f) * sin(a)), y0 - 0.08f * (a / PI.toFloat()), -0.18f + 0.4f * (1f - cos(a)) / 2f)
                     }
-                    ribs += Meshes.tube(pts, 0.03f, 6)
+                    ribs += Meshes.tube(pts, 0.032f, 6)
                 }
             }
-            ribs += Meshes.ellipsoid(V3(0f, 0.32f, 0.23f), 0.05f, 0.3f, 0.025f, 8, 8)
-            add(PartId.RIBS, ribs, bone, setOf(b), emptySet(), V3(0f, 0.32f, 0.255f))
+            ribs += Meshes.ellipsoid(V3(0f, 0.32f, 0.23f), 0.05f, 0.3f, 0.028f, 10, 10)
+            add(PartId.RIBS, ribs, bone, setOf(b), emptySet(), V3(0f, 0.32f, 0.255f), gloss = 0.3f)
 
             for (s in listOf(-1f, 1f)) {
                 val sh = V3(s * 0.6f, 0.44f, 0f)
                 val el = V3(s * 0.82f, -0.06f, 0f)
-                val arm = listOf(
-                    Meshes.capsule(sh, el, 0.05f),
-                    Meshes.sphere(sh, 0.085f),
-                    Meshes.sphere(el, 0.075f),
-                    Meshes.capsule(V3(s * 0.83f, -0.08f, 0.03f), V3(s * 0.93f, -0.56f, 0.09f), 0.036f),
-                    Meshes.capsule(V3(s * 0.79f, -0.08f, -0.02f), V3(s * 0.9f, -0.56f, 0.03f), 0.03f),
-                    Meshes.ellipsoid(V3(s * 0.96f, -0.7f, 0.08f), 0.09f, 0.1f, 0.04f, 10, 6),
-                    Meshes.capsule(V3(0f, 0.62f, 0.18f), V3(s * 0.55f, 0.58f, 0.06f), 0.03f),
-                ) + (0..2).map { f -> Meshes.capsule(V3(s * (0.9f + 0.05f * f), -0.76f, 0.08f), V3(s * (0.88f + 0.065f * f), -0.92f, 0.08f), 0.02f) }
-                add(PartId.ARM_BONES, arm, bone, setOf(b), emptySet(), if (s > 0) V3(s * 0.82f, -0.3f, 0.12f) else null)
+                val arm = ArrayList<Mesh>()
+                arm += Meshes.sphere(sh, 0.09f, 12, 8)
+                arm += Shapes.bone(sh, el, 0.045f)
+                arm += Shapes.bone(V3(s * 0.83f, -0.08f, 0.03f), V3(s * 0.93f, -0.56f, 0.09f), 0.032f)
+                arm += Shapes.bone(V3(s * 0.79f, -0.08f, -0.02f), V3(s * 0.9f, -0.56f, 0.03f), 0.028f)
+                arm += Meshes.ellipsoid(V3(s * 0.955f, -0.68f, 0.08f), 0.085f, 0.1f, 0.04f, 10, 6)
+                arm += Meshes.capsule(V3(0f, 0.62f, 0.18f), V3(s * 0.55f, 0.58f, 0.06f), 0.03f)
+                for (f in 0..3) arm += Meshes.capsule(V3(s * (0.9f + 0.045f * f), -0.75f, 0.08f), V3(s * (0.88f + 0.06f * f), -0.93f, 0.08f), 0.02f)
+                arm += Meshes.capsule(V3(s * 0.88f, -0.7f, 0.09f), V3(s * 0.82f, -0.84f, 0.15f), 0.022f)
+                add(PartId.ARM_BONES, arm, bone, setOf(b), emptySet(), if (s > 0) V3(s * 0.82f, -0.3f, 0.12f) else null, gloss = 0.3f)
 
                 val hip = V3(s * 0.26f, -0.62f, 0f)
                 val knee = V3(s * 0.30f, -1.25f, 0.02f)
-                val leg = listOf(
-                    Meshes.capsule(hip, knee, 0.065f),
-                    Meshes.sphere(V3(s * 0.2f, -0.56f, 0f), 0.1f),
-                    Meshes.sphere(knee, 0.1f),
-                    Meshes.sphere(V3(s * 0.3f, -1.25f, 0.12f), 0.06f),
-                    Meshes.capsule(V3(s * 0.3f, -1.27f, 0.02f), V3(s * 0.31f, -1.83f, 0f), 0.05f),
-                    Meshes.capsule(V3(s * 0.36f, -1.3f, 0f), V3(s * 0.35f, -1.83f, 0f), 0.025f),
-                    Meshes.ellipsoid(V3(s * 0.31f, -1.93f, 0.12f), 0.09f, 0.05f, 0.2f, 10, 6),
-                )
-                add(PartId.LEG_BONES, leg, bone, setOf(b), emptySet(), if (s > 0) V3(s * 0.31f, -1.55f, 0.1f) else null)
+                val leg = ArrayList<Mesh>()
+                leg += Shapes.bone(hip, knee, 0.062f)
+                leg += Meshes.sphere(V3(s * 0.2f, -0.56f, 0f), 0.105f, 12, 8)
+                leg += Meshes.sphere(V3(s * 0.3f, -1.25f, 0.13f), 0.065f, 10, 7)
+                leg += Shapes.bone(V3(s * 0.3f, -1.29f, 0.02f), V3(s * 0.31f, -1.83f, 0f), 0.048f)
+                leg += Shapes.bone(V3(s * 0.37f, -1.32f, 0f), V3(s * 0.36f, -1.83f, 0f), 0.026f)
+                leg += Meshes.ellipsoid(V3(s * 0.31f, -1.93f, 0.1f), 0.09f, 0.05f, 0.17f, 10, 6)
+                for (t in 0..4) leg += Meshes.sphere(V3(s * (0.255f + 0.04f * t), -1.95f, 0.27f - 0.01f * kotlin.math.abs(t - 2)), 0.026f, 8, 5)
+                add(PartId.LEG_BONES, leg, bone, setOf(b), emptySet(), if (s > 0) V3(s * 0.31f, -1.55f, 0.1f) else null, gloss = 0.3f)
             }
         }
 
@@ -273,34 +271,48 @@ object BodyModel {
             val m = Layer.MUSCLES
             val red = c(0xFFE8505B)
             val light = c(0xFFF4838C)
+            val deep = c(0xFFC23B4B)
+            val tendon = c(0xFFFFE3BF)
+            add(PartId.CORE_MUSCLES, listOf(Meshes.ellipsoid(V3(0f, 0.08f, -0.02f), 0.47f, 0.7f, 0.25f, 20, 14), Meshes.ellipsoid(V3(0f, -0.42f, 0f), 0.42f, 0.28f, 0.22f, 16, 10)), deep, m, gloss = 0.2f)
             for (s in listOf(-1f, 1f)) {
                 val sh = V3(s * 0.62f, 0.46f, 0f)
                 val el = V3(s * 0.82f, -0.06f, 0f)
                 val wr = V3(s * 0.94f, -0.58f, 0.06f)
-                val mid = sh.lerp(el, 0.5f)
+                val up = (el - sh).normalized()
+                val low = (wr - el).normalized()
+                add(PartId.ARM_MUSCLES, listOf(Meshes.capsule(sh, el, 0.075f, 0.065f), Meshes.capsule(el, wr, 0.065f, 0.05f)), deep, m, gloss = 0.2f)
                 val arm = listOf(
-                    Meshes.sphere(V3(s * 0.68f, 0.42f, 0f), 0.17f, 12, 8),
-                    Meshes.ellipsoidAlong(mid + V3(0f, 0f, 0.06f), el - sh, 0.27f, 0.1f, 0.1f),
-                    Meshes.ellipsoidAlong(mid + V3(0f, 0f, -0.07f), el - sh, 0.25f, 0.085f, 0.085f),
-                    Meshes.ellipsoidAlong(el.lerp(wr, 0.35f), wr - el, 0.27f, 0.09f, 0.085f),
+                    Meshes.ellipsoid(V3(s * 0.68f, 0.41f, 0f), 0.18f, 0.2f, 0.17f, 16, 10, Frame.tiltedZ(V3(s * 0.68f, 0.41f, 0f), s * -0.35f)),
+                    Shapes.spindle(sh + up * 0.08f + V3(0f, 0f, 0.07f), el - up * 0.08f + V3(0f, 0f, 0.05f), 0.115f, 0.1f),
+                    Shapes.spindle(sh + up * 0.08f + V3(0f, 0f, -0.075f), el - up * 0.06f + V3(0f, 0f, -0.06f), 0.1f, 0.095f),
+                    Shapes.spindle(el + low * 0.03f + V3(0f, 0f, 0.03f), wr - low * 0.08f, 0.1f, 0.085f, 0.3f),
                 )
-                add(PartId.ARM_MUSCLES, arm, red, setOf(m), emptySet(), if (s > 0) V3(s * 0.75f, 0.12f, 0.17f) else null)
+                add(PartId.ARM_MUSCLES, arm, red, setOf(m), emptySet(), if (s > 0) V3(s * 0.75f, 0.12f, 0.17f) else null, gloss = 0.35f)
+                add(PartId.ARM_MUSCLES, listOf(Shapes.tendon(el - up * 0.1f + V3(0f, 0f, 0.05f), el + V3(0f, 0f, 0.04f)), Shapes.tendon(wr - low * 0.1f, wr + low * 0.03f)), tendon, m, gloss = 0.2f)
 
                 val hip = V3(s * 0.26f, -0.62f, 0f)
                 val knee = V3(s * 0.30f, -1.25f, 0.02f)
                 val ank = V3(s * 0.31f, -1.85f, 0f)
+                val ud = (knee - hip).normalized()
+                val ld = (ank - knee).normalized()
+                add(PartId.LEG_MUSCLES, listOf(Meshes.capsule(hip, knee, 0.11f, 0.085f), Meshes.capsule(knee, ank, 0.085f, 0.06f)), deep, m, gloss = 0.2f)
                 val leg = listOf(
-                    Meshes.ellipsoidAlong(hip.lerp(knee, 0.5f) + V3(0f, 0f, 0.03f), knee - hip, 0.36f, 0.18f, 0.17f),
-                    Meshes.ellipsoidAlong(knee.lerp(ank, 0.32f) + V3(0f, 0f, -0.03f), ank - knee, 0.3f, 0.13f, 0.12f),
+                    Shapes.spindle(hip + ud * 0.02f + V3(0f, 0f, 0.07f), knee - ud * 0.08f + V3(0f, 0f, 0.06f), 0.19f, 0.15f),
+                    Shapes.spindle(hip + ud * 0.04f + V3(0f, 0f, -0.08f), knee - ud * 0.08f + V3(0f, 0f, -0.07f), 0.16f, 0.12f),
+                    Shapes.spindle(knee + ld * 0.03f + V3(0f, 0f, -0.05f), ank - ld * 0.3f + V3(0f, 0f, -0.04f), 0.13f, 0.11f, 0.3f),
+                    Shapes.spindle(knee + ld * 0.08f + V3(0f, 0f, 0.05f), ank - ld * 0.25f + V3(0f, 0f, 0.04f), 0.085f, 0.07f, 0.35f),
                 )
-                add(PartId.LEG_MUSCLES, leg, red, setOf(m), emptySet(), if (s > 0) V3(s * 0.3f, -0.95f, 0.2f) else null)
+                add(PartId.LEG_MUSCLES, leg, red, setOf(m), emptySet(), if (s > 0) V3(s * 0.3f, -0.95f, 0.22f) else null, gloss = 0.35f)
+                add(PartId.LEG_MUSCLES, listOf(Shapes.tendon(knee - ud * 0.1f + V3(0f, 0f, 0.07f), knee + V3(0f, 0f, 0.1f), 0.03f), Shapes.tendon(ank - ld * 0.32f + V3(0f, 0f, -0.04f), ank + V3(0f, -0.02f, -0.03f), 0.03f)), tendon, m, gloss = 0.2f)
 
-                val tilt = Frame.tiltedZ(V3(s * 0.22f, 0.38f, 0.24f), s * -0.35f)
-                add(PartId.CORE_MUSCLES, listOf(Meshes.ellipsoid(V3(s * 0.22f, 0.38f, 0.24f), 0.22f, 0.13f, 0.07f, 12, 8, tilt)), red, setOf(m), emptySet(), if (s > 0) V3(0.22f, 0.4f, 0.34f) else null)
-                val abs = (0..2).map { r -> Meshes.ellipsoid(V3(s * 0.1f, 0.12f - 0.15f * r, 0.3f), 0.095f, 0.068f, 0.05f, 10, 6) }
-                add(PartId.CORE_MUSCLES, abs, light, setOf(m), emptySet(), if (s > 0) V3(0.1f, -0.03f, 0.37f) else null)
-                add(PartId.CORE_MUSCLES, Meshes.ellipsoid(V3(s * 0.41f, -0.08f, 0.1f), 0.1f, 0.3f, 0.2f, 10, 8), red, Layer.MUSCLES)
+                val pecC = V3(s * 0.22f, 0.4f, 0.2f)
+                add(PartId.CORE_MUSCLES, listOf(Meshes.ellipsoid(pecC, 0.25f, 0.15f, 0.11f, 16, 10, Frame.tiltedZ(pecC, s * -0.3f))), red, setOf(m), emptySet(), if (s > 0) V3(0.22f, 0.4f, 0.35f) else null, gloss = 0.35f)
+                val abs = (0..3).map { r -> Meshes.ellipsoid(V3(s * 0.085f, 0.2f - 0.15f * r, 0.26f), 0.085f, 0.068f, 0.06f, 12, 8) }
+                add(PartId.CORE_MUSCLES, abs, light, setOf(m), emptySet(), if (s > 0) V3(0.08f, -0.03f, 0.38f) else null, gloss = 0.35f)
+                val side = V3(s * 0.4f, -0.02f, 0.06f)
+                add(PartId.CORE_MUSCLES, listOf(Meshes.ellipsoid(side, 0.11f, 0.32f, 0.2f, 12, 10, Frame.tiltedZ(side, s * 0.12f)), Meshes.ellipsoid(V3(s * 0.3f, 0.4f, -0.3f), 0.2f, 0.28f, 0.07f, 12, 10), Meshes.ellipsoid(V3(s * 0.2f, -0.6f, -0.2f), 0.2f, 0.18f, 0.17f, 12, 10), Meshes.ellipsoid(V3(s * 0.2f, -0.52f, 0.1f), 0.2f, 0.15f, 0.12f, 12, 10)), red, Layer.MUSCLES, gloss = 0.35f)
             }
+            add(PartId.CORE_MUSCLES, Meshes.ellipsoid(V3(0f, 0.5f, -0.3f), 0.32f, 0.3f, 0.07f, 12, 10), light, Layer.MUSCLES, gloss = 0.35f)
         }
     }
 }
