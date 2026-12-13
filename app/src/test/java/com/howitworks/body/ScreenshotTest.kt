@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.swipe
 import com.howitworks.body.engine.BodyModel
+import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.PartId
@@ -20,6 +21,8 @@ import com.howitworks.body.engine.SceneRenderer
 import com.howitworks.body.ui.Settings
 import com.howitworks.body.ui.ViewerCamera
 import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,6 +41,9 @@ import java.io.File
 class ScreenshotTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    @Before fun fineBodyPictures() { RenderConfig.synchronousFull = true }
+    @After fun backToQuick() { RenderConfig.synchronousFull = false }
 
     private val parts by lazy { BodyModel.build() }
 
