@@ -27,9 +27,9 @@ Put binary glTF files in `app/src/main/assets/models/`. A file that is present r
 
 | File | Replaces | Mesh (node) names |
 | --- | --- | --- |
-| `child.glb` | home body | Any name. Names containing `eye`, `ear`, `nose` or `mouth` stay tappable. The rest is skin or clothing. |
-| `arm.glb` | arm inside | Contains `muscle`, `bone`, `artery`/`vein`/`blood` or `nerve` |
-| `eye.glb` | eye inside | `eye`/`lens`/`retina`/`cornea` for Seeing, `nerve`/`brain` for Nerves |
-| `heart.glb` | heart inside | `heart` for Pump, `lung` for Lungs |
+| `child.glb` | home body | Any name. Names containing `eye`, `ear`, `nose` or `mouth`/`lip` stay tappable; a name containing `skin` is the skin. The rest is skin or clothing. |
+| `arm.glb` | arm inside | Contains `muscle`, `bone`/`skeleton`, `blood`/`vessel`/`artery`/`vein` or `nerve`/`brain` |
+| `eye.glb` | eye inside | `see`/`eye`/`lens`/`retina` for Seeing, `nerve`/`brain` for Nerves |
+| `heart.glb` | heart inside | `pump`/`heart` for Pump, `lung`/`trachea` for Lungs |
 
 Names are matched case-insensitively. A mesh with no match is shown but is not tappable. The model is scaled and centred automatically (`Glb.fit`). Colours come from the material `baseColorFactor`. Textures are not used, so the shading stays flat and cartoony. `ModelAssetsTest` shows a minimal GLB and the matching rules. See `engine/ModelAssets.kt` and `InsideModels.systemFor`.
