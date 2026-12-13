@@ -12,9 +12,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.click
 import com.howitworks.body.engine.BodyModel
+import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.speech.SoundFx
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +33,9 @@ import java.io.File
 class KidUiTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    @Before fun fineBodyPictures() { RenderConfig.synchronousFull = true }
+    @After fun backToQuick() { RenderConfig.synchronousFull = false }
 
     private fun string(id: Int, vararg args: Any) = rule.activity.getString(id, *args)
 

@@ -1,6 +1,7 @@
 package com.howitworks.body.engine
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -35,108 +36,105 @@ object BodyModel {
             anchor: V3? = null,
             isSkin: Boolean = false,
             zBias: Float = 0f,
+            gloss: Float = 0.25f,
         ) {
-            parts += Part3D(id, Mesh.merge(meshes), color, solidIn, ghostIn, anchor, isSkin, zBias)
+            parts += Part3D(id, Mesh.merge(meshes), color, solidIn, ghostIn, anchor, isSkin, zBias, gloss)
         }
 
-        fun add(id: PartId?, mesh: Mesh, color: Int, layer: Layer, anchor: V3? = null, zBias: Float = 0f) =
-            add(id, listOf(mesh), color, setOf(layer), emptySet(), anchor, false, zBias)
+        fun add(id: PartId?, mesh: Mesh, color: Int, layer: Layer, anchor: V3? = null, zBias: Float = 0f, gloss: Float = 0.25f) =
+            add(id, listOf(mesh), color, setOf(layer), emptySet(), anchor, false, zBias, gloss)
 
         fun add(id: PartId?, meshes: List<Mesh>, color: Int, layer: Layer) =
             add(id, meshes, color, setOf(layer), emptySet(), null, false, 0f)
 
         // ---------------------------------------------------------------- skin & clothes
+        private fun headZ(x: Float, y: Float): Float {
+            val t = 1f - (x / 0.64f) * (x / 0.64f) - ((y - 1.46f) / 0.68f) * ((y - 1.46f) / 0.68f)
+            return 0.02f + 0.61f * sqrt(maxOf(t, 0f))
+        }
+
         fun skinAndClothes() {
             val skin = PartId.SKIN
-            val head = Meshes.ellipsoid(V3(0f, 1.45f, 0f), 0.62f, 0.66f, 0.58f, 22, 14)
-            val neck = Meshes.capsule(V3(0f, 0.92f, 0f), V3(0f, 0.6f, 0f), 0.17f, 0.17f)
-            val torso = torso(-0.74f, 0.76f, 0f)
-            add(skin, listOf(head, neck), c(0xFFFFCBA4), BODY, ALL_GHOST, null, isSkin = true)
-            add(skin, listOf(torso), c(0xFFFFCBA4), emptySet(), ALL_GHOST, null, isSkin = true)
+            val skinTone = c(0xFFFFCBA4)
+            val grid = SdfBody.Grid(0.05f)
 
-            for (s in listOf(-1f, 1f)) {
-                val sh = V3(s * 0.62f, 0.46f, 0f)
-                val el = V3(s * 0.82f, -0.06f, 0f)
-                val wr = V3(s * 0.94f, -0.58f, 0.06f)
-                val arm = listOf(
-                    Meshes.capsule(sh, el, 0.16f, 0.14f),
-                    Meshes.capsule(el, wr, 0.13f, 0.11f),
-                    Meshes.ellipsoid(V3(s * 0.97f, -0.74f, 0.08f), 0.12f, 0.15f, 0.08f, 12, 8),
-                )
-                add(skin, arm, c(0xFFFFCBA4), BODY, ALL_GHOST, if (s > 0) V3(s * 0.97f, -0.74f, 0.2f) else null, isSkin = true)
+            add(skin, listOf(SdfBody.clip(SdfBody.surface(grid, 0f)) { _, _, _ -> 1f }), skinTone, setOf(Layer.BODY), emptySet(), null, isSkin = true, gloss = 0.05f)
+            add(null, listOf(SdfBody.clip(SdfBody.surface(grid, 0f, 2)) { _, _, _ -> 1f }), skinTone, emptySet(), ALL_GHOST, null, isSkin = true)
 
-                val hip = V3(s * 0.26f, -0.62f, 0f)
-                val knee = V3(s * 0.30f, -1.25f, 0.02f)
-                val ank = V3(s * 0.31f, -1.85f, 0f)
-                val leg = listOf(
-                    Meshes.capsule(hip, knee, 0.2f, 0.17f),
-                    Meshes.capsule(knee, ank, 0.16f, 0.12f),
-                )
-                add(skin, leg, c(0xFFFFCBA4), BODY, ALL_GHOST, null, isSkin = true)
-                add(skin, Meshes.ellipsoid(V3(s * 0.31f, -1.95f, 0.14f), 0.15f, 0.1f, 0.28f, 12, 8), c(0xFFE5484D), Layer.BODY)
-                // sleeves & shorts legs
-                add(skin, Meshes.openTube(sh + (sh - el) * 0.05f, sh.lerp(el, 0.6f), 0.2f, 0.185f), c(0xFFFF7A3D), Layer.BODY, zBias = 0.04f)
-                add(skin, Meshes.openTube(hip, hip.lerp(knee, 0.5f), 0.235f, 0.225f), c(0xFF3F7BFF), Layer.BODY, zBias = 0.04f)
+            // shorts: a slab of the body pushed out a little
+            val shorts = SdfBody.clip(SdfBody.surface(grid, 0.034f)) { x, y, _ -> minOf(y + 1.0f, -0.22f - y, 0.62f - abs(x)) }
+            add(skin, listOf(shorts), c(0xFF3F7BFF), setOf(Layer.BODY), emptySet(), null, gloss = 0.05f)
+
+            // shirt: torso plus short sleeves, with a round neck
+            val shirt = SdfBody.clip(SdfBody.surface(grid, 0.055f)) { x, y, z ->
+                val ax = abs(x)
+                val closerToTrunk = SdfBody.arms(x, y, z) - SdfBody.trunk(x, y, z)
+                val torso = minOf(y + 0.30f, 0.80f - y, closerToTrunk * 2f)
+                val wx = ax - 0.62f; val wy = y - 0.46f
+                val t = wx * 0.359f + wy * -0.933f
+                val radial = sqrt(maxOf(wx * wx + wy * wy + z * z - t * t, 0f))
+                val sleeve = minOf(0.27f - t, t + 0.34f, 0.30f - radial)
+                val neck = if (y > 0.4f) sqrt(x * x + z * z) - 0.30f else 1f
+                minOf(maxOf(torso, sleeve), neck, 0.80f - y)
             }
-            add(skin, torso(-0.30f, 0.74f, 0.035f), c(0xFFFF7A3D), Layer.BODY, V3(0f, 0.25f, 0.42f), zBias = 0.03f)
-            add(skin, torso(-0.78f, -0.2f, 0.05f), c(0xFF3F7BFF), Layer.BODY, zBias = 0.05f)
-            add(skin, Meshes.ellipsoid(V3(0f, 1.62f, -0.1f), 0.66f, 0.62f, 0.6f, 20, 12), c(0xFF5A3825), Layer.BODY, zBias = 0.02f)
-        }
+            add(skin, listOf(shirt), c(0xFFFF7A3D), setOf(Layer.BODY), emptySet(), V3(0f, 0.25f, 0.46f), gloss = 0.05f)
 
-        private val torsoTable = listOf(
-            floatArrayOf(-0.80f, 0.12f, 0.10f), floatArrayOf(-0.70f, 0.28f, 0.22f), floatArrayOf(-0.60f, 0.42f, 0.30f),
-            floatArrayOf(-0.35f, 0.50f, 0.34f), floatArrayOf(-0.05f, 0.50f, 0.36f), floatArrayOf(0.25f, 0.50f, 0.33f),
-            floatArrayOf(0.50f, 0.52f, 0.28f), floatArrayOf(0.64f, 0.44f, 0.22f), floatArrayOf(0.72f, 0.22f, 0.15f),
-            floatArrayOf(0.78f, 0.12f, 0.09f),
-        )
+            // shoes with a white sole
+            val shoes = SdfBody.clip(SdfBody.surface(grid, 0.05f)) { _, y, _ -> -1.80f - y }
+            add(skin, listOf(shoes), c(0xFFE5484D), setOf(Layer.BODY), emptySet(), null, gloss = 0.35f)
+            val soles = SdfBody.clip(SdfBody.surface(grid, 0.075f)) { _, y, _ -> -2.0f - y }
+            add(skin, listOf(soles), c(0xFFFFFFFF), setOf(Layer.BODY), emptySet(), null, gloss = 0.1f)
 
-        private fun torsoRadii(y: Float): Pair<Float, Float> {
-            val t = torsoTable
-            if (y <= t.first()[0]) return t.first()[1] to t.first()[2]
-            for (i in 0 until t.size - 1) {
-                if (y <= t[i + 1][0]) {
-                    val f = (y - t[i][0]) / (t[i + 1][0] - t[i][0])
-                    return (t[i][1] + (t[i + 1][1] - t[i][1]) * f) to (t[i][2] + (t[i + 1][2] - t[i][2]) * f)
-                }
+            // hair: the head pushed out and trimmed along a wavy fringe
+            val hair = SdfBody.clip(SdfBody.surface(grid, 0.05f)) { x, y, z ->
+                val ax = abs(x)
+                val u = ((0.22f - z) / 0.75f).coerceIn(0f, 1f)
+                val t = u * u * (3f - 2f * u)
+                val front = 1.80f - 0.07f * (0.5f + 0.5f * sin(x * 15f))
+                val back = 1.12f
+                val side = 0.26f * (ax / 0.64f) * (ax / 0.64f) * (ax / 0.64f)
+                (y - (front + (back - front) * t - side)).coerceAtMost(y - 0.95f)
             }
-            return t.last()[1] to t.last()[2]
-        }
-
-        fun torso(yLo: Float, yHi: Float, inflate: Float): Mesh {
-            val secs = ArrayList<Section>()
-            secs += Section(yLo, 0f, 0f)
-            var y = yLo
-            while (y < yHi - 0.001f) {
-                val (rx, rz) = torsoRadii(y)
-                secs += Section(y, rx + inflate, rz + inflate)
-                y += 0.08f
-            }
-            val (rx, rz) = torsoRadii(yHi)
-            secs += Section(yHi, rx + inflate, rz + inflate)
-            secs += Section(yHi, 0f, 0f)
-            return Meshes.lathe(Frame.of(V3.ZERO), secs, 24)
+            add(skin, listOf(hair), c(0xFF6B4226), setOf(Layer.BODY), emptySet(), null, gloss = 0.12f)
+            val tuft = Meshes.tube(
+                listOf(V3(0.0f, 2.06f, 0.05f), V3(0.03f, 2.2f, 0.08f), V3(0.11f, 2.29f, 0.1f), V3(0.2f, 2.28f, 0.1f)),
+                10,
+            ) { 0.075f * (1f - 0.8f * it) + 0.012f }
+            add(skin, listOf(tuft), c(0xFF6B4226), setOf(Layer.BODY), emptySet(), null, gloss = 0.12f)
         }
 
         // ---------------------------------------------------------------- face (body layer)
         fun face() {
+            val tone = c(0xFFFFCBA4)
             for (s in listOf(-1f, 1f)) {
-                val ex = s * 0.23f
-                val ey = 1.52f
-                add(PartId.EYES, listOf(Meshes.ellipsoid(V3(ex, ey, 0.50f), 0.14f, 0.15f, 0.1f, 14, 9)), c(0xFFFFFFFF), BODY, emptySet(), V3(ex, ey, 0.66f), zBias = 0.03f)
-                add(PartId.EYES, Meshes.ellipsoid(V3(ex, ey, 0.575f), 0.088f, 0.09f, 0.05f, 12, 8), c(0xFF2FA4D9), Layer.BODY, zBias = 0.06f)
-                add(PartId.EYES, Meshes.ellipsoid(V3(ex, ey, 0.60f), 0.048f, 0.05f, 0.035f, 10, 6), c(0xFF1B1B2F), Layer.BODY, zBias = 0.08f)
-                add(PartId.EYES, Meshes.sphere(V3(ex - 0.03f * s, ey + 0.05f, 0.635f), 0.02f, 6, 4), c(0xFFFFFFFF), Layer.BODY, zBias = 0.1f)
-                add(PartId.EARS, listOf(Meshes.ellipsoid(V3(s * 0.63f, 1.45f, -0.02f), 0.1f, 0.17f, 0.13f, 12, 8)), c(0xFFFFCBA4), BODY, emptySet(), V3(s * 0.72f, 1.45f, 0f), isSkin = true)
+                val ex = s * 0.235f
+                val ey = 1.55f
+                val ez = headZ(ex, ey) - 0.10f
+                add(PartId.EYES, listOf(Meshes.ellipsoid(V3(ex, ey, ez), 0.135f, 0.155f, 0.115f, 28, 18)), c(0xFFFFFFFF), BODY, emptySet(), V3(ex, ey, ez + 0.22f), zBias = 0.02f, gloss = 0.1f)
+                add(PartId.EYES, Meshes.ellipsoid(V3(ex + s * 0.008f, ey - 0.005f, ez + 0.075f), 0.108f, 0.122f, 0.06f, 24, 14), c(0xFF2F9BE0), Layer.BODY, zBias = 0.04f, gloss = 0.1f)
+                add(PartId.EYES, Meshes.ellipsoid(V3(ex + s * 0.008f, ey - 0.005f, ez + 0.11f), 0.068f, 0.078f, 0.04f, 20, 12), c(0xFF1B1B3A), Layer.BODY, zBias = 0.06f, gloss = 0f)
+                add(PartId.EYES, Meshes.sphere(V3(ex - 0.035f * s, ey + 0.055f, ez + 0.165f), 0.03f, 12, 8), c(0xFFFFFFFF), Layer.BODY, zBias = 0.08f, gloss = 0f)
+                add(PartId.EYES, Meshes.sphere(V3(ex + 0.04f * s, ey - 0.05f, ez + 0.155f), 0.015f, 10, 6), c(0xFFFFFFFF), Layer.BODY, zBias = 0.08f, gloss = 0f)
+                val brow = (0..8).map { i ->
+                    val f = i / 8f
+                    val x = ex + s * (0.13f - 0.26f * f)
+                    val y = 1.80f + 0.045f * sin(f * PI.toFloat()) - 0.02f * f
+                    V3(x, y, headZ(x, y) - 0.005f)
+                }
+                add(PartId.EYES, Meshes.tube(brow, 0.026f, 8), c(0xFF6B4226), Layer.BODY, zBias = 0.03f, gloss = 0f)
+                add(PartId.EARS, listOf(Meshes.ellipsoid(V3(s * 0.64f, 1.45f, -0.02f), 0.1f, 0.17f, 0.14f, 20, 12), Meshes.ellipsoid(V3(s * 0.69f, 1.45f, 0f), 0.04f, 0.1f, 0.08f, 12, 8)), tone, BODY, emptySet(), V3(s * 0.76f, 1.45f, 0f), isSkin = true, gloss = 0.05f)
+                add(null, Meshes.ellipsoid(V3(s * 0.40f, 1.27f, headZ(s * 0.40f, 1.27f) - 0.075f), 0.085f, 0.055f, 0.075f, 16, 10), c(0xFFFFA3AE), Layer.BODY, zBias = 0.01f)
             }
-            add(PartId.NOSE, Meshes.ellipsoid(V3(0f, 1.36f, 0.58f), 0.085f, 0.075f, 0.085f, 10, 7), c(0xFFF08A8A), Layer.BODY, V3(0f, 1.36f, 0.7f), zBias = 0.03f)
-            val smile = (0..10).map { i ->
-                val x = -0.2f + 0.4f * i / 10f
-                val y = 1.10f + 0.08f * (x / 0.2f) * (x / 0.2f)
-                val z = 0.58f * sqrt(1f - (x / 0.62f) * (x / 0.62f) - ((y - 1.45f) / 0.66f) * ((y - 1.45f) / 0.66f)) + 0.012f
-                V3(x, y, z)
+            add(PartId.NOSE, Meshes.ellipsoid(V3(0f, 1.37f, headZ(0f, 1.36f) - 0.02f), 0.078f, 0.068f, 0.082f, 20, 14), c(0xFFF58C8C), Layer.BODY, V3(0f, 1.37f, 0.78f), zBias = 0.03f, gloss = 0.35f)
+            val smile = (0..14).map { i ->
+                val x = -0.2f + 0.40f * i / 14f
+                val y = 1.115f + 0.09f * (x / 0.2f) * (x / 0.2f)
+                V3(x, y, headZ(x, y) - 0.004f)
             }
-            add(PartId.MOUTH, Meshes.tube(smile, 0.032f, 7), c(0xFFD6334C), Layer.BODY, V3(0f, 1.08f, 0.58f), zBias = 0.04f)
-            add(PartId.MOUTH, Meshes.ellipsoid(V3(0f, 1.15f, 0.54f), 0.15f, 0.05f, 0.05f, 10, 6), c(0xFFB02A3E), Layer.BODY, zBias = 0.03f)
+            add(PartId.MOUTH, Meshes.ellipsoid(V3(0f, 1.165f, headZ(0f, 1.165f) - 0.045f), 0.17f, 0.085f, 0.05f, 24, 12, Frame.tiltedZ(V3(0f, 1.165f, headZ(0f, 1.165f) - 0.045f), 0f)), c(0xFF7C1B33), Layer.BODY, V3(0f, 1.10f, 0.66f), zBias = 0.03f, gloss = 0f)
+            add(PartId.MOUTH, Meshes.ellipsoid(V3(0f, 1.20f, headZ(0f, 1.20f) - 0.035f), 0.11f, 0.022f, 0.04f, 16, 8), c(0xFFFFFFFF), Layer.BODY, zBias = 0.05f, gloss = 0f)
+            add(PartId.MOUTH, Meshes.ellipsoid(V3(0f, 1.115f, headZ(0f, 1.115f) - 0.05f), 0.075f, 0.032f, 0.04f, 14, 8), c(0xFFFF7C93), Layer.BODY, zBias = 0.05f, gloss = 0.2f)
+            add(PartId.MOUTH, Meshes.tube(smile, 0.024f, 8), c(0xFFB02A44), Layer.BODY, zBias = 0.07f, gloss = 0.1f)
         }
 
         // ---------------------------------------------------------------- organs

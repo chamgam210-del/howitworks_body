@@ -39,6 +39,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
             (project.findProperty("galleryParts") as String?)?.let { test.systemProperty("gallery.parts", it) }
+            (project.findProperty("bodyYaws") as String?)?.let { test.systemProperty("body.yaws", it) }
         }
     }
     lint {

@@ -20,6 +20,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -42,7 +44,12 @@ import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.Part3D
 import com.howitworks.body.engine.PartId
+import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.SceneRenderer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -141,6 +148,20 @@ fun BodyViewer(
         return
     }
 
+    val fineTick = remember { mutableIntStateOf(0) }
+    if (!RenderConfig.synchronousFull) {
+        // while the body is being turned a quick low-resolution picture is shown; once it holds still a smooth one is made off the main thread
+        LaunchedEffect(renderer) {
+            snapshotFlow { listOf(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, currentLayer, currentSkin, currentPressed) }
+                .collectLatest {
+                    delay(110)
+                    val job = renderer.fullJob() ?: return@collectLatest
+                    val result = withContext(Dispatchers.Default) { job() }
+                    if (renderer.publishFull(result.first, result.second)) fineTick.intValue++
+                }
+        }
+    }
+
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -187,6 +208,7 @@ fun BodyViewer(
             },
     ) {
         Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
+            fineTick.intValue
             renderer.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, size.width, size.height, skinColor, pressed)
             drawIntoCanvas { renderer.draw(it.nativeCanvas) }
         }

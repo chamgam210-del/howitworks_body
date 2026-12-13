@@ -6,7 +6,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /** Triangle mesh with smooth per-vertex normals. Triangles are counter-clockwise seen from outside. */
-class Mesh(val positions: FloatArray, val normals: FloatArray, val indices: IntArray) {
+class Mesh(val positions: FloatArray, val normals: FloatArray, val indices: IntArray, val ao: FloatArray? = null) {
     val vertexCount get() = positions.size / 3
     val triangleCount get() = indices.size / 3
 
@@ -17,16 +17,18 @@ class Mesh(val positions: FloatArray, val normals: FloatArray, val indices: IntA
             val pos = FloatArray(vc * 3)
             val nrm = FloatArray(vc * 3)
             val idx = IntArray(ic)
+            val ao = if (meshes.any { it.ao != null }) FloatArray(vc) { 1f } else null
             var vo = 0
             var io = 0
             for (m in meshes) {
                 m.positions.copyInto(pos, vo * 3)
                 m.normals.copyInto(nrm, vo * 3)
+                if (ao != null && m.ao != null) m.ao.copyInto(ao, vo)
                 for (i in m.indices.indices) idx[io + i] = m.indices[i] + vo
                 vo += m.vertexCount
                 io += m.indices.size
             }
-            return Mesh(pos, nrm, idx)
+            return Mesh(pos, nrm, idx, ao)
         }
     }
 }

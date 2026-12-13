@@ -15,4 +15,5 @@ class Part3D(
     val anchor: V3? = null,
     val isSkin: Boolean = false,
     val zBias: Float = 0f,
+    val gloss: Float = 0.25f,
 )
