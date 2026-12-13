@@ -16,6 +16,10 @@ class ViewState(
     val outlinePx: Float,
     val skinColor: Int,
     val pressed: PartId?,
+    val pressedTag: Int = -1,
+    val glow: Float = 0f,
+    val heartbeat: Float = 0f,
+    val breath: Float = 0f,
 )
 
 /** A finished picture: straight-alpha ARGB pixels and, per pixel, which part reference is in front. */
@@ -33,6 +37,7 @@ class Picture(val w: Int, val h: Int) {
  * and the id buffer gives pixel-exact tapping. One instance owns its buffers and must be used by one thread at a time.
  */
 class Rasterizer(private val scene: LayerScene) {
+    private val style = scene.style
     private val vcount = scene.positions.size / 3
     private val tcount = scene.indices.size / 3
 
@@ -71,6 +76,7 @@ class Rasterizer(private val scene: LayerScene) {
             val r = scene.refs[i]
             var c = if (r.isSkin) v.skinColor else r.color
             if (v.pressed != null && r.id == v.pressed && !r.ghost) c = SceneRenderer.mix(c, 0xFFFFFFFF.toInt(), 0.42f)
+            if (v.pressedTag >= 0 && r.tag == v.pressedTag && !r.ghost) c = SceneRenderer.mix(c, 0xFFFFFFFF.toInt(), 0.08f + 0.2f * v.glow)
             refR[i] = ((c shr 16) and 255) / 255f
             refG[i] = ((c shr 8) and 255) / 255f
             refB[i] = (c and 255) / 255f
@@ -79,7 +85,12 @@ class Rasterizer(private val scene: LayerScene) {
         val pos = scene.positions
         val nrm = scene.normals
         for (i in 0 until vcount) {
-            val px = pos[i * 3]; val py = pos[i * 3 + 1]; val pz = pos[i * 3 + 2]
+            var px = pos[i * 3]; var py = pos[i * 3 + 1]; var pz = pos[i * 3 + 2]
+            val pr = scene.refs[scene.vertexRef[i]]
+            if (pr.pulseChannel >= 0 && pr.pivot != null) {
+                val k = 1f + pr.pulseAmp * (if (pr.pulseChannel == 0) v.heartbeat else v.breath)
+                px = pr.pivot.x + (px - pr.pivot.x) * k; py = pr.pivot.y + (py - pr.pivot.y) * k; pz = pr.pivot.z + (pz - pr.pivot.z) * k
+            }
             val vx = m[0] * px + m[1] * py + m[2] * pz
             val vy = m[3] * px + m[4] * py + m[5] * pz
             val vz = m[6] * px + m[7] * py + m[8] * pz
@@ -192,7 +203,11 @@ class Rasterizer(private val scene: LayerScene) {
                         val ao = (q0 * ao0 + q1 * ao1 + q2 * ao2) * s
                         val nl = 1f / sqrt(nx * nx + ny * ny + nz * nz + 1e-12f)
                         nx *= nl; ny *= nl; nz *= nl
-                        cbuf[row] = shade(nx, ny, nz, ao, br, bg, bb, gloss)
+                        cbuf[row] = when (style) {
+                    ShadeStyle.TOON -> shade(nx, ny, nz, ao, br, bg, bb, gloss)
+                    ShadeStyle.SOFT -> shadeSoft(nx, ny, nz, ao, br, bg, bb, gloss)
+                    ShadeStyle.FACET -> shadeFacet(nx, ny, nz, br, bg, bb, gloss)
+                }
                         idbuf[row] = ref.toShort()
                     }
                 }
@@ -202,6 +217,48 @@ class Rasterizer(private val scene: LayerScene) {
             rl0 += dl0y; rl1 += dl1y; rl2 += dl2y
             y++
         }
+    }
+
+    /** Wrap-around lighting with warm, slightly violet shadows: soft enough to read as a real child, still colourful. */
+    private fun shadeSoft(nx: Float, ny: Float, nz: Float, ao: Float, br: Float, bg: Float, bb: Float, gloss: Float): Int {
+        val diff = nx * LX + ny * LY + nz * LZ
+        val wrap = ((diff + 0.45f) / 1.45f).coerceIn(0f, 1f)
+        val soft = wrap * wrap * (3f - 2f * wrap)
+        var lit = 0.50f + 0.58f * soft + 0.07f * ny
+        val occ = 0.55f + 0.45f * ao
+        lit *= occ
+        val sh = (1f - soft) * occ
+        var r = br * lit + sh * 0.10f * (0.4f + br)
+        var g = bg * lit + sh * 0.02f
+        var b = bb * lit + sh * 0.09f
+        val rim = 1f - max(0f, nz)
+        val rm = rim * rim * rim * 0.16f
+        r += (1f - r) * rm; g += (1f - g) * rm * 0.9f; b += (1f - b) * rm * 0.8f
+        if (gloss > 0f) {
+            val sp = nx * HX + ny * HY + nz * HZ
+            val hl = smooth(0.90f, 0.995f, sp) * gloss * 0.55f * occ
+            r += (1f - r) * hl; g += (1f - g) * hl; b += (1f - b) * hl
+        }
+        return pack(r, g, b, 1f)
+    }
+
+    /** Flat, bright facets: every triangle is one tone, as in a low-poly toy. */
+    private fun shadeFacet(nx: Float, ny: Float, nz: Float, br: Float, bg: Float, bb: Float, gloss: Float): Int {
+        val diff = nx * LX + ny * LY + nz * LZ
+        val d = max(0f, diff)
+        val lit = 0.60f + 0.50f * d + 0.08f * ny
+        val grey = (br + bg + bb) / 3f
+        val boost = 1.10f
+        val sh = (1f - d)
+        var r = (grey + (br - grey) * boost) * lit + sh * 0.05f
+        var g = (grey + (bg - grey) * boost) * lit + sh * 0.02f
+        var b = (grey + (bb - grey) * boost) * lit + sh * 0.12f
+        if (gloss > 0f) {
+            val sp = nx * HX + ny * HY + nz * HZ
+            val hl = smooth(0.965f, 0.99f, sp) * gloss * 1.2f
+            r += (1f - r) * hl; g += (1f - g) * hl; b += (1f - b) * hl
+        }
+        return pack(r.coerceIn(0f, 1f), g.coerceIn(0f, 1f), b.coerceIn(0f, 1f), 1f)
     }
 
     private fun shade(nx: Float, ny: Float, nz: Float, ao: Float, br: Float, bg: Float, bb: Float, gloss: Float): Int {
@@ -269,11 +326,20 @@ class Rasterizer(private val scene: LayerScene) {
                 for (k in lo..hi) { val s = seed2[k * w + x]; if (s > mx) mx = s }
                 val i = y * w + x
                 if (mx > 0f && zbuf[i] <= mx * 1.0025f) {
-                    cbuf[i] = INK
+                    cbuf[i] = if (style == ShadeStyle.TOON) INK else inkFor(cbuf[i])
                     if (zbuf[i] == 0f) idbuf[i] = (-2).toShort()
                 }
             }
         }
+    }
+
+    /** A darker shade of the colour under the line, so the outline never looks like a black sticker. */
+    private fun inkFor(c: Int): Int {
+        if (c ushr 24 == 0) return INK_SOFT
+        val r = ((c shr 16) and 255) * 0.50f
+        val g = ((c shr 8) and 255) * 0.46f
+        val b = (c and 255) * 0.58f
+        return (0xFF shl 24) or (r.toInt() shl 16) or (g.toInt() shl 8) or b.toInt()
     }
 
     private fun isEdge(za: Float, ia: Short, zb: Float, ib: Short): Boolean {
@@ -353,6 +419,7 @@ class Rasterizer(private val scene: LayerScene) {
         const val DIST = 9f
         private const val DEPTH_EDGE = 0.09f
         private val INK = 0xFF3B2F5E.toInt()
+        private val INK_SOFT = 0xFF5B3F52.toInt()
 
         private val LX: Float; private val LY: Float; private val LZ: Float
         private val HX: Float; private val HY: Float; private val HZ: Float

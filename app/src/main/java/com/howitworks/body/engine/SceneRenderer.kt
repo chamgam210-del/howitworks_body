@@ -11,7 +11,19 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** Everything that is drawn in one [Layer], flattened into arrays for fast per-frame processing. */
-class LayerScene(val layer: Layer, allParts: List<Part3D>) {
+/** How the rasteriser lights a scene. */
+enum class ShadeStyle {
+    /** Banded cartoon shading with a dark ink outline (the original look). */
+    TOON,
+
+    /** Soft, warm, wrap-around lighting with a thin outline in a darker shade of each colour: the realistic-leaning child. */
+    SOFT,
+
+    /** Flat, bright facets of a low-poly toy with a thin coloured outline. */
+    FACET,
+}
+
+class LayerScene(val layer: Layer, allParts: List<Part3D>, val style: ShadeStyle = ShadeStyle.TOON) {
     class PartRef(
         val id: PartId?,
         val ghost: Boolean,
@@ -21,6 +33,10 @@ class LayerScene(val layer: Layer, allParts: List<Part3D>) {
         val zBias: Float,
         val anchor: V3?,
         val gloss: Float,
+        val tag: Int = -1,
+        val pulseChannel: Int = -1,
+        val pulseAmp: Float = 0f,
+        val pivot: V3? = null,
     )
 
     val refs: List<PartRef>
@@ -35,7 +51,7 @@ class LayerScene(val layer: Layer, allParts: List<Part3D>) {
         val used = allParts.filter { layer in it.solidIn || layer in it.ghostIn }
         refs = used.map {
             val ghost = layer !in it.solidIn
-            PartRef(it.id, ghost, !ghost && it.id != null, it.isSkin, it.color, it.zBias, it.anchor, it.gloss)
+            PartRef(it.id, ghost, !ghost && (it.id != null || it.tag >= 0), it.isSkin, it.color, it.zBias, it.anchor, it.gloss, it.tag, it.pulseChannel, it.pulseAmp, it.pivot)
         }
         val vc = used.sumOf { it.mesh.vertexCount }
         val ic = used.sumOf { it.mesh.indices.size }
@@ -73,7 +89,7 @@ enum class Quality { FAST, FULL }
  * Renders one [LayerScene]: a quick low-resolution picture while the child is turning the body, and a smooth
  * supersampled one once it holds still. Also answers "which body part is under this finger?" from the picture itself.
  */
-class SceneRenderer(val scene: LayerScene) {
+class SceneRenderer(val scene: LayerScene, private val fastLongSide: Float = FAST_LONG_SIDE) {
     private val fast = Rasterizer(scene)
     private var full: Rasterizer? = null
     private val fullLock = Any()
@@ -109,8 +125,12 @@ class SceneRenderer(val scene: LayerScene) {
         height: Float,
         skinColor: Int,
         pressed: PartId?,
+        pressedTag: Int = -1,
+        glow: Float = 0f,
+        heartbeat: Float = 0f,
+        breath: Float = 0f,
     ) {
-        val key = listOf(yaw, pitch, zoom, panX, panY, width, height, skinColor, pressed)
+        val key = listOf(yaw, pitch, zoom, panX, panY, width, height, skinColor, pressed, pressedTag, glow, heartbeat, breath)
         if (key == lastKey) return
         lastKey = key
         dispW = width; dispH = height
@@ -125,8 +145,8 @@ class SceneRenderer(val scene: LayerScene) {
         centerX = width / 2f + panX
         centerY = height / 2f + panY - 0.05f * scale
 
-        val outline = (max(width, height) * 0.0016f).coerceIn(1.6f, 4f)
-        view = ViewState(m.copyOf(), scale, centerX, centerY, fastFactor(width, height), 1, outline, skinColor, pressed)
+        val outline = (max(width, height) * 0.0016f).coerceIn(1.6f, 4f) * (if (scene.style == ShadeStyle.TOON) 1f else 0.7f)
+        view = ViewState(m.copyOf(), scale, centerX, centerY, fastFactor(width, height), 1, outline, skinColor, pressed, pressedTag, glow, heartbeat, breath)
         val k = view!!.k
         val fw = max(8, (width * k).toInt()); val fh = max(8, (height * k).toInt())
         val f = frame?.takeIf { it.w == fw && it.h == fh } ?: Picture(fw, fh).also { frame = it; bitmap = null }
@@ -136,7 +156,7 @@ class SceneRenderer(val scene: LayerScene) {
         if (RenderConfig.synchronousFull) renderFullNow()
     }
 
-    private fun fastFactor(w: Float, h: Float) = min(1f, FAST_LONG_SIDE / max(w, h))
+    private fun fastFactor(w: Float, h: Float) = min(1f, fastLongSide / max(w, h))
 
     private fun fullFactor(w: Float, h: Float) = min(1f, FULL_LONG_SIDE / max(w, h))
 
@@ -152,7 +172,7 @@ class SceneRenderer(val scene: LayerScene) {
         val key = lastKey
         val k = fullFactor(dispW, dispH)
         val fw = max(8, (dispW * k).toInt()); val fh = max(8, (dispH * k).toInt())
-        val fv = ViewState(v.m, v.scale, v.centerX, v.centerY, k, 2, v.outlinePx, v.skinColor, v.pressed)
+        val fv = ViewState(v.m, v.scale, v.centerX, v.centerY, k, 2, v.outlinePx, v.skinColor, v.pressed, v.pressedTag, v.glow, v.heartbeat, v.breath)
         return {
             synchronized(fullLock) {
                 val r = full ?: Rasterizer(scene).also { full = it }
@@ -262,6 +282,37 @@ class SceneRenderer(val scene: LayerScene) {
         val f = Rasterizer.DIST / (Rasterizer.DIST - vz)
         val facing = m[6] * normal.x + m[7] * normal.y + m[8] * normal.z
         return Projected(centerX + vx * scale * f, centerY - vy * scale * f, vz, facing)
+    }
+
+    /** The [Part3D.tag] of the pixel under the point, or -1. */
+    fun tagAt(px: Float, py: Float): Int {
+        val f = frame ?: return -1
+        val fx = (px / dispW * f.w).toInt()
+        val fy = (py / dispH * f.h).toInt()
+        if (fx < 0 || fy < 0 || fx >= f.w || fy >= f.h) return -1
+        val r = f.pick[fy * f.w + fx].toInt()
+        return if (r < 0) -1 else scene.refs[r].tag
+    }
+
+    /** The tag of the nearest tagged pixel within [radiusPx] of the point (forgiving taps on thin things), or -1. */
+    fun tagNear(px: Float, py: Float, radiusPx: Float): Int {
+        val f = frame ?: return -1
+        val cx = (px / dispW * f.w).toInt()
+        val cy = (py / dispH * f.h).toInt()
+        val rr = (radiusPx / dispW * f.w).toInt().coerceAtLeast(1)
+        var best = -1
+        var bestD = Int.MAX_VALUE
+        for (dy in -rr..rr) for (dx in -rr..rr) {
+            val d = dx * dx + dy * dy
+            if (d > rr * rr || d >= bestD) continue
+            val x = cx + dx; val y = cy + dy
+            if (x < 0 || y < 0 || x >= f.w || y >= f.h) continue
+            val r = f.pick[y * f.w + x].toInt()
+            if (r < 0) continue
+            val t = scene.refs[r].tag
+            if (t >= 0) { best = t; bestD = d }
+        }
+        return best
     }
 
     /** Which body part's pixels are under the point (any part, tappable or not), from the last picture. */

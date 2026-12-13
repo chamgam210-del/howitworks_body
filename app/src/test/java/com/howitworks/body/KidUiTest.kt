@@ -65,6 +65,9 @@ class KidUiTest {
     private fun start() {
         rule.mainClock.autoAdvance = false
         settle(1500)
+        val deadline = System.nanoTime() + 90_000_000_000L
+        while (System.nanoTime() < deadline && rule.onAllNodesWithContentDescription(string(R.string.cd_viewer)).fetchSemanticsNodes().isEmpty()) settle(250)
+        settle(600)
     }
 
     private fun desc(id: Int) = rule.onNodeWithContentDescription(string(id))

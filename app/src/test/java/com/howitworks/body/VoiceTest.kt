@@ -6,6 +6,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -45,6 +46,10 @@ class VoiceTest {
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.mainClock.autoAdvance = false
         repeat(40) { rule.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        var viewerLabel = ""
+        scenario.onActivity { a -> viewerLabel = a.getString(R.string.cd_viewer) }
+        val deadline = System.nanoTime() + 90_000_000_000L
+        while (System.nanoTime() < deadline && rule.onAllNodesWithContentDescription(viewerLabel).fetchSemanticsNodes().isEmpty()) { rule.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shadowOf(Looper.getMainLooper()).idle()
         // The test double never calls back by itself; report "engine ready" like a real engine would.
         scenario.onActivity {

@@ -49,6 +49,7 @@ import com.howitworks.body.engine.Part3D
 import com.howitworks.body.engine.PartId
 import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.SceneRenderer
+import com.howitworks.body.engine.ShadeStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -161,7 +162,7 @@ fun BodyViewer(
     modifier: Modifier = Modifier,
     active: Boolean = true,
 ) {
-    val renderer = remember(parts) { SceneRenderer(LayerScene(Layer.BODY, parts)) }
+    val renderer = remember(parts) { SceneRenderer(LayerScene(Layer.BODY, parts, ShadeStyle.SOFT)) }
     val density = androidx.compose.ui.platform.LocalDensity.current.density
     val slop = LocalViewConfiguration.current.touchSlop
     val currentPressed by rememberUpdatedState(pressed)

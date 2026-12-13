@@ -49,15 +49,12 @@ import com.howitworks.body.R
 import com.howitworks.body.content.RegionInfo
 import com.howitworks.body.content.SystemId
 import com.howitworks.body.content.SystemInfo
-import com.howitworks.body.scenes.InsideArt
 import com.howitworks.body.scenes.Outline
-import com.howitworks.body.scenes.insideScene
 import com.howitworks.body.scenes.ovalO
 import com.howitworks.body.scenes.unit
 import com.howitworks.body.speech.SoundFx
 import kotlinx.coroutines.delay
 
-private const val LOOP_MS = 3600f
 private const val CYCLE_MS = 1700L
 
 /**
@@ -74,18 +71,9 @@ fun InsideScreen(
     modifier: Modifier = Modifier,
     sfx: SoundFx? = null,
 ) {
-    var time by remember(info.region) { mutableFloatStateOf(0f) }
     var cycle by remember(info.region) { mutableStateOf(0) }
     var flash by remember(info.region) { mutableStateOf<SystemId?>(null) }
 
-    LaunchedEffect(info.region) {
-        var last = withFrameNanosCompat()
-        while (true) {
-            val now = withFrameNanosCompat()
-            time = (time + (now - last) / 1_000_000f / LOOP_MS) % 1f
-            last = now
-        }
-    }
     LaunchedEffect(info.region, flash) {
         if (flash != null) return@LaunchedEffect
         while (true) { delay(CYCLE_MS); cycle++ }
@@ -136,15 +124,13 @@ fun InsideScreen(
                     .background(Brush.verticalGradient(listOf(Color.White, info.tint)))
                     .border(4.dp, info.accent, shape)
                     .semantics { contentDescription = insideDescription }
-                    .pointerInput(info.region) {
-                        detectTapGestures { pos ->
-                            val s = minOf(size.width, size.height) / 100f
-                            val p = Offset((pos.x - (size.width - 100f * s) / 2f) / s, (pos.y - (size.height - 100f * s) / 2f) / s)
-                            InsideArt.hit(info.region, p)?.let { id -> systems.firstOrNull { it.id == id }?.let(::open) }
-                        }
-                    },
             ) {
-                Canvas(Modifier.fillMaxSize()) { insideScene(info.region, time, active, strength) }
+                InsideViewer(
+                    region = info.region,
+                    activeTag = active.ordinal,
+                    glow = strength,
+                    onTag = { tag -> systems.firstOrNull { it.id.ordinal == tag }?.let(::open) },
+                )
             }
         }
         val chips: @Composable (Boolean) -> Unit = { vertical ->

@@ -108,7 +108,15 @@ object Meshes {
     private const val POLE_EPS = 1e-4f
 
     /** Every shape is built with this many times the segments asked for, so curved surfaces look round. */
-    const val DETAIL = 2
+    private val detailLocal: ThreadLocal<Int> = ThreadLocal.withInitial { 2 }
+    val DETAIL: Int get() = detailLocal.get()
+
+    /** Builds with the plain number of segments asked for, so the result is chunky and low-poly. */
+    fun <T> lowPoly(block: () -> T): T {
+        val old = detailLocal.get()
+        detailLocal.set(1)
+        try { return block() } finally { detailLocal.set(old) }
+    }
 
     /** Surface of revolution (elliptical cross-sections) placed in [frame]. Sections must go bottom to top. */
     fun lathe(frame: Frame, sections: List<Section>, segments: Int = 14): Mesh {

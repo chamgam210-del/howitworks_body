@@ -84,7 +84,8 @@ internal fun AppRoot(initialPart: PartId?) {
     val speaker = remember { Speaker(context, AppLanguage.speechLocaleFor(context)) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
 
-    val parts by produceState<List<Part3D>?>(null) { value = withContext(Dispatchers.Default) { BodyModel.build() } }
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val parts by produceState<List<Part3D>?>(null) { value = withContext(Dispatchers.Default) { com.howitworks.body.engine.ModelAssets.bodyParts(appContext) ?: BodyModel.build() } }
     val camera = remember { ViewerCamera() }
     val scope = rememberCoroutineScope()
 

@@ -1,25 +1,18 @@
 package com.howitworks.body
 
 import android.graphics.Bitmap
-import androidx.activity.ComponentActivity
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.unit.dp
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Shader
 import com.howitworks.body.content.BodyRegion
-import com.howitworks.body.content.Exploration
-import com.howitworks.body.scenes.insideScene
-import org.junit.Rule
+import com.howitworks.body.engine.Layer
+import com.howitworks.body.engine.LayerScene
+import com.howitworks.body.engine.RenderConfig
+import com.howitworks.body.engine.SceneRenderer
+import com.howitworks.body.engine.ShadeStyle
+import com.howitworks.body.scenes.InsideModels
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,40 +20,32 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** Developer tool: a contact sheet of each "inside" picture, one column per highlighted system and rows over time. */
+/** Developer tool: a contact sheet of each low-poly inside model from a few angles, for design review. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w1200dp-h900dp-xhdpi")
+@Config(sdk = [34])
 class InsideSheetTest {
-    @get:Rule
-    val rule = createAndroidComposeRule<ComponentActivity>()
-
     @Test
     fun renderSheets() {
         val dir = File(System.getProperty("screenshot.dir") ?: "build/screenshots", "inside").apply { mkdirs() }
-        var current by mutableStateOf(BodyRegion.ARM)
-        rule.setContent {
-            val info = Exploration[current]
-            Column(Modifier.background(Color(0xFFFFF6E5))) {
-                for (r in 0 until 2) Row {
-                    for (c in 0 until 4) {
-                        val sys = info.systems.getOrNull(c % info.systems.size)
-                        Box(Modifier.size(300.dp).background(Color(0xFFFFF0D2))) {
-                            Canvas(Modifier.size(300.dp).clipToBounds()) {
-                                insideScene(current, ((r * 4 + c) + 0.5f) / 8f, if (r == 0) sys?.id else null, 1f)
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        RenderConfig.synchronousFull = true
+        val size = 560
         for (region in BodyRegion.entries) {
-            current = region
-            rule.waitForIdle()
-            val view = rule.activity.window.decorView
-            val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            view.draw(android.graphics.Canvas(bmp))
-            File(dir, "${region.name.lowercase()}.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val model = InsideModels.build(region)
+            assertTrue("${region.name} has clickable systems", model.parts.any { it.tag >= 0 })
+            val renderer = SceneRenderer(LayerScene(Layer.BODY, model.parts, ShadeStyle.FACET))
+            val sheet = Bitmap.createBitmap(size * 3, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(sheet)
+            listOf(0f, 0.45f, -0.45f).forEachIndexed { i, dy ->
+                canvas.save(); canvas.translate((i * size).toFloat(), 0f)
+                canvas.drawRect(0f, 0f, size.toFloat(), size.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, 0f, size.toFloat(), 0xFFFFFFFF.toInt(), 0xFFFFE3E8.toInt(), Shader.TileMode.CLAMP) })
+                renderer.update(model.yaw + dy, model.pitch, model.zoom, 0f, 0f, size.toFloat(), size.toFloat(), 0, null, if (i == 1) 0 else -1, 0.6f, if (i == 2) 0.8f else 0f, 0.5f)
+                renderer.draw(canvas)
+                canvas.restore()
+            }
+            File(dir, "${region.name.lowercase()}.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("INSIDE ${region.name} triangles=${renderer.scene.indices.size / 3}")
         }
+        RenderConfig.synchronousFull = false
     }
 }

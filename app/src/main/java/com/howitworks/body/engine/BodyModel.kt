@@ -16,9 +16,8 @@ object BodyModel {
     private val ALL_GHOST = setOf(Layer.INSIDE, Layer.BONES, Layer.MUSCLES)
     private val BODY = setOf(Layer.BODY)
 
-    fun build(): List<Part3D> = Builder().apply {
-        skinAndClothes()
-        face()
+    fun build(): List<Part3D> = ChildBody.build() + Builder().apply {
+        ghostSkin()
         organs()
         bones()
         muscles()
@@ -53,6 +52,13 @@ object BodyModel {
             return 0.02f + 0.61f * sqrt(maxOf(t, 0f))
         }
 
+        fun ghostSkin() {
+            val skinTone = c(0xFFFFCBA4)
+            val grid = SdfBody.grid(0.05f)
+            add(null, listOf(SdfBody.clip(SdfBody.surface(grid, 0f, 2)) { _, _, _ -> 1f }), skinTone, emptySet(), ALL_GHOST, null, isSkin = true)
+        }
+
+        @Suppress("unused")
         fun skinAndClothes() {
             val skin = PartId.SKIN
             val skinTone = c(0xFFFFCBA4)

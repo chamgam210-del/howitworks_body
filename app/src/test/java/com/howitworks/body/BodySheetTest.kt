@@ -11,6 +11,7 @@ import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.SceneRenderer
+import com.howitworks.body.engine.ShadeStyle
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -29,9 +30,9 @@ class BodySheetTest {
         val parts = BodyModel.build()
         val w = 540; val h = 960
         RenderConfig.synchronousFull = true
-        val yaws = (System.getProperty("body.yaws") ?: "0.45").split(",").map { it.toFloat() }
+        val yaws = (System.getProperty("body.yaws") ?: "0.45,-0.7,3.14").split(",").map { it.toFloat() }
         for (layer in Layer.entries) {
-            val renderer = SceneRenderer(LayerScene(layer, parts))
+            val renderer = SceneRenderer(LayerScene(layer, parts, if (layer == Layer.BODY) ShadeStyle.SOFT else ShadeStyle.TOON))
             val sheet = Bitmap.createBitmap(w * yaws.size, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(sheet)
             yaws.forEachIndexed { i, yaw ->
@@ -48,6 +49,17 @@ class BodySheetTest {
             }
             File(dir, "${layer.name.lowercase()}.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+        val face = SceneRenderer(LayerScene(Layer.BODY, parts, ShadeStyle.SOFT))
+        val sheet = Bitmap.createBitmap(w * 3, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet)
+        listOf(0f, 0.5f, -0.5f).forEachIndexed { i, yaw ->
+            canvas.save(); canvas.translate((i * w).toFloat(), 0f)
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = 0xFFBFE6FF.toInt() })
+            val (px, py) = SceneRenderer.panToCentre(com.howitworks.body.engine.V3(0f, 1.72f, 0.3f), yaw, 0.04f, 3.6f, w.toFloat(), h.toFloat())
+            face.update(yaw, 0.04f, 3.6f, px, py, w.toFloat(), h.toFloat(), 0xFFF2B896.toInt(), null)
+            face.draw(canvas); canvas.restore()
+        }
+        File(dir, "face.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
         RenderConfig.synchronousFull = false
     }
 }
