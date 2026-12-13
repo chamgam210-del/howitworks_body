@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">How it Works - Body</string>
     <string name="title">How it Works</string>
-    <string name="subtitle">Body</string>
 
     <!-- layers -->
     <string name="layer_body">Me</string>
@@ -10,12 +9,6 @@
     <string name="layer_bones">Bones</string>
     <string name="layer_muscles">Muscles</string>
 
-    <!-- home hints -->
-    <string name="hint_body">Tap the sparkles! Drag to spin me.</string>
-    <string name="hint_inside">Tap an organ to see how it works!</string>
-    <string name="hint_bones">Tap my bones!</string>
-    <string name="hint_muscles">Tap my muscles!</string>
-    <string name="hint_skin_try_sparkles">Try tapping a sparkle or a new view below!</string>
 
     <!-- buttons / accessibility -->
     <string name="cd_viewer">3D body. Drag to spin, pinch to zoom, tap a part to learn about it.</string>
@@ -150,4 +143,29 @@
     <string name="core_muscles_2">Squeeze them to curl up and sit up!</string>
     <string name="core_muscles_3">They help you sit tall, laugh and cough.</string>
     <string name="core_muscles_fact">Hiccups happen when a muscle under your lungs jumps!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Home</string>
+    <string name="cd_prev_step">Previous step</string>
+    <string name="cd_next_step">Next step</string>
+    <string name="cd_replay">Play again</string>
+    <string name="cd_rotate_left">Turn left</string>
+    <string name="cd_rotate_right">Turn right</string>
+    <string name="cd_settings">Settings for grown-ups</string>
+    <string name="cd_gate_delete">Delete</string>
+    <string name="cd_gate_close">Close</string>
+    <string name="gate_title">Grown-ups only</string>
+    <string name="gate_question">What is %1$d × %2$d?</string>
+    <string name="gate_wrong">Not quite. Try a new one!</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_read_aloud">Read aloud</string>
+    <string name="settings_sounds">Fun sounds</string>
+    <string name="settings_privacy">No ads. No accounts. No internet. Nothing leaves this phone.</string>
+    <string name="cheer_a">Wow!</string>
+    <string name="cheer_b">Whoa!</string>
+    <string name="cheer_c">Boing!</string>
+    <string name="cheer_d">Zoom!</string>
+    <string name="cheer_e">Yay!</string>
+    <string name="cheer_f">Ta-da!</string>
 </resources>

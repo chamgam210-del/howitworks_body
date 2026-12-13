@@ -26,6 +26,9 @@ enum class VoiceState {
     Unavailable,
 }
 
+/** How a character sounds: [pitch] and [rate] are TextToSpeech multipliers (1.0 is normal). */
+class VoiceProfile(val pitch: Float, val rate: Float)
+
 /**
  * Read-aloud using the device's own text-to-speech engine, in the language of the app.
  *
@@ -100,10 +103,24 @@ class Speaker(private val appContext: Context, val locale: Locale) {
         return engine.setVoice(best) == TextToSpeech.SUCCESS
     }
 
-    fun speak(text: String) {
+    fun speak(text: String, profile: VoiceProfile = DEFAULT_PROFILE, cheer: String? = null) {
         val engine = tts ?: return
         if (!ready) return
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, params, "how-it-works")
+        var queue = TextToSpeech.QUEUE_FLUSH
+        if (cheer != null) {
+            // a short, higher and faster exclamation first, then the caption in the character's own voice
+            engine.setPitch((profile.pitch * 1.25f).coerceAtMost(2f))
+            engine.setSpeechRate((profile.rate * 1.1f).coerceAtMost(2f))
+            engine.speak(cheer, queue, params, "how-it-works-cheer")
+            queue = TextToSpeech.QUEUE_ADD
+        }
+        engine.setPitch(profile.pitch)
+        engine.setSpeechRate(profile.rate)
+        engine.speak(text, queue, params, "how-it-works")
+    }
+
+    companion object {
+        val DEFAULT_PROFILE = VoiceProfile(1.1f, 0.92f)
     }
 
     fun stop() {

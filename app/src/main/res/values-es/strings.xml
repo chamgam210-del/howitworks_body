@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">Cómo funciona - Cuerpo</string>
     <string name="title">Cómo funciona</string>
-    <string name="subtitle">Cuerpo</string>
     <string name="layer_body">Yo</string>
     <string name="layer_inside">Dentro</string>
     <string name="layer_bones">Huesos</string>
     <string name="layer_muscles">Músculos</string>
-    <string name="hint_body">¡Toca las estrellas! Arrastra para girarme.</string>
-    <string name="hint_inside">¡Toca un órgano para ver cómo funciona!</string>
-    <string name="hint_bones">¡Toca mis huesos!</string>
-    <string name="hint_muscles">¡Toca mis músculos!</string>
-    <string name="hint_skin_try_sparkles">¡Toca una estrella o cambia de vista abajo!</string>
     <string name="cd_viewer">Cuerpo en 3D. Arrastra para girar, pellizca para acercar y toca una parte para aprender sobre ella.</string>
     <string name="cd_close">Volver al cuerpo</string>
     <string name="cd_read_aloud_on">La lectura en voz alta está activada. Toca para apagarla.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">¡Apriétalos para encogerte y sentarte!</string>
     <string name="core_muscles_3">Te ayudan a sentarte derecho, a reír y a toser.</string>
     <string name="core_muscles_fact">¡El hipo ocurre cuando un músculo bajo los pulmones da un salto!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Inicio</string>
+    <string name="cd_prev_step">Paso anterior</string>
+    <string name="cd_next_step">Paso siguiente</string>
+    <string name="cd_replay">Otra vez</string>
+    <string name="cd_rotate_left">Girar a la izquierda</string>
+    <string name="cd_rotate_right">Girar a la derecha</string>
+    <string name="cd_settings">Ajustes para adultos</string>
+    <string name="cd_gate_delete">Borrar</string>
+    <string name="cd_gate_close">Cerrar</string>
+    <string name="gate_title">Solo para adultos</string>
+    <string name="gate_question">¿Cuánto es %1$d × %2$d?</string>
+    <string name="gate_wrong">Casi. ¡Prueba con otra!</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_read_aloud">Leer en voz alta</string>
+    <string name="settings_sounds">Sonidos divertidos</string>
+    <string name="settings_privacy">Sin anuncios. Sin cuentas. Sin internet. Nada sale de este teléfono.</string>
+    <string name="cheer_a">¡Guau!</string>
+    <string name="cheer_b">¡Uau!</string>
+    <string name="cheer_c">¡Boing!</string>
+    <string name="cheer_d">¡Zum!</string>
+    <string name="cheer_e">¡Yupi!</string>
+    <string name="cheer_f">¡Tachán!</string>
 </resources>

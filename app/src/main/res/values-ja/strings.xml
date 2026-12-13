@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">からだのしくみ</string>
     <string name="title">しくみを みよう</string>
-    <string name="subtitle">からだ</string>
     <string name="layer_body">ぼく</string>
     <string name="layer_inside">なか</string>
     <string name="layer_bones">ほね</string>
     <string name="layer_muscles">きんにく</string>
-    <string name="hint_body">キラキラを タッチ！ ドラッグで まわるよ。</string>
-    <string name="hint_inside">ぞうきを タッチして しくみを みよう！</string>
-    <string name="hint_bones">ほねを タッチ！</string>
-    <string name="hint_muscles">きんにくを タッチ！</string>
-    <string name="hint_skin_try_sparkles">キラキラや したの ボタンを タッチしてね！</string>
     <string name="cd_viewer">3Dの からだ。ドラッグで まわして、ふたつの ゆびで ひろげると おおきくなるよ。タッチして しらべよう。</string>
     <string name="cd_close">からだに もどる</string>
     <string name="cd_read_aloud_on">よみあげが オンです。タッチで オフ。</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">ぎゅっと すると まるまったり おきあがったり できるよ！</string>
     <string name="core_muscles_3">まっすぐ すわったり、わらったり、せきを したりするのを たすけるよ。</string>
     <string name="core_muscles_fact">しゃっくりは はいの したの きんにくが ぴょんと はねると でるよ！</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">ホーム</string>
+    <string name="cd_prev_step">前のステップ</string>
+    <string name="cd_next_step">次のステップ</string>
+    <string name="cd_replay">もう一回</string>
+    <string name="cd_rotate_left">左にまわす</string>
+    <string name="cd_rotate_right">右にまわす</string>
+    <string name="cd_settings">おとなのせってい</string>
+    <string name="cd_gate_delete">けす</string>
+    <string name="cd_gate_close">とじる</string>
+    <string name="gate_title">おとなだけ</string>
+    <string name="gate_question">%1$d × %2$d は？</string>
+    <string name="gate_wrong">ちがうよ。ほかのもんだいをやってみて！</string>
+    <string name="settings_title">せってい</string>
+    <string name="settings_language">ことば</string>
+    <string name="settings_read_aloud">よみあげ</string>
+    <string name="settings_sounds">たのしいおと</string>
+    <string name="settings_privacy">広告なし。アカウントなし。インターネットなし。このスマホの外には何も出ません。</string>
+    <string name="cheer_a">わあ！</string>
+    <string name="cheer_b">おお！</string>
+    <string name="cheer_c">ボヨーン！</string>
+    <string name="cheer_d">ビューン！</string>
+    <string name="cheer_e">やったー！</string>
+    <string name="cheer_f">ジャジャーン！</string>
 </resources>

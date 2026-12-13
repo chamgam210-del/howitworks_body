@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">Como funciona - Corpo</string>
     <string name="title">Como funciona</string>
-    <string name="subtitle">Corpo</string>
     <string name="layer_body">Eu</string>
     <string name="layer_inside">Por dentro</string>
     <string name="layer_bones">Ossos</string>
     <string name="layer_muscles">Músculos</string>
-    <string name="hint_body">Toque nas estrelinhas! Arraste para me girar.</string>
-    <string name="hint_inside">Toque num órgão para ver como ele funciona!</string>
-    <string name="hint_bones">Toque nos meus ossos!</string>
-    <string name="hint_muscles">Toque nos meus músculos!</string>
-    <string name="hint_skin_try_sparkles">Toque numa estrelinha ou mude de vista lá embaixo!</string>
     <string name="cd_viewer">Corpo em 3D. Arraste para girar, use dois dedos para aproximar e toque numa parte para aprender sobre ela.</string>
     <string name="cd_close">Voltar ao corpo</string>
     <string name="cd_read_aloud_on">A leitura em voz alta está ligada. Toque para desligar.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">Aperte-os para se encolher e se sentar!</string>
     <string name="core_muscles_3">Eles ajudam você a sentar direito, rir e tossir.</string>
     <string name="core_muscles_fact">O soluço acontece quando um músculo embaixo dos pulmões dá um pulo!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Início</string>
+    <string name="cd_prev_step">Passo anterior</string>
+    <string name="cd_next_step">Próximo passo</string>
+    <string name="cd_replay">Repetir</string>
+    <string name="cd_rotate_left">Girar para a esquerda</string>
+    <string name="cd_rotate_right">Girar para a direita</string>
+    <string name="cd_settings">Configurações para adultos</string>
+    <string name="cd_gate_delete">Apagar</string>
+    <string name="cd_gate_close">Fechar</string>
+    <string name="gate_title">Só para adultos</string>
+    <string name="gate_question">Quanto é %1$d × %2$d?</string>
+    <string name="gate_wrong">Quase. Tente outra!</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_read_aloud">Ler em voz alta</string>
+    <string name="settings_sounds">Sons divertidos</string>
+    <string name="settings_privacy">Sem anúncios. Sem contas. Sem internet. Nada sai deste celular.</string>
+    <string name="cheer_a">Uau!</string>
+    <string name="cheer_b">Nossa!</string>
+    <string name="cheer_c">Boing!</string>
+    <string name="cheer_d">Zum!</string>
+    <string name="cheer_e">Oba!</string>
+    <string name="cheer_f">Tchan!</string>
 </resources>

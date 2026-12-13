@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">Как это работает - Тело</string>
     <string name="title">Как это работает</string>
-    <string name="subtitle">Тело</string>
     <string name="layer_body">Я</string>
     <string name="layer_inside">Внутри</string>
     <string name="layer_bones">Кости</string>
     <string name="layer_muscles">Мышцы</string>
-    <string name="hint_body">Нажимай на звёздочки! Потяни, чтобы повернуть меня.</string>
-    <string name="hint_inside">Нажми на орган и узнай, как он работает!</string>
-    <string name="hint_bones">Нажми на мои кости!</string>
-    <string name="hint_muscles">Нажми на мои мышцы!</string>
-    <string name="hint_skin_try_sparkles">Нажми на звёздочку или выбери другой вид внизу!</string>
     <string name="cd_viewer">Тело в 3D. Потяни, чтобы повернуть, разведи пальцы, чтобы приблизить, нажми на часть тела, чтобы узнать о ней.</string>
     <string name="cd_close">Назад к телу</string>
     <string name="cd_read_aloud_on">Чтение вслух включено. Нажми, чтобы выключить.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">Напряги их, чтобы свернуться клубочком и сесть!</string>
     <string name="core_muscles_3">Они помогают сидеть прямо, смеяться и кашлять.</string>
     <string name="core_muscles_fact">Икота бывает, когда мышца под лёгкими подпрыгивает!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Домой</string>
+    <string name="cd_prev_step">Предыдущий шаг</string>
+    <string name="cd_next_step">Следующий шаг</string>
+    <string name="cd_replay">Ещё раз</string>
+    <string name="cd_rotate_left">Повернуть влево</string>
+    <string name="cd_rotate_right">Повернуть вправо</string>
+    <string name="cd_settings">Настройки для взрослых</string>
+    <string name="cd_gate_delete">Стереть</string>
+    <string name="cd_gate_close">Закрыть</string>
+    <string name="gate_title">Только для взрослых</string>
+    <string name="gate_question">Сколько будет %1$d × %2$d?</string>
+    <string name="gate_wrong">Не совсем. Попробуй другой!</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_read_aloud">Читать вслух</string>
+    <string name="settings_sounds">Забавные звуки</string>
+    <string name="settings_privacy">Без рекламы. Без аккаунтов. Без интернета. Ничего не покидает этот телефон.</string>
+    <string name="cheer_a">Ух ты!</string>
+    <string name="cheer_b">Ого!</string>
+    <string name="cheer_c">Боинг!</string>
+    <string name="cheer_d">Вжух!</string>
+    <string name="cheer_e">Ура!</string>
+    <string name="cheer_f">Та-дам!</string>
 </resources>

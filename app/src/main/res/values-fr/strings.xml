@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">Comment ça marche - Le corps</string>
     <string name="title">Comment ça marche</string>
-    <string name="subtitle">Corps</string>
     <string name="layer_body">Moi</string>
     <string name="layer_inside">Dedans</string>
     <string name="layer_bones">Os</string>
     <string name="layer_muscles">Muscles</string>
-    <string name="hint_body">Touche les étoiles ! Glisse pour me faire tourner.</string>
-    <string name="hint_inside">Touche un organe pour voir comment il marche !</string>
-    <string name="hint_bones">Touche mes os !</string>
-    <string name="hint_muscles">Touche mes muscles !</string>
-    <string name="hint_skin_try_sparkles">Touche une étoile ou change de vue en bas !</string>
     <string name="cd_viewer">Corps en 3D. Glisse pour tourner, pince pour zoomer, touche une partie pour la découvrir.</string>
     <string name="cd_close">Retour au corps</string>
     <string name="cd_read_aloud_on">La lecture à voix haute est activée. Touche pour l\'arrêter.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">Serre-les pour te recroqueviller et t\'asseoir !</string>
     <string name="core_muscles_3">Ils t\'aident à t\'asseoir droit, à rire et à tousser.</string>
     <string name="core_muscles_fact">Le hoquet arrive quand un muscle sous tes poumons sursaute !</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Accueil</string>
+    <string name="cd_prev_step">Étape précédente</string>
+    <string name="cd_next_step">Étape suivante</string>
+    <string name="cd_replay">Rejouer</string>
+    <string name="cd_rotate_left">Tourner à gauche</string>
+    <string name="cd_rotate_right">Tourner à droite</string>
+    <string name="cd_settings">Réglages pour les grands</string>
+    <string name="cd_gate_delete">Effacer</string>
+    <string name="cd_gate_close">Fermer</string>
+    <string name="gate_title">Réservé aux grands</string>
+    <string name="gate_question">Combien font %1$d × %2$d ?</string>
+    <string name="gate_wrong">Pas tout à fait. Essaie une autre !</string>
+    <string name="settings_title">Réglages</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_read_aloud">Lecture à voix haute</string>
+    <string name="settings_sounds">Sons rigolos</string>
+    <string name="settings_privacy">Pas de pub. Pas de compte. Pas d\'internet. Rien ne quitte ce téléphone.</string>
+    <string name="cheer_a">Waouh !</string>
+    <string name="cheer_b">Oh là là !</string>
+    <string name="cheer_c">Boing !</string>
+    <string name="cheer_d">Zoum !</string>
+    <string name="cheer_e">Youpi !</string>
+    <string name="cheer_f">Tadam !</string>
 </resources>

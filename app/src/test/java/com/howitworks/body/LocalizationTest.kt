@@ -71,6 +71,9 @@ class LocalizationTest {
     private fun viewer() = rule.onNodeWithContentDescription(string(R.string.cd_viewer))
 
     private fun openPicker() {
+        rule.onNodeWithContentDescription(string(R.string.cd_settings)).performClick()
+        settle(400)
+        rule.solveParentGate({ a, b -> string(R.string.gate_question, a, b) }) { settle(600) }
         rule.onNodeWithContentDescription(string(R.string.cd_language)).performClick()
         settle(500)
     }
@@ -162,7 +165,8 @@ class LocalizationTest {
         openPicker()
         shot("21-ar-picker")
         rule.onNodeWithContentDescription(AppLanguage.ARABIC.nativeName).performClick()
-        settle(500)
+        settle(1500)
+        waitForViewer()
         openHeart()
         rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
         // the back button sits on the right in a right-to-left layout

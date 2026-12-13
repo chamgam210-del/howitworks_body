@@ -10,10 +10,18 @@ import androidx.compose.runtime.setValue
 class Settings(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("how_it_works_prefs", Context.MODE_PRIVATE)
 
-    var readAloud by mutableStateOf(prefs.getBoolean(KEY_READ_ALOUD, false))
+    var readAloud by mutableStateOf(prefs.getBoolean(KEY_READ_ALOUD, true))
         private set
     var skinToneIndex by mutableIntStateOf(prefs.getInt(KEY_SKIN, 1).coerceIn(0, SKIN_TONES.lastIndex))
         private set
+
+    var soundOn by mutableStateOf(prefs.getBoolean(KEY_SOUND, true))
+        private set
+
+    fun updateSound(value: Boolean) {
+        soundOn = value
+        prefs.edit().putBoolean(KEY_SOUND, value).apply()
+    }
 
     /** Language tag the child picked in the app, or null to follow the device language. */
     var languageTag: String? by mutableStateOf(prefs.getString(KEY_LANGUAGE, null))
@@ -46,6 +54,7 @@ class Settings(context: Context) {
         private const val KEY_READ_ALOUD = "read_aloud"
         private const val KEY_SKIN = "skin_tone"
         private const val KEY_LANGUAGE = "language"
+        private const val KEY_SOUND = "sound"
 
         fun savedLanguage(context: Context): String? =
             context.applicationContext.getSharedPreferences("how_it_works_prefs", Context.MODE_PRIVATE).getString(KEY_LANGUAGE, null)

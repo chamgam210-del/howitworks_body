@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">身体是怎么工作的</string>
     <string name="title">它是怎么工作的</string>
-    <string name="subtitle">身体</string>
     <string name="layer_body">我</string>
     <string name="layer_inside">里面</string>
     <string name="layer_bones">骨头</string>
     <string name="layer_muscles">肌肉</string>
-    <string name="hint_body">点一点小星星！拖一拖，我就会转圈。</string>
-    <string name="hint_inside">点一点器官，看看它是怎么工作的！</string>
-    <string name="hint_bones">点一点我的骨头！</string>
-    <string name="hint_muscles">点一点我的肌肉！</string>
-    <string name="hint_skin_try_sparkles">点一颗小星星，或者在下面换个视角吧！</string>
     <string name="cd_viewer">3D身体。拖动可以旋转，两指张开可以放大，点一点身体部位就能了解它。</string>
     <string name="cd_close">回到身体</string>
     <string name="cd_read_aloud_on">朗读已打开。点一下关闭。</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">用力收紧它们，就能蜷起来、坐起来！</string>
     <string name="core_muscles_3">它们帮你坐直、大笑和咳嗽。</string>
     <string name="core_muscles_fact">肺下面的一块肌肉蹦一下，你就会打嗝！</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">回家</string>
+    <string name="cd_prev_step">上一步</string>
+    <string name="cd_next_step">下一步</string>
+    <string name="cd_replay">再播放一次</string>
+    <string name="cd_rotate_left">向左转</string>
+    <string name="cd_rotate_right">向右转</string>
+    <string name="cd_settings">大人设置</string>
+    <string name="cd_gate_delete">删除</string>
+    <string name="cd_gate_close">关闭</string>
+    <string name="gate_title">仅限大人</string>
+    <string name="gate_question">%1$d × %2$d 等于多少？</string>
+    <string name="gate_wrong">不对哦。换一道题试试！</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_read_aloud">朗读</string>
+    <string name="settings_sounds">有趣的声音</string>
+    <string name="settings_privacy">没有广告，没有账号，不联网，任何内容都不会离开这部手机。</string>
+    <string name="cheer_a">哇！</string>
+    <string name="cheer_b">哎呀！</string>
+    <string name="cheer_c">嘣！</string>
+    <string name="cheer_d">嗖！</string>
+    <string name="cheer_e">太棒了！</string>
+    <string name="cheer_f">哒哒！</string>
 </resources>

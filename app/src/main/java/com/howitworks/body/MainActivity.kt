@@ -42,7 +42,11 @@ import com.howitworks.body.ui.MissingVoiceDialog
 import com.howitworks.body.ui.ExplainScreen
 import com.howitworks.body.ui.HomeScreen
 import com.howitworks.body.ui.HowItWorksTheme
+import androidx.compose.ui.res.stringResource
+import com.howitworks.body.ui.ParentGate
 import com.howitworks.body.ui.Settings
+import com.howitworks.body.ui.SettingsScreen
+import com.howitworks.body.speech.SoundFx
 import com.howitworks.body.ui.ViewerCamera
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -85,15 +89,20 @@ internal fun AppRoot(initialPart: PartId?) {
     var layerName by rememberSaveable { mutableStateOf(Layer.BODY.name) }
     var selectedName by rememberSaveable { mutableStateOf(initialPart?.name) }
     var showLanguages by rememberSaveable { mutableStateOf(false) }
-    var voiceDialogDismissed by rememberSaveable(language.tag) { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
+    var gateFor by rememberSaveable { mutableStateOf<String?>(null) }
     var voiceDialog by remember { mutableStateOf(false) }
     var pressed by remember { mutableStateOf<PartId?>(null) }
     var lastShown by remember { mutableStateOf(selectedName?.let { PartId.valueOf(it) }) }
     val selected = selectedName?.let { PartId.valueOf(it) }
     if (selected != null) lastShown = selected
+    val sfx = remember { SoundFx(settings.soundOn) }
+    sfx.enabled = settings.soundOn
 
+    BackHandler(enabled = gateFor != null) { gateFor = null }
     BackHandler(enabled = showLanguages) { showLanguages = false }
-    BackHandler(enabled = selected != null && !showLanguages) { selectedName = null; pressed = null }
+    BackHandler(enabled = showSettings && !showLanguages && gateFor == null) { showSettings = false }
+    BackHandler(enabled = selected != null && !showSettings && !showLanguages && gateFor == null) { selectedName = null; pressed = null }
 
     val readAloudOn = settings.readAloud && (speaker.state == VoiceState.Ready || speaker.state == VoiceState.Loading)
     val toggleReadAloud: () -> Unit = {
@@ -101,24 +110,20 @@ internal fun AppRoot(initialPart: PartId?) {
             readAloudOn -> { settings.updateReadAloud(false); speaker.stop() }
             speaker.state == VoiceState.Unavailable ->
                 android.widget.Toast.makeText(context, R.string.tts_unavailable, android.widget.Toast.LENGTH_SHORT).show()
-            speaker.state == VoiceState.MissingVoice -> voiceDialog = true
+            speaker.state == VoiceState.MissingVoice -> gateFor = GATE_VOICE
             else -> settings.updateReadAloud(true)
         }
-    }
-    LaunchedEffect(speaker.state, settings.readAloud) {
-        if (settings.readAloud && speaker.state == VoiceState.MissingVoice && !voiceDialogDismissed) voiceDialog = true
     }
     if (voiceDialog) {
         MissingVoiceDialog(
             languageName = language.nativeName,
             onGetVoice = {
                 voiceDialog = false
-                voiceDialogDismissed = true
                 if (!speaker.openVoiceInstaller(context)) {
                     android.widget.Toast.makeText(context, R.string.tts_unavailable, android.widget.Toast.LENGTH_SHORT).show()
                 }
             },
-            onDismiss = { voiceDialog = false; voiceDialogDismissed = true },
+            onDismiss = { voiceDialog = false },
         )
     }
 
@@ -127,19 +132,18 @@ internal fun AppRoot(initialPart: PartId?) {
     Box(Modifier.fillMaxSize()) {
         HomeScreen(
             layer = Layer.valueOf(layerName),
-            onLayerChange = { layerName = it.name },
+            onLayerChange = { layerName = it.name; sfx.play(SoundFx.Kind.TICK) },
             parts = parts,
             camera = camera,
             skinColor = settings.skinColor,
             pressed = pressed,
             readAloud = readAloudOn,
             onToggleReadAloud = toggleReadAloud,
-            onNextSkin = settings::nextSkinTone,
-            languageFlag = if (settings.languageTag == null) "\uD83C\uDF10" else language.flag,
-            onOpenLanguage = { showLanguages = true },
-            letterSpacing = language.usesLetterSpacing,
+            onNextSkin = { settings.nextSkinTone(); sfx.play(SoundFx.Kind.POP) },
+            onOpenSettings = { gateFor = GATE_SETTINGS },
             onPartTap = { id ->
                 pressed = id
+                sfx.play(SoundFx.Kind.BOING)
                 scope.launch {
                     delay(200)
                     selectedName = id.name
@@ -160,9 +164,29 @@ internal fun AppRoot(initialPart: PartId?) {
                     readAloud = readAloudOn,
                     onToggleReadAloud = toggleReadAloud,
                     onBack = { selectedName = null; pressed = null },
+                    sfx = sfx,
                     modifier = Modifier.safeDrawingPadding(),
                 )
             }
+        }
+        AnimatedVisibility(
+            visible = showSettings,
+            enter = fadeIn(tween(200)) + scaleIn(tween(240), initialScale = 0.92f),
+            exit = fadeOut(tween(140)),
+        ) {
+            SettingsScreen(
+                languageFlag = if (settings.languageTag == null) "\uD83C\uDF10" else language.flag,
+                languageName = if (settings.languageTag == null) stringResource(R.string.language_auto) else language.nativeName,
+                readAloud = readAloudOn,
+                voiceMissing = speaker.state == VoiceState.MissingVoice,
+                soundOn = settings.soundOn,
+                onReadAloud = { on -> if (on && speaker.state == VoiceState.MissingVoice) voiceDialog = true else settings.updateReadAloud(on) },
+                onSound = settings::updateSound,
+                onOpenLanguage = { showLanguages = true },
+                onGetVoice = { voiceDialog = true },
+                onBack = { showSettings = false },
+                modifier = Modifier.safeDrawingPadding(),
+            )
         }
         AnimatedVisibility(
             visible = showLanguages,
@@ -173,6 +197,7 @@ internal fun AppRoot(initialPart: PartId?) {
                 selected = AppLanguage.fromTag(settings.languageTag),
                 onPick = { picked ->
                     showLanguages = false
+                    showSettings = false
                     if (picked?.tag != settings.languageTag) {
                         settings.updateLanguage(picked?.tag)
                         context.findActivity()?.recreate()
@@ -182,8 +207,22 @@ internal fun AppRoot(initialPart: PartId?) {
                 modifier = Modifier.safeDrawingPadding(),
             )
         }
+        if (gateFor != null) {
+            ParentGate(
+                onPass = {
+                    val target = gateFor
+                    gateFor = null
+                    if (target == GATE_VOICE) voiceDialog = true else showSettings = true
+                },
+                onClose = { gateFor = null },
+                modifier = Modifier.safeDrawingPadding(),
+            )
+        }
     }
 }
+
+private const val GATE_SETTINGS = "settings"
+private const val GATE_VOICE = "voice"
 
 private fun Context.findActivity(): Activity? {
     var c: Context? = this

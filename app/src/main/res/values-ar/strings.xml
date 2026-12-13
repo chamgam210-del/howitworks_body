@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">كيف يعمل جسمي</string>
     <string name="title">كيف يعمل</string>
-    <string name="subtitle">الجسم</string>
     <string name="layer_body">أنا</string>
     <string name="layer_inside">من الداخل</string>
     <string name="layer_bones">العظام</string>
     <string name="layer_muscles">العضلات</string>
-    <string name="hint_body">المس النجوم! اسحب لتدوّرني.</string>
-    <string name="hint_inside">المس عضوًا لترى كيف يعمل!</string>
-    <string name="hint_bones">المس عظامي!</string>
-    <string name="hint_muscles">المس عضلاتي!</string>
-    <string name="hint_skin_try_sparkles">المس نجمة أو غيّر العرض من الأسفل!</string>
     <string name="cd_viewer">جسم ثلاثي الأبعاد. اسحب للتدوير، وباعد بين أصابعك للتكبير، والمس جزءًا لتتعرف عليه.</string>
     <string name="cd_close">العودة إلى الجسم</string>
     <string name="cd_read_aloud_on">القراءة بصوت عالٍ تعمل. المس لإيقافها.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">شدّها لتنكمش وتجلس!</string>
     <string name="core_muscles_3">تساعدك على الجلوس باستقامة والضحك والسعال.</string>
     <string name="core_muscles_fact">يحدث الفُواق عندما تقفز عضلة تحت رئتيك!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">الرئيسية</string>
+    <string name="cd_prev_step">الخطوة السابقة</string>
+    <string name="cd_next_step">الخطوة التالية</string>
+    <string name="cd_replay">أعد التشغيل</string>
+    <string name="cd_rotate_left">أدِر لليسار</string>
+    <string name="cd_rotate_right">أدِر لليمين</string>
+    <string name="cd_settings">إعدادات للكبار</string>
+    <string name="cd_gate_delete">مسح</string>
+    <string name="cd_gate_close">إغلاق</string>
+    <string name="gate_title">للكبار فقط</string>
+    <string name="gate_question">كم يساوي %1$d × %2$d؟</string>
+    <string name="gate_wrong">ليس تمامًا. جرّب سؤالًا جديدًا!</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_read_aloud">القراءة بصوت عالٍ</string>
+    <string name="settings_sounds">أصوات ممتعة</string>
+    <string name="settings_privacy">لا إعلانات. لا حسابات. لا إنترنت. لا شيء يغادر هذا الهاتف.</string>
+    <string name="cheer_a">واو!</string>
+    <string name="cheer_b">يا سلام!</string>
+    <string name="cheer_c">بوينغ!</string>
+    <string name="cheer_d">زوووم!</string>
+    <string name="cheer_e">هيه!</string>
+    <string name="cheer_f">تاداا!</string>
 </resources>

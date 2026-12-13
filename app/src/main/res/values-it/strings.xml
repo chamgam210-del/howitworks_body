@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">Come funziona - Il corpo</string>
     <string name="title">Come funziona</string>
-    <string name="subtitle">Corpo</string>
     <string name="layer_body">Io</string>
     <string name="layer_inside">Dentro</string>
     <string name="layer_bones">Ossa</string>
     <string name="layer_muscles">Muscoli</string>
-    <string name="hint_body">Tocca le stelline! Trascina per farmi girare.</string>
-    <string name="hint_inside">Tocca un organo per vedere come funziona!</string>
-    <string name="hint_bones">Tocca le mie ossa!</string>
-    <string name="hint_muscles">Tocca i miei muscoli!</string>
-    <string name="hint_skin_try_sparkles">Tocca una stellina o cambia vista qui sotto!</string>
     <string name="cd_viewer">Corpo in 3D. Trascina per girare, pizzica per ingrandire, tocca una parte per scoprirla.</string>
     <string name="cd_close">Torna al corpo</string>
     <string name="cd_read_aloud_on">La lettura ad alta voce è attiva. Tocca per spegnerla.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">Stringili per rannicchiarti e metterti seduto!</string>
     <string name="core_muscles_3">Ti aiutano a stare seduto dritto, a ridere e a tossire.</string>
     <string name="core_muscles_fact">Il singhiozzo arriva quando un muscolo sotto i polmoni fa un salto!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Home</string>
+    <string name="cd_prev_step">Passo precedente</string>
+    <string name="cd_next_step">Passo successivo</string>
+    <string name="cd_replay">Rivedi</string>
+    <string name="cd_rotate_left">Gira a sinistra</string>
+    <string name="cd_rotate_right">Gira a destra</string>
+    <string name="cd_settings">Impostazioni per i grandi</string>
+    <string name="cd_gate_delete">Cancella</string>
+    <string name="cd_gate_close">Chiudi</string>
+    <string name="gate_title">Solo per i grandi</string>
+    <string name="gate_question">Quanto fa %1$d × %2$d?</string>
+    <string name="gate_wrong">Non proprio. Prova con un\'altra!</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_language">Lingua</string>
+    <string name="settings_read_aloud">Lettura ad alta voce</string>
+    <string name="settings_sounds">Suoni divertenti</string>
+    <string name="settings_privacy">Niente pubblicità. Niente account. Niente internet. Nulla esce da questo telefono.</string>
+    <string name="cheer_a">Wow!</string>
+    <string name="cheer_b">Oplà!</string>
+    <string name="cheer_c">Boing!</string>
+    <string name="cheer_d">Zoom!</string>
+    <string name="cheer_e">Evviva!</string>
+    <string name="cheer_f">Tadà!</string>
 </resources>

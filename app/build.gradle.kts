@@ -37,6 +37,9 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            (project.findProperty("galleryParts") as String?)?.let { test.systemProperty("gallery.parts", it) }
+        }
     }
     lint {
         abortOnError = true

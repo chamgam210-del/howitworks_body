@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">몸은 어떻게 움직일까</string>
     <string name="title">어떻게 움직일까</string>
-    <string name="subtitle">몸</string>
     <string name="layer_body">나</string>
     <string name="layer_inside">속</string>
     <string name="layer_bones">뼈</string>
     <string name="layer_muscles">근육</string>
-    <string name="hint_body">반짝이를 눌러 보세요! 끌어서 나를 돌려 보세요.</string>
-    <string name="hint_inside">장기를 눌러서 어떻게 움직이는지 보세요!</string>
-    <string name="hint_bones">내 뼈를 눌러 보세요!</string>
-    <string name="hint_muscles">내 근육을 눌러 보세요!</string>
-    <string name="hint_skin_try_sparkles">반짝이를 누르거나 아래에서 다른 모습을 골라 보세요!</string>
     <string name="cd_viewer">3D 몸. 끌어서 돌리고, 두 손가락을 벌려서 크게 하고, 몸의 한 부분을 눌러서 알아보세요.</string>
     <string name="cd_close">몸으로 돌아가기</string>
     <string name="cd_read_aloud_on">소리 내어 읽기가 켜져 있어요. 끄려면 누르세요.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">꾹 힘주면 몸을 말고 일어나 앉을 수 있어요!</string>
     <string name="core_muscles_3">똑바로 앉고, 웃고, 기침하는 걸 도와줘요.</string>
     <string name="core_muscles_fact">폐 아래의 근육이 폴짝 뛰면 딸꾹질이 나요!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">처음으로</string>
+    <string name="cd_prev_step">이전 단계</string>
+    <string name="cd_next_step">다음 단계</string>
+    <string name="cd_replay">다시 보기</string>
+    <string name="cd_rotate_left">왼쪽으로 돌리기</string>
+    <string name="cd_rotate_right">오른쪽으로 돌리기</string>
+    <string name="cd_settings">어른용 설정</string>
+    <string name="cd_gate_delete">지우기</string>
+    <string name="cd_gate_close">닫기</string>
+    <string name="gate_title">어른만 들어갈 수 있어요</string>
+    <string name="gate_question">%1$d × %2$d는 얼마일까요?</string>
+    <string name="gate_wrong">아니에요. 다른 문제를 풀어 봐요!</string>
+    <string name="settings_title">설정</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_read_aloud">소리 내어 읽기</string>
+    <string name="settings_sounds">재미있는 소리</string>
+    <string name="settings_privacy">광고도, 계정도, 인터넷도 없어요. 이 휴대폰 밖으로 나가는 것은 없어요.</string>
+    <string name="cheer_a">와!</string>
+    <string name="cheer_b">우와!</string>
+    <string name="cheer_c">보잉!</string>
+    <string name="cheer_d">슝!</string>
+    <string name="cheer_e">야호!</string>
+    <string name="cheer_f">짠!</string>
 </resources>

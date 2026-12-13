@@ -7,6 +7,8 @@ import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.PartId
 import com.howitworks.body.scenes.SceneSpec
 import com.howitworks.body.scenes.Scenes
+import com.howitworks.body.speech.VoiceProfile
+import com.howitworks.body.speech.voiceFor
 
 /** Everything the explanation screen needs to know about one body part. */
 class PartInfo(
@@ -17,7 +19,9 @@ class PartInfo(
     val accent: Color,
     val tint: Color,
     val scene: SceneSpec,
-)
+) {
+    val voice: VoiceProfile get() = voiceFor(id)
+}
 
 object PartCatalog {
     private fun info(
@@ -52,6 +56,14 @@ object PartCatalog {
     ).associateBy { it.id }
 
     operator fun get(id: PartId): PartInfo = all.getValue(id)
+
+    /** The parts that can be explained in each view, in the order they appear in the picture strip. */
+    fun partsIn(layer: Layer): List<PartId> = when (layer) {
+        Layer.BODY -> listOf(PartId.SKIN, PartId.EYES, PartId.EARS, PartId.NOSE, PartId.MOUTH)
+        Layer.INSIDE -> listOf(PartId.BRAIN, PartId.HEART, PartId.LUNGS, PartId.STOMACH, PartId.INTESTINES)
+        Layer.BONES -> listOf(PartId.SKULL, PartId.RIBS, PartId.SPINE, PartId.ARM_BONES, PartId.LEG_BONES)
+        Layer.MUSCLES -> listOf(PartId.ARM_MUSCLES, PartId.LEG_MUSCLES, PartId.CORE_MUSCLES)
+    }
 
     val layerLabels = mapOf(
         Layer.BODY to R.string.layer_body,

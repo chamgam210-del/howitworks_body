@@ -76,6 +76,12 @@ class ViewerCamera {
         panY = panY.coerceIn(-my, my)
     }
 
+    /** Spins the body by [delta] radians with a smooth ease, for the big turn buttons. */
+    suspend fun animateYawBy(delta: Float) {
+        val from = yaw
+        Animatable(0f).animateTo(1f, tween(420)) { yaw = from + delta * value }
+    }
+
     suspend fun animateReset() {
         val fromYaw = yaw
         val fromPitch = pitch
@@ -175,7 +181,7 @@ fun BodyViewer(
                 detectTapGestures { pos ->
                     val r = renderers.getValue(currentLayer)
                     r.update(camera.yaw, camera.pitch, camera.zoom, camera.panX, camera.panY, size.width.toFloat(), size.height.toFloat(), currentSkin, currentPressed)
-                    val hit = r.hitTest(pos.x, pos.y, 34f * density)
+                    val hit = r.hitTest(pos.x, pos.y, 52f * density)
                     if (hit != null) onTap(hit) else onEmpty()
                 }
             },

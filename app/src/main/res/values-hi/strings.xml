@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">यह कैसे काम करता है - शरीर</string>
     <string name="title">यह कैसे काम करता है</string>
-    <string name="subtitle">शरीर</string>
     <string name="layer_body">मैं</string>
     <string name="layer_inside">अंदर</string>
     <string name="layer_bones">हड्डियाँ</string>
     <string name="layer_muscles">मांसपेशियाँ</string>
-    <string name="hint_body">सितारों को छुओ! मुझे घुमाने के लिए खींचो।</string>
-    <string name="hint_inside">किसी अंग को छुओ और देखो वह कैसे काम करता है!</string>
-    <string name="hint_bones">मेरी हड्डियों को छुओ!</string>
-    <string name="hint_muscles">मेरी मांसपेशियों को छुओ!</string>
-    <string name="hint_skin_try_sparkles">कोई सितारा छुओ या नीचे से दूसरा दृश्य चुनो!</string>
     <string name="cd_viewer">3D शरीर। घुमाने के लिए खींचो, बड़ा करने के लिए दो उँगलियाँ फैलाओ, और किसी हिस्से को छूकर उसके बारे में जानो।</string>
     <string name="cd_close">शरीर पर वापस</string>
     <string name="cd_read_aloud_on">ज़ोर से पढ़ना चालू है। बंद करने के लिए छुओ।</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">उन्हें दबाओ, तो तुम सिकुड़ सकते हो और उठकर बैठ सकते हो!</string>
     <string name="core_muscles_3">वे सीधे बैठने, हँसने और खाँसने में मदद करती हैं।</string>
     <string name="core_muscles_fact">हिचकी तब आती है जब फेफड़ों के नीचे की मांसपेशी उछल पड़ती है!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">होम</string>
+    <string name="cd_prev_step">पिछला कदम</string>
+    <string name="cd_next_step">अगला कदम</string>
+    <string name="cd_replay">फिर से चलाएँ</string>
+    <string name="cd_rotate_left">बाएँ घुमाएँ</string>
+    <string name="cd_rotate_right">दाएँ घुमाएँ</string>
+    <string name="cd_settings">बड़ों के लिए सेटिंग</string>
+    <string name="cd_gate_delete">मिटाएँ</string>
+    <string name="cd_gate_close">बंद करें</string>
+    <string name="gate_title">सिर्फ़ बड़ों के लिए</string>
+    <string name="gate_question">%1$d × %2$d कितना होता है?</string>
+    <string name="gate_wrong">ठीक नहीं। नया सवाल आज़माओ!</string>
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_read_aloud">ज़ोर से पढ़ना</string>
+    <string name="settings_sounds">मज़ेदार आवाज़ें</string>
+    <string name="settings_privacy">कोई विज्ञापन नहीं। कोई खाता नहीं। कोई इंटरनेट नहीं। इस फ़ोन से कुछ बाहर नहीं जाता।</string>
+    <string name="cheer_a">वाह!</string>
+    <string name="cheer_b">अरे वाह!</string>
+    <string name="cheer_c">बोइंग!</string>
+    <string name="cheer_d">ज़ूम!</string>
+    <string name="cheer_e">हुर्रे!</string>
+    <string name="cheer_f">ता-दा!</string>
 </resources>

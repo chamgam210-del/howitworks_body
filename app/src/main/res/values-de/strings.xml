@@ -2,16 +2,10 @@
 <resources>
     <string name="app_name">So funktioniert\'s - Körper</string>
     <string name="title">So funktioniert\'s</string>
-    <string name="subtitle">Körper</string>
     <string name="layer_body">Ich</string>
     <string name="layer_inside">Innen</string>
     <string name="layer_bones">Knochen</string>
     <string name="layer_muscles">Muskeln</string>
-    <string name="hint_body">Tippe auf die Sterne! Wische, um mich zu drehen.</string>
-    <string name="hint_inside">Tippe auf ein Organ und sieh, wie es funktioniert!</string>
-    <string name="hint_bones">Tippe auf meine Knochen!</string>
-    <string name="hint_muscles">Tippe auf meine Muskeln!</string>
-    <string name="hint_skin_try_sparkles">Tippe auf einen Stern oder wähle unten eine andere Ansicht!</string>
     <string name="cd_viewer">3D-Körper. Wische zum Drehen, zieh zwei Finger zum Zoomen, tippe auf ein Körperteil, um mehr zu erfahren.</string>
     <string name="cd_close">Zurück zum Körper</string>
     <string name="cd_read_aloud_on">Vorlesen ist an. Tippen zum Ausschalten.</string>
@@ -123,4 +117,29 @@
     <string name="core_muscles_2">Spann sie an, um dich einzurollen und aufzusetzen!</string>
     <string name="core_muscles_3">Sie helfen dir, gerade zu sitzen, zu lachen und zu husten.</string>
     <string name="core_muscles_fact">Schluckauf entsteht, wenn ein Muskel unter deiner Lunge hüpft!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Start</string>
+    <string name="cd_prev_step">Vorheriger Schritt</string>
+    <string name="cd_next_step">Nächster Schritt</string>
+    <string name="cd_replay">Nochmal abspielen</string>
+    <string name="cd_rotate_left">Nach links drehen</string>
+    <string name="cd_rotate_right">Nach rechts drehen</string>
+    <string name="cd_settings">Einstellungen für Erwachsene</string>
+    <string name="cd_gate_delete">Löschen</string>
+    <string name="cd_gate_close">Schließen</string>
+    <string name="gate_title">Nur für Erwachsene</string>
+    <string name="gate_question">Was ist %1$d × %2$d?</string>
+    <string name="gate_wrong">Nicht ganz. Versuch eine neue!</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_read_aloud">Vorlesen</string>
+    <string name="settings_sounds">Lustige Geräusche</string>
+    <string name="settings_privacy">Keine Werbung. Keine Konten. Kein Internet. Nichts verlässt dieses Handy.</string>
+    <string name="cheer_a">Wow!</string>
+    <string name="cheer_b">Hui!</string>
+    <string name="cheer_c">Boing!</string>
+    <string name="cheer_d">Wusch!</string>
+    <string name="cheer_e">Juhu!</string>
+    <string name="cheer_f">Tada!</string>
 </resources>
