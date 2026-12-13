@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">How it Works - Body</string>
+    <string name="title">How it Works</string>
+
+    <!-- layers -->
+    <string name="layer_body">Me</string>
+    <string name="layer_inside">Inside</string>
+    <string name="layer_bones">Bones</string>
+    <string name="layer_muscles">Muscles</string>
+
+
+    <!-- buttons / accessibility -->
+    <string name="cd_viewer">3D body. Drag to spin, pinch to zoom, tap a part to learn about it.</string>
+    <string name="cd_close">Back to the body</string>
+    <string name="cd_read_aloud_on">Read aloud is on. Tap to turn off.</string>
+    <string name="cd_read_aloud_off">Read aloud is off. Tap to turn on.</string>
+    <string name="cd_reset_view">Reset the view</string>
+    <string name="cd_skin_tone">Change skin colour</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_say_it">Read this to me</string>
+    <string name="cd_stop_speaking">Stop reading</string>
+    <string name="cd_step">Step %1$d of %2$d</string>
+    <string name="cd_animation">Animation showing how the %1$s works</string>
+    <string name="cd_language">Change language</string>
+    <string name="did_you_know">Did you know?</string>
+    <string name="tts_unavailable">Read aloud is not available on this device.</string>
+    <string name="language_title">Pick your language</string>
+    <string name="language_auto">Phone language</string>
+    <string name="tts_no_voice">This phone needs a voice to read to you in this language.</string>
+    <string name="tts_get_voice">Get the voice</string>
+    <string name="not_now">Not now</string>
+    <string name="loading">Getting the body ready…</string>
+
+    <!-- part names -->
+    <string name="part_skin">Skin</string>
+    <string name="part_eyes">Eyes</string>
+    <string name="part_ears">Ears</string>
+    <string name="part_nose">Nose</string>
+    <string name="part_mouth">Mouth</string>
+    <string name="part_brain">Brain</string>
+    <string name="part_heart">Heart</string>
+    <string name="part_lungs">Lungs</string>
+    <string name="part_stomach">Stomach</string>
+    <string name="part_intestines">Intestines</string>
+    <string name="part_skull">Skull</string>
+    <string name="part_ribs">Ribs</string>
+    <string name="part_spine">Spine</string>
+    <string name="part_arm_bones">Arm bones</string>
+    <string name="part_leg_bones">Leg bones</string>
+    <string name="part_arm_muscles">Arm muscles</string>
+    <string name="part_leg_muscles">Leg muscles</string>
+    <string name="part_core_muscles">Tummy muscles</string>
+
+    <!-- captions: three short steps per part, plus one fun fact -->
+    <string name="skin_1">Skin covers and protects your whole body.</string>
+    <string name="skin_2">Touch something and nerves tell your brain.</string>
+    <string name="skin_3">When you get hot, you sweat to cool down!</string>
+    <string name="skin_fact">Your skin is the biggest organ in your body!</string>
+
+    <string name="eyes_1">Light bounces off things and goes into your eye.</string>
+    <string name="eyes_2">Your eye squeezes the light into a tiny picture.</string>
+    <string name="eyes_3">Your brain flips the picture the right way up!</string>
+    <string name="eyes_fact">Your pupil gets small in bright light and big in the dark.</string>
+
+    <string name="ears_1">Sounds are wiggles in the air.</string>
+    <string name="ears_2">Your eardrum wiggles and tiny bones pass it on.</string>
+    <string name="ears_3">A message zips to your brain. Now you hear!</string>
+    <string name="ears_fact">The smallest bones in your body are inside your ears!</string>
+
+    <string name="nose_1">Yummy smells float in the air.</string>
+    <string name="nose_2">You sniff them up your nose.</string>
+    <string name="nose_3">Your nose tells your brain: cookies!</string>
+    <string name="nose_fact">Your nose can tell thousands of different smells apart.</string>
+
+    <string name="mouth_1">Chomp! Your teeth bite and chew.</string>
+    <string name="mouth_2">Spit, called saliva, makes food soft and mushy.</string>
+    <string name="mouth_3">Your tongue pushes it down. Gulp!</string>
+    <string name="mouth_fact">Your tongue helps you taste sweet, sour, salty and more.</string>
+
+    <string name="brain_1">Ouch! Your hand feels something hot.</string>
+    <string name="brain_2">A message zips up to your brain.</string>
+    <string name="brain_3">Your brain says MOVE! and your hand pulls away.</string>
+    <string name="brain_fact">Messages in your nerves can zoom faster than a race car!</string>
+
+    <string name="heart_1">Squeeze! Your heart is a strong muscle.</string>
+    <string name="heart_2">It pumps blood to your lungs to grab fresh air.</string>
+    <string name="heart_3">Then blood zooms all around your body!</string>
+    <string name="heart_fact">Your heart beats about 100,000 times every day!</string>
+
+    <string name="lungs_1">Breathe in! Air fills your lungs like balloons.</string>
+    <string name="lungs_2">Breathe out! The air goes back outside.</string>
+    <string name="lungs_3">Your lungs give your blood fresh air to share.</string>
+    <string name="lungs_fact">You breathe in and out thousands of times every day!</string>
+
+    <string name="stomach_1">Yum! Food slides down to your tummy.</string>
+    <string name="stomach_2">Your stomach squishes and mixes it all up.</string>
+    <string name="stomach_3">Now it is mushy and ready for the next stop!</string>
+    <string name="stomach_fact">Your stomach makes a special juice that breaks food into tiny bits.</string>
+
+    <string name="intestines_1">Mushy food wiggles through a long, long tube.</string>
+    <string name="intestines_2">The good stuff soaks into your blood.</string>
+    <string name="intestines_3">Blood carries it everywhere to give you energy!</string>
+    <string name="intestines_fact">Your intestines are longer than a car if you stretch them out!</string>
+
+    <string name="skull_1">Bonk! Something bumps your head.</string>
+    <string name="skull_2">Your skull is hard, like a helmet.</string>
+    <string name="skull_3">Your soft brain stays safe inside!</string>
+    <string name="skull_fact">Your skull is made of lots of bones that fit together.</string>
+
+    <string name="ribs_1">Your ribs make a bony cage in your chest.</string>
+    <string name="ribs_2">They keep your heart and lungs safe.</string>
+    <string name="ribs_3">They swing up and out when you breathe!</string>
+    <string name="ribs_fact">Most people have 24 ribs, 12 on each side.</string>
+
+    <string name="spine_1">Your spine is a stack of little bones.</string>
+    <string name="spine_2">It lets you bend, twist and stand tall.</string>
+    <string name="spine_3">Inside, it protects the nerves that talk to your brain.</string>
+    <string name="spine_fact">The little bones in your spine are called vertebrae.</string>
+
+    <string name="arm_bones_1">Bones are hard and strong. They hold you up.</string>
+    <string name="arm_bones_2">A joint, like your elbow, lets bones bend.</string>
+    <string name="arm_bones_3">Bones and joints help you wave, throw and hug!</string>
+    <string name="arm_bones_fact">Babies have more bones than grown-ups. Some bones join together as you grow!</string>
+
+    <string name="leg_bones_1">Your leg bones are the biggest bones you have.</string>
+    <string name="leg_bones_2">Your knee is a joint that bends.</string>
+    <string name="leg_bones_3">Walk, run and jump! Your leg bones do it all.</string>
+    <string name="leg_bones_fact">Your thigh bone is the longest and strongest bone in your body.</string>
+
+    <string name="arm_muscles_1">Muscles are stretchy ropes that pull.</string>
+    <string name="arm_muscles_2">Squeeze! The muscle gets short and fat, and your arm bends.</string>
+    <string name="arm_muscles_3">Relax! The muscle stretches out and your arm goes straight.</string>
+    <string name="arm_muscles_fact">Muscles can only pull, never push. They work in pairs!</string>
+
+    <string name="leg_muscles_1">Leg muscles pull on your leg bones.</string>
+    <string name="leg_muscles_2">Thigh and calf muscles take turns.</string>
+    <string name="leg_muscles_3">Together they help you walk, run and jump!</string>
+    <string name="leg_muscles_fact">Some of your strongest muscles are in your legs.</string>
+
+    <string name="core_muscles_1">Tummy muscles hold your middle steady.</string>
+    <string name="core_muscles_2">Squeeze them to curl up and sit up!</string>
+    <string name="core_muscles_3">They help you sit tall, laugh and cough.</string>
+    <string name="core_muscles_fact">Hiccups happen when a muscle under your lungs jumps!</string>
+
+    <!-- v2: kid-first navigation, grown-up gate, settings, cartoon voice -->
+    <string name="cd_home">Home</string>
+    <string name="cd_prev_step">Previous step</string>
+    <string name="cd_next_step">Next step</string>
+    <string name="cd_replay">Play again</string>
+    <string name="cd_rotate_left">Turn left</string>
+    <string name="cd_rotate_right">Turn right</string>
+    <string name="cd_settings">Settings for grown-ups</string>
+    <string name="cd_gate_delete">Delete</string>
+    <string name="cd_gate_close">Close</string>
+    <string name="gate_title">Grown-ups only</string>
+    <string name="gate_question">What is %1$d × %2$d?</string>
+    <string name="gate_wrong">Not quite. Try a new one!</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_read_aloud">Read aloud</string>
+    <string name="settings_sounds">Fun sounds</string>
+    <string name="settings_privacy">No ads. No accounts. No internet. Nothing leaves this phone.</string>
+    <string name="cheer_a">Wow!</string>
+    <string name="cheer_b">Whoa!</string>
+    <string name="cheer_c">Boing!</string>
+    <string name="cheer_d">Zoom!</string>
+    <string name="cheer_e">Yay!</string>
+    <string name="cheer_f">Ta-da!</string>
+</resources>

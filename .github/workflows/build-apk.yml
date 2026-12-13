@@ -1,0 +1,111 @@
+name: Build debug APK
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build APK, lint and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Accept Android SDK licenses and make sure platform 35 is installed
+        run: |
+          SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;34.0.0" > /dev/null
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the debug APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload the APK
+        id: upload-apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: how-it-works-body-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Comment the APK link on the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_URL: ${{ steps.upload-apk.outputs.artifact-url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- how-it-works-body-apk -->';
+            const body = [
+              marker,
+              '### Debug APK ready to install',
+              '',
+              `Built from commit \`${process.env.COMMIT.slice(0, 7)}\`.`,
+              '',
+              `1. [Download the APK zip](${process.env.ARTIFACT_URL}) (you need to be signed in to GitHub).`,
+              '2. Unzip it and copy `app-debug.apk` to your Android phone.',
+              '3. Open the file on the phone and allow "install unknown apps" when asked.',
+              '',
+              `All runs and artifacts: ${process.env.RUN_URL}`,
+              'Full instructions are at the top of the README.',
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Add the APK link to the run summary
+        run: |
+          {
+            echo "### Debug APK"
+            echo ""
+            echo "Download **how-it-works-body-debug-apk** from the Artifacts section at the bottom of this page,"
+            echo "unzip it and install \`app-debug.apk\` on an Android phone (see the README)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Lint
+        run: ./gradlew --no-daemon lintDebug
+
+      - name: Unit and UI tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Upload test screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-screenshots-and-reports
+          path: |
+            app/build/screenshots
+            app/build/reports/tests/testDebugUnitTest
+            app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 14
