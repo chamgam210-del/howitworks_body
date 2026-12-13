@@ -2,9 +2,11 @@ package com.howitworks.body.scenes
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -22,216 +24,262 @@ private fun heartPath(c: Offset, s: Float) = Path().apply {
     close()
 }
 
-private val Wall = Color(0xFFFFFFFF)
+private fun lengthTo(pts: List<Offset>, index: Int): Float {
+    var l = 0f
+    for (i in 0 until index.coerceAtMost(pts.size - 1)) l += dist(pts[i], pts[i + 1])
+    return l
+}
+
+private val AirPipe = Color(0xFFD9ECF7)
+private val MuscleRed = Color(0xFFE0485E)
+private val PoorBlood = Color(0xFF5E78F0)
+private val RichBlood = Color(0xFFFF4B63)
+private val PoorTube = Color(0xFFA9B9FF)
+private val RichTube = Color(0xFFFFA9B3)
 
 // ------------------------------------------------------------------ heart
 
 internal fun DrawScope.heartScene(t: Float) = unit {
-    val st = stepIndex(t)
-    val lt = stepLocal(t)
     val beat = frac(t * 6f)
-    val atrial = bump(beat, 0f, 0.22f)
-    val ventr = bump(beat, 0.2f, 0.6f)
-    val c = Offset(50f, 62f)
-    val s = 23f
+    val atrial = bump(beat, 0f, 0.24f)
+    val ventr = bump(beat, 0.22f, 0.62f)
+    val c = Offset(50f, 60f)
+    val s = 24f
 
-    val poorTube = Color(0xFF9CB0FF)
-    val richTube = Color(0xFFFF9AA6)
+    // the whole blood loop as one closed road: body -> right side -> lungs -> left side -> body
+    val roadA = curve(listOf(Offset(92f, 46f), Offset(94f, 62f), Offset(86f, 86f), Offset(58f, 94f), Offset(22f, 92f), Offset(9f, 70f), Offset(13f, 52f), Offset(29f, 44f)), 8)
+    val roadB = curve(listOf(Offset(29f, 44f), Offset(36f, 52f), Offset(36f, 62f), Offset(38f, 69f), Offset(43f, 62f), Offset(44f, 48f), Offset(44f, 34f), Offset(46f, 25f)), 8)
+    val roadC = curve(listOf(Offset(46f, 25f), Offset(43f, 15f), Offset(48f, 9f), Offset(54f, 11f), Offset(57f, 18f), Offset(56f, 25f)), 8)
+    val roadD = curve(listOf(Offset(56f, 25f), Offset(58f, 35f), Offset(62f, 44f), Offset(64f, 54f), Offset(64f, 62f), Offset(63f, 69f), Offset(70f, 65f), Offset(78f, 58f), Offset(84f, 50f), Offset(88f, 42f)), 8)
+    val road = roadA + roadB + roadC + roadD
+    val total = lengthTo(road, road.size)
+    val lungStart = lengthTo(road, roadA.size + roadB.size) / total
+    val lungEnd = lengthTo(road, roadA.size + roadB.size + roadC.size) / total
+    val bodyStart = lengthTo(road, roadA.size + roadB.size + roadC.size + roadD.size - 4) / total
 
-    // pipes: body -> right side -> lungs -> left side -> body
-    val lungC = Offset(50f, 13f)
-    val venaCava = curve(listOf(Offset(88f, 60f), Offset(86f, 82f), Offset(60f, 95f), Offset(22f, 92f), Offset(12f, 68f), Offset(16f, 50f), Offset(29f, 45f)), 8)
-    val toLungs = curve(listOf(Offset(29f, 45f), Offset(36f, 58f), Offset(37f, 68f), Offset(44f, 64f), Offset(44f, 40f), Offset(46f, 26f)), 8)
-    val fromLungs = curve(listOf(Offset(56f, 26f), Offset(58f, 36f), Offset(66f, 48f), Offset(64f, 60f), Offset(63f, 68f), Offset(70f, 64f)), 8)
-    val aorta = curve(listOf(Offset(70f, 64f), Offset(70f, 36f), Offset(78f, 20f), Offset(90f, 24f), Offset(90f, 36f)), 8)
-    tube(venaCava, 5f, poorTube, Outline, 0.9f)
-    tube(aorta, 5f, richTube, Outline, 0.9f)
-    tube(listOf(Offset(44f, 48f), Offset(46f, 28f), Offset(47f, 22f)), 5f, poorTube, Outline, 0.9f)
-    tube(listOf(Offset(56f, 22f), Offset(57f, 30f), Offset(60f, 42f)), 5f, richTube, Outline, 0.9f)
+    stage(t, Focus(Offset(50f, 58f), 1.4f), Focus(Offset(48f, 38f), 1.3f), Focus(Offset(70f, 52f), 1.25f)) {
+        // outside pipes
+        pipe(roadA, 5.2f, PoorTube)
+        val lungsPulse = inStep(t, 1, 0.1f, 0.5f)
+        val lungC = Offset(51f, 14f)
+        lungsIcon(lungC, 10.5f, wave(t, 6f) * 0.8f + lungsPulse * 0.2f, Pal.Pink)
+        pipe(listOf(Offset(56f, 25f), Offset(58f, 35f), Offset(62f, 46f)), 5.2f, RichTube)
 
-    // lungs and body bubbles
-    lungsIcon(lungC.plus(0f, -1f), 8.6f, wave(t, 6f), Pal.Pink)
-    discO(Offset(90f, 50f), 8.5f, Color(0xFFFFD2A8))
-    face(Offset(90f, 50f), 8.5f, t)
+        // the body: a happy kid bubble that cheers when it gets oxygen
+        val cheer = during(t, 2, 0.35f, 1f)
+        val bodyC = Offset(90f, 36f)
+        val hop = -2.2f * thump(frac(t * 6f), 1f).let { it - 1f } * 10f * cheer
+        pipe(listOf(Offset(84f, 50f), Offset(88f, 42f)), 5.2f, RichTube)
+        discO(bodyC.plus(0f, hop), 10f, Color(0xFFFFD2A8), 1.3f)
+        face(bodyC.plus(0f, hop), 10f, t, open = cheer)
 
-    // the heart: a muscle bag with four rooms
-    val squeeze = 1f + 0.05f * ventr
-    scale(squeeze, squeeze, c) {
-        val hp = heartPath(c, s)
-        drawPath(hp, Color(0xFFD7344A))
-        clipPath(hp) {
-            val blueRoom = Color(0xFFBFC9FF).copy(alpha = 1f)
-            val redRoom = Color(0xFFFFC2C9)
-            val rv = colorMix(Color(0xFF7F95F5), blueRoom, 0.4f)
-            drawRect(blueRoom, Offset(10f, 30f), Size(39f, 28f))
-            drawRect(redRoom, Offset(51f, 30f), Size(40f, 28f))
-            drawRect(colorMix(blueRoom, rv, ventr), Offset(10f, 58.6f), Size(39f, 30f))
-            drawRect(colorMix(redRoom, Color(0xFFFF8E9B), ventr), Offset(51f, 58.6f), Size(40f, 30f))
-            drawRect(Color(0xFFD7344A), Offset(49f, 30f), Size(2f, 60f))
-            drawRect(Color(0xFFD7344A), Offset(10f, 57.6f), Size(81f, 1.6f))
+        // the heart: a muscle bag with four rooms
+        val sq = 1f + 0.055f * ventr - 0.0f
+        scale(sq, 1f / (0.6f * sq + 0.4f), c.plus(0f, 12f)) {
+            val hp = heartPath(c, s)
+            shadowUnder(Offset(50f, 85f), 20f, 2.4f)
+            drawPath(hp, Brush.linearGradient(0f to MuscleRed.lighter(0.25f), 1f to MuscleRed.darker(0.2f), start = Offset(25f, 38f), end = Offset(75f, 84f)))
+            val inner = heartPath(c.plus(0f, -0.6f), s * 0.8f)
+            clipPath(inner) {
+                val roomPoor = Brush.linearGradient(listOf(Color(0xFFD7DEFF), Color(0xFFA9B6FF)), Offset(10f, 36f), Offset(46f, 86f))
+                val roomRich = Brush.linearGradient(listOf(Color(0xFFFFE1E5), Color(0xFFFFB0BA)), Offset(54f, 36f), Offset(90f, 86f))
+                drawRect(roomPoor, Offset(8f, 30f), Size(41.4f, 29f))
+                drawRect(roomRich, Offset(50.6f, 30f), Size(42f, 29f))
+                // ventricles squeeze: their rooms get a little smaller and darker
+                drawRect(roomPoor, Offset(8f, 59.5f), Size(41.4f, 32f))
+                drawRect(roomRich, Offset(50.6f, 59.5f), Size(42f, 32f))
+                drawRect(Color(0x33B8002A).copy(alpha = 0.28f * ventr), Offset(8f, 59.5f), Size(86f, 32f))
+                // walls between the rooms
+                drawRect(MuscleRed, Offset(49.4f, 30f), Size(1.2f, 62f))
+                drawRect(MuscleRed, Offset(8f, 58.2f), Size(86f, 1.4f))
+            }
+            drawPath(inner, Outline.copy(alpha = 0.55f), style = Stroke(0.7f))
+            drawPath(hp, Outline, style = Stroke(1.5f, join = StrokeJoin.Round))
+            // shiny highlight on the muscle
+            drawPath(Path().apply { moveTo(27f, 49f); quadraticTo(25f, 42f, 31f, 40f) }, Color.White.copy(alpha = 0.7f), style = Stroke(1.6f, cap = StrokeCap.Round))
+            // valves: little doors that swing open when blood needs to go through
+            for (vx in listOf(37f, 63f)) {
+                val open = if (vx < 50f) atrial else atrial
+                for (side in listOf(-1f, 1f)) {
+                    val hinge = Offset(vx + side * 7.5f, 58.9f)
+                    val tip = Offset(vx + side * (7.5f - 7f * (1f - open * 0.85f)), 58.9f + 5f * open + 1f)
+                    line(hinge, tip, 3f, Outline); line(hinge, tip, 1.8f, Color(0xFFFFE9A0))
+                }
+            }
         }
-        drawPath(hp, Outline, style = Stroke(1.5f))
-        // valves between the rooms: open flaps when blood falls through, shut flaps otherwise
-        val open = atrial
-        for (vx in listOf(36f, 64f)) {
-            val lx = vx - 8f; val rx = vx + 8f
-            val tipL = Offset(lx + 8f - 6f * open, 58f + 4.5f * open)
-            val tipR = Offset(rx - 8f + 6f * open, 58f + 4.5f * open)
-            line(Offset(lx, 58.4f), tipL, 2.6f, Outline); line(Offset(lx, 58.4f), tipL, 1.6f, Color(0xFFFFE9A0))
-            line(Offset(rx, 58.4f), tipR, 2.6f, Outline); line(Offset(rx, 58.4f), tipR, 1.6f, Color(0xFFFFE9A0))
+        // the pipes that leave the heart, drawn over its top
+        pipe(listOf(Offset(44f, 52f), Offset(44f, 36f), Offset(46f, 25f)), 5.2f, PoorTube)
+        pipe(listOf(Offset(67f, 66f), Offset(78f, 58f), Offset(84f, 50f)), 5.2f, RichTube)
+        // exit doors
+        for (gx in listOf(44f)) {
+            val a = Offset(gx - 3.4f, 50f); val b = Offset(gx + 3.4f, 50f); val m = Offset(gx, 50f - 4f * ventr)
+            line(a, m, 2.4f, Outline); line(b, m, 2.4f, Outline); line(a, m, 1.4f, Color(0xFFFFE9A0)); line(b, m, 1.4f, Color(0xFFFFE9A0))
         }
+
+        // blood buddies travel the whole loop; they change colour in the lungs and in the body
+        fun cellColor(u: Float): Color {
+            val toRed = smooth(seg(u, lungStart + 0.2f * (lungEnd - lungStart), lungEnd - 0.1f * (lungEnd - lungStart)))
+            val toBlue = smooth(seg(u, bodyStart, 1f))
+            return if (u < lungEnd) colorMix(PoorBlood, RichBlood, toRed) else colorMix(RichBlood, PoorBlood, toBlue)
+        }
+        val n = 14
+        for (i in 0 until n) {
+            val u = frac(i / n.toFloat() + t)
+            val edge = minOf(seg(u, 0f, 0.015f), 1f - seg(u, 0.985f, 1f))
+            val p = pointOn(road, u)
+            val a = angleOn(road, u)
+            val inLung = u in lungStart..lungEnd
+            val inBody = u > bodyStart
+            buddy(p, 3f, cellColor(u), t + i * 0.31f, mood = if (inLung || inBody) 1f else 0f, look = Offset(cos(a), sin(a)), alpha = edge)
+        }
+
+        // lungs: fresh oxygen hops onto the blue cells, carbon dioxide hops off
+        val swap = frac(t * 3f)
+        val lungFocus = stepOn(t, 1)
+        o2(Offset(34f, 6f).mix(Offset(45f, 14f), ease(swap)), 1.1f, lungFocus * (1f - seg(swap, 0.85f, 1f)))
+        co2(Offset(49f, 11f).mix(Offset(62f, 4f), ease(swap)), 1.1f, lungFocus * (1f - seg(swap, 0.7f, 1f)))
+        // body: oxygen drops out of the red cells into the bubble
+        val bodyFocus = stepOn(t, 2)
+        for (i in 0 until 3) {
+            val u = frac(t * 2f + i / 3f)
+            o2(Offset(84f, 49f).mix(Offset(88f, 38f), ease(u)), 1f, bodyFocus * (1f - seg(u, 0.8f, 1f)))
+        }
+
+        // squeeze arrows and a "lub-dub" pair of little hearts on the beat
+        if (atrial > 0.05f) for (x in listOf(33f, 67f)) arrow(Offset(x, 40f), Offset(x, 46f), 1.3f, Color.White, atrial * stepOn(t, 0))
+        if (ventr > 0.05f) {
+            arrow(Offset(36f, 79f), Offset(42f, 72f), 1.3f, Color.White, ventr * stepOn(t, 0))
+            arrow(Offset(64f, 79f), Offset(58f, 72f), 1.3f, Color.White, ventr * stepOn(t, 0))
+        }
+        val pop = bump(beat, 0.1f, 0.75f) * stepOn(t, 0)
+        if (pop > 0.02f) heart(Offset(50f, 56f - 20f * seg(beat, 0.1f, 0.75f)), 3.6f * pop, Color(0xFFFFF3F6).copy(alpha = pop))
+
+        // flow arrows on the pipes tell which way it goes
+        chevrons(roadB.takeLast(14), t, 2, 1.7f, Color(0xFF3B4FB8), alpha = stepOn(t, 1), speed = 1.2f)
+        chevrons(roadD.take(14), t, 2, 1.7f, Color(0xFFB4172E), alpha = stepOn(t, 1), speed = 1.2f)
+        chevrons(roadD.takeLast(12), t, 2, 1.7f, Color(0xFFB4172E), alpha = stepOn(t, 2), speed = 1.2f)
+        chevrons(roadA.takeLast(16), t, 2, 1.7f, Color(0xFF3B4FB8), alpha = stepOn(t, 2), speed = 1.2f)
     }
-    // exit gates (little doors) at the start of the two big pipes
-    val gate = ventr
-    for ((gx, _) in listOf(44f to 0, 70f to 1)) {
-        val a = Offset(gx - 4f, 50f); val b = Offset(gx + 4f, 50f)
-        val mid = Offset(gx, 50f - 4.5f * gate)
-        line(a, mid, 2.6f, Outline); line(b, mid, 2.6f, Outline)
-        line(a, mid, 1.6f, Color(0xFFFFE9A0)); line(b, mid, 1.6f, Color(0xFFFFE9A0))
-    }
-
-    // squeeze arrows
-    val aa = atrial
-    if (aa > 0.05f) for (x in listOf(32f, 68f)) arrow(Offset(x, 36f), Offset(x, 36f + 7f), 1.3f, Color.White, aa)
-    if (ventr > 0.05f) for (x in listOf(36f, 64f)) arrow(Offset(x, 80f), Offset(x, 80f - 8f), 1.3f, Color.White, ventr)
-
-    // blood cells: blue = tired blood, red = fresh blood
-    val bluePath = venaCava + toLungs
-    val redPath = fromLungs + aorta
-    val speed = 1f
-    beads(bluePath, t, 9, 2.1f, speed * 0.5f) { colorAt -> Code.BloodPoor }
-    beads(redPath, t, 8, 2.1f, speed * 0.5f) { Code.BloodRich }
-    // bits of air swap in the lungs: oxygen goes in, carbon dioxide out
-    val swap = frac(t * 3f)
-    val oxy = Offset(lungC.x - 11f, lungC.y - 4f)
-    o2(oxy.mix(Offset(47f, 21f), smooth(swap)), 0.9f, 1f - seg(swap, 0.85f, 1f))
-    co2(Offset(47f, 21f).mix(oxy.plus(-8f, -6f), smooth(swap)), 0.9f, 1f - seg(swap, 0.8f, 1f))
-
-    // body drinks the oxygen
-    if (st == 2) for (i in 0 until 3) o2(polar(Offset(90f, 50f), 14f + 3f * sin(t * 20f + i), i * 2.1f + t * 3f), 0.8f, 0.9f)
-
-    // direction arrows on the pipes
-    chevrons(toLungs.takeLast(20), t, 2, 1.7f, Color(0xFF3B4FB8), alpha = stepOn(t, 1), speed = 1f)
-    chevrons(aorta, t, 3, 1.7f, Color(0xFFB4172E), alpha = stepOn(t, 2), speed = 1f)
-
-    spot(c.plus(0f, 2f), 24f, t, alpha = stepOn(t, 0))
-    spot(Offset(47f, 28f), 8f, t, alpha = stepOn(t, 1))
-    spot(lungC, 13f, t, alpha = stepOn(t, 1) * 0.8f)
-    spot(Offset(90f, 40f), 9f, t, alpha = stepOn(t, 2))
 }
 
 // ------------------------------------------------------------------ lungs
 
+private fun lungShape(cx: Float, cy: Float, side: Float, k: Float = 1f): List<Offset> =
+    listOf(Offset(-8f, -26f), Offset(-14f, -20f), Offset(-20f, -5f), Offset(-24f, 14f), Offset(-18f, 26f), Offset(-6f, 26f), Offset(2f, 16f), Offset(4f, -8f))
+        .map { Offset(cx + it.x * -side * k, cy + it.y * k) }
+
 internal fun DrawScope.lungsScene(t: Float) = unit {
     val st = stepIndex(t)
     val lt = stepLocal(t)
-    // 0..1 inflate: in during step 1, out during step 2, then gentle breathing while the zoom shows swapping
+    // 0..1 lungs full of air: fills in step 1, empties in step 2, then breathes gently while we zoom in
     val inflate = when (st) {
-        0 -> smooth(seg(lt, 0.05f, 0.9f))
-        1 -> 1f - smooth(seg(lt, 0.05f, 0.9f))
-        else -> wave(lt, 2f) * 0.6f
+        0 -> ease(seg(lt, 0.05f, 0.9f))
+        1 -> 1f - ease(seg(lt, 0.05f, 0.9f))
+        else -> 0.5f + 0.5f * sin(lt * 2f * tau() * 0.5f - 1.57f)
     }
     val inhaling = st == 0
     val exhaling = st == 1
     val pinkL = Color(0xFFFF9DB5)
 
-    // the diaphragm muscle moves down to pull air in
-    val topY = lerpF(80f, 90f, 1f - inflate)
+    // the diaphragm: a strong muscle floor that drops to pull air in
+    val domeY = lerpF(76f, 90f, inflate)
     val dia = Path().apply {
-        moveTo(8f, 100f); cubicTo(22f, topY + 10f - 14f * inflate, 78f, topY + 10f - 14f * inflate, 92f, 100f); close()
+        moveTo(2f, 100f); lineTo(2f, 94f); cubicTo(22f, domeY - 8f, 78f, domeY - 8f, 98f, 94f); lineTo(98f, 100f); close()
     }
-    drawPath(dia, Color(0xFFE8505B)); drawPath(dia, Outline, style = Stroke(1.2f))
+    drawPath(dia, Brush.verticalGradient(listOf(Color(0xFFFF7A86), Color(0xFFD3394F)), domeY - 6f, 100f))
+    drawPath(dia, Outline, style = Stroke(1.3f))
 
-    // windpipe and branches
-    val trachea = listOf(Offset(50f, 17f), Offset(50f, 38f))
-    tube(trachea, 6f, Color(0xFFD3E8F2), Outline, 1f)
-    for (i in 0 until 5) line(Offset(47.4f, 21f + i * 3.8f), Offset(52.6f, 21f + i * 3.8f), 0.7f, Color(0xFF9DB8C8))
-    val bL = curve(listOf(Offset(50f, 38f), Offset(42f, 44f), Offset(34f, 52f)), 6)
-    val bR = curve(listOf(Offset(50f, 38f), Offset(58f, 44f), Offset(66f, 52f)), 6)
-
-    // lungs balloon up
+    // the lungs balloon up, with a pale blue air room inside
     for (side in listOf(-1f, 1f)) {
         val cx = 50f + side * 22f
-        val cy = 60f
-        val k = 1f + 0.16f * inflate
-        scale(k, k, Offset(cx, cy + 12f)) {
-            val shape = listOf(Offset(-8f, -26f), Offset(-14f, -20f), Offset(-20f, -5f), Offset(-24f, 14f), Offset(-18f, 26f), Offset(-6f, 26f), Offset(2f, 16f), Offset(4f, -8f))
-                .map { Offset(cx + it.x * -side, cy + it.y) }
-            blob(shape, pinkL, Outline, 1.5f)
-            // airy bubbles that fill up as the lung inflates
-            for (i in 0 until 9) {
-                val bx = cx - side * (2f + (i % 3) * 7f) + (if (i % 2 == 0) 0f else 2f)
-                val by = cy - 12f + (i / 3) * 12f + sin(t * 12f + i) * 0.5f
-                disc(Offset(bx, by), 2f + 3.4f * inflate, Color(0xFFD9F4FF).copy(alpha = 0.35f + 0.55f * inflate))
+        val cy = 58f
+        val k = 1f + 0.15f * inflate
+        scale(k, k, Offset(cx, cy + 14f)) {
+            val shape = lungShape(cx, cy, side)
+            blob(shape, pinkL, Outline, 1.6f)
+            val airC = Offset(cx - side * 4f, cy)
+            val air = lungShape(airC.x + side * 3f, airC.y + 1f, side, 0.8f)
+            blob(air, Color(0xFFDDF3FF).copy(alpha = 0.18f + 0.82f * inflate), null)
+            // shiny highlight along the outer edge
+            drawPath(Path().apply { moveTo(cx + side * 17f, cy - 10f); quadraticTo(cx + side * 21f, cy + 2f, cx + side * 18f, cy + 12f) }, Color.White.copy(alpha = 0.75f), style = Stroke(1.8f, cap = StrokeCap.Round))
+            // tiny air-sac grapes at the end of each little branch
+            val clusters = listOf(Offset(-8f, 8f), Offset(-12f, 20f), Offset(-3f, 21f), Offset(-12f, -4f))
+            for ((j, cl) in clusters.withIndex()) {
+                val base = Offset(cx + cl.x * -side - side * 2f, cy + cl.y - 6f)
+                for (g in 0 until 5) {
+                    val o = Offset((g % 3 - 1) * 2.7f, (g / 3) * 2.6f - 1f)
+                    discO(base.plus(o.x, o.y), 1.8f + 0.5f * inflate, Color(0xFFFFEAF0), 0.6f)
+                }
             }
-            oval(Offset(cx - side * 14f, cy - 6f), 1.8f, 7f, Color(0x88FFFFFF), -side * 8f)
         }
     }
-    tube(bL, 3.2f, Color(0xFFD3E8F2), Outline, 0.8f)
-    tube(bR, 3.2f, Color(0xFFD3E8F2), Outline, 0.8f)
-    // little branches ending in grape-like air sacs
-    for (side in listOf(-1f, 1f)) {
-        val base = Offset(50f + side * 16f, 47f)
-        for (j in 0 until 4) {
-            val tip = Offset(base.x + side * (6f + j * 3.6f), 52f + j * 7f)
-            line(base.mix(tip, 0.1f), tip, 1.5f, Color(0xFFD3E8F2))
-            val sac = tip.plus(side * 1.2f, 1.6f)
-            for (g in 0 until 3) discO(sac.plus((g - 1) * 2.2f, (g % 2) * 1.8f), 1.7f, Color(0xFFFFE9F0), 0.6f)
-        }
-    }
+    // windpipe with its rings and the two branches
+    val trachea = listOf(Offset(50f, 16f), Offset(50f, 40f))
+    val bL = curve(listOf(Offset(50f, 38f), Offset(42f, 45f), Offset(33f, 54f)), 6)
+    val bR = curve(listOf(Offset(50f, 38f), Offset(58f, 45f), Offset(67f, 54f)), 6)
+    pipe(bL, 3.6f, AirPipe, Outline, 0.8f); pipe(bR, 3.6f, AirPipe, Outline, 0.8f)
+    pipe(trachea, 6.4f, AirPipe, Outline, 1f)
+    for (i in 0 until 5) line(Offset(47.3f, 20f + i * 4f), Offset(52.7f, 20f + i * 4f), 0.7f, Color(0xFF9DB8C8))
 
-    // kid's face at the top: air goes in the mouth and out again
-    val face = Offset(50f, 8f)
-    discO(face, 8.2f, Pal.Skin)
-    face(face, 8.2f, t, open = 0.4f + 0.5f * (if (inhaling || exhaling) 1f else 0f) * wave(lt, 1f))
-    val inPath = listOf(Offset(30f, 4f), Offset(40f, 8f), Offset(49f, 11f), Offset(50f, 36f))
-    chevrons(inPath, t, 4, 1.8f, Color(0xFF3FC1E8), alpha = if (inhaling) 1f else 0f, speed = 0.9f)
-    chevrons(inPath.reversed(), t, 4, 1.8f, Code.Carbon, alpha = if (exhaling) 1f else 0f, speed = 0.9f)
-    if (inhaling) arrow(Offset(50f, 66f), Offset(50f, 80f), 1.8f, Color(0xFF3B4FB8), 0.9f)
-    if (exhaling) arrow(Offset(50f, 80f), Offset(50f, 66f), 1.8f, Color(0xFF3B4FB8), 0.9f)
+    // kid's head: breathes air in through the nose and out again
+    val faceC = Offset(50f, 8f)
+    val breathe = if (inhaling) lt else if (exhaling) 1f - lt else 0.5f
+    discO(faceC, 8.4f, Pal.Skin, 1.3f)
+    face(faceC, 8.4f, t, open = if (st < 2) 0.25f + 0.5f * wave(lt, 2f) else 0f)
+    val inPath = listOf(Offset(26f, 5f), Offset(38f, 9f), Offset(47f, 15f), Offset(50f, 36f))
+    chevrons(inPath, t, 4, 1.9f, Color(0xFF2FA9D6), alpha = if (inhaling) 1f else 0f, speed = 0.7f)
+    chevrons(inPath.reversed(), t, 4, 1.9f, Color(0xFF7A62A8), alpha = if (exhaling) 1f else 0f, speed = 0.7f)
     for (i in 0 until 3) {
-        val u = frac(t * 3f + i / 3f)
-        if (inhaling) o2(pointOn(inPath, u), 0.9f, 1f)
-        if (exhaling) co2(pointOn(inPath.reversed(), u), 0.9f, 1f)
+        val u = frac(t * 2.4f + i / 3f)
+        if (inhaling) o2(pointOn(inPath, u), 1.1f, 1f - seg(u, 0.9f, 1f))
+        if (exhaling) co2(pointOn(inPath.reversed(), u), 1.1f, 1f - seg(u, 0.9f, 1f))
     }
-    // big arrows that show the ribcage-free lungs growing
-    if (inhaling) { arrow(Offset(22f, 54f), Offset(14f, 54f), 1.5f, Pal.Orange); arrow(Offset(78f, 54f), Offset(86f, 54f), 1.5f, Pal.Orange) }
-    if (exhaling) { arrow(Offset(12f, 54f), Offset(20f, 54f), 1.5f, Pal.Orange); arrow(Offset(88f, 54f), Offset(80f, 54f), 1.5f, Pal.Orange) }
+    if (inhaling) { arrow(Offset(50f, 74f), Offset(50f, 85f), 1.9f, Color.White); arrow(Offset(24f, 56f), Offset(14f, 56f), 1.7f, Pal.Orange); arrow(Offset(76f, 56f), Offset(86f, 56f), 1.7f, Pal.Orange) }
+    if (exhaling) { arrow(Offset(50f, 86f), Offset(50f, 76f), 1.9f, Color.White); arrow(Offset(12f, 56f), Offset(22f, 56f), 1.7f, Pal.Orange); arrow(Offset(88f, 56f), Offset(78f, 56f), 1.7f, Pal.Orange) }
 
-    // step 3: zoom into a tiny air sac and watch the swap with the blood
-    val zoom = stepOn(t, 2)
-    if (zoom > 0.01f) {
-        val wc = Offset(50f, 58f)
-        spot(Offset(72f, 62f), 6f, t, alpha = zoom)
-        line(Offset(72f, 62f), wc.plus(18f, 0f), 1.2f, Outline.copy(alpha = 0.5f * zoom))
-        magnify(wc, 32f * (0.6f + 0.4f * zoom), Pal.Pink, zoom) {
-            drawRect(Color(0xFFFFEFF4), Offset(0f, 0f), Size(100f, 100f))
-            val ac = wc.plus(0f, -4f)
-            val sacR = 14f + 2.4f * inflate
-            discO(ac, sacR, Color(0xFFE6F8FF), 1.8f)
-            // blood vessel hugging the sac
-            val around = List(40) { i -> polar(ac, sacR + 5.4f, deg(170f - i * 5.0f)) }.reversed()
-            tube(around, 6f, Color(0xFFFFB3BD), Outline, 1.2f)
-            beads(around, t, 7, 1.7f, 0.35f, shine = true) { u -> colorMix(Code.BloodPoor, Code.BloodRich, smooth(seg(u, 0.35f, 0.65f))) }
-            // oxygen: sac -> blood
+    // step 3: a magnifying window zooms into one tiny air sac and its blood vessel
+    val zoom = if (st == 2) ease(seg(lt, 0f, 0.22f)) else if (st == 1) ease(seg(lt, 0.92f, 1f)) * 0f else 0f
+    val zoomOut = if (st == 2) 1f - ease(seg(lt, 0.9f, 1f)) else 1f
+    val z = zoom * zoomOut
+    if (z > 0.01f) {
+        val from = Offset(70f, 70f)
+        val to = Offset(50f, 54f)
+        val wc = from.mix(to, z)
+        val r = lerpF(5f, 44f, z)
+        magnify(wc, r, Pal.Pink, 1f) {
+            backdrop(Color(0xFFFFF1F5), Color(0xFFFFD9E4), 0f, 0f, 100f, 100f, 0f)
+            val breath = 1f + 0.06f * sin(t * 6f * tau() / 3f)
+            val ac = Offset(50f, 46f)
+            val sacR = 17f * breath
+            // the bronchiole breathing tube on top
+            pipe(listOf(Offset(50f, 6f), ac.plus(0f, -sacR + 1f)), 7f, AirPipe, Outline, 1.2f)
+            // the capillary hugging the sac
+            val around = List(41) { i -> polar(ac, sacR + 8.5f, deg(165f - i * 4.6f)) }.reversed()
+            pipe(around, 8f, Color(0xFFFFC6CF), Outline, 1.2f)
+            discO(ac, sacR, Color(0xFFE6F8FF), 1.7f)
+            oval(ac.plus(-sacR * 0.4f, -sacR * 0.4f), sacR * 0.18f, sacR * 0.3f, Color.White.copy(alpha = 0.8f), 40f)
+            buddyStream(around, t, 6, 3.3f, 0.3f, mood = 0.2f) { u -> colorMix(Code.BloodPoor, Code.BloodRich, ease(seg(u, 0.3f, 0.7f))) }
+            // oxygen buddies hop from the sac into the blood
             for (i in 0 until 4) {
-                val u = frac(t * 2.4f + i / 4f)
-                val from = ac.plus(-8f + i * 5.2f, -3f)
-                val to = ac.plus(-4f + i * 3.4f, sacR + 5f)
-                o2(from.mix(to, smooth(u)), 0.95f, 1f - seg(u, 0.8f, 1f))
+                val u = frac(t * 3f + i / 4f)
+                val ang = deg(60f + i * 22f)
+                val a = polar(ac, sacR * 0.55f, ang)
+                val b = polar(ac, sacR + 8.5f, ang)
+                val hopY = -6f * sin(u * PI.toFloat())
+                val p = a.mix(b, ease(u)).plus(0f, hopY)
+                o2(p, 1.5f, 1f - seg(u, 0.85f, 1f))
             }
-            // carbon dioxide: blood -> sac -> out of the top
+            // carbon dioxide goes the other way, then up and out
             for (i in 0 until 3) {
-                val u = frac(t * 2f + i / 3f + 0.3f)
-                val from = ac.plus(-2f + i * 5f, sacR + 5f)
-                val mid = ac.plus(-1f + i * 3f, -4f)
-                val out = Offset(50f, 14f)
-                val p = if (u < 0.5f) from.mix(mid, smooth(u * 2f)) else mid.mix(out, smooth((u - 0.5f) * 2f))
-                co2(p, 0.95f, 1f - seg(u, 0.88f, 1f))
+                val u = frac(t * 2.4f + i / 3f + 0.3f)
+                val ang = deg(150f + i * 18f)
+                val from2 = polar(ac, sacR + 8.5f, ang)
+                val mid = ac.plus((i - 1) * 4f, -2f)
+                val out = Offset(50f, 8f)
+                val p = if (u < 0.45f) from2.mix(mid, ease(u / 0.45f)) else mid.mix(out, ease((u - 0.45f) / 0.55f))
+                co2(p, 1.5f, 1f - seg(u, 0.9f, 1f))
             }
-            tube(listOf(ac.plus(0f, -sacR - 1f), Offset(50f, 14f)), 5f, Color(0xFFD3E8F2), Outline, 1f)
-            // small arrows
-            arrow(ac.plus(-3f, -2f), ac.plus(-3f, 8f), 1.1f, Color(0xFF1B8FB8), 0.8f)
+            arrow(Offset(76f, 62f), Offset(66f, 62f), 1.8f, Color(0xFF1B8FB8))
         }
     }
 }
@@ -252,8 +300,8 @@ internal fun DrawScope.brainScene(t: Float) = unit {
     tube(listOf(Offset(66f, 52f), Offset(74f, 64f), Offset(74f, 78f)), 8f, Pal.Skin, Outline, 1.2f)
 
     // the hurt arm moves away on step 3
-    val hand = Offset(lerpF(17f, 24f, pull), lerpF(80f, 56f, pull))
-    val elbow = Offset(lerpF(31f, 34f, pull), lerpF(70f, 74f, pull))
+    val hand = Offset(lerpF(17f, 33f, pull), lerpF(80f, 64f, pull))
+    val elbow = Offset(lerpF(31f, 33f, pull), lerpF(70f, 74f, pull))
     val shoulder = Offset(45f, 52f)
     val arm = curve(listOf(shoulder, elbow, hand), 8)
     tube(arm, 8.5f, Pal.Skin, Outline, 1.2f)
@@ -306,7 +354,7 @@ internal fun DrawScope.brainScene(t: Float) = unit {
         line(bub.plus(0f, -5f), bub.plus(0f, 1.5f), 2.4f, Color(0xFFEF3E55).copy(alpha = a))
         disc(bub.plus(0f, 5f), 1.5f, Color(0xFFEF3E55).copy(alpha = a))
         if (pull in 0.1f..0.95f) {
-            curvedArrow(listOf(Offset(18f, 70f), Offset(22f, 62f), Offset(28f, 58f)), 1.4f, Pal.Orange)
+            curvedArrow(listOf(Offset(16f, 76f), Offset(18f, 66f), Offset(24f, 58f)), 1.4f, Pal.Orange)
         }
     }
     spot(hand, 10f, t, alpha = stepOn(t, 0))

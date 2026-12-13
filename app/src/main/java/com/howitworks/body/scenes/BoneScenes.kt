@@ -284,59 +284,76 @@ private fun abs(x: Float) = if (x < 0f) -x else x
 
 // ------------------------------------------------------------------ arm bones
 
+/** The kid the limb belongs to: a head and a shirt on the left, so the arm has someone to be part of. */
+internal fun DrawScope.kidBust(shoulder: Offset, t: Float, open: Float = 0f, look: Offset = Offset(1f, 0.2f), shirt: Color = Color(0xFF6AA7FF)) {
+    roundRectO(shoulder.plus(-12f, 22f), 30f, 56f, 12f, shirt, 0f, 1.4f)
+    ovalO(shoulder.plus(-12f, -22f), 12.5f, 13f, Pal.Skin, 0f, 1.4f)
+    // hair
+    drawPath(Path().apply {
+        moveTo(shoulder.x - 25f, shoulder.y - 24f)
+        quadraticTo(shoulder.x - 22f, shoulder.y - 40f, shoulder.x - 12f, shoulder.y - 36f)
+        quadraticTo(shoulder.x - 2f, shoulder.y - 40f, shoulder.x + 1f, shoulder.y - 25f)
+        quadraticTo(shoulder.x - 8f, shoulder.y - 30f, shoulder.x - 25f, shoulder.y - 24f)
+    }, Color(0xFF5A3825))
+    face(shoulder.plus(-11f, -21f), 11.5f, t, open = open, look = look)
+}
+
 internal fun DrawScope.armBonesScene(t: Float) = unit {
     val st = stepIndex(t)
     val lt = stepLocal(t)
-    val sh = Offset(30f, 38f)
-    val l1 = 28f; val l2 = 26f
-    val a1 = if (st == 2) 130f * smooth(seg(lt, 0f, 0.2f)) else if (st == 1) 0f else 0f
-    val a2raw = when (st) {
-        0 -> 78f
-        1 -> lerpF(10f, 135f, wave(lt * 1.5f, 1f))
-        else -> 12f * sin(lt * tau() * 3f) + 6f
+    val sh = Offset(34f, 46f)
+    val l1 = 27f; val l2 = 25f
+    // upper arm angle (0 = hanging down, 90 = straight out, 180 = straight up) and forearm bend
+    val a1 = when (st) {
+        0 -> 72f + 5f * sin(lt * tau())
+        1 -> 72f
+        else -> 72f + 22f * ease(seg(lt, 0f, 0.22f))
     }
-    val a2 = if (st == 2) a2raw - 4f else a2raw
+    val bend = when (st) {
+        0 -> 0f
+        1 -> keys(lt, 0f to 0f, 0.3f to 105f, 0.5f to 105f, 0.85f to 0f, 1f to 0f)
+        else -> 64f * ease(seg(lt, 0f, 0.22f)) + 22f * sin(lt * tau() * 3f) * ease(seg(lt, 0.22f, 0.4f))
+    }
     val el = sh + dirOf(a1) * l1
-    val abs2 = a1 + a2
+    val abs2 = a1 + bend
     val wr = el + dirOf(abs2) * l2
 
-    skinLimb(listOf(sh, el, wr), 15f)
+    kidBust(sh, t, open = 0f)
+    skinLimb(listOf(sh, el, wr), 16f)
     discO(sh, 9f, Pal.Skin.copy(alpha = 0.5f), 0.6f)
-    // bones: upper arm, two forearm bones, hand and fingers
-    bone(sh, el, 5.4f)
+
+    // bones glow one after another in step 1
+    fun lit(i: Int): Float = if (st == 0) bump(frac(lt * 1.5f) , i / 3f, (i + 1) / 3f + 0.2f).coerceIn(0f, 1f) else 0f
     val n2 = Offset(cos(deg(abs2)), -sin(deg(abs2)))
-    bone(el + n2 * 1.8f, wr + n2 * 1.8f, 2.6f)
-    bone(el - n2 * 1.8f, wr - n2 * 1.8f, 2.6f)
-    discO(sh, 4.4f, BoneFill, 1f)
-    val hand = wr + dirOf(abs2) * 4f
-    discO(hand, 3.4f, BoneFill, 1f)
-    for (f in -2..2) bone(hand, hand + dirOf(abs2 + f * 17f) * 7.4f, 1.8f)
-    // glow on the part being explained
-    val sp = 0.5f + 0.5f * sin(t * 40f)
+    glow(sh.mix(el, 0.5f), 12f, Color(0xFFFFE347), lit(0))
+    glow(el.mix(wr, 0.5f), 11f, Color(0xFFFFE347), lit(1))
+    bone(sh, el, 6.4f)
+    bone(el + n2 * 2f, wr + n2 * 2f, 3f)
+    bone(el - n2 * 2f, wr - n2 * 2f, 3f)
+    discO(sh, 4.6f, BoneFill, 1f)
+    val hand = wr + dirOf(abs2) * 4.5f
+    glow(hand, 8f, Color(0xFFFFE347), lit(2))
+    discO(hand, 3.6f, BoneFill, 1f)
+    for (f in -2..2) bone(hand, hand + dirOf(abs2 + f * 17f) * 7.6f, 2f)
 
     if (st == 0) {
         val a = stepOn(t, 0)
-        // holding an apple: bones carry the weight
-        apple(hand.plus(0f, -7f), 5.6f)
-        arrow(hand.plus(14f, -4f), hand.plus(14f, -14f), 1.6f, Color(0xFF3B4FB8), a)
-        for (i in 0 until 3) sparkle(Offset(lerpF(sh.x, el.x, 0.5f) - 10f + i * 2f, lerpF(sh.y, el.y, 0.5f) - 4f + i * 7f), 2.2f * sp, Color(0xFFFFE347))
-        spot(Offset(lerpF(sh.x, el.x, 0.5f), lerpF(sh.y, el.y, 0.5f)), 12f, t, alpha = a)
+        // holding an apple: strong bones carry the weight
+        apple(hand.plus(0f, -8f), 6.2f)
     }
     if (st == 1) {
         val a = stepOn(t, 1)
-        spot(el, 9f, t, alpha = a)
-        val win = Offset(74f, 26f)
-        line(el.plus(7f, -3f), win.plus(-22f, 4f), 1.2f, Outline.copy(alpha = 0.4f * a))
-        kneeOrElbowWindow(win, 22f * (0.6f + 0.4f * a), a2, a, false, t)
-        curvedArrow(List(7) { i -> polar(el, 8f, deg(90f - i * (a2 * 0.8f / 6f))) }, 1.3f, Pal.Orange, a)
+        curvedArrow(List(7) { i -> polar(el, 11f, deg(70f - i * (bend * 0.8f / 6f))) }, 1.5f, Pal.Orange, a * seg(bend, 5f, 20f))
+        val win = Offset(78f, 80f)
+        line(el.plus(0f, 7f), win.plus(-14f, -10f), 1.4f, Outline.copy(alpha = 0.45f * a))
+        kneeOrElbowWindow(win, 20f * (0.5f + 0.5f * a), bend, a, false, t)
+        glow(el, 8f, Color(0xFF47B5E8), a * 0.6f)
     }
     if (st == 2) {
         val a = stepOn(t, 2)
-        for (i in 0 until 3) sparkle(hand.plus(-6f + i * 6f, -8f - i * 2f), 2.5f * (0.4f + sp), Color(0xFFFFE347).copy(alpha = a))
-        curvedArrow(List(6) { i -> polar(sh, 30f, deg(60f + i * 8f)) }, 1.3f, Pal.Orange, a * smooth(seg(lt, 0f, 0.2f)))
-        spot(sh, 10f, t, alpha = a * 0.8f)
-        spot(el, 9f, t, alpha = a * 0.8f)
-        spot(hand, 12f, t, alpha = a * 0.8f)
+        twinkles(hand.plus(0f, -8f), 9f, t, a * ease(seg(lt, 0.3f, 0.5f)), 4, 2.6f)
+        // little heart pops out when the arm hugs the air
+        if (lt > 0.5f) heart(Offset(hand.x + 12f, hand.y - 14f - 6f * frac(lt * 3f)), 3f * (1f - frac(lt * 3f) * 0.4f), Color(0xFFFF6F91).copy(alpha = a * (1f - frac(lt * 3f))))
     }
 }
 
@@ -345,10 +362,10 @@ internal fun DrawScope.armBonesScene(t: Float) = unit {
 internal fun DrawScope.legBonesScene(t: Float) = unit {
     val st = stepIndex(t)
     val lt = stepLocal(t)
-    val hip = Offset(44f, 14f)
-    val l1 = 34f; val l2 = 32f
+    val hip = Offset(44f, 20f)
+    val l1 = 33f; val l2 = 29f
     val phase = lt * tau() * 2f
-    val a1 = if (st == 2) 30f * sin(phase) else 0f
+    val a1 = if (st == 2) 26f * sin(phase) else 0f
     val bendA = when (st) {
         0 -> 0f
         1 -> -110f * wave(lt * 1.5f, 1f)
@@ -362,6 +379,9 @@ internal fun DrawScope.legBonesScene(t: Float) = unit {
     drawRect(Color(0xFF8ED36B), Offset(0f, 91f), Size(100f, 9f))
     drawRect(Outline, Offset(0f, 91f), Size(100f, 9f), style = Stroke(1.2f))
 
+    // ground stripes slide by while walking
+    if (st == 2) for (i in 0 until 6) { val x = ((i * 20f - lt * 160f) % 120f + 120f) % 120f - 10f; roundRectO(Offset(x, 95.5f), 9f, 2f, 1f, Color(0xFFB6E79A), 0f, 0.6f) }
+    roundRectO(hip.plus(0f, -6f), 28f, 22f, 8f, Color(0xFF4F83E8), 0f, 1.3f)
     skinLimb(listOf(hip, kn, an), 17f)
     discO(hip, 7f, Pal.Skin.copy(alpha = 0.5f), 0.6f)
     val big = if (st == 0) 1f + 0.18f * bump(frac(lt * 2f), 0f, 1f) else 1f

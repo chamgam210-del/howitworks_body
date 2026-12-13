@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -46,7 +47,7 @@ class SceneSheetTest {
                         for (c in 0 until 4) {
                             val k = r * 4 + c
                             Box(Modifier.size(300.dp).background(Color(0xFFFFF0D2))) {
-                                Canvas(Modifier.size(300.dp)) { scene.draw(this, (k + 0.5f) / 12f) }
+                                Canvas(Modifier.size(300.dp).clipToBounds()) { scene.draw(this, (k + 0.5f) / 12f) }
                             }
                         }
                     }

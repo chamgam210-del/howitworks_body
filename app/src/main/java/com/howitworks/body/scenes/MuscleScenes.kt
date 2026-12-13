@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
@@ -50,8 +51,8 @@ internal fun DrawScope.arrowsToward(a: Offset, b: Offset, amount: Float, color: 
 internal fun DrawScope.armMusclesScene(t: Float) = unit {
     val st = stepIndex(t)
     val lt = stepLocal(t)
-    val sh = Offset(34f, 22f)
-    val l1 = 34f; val l2 = 32f
+    val sh = Offset(34f, 34f)
+    val l1 = 30f; val l2 = 27f
     val c = when (st) {
         0 -> 0.15f
         1 -> smooth(seg(lt, 0.1f, 0.55f))
@@ -63,7 +64,8 @@ internal fun DrawScope.armMusclesScene(t: Float) = unit {
     val n2 = Offset(cos(deg(a2)), -sin(deg(a2)))
     val d2 = dirOf(a2)
 
-    skinLimb(listOf(sh, el, wr), 21f)
+    kidBust(sh, t, open = if (c > 0.7f) 0.5f else 0f)
+    skinLimb(listOf(sh, el, wr), 25f)
     discO(sh, 11f, Color(0xFFFFDDC4), 0.8f)
     // bones inside, small and behind
     bone(sh, el, 4f, alpha = 0.9f)
@@ -76,9 +78,10 @@ internal fun DrawScope.armMusclesScene(t: Float) = unit {
     val bicB = el + d2 * 6f + n2 * 3.2f
     val triA = sh + Offset(-5f, 6f)
     val triB = el + Offset(-3.2f, -3f) - d2 * 1f - n2 * 3f
-    muscle(triA, triB, 1f - c, 5.5f, 8.5f)
-    muscle(bicA, bicB, c, 5.4f, 11f)
+    muscle(triA, triB, 1f - c, 6f, 11f)
+    muscle(bicA, bicB, c, 6.5f, 15f)
 
+    if (c > 0.92f) crunch(bicA.mix(bicB, 0.5f).plus(-9f, -6f), 9f, seg(frac(lt * 1.0f), 0f, 0.5f))
     val a = stepOn(t, 0)
     // step 1: ropes -> a close-up of the stretchy fibres
     val zoom = a
@@ -106,7 +109,7 @@ internal fun DrawScope.armMusclesScene(t: Float) = unit {
         val s = stepOn(t, 1)
         arrowsToward(bicA, bicB, s)
         // brain signal into the muscle
-        val sig = listOf(Offset(18f, 2f), Offset(22f, 14f), bicA.plus(2f, 4f))
+        val sig = listOf(Offset(22f, 14f), Offset(28f, 24f), bicA.plus(2f, 4f))
         signal(sig, seg(lt, 0f, 0.35f), 2.3f)
         curvedArrow(List(7) { i -> polar(el, 14f, deg(92f - i * (a2 * 0.75f / 6f))) }, 1.3f, Pal.Orange, s * c)
         spot(bicA.mix(bicB, 0.5f), 12f, t, alpha = s)
@@ -122,10 +125,11 @@ internal fun DrawScope.armMusclesScene(t: Float) = unit {
 // ------------------------------------------------------------------ leg muscles
 
 internal fun DrawScope.legMusclesScene(t: Float) = unit {
+  withTransform({ translate(8f, 3f); scale(1.04f, 1.04f, Offset(50f, 50f)) }) {
     val st = stepIndex(t)
     val lt = stepLocal(t)
-    val hip = Offset(42f, 14f)
-    val l1 = 34f; val l2 = 32f
+    val hip = Offset(42f, 20f)
+    val l1 = 33f; val l2 = 29f
     val phase = lt * tau() * 2f
     val bendAmt = when (st) {
         0 -> 0.25f
@@ -179,11 +183,13 @@ internal fun DrawScope.legMusclesScene(t: Float) = unit {
         arrow(Offset(86f, 82f), Offset(94f, 82f), 1.8f, Pal.Orange, a)
         if (an.y > 82f) for (i in 0 until 3) disc(Offset(toe.x - 3f + i * 3f, 90f - i), 1.4f, Color(0xB3D9C4A0))
     }
+  }
 }
 
 // ------------------------------------------------------------------ core muscles
 
 internal fun DrawScope.coreMusclesScene(t: Float) = unit {
+  withTransform({ translate(0f, -1f); scale(1.05f, 1.05f, Offset(50f, 60f)) }) {
     val st = stepIndex(t)
     val lt = stepLocal(t)
     val ground = 88f
@@ -271,4 +277,5 @@ internal fun DrawScope.coreMusclesScene(t: Float) = unit {
         for (i in 0 until 3) arrow(mid + nrm * 12f + dir * (i * 4f - 4f), mid + nrm * 7f + dir * (i * 4f - 4f), 1.1f, Pal.Orange, a * (0.4f + 0.6f * c))
         spot(mid, 13f, t, alpha = a * 0.9f)
     }
+  }
 }

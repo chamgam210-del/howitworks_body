@@ -93,6 +93,10 @@ fun DrawScope.tube(pts: List<Offset>, w: Float, fill: Color, edge: Color = Color
     val p = pathOf(pts)
     drawPath(p, edge, style = Stroke(w + edgeW * 2, cap = StrokeCap.Round, join = StrokeJoin.Round))
     drawPath(p, fill, style = Stroke(w, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    if (w >= 2.4f) {
+        val hi = pathOf(pts.map { it.plus(-w * 0.16f, -w * 0.16f) })
+        drawPath(hi, fill.lighter(0.55f).copy(alpha = 0.65f), style = Stroke(w * 0.22f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
 }
 
 fun DrawScope.arrowHead(tip: Offset, rad: Float, size: Float, color: Color) {
@@ -221,7 +225,12 @@ fun DrawScope.blob(pts: List<Offset>, fill: Color, edge: Color? = null, edgeW: F
     val body = c.subList(8, c.size - 8)
     body.forEachIndexed { i, o -> if (i == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }
     p.close()
-    drawPath(p, fill)
+    val b = p.getBounds()
+    val brush = androidx.compose.ui.graphics.Brush.linearGradient(
+        0f to fill.lighter(0.22f), 0.55f to fill, 1f to fill.darker(0.13f),
+        start = Offset(b.left + b.width * 0.2f, b.top), end = Offset(b.right - b.width * 0.1f, b.bottom),
+    )
+    drawPath(p, brush, alpha = fill.alpha)
     if (edge != null) drawPath(p, edge, style = Stroke(edgeW, join = StrokeJoin.Round))
 }
 
@@ -275,11 +284,19 @@ internal fun absf(x: Float) = abs(x)
 
 val Outline = Color(0xFF3B2F5E)
 
-/** Cartoon oval with a chunky dark outline. */
+/** Cartoon oval with a chunky dark outline and a soft light-from-top-left shading. */
 fun DrawScope.ovalO(c: Offset, rx: Float, ry: Float, fill: Color, rotateDeg: Float = 0f, w: Float = 1.1f, outline: Color = Outline) {
     rotate(rotateDeg, c) {
-        drawOval(fill, Offset(c.x - rx, c.y - ry), Size(rx * 2, ry * 2))
-        drawOval(outline, Offset(c.x - rx, c.y - ry), Size(rx * 2, ry * 2), style = Stroke(w))
+        val tl = Offset(c.x - rx, c.y - ry)
+        val sz = Size(rx * 2, ry * 2)
+        if (fill.alpha < 0.05f) return@rotate
+        val r = maxOf(rx, ry) * 1.25f
+        val brush = androidx.compose.ui.graphics.Brush.radialGradient(
+            0f to fill.lighter(0.28f), 0.55f to fill, 1f to fill.darker(0.16f),
+            center = Offset(c.x - rx * 0.32f, c.y - ry * 0.38f), radius = r,
+        )
+        drawOval(brush, tl, sz, alpha = fill.alpha)
+        drawOval(outline.copy(alpha = outline.alpha * fill.alpha), tl, sz, style = Stroke(w))
     }
 }
 
@@ -288,8 +305,13 @@ fun DrawScope.discO(c: Offset, r: Float, fill: Color, w: Float = 1.1f) = ovalO(c
 fun DrawScope.roundRectO(c: Offset, w: Float, h: Float, r: Float, fill: Color, rotateDeg: Float = 0f, ow: Float = 1.1f) {
     rotate(rotateDeg, c) {
         val tl = Offset(c.x - w / 2f, c.y - h / 2f)
-        drawRoundRect(fill, tl, Size(w, h), androidx.compose.ui.geometry.CornerRadius(r))
-        drawRoundRect(Outline, tl, Size(w, h), androidx.compose.ui.geometry.CornerRadius(r), style = Stroke(ow))
+        val brush = androidx.compose.ui.graphics.Brush.linearGradient(
+            0f to fill.lighter(0.22f), 0.5f to fill, 1f to fill.darker(0.14f),
+            start = Offset(tl.x, tl.y), end = Offset(tl.x + w * 0.7f, tl.y + h),
+        )
+        val cr = androidx.compose.ui.geometry.CornerRadius(r)
+        drawRoundRect(brush, tl, Size(w, h), cr, alpha = fill.alpha)
+        drawRoundRect(Outline.copy(alpha = fill.alpha), tl, Size(w, h), cr, style = Stroke(ow))
     }
 }
 
@@ -312,14 +334,26 @@ fun DrawScope.fillPath(pts: List<Offset>, fill: Color, outline: Color? = Outline
     val p = Path()
     pts.forEachIndexed { i, o -> if (i == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }
     p.close()
-    drawPath(p, fill)
+    val b = p.getBounds()
+    val brush = androidx.compose.ui.graphics.Brush.linearGradient(
+        0f to fill.lighter(0.2f), 0.6f to fill, 1f to fill.darker(0.12f),
+        start = Offset(b.left, b.top), end = Offset(b.right, b.bottom),
+    )
+    drawPath(p, brush, alpha = fill.alpha)
     if (outline != null) drawPath(p, outline, style = Stroke(w, join = StrokeJoin.Round))
 }
 
-fun DrawScope.apple(c: Offset, r: Float, alpha: Float = 1f) {
+fun DrawScope.apple(c: Offset, r: Float, alpha: Float = 1f, face: Boolean = true) {
     ovalO(c.plus(-r * 0.3f, 0f), r * 0.62f, r * 0.82f, Color(0xFFEF4B4B).copy(alpha = alpha))
     ovalO(c.plus(r * 0.3f, 0f), r * 0.62f, r * 0.82f, Color(0xFFEF4B4B).copy(alpha = alpha))
     oval(c.plus(-r * 0.5f, -r * 0.3f), r * 0.14f, r * 0.3f, Color.White.copy(alpha = 0.5f * alpha), 20f)
     line(c.plus(0f, -r * 0.75f), c.plus(r * 0.1f, -r * 1.15f), r * 0.14f, Color(0xFF7A4B2A).copy(alpha = alpha))
     ovalO(c.plus(r * 0.5f, -r * 1.05f), r * 0.42f, r * 0.2f, Color(0xFF4CC95F).copy(alpha = alpha), -25f, 0.8f)
+    if (face && r >= 3f) {
+        for (sx in listOf(-1f, 1f)) {
+            disc(c.plus(sx * r * 0.3f, -r * 0.08f), r * 0.17f, Color.White.copy(alpha = alpha))
+            disc(c.plus(sx * r * 0.3f, -r * 0.05f), r * 0.09f, Pal.Ink.copy(alpha = alpha))
+        }
+        drawPath(Path().apply { moveTo(c.x - r * 0.22f, c.y + r * 0.3f); quadraticTo(c.x, c.y + r * 0.52f, c.x + r * 0.22f, c.y + r * 0.3f) }, Pal.Ink.copy(alpha = alpha), style = Stroke(maxOf(0.35f, r * 0.07f), cap = StrokeCap.Round))
+    }
 }
