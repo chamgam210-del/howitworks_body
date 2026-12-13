@@ -153,7 +153,7 @@ fun PartIcon(id: PartId, size: Dp = 56.dp, modifier: Modifier = Modifier) {
 private val BoneFill = Color(0xFFFFF4D6)
 private val RedMuscle = Color(0xFFE8505B)
 
-private fun DrawScope.drawPartIcon(id: PartId) {
+internal fun DrawScope.drawPartIcon(id: PartId) {
     when (id) {
         PartId.SKIN -> {
             ovalO(Offset(48f, 62f), 22f, 24f, Pal.Skin, 0f, 2.4f)

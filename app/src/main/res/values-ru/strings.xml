@@ -142,4 +142,14 @@
     <string name="cheer_d">Вжух!</string>
     <string name="cheer_e">Ура!</string>
     <string name="cheer_f">Та-дам!</string>
+    <string name="cd_back">Назад</string>
+    <string name="part_arm">Рука</string>
+    <string name="sys_blood">Кровь</string>
+    <string name="sys_nerves">Нервы</string>
+    <string name="sys_seeing">Зрение</string>
+    <string name="sys_pump">Насос</string>
+    <string name="coming_soon">Скоро!</string>
+    <string name="cd_open_part">Загляни внутрь: %1$s</string>
+    <string name="cd_inside">Внутри: %1$s. Нажми на картинку, чтобы увидеть, как это работает.</string>
+    <string name="cd_open_system">%1$s: смотри, как это работает</string>
 </resources>

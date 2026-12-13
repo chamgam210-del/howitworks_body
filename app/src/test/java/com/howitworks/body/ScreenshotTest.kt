@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -13,13 +14,19 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.swipe
 import com.howitworks.body.engine.BodyModel
+import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.PartId
 import com.howitworks.body.engine.SceneRenderer
+import com.howitworks.body.engine.V3
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.Exploration
 import com.howitworks.body.ui.Settings
 import com.howitworks.body.ui.ViewerCamera
 import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,6 +45,9 @@ import java.io.File
 class ScreenshotTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    @Before fun fineBodyPictures() { RenderConfig.synchronousFull = true }
+    @After fun backToQuick() { RenderConfig.synchronousFull = false }
 
     private val parts by lazy { BodyModel.build() }
 
@@ -65,32 +75,40 @@ class ScreenshotTest {
     private fun start() {
         rule.mainClock.autoAdvance = false
         settle(1500)
+        val deadline = System.nanoTime() + 90_000_000_000L
+        while (System.nanoTime() < deadline && rule.onAllNodesWithContentDescription(string(R.string.cd_viewer)).fetchSemanticsNodes().isEmpty()) settle(250)
+        settle(600)
     }
 
-    private fun selectLayer(label: Int) {
-        rule.onNodeWithContentDescription(string(label)).performClick()
-        settle(500)
+    private fun open(region: BodyRegion): Unit {
+        rule.onNodeWithContentDescription(string(R.string.cd_open_part, string(Exploration[region].name))).performClick()
     }
 
-    /** Taps the "sparkle" of [id] exactly where the renderer puts it for the default camera. */
-    private fun tapPart(layer: Layer, id: PartId) {
+    /** Where the glowing badge of [region] sits for the default camera, i.e. where a child would tap the 3D body. */
+    private fun badge(region: BodyRegion, side: Int = 1): Offset {
         val node = viewer()
         val size = node.fetchSemanticsNode().size
-        val r = SceneRenderer(LayerScene(layer, parts))
+        val r = SceneRenderer(LayerScene(Layer.BODY, parts))
         r.update(ViewerCamera.DEFAULT_YAW, ViewerCamera.DEFAULT_PITCH, 1f, 0f, 0f, size.width.toFloat(), size.height.toFloat(), Settings.SKIN_TONES[1], null)
-        val a = r.anchors().first { it.id == id && it.visible }
-        node.performTouchInput { click(Offset(a.x, a.y)) }
-        settle(900)
+        val b = Exploration[region].badges.first { region != BodyRegion.ARM || (it.x > 0) == (side > 0) }
+        val n = if (region == BodyRegion.ARM) V3(side * 0.8f, 0f, 0.6f) else V3.Z
+        val p = r.project(b, n)
+        return Offset(p.x, p.y)
+    }
+
+    private fun tapBadge(region: BodyRegion, side: Int = 1) {
+        val at = badge(region, side)
+        viewer().performTouchInput { click(at) }
     }
 
     @Test
-    fun tourOfTheFourViews() {
+    fun theHomeScreenIsOneBodyWithNoViewTabs() {
         start()
-        shot("01-home-me")
-        selectLayer(R.string.layer_inside); shot("02-home-inside")
-        selectLayer(R.string.layer_bones); shot("03-home-bones")
-        selectLayer(R.string.layer_muscles); shot("04-home-muscles")
-        selectLayer(R.string.layer_body)
+        shot("01-home-body")
+        for (old in listOf(R.string.layer_body, R.string.layer_inside, R.string.layer_bones, R.string.layer_muscles)) {
+            assertTrue("no tab called ${string(old)}", rule.onAllNodesWithContentDescription(string(old)).fetchSemanticsNodes().isEmpty())
+        }
+        viewer().assertIsDisplayed()
     }
 
     @Test
@@ -105,35 +123,84 @@ class ScreenshotTest {
     }
 
     @Test
-    fun tappingTheHeartShowsAnAnimatedExplanation() {
+    fun tappingTheArmZoomsInAndShowsItsSystems() {
         start()
-        selectLayer(R.string.layer_inside)
-        tapPart(Layer.INSIDE, PartId.HEART)
-        rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
-        shot("07-heart-step1")
-        settle(2500)
-        rule.onNodeWithText(string(R.string.heart_2)).assertIsDisplayed()
-        shot("08-heart-step2")
-        var waited = 0
-        while (waited < 8000 && rule.onAllNodesWithText(string(R.string.heart_3)).fetchSemanticsNodes().isEmpty()) { settle(250); waited += 250 }
-        rule.onNodeWithText(string(R.string.heart_3)).assertIsDisplayed()
-        shot("09-heart-step3")
-        rule.onNodeWithText(string(R.string.did_you_know), substring = true).performClick()
-        settle(300)
-        rule.onNodeWithText(string(R.string.heart_fact)).assertIsDisplayed()
-        shot("10-heart-fact")
-        rule.onNodeWithContentDescription(string(R.string.cd_close)).performClick()
-        settle(600)
+        tapBadge(BodyRegion.ARM)
+        settle(420)
+        shot("02-zoom-to-arm-mid")
+        settle(700)
+        shot("03-zoom-to-arm-end")
+        settle(900)
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.layer_muscles))).assertIsDisplayed()
+        shot("04-arm-inside")
+        settle(1700)
+        shot("05-arm-inside-next")
+        // the muscles lead to the existing animation, back returns to the arm, home returns to the body
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.layer_muscles))).performClick()
+        settle(1400)
+        rule.onNodeWithText(string(R.string.arm_muscles_1)).assertIsDisplayed()
+        shot("06-arm-muscles-animation")
+        rule.onNodeWithContentDescription(string(R.string.cd_back)).performClick()
+        settle(900)
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.sys_nerves))).assertIsDisplayed()
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.sys_nerves))).performClick()
+        settle(1400)
+        rule.onNodeWithText(string(R.string.brain_1)).assertIsDisplayed()
+        shot("07-arm-nerves-animation")
+        rule.onNodeWithContentDescription(string(R.string.cd_home)).performClick()
+        settle(1800)
         rule.onNodeWithContentDescription(string(R.string.cd_viewer)).assertIsDisplayed()
-        shot("11-back-home")
+        shot("08-back-home")
     }
 
     @Test
-    fun tappingTheEyesOnTheFaceOpensEyes() {
+    fun tappingTheHeartOpensItsPumpAndLungs() {
         start()
-        tapPart(Layer.BODY, PartId.EYES)
+        tapBadge(BodyRegion.HEART)
+        settle(1900)
+        shot("10-heart-inside")
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.sys_pump))).assertIsDisplayed()
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.part_lungs))).assertIsDisplayed()
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.sys_pump))).performClick()
+        settle(1400)
+        rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
+        shot("11-heart-step1")
+        settle(2500)
+        rule.onNodeWithText(string(R.string.heart_2)).assertIsDisplayed()
+        shot("12-heart-step2")
+        var waited = 0
+        while (waited < 8000 && rule.onAllNodesWithText(string(R.string.heart_3)).fetchSemanticsNodes().isEmpty()) { settle(250); waited += 250 }
+        rule.onNodeWithText(string(R.string.heart_3)).assertIsDisplayed()
+        shot("13-heart-step3")
+        rule.onNodeWithText(string(R.string.did_you_know), substring = true).performClick()
+        settle(300)
+        rule.onNodeWithText(string(R.string.heart_fact)).assertIsDisplayed()
+        shot("14-heart-fact")
+    }
+
+    @Test
+    fun tappingTheEyesOpensSeeingAndNerves() {
+        start()
+        tapBadge(BodyRegion.EYE)
+        settle(1900)
+        shot("20-eye-inside")
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(R.string.sys_seeing))).performClick()
+        settle(1400)
         rule.onNodeWithText(string(R.string.eyes_1)).assertIsDisplayed()
-        shot("12-eyes")
-        assertTrue(true)
+        shot("21-eye-step1")
+        settle(3000)
+        shot("22-eye-step2")
+    }
+
+    @Test
+    fun otherPartsSaySoonInsteadOfOpening() {
+        start()
+        val node = viewer()
+        val size = node.fetchSemanticsNode().size
+        // the middle of the shorts: a body part that cannot be opened yet
+        node.performTouchInput { click(Offset(size.width * 0.5f, size.height * 0.62f)) }
+        settle(300)
+        rule.onNodeWithText(string(R.string.coming_soon), substring = true).assertIsDisplayed()
+        shot("30-coming-soon")
     }
 }

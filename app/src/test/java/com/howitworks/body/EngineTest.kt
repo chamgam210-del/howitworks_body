@@ -32,7 +32,7 @@ class EngineTest {
         val meshes = listOf(
             Meshes.ellipsoid(centre, 1f, 1f, 1f),
             Meshes.capsule(V3(0f, -1f, 0f), V3(0.5f, 1f, 0f), 0.3f, 0.2f),
-            Meshes.tube(listOf(V3(-1f, 0f, 0f), V3(0f, 0.3f, 0f), V3(1f, 0f, 0f)), 0.1f),
+            Meshes.tube(listOf(V3(-0.6f, 0f, 0f), V3(-0.2f, 0.15f, 0f), V3(0.2f, 0.15f, 0f), V3(0.6f, 0f, 0f)), 0.3f),
         )
         for (m in meshes) {
             val ctr = V3(

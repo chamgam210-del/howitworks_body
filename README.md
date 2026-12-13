@@ -54,6 +54,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Features
 
+- **One body to explore.** There are no view tabs: spin the body, tap the eyes, an arm or the heart (picture badges and three big tiles), watch the camera fly in, then tap muscles, blood or nerves inside the part to see how it works. Other parts say "Coming soon!". The hierarchy and how to plug in a real 3D mesh are in [`docs/exploration-flow.md`](docs/exploration-flow.md). The art split (realistic child outside, low-poly insides) and the `assets/models/*.glb` swap-in hook are in [`docs/body-art-v2.md`](docs/body-art-v2.md).
 - **Learn by watching.** Each of the 18 parts has a looping, cartoon-style **cutaway animation** with arrows, colour-coding and a magnifier where it helps: the eye (light, lens, upside-down picture on the retina, nerve to the brain, which flips it), the four-chamber heart with valves and blood (blue is low in oxygen, red is rich), lungs and the tiny air sacs swapping oxygen, the mouth, stomach and intestines (food, acid, nutrients into the blood), the brain and nerves, ear, nose, skin, skull, ribs, spine, arm and leg bones with joints, and the muscles that pull them. Text and voice only support the pictures. Contact sheets of every animation are in [`docs/screenshots/explain`](docs/screenshots/explain).
 - **Easy to control.** Big buttons: previous step, pause/play, replay, next step, and a big home button. Step dots are tappable too.
 - **Easy to find.** Pick a layer (**Me**, **Inside**, **Bones**, **Muscles**), then tap a big picture in the part strip, or tap a sparkle on the 3D body. Visible turn buttons rotate the body, and dragging and pinching still work.
@@ -97,7 +98,7 @@ Tests run on the JVM with Robolectric native graphics: engine tests, the main UI
 
 Kotlin, Jetpack Compose and Material 3. Everything is original and procedural.
 
-- `engine/`: a small software 3D engine. Procedural meshes (lathe, ellipsoid, capsule, tube) form the body, organs, bones and muscles. Each frame applies rotation and perspective, per-vertex shading, a depth sort and a single `Canvas.drawVertices` call. Hit testing uses the same triangles that are drawn, plus sparkle markers that make small parts easy to hit.
+- `engine/`: a small software 3D engine. The kid's body is a smooth distance-field model (`SdfBody`), the organs, bones and muscles are hand-built shapes (`Shapes`, `BodyModel`). A z-buffered cartoon rasteriser (`Rasterizer`) draws them with toon shading, ink outlines and 2x supersampling, quickly while you drag and in fine detail a moment later. Tapping reads the same per-pixel part-id buffer, plus sparkle markers that make small parts easy to hit. See [`docs/3d-body.md`](docs/3d-body.md) for why this was chosen over downloaded models.
 - `content/PartCatalog.kt`: string resources, colours and animation for each part.
 - `scenes/`: the 18 explanation animations (`SenseScenes`, `HeartLungScenes`, `DigestScenes`, `BoneScenes`, `MuscleScenes`) built from shared cartoon pieces in `SceneToolkit`, drawn on a 100 x 100 virtual canvas and driven by a looping clock split into three steps. They contain no text, so they work in every language.
 - `i18n/AppLanguage.kt`: supported languages and the locale override used by the in-app picker.
@@ -111,8 +112,7 @@ Kotlin, Jetpack Compose and Material 3. Everything is original and procedural.
 
 ## Known limitations and open decisions
 
-- **Custom renderer instead of SceneView/Filament with a glTF model.** This avoids asset licensing and native dependencies, but a painter's-algorithm sort produces occasional jagged edges where clothes meet skin.
+- **Custom CPU renderer instead of SceneView/Filament with a glTF model.** This avoids asset licensing and native dependencies and was verified by screenshots, but CPU drawing has not been timed on a low-end phone (see [`docs/3d-body.md`](docs/3d-body.md)).
 - Verified with Robolectric screenshots and unit tests; it has not been run on a real device or emulator (the build machine had no hardware virtualization), so read-aloud with a real engine is untested.
 - Translations need native-speaker review (see above). Chinese is Simplified only; Traditional Chinese would need its own `values-zh-rTW` file.
-- The 3D model is unchanged in this version; a separate upgrade is being researched.
 - Anatomy is simplified for young children, not medically accurate.

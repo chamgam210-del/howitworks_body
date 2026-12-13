@@ -142,4 +142,14 @@
     <string name="cheer_d">ビューン！</string>
     <string name="cheer_e">やったー！</string>
     <string name="cheer_f">ジャジャーン！</string>
+    <string name="cd_back">もどる</string>
+    <string name="part_arm">うで</string>
+    <string name="sys_blood">ち</string>
+    <string name="sys_nerves">しんけい</string>
+    <string name="sys_seeing">みる</string>
+    <string name="sys_pump">ポンプ</string>
+    <string name="coming_soon">もうすぐ！</string>
+    <string name="cd_open_part">なかをみよう：%1$s</string>
+    <string name="cd_inside">%1$sのなか。えをタップして、しくみをみよう。</string>
+    <string name="cd_open_system">%1$s：しくみをみよう</string>
 </resources>

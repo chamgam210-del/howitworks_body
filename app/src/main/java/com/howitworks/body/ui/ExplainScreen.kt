@@ -71,6 +71,7 @@ fun ExplainScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     sfx: SoundFx? = null,
+    onHome: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val steps = info.steps
@@ -117,23 +118,31 @@ fun ExplainScreen(
         val landscape = maxWidth > maxHeight
         val header: @Composable () -> Unit = {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                RoundButton(stringResource(R.string.cd_close), onBack, size = 68.dp, color = Brand.Sun) { HomeIcon(Brand.Ink, Modifier.size(36.dp)) }
+                if (onHome != null) {
+                    RoundButton(stringResource(R.string.cd_back), onBack, size = 62.dp, color = Brand.Sun) { BackArrowIcon(Brand.Ink, Modifier.size(34.dp)) }
+                } else {
+                    RoundButton(stringResource(R.string.cd_close), onBack, size = 68.dp, color = Brand.Sun) { HomeIcon(Brand.Ink, Modifier.size(36.dp)) }
+                }
                 Text(
                     name,
-                    Modifier.weight(1f).padding(horizontal = 10.dp),
-                    fontSize = 32.sp,
+                    Modifier.weight(1f).padding(horizontal = 6.dp),
+                    fontSize = if (onHome != null) 26.sp else 32.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = info.accent,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                 )
+                if (onHome != null) {
+                    RoundButton(stringResource(R.string.cd_home), onHome, size = 62.dp, color = Color.White) { HomeIcon(Brand.Violet, Modifier.size(34.dp)) }
+                    Spacer(Modifier.width(6.dp))
+                }
                 RoundButton(
                     description = stringResource(if (readAloud) R.string.cd_read_aloud_on else R.string.cd_read_aloud_off),
                     onClick = {
                         if (!readAloud) time = 0f
                         onToggleReadAloud()
                     },
-                    size = 68.dp,
+                    size = if (onHome != null) 62.dp else 68.dp,
                     color = if (readAloud) Brand.Sun else Color.White,
                 ) { SpeakerIcon(readAloud, Brand.Ink, Modifier.size(36.dp)) }
             }
@@ -257,4 +266,4 @@ private fun FactChip(open: Boolean, fact: String, accent: Color, onToggle: () ->
     }
 }
 
-private suspend fun withFrameNanosCompat(): Long = androidx.compose.runtime.withFrameNanos { it }
+internal suspend fun withFrameNanosCompat(): Long = androidx.compose.runtime.withFrameNanos { it }

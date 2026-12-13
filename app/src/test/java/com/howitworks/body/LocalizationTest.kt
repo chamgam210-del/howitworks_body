@@ -12,7 +12,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.Exploration
 import com.howitworks.body.engine.BodyModel
+import com.howitworks.body.engine.RenderConfig
 import com.howitworks.body.engine.Layer
 import com.howitworks.body.engine.LayerScene
 import com.howitworks.body.engine.PartId
@@ -23,6 +26,8 @@ import com.howitworks.body.ui.ViewerCamera
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +46,9 @@ import java.io.File
 class LocalizationTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    @Before fun fineBodyPictures() { RenderConfig.synchronousFull = true }
+    @After fun backToQuick() { RenderConfig.synchronousFull = false }
 
     private val parts by lazy { BodyModel.build() }
 
@@ -66,6 +74,9 @@ class LocalizationTest {
     private fun start() {
         rule.mainClock.autoAdvance = false
         settle(1500)
+        val deadline = System.nanoTime() + 90_000_000_000L
+        while (System.nanoTime() < deadline && rule.onAllNodesWithContentDescription(string(R.string.cd_viewer)).fetchSemanticsNodes().isEmpty()) settle(250)
+        settle(600)
     }
 
     private fun viewer() = rule.onNodeWithContentDescription(string(R.string.cd_viewer))
@@ -92,25 +103,17 @@ class LocalizationTest {
         }
     }
 
-    private fun tapPart(layer: Layer, id: PartId) {
-        val node = viewer()
-        val size = node.fetchSemanticsNode().size
-        val r = SceneRenderer(LayerScene(layer, parts))
-        r.update(ViewerCamera.DEFAULT_YAW, ViewerCamera.DEFAULT_PITCH, 1f, 0f, 0f, size.width.toFloat(), size.height.toFloat(), Settings.SKIN_TONES[1], null)
-        val a = r.anchors().first { it.id == id && it.visible }
-        node.performTouchInput { click(Offset(a.x, a.y)) }
+    private fun openHeart() {
+        rule.onNodeWithContentDescription(string(R.string.cd_open_part, string(Exploration[BodyRegion.HEART].name))).performClick()
+        settle(1600)
+        val pump = Exploration[BodyRegion.HEART].systems.first { it.animation == PartId.HEART }
+        rule.onNodeWithContentDescription(string(R.string.cd_open_system, string(pump.name))).performClick()
         settle(900)
     }
 
-    private fun openHeart() {
-        rule.onNodeWithContentDescription(string(R.string.layer_inside)).performClick()
-        settle(500)
-        tapPart(Layer.INSIDE, PartId.HEART)
-    }
-
     private fun backToBody() {
-        rule.onNodeWithContentDescription(string(R.string.cd_close)).performClick()
-        settle(600)
+        rule.onNodeWithContentDescription(string(R.string.cd_home)).performClick()
+        settle(900)
     }
 
     @Test
@@ -134,7 +137,7 @@ class LocalizationTest {
         shot("10-es-home")
         openHeart()
         rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
-        rule.onNodeWithText("Corazón").assertIsDisplayed()
+        assertTrue(rule.onAllNodesWithText("Corazón").fetchSemanticsNodes().isNotEmpty())
         shot("11-es-heart")
         rule.onNodeWithText(string(R.string.did_you_know), substring = true).performClick()
         settle(300)
@@ -170,7 +173,7 @@ class LocalizationTest {
         openHeart()
         rule.onNodeWithText(string(R.string.heart_1)).assertIsDisplayed()
         // the back button sits on the right in a right-to-left layout
-        val back = rule.onNodeWithContentDescription(string(R.string.cd_close)).fetchSemanticsNode()
+        val back = rule.onNodeWithContentDescription(string(R.string.cd_back)).fetchSemanticsNode()
         val root = rule.activity.window.decorView.width
         assertTrue("back button should be on the right side", back.boundsInRoot.center.x > root / 2f)
         shot("22-ar-heart")
@@ -190,8 +193,6 @@ class LocalizationTest {
             assertTrue(rule.onAllNodesWithText(string(R.string.heart_1)).fetchSemanticsNodes().isNotEmpty())
             shot("31-${lang.tag}-heart")
             backToBody()
-            rule.onNodeWithContentDescription(string(R.string.layer_body)).performClick()
-            settle(300)
         }
     }
 }

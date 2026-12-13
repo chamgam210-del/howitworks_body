@@ -31,7 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.howitworks.body.content.PartCatalog
 import com.howitworks.body.engine.BodyModel
-import com.howitworks.body.engine.Layer
+import com.howitworks.body.content.BodyRegion
+import com.howitworks.body.content.Exploration
 import com.howitworks.body.engine.Part3D
 import com.howitworks.body.engine.PartId
 import com.howitworks.body.i18n.AppLanguage
@@ -41,6 +42,7 @@ import com.howitworks.body.ui.LanguageScreen
 import com.howitworks.body.ui.MissingVoiceDialog
 import com.howitworks.body.ui.ExplainScreen
 import com.howitworks.body.ui.HomeScreen
+import com.howitworks.body.ui.InsideScreen
 import com.howitworks.body.ui.HowItWorksTheme
 import androidx.compose.ui.res.stringResource
 import com.howitworks.body.ui.ParentGate
@@ -82,17 +84,21 @@ internal fun AppRoot(initialPart: PartId?) {
     val speaker = remember { Speaker(context, AppLanguage.speechLocaleFor(context)) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
 
-    val parts by produceState<List<Part3D>?>(null) { value = withContext(Dispatchers.Default) { BodyModel.build() } }
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val parts by produceState<List<Part3D>?>(null) { value = withContext(Dispatchers.Default) { com.howitworks.body.engine.ModelAssets.bodyParts(appContext) ?: BodyModel.build() } }
     val camera = remember { ViewerCamera() }
     val scope = rememberCoroutineScope()
 
-    var layerName by rememberSaveable { mutableStateOf(Layer.BODY.name) }
+    var regionName by rememberSaveable { mutableStateOf<String?>(null) }
+    var insideOpen by rememberSaveable { mutableStateOf(false) }
+    var focusing by remember { mutableStateOf(false) }
+    var lastRegion by remember { mutableStateOf(regionName?.let { BodyRegion.valueOf(it) }) }
     var selectedName by rememberSaveable { mutableStateOf(initialPart?.name) }
     var showLanguages by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var gateFor by rememberSaveable { mutableStateOf<String?>(null) }
     var voiceDialog by remember { mutableStateOf(false) }
-    var pressed by remember { mutableStateOf<PartId?>(null) }
+    var pressed by remember { mutableStateOf<BodyRegion?>(null) }
     var lastShown by remember { mutableStateOf(selectedName?.let { PartId.valueOf(it) }) }
     val selected = selectedName?.let { PartId.valueOf(it) }
     if (selected != null) lastShown = selected
@@ -102,7 +108,22 @@ internal fun AppRoot(initialPart: PartId?) {
     BackHandler(enabled = gateFor != null) { gateFor = null }
     BackHandler(enabled = showLanguages) { showLanguages = false }
     BackHandler(enabled = showSettings && !showLanguages && gateFor == null) { showSettings = false }
-    BackHandler(enabled = selected != null && !showSettings && !showLanguages && gateFor == null) { selectedName = null; pressed = null }
+    fun goHome() {
+        selectedName = null
+        insideOpen = false
+        regionName = null
+        pressed = null
+        scope.launch { camera.animateReset(); focusing = false }
+    }
+    fun leaveInside() {
+        insideOpen = false
+        regionName = null
+        pressed = null
+        scope.launch { camera.animateReset(); focusing = false }
+    }
+    val overlaysClosed = !showSettings && !showLanguages && gateFor == null
+    BackHandler(enabled = selected != null && overlaysClosed) { selectedName = null }
+    BackHandler(enabled = selected == null && insideOpen && overlaysClosed) { leaveInside() }
 
     val readAloudOn = settings.readAloud && (speaker.state == VoiceState.Ready || speaker.state == VoiceState.Loading)
     val toggleReadAloud: () -> Unit = {
@@ -131,27 +152,47 @@ internal fun AppRoot(initialPart: PartId?) {
 
     Box(Modifier.fillMaxSize()) {
         HomeScreen(
-            layer = Layer.valueOf(layerName),
-            onLayerChange = { layerName = it.name; sfx.play(SoundFx.Kind.TICK) },
             parts = parts,
             camera = camera,
             skinColor = settings.skinColor,
             pressed = pressed,
+            focusing = focusing,
             readAloud = readAloudOn,
             onToggleReadAloud = toggleReadAloud,
             onNextSkin = { settings.nextSkinTone(); sfx.play(SoundFx.Kind.POP) },
             onOpenSettings = { gateFor = GATE_SETTINGS },
-            onPartTap = { id ->
-                pressed = id
-                sfx.play(SoundFx.Kind.BOING)
-                scope.launch {
-                    delay(200)
-                    selectedName = id.name
+            onRegionTap = { region, side ->
+                if (!focusing && !insideOpen && parts != null) {
+                    pressed = region
+                    focusing = true
+                    sfx.play(SoundFx.Kind.WHOOSH)
+                    scope.launch {
+                        camera.flyTo(Exploration[region].focusFor(side))
+                        lastRegion = region
+                        regionName = region.name
+                        insideOpen = true
+                    }
                 }
             },
-            viewerActive = selected == null,
+            viewerActive = !insideOpen && selected == null,
             modifier = Modifier.safeDrawingPadding(),
         )
+        AnimatedVisibility(
+            visible = insideOpen && selected == null,
+            enter = fadeIn(tween(260)) + scaleIn(tween(320), initialScale = 0.8f),
+            exit = fadeOut(tween(200)) + scaleOut(tween(240), targetScale = 0.9f),
+        ) {
+            lastRegion?.let { region ->
+                InsideScreen(
+                    info = Exploration[region],
+                    onBack = { leaveInside() },
+                    onHome = { leaveInside() },
+                    onSystem = { system -> selectedName = system.animation.name },
+                    sfx = sfx,
+                    modifier = Modifier.safeDrawingPadding(),
+                )
+            }
+        }
         AnimatedVisibility(
             visible = selected != null,
             enter = fadeIn(tween(220)) + scaleIn(tween(260), initialScale = 0.88f),
@@ -163,7 +204,8 @@ internal fun AppRoot(initialPart: PartId?) {
                     speaker = speaker,
                     readAloud = readAloudOn,
                     onToggleReadAloud = toggleReadAloud,
-                    onBack = { selectedName = null; pressed = null },
+                    onBack = { selectedName = null },
+                    onHome = if (insideOpen) ({ goHome() }) else null,
                     sfx = sfx,
                     modifier = Modifier.safeDrawingPadding(),
                 )

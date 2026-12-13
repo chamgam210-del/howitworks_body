@@ -142,4 +142,14 @@
     <string name="cheer_d">زوووم!</string>
     <string name="cheer_e">هيه!</string>
     <string name="cheer_f">تاداا!</string>
+    <string name="cd_back">رجوع</string>
+    <string name="part_arm">الذراع</string>
+    <string name="sys_blood">الدم</string>
+    <string name="sys_nerves">الأعصاب</string>
+    <string name="sys_seeing">الإبصار</string>
+    <string name="sys_pump">المضخة</string>
+    <string name="coming_soon">قريبًا!</string>
+    <string name="cd_open_part">انظر إلى داخل: %1$s</string>
+    <string name="cd_inside">داخل: %1$s. المس صورة لترى كيف تعمل.</string>
+    <string name="cd_open_system">%1$s: شاهد كيف يعمل</string>
 </resources>

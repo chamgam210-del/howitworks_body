@@ -142,4 +142,14 @@
     <string name="cheer_d">嗖！</string>
     <string name="cheer_e">太棒了！</string>
     <string name="cheer_f">哒哒！</string>
+    <string name="cd_back">返回</string>
+    <string name="part_arm">手臂</string>
+    <string name="sys_blood">血液</string>
+    <string name="sys_nerves">神经</string>
+    <string name="sys_seeing">看见</string>
+    <string name="sys_pump">泵血</string>
+    <string name="coming_soon">敬请期待！</string>
+    <string name="cd_open_part">看看里面：%1$s</string>
+    <string name="cd_inside">%1$s里面。点一点图片，看看它怎么工作。</string>
+    <string name="cd_open_system">%1$s：看看它怎么工作</string>
 </resources>
