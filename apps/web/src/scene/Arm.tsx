@@ -77,6 +77,11 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const nerveCurveU = useMemo(() => new THREE.CatmullRomCurve3(P.nerveU), [P])
   const nerveCurveF = useMemo(() => new THREE.CatmullRomCurve3(P.nerveF), [P])
 
+  const reflexJumpUi = useStore(
+    (s) => s.part === 'arm' && s.side === side && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
+  )
+  const nerveChip = useStore((s) => s.part === 'arm' && s.side === side && s.sub === 'nerves')
+
   const flowPhase = useRef(0)
   const bloodRefs = useRef<THREE.InstancedMesh[]>([])
   const colU = useMemo(() => new THREE.Color(), [])
@@ -191,7 +196,13 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <Tube pts={P.artU} r={0.012} mat={m.artery} onClick={sub('blood', 'vessels')} />
         <Tube pts={P.veinU} r={0.012} mat={m.vein} onClick={sub('blood', 'vessels')} />
         <Tube pts={P.nerveU} r={0.008} mat={m.nerve} onClick={sub('nerves', 'nerves')} />
-        <Pulses curve={nerveCurveU} count={2} speed={0.9} size={0.02} sys="nerves" />
+        <Pulses
+          curve={nerveCurveU}
+          count={reflexJumpUi ? 5 : nerveChip ? 3 : 2}
+          speed={reflexJumpUi ? 2.2 : 0.9}
+          size={reflexJumpUi ? 0.022 : 0.02}
+          sys="nerves"
+        />
         <instancedMesh ref={(r) => (bloodRefs.current[0] = r!)} args={[undefined, undefined, 26]} material={cellMat} frustumCulled={false}>
           <dodecahedronGeometry args={[0.02, 0]} />
         </instancedMesh>

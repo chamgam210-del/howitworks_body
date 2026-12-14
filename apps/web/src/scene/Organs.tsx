@@ -81,7 +81,11 @@ function Skeleton() {
     const a = st.part === 'arm' ? 0.04 : 1
     bone.userData.mult = a
     joint.userData.mult = a
-    const swing = st.part === 'bones' && st.sub === 'legs' ? 0.35 + 0.25 * Math.sin(life.t * 2.2) : 0.12 + 0.08 * Math.sin(life.t * 1.1)
+    const veinLeg = st.part === 'blood' && st.sub === 'veins'
+    const legsOn = st.part === 'bones' && st.sub === 'legs'
+    const legPump = (legsOn || veinLeg) && st.excite
+    const swingBase = legsOn ? 0.35 + 0.25 * Math.sin(life.t * 2.2) : 0.12 + 0.08 * Math.sin(life.t * 1.1)
+    const swing = swingBase + (legPump ? 0.12 * life.excite * Math.sin(life.t * 5) : 0)
     if (kneeL.current) kneeL.current.rotation.x = swing
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
     const marrow = st.part === 'bones' && st.sub === 'marrow'
@@ -146,7 +150,12 @@ function Skeleton() {
 function LegMuscles() {
   const mat = useMemo(() => sysMat('muscles', '#ff6b6b'), [])
   useFrame(() => {
-    mat.userData.mult = useStore.getState().part === 'arm' ? 0.04 : 1
+    const st = useStore.getState()
+    mat.userData.mult = st.part === 'arm' ? 0.04 : 1
+    const veinLeg = st.part === 'blood' && st.sub === 'veins'
+    const legs = st.part === 'bones' && st.sub === 'legs'
+    mat.emissiveIntensity =
+      veinLeg || legs ? 0.12 + 0.18 * life.vent + (st.excite && (veinLeg || legs) ? 0.15 * life.excite : 0) : 0
   })
   return (
     <group>
@@ -199,10 +208,13 @@ function Lungs() {
     const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && st.sub === 'airways'
+    const mouthBreath = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'saliva')
     const airPrev =
-      (st.part === 'lungs' && st.sub !== 'airways') || (st.part === 'heart' && st.sub === 'circulation')
-    airMat.userData.mult = airFull ? 1 : airPrev ? 0.62 : 0.28
-    airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? 0.34 : 0.15
+      (st.part === 'lungs' && st.sub !== 'airways') ||
+      (st.part === 'heart' && st.sub === 'circulation') ||
+      mouthBreath
+    airMat.userData.mult = airFull ? 1 : airPrev ? (mouthBreath ? 0.55 : 0.62) : 0.28
+    airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? (mouthBreath ? 0.3 : 0.34) : 0.15
     const capVis = exchange ? 1 : pulmLink ? 0.55 : preview ? 0.38 : 0.18
     capMat.userData.mult = capVis
     o2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.42 : preview ? 0.3 : 0
@@ -469,6 +481,18 @@ function BalanceEarBrainLink() {
   const path = [V(0.08, 2.86, -0.24), V(-0.12, 2.87, -0.16), V(-0.3, 2.86, -0.08)]
   return (
     <Pulses poly={path} count={brain ? 4 : 3} speed={0.2 + life.excite * 0.15} size={0.013} color="#b197fc" sys="brain" />
+  )
+}
+
+function MouthAirwayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mouth = part === 'mouth' && (sub === 'chew' || sub === 'saliva')
+  const air = part === 'lungs' && sub === 'airways'
+  if (!mouth && !air) return null
+  const path = [V(0.06, 2.64, 0.36), V(0.04, 2.45, 0.2), V(0, 2.35, 0.08), V(0, 2.55, -0.01)]
+  return (
+    <Pulses poly={path} count={mouth ? 4 : 2} speed={mouth ? 0.15 + life.breath * 0.1 : 0.08} size={0.012} color="#b9ecff" sys="air" />
   )
 }
 
@@ -768,6 +792,7 @@ export function Organs() {
       <ArteryHeartLink />
       <BileLiverLink />
       <BalanceEarBrainLink />
+      <MouthAirwayLink />
       <SalivaStomachLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />

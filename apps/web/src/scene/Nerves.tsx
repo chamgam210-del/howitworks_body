@@ -26,6 +26,8 @@ export function Nerves() {
   const armReflex = useStore(
     (s) => s.part === 'arm' && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
   )
+  const armNerveChip = useStore((s) => s.part === 'arm' && s.sub === 'nerves')
+  const reflexJump = useStore((s) => s.excite && s.part === 'nerves' && s.sub === 'reflex')
   const soundStem = useStore((s) => s.sound)
   const brainZaps = useStore((s) => s.part === 'brain' && s.sub === 'zaps')
   const signals = useStore((s) => s.part === 'nerves' && s.sub === 'signals')
@@ -88,12 +90,12 @@ export function Nerves() {
       {soundStem ? (
         <Pulses poly={[V(-0.33, 2.84, -0.05), V(-0.12, 2.92, -0.08), V(0, 2.94, -0.06)]} count={2} speed={0.35} size={0.012} color="#ffe066" sys="nerves" />
       ) : null}
-      {reflexTeach || armReflex ? (
+      {reflexTeach || armReflex || armNerveChip ? (
         <Pulses
           poly={reflexPath}
-          count={armReflex ? 6 : 4}
-          speed={armReflex ? 2.4 : 1.15}
-          size={armReflex ? 0.02 : 0.016}
+          count={armReflex ? 8 : reflexJump ? 7 : armNerveChip ? 5 : 4}
+          speed={armReflex ? 3.1 : reflexJump ? 2.6 : armNerveChip ? 1.55 : 1.15}
+          size={armReflex ? 0.022 : 0.016}
           color="#ffec99"
           sys="nerves"
           phase={0.4}
