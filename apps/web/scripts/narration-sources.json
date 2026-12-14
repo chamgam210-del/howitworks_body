@@ -253,7 +253,12 @@
       [
         "integrin",
         "Integrin",
-        "Integrins are membrane clasps that hook the cell to basement collagen — talin and vinculin hang the actin ropes from these clasps. Peel the gold **membrane clasp** rings on **Talin** **integrin bridge** — mesh nest."
+        "Integrins are membrane clasps that hook the cell to basement collagen — talin and vinculin hang the actin ropes from these clasps. Peel **membrane clasp**, then tap **Collagen** **basement mesh** that integrins grip — clasp → mesh, one nest."
+      ],
+      [
+        "collagen",
+        "Collagen",
+        "Basement collagen is the basement mesh of type IV fibers that integrins clasp — the outdoor side of the endothelial glue sheet. Peel the pearl **basement mesh** weave under **Integrin** **membrane clasp** — mesh nest."
       ],
       [
         "macrophage",
@@ -585,7 +590,12 @@
       [
         "anspike",
         "Auditory nerve spike",
-        "The auditory nerve spike is the spike arc that leaves the synapse — a timed action potential racing toward spiral ganglion and brainstem maps. Peel the gold **spike arc** bolts on **Ca²⁺ current** **calcium rush** — mesh nest."
+        "The auditory nerve spike is the spike arc that leaves the synapse — a timed action potential racing toward spiral ganglion and brainstem maps. Peel **spike arc**, then tap **Cochlear nucleus** **relay nest** where the first brainstem stop sorts spikes — arc → relay, one nest."
+      ],
+      [
+        "cochnuc",
+        "Cochlear nucleus",
+        "The cochlear nucleus is the first brainstem relay nest for auditory-nerve spikes — bushy and stellate cells start the maps that feed the olive complex. Peel the violet **relay nest** beads on **Auditory nerve spike** **spike arc** — mesh nest."
       ],
       [
         "organofcorti",
@@ -786,7 +796,12 @@
       [
         "plaqueacid",
         "Plaque acid",
-        "Plaque acid is the etch mist from sugar fermentation — lactic and other acids pull calcium out of enamel under the biofilm. Peel the rose **etch mist** beads on **Dental plaque** **biofilm mat** — mesh nest."
+        "Plaque acid is the etch mist from sugar fermentation — lactic and other acids pull calcium out of enamel under the biofilm. Peel **etch mist**, then tap **White-spot lesion** **chalk patch** where demineralized enamel goes opaque — mist → patch, one nest."
+      ],
+      [
+        "whitespot",
+        "White-spot lesion",
+        "A white-spot lesion is a chalk patch of early demineralized enamel — still intact on the surface, softer underneath from acid etch. Peel the pale **chalk patch** on **Plaque acid** **etch mist** — mesh nest."
       ],
       [
         "tongue",
@@ -1129,7 +1144,12 @@
       [
         "lso",
         "LSO",
-        "The lateral superior olive (LSO) is a level-map hub — it weighs which ear is louder (ILD) while MSO weighs which ear is earlier (ITD). Peel the cyan **level map** pad beside **MSO** **place code** — mesh nest."
+        "The lateral superior olive (LSO) is a level-map hub — it weighs which ear is louder (ILD) while MSO weighs which ear is earlier (ITD). Peel **level map**, then tap **SOC** **olive complex** that houses MSO and LSO together — level → complex, one nest."
+      ],
+      [
+        "soc",
+        "SOC",
+        "The superior olivary complex (SOC) is the olive complex that packs MSO timing and LSO level maps — the brainstem HQ for “where is that sound?” Peel the teal **olive complex** hub around **LSO** **level map** — mesh nest."
       ],
       [
         "nigra",
