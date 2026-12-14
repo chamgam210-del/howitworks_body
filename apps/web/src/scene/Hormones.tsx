@@ -61,9 +61,13 @@ export function Hormones() {
       drops.current.setMatrixAt(i, dummy.matrix)
     }
     drops.current.instanceMatrix.needsUpdate = true
+    const adrenalBurst =
+      st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') && st.excite
+    mat.emissiveIntensity = adrenalBurst ? 0.45 + 0.35 * life.bounce : 0.25
     const s = 1 + (st.excite ? 0.25 * life.bounce : 0.05 * Math.sin(life.t * 2))
-    if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s)
-    if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s)
+    const ad = adrenalBurst ? 1.35 : 1
+    if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
+    if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s * ad)
   })
 
   return (

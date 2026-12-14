@@ -127,7 +127,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'bones', title: 'Bones', emoji: '🦴', text: 'Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door.', hl: ['limbBones'] },
       { id: 'muscles', title: 'Muscles', emoji: '💪', text: 'Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend!', hl: ['muscles'] },
       { id: 'blood', title: 'Blood supply', emoji: '🩸', text: 'Arterioles bring oxygen and glucose for aerobic muscle work; veins carry away CO₂ and waste. Faster pumping when you Jump! shows demand rising.', hl: ['vessels'] },
-      { id: 'nerves', title: 'Nerves', emoji: '⚡', text: 'Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons.', hl: ['nerves'] },
+      { id: 'nerves', title: 'Nerves', emoji: '⚡', text: 'Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons — on Jump! the shortcut reflex arc in the Nerves tour streaks faster too.', hl: ['nerves'] },
     ],
   },
   brain: {
@@ -154,7 +154,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'spinal', title: 'Spinal cord', emoji: '🪜', text: 'Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter.', hl: ['nerves', 'spine'] },
       { id: 'myelin', title: 'Myelin', emoji: '🧈', text: 'Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open.', hl: ['nerves', 'spine'] },
       { id: 'signals', title: 'Action potentials', emoji: '💥', text: 'Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here.', hl: ['nerves', 'brain'] },
-      { id: 'reflex', title: 'Reflex arc', emoji: '🦵', text: 'A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc flash on the arm path.', hl: ['nerves', 'spine', 'muscles'] },
+      { id: 'reflex', title: 'Reflex arc', emoji: '🦵', text: 'A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path. Open Arm → Nerves or Muscles and press Jump! to see the same arc sprint.', hl: ['nerves', 'spine', 'muscles'] },
     ],
   },
   hormones: {
@@ -166,9 +166,9 @@ export const PARTS: Record<Part, PartInfo> = {
     subs: [
       { id: 'pituitary', title: 'Pituitary', emoji: '🎛️', text: 'The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders.', hl: ['hormones', 'brain'] },
       { id: 'thyroid', title: 'Thyroid', emoji: '🦋', text: 'The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish.', hl: ['hormones'] },
-      { id: 'adrenal', title: 'Adrenals', emoji: '🔥', text: 'Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry.', hl: ['hormones', 'kidneys'] },
+      { id: 'adrenal', title: 'Adrenals', emoji: '🔥', text: 'Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops.', hl: ['hormones', 'kidneys', 'vessels'] },
       { id: 'messengers', title: 'Chemical signals', emoji: '💌', text: 'Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — follow the bridge from Tummy → Pancreas when insulin dumps after a meal. Jump! speeds the fleet.', hl: ['hormones', 'vessels', 'gut'] },
-      { id: 'stress', title: 'Stress & Jump!', emoji: '🏃', text: 'Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down.', hl: ['hormones', 'heart', 'vessels'] },
+      { id: 'stress', title: 'Stress & Jump!', emoji: '🏃', text: 'Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down.', hl: ['hormones', 'heart', 'vessels'] },
     ],
   },
   tummy: {
