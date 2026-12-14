@@ -42,6 +42,28 @@ function ValveDrumLink() {
   )
 }
 
+function CochleaHemispheresLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const sound = useStore((s) => s.sound)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  if (!cochlea && !hemi && !sound) return null
+  const stem = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(-0.08, 2.93, -0.065)]
+  const left = [V(-0.08, 2.93, -0.065), V(-0.1, 2.94, 0.05), V(-0.12, 2.98, 0.08)]
+  const right = [V(-0.08, 2.93, -0.065), V(0.06, 2.94, 0.04), V(0.11, 2.94, 0.04)]
+  const jump = excite && (cochlea || hemi)
+  const spd = sound ? 0.68 : jump ? 0.52 : cochlea || hemi ? 0.36 : 0.28
+  return (
+    <>
+      <Pulses poly={stem} count={sound ? 7 : jump ? 6 : 5} speed={spd} size={0.013} color="#fff36b" sys="nerves" />
+      <Pulses poly={left} count={jump ? 5 : 4} speed={spd * 0.92} size={0.012} color="#ff9ecf" sys="brain" phase={0.14} />
+      <Pulses poly={right} count={jump ? 5 : 4} speed={spd * 0.92} size={0.012} color="#9ecbff" sys="brain" phase={0.52} />
+    </>
+  )
+}
+
 function useAuditoryCross() {
   const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
@@ -240,6 +262,7 @@ export function Ears() {
       <ValveDrumLink />
       <DrumPacemakerLink />
       <CochleaBrainLink />
+      <CochleaHemispheresLink />
       <CochleaBalanceLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>

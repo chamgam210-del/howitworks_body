@@ -104,6 +104,9 @@ function CircuitView({ c }: { c: Circuit }) {
     const marrowLink = st.part === 'bones' && st.sub === 'marrow'
     const cellsFocus = st.part === 'blood' && st.sub === 'cells'
     const circTeach = st.part === 'heart' && st.sub === 'circulation'
+    const gutPeri = st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')
+    const smoothPeri = st.part === 'muscles' && st.sub === 'smooth'
+    const thyMeta = st.part === 'hormones' && st.sub === 'thyroid'
     const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
     const pulmMult = c.pulm
       ? (pulmFocus ? 1 : atriaPrev ? 0.74 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1)
@@ -123,20 +126,31 @@ function CircuitView({ c }: { c: Circuit }) {
       st.excite && ((st.part === 'arm' && st.sub === 'blood') || (st.part === 'blood' && st.sub === 'arteries'))
     const cardiacRushCells = st.excite && (cardiacPrev || artFocus)
     const veinMult =
-      !c.pulm && (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs'))
-        ? (veinFocus ? 1 : adhVein ? 0.78 : nephVein ? 0.82 : 0.72)
+      !c.pulm &&
+      (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs') || gutPeri || smoothPeri)
+        ? veinFocus ? 1 : adhVein ? 0.78 : nephVein ? 0.82 : gutPeri || smoothPeri ? 0.76 : 0.72
         : 1
     m.b.userData.mult = pulmMult * veinMult
-    if (!c.pulm && (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs'))) {
+    if (
+      !c.pulm &&
+      (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs') || gutPeri || smoothPeri)
+    ) {
       m.b.emissiveIntensity =
         0.26 + 0.28 * life.vent + (legsJump ? 0.2 * life.excite : 0) +
-        (adhVein || nephVein ? 0.12 * Math.sin(life.t * 2) : 0) + (nephVein ? 0.06 : 0)
+        (adhVein || nephVein ? 0.12 * Math.sin(life.t * 2) : 0) + (nephVein ? 0.06 : 0) +
+        (gutPeri || smoothPeri ? 0.1 * Math.sin(life.t * 1.4) : 0)
     } else if (!c.pulm) {
       m.b.emissiveIntensity = 0.26
     }
     const marrowCellsJump = st.excite && (cellsFocus || marrowLink)
+    const mealSlow = veinFocus ? 0.68 + 0.24 * (0.5 + 0.5 * Math.sin(life.t * 0.42)) : gutPeri || smoothPeri ? 0.85 : 1
+    const metaRush = cellsFocus && (thyMeta || circTeach) ? 1.25 + 0.2 * life.vent : 1
     const rush =
-      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (cardiacRushCells && !c.pulm ? 2.1 : 0) + (legsJump && !c.pulm ? 1.5 : 0) + (marrowCellsJump ? 2 : 0)
+      (1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) +
+        (armRush && !c.pulm ? 1.8 : 0) + (cardiacRushCells && !c.pulm ? 2.1 : 0) + (legsJump && !c.pulm ? 1.5 : 0) +
+        (marrowCellsJump ? 2 : 0)) *
+      mealSlow *
+      metaRush
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowCellsJump ? 0.82 + 0.15 * life.excite
         : marrowLink && cellsFocus ? 0.75
@@ -409,12 +423,40 @@ function DefensePatrolLink() {
 function MarrowPlateletLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const marrow = part === 'bones' && sub === 'marrow'
   const plate = part === 'blood' && sub === 'platelets'
   if (!marrow && !plate) return null
   const path = [V(0.2, 0.95, 0.02), V(0.15, 1.28, 0.03), V(0.1, 1.62, 0.06), V(0.08, 1.9, 0.1)]
+  const jump = excite && (marrow || plate)
+  const factory = [V(0.2, 0.95, 0.02), V(0.18, 1.05, 0.02), V(0.16, 1.15, 0.025)]
   return (
-    <Pulses poly={path} count={plate ? 4 : 3} speed={plate ? 0.13 : 0.1} size={0.012} color="#ffd43b" sys="vessels" phase={0.2} />
+    <>
+      <Pulses
+        poly={path}
+        count={jump ? 7 : marrow && plate ? 6 : plate ? 5 : 4}
+        speed={jump ? 0.32 + life.excite * 0.22 : plate ? 0.15 : 0.11}
+        size={jump ? 0.015 : 0.012}
+        color="#ffd43b"
+        sys="vessels"
+        phase={0.2}
+      />
+      {marrow || jump ? (
+        <Pulses poly={factory} count={jump ? 4 : 3} speed={jump ? 0.28 : 0.14} size={0.011} color="#ff6b6b" sys="vessels" phase={0.45} />
+      ) : null}
+    </>
+  )
+}
+
+function LymphFilterLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lymph = part === 'blood' && sub === 'lymph'
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  if (!lymph && !filt) return null
+  const path = [V(-0.12, 1.88, 0.24), V(-0.16, 1.72, 0.08), V(-0.2, 1.58, -0.08)]
+  return (
+    <Pulses poly={path} count={lymph && filt ? 5 : 4} speed={lymph ? 0.13 : 0.1} size={0.012} color="#8ce99a" sys="immune" phase={0.18} />
   )
 }
 
@@ -593,6 +635,7 @@ export function Blood() {
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
       <MarrowPlateletLink />
+      <LymphFilterLink />
       <DefensePatrolLink />
       <ArmBloodArteryLink />
       <VeinLegPumpLink />

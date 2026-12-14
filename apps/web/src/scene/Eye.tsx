@@ -52,6 +52,28 @@ function FlashPupilCorneaLink() {
   )
 }
 
+function AdrenalPupilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const adrenal = part === 'hormones' && (sub === 'adrenal' || sub === 'stress')
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!adrenal && !pupil) return null
+  const path = [V(-0.21, 1.54, -0.08), V(-0.14, 2.05, 0.08), V(-0.1, 2.45, 0.14), V(-0.38, 2.78, 0.18)]
+  const jump = excite && adrenal
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 6 : adrenal ? 5 : 4}
+      speed={jump ? 0.42 + life.excite * 0.28 : 0.14}
+      size={0.013}
+      color="#e599f7"
+      sys="hormones"
+      phase={0.18}
+    />
+  )
+}
+
 function CorneaLensLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -149,21 +171,25 @@ export function Eye({ x }: { x: number }) {
     const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
     const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
     const hormStress = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
-    const stressDilate = hormStress && st.excite
-    const stressPrev = hormStress && !st.excite
+    const adrenalChip = hormStress
+    const stressDilate = adrenalChip && st.excite
+    const stressPrev = adrenalChip && !st.excite
+    const globalEye = st.part !== 'eye'
     const target = st.flash
       ? 0.32
       : stressDilate
         ? 0.5 + 0.12 * life.bounce
-        : pupilTeach
-          ? stressPrev
-            ? 0.74
-            : 0.68
-          : stressPrev
-            ? 0.82
-            : corneaTeach
-              ? 0.88
-              : 0.82 + 0.04 * Math.sin(life.t * 1.2)
+        : pupilTeach && st.excite
+          ? 0.48 + 0.08 * life.bounce
+          : pupilTeach
+            ? 0.7 + (stressPrev ? 0.04 : 0)
+            : adrenalChip && globalEye && st.excite
+              ? 0.52 + 0.1 * life.bounce
+              : adrenalChip && globalEye
+                ? 0.8 + 0.04 * Math.sin(life.t * 2)
+                : corneaTeach
+                  ? 0.88
+                  : 0.95 + 0.05 * Math.sin(life.t * 1.2)
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
@@ -181,6 +207,7 @@ export function Eye({ x }: { x: number }) {
     m.cornea.emissiveIntensity = st.flash ? 0.45 : corneaCross ? 0.4 + (lensOn ? 0.06 * Math.sin(life.t * 2) : 0) : pupilTeach ? 0.3 : 0.2
     m.iris.emissiveIntensity =
       stressDilate ? 0.28 + 0.2 * Math.sin(life.t * 6)
+      : adrenalChip && globalEye && !st.excite ? 0.18 + 0.12 * Math.sin(life.t * 2.5)
       : pupilTeach || stressPrev ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
     lensRef.current.scale.z =
       st.flash ? 0.58 + 0.08 * Math.sin(life.t * 6) : 0.45 + (lensOn ? 0.12 * Math.sin(life.t * 1.5) : 0)
@@ -189,12 +216,13 @@ export function Eye({ x }: { x: number }) {
       m.cornea.emissiveIntensity = 0.52
     }
     const retinaOn = st.part === 'eye' && st.sub === 'retina'
+    const hemiPrev = st.part === 'brain' && st.sub === 'hemispheres'
     const memPrev = st.part === 'brain' && st.sub === 'memory'
-    const retinaJump = st.excite && (retinaOn || memPrev)
+    const retinaJump = st.excite && (retinaOn || memPrev || hemiPrev)
     m.retina.emissiveIntensity = retinaJump ? 0.42 + 0.25 * life.excite
-      : retinaOn || memPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
+      : retinaOn || memPrev || hemiPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
     nerveMat.emissiveIntensity = retinaJump ? 0.55 + 0.3 * Math.sin(life.t * 6)
-      : retinaOn || memPrev ? 0.48 + 0.12 * Math.sin(life.t * 2.5) : 0.3
+      : retinaOn || memPrev || hemiPrev ? 0.48 + 0.12 * Math.sin(life.t * 2.5) : 0.3
     if (st.flash && (pupilTeach || corneaTeach)) {
       m.iris.emissiveIntensity = Math.max(m.iris.emissiveIntensity, 0.35 + 0.2 * Math.sin(life.t * 8))
     }
@@ -233,6 +261,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.fovea} attach="material" />
         </mesh>
         <CorneaLensLink />
+        <AdrenalPupilLink />
         <FlashPupilCorneaLink />
         <EyeRays />
       </group>

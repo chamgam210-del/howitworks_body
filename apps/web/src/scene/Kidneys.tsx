@@ -82,6 +82,7 @@ export function Kidneys() {
       : adhDim ? 0.06 + 0.22 * fill : 0.08 + 0.35 * fill
     tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
     const platePrev = part === 'blood' && sub === 'platelets'
+    const lymphPrev = part === 'blood' && sub === 'lymph'
     const pitLink = part === 'hormones' && sub === 'pituitary'
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
@@ -95,7 +96,9 @@ export function Kidneys() {
       ? 0.45 + 0.25 * life.excite + 0.12 * Math.sin(life.t * 4)
       : platePrev && (filtOn || nephOn)
         ? 0.38 + 0.2 * Math.sin(life.t * 3.5)
-        : nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
+        : lymphPrev && (filtOn || nephOn)
+          ? 0.34 + 0.18 * Math.sin(life.t * 2.8)
+          : nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
     glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
     const veinPrev = part === 'blood' && sub === 'veins'

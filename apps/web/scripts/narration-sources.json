@@ -26,7 +26,7 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Pacemaker** shares the same dub timing — gold zips hit the flaps in sync. Ears → **Eardrum** wiggles to lub-dub with Sounds **off**."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
       ],
       [
         "pacemaker",
@@ -36,7 +36,7 @@
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — Lungs → **Airways** adds cyan wind down to the pulmonary leg when either chip is open. HUD still tints ❤️+🫁 with puff **two loops**."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — **Valves** shares the systemic lub pulses along the aortic root. Hormones → **Thyroid** warms the metabolic HUD tint and sends pink throttle zips to the aortic root. Lungs → **Airways** still bridges wind to the blue pulmonary leg. Bones → **Rib cage** pumps the sternum with ventricle beat. HUD puff **two loops**."
       ]
     ]
   },
@@ -52,7 +52,7 @@
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Kidneys → **Nephron** or **Filtration** sends pale blue reclaim zips into the return loop after the tubule holds water — steady preview. ADH & sweat still tint the HUD water budget."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Kidneys → **Nephron** or **Filtration** sends pale blue reclaim zips into the return loop after the tubule holds water — steady preview. Tummy → **Intestines** or Muscles → **Smooth** adds slow blue post-meal return pulses up the vena cava. ADH & sweat still tint the HUD water budget."
       ],
       [
         "pulmonary",
@@ -62,12 +62,12 @@
       [
         "cells",
         "Cells & plasma",
-        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). **Jump!** here also surges red cells spawned from Bones → **Marrow** — leg bone glow + vessel rush sync. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). Hormones → **Thyroid** speeds the loop when this chip is open — warmer HUD tint. **Jump!** here also surges red cells spawned from Bones → **Marrow** — HUD puff **factory surge**. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
       ],
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Kidneys → **Filtration** sends amber zips to the glomerulus knob — cartoon clot plug at the filter, no Jump! required."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Bones → **Marrow** previews the amber factory line into this loop — Jump! races both. Kidneys → **Filtration** still shows clot-at-glomerulus pedagogy."
       ],
       [
         "capillaries",
@@ -77,7 +77,7 @@
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway — **Platelets & WBC** sends steady green patrol zips toward the same skin nodes without Jump!. Skin → **Immune patrol** brightens the nodes too."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Kidneys → **Filtration** sends immune green zips to the glomerulus — cartoon checkpoint at the kidney filter."
       ]
     ]
   },
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. **Flashlight** here mirrors **Cornea** — same white glare streaks through the dome. Hormones → **Stress** with Jump! still dilates for adrenaline."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. **Jump!** on this chip dilates wide; paired with Hormones → **Stress** the HUD puff reads **dilate · sprint** while ❤️/🫁 sprint too. Hormones → **Adrenals** sends steady purple dilate zips to the eye without Jump!."
       ],
       [
         "lens",
@@ -124,7 +124,7 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Brain → **Memory** keeps a steady gold arc along the optic nerve without Jump! — press **Jump!** on either chip to binge the faster sight-to-memory zips."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Brain → **Memory** keeps a steady gold arc along the optic nerve without Jump! — press **Jump!** on either chip to binge the faster sight-to-memory zips. Brain → **Two halves** splits sight into pink-left and blue-right recall arcs."
       ]
     ]
   },
@@ -145,7 +145,7 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Ears → **Semicircular canals** sways the loops and sends a faint yellow↔purple bridge toward balance — same vestibulocochlear bundle."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Brain → **Two halves** splits hearing into pink-left and blue-right map zips along the auditory stem. Ears → **Semicircular canals** still bridges balance — same vestibulocochlear bundle."
       ],
       [
         "balance",
@@ -186,7 +186,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Saliva helps neutralize harsh stomach acid — a faint cyan trail reaches Tummy → **Stomach** when this chip is open."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Saliva helps neutralize harsh stomach acid — a faint cyan trail reaches Tummy → **Stomach** when this chip is open. Pair with Kidneys → **ADH & water**: HUD puff **dry · conserve** here; ADH adds **dry mouth** on its chip when you save water."
       ]
     ]
   },
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Lungs → **Diaphragm** previews dual pink belly+dome pulses locked to inhale — Jump! optional for sprint squeezes."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Blood → **Veins** previews the sluggish blue return loop after digestion. Lungs → **Diaphragm** still locks belly+dome pulses to inhale."
       ],
       [
         "fiber",
@@ -249,12 +249,12 @@
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync — open either chip to see the matched spark trains."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync — open either chip to see the matched spark trains. Bones → **Skull** helmets the sparks with yellow crest zips when you open either chip."
       ],
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Eye → **Retina** feeds a steady gold highway into this lobe — no Jump! needed. Bones → **Skull** wraps the same memory spark with pink cortex pulses. Arm → Muscles still shows motor learning on Jump!."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Two halves** fans gold recall zips into pink left and blue right hemispheres — open either chip to see L/R copy. Eye → **Retina** still feeds the steady highway in."
       ],
       [
         "balance",
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Neurons** fires matching yellow arcs on both halves — symmetry teaching for action potentials. Bones → **Skull** still glows the helmet shell."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** sends matched gold→pink/blue recall arcs — **Jump!** brightens both sides together. Eye → **Retina** and Ears → **Cochlea** fan L/R sight and hearing map pulses."
       ],
       [
         "cerebellum",
@@ -311,12 +311,12 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** adds a golden sun-vitamin arc up to the butterfly gland without Jump!."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Heart → **Two loops** and Blood → **Cells** share pink metabolic pulses and a warmer HUD tint. Skin → **Melanin** adds a golden sun-vitamin arc without Jump!."
       ],
       [
         "adrenal",
         "Adrenals",
-        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops, cyan **airway** streaks widen the bronchi, plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials). Lungs → **Airways** previews the bronchial breeze when this chip is open."
+        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops, cyan **airway** streaks widen the bronchi, plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials). Lungs → **Airways** previews the bronchial breeze when this chip is open. Eye → **Pupil** previews steady iris dilation from this chip — the cartoon fight-or-flight wide eye."
       ],
       [
         "messengers",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Muscles → **Cardiac** with Jump! stacks a **double dub** on the valve flashes — fight-or-flight meets wall muscle. Watch the HUD: **beats/min** and **breaths/min** climb together. Press Rest and watch green motes cruise back to the pituitary."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil** shows the same adrenaline dilation — HUD puff **dilate · sprint** when you open either chip during Jump!. Press Rest and watch green motes cruise back to the pituitary."
       ]
     ]
   },
@@ -342,7 +342,7 @@
       [
         "gut",
         "Intestines",
-        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Mouth → **Chew** or **Teeth** sends orange bolus motes that chain into green peristalsis here and on **Stomach**. Large intestine pulls out water and hosts helpful bacteria."
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Mouth → **Chew** or **Teeth** sends orange bolus motes that chain into green peristalsis here and on **Stomach**. Blood → **Veins** catches slow blue return traffic after a meal. Large intestine pulls out water and hosts helpful bacteria."
       ],
       [
         "liver",
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** or **Memory** tints the cortex inside — gold memory spark and pink pulses through the bone cartoon."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Neurons** sends yellow helmet sparkles across the bone — Nerves → **Action potentials** lights the same crest zips. **Two halves** or **Memory** still tint the cortex inside."
       ],
       [
         "spine",
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale! Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea — how tight cages pinch airflow in asthma cartoons."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale! Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea — how tight cages pinch airflow in asthma cartoons. Heart → **Two loops** sends red heartbeat zips along the sternum toward the aortic root."
       ],
       [
         "legs",
@@ -393,7 +393,7 @@
       [
         "marrow",
         "Marrow",
-        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Cells & plasma** previews the red highway; **Platelets & WBC** adds a separate amber trail from the femur — no Jump! needed. **Jump!** still races newborn cells on either marrow or cells chip."
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Platelets & WBC** adds a dual amber+red factory trail from the femur — **Jump!** speeds platelets into the loop. Open **Cells & plasma** and Jump! for HUD puff **factory surge** — vessel rush without switching chips."
       ]
     ]
   },
@@ -409,22 +409,22 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Platelets** previews amber platelet zips docking the glomerulus — teaching “plug the leak” without a real clot. **Veins** still shows blue reclaim."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Lymph** adds green immune patrol at the glomerulus; **Platelets** still shows amber plug zips. **Veins** shows blue reclaim."
       ],
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve** (or **hold** when the bladder is filling). Kidneys → **Bladder** previews the purple balloon — ADH dims its glow while you save water."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve · dry mouth** (or **hold** when the bladder is filling). Mouth → **Saliva** pairs the dry side — puff **dry · conserve**. Kidneys → **Bladder** previews the purple balloon — ADH dims its glow while you save water."
       ],
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. The HUD puff shows **% full** on this chip. Kidneys → **ADH & water** sends blue reclaim zips along the ureter path and tells you to hold it when the balloon is swollen."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. The HUD puff shows **% full** on this chip; **Urethra** shows **drain · %** during emptying. Kidneys → **ADH & water** sends blue reclaim zips along the ureter path and tells you to hold it when the balloon is swollen."
       ],
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Open **Bladder** to see the balloon swell and ureter drips feeding it — same plumbing story from storage to exit."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Open **Bladder** to see the balloon swell and ureter drips feeding it — same plumbing story from storage to exit. On this chip the HUD puff flips to **drain · %** while the cartoon bladder empties."
       ]
     ]
   },
