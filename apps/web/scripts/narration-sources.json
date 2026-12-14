@@ -408,7 +408,12 @@
       [
         "barrierok",
         "Barrier OK",
-        "Barrier OK is the seal pass after cross check — the barrier cleared for ongoing exchange. Peel the pale **seal pass** on **Cross check** **verify spark** — mesh nest."
+        "Barrier OK is the seal pass after cross check — the barrier cleared for ongoing exchange. Peel **seal pass**, then tap **exchange fix** **steady bead** that holds flow — pass → steady, one nest."
+      ],
+      [
+        "exchangefix",
+        "Exchange fix",
+        "Exchange fix is the steady bead after barrier OK — gas flow held steady across the seal. Peel the pale **steady bead** on **Barrier OK** **seal pass** — mesh nest."
       ],
       [
         "macrophage",
@@ -895,7 +900,12 @@
       [
         "beatsafe",
         "Beat safe",
-        "Beat safe is the timing guard after hold lat — a guard that keeps the frozen beat from slipping. Peel the bright **timing guard** on **Hold lat** **latency clamp** — mesh nest."
+        "Beat safe is the timing guard after hold lat — a guard that keeps the frozen beat from slipping. Peel **timing guard**, then tap **timing OK** **beat clear** that clears the window — guard → clear, one nest."
+      ],
+      [
+        "timingok",
+        "Timing OK",
+        "Timing OK is the beat clear after beat safe — the window cleared for the next coincidence. Peel the bright **beat clear** on **Beat safe** **timing guard** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1251,7 +1261,12 @@
       [
         "enamelok",
         "Enamel OK",
-        "Enamel OK is the surface ready after grip set — healed enamel cleared for the next load. Peel the green **surface ready** on **Grip set** **contact lock** — mesh nest."
+        "Enamel OK is the surface ready after grip set — healed enamel cleared for the next load. Peel **surface ready**, then tap **bite OK** **chew ready** that arms the bite — ready → arm, one nest."
+      ],
+      [
+        "biteok",
+        "Bite OK",
+        "Bite OK is the chew ready after enamel OK — the bite armed for the next chew cycle. Peel the green **chew ready** on **Enamel OK** **surface ready** — mesh nest."
       ],
       [
         "tongue",
@@ -1749,7 +1764,12 @@
       [
         "wheretag",
         "Where tag",
-        "Where tag is the side mark after name tag — a mark that binds the name to left or right. Peel the deep **side mark** on **Name tag** **where label** — mesh nest."
+        "Where tag is the side mark after name tag — a mark that binds the name to left or right. Peel **side mark**, then tap **side OK** **laterality clear** that clears the side — mark → clear, one nest."
+      ],
+      [
+        "sideok",
+        "Side OK",
+        "Side OK is the laterality clear after where tag — left/right cleared for upstream use. Peel the deep **laterality clear** on **Where tag** **side mark** — mesh nest."
       ],
       [
         "nigra",
