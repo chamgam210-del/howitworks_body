@@ -275,7 +275,12 @@
       [
         "pinna",
         "Pinna (auricle)",
-        "The pinna is the visible part of the outer ear — its curves help you tell if sound came from the left or right. Peel the pink **auricle curl** on the cheek portal; **Outer ear** **canal boost** and **Cerumen** **wax guard** still line the tube — puff **auricle curl** / **canal boost**."
+        "The pinna is the visible part of the outer ear — its curves help you tell if sound came from the left or right. Peel the pink **auricle curl** on the cheek portal; **Tragus** **flap hinge** guards the canal entrance — puff **auricle curl** / **canal boost**."
+      ],
+      [
+        "tragus",
+        "Tragus",
+        "The tragus is the small flap in front of the ear canal — it partly shields the opening and helps with front-back sound cues. Peel the tiny **flap hinge** by the canal lip; **Cerumen** **wax guard** beads sit just inside — puff **flap hinge** / **wax guard**."
       ],
       [
         "canal",
@@ -290,7 +295,12 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Ears → **Ear canal** sends **wave drum** zips on Sounds — puff **wave drum** / **canal boost**; **Middle ear bones** **bone amp**. Turn **Sounds** on for heartbeat ripples in the mix."
+        "The tympanic membrane vibrates with the sound wave. Peel the pearl **membrane shimmer** at the canal end — **Ear canal** **wave drum** zips and **Malleus** **hammer amp** follow. Puff **wave drum** / **membrane shimmer** on Sounds."
+      ],
+      [
+        "tympanic",
+        "Tympanic membrane",
+        "Same drum, new peel angle — the tympanic membrane is the sound door between canal air and middle-ear bones. Tap the **membrane shimmer** disc; **Stapedius** **snap clamp** protects on loud snaps — puff **membrane shimmer** / **bone amp**."
       ],
       [
         "ossicles",
@@ -345,7 +355,17 @@
       [
         "vestibule",
         "Vestibule",
-        "The utricle and saccule pouches sense gravity and straight-line acceleration — “which way is up?” Peel and tap the gold **otolith** beads beside the canal loops; they pair with **Semicircular canals** for full balance. Ears → **Vestibulocochlear nerve** sends **stem sway** toward brainstem — puff **stem sway** / **vest sway** with **Brain → Balance**. **Cochlea** **weave spin** on Jump!."
+        "The utricle and saccule pouches sense gravity and straight-line acceleration — “which way is up?” Peel **Utricle** **tilt pouch** and **Saccule** **lift pouch** beside canal loops; **Semicircular canals** finish rotation sensing — puff **vest sway** / **stem sway**."
+      ],
+      [
+        "utricle",
+        "Utricle",
+        "The utricle is a vestibule pouch that senses head tilt and linear acceleration — otolith crystals slide on its hair cells. Peel the gold **tilt pouch** near the canals; **Saccule** **lift pouch** senses vertical shoves — puff **tilt pouch** / **vest sway**."
+      ],
+      [
+        "saccule",
+        "Saccule",
+        "The saccule senses vertical motion — elevators, jumps, and head nods. Peel the amber **lift pouch** tucked by the utricle; **Utricle** still tracks tilt — puff **lift pouch** / **stem sway** with **Brain → Balance**."
       ],
       [
         "balance",
@@ -753,7 +773,12 @@
       [
         "jaw",
         "Mandible & hinge",
-        "The mandible is the only skull bone that swings on a joint (TMJ) to open and close your mouth. Peel and tap the bone arc under the teeth — **Hyoid bone** **U-neck float** anchors tongue muscles above — puff **jaw hinge** / **hinge chew**. Nerves → **Trigeminal nerve** forks touch + chew on CN V."
+        "The mandible is the only skull bone that swings on a joint (TMJ) to open and close your mouth. Peel the bone arc — **TMJ disc** **hinge slip** shows the cartilage shim; **Hyoid bone** floats above — puff **jaw hinge** / **hinge chew**."
+      ],
+      [
+        "tmj",
+        "TMJ disc",
+        "The temporomandibular joint has a cartilage disc that slides as you open wide — it stops bone grinding on bone. Peel the pale **hinge slip** by the ear root; **Mandible** **hinge chew** wobbles with chew — puff **hinge slip** / **jaw hinge**."
       ],
       [
         "hyoid",
