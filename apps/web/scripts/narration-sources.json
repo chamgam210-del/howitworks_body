@@ -388,7 +388,12 @@
       [
         "gaspass",
         "Gas pass",
-        "Gas pass is the gas lane after flex skin — a thin lane for O₂/CO₂ across the sealed barrier. Peel the pale **gas lane** on **Flex skin** **breath film** — mesh nest."
+        "Gas pass is the gas lane after flex skin — a thin lane for O₂/CO₂ across the sealed barrier. Peel **gas lane**, then tap **O₂ lane** **exchange path** that carries oxygen — lane → path, one nest."
+      ],
+      [
+        "o2lane",
+        "O₂ lane",
+        "O₂ lane is the exchange path after gas pass — the dedicated path oxygen takes across the barrier. Peel the pale **exchange path** on **Gas pass** **gas lane** — mesh nest."
       ],
       [
         "macrophage",
@@ -855,7 +860,12 @@
       [
         "phasefit",
         "Phase fit",
-        "Phase fit is the align beads after zero lat — phase squared so coincidence lands on the nose. Peel the bright **align beads** on **Zero lat** **null beads** — mesh nest."
+        "Phase fit is the align beads after zero lat — phase squared so coincidence lands on the nose. Peel **align beads**, then tap **sync pad** **beat pad** that holds the sync — align → pad, one nest."
+      ],
+      [
+        "syncpad",
+        "Sync pad",
+        "Sync pad is the beat pad after phase fit — a pad that holds coincidence in sync. Peel the bright **beat pad** on **Phase fit** **align beads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1191,7 +1201,12 @@
       [
         "axisring",
         "Axis ring",
-        "Axis ring is the guide ring after bite brace — it aims chewing force down the enamel axis. Peel the green **guide ring** on **Bite brace** **load ring** — mesh nest."
+        "Axis ring is the guide ring after bite brace — it aims chewing force down the enamel axis. Peel **guide ring**, then tap **bite axis** **force line** that draws the path — ring → line, one nest."
+      ],
+      [
+        "biteaxis",
+        "Bite axis",
+        "Bite axis is the force line after axis ring — the straight path bite force should follow. Peel the green **force line** on **Axis ring** **guide ring** — mesh nest."
       ],
       [
         "tongue",
@@ -1669,7 +1684,12 @@
       [
         "cellseal",
         "Cell seal",
-        "Cell seal is the seal cap after cell fix — a cap that closes the map cell so place cannot leak. Peel the deep **seal cap** on **Cell fix** **map bolt** — mesh nest."
+        "Cell seal is the seal cap after cell fix — a cap that closes the map cell so place cannot leak. Peel **seal cap**, then tap **map cell** **place box** that owns the coordinate — cap → box, one nest."
+      ],
+      [
+        "mapcell",
+        "Map cell",
+        "Map cell is the place box after cell seal — the owned grid box that holds one where. Peel the deep **place box** on **Cell seal** **seal cap** — mesh nest."
       ],
       [
         "nigra",
