@@ -188,7 +188,12 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Open from **Alveolar ducts** **duct fan**, then peel the sac nest — ducts → sacs, one layer. Blood → **Lung loop** still previews the same ring."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Peel the sac nest, then tap **Surfactant** **soap film** for the slick lining that keeps sacs from sticking shut — ducts → sacs → soap, one click each."
+      ],
+      [
+        "surfactant",
+        "Surfactant",
+        "Surfactant is a soap-like film lining alveoli — it cuts surface tension so tiny sacs stay open between breaths. Peel the pale **soap film** sheen on **Alveoli**; **Alveolar ducts** still feed air in — mesh nest, not a HUD essay."
       ],
       [
         "diaphragm",
@@ -455,12 +460,17 @@
       [
         "endolymph",
         "Endolymph",
-        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Stria vascularis** **ion rail** feeds its charge — puff **spiral bath** / **cochlea leap**."
+        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells. Peel violet **spiral bath**, then tap **Scala media** **duct ribbon** for the cochlear duct that holds this bath — bath → ribbon, one nest."
+      ],
+      [
+        "scalamedia",
+        "Scala media",
+        "Scala media (cochlear duct) is the middle fluid ribbon that carries endolymph and the organ of Corti. Peel the violet **duct ribbon** between perilymph floors; **Basilar** **wave floor** and **Tectorial** **gel roof** bound it — one click per layer."
       ],
       [
         "perilymph",
         "Perilymph",
-        "Perilymph is the fluid between bony cochlea and the membrane ducts — it cushions the spiral like water in a hose. Peel the aqua **bony bath** around the cochlea; **Endolymph** **spiral bath** is the inner ribbon — puff **bony bath** / **round vent**."
+        "Perilymph is the fluid between bony cochlea and the membrane ducts — it cushions the spiral like water in a hose. Peel the aqua **bony bath** around the cochlea; **Scala media** **duct ribbon** is the endolymph channel inside — puff **bony bath** / **round vent**."
       ],
       [
         "tympaniccavity",
@@ -789,7 +799,12 @@
       [
         "csf",
         "Cerebrospinal fluid",
-        "CSF is clear fluid bathing the brain and cord — made at **Choroid plexus** **csf fountain**, then floating under **Arachnoid** **web veil**. Peel pale **csf float** beads; **Pia** hugs the cortex inside."
+        "CSF is clear fluid bathing the brain and cord — made at **Choroid plexus** **csf fountain**. Peel **csf float**, then tap **Cerebral aqueduct** **mid pipe** for the narrow drain between ventricles — fountain → float → pipe."
+      ],
+      [
+        "aqueduct",
+        "Cerebral aqueduct",
+        "The cerebral aqueduct is a thin midbrain pipe that drains CSF from the third ventricle to the fourth. Peel the cyan **mid pipe** under **Choroid plexus** / **CSF**; blockage here backs fluid up — mesh nest for the drain story."
       ],
       [
         "hypothalamus",
@@ -804,12 +819,17 @@
       [
         "brainstem",
         "Brainstem",
-        "Medulla, pons, and midbrain form the brainstem. Peel the tan **stem trunk**, then tap **Medulla** **breath knob** for the lowest auto-pilot slab — stem → medulla, one click."
+        "Medulla, pons, and midbrain form the brainstem. Peel **stem trunk**, then nest **Pons** **bridge pad** above **Medulla** **breath knob** — stem → pons → medulla, one click each."
+      ],
+      [
+        "pons",
+        "Pons",
+        "The pons is the middle brainstem bridge — it relays face and hearing signals and helps pace breathing with the medulla. Peel the lilac **bridge pad** above **Medulla** **breath knob**; cranial nerves exit here — mesh nest, not a text flood."
       ],
       [
         "medulla",
         "Medulla oblongata",
-        "The medulla is the lowest brainstem slab — it keeps breathing and heart rhythm going without you thinking. Peel the coral **breath knob** under **Brainstem** **stem trunk**; **Vagus** **wander calm** still exits nearby."
+        "The medulla is the lowest brainstem slab — it keeps breathing and heart rhythm going without you thinking. Peel the coral **breath knob** under **Pons** **bridge pad**; **Vagus** **wander calm** still exits nearby."
       ]
     ]
   },
