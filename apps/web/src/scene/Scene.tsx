@@ -123,7 +123,21 @@ function Driver() {
       if (stressHUD && pupilChip) puff.textContent = st.excite ? '👁 dilate · sprint' : '👁 dilate preview'
       else if (stressHUD && stressHorm && st.excite) puff.textContent = '👁 dilate · sprint'
       else if (twoLoopHUD) puff.textContent = '🔁 two loops'
-      else if (st.part === 'kidneys' && (st.sub === 'bladder' || st.sub === 'out'))
+      else if (
+        st.excite &&
+        ((st.part === 'blood' && st.sub === 'cells') || (st.part === 'bones' && st.sub === 'marrow'))
+      )
+        puff.textContent = '🩸 factory surge'
+      else if (
+        (st.part === 'blood' && st.sub === 'cells') ||
+        (st.part === 'bones' && st.sub === 'marrow')
+      )
+        puff.textContent = '🏭 marrow factory'
+      else if (st.part === 'kidneys' && st.sub === 'out') {
+        const draining = life.bladderT % 1 >= 0.55
+        const fillPct = Math.round(32 + 63 * life.bladder)
+        puff.textContent = draining ? `🚽 drain · ${100 - fillPct}%` : `🫧 hold · ${fillPct}%`
+      } else if (st.part === 'kidneys' && st.sub === 'bladder')
         puff.textContent = `🫧 ${Math.round(32 + 63 * life.bladder)}%`
       else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') {
         puff.textContent = life.bladder > 0.55 ? '💧 conserve · hold' : '💧 conserve'
