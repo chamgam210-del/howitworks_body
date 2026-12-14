@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Bones → **Rib cage** pairs **cage pump** zips with each squeeze — puff **cage pump** at peak vent. **Atria** fills with **fill wave** preview. Hormones → **Thyroid** sends pink **metabolic squeeze** zips. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Two loops** shares red **surge echo** along the systemic leg on vent squeeze — puff **surge echo** at peak vent. Bones → **Rib cage** **cage pump**. **Atria** **fill wave**. Hormones → **Stress** **vent surge** on Jump!."
       ],
       [
         "vessels",
@@ -31,12 +31,12 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Eye → **Pupil & iris** shares **lub blink** zips on blink beats — puff **lub blink** when the lid snaps. Ears → **Eardrum** **ripple dub**. Ears → **Cochlea** **ripple phase**. Hormones → **Stress** **sprint lub**."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Nerves → **Reflex arc** pairs **blink lub** on beat-timed blinks — puff **blink lub**. Eye → **Pupil** **lub blink**. Ears → **Eardrum** **ripple dub**. Hormones → **Stress** **sprint lub**."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Atria** shares cream **fill echo** at the inlet on inhale — puff **fill echo** when atria fill is high; else **root echo** with **Veins**. **Arteries** **aortic root**. **Rib cage** **sternum pump**. **Valves** systemic lub. **Airways** pulmonary leg."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Ventricles** shares red **surge echo** on vent squeeze — puff **surge echo**; **Atria** **fill echo** on inhale; else **root echo** with **Veins**. **Arteries** **aortic root**. **Rib cage** **sternum pump**. **Valves** systemic lub."
       ]
     ]
   },
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** shares **spin lub** spiral→drum — puff **spin lub** on beat. **Pacemaker** **ripple dub**. **Valves** **dub wiggle**. **lub · dub** without Sounds."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Semicircular canals** spirals **dub spin** drum→loops — puff **dub spin** on vent squeeze. **Cochlea** **spin lub**. **Pacemaker** **ripple dub**. **Valves** **dub wiggle**."
       ],
       [
         "cochlea",
@@ -150,7 +150,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Cochlea** shares **ripple spin** zips between spiral and loops — puff **ripple spin**. Jump! **spin weave**. **Cerebellum** **spin coach**. Yellow hearing stem preview."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Eardrum** shares **dub spin** on vent squeeze — puff **dub spin**; **Cochlea** **ripple spin**. Jump! **spin weave**. **Cerebellum** **spin coach**."
       ],
       [
         "brain",
@@ -181,12 +181,12 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Tongue** links pink **taste gate** at the pad — puff **taste gate** while chewing. **Saliva** **wet gate** at tonsils. Skin → **Immune patrol** / **Platelets** **chew shield** on Jump!. Orange bolus toward stomach. **Lymph** tonsil gate."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** links cyan **bubble gate** at the bolus — puff **bubble gate** between chews; **taste gate** while grinding. **Tongue** taste path. Skin → **Immune patrol** **chew shield** on Jump!. **Lymph** tonsil gate."
       ],
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Teeth** shares cyan **rinse gate** zips across crowns — puff **rinse gate** between chews. **Tongue** **taste wet**. **Enamel** **wet shield**. **Mastication** **wet gate**. **Lymph** **tonsil gate**. **ADH** **dry · conserve** on Jump!."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Mastication** **bubble gate** with chew — puff **bubble gate**; **taste wet** while chewing. **Teeth** **rinse gate**. **Enamel** **wet shield**. **Lymph** **tonsil gate**. **ADH** **dry · conserve** on Jump!."
       ]
     ]
   },
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Spine** sends gold **canal recall** zips down the stack — puff **canal recall** on spine chip. **Skull** **helmet recall**. **Spinal cord** **recall coach** on Jump!. **Neurons** **motor recall**."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Skull** shares gold **crest recall** along the cranium — puff **crest recall**; **Spine** **canal recall**. **Spinal cord** **recall coach** on Jump!. **Neurons** **motor recall**."
       ],
       [
         "balance",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Eye → **Pupil & iris** shares gold **stem blink** zips canal→eye — puff **stem blink** when the lid is ready. **Action potentials** **stem arc**. **Blink coach**. **Neurons** **fast arc** on Jump!."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Heart → **Pacemaker** pairs **blink lub** zips arm→SA on beat blinks — puff **blink lub**. Eye → **Pupil** **stem blink**. **Action potentials** **stem arc**. **Neurons** **fast arc** on Jump!."
       ]
     ]
   },
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Bones → **Spine** shares cream **crest stack** zips cranium→vertebrae — puff **crest stack** mid-breath. Brain → **Memory** **helmet recall**. **Two halves** **helmet split**. **Neurons** crest zips."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Memory** shares gold **crest recall** zips — puff **crest recall**; **Spine** **crest stack** mid-breath. **Two halves** **helmet split**. **Neurons** crest zips."
       ],
       [
         "spine",
@@ -409,7 +409,7 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **ADH & water** pairs **coil ring** when the bladder is full — puff **coil ring**; **pressure coil** on strong beat; else **coach ring**. **Nephron** pressure paths. **Arteries** **pressure pulse**."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Bladder** pairs purple **drain ring** toward the balloon — puff **drain ring** when filling or draining; **ADH** **coil ring** when full. **Nephron** pressure paths. **Arteries** **pressure pulse**."
       ],
       [
         "adh",
@@ -419,7 +419,7 @@
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **ADH & water** sends blue **hold ring** reclaim zips when very full — puff **hold ring**; else HUD **% full**. **Urethra** **drain · %** while emptying."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **Filtration** sends purple **drain ring** along the ureter path — puff **drain ring** while filling; **ADH** **hold ring** when very full; else HUD **% full**. **Urethra** **drain · %** while emptying."
       ],
       [
         "out",

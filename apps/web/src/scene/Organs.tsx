@@ -1298,6 +1298,74 @@ function CirculationRibsSternumPumpLink() {
   )
 }
 
+function VentricleCirculationSurgeEchoLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vent = part === 'heart' && sub === 'ventricles'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!vent && !circ) return null
+  const surge = [V(0.06, 1.96, 0.14), V(0.1, 1.98, 0.1), V(0.14, 2.06, 0.06), V(0.12, 2.1, 0.04)]
+  const spd = 0.22 + life.vent * 0.4 + life.breath * 0.08
+  return (
+    <>
+      <Pulses poly={surge} count={vent && circ ? 6 : 5} speed={spd} size={0.014} color="#ff5d7a" sys="heart" />
+      <Pulses poly={surge} count={4} speed={spd * 0.94} size={0.013} color="#6eb5ff" sys="heart" phase={0.26} />
+    </>
+  )
+}
+
+function FilterBladderDrainRingLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  if (!filt && !bladder) return null
+  const drain = [V(-0.2, 1.56, -0.08), V(-0.14, 1.46, -0.02), V(-0.06, 1.34, 0.04), V(0, 1.28, 0.06), V(-0.08, 1.4, -0.02)]
+  const draining = life.bladderT % 1 >= 0.55
+  const spd = 0.11 + life.bladder * 0.14 + (draining ? 0.1 : 0)
+  return (
+    <>
+      <Pulses poly={drain} count={filt && bladder ? 6 : 5} speed={spd} size={0.012} color="#c678dd" sys="kidneys" />
+      <Pulses poly={drain} count={4} speed={spd * 0.9} size={0.011} color="#e8b4f8" sys="kidneys" phase={0.5} />
+    </>
+  )
+}
+
+function MemorySkullCrestRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mem = part === 'brain' && sub === 'memory'
+  const skull = part === 'bones' && sub === 'skull'
+  if (!mem && !skull) return null
+  const crest = [V(-0.12, 3.0, 0.1), V(-0.08, 2.94, 0.04), V(0, 2.86, -0.06), V(0, 2.82, -0.06)]
+  const spd = mem ? 0.16 : 0.12
+  return (
+    <>
+      <Pulses poly={crest} count={mem && skull ? 6 : 5} speed={spd} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={crest} count={4} speed={spd * 0.95} size={0.011} color="#fff0c0" sys="limbBones" phase={0.38} />
+    </>
+  )
+}
+
+function ReflexPacemakerBlinkLubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const pace = part === 'heart' && sub === 'pacemaker'
+  if (!reflex && !pace) return null
+  const lub = [V(0.48, 1.62, 0.12), V(0.22, 1.88, 0.02), V(-0.06, 2.02, 0.12), V(-0.11, 2.02, 0.12)]
+  const blink = life.blink > 0.32
+  const jump = excite && reflex
+  const spd = jump ? 1.4 : blink ? 0.95 : 0.24 + life.vent * 0.32
+  return (
+    <>
+      <Pulses poly={lub} count={jump ? 7 : blink ? 6 : 5} speed={spd} size={0.014} color="#ffec99" sys="nerves" phase={0.12} />
+      <Pulses poly={lub} count={4} speed={spd * 1.04} size={0.013} color="#ffe066" sys="heart" phase={0.5} />
+    </>
+  )
+}
+
 function AtriaCirculationFillEchoLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2065,9 +2133,11 @@ export function Organs() {
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
       <AtriaCirculationFillEchoLink />
+      <VentricleCirculationSurgeEchoLink />
       <SpineMemoryCanalRecallLink />
       <SkullSpineCrestStackLink />
       <FilterNephronPressureCoilLink />
+      <FilterBladderDrainRingLink />
       <AdhFilterCoilRingLink />
       <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
@@ -2077,6 +2147,7 @@ export function Organs() {
       <SkullBrainLink />
       <SkullHemispheresHelmetSplitLink />
       <SkullMemoryHelmetRecallLink />
+      <MemorySkullCrestRecallLink />
       <SkullZapsLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />
@@ -2099,6 +2170,7 @@ export function Organs() {
       <NephronAdhTubuleRingLink />
       <NephronAdhReclaimLink />
       <ReflexSpinalLink />
+      <ReflexPacemakerBlinkLubLink />
       <RibDiaphragmLink />
       <DiaphragmSmoothLink />
       <ArteryHeartLink />

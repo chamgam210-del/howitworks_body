@@ -225,6 +225,23 @@ function CanalCerebellumCoachLink() {
   )
 }
 
+function DrumBalanceDubSpinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const drum = part === 'ears' && sub === 'drum'
+  const bal = part === 'ears' && sub === 'balance'
+  if (!drum && !bal) return null
+  const spin = [V(0.36, 2.78, 0.08), V(0.05, 2.76, 0.05), V(-0.28, 2.84, -0.06), V(-0.32, 2.86, -0.08)]
+  const dubSpd = 0.22 + life.vent * 0.4
+  const whirl = 0.24 + life.breath * 0.16
+  return (
+    <>
+      <Pulses poly={spin} count={drum && bal ? 6 : 5} speed={dubSpd} size={0.013} color="#ffd8a8" sys="ears" phase={0.58} />
+      <Pulses poly={spin} count={4} speed={whirl} size={0.012} color="#b197fc" sys="ears" phase={0.4} />
+    </>
+  )
+}
+
 function CochleaBalanceRippleSpinLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -478,6 +495,7 @@ export function Ears() {
       <CochleaHemispheresLink />
       <CochleaBalanceLink />
       <CochleaBalanceRippleSpinLink />
+      <DrumBalanceDubSpinLink />
       <CochleaBalanceSpinLink />
       <MemoryCochleaRecallLink />
       <CanalCerebellumCoachLink />
