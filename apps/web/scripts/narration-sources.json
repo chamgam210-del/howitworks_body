@@ -383,7 +383,12 @@
       [
         "flexskin",
         "Flex skin",
-        "Flex skin is the breath film after seam cure — a yielding skin that stretches with each breath without tearing the seam. Peel the pale **breath film** on **Seam cure** **cure film** — mesh nest."
+        "Flex skin is the breath film after seam cure — a yielding skin that stretches with each breath without tearing the seam. Peel **breath film**, then tap **gas pass** **gas lane** that opens O₂/CO₂ flow — film → lane, one nest."
+      ],
+      [
+        "gaspass",
+        "Gas pass",
+        "Gas pass is the gas lane after flex skin — a thin lane for O₂/CO₂ across the sealed barrier. Peel the pale **gas lane** on **Flex skin** **breath film** — mesh nest."
       ],
       [
         "macrophage",
@@ -845,7 +850,12 @@
       [
         "zerolat",
         "Zero lat",
-        "Zero lat is the null beads after beat snap — leftover delay wiped so coincidence stays sharp. Peel the bright **null beads** on **Beat snap** **snap click** — mesh nest."
+        "Zero lat is the null beads after beat snap — leftover delay wiped so coincidence stays sharp. Peel **null beads**, then tap **phase fit** **align beads** that square the phase — null → align, one nest."
+      ],
+      [
+        "phasefit",
+        "Phase fit",
+        "Phase fit is the align beads after zero lat — phase squared so coincidence lands on the nose. Peel the bright **align beads** on **Zero lat** **null beads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1176,7 +1186,12 @@
       [
         "bitebrace",
         "Bite brace",
-        "Bite brace is the load ring after force face — a brace that keeps bite force centered on healed enamel. Peel the green **load ring** on **Force face** **load cap** — mesh nest."
+        "Bite brace is the load ring after force face — a brace that keeps bite force centered on healed enamel. Peel **load ring**, then tap **axis ring** **guide ring** that aims the bite — brace → guide, one nest."
+      ],
+      [
+        "axisring",
+        "Axis ring",
+        "Axis ring is the guide ring after bite brace — it aims chewing force down the enamel axis. Peel the green **guide ring** on **Bite brace** **load ring** — mesh nest."
       ],
       [
         "tongue",
@@ -1649,7 +1664,12 @@
       [
         "cellfix",
         "Cell fix",
-        "Cell fix is the map bolt after place peg — a bolt that freezes place into one auditory map cell. Peel the deep **map bolt** on **Place peg** **grid pin** — mesh nest."
+        "Cell fix is the map bolt after place peg — a bolt that freezes place into one auditory map cell. Peel **map bolt**, then tap **cell seal** **seal cap** that caps the cell — bolt → cap, one nest."
+      ],
+      [
+        "cellseal",
+        "Cell seal",
+        "Cell seal is the seal cap after cell fix — a cap that closes the map cell so place cannot leak. Peel the deep **seal cap** on **Cell fix** **map bolt** — mesh nest."
       ],
       [
         "nigra",
