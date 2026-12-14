@@ -50,7 +50,7 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
     if (detail.current) detail.current.visible = !shallow
     if (footPad.current) footPad.current.visible = shallow
   })
-  // Hip at LEG_HIP_Y; shoe sole local Y ≈ -1.34 → world ≈ -0.02 (platform).
+  // Hip at LEG_HIP_Y; shoe sole local Y ≈ -1.38 → world ≈ -0.02 (Floor group).
   return (
     <group ref={root} position={[side * 0.3, LEG_HIP_Y, side * 0.04]} rotation={[0.015, -side * 0.06, side * 0.09]}>
       <group ref={shell}>
@@ -58,25 +58,27 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
           <capsuleGeometry args={[0.08, 0.14, 18, 36]} />
           <primitive object={shorts} attach="material" />
         </mesh>
-        <mesh position={[0, -0.52, 0.01]} scale={[1, 1.05, 0.92]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.072, 1.12, 22, 44]} />
+        {/* Leg capsule bottoms into the shoe — no floating ankle ball */}
+        <mesh position={[0, -0.56, 0.01]} scale={[1, 1.05, 0.92]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.072, 1.22, 22, 44]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[0, -1.12, 0.02]} scale={[1.02, 0.28, 0.95]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.07, 0.04, 10, 18]} />
+        {/* Ankle sits inside the shoe top */}
+        <mesh position={[0, -1.28, 0.04]} scale={[1.05, 0.42, 1.05]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.068, 0.05, 10, 18]} />
           <primitive object={sock} attach="material" />
         </mesh>
-        {/* Flat shoe underfoot — not an ankle ring */}
-        <mesh position={[0, -1.26, 0.08]} scale={[1.15, 0.42, 1.55]} raycast={skinRaycast}>
-          <boxGeometry args={[0.16, 0.07, 0.22]} />
+        {/* Flat shoe planted on floor — sole bottom ≈ -1.38 */}
+        <mesh position={[0, -1.345, 0.08]} scale={[1.2, 0.55, 1.65]} raycast={skinRaycast}>
+          <boxGeometry args={[0.17, 0.09, 0.24]} />
           <primitive object={shoes} attach="material" />
         </mesh>
-        <mesh position={[0, -1.22, 0.16]} scale={[0.95, 0.55, 0.7]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.07, 14, 10]} />
+        <mesh position={[0, -1.32, 0.2]} scale={[1.0, 0.62, 0.78]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.072, 14, 10]} />
           <primitive object={shoes} attach="material" />
         </mesh>
-        <mesh ref={footPad} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.34, 0.07]}>
-          <circleGeometry args={[0.13, 22]} />
+        <mesh ref={footPad} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.385, 0.07]}>
+          <circleGeometry args={[0.14, 22]} />
           <meshBasicMaterial color="#2a1848" transparent opacity={0.28} depthWrite={false} />
         </mesh>
       </group>
@@ -85,20 +87,20 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
           <capsuleGeometry args={[0.08, 0.32, 20, 38]} />
           <primitive object={shorts} attach="material" />
         </mesh>
-        <mesh position={[0, -0.18, 0.01]} scale={[0.96, 1.08, 0.9]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.072, 0.72, 22, 44]} />
+        <mesh position={[0, -0.22, 0.01]} scale={[0.96, 1.08, 0.9]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.072, 0.78, 22, 44]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[0, -0.62, 0.014]} scale={[0.9, 0.95, 0.86]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.062, 0.48, 20, 38]} />
+        <mesh position={[0, -0.7, 0.014]} scale={[0.9, 0.95, 0.86]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.062, 0.52, 20, 38]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[0, -0.92, 0.018]} scale={[1, 0.22, 0.9]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.068, 0.03, 10, 18]} />
+        <mesh position={[0, -1.05, 0.03]} scale={[1.02, 0.35, 1.0]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.066, 0.04, 10, 18]} />
           <primitive object={sock} attach="material" />
         </mesh>
-        <mesh position={[0, -1.08, 0.08]} scale={[1.12, 0.4, 1.5]} raycast={skinRaycast}>
-          <boxGeometry args={[0.15, 0.065, 0.2]} />
+        <mesh position={[0, -1.2, 0.08]} scale={[1.18, 0.5, 1.55]} raycast={skinRaycast}>
+          <boxGeometry args={[0.16, 0.08, 0.22]} />
           <primitive object={shoes} attach="material" />
         </mesh>
       </group>
@@ -136,7 +138,8 @@ export function Body() {
   useFrame(() => {
     const b = life.breath
     const beat = life.beat
-    root.current.position.y = Math.sin(life.t * 1.1) * 0.004 + life.bounce * 0.1
+    // Keep plant glued to the floor unless Jump! lifts Milo.
+    root.current.position.y = Math.sin(life.t * 1.1) * 0.002 + life.bounce * 0.08
     root.current.rotation.y = Math.sin(life.t * 0.45) * 0.026
     const jump = life.excite
     const chestBoost = 1 + jump * 0.12
