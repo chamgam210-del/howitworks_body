@@ -144,8 +144,9 @@ function HeadPortals() {
           s.sub === 'cribriform' ||
           s.sub === 'ethmoid' ||
           s.sub === 'frontal' ||
-          s.sub === 'maxillary')) ||
-      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic')) ||
+          s.sub === 'maxillary' ||
+          s.sub === 'sphenoid')) ||
+      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
       (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
@@ -259,6 +260,10 @@ function HeadPortals() {
     { pos: [0.04, 2.93, 0.14], scale: 0.034, part: 'brain', sub: 'olfactorybulb' },
     { pos: [-0.39, 2.802, 0.01], scale: 0.028, part: 'ears', sub: 'cerumen', side: -1 },
     { pos: [0.1, 2.76, 0.3], scale: 0.036, part: 'lungs', sub: 'maxillary' },
+    { pos: [0.4, 2.8, 0.02], scale: 0.04, part: 'ears', sub: 'pinna', side: 1 },
+    { pos: [0.15, 2.84, 0.32], scale: 0.032, part: 'eye', sub: 'choroid' },
+    { pos: [0.02, 2.82, 0.16], scale: 0.034, part: 'lungs', sub: 'sphenoid' },
+    { pos: [0, 2.56, 0.28], scale: 0.038, part: 'bones', sub: 'hyoid' },
   ]
 
   return (
@@ -3271,6 +3276,177 @@ function MaxillarySinusCheekVault() {
   )
 }
 
+function PinnaAuricleCurlLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pin = part === 'ears' && sub === 'pinna'
+  const outer = part === 'ears' && sub === 'outer'
+  const canal = part === 'ears' && sub === 'canal'
+  if (!pin && !outer && !canal) return null
+  const curl = [V(0.4, 2.8, 0.02), V(0.39, 2.805, 0.02)]
+  return <Pulses poly={curl} count={pin || outer ? 4 : 3} speed={0.32 + life.soundRipple * 0.3} size={0.01} color="#ffc9de" sys="ears" phase={0.1} />
+}
+
+function PinnaAuricleCurlNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffc9de', { emissiveIntensity: 0.42 }), [])
+  const pinTap = insideTap('ears', 'ears', undefined, 'pinna')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'pinna' || sub === 'outer' || sub === 'canal')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.52 + life.soundRipple * 0.2 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.4, 2.8, 0.02]}
+          rotation={[0, side * 0.35, side * 0.1]}
+          scale={[0.03, 0.045, 0.012]}
+          material={mat}
+          onClick={pinTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+      <PinnaAuricleCurlLink />
+    </group>
+  )
+}
+
+function ChoroidVeinCoatLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chor = part === 'eye' && sub === 'choroid'
+  const ret = part === 'eye' && sub === 'retina'
+  const scl = part === 'eye' && sub === 'sclera'
+  if (!chor && !ret && !scl) return null
+  const coat = [V(0.15, 2.84, 0.32), V(0.13, 2.84, 0.34)]
+  return <Pulses poly={coat} count={chor || ret ? 4 : 3} speed={0.24} size={0.009} color="#c92a2a" sys="vessels" phase={0.12} />
+}
+
+function ChoroidVeinCoatLayer() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('vessels', '#c92a2a', {
+        opacity: 0.25,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.35,
+      }),
+    [],
+  )
+  const chorTap = insideTap('vessels', 'eye', undefined, 'choroid')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'choroid' || sub === 'retina' || sub === 'sclera')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.opacity = on ? 0.32 : 0.14
+    mat.emissiveIntensity = on ? 0.45 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.14, 2.84, 0.33]}>
+      <mesh scale={0.046} material={mat} onClick={chorTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <ChoroidVeinCoatLink />
+    </group>
+  )
+}
+
+function SphenoidSkullCaveLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sph = part === 'lungs' && sub === 'sphenoid'
+  const pit = part === 'hormones' && sub === 'pituitary'
+  const crib = part === 'lungs' && sub === 'cribriform'
+  if (!sph && !pit && !crib) return null
+  const cave = [V(0.02, 2.82, 0.16), V(0.04, 2.9, 0.08)]
+  return <Pulses poly={cave} count={sph || pit ? 5 : 3} speed={0.2 + life.breath * 0.18} size={0.011} color="#9775fa" sys="air" phase={0.14} />
+}
+
+function SphenoidSinusSkullCave() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('air', '#9775fa', {
+        opacity: 0.34,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.38,
+      }),
+    [],
+  )
+  const sphTap = insideTap('air', 'lungs', undefined, 'sphenoid')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'sphenoid' || sub === 'sinuses' || sub === 'cribriform')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.opacity = on ? 0.42 : 0.18
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.02, 2.82, 0.14]}>
+      <mesh scale={[0.05, 0.03, 0.04]} material={mat} onClick={sphTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <SphenoidSkullCaveLink />
+    </group>
+  )
+}
+
+function HyoidSwallowFloatLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const hy = part === 'bones' && sub === 'hyoid'
+  const sw = part === 'mouth' && sub === 'swallow'
+  const lar = part === 'lungs' && sub === 'larynx'
+  if (!hy && !sw && !lar) return null
+  const float = [V(0, 2.56, 0.28), V(0, 2.54, 0.3), V(0.02, 2.58, 0.32)]
+  return <Pulses poly={float} count={hy || sw ? 5 : 3} speed={0.28 + life.chew * 0.2} size={0.011} color="#f8f0c8" sys="skull" phase={0.1} />
+}
+
+function HyoidUNeckFloat() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('skull', '#f8f0c8', { emissiveIntensity: 0.36 }), [])
+  const hyTap = insideTap('skull', 'bones', undefined, 'hyoid')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'bones' && (sub === 'hyoid' || sub === 'jaw') || (part === 'mouth' && sub === 'swallow')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.56, 0.26]}>
+      <mesh scale={[0.05, 0.012, 0.02]} rotation={[0.2, 0, 0]} material={mat} onClick={hyTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.35, 6, 12, Math.PI]} />
+      </mesh>
+      <HyoidSwallowFloatLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
@@ -3280,6 +3456,7 @@ export function HeadDepth() {
       <EthmoidHoneycombNest />
       <FrontalSinusBrowVault />
       <MaxillarySinusCheekVault />
+      <SphenoidSinusSkullCave />
       <NasalSeptumPlate />
       <NasalTurbinateScrolls />
       <SinusPockets />
@@ -3298,6 +3475,7 @@ export function HeadDepth() {
       <CochleaSpiralNest />
       <CochleaAudioZapLink />
       <EarCanalTubes />
+      <PinnaAuricleCurlNest />
       <CerumenWaxGuardBeads />
       <FaceTouchSpots />
       <EnamelTonsilNest />
@@ -3315,6 +3493,7 @@ export function HeadDepth() {
       <AqueousChamberDrip />
       <IrisRingDonut />
       <VitreousGelGlobe />
+      <ChoroidVeinCoatLayer />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
       <BuccinatorCheekBand />
@@ -3336,6 +3515,7 @@ export function HeadDepth() {
       <MeibomianLashBeads />
       <HypoglossalTongueRootHub />
       <JawHingeNest />
+      <HyoidUNeckFloat />
       <TrigeminalForkHub />
       <CranialStemHub />
       <VagusWanderCordHub />
