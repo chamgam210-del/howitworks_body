@@ -84,7 +84,12 @@
       "hormones__adrenal": "kokoro/hormones__adrenal.wav",
       "hormones__messengers": "kokoro/hormones__messengers.wav",
       "hormones__stress": "kokoro/hormones__stress.wav",
-      "bones__marrow": "kokoro/bones__marrow.wav"
+      "bones__marrow": "kokoro/bones__marrow.wav",
+      "muscles": "kokoro/muscles.wav",
+      "muscles__skeletal": "kokoro/muscles__skeletal.wav",
+      "muscles__cardiac": "kokoro/muscles__cardiac.wav",
+      "muscles__smooth": "kokoro/muscles__smooth.wav",
+      "muscles__fiber": "kokoro/muscles__fiber.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -159,7 +164,12 @@
       "hormones__adrenal": "warm/hormones__adrenal.wav",
       "hormones__messengers": "warm/hormones__messengers.wav",
       "hormones__stress": "warm/hormones__stress.wav",
-      "bones__marrow": "warm/bones__marrow.wav"
+      "bones__marrow": "warm/bones__marrow.wav",
+      "muscles": "warm/muscles.wav",
+      "muscles__skeletal": "warm/muscles__skeletal.wav",
+      "muscles__cardiac": "warm/muscles__cardiac.wav",
+      "muscles__smooth": "warm/muscles__smooth.wav",
+      "muscles__fiber": "warm/muscles__fiber.wav"
     }
   }
 }
