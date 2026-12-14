@@ -353,7 +353,12 @@
       [
         "basesheet",
         "Basement sheet",
-        "Basement sheet is the finished sheet weave of crosslinked collagen — the load-bearing plane under epithelium. Peel the soft-purple **sheet weave** on **Crosslink** **pin lattice** — mesh nest."
+        "Basement sheet is the finished sheet weave of crosslinked collagen — the load-bearing plane under epithelium. Peel **sheet weave**, then tap **sheet seal** **epi pads** that close the barrier — sheet → seal, one nest."
+      ],
+      [
+        "sheetseal",
+        "Sheet seal",
+        "Sheet seal is the epi pads that close basement sheet to epithelium — a sealed air–blood plane. Peel the pale **epi pads** on **Basement sheet** **sheet weave** — mesh nest."
       ],
       [
         "macrophage",
@@ -785,7 +790,12 @@
       [
         "endgain",
         "Endbulb gain",
-        "Endbulb gain is the gain meter at the calyx — how loud each spike looks after plastic tuning. Peel the pale **gain meter** bars on **Gain set** **dial bead** — mesh nest."
+        "Endbulb gain is the gain meter at the calyx — how loud each spike looks after plastic tuning. Peel **gain meter**, then tap **spike amp** **amp bars** that scale spike height — meter → amp, one nest."
+      ],
+      [
+        "spikeamp",
+        "Spike amp",
+        "Spike amp is the amp bars after endbulb gain — the height of each timed spike sent upstream. Peel the pale **amp bars** on **Endbulb gain** **gain meter** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1086,7 +1096,12 @@
       [
         "sugarguard",
         "Sugar guard",
-        "Sugar guard is the guard film over plaque block — it softens sugar-driven acid before it reaches healed enamel. Peel the green **guard film** on **Plaque block** **barrier slab** — mesh nest."
+        "Sugar guard is the guard film over plaque block — it softens sugar-driven acid before it reaches healed enamel. Peel **guard film**, then tap **meal guard** **meal canopy** that covers snack waves — guard → canopy, one nest."
+      ],
+      [
+        "mealguard",
+        "Meal guard",
+        "Meal guard is the meal canopy over sugar guard — a snack-time shield for healed enamel. Peel the green **meal canopy** on **Sugar guard** **guard film** — mesh nest."
       ],
       [
         "tongue",
@@ -1529,7 +1544,12 @@
       [
         "sideselect",
         "Side select",
-        "Side select is the select arrow that commits laterality — the final left/right tag sent upstream. Peel the deep **select arrow** on **Laterality** **chooser bars** — mesh nest."
+        "Side select is the select arrow that commits laterality — the final left/right tag sent upstream. Peel **select arrow**, then tap **where lock** **lock beacon** that freezes the side — select → lock, one nest."
+      ],
+      [
+        "wherelock",
+        "Where lock",
+        "Where lock is the lock beacon after side select — a frozen left/right tag for upstream maps. Peel the deep **lock beacon** on **Side select** **select arrow** — mesh nest."
       ],
       [
         "nigra",
