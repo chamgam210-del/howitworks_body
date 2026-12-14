@@ -83,7 +83,8 @@ function Skeleton() {
     bone.userData.mult = a
     joint.userData.mult = a
     const hemiPrev = st.part === 'brain' && (st.sub === 'hemispheres' || !st.sub)
-    skull.emissiveIntensity = hemiPrev ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
+    const memPrev = st.part === 'brain' && st.sub === 'memory'
+    skull.emissiveIntensity = hemiPrev || memPrev ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
     const veinLeg = st.part === 'blood' && st.sub === 'veins'
     const legsOn = st.part === 'bones' && st.sub === 'legs'
     const legPump = (legsOn || veinLeg) && st.excite
@@ -402,8 +403,9 @@ function Brain() {
       : memChip || retinaPrev ? 0.65 : 0.4
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
     const skullPrev = st.part === 'bones' && st.sub === 'skull'
-    hemiLMat.userData.mult = hemiOn || skullPrev ? 1 : 0
-    hemiRMat.userData.mult = hemiOn || skullPrev ? 1 : 0
+    const skullMem = skullPrev || memChip
+    hemiLMat.userData.mult = hemiOn || skullMem ? 1 : 0
+    hemiRMat.userData.mult = hemiOn || skullMem ? 1 : 0
     hemiLMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
     hemiRMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2.2) : 0.2
     const earBal = st.part === 'ears' && st.sub === 'balance'
@@ -565,11 +567,18 @@ function SkullBrainLink() {
   const sub = useStore((s) => s.sub)
   const skull = part === 'bones' && sub === 'skull'
   const hemi = part === 'brain' && sub === 'hemispheres'
+  const mem = part === 'brain' && sub === 'memory'
   const brainRoot = part === 'brain' && !sub
-  if (!skull && !hemi && !brainRoot) return null
+  if (!skull && !hemi && !brainRoot && !mem) return null
   const path = [V(0, 2.86, -0.06), V(0, 2.92, -0.08), V(0.02, 2.98, 0.02)]
+  const memPath = [V(0, 2.86, -0.06), V(-0.08, 2.94, 0.04), V(-0.12, 3.0, 0.1)]
   return (
-    <Pulses poly={path} count={hemi || brainRoot ? 4 : 3} speed={hemi ? 0.16 : 0.11} size={0.012} color="#ff9ecf" sys="brain" />
+    <>
+      <Pulses poly={path} count={hemi || brainRoot ? 4 : 3} speed={hemi ? 0.16 : 0.11} size={0.012} color="#ff9ecf" sys="brain" />
+      {mem || skull ? (
+        <Pulses poly={memPath} count={mem ? 5 : 3} speed={mem ? 0.14 : 0.1} size={0.012} color="#fff3bf" sys="brain" phase={0.35} />
+      ) : null}
+    </>
   )
 }
 
@@ -706,11 +715,12 @@ function RetinaMemoryLink() {
   if (!retina && !mem) return null
   const path = [V(-0.38, 2.78, 0.18), V(-0.22, 2.88, 0.1), V(-0.12, 2.96, 0.05), V(-0.1, 2.99, 0.04)]
   const jump = excite && (retina || mem)
+  const steady = retina || mem
   return (
     <Pulses
       poly={path}
-      count={jump ? 7 : retina ? 4 : 3}
-      speed={jump ? 0.62 + life.excite * 0.35 : 0.28}
+      count={jump ? 7 : steady ? 6 : 3}
+      speed={jump ? 0.62 + life.excite * 0.35 : steady ? 0.34 : 0.28}
       size={jump ? 0.016 : 0.013}
       color="#fff3bf"
       sys="brain"
@@ -798,16 +808,23 @@ function DiaphragmSmoothLink() {
   const smooth = part === 'muscles' && sub === 'smooth'
   if (!lung && !smooth) return null
   const path = [V(0, 1.56, 0.18), V(0, 1.62, 0.12), V(0, 1.68, 0.06)]
+  const bellyPath = [V(0.08, 1.58, 0.2), V(0.04, 1.62, 0.16), V(0, 1.68, 0.06)]
   const jump = excite && (lung || smooth)
+  const breathSpd = 0.14 + life.breath * 0.24
   return (
-    <Pulses
-      poly={path}
-      count={jump ? 5 : 3}
-      speed={jump ? 0.32 + life.breath * 0.22 : 0.16}
-      size={jump ? 0.016 : 0.013}
-      color="#ff8787"
-      sys="muscles"
-    />
+    <>
+      <Pulses
+        poly={path}
+        count={jump ? 5 : lung || smooth ? 4 : 3}
+        speed={jump ? 0.32 + life.breath * 0.22 : breathSpd}
+        size={jump ? 0.016 : 0.013}
+        color="#ff8787"
+        sys="muscles"
+      />
+      {smooth || lung ? (
+        <Pulses poly={bellyPath} count={3} speed={breathSpd * 0.92} size={0.012} color="#ffa8a8" sys="muscles" phase={0.5} />
+      ) : null}
+    </>
   )
 }
 
