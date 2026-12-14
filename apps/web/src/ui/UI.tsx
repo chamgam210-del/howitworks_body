@@ -441,7 +441,7 @@ function Welcome({ onVoice }: { onVoice: () => void }) {
           <li><span>1</span> Press <b>Look inside</b> 🔍</li>
           <li><span>2</span> Tap a glowing dot ❤️</li>
           <li><span>3</span> Try <b>Jump!</b> 🏃</li>
-          <li><span>4</span> Slide <b>🧒 → 🔍</b> on the right to peel skin (or tap <b>Look inside</b>)</li>
+          <li><span>4</span> Drag the side slider <b>toward 🔍</b> to peel (🧒 = outside skin), or tap <b>Look inside</b></li>
         </ol>
         <button className="btn big soft-end" type="button" onClick={onVoice}>🎙️ <b>Pick Milo&apos;s voice</b></button>
         <button className="btn big go" onClick={() => { start(); unlockAudio(); preloadNarration() }}>

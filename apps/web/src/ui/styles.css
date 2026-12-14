@@ -144,7 +144,12 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .peel input[type=range]::-moz-range-track { width: 12px; border-radius: 6px; background: linear-gradient(180deg, #ff6b6b, #ffd43b 50%, #4dabf7); }
 .peel input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid #ff6b9d; box-shadow: 0 3px 0 rgba(0,0,0,.2); margin-left: -11px; }
 .peel input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid #ff6b9d; }
-@media (max-width: 640px) { .peel { top: 52%; padding: 8px 4px; } .peel input[type=range] { height: 120px; } }
+@media (max-width: 640px) {
+  .peel { top: 52%; padding: 8px 4px; }
+  .peel input[type=range] { height: 120px; }
+  .peel input[type=range]::-webkit-slider-thumb { width: 44px; height: 44px; margin-left: -16px; }
+  .peel input[type=range]::-moz-range-thumb { width: 36px; height: 36px; }
+}
 
 .overlay { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(120,90,200,.28); backdrop-filter: blur(3px); pointer-events: auto; padding: 16px; }
 .overlay > * { pointer-events: auto; }
