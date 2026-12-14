@@ -233,7 +233,12 @@
       [
         "zo1",
         "ZO-1",
-        "ZO-1 is a scaffold ring under tight-junction proteins — it ties occludin and claudin to the cytoskeleton so seals stay put. Peel the indigo **scaffold ring** beads on **Occludin** **seal partner** — mesh nest."
+        "ZO-1 is a scaffold ring under tight-junction proteins — it ties occludin and claudin to the cytoskeleton so seals stay put. Peel **scaffold ring**, then tap **Actin cables** **cell ropes** that ZO-1 grips — ring → ropes, one nest."
+      ],
+      [
+        "actinlink",
+        "Actin cables",
+        "Actin cables are the cell ropes that ZO-1 grips — cytoskeleton filaments anchoring tight-junction seals against stretch. Peel the rose **cell ropes** threads on **ZO-1** **scaffold ring** — mesh nest."
       ],
       [
         "macrophage",
@@ -545,7 +550,12 @@
       [
         "glutves",
         "Glutamate vesicles",
-        "Glutamate vesicles are the vesicle cloud tethered to the hair-cell ribbon — each packet dumps glutamate onto the auditory nerve ending. Peel the lilac **vesicle cloud** sparks on **Ribbon synapse** **ribbon dock** — mesh nest."
+        "Glutamate vesicles are the vesicle cloud tethered to the hair-cell ribbon — each packet dumps glutamate onto the auditory nerve ending. Peel **vesicle cloud**, then tap **AMPA receptors** **catch pads** that catch the glutamate — cloud → pads, one nest."
+      ],
+      [
+        "amparec",
+        "AMPA receptors",
+        "AMPA receptors are catch pads on the auditory nerve ending — glutamate locks on and opens fast ion gates toward a spike. Peel the gold **catch pads** beads facing **Glutamate vesicles** **vesicle cloud** — mesh nest."
       ],
       [
         "organofcorti",
@@ -726,7 +736,12 @@
       [
         "remin",
         "Remineralization",
-        "Remineralization is the rebuild glaze that deposits minerals back into early enamel/dentin soft spots — saliva and fluoride team up. Peel the pearl **rebuild glaze** band on **Fluorapatite** **F-crystal** — mesh nest."
+        "Remineralization is the rebuild glaze that deposits minerals back into early enamel/dentin soft spots — saliva and fluoride team up. Peel **rebuild glaze**, then tap **Salivary minerals** **ion mist** that supplies calcium and phosphate — glaze → mist, one nest."
+      ],
+      [
+        "salivamin",
+        "Salivary minerals",
+        "Salivary minerals are the ion mist of calcium and phosphate in spit — the raw stock for rebuilding soft enamel spots. Peel the aqua **ion mist** beads on **Remineralization** **rebuild glaze** — mesh nest."
       ],
       [
         "tongue",
@@ -1049,7 +1064,12 @@
       [
         "itdmap",
         "ITD map",
-        "The ITD map is a timing map of interaural time difference — microseconds of delay between ears aim you at a sound’s azimuth. Peel the sky **timing map** beads beside **ILD map** **side map** — mesh nest."
+        "The ITD map is a timing map of interaural time difference — microseconds of delay between ears aim you at a sound’s azimuth. Peel **timing map**, then tap **Delay line** **lag ladder** that matches ear-to-ear lag — map → ladder, one nest."
+      ],
+      [
+        "delayline",
+        "Delay line",
+        "The delay line is a lag ladder of axons that compensates ear-to-ear travel time — coincidence detectors fire when both sides arrive together. Peel the teal **lag ladder** rungs on **ITD map** **timing map** — mesh nest."
       ],
       [
         "nigra",
