@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Fetch latest web app, build, and open in browser (Windows desktop launcher).
@@ -36,7 +36,7 @@ function Write-LauncherError([string]$Message) {
 }
 
 function Write-LauncherHint([string]$Message) {
-  Write-Host "  → $Message" -ForegroundColor DarkYellow
+  Write-Host "  -> $Message" -ForegroundColor DarkYellow
 }
 
 function Invoke-External {
@@ -236,7 +236,7 @@ function Main {
 
   $WebDir = Join-Path $RepoRoot 'apps\web'
   if (-not (Test-Path $WebDir)) {
-    throw "Missing apps\web under $RepoRoot — branch '$best' may not include the web app."
+    throw "Missing apps\web under $RepoRoot - branch '$best' may not include the web app."
   }
   Set-Location $WebDir
 
