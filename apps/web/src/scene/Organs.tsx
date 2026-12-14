@@ -35,8 +35,9 @@ function Ribcage() {
     const airPrev = st.part === 'lungs' && st.sub === 'airways'
     const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const circPrev = st.part === 'heart' && st.sub === 'circulation'
+    const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
     const vessPrev = st.part === 'heart' && st.sub === 'vessels'
-    const teach = ribsOn || diaphPrev || airPrev || circPrev || atriaPrev || vessPrev
+    const teach = ribsOn || diaphPrev || airPrev || circPrev || atriaPrev || vessPrev || ventPrev
     const b = life.breath * (teach ? 1.45 : 1)
     const pump = circPrev || vessPrev ? 1 + 0.04 * life.vent + (vessPrev && !circPrev ? 0.02 * life.atria : 0) : 1
     const lift = teach ? 0.05 * b : 0
@@ -947,6 +948,41 @@ function NephronAdhReclaimLink() {
   )
 }
 
+function AdhNephronReclaimCoachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const adh = part === 'kidneys' && sub === 'adh'
+  const filter = part === 'kidneys' && sub === 'filter'
+  if (!neph && !adh && !filter) return null
+  const coach = [V(-0.22, 1.48, -0.1), V(-0.18, 1.55, -0.02), V(-0.14, 1.62, 0.06), V(-0.1, 1.68, 0.12)]
+  const spd = 0.12 + life.bladder * 0.08 + (adh ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={coach} count={neph && adh ? 5 : 4} speed={spd} size={0.012} color="#74c0fc" sys="kidneys" />
+      <Pulses poly={coach} count={3} speed={spd * 0.88} size={0.011} color="#63e6be" sys="kidneys" phase={0.5} />
+    </>
+  )
+}
+
+function HemispheresSpinalLRHighwayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  const spinal = part === 'nerves' && (sub === 'spinal' || sub === 'myelin')
+  const sig = part === 'nerves' && sub === 'signals'
+  if (!hemi && !spinal && !sig) return null
+  const left = [V(-0.12, 2.98, 0.1), V(-0.08, 2.7, -0.02), V(-0.04, 2.45, -0.06), V(0, 2.28, -0.04)]
+  const right = [V(0.11, 2.94, 0.04), V(0.06, 2.65, -0.03), V(0.03, 2.42, -0.07), V(0, 2.28, -0.04)]
+  const spd = hemi ? 0.28 : spinal ? 0.22 : 0.18
+  return (
+    <>
+      <Pulses poly={left} count={hemi && spinal ? 5 : 4} speed={spd} size={0.012} color="#ff9ecf" sys="brain" phase={0.1} />
+      <Pulses poly={right} count={hemi && spinal ? 5 : 4} speed={spd} size={0.012} color="#9ecbff" sys="brain" phase={0.52} />
+    </>
+  )
+}
+
 function ReflexSpinalLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1089,6 +1125,22 @@ function RibCirculationLink() {
     <>
       <Pulses poly={path} count={ribs && circ ? 6 : 5} speed={spd} size={0.013} color="#ff6b8a" sys="heart" />
       <Pulses poly={path} count={4} speed={spd * 0.88} size={0.012} color="#fff0c0" sys="ribs" phase={0.32} />
+    </>
+  )
+}
+
+function VentricleRibsCagePumpLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vent = part === 'heart' && sub === 'ventricles'
+  const ribs = part === 'bones' && sub === 'ribs'
+  if (!vent && !ribs) return null
+  const cage = [V(0, 2.1, 0.19), V(0.02, 2.04, 0.17), V(0.04, 1.99, 0.14), V(0.06, 1.96, 0.14)]
+  const spd = 0.22 + life.vent * 0.36 + life.breath * 0.08
+  return (
+    <>
+      <Pulses poly={cage} count={vent && ribs ? 6 : 5} speed={spd} size={0.014} color="#ff5d7a" sys="heart" />
+      <Pulses poly={cage} count={4} speed={spd * 0.9} size={0.013} color="#fff0c0" sys="ribs" phase={0.28} />
     </>
   )
 }
@@ -1823,8 +1875,11 @@ export function Organs() {
       <BilePancreasLink />
       <RibAirwayLink />
       <RibCirculationLink />
+      <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <AdhNephronReclaimCoachLink />
+      <HemispheresSpinalLRHighwayLink />
       <StressPacemakerSprintLubLink />
       <MemorySpinalRecallCoachLink />
       <SkullBrainLink />

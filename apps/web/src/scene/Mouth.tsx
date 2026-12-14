@@ -77,6 +77,21 @@ function PatrolChewShieldLink() {
   )
 }
 
+function SalivaEnamelWetShieldLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const saliva = part === 'mouth' && sub === 'saliva'
+  const enamel = part === 'mouth' && sub === 'enamel'
+  if (!saliva && !enamel) return null
+  const shield = [V(0.08, 2.64, 0.36), V(0.09, 2.55, 0.34), V(0.08, 2.62, 0.34)]
+  return (
+    <>
+      <Pulses poly={shield} count={saliva && enamel ? 5 : 4} speed={0.11} size={0.012} color="#b8f0ff" sys="mouth" />
+      <Pulses poly={shield} count={3} speed={0.09} size={0.011} color="#e7f5ff" sys="mouth" phase={0.48} />
+    </>
+  )
+}
+
 function ChewSalivaWetLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -174,6 +189,7 @@ export function Mouth() {
 
   return (
     <>
+    <SalivaEnamelWetShieldLink />
     <LymphEnamelTonsilGateLink />
     <EnamelPatrolMouthGateLink />
     <EnamelPlateletLink />

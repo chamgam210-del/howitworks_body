@@ -16,27 +16,27 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. **Atria** fills with **fill wave** preview. Hormones → **Thyroid** sends pink **metabolic squeeze** zips — puff **metabolic squeeze** when ventricles squeeze. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop. **Lung loop** inhale surge + **Arteries** squeeze unchanged."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Bones → **Rib cage** pairs **cage pump** zips with each squeeze — puff **cage pump** at peak vent. **Atria** fills with **fill wave** preview. Hormones → **Thyroid** sends pink **metabolic squeeze** zips. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop."
       ],
       [
         "vessels",
         "Vessels",
-        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Open Blood → **Arteries** to see the whole-body red loops pulse harder with each beat."
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Atria** shows blue **return wave** zips climbing the atria — puff **return wave**. Open Blood → **Arteries** to see the whole-body red loops pulse harder with each beat."
       ],
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Pacemaker** splits **lub phase** / **dub phase** zips — puff **dub phase** on vent squeeze. Heart → **Atria** shows cream **back-pressure** on dub. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Ears → **Eardrum** pairs **dub wiggle** zips on vent squeeze — puff **dub wiggle**. Heart → **Pacemaker** splits **lub phase** / **dub phase** zips. Heart → **Atria** shows cream **back-pressure** on dub. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps."
       ],
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Valves** pairs phased **lub phase** / **dub phase** zips — HUD puff **lub phase** / **dub phase**. Ears → **Eardrum** still doubles **lub · dub** zips (no Sounds); coil spin weave stays on canals only."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Hormones → **Stress** Jump! adds **sprint lub** zips — puff **sprint lub**. Heart → **Valves** pairs phased **lub phase** / **dub phase** zips. Ears → **Eardrum** still doubles **lub · dub** zips (no Sounds); coil spin weave stays on canals only."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — **Valves** shares the systemic lub pulses along the aortic root. Hormones → **Thyroid** warms the metabolic HUD tint and sends pink throttle zips to the aortic root. Lungs → **Airways** still bridges wind to the blue pulmonary leg. Bones → **Rib cage** pumps the sternum with ventricle beat. HUD puff **two loops**."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Bones → **Rib cage** sends vertical **sternum pump** zips with ventricle beat — HUD puff **sternum pump** (also **two loops** tint). **Valves** shares the systemic lub pulses along the aortic root. Hormones → **Thyroid** warms the metabolic HUD tint and sends pink throttle zips to the aortic root. Lungs → **Airways** still bridges wind to the blue pulmonary leg."
       ]
     ]
   },
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Atria** shares **cage fill** zips toward the upper chambers — puff **cage fill** on inhale. See the basket expand on inhale; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea. Heart → **Two loops** sends red zips along the sternum."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Two loops** shares **sternum pump** vertical zips — puff **sternum pump** on circulation chip. Heart → **Atria** shares **cage fill** zips toward the upper chambers — puff **cage fill** on inhale. See the basket expand on inhale; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea."
       ],
       [
         "legs",
