@@ -57,8 +57,8 @@ export function Body() {
           <capsuleGeometry args={[0.4, 0.36, 10, 28]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh ref={belly} position={[0, -0.45, 0]} scale={[1.17, 1, 0.8]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.38, 0.16, 8, 24]} />
+        <mesh ref={belly} position={[0, -0.5, 0]} scale={[1.3, 0.62, 0.86]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.36, 28, 18]} />
           <primitive object={m.shorts} attach="material" />
         </mesh>
       </group>
@@ -74,8 +74,8 @@ export function Body() {
             <capsuleGeometry args={[0.135, 0.62, 8, 20]} />
             <primitive object={m.skin} attach="material" />
           </mesh>
-          <mesh position={[0, 1.12, 0]} raycast={skinRaycast}>
-            <capsuleGeometry args={[0.17, 0.12, 8, 20]} />
+          <mesh position={[0, 1.07, 0]} raycast={skinRaycast}>
+            <capsuleGeometry args={[0.165, 0.2, 8, 20]} />
             <primitive object={m.shorts} attach="material" />
           </mesh>
           <mesh position={[0, 0.1, 0.07]} scale={[1, 0.62, 1.55]} raycast={skinRaycast}>
@@ -87,17 +87,14 @@ export function Body() {
             <primitive object={m.white} attach="material" />
           </mesh>
           <mesh position={[0, 0.7, 0.01]} raycast={skinRaycast}>
-            <sphereGeometry args={[0.14, 20, 14]} />
+            <sphereGeometry args={[0.128, 20, 14]} />
             <primitive object={m.skin} attach="material" />
           </mesh>
           <mesh position={[0, 0.25, 0.0]} raycast={skinRaycast}>
-            <sphereGeometry args={[0.125, 18, 12]} />
+            <sphereGeometry args={[0.108, 18, 12]} />
             <primitive object={m.skin} attach="material" />
           </mesh>
-          <mesh position={[0, 1.2, 0]} raycast={skinRaycast}>
-            <sphereGeometry args={[0.18, 20, 14]} />
-            <primitive object={m.shorts} attach="material" />
-          </mesh>
+
         </group>
       ))}
 

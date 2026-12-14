@@ -95,7 +95,7 @@ export function Eye({ x }: { x: number }) {
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
         <primitive object={nerveMat} attach="material" />
       </mesh>
-      <Pulses curve={nerve} count={3} speed={0.5} size={0.008} color="#fff36b" sys="nerves" />
+      <Pulses curve={nerve} count={3} speed={0.5} size={0.006} color="#fff36b" sys="nerves" />
       <mesh position={[0.04, 0.045, R * 1.03]}>
         <sphereGeometry args={[0.014, 10, 8]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />

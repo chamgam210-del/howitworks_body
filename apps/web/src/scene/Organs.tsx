@@ -222,8 +222,9 @@ function Brain() {
 
 function Gut() {
   const stomach = useRef<THREE.Mesh>(null!)
+  const links = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('gut', '#ffa94d'), [])
-  const mat2 = useMemo(() => sysMat('gut', '#ffd166'), [])
+  const linkMat = useMemo(() => sysMat('gut', '#ffffff', { emissive: new THREE.Color('#aa6a20') }), [])
   const pts = useMemo(() => {
     const p: THREE.Vector3[] = []
     for (let r = 0; r < 6; r++) {
@@ -234,9 +235,32 @@ function Gut() {
     return p
   }, [])
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts), [pts])
+  const N = 90
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const pt = useMemo(() => new THREE.Vector3(), [])
+  const tan = useMemo(() => new THREE.Vector3(), [])
+  const c1 = useMemo(() => new THREE.Color('#ffd166'), [])
+  const c2 = useMemo(() => new THREE.Color('#ffb4a2'), [])
+  const tmpC = useMemo(() => new THREE.Color(), [])
   useFrame(() => {
-    const s = 1 + 0.05 * Math.sin(life.t * 1.6)
+    const s = 1 + 0.08 * Math.sin(life.t * 1.6)
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
+    for (let i = 0; i < N; i++) {
+      const u = (i + 0.5) / N
+      curve.getPointAt(u, pt)
+      curve.getTangentAt(u, tan)
+      dummy.position.copy(pt)
+      dummy.quaternion.setFromUnitVectors(V(0, 1, 0), tan)
+      const squeeze = 0.5 + 0.5 * Math.sin(i * 0.55 - life.t * 3.2)
+      const r = 0.032 * (1.15 - 0.45 * squeeze)
+      dummy.scale.set(r * 1.3, 0.0235 * (0.9 + 0.5 * squeeze), r * 1.3)
+      dummy.updateMatrix()
+      links.current.setMatrixAt(i, dummy.matrix)
+      tmpC.copy(i % 2 ? c1 : c2)
+      links.current.setColorAt(i, tmpC)
+    }
+    links.current.instanceMatrix.needsUpdate = true
+    if (links.current.instanceColor) links.current.instanceColor.needsUpdate = true
   })
   const tap = insideTap('gut', 'tummy')
   return (
@@ -244,8 +268,10 @@ function Gut() {
       <mesh ref={stomach} position={[0.1, 1.72, 0.07]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <Tube pts={pts} r={0.034} mat={mat2} seg={80} rad={5} onClick={tap} />
-      <Pulses curve={curve} count={5} speed={0.08} size={0.026} color="#7bd34a" sys="gut" />
+      <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </instancedMesh>
+      <Pulses curve={curve} count={5} speed={0.08} size={0.02} color="#7bd34a" sys="gut" />
     </group>
   )
 }

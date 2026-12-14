@@ -35,16 +35,16 @@ function PinLayer() {
       airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2],
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
       bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],
-      zaps: [0.3, 3.1, 0.2],
+      zaps: [0.3, 3.1, 0.2], stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3],
     }
     const extra: PinDef[] =
       part === 'arm' && st().sub === 'muscles'
         ? [
-            { id: 'biceps', emoji: '💪', label: 'Biceps', pos: [side * 0.66, 1.86, 0.2], onTap: () => {} },
-            { id: 'triceps', emoji: '🔶', label: 'Triceps', pos: [side * 0.66, 1.86, -0.2], onTap: () => {} },
+            { id: 'biceps', emoji: '💪', label: 'Biceps', pos: [side * 0.8, 1.98, 0.3], onTap: () => {} },
+            { id: 'triceps', emoji: '🔶', label: 'Triceps', pos: [side * 0.8, 1.72, -0.3], onTap: () => {} },
           ]
         : []
-    return [...extra, ...PARTS[part].subs.map((s) => ({
+    return [...extra, ...PARTS[part].subs.filter((s) => !(extra.length && s.id === 'muscles')).map((s) => ({
       id: s.id, emoji: s.emoji, label: s.title,
       pos: subPos[part === 'heart' && s.id === 'vessels' ? 'heart:vessels' : s.id] ?? [0, 2, 0.3],
       onTap: () => st().setSub(s.id === st().sub ? null : s.id),
