@@ -94,12 +94,39 @@ function ChiasmHemisphereLink() {
   )
 }
 
+function FlavorSmellTongueLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const smell = part === 'lungs' && (sub === 'smell' || sub === 'sinuses')
+  const tongue = part === 'mouth' && sub === 'tongue'
+  const sensory = part === 'brain' && sub === 'sensory'
+  if (!smell && !tongue && !sensory) return null
+  const path = [V(0, 2.72, 0.36), V(0.02, 2.66, 0.4), V(0.04, 2.62, 0.42), V(0.06, 2.58, 0.38)]
+  return (
+    <>
+      <Pulses poly={path} count={smell && tongue ? 6 : 4} speed={0.32} size={0.012} color="#ffa8c2" sys="mouth" phase={0.1} />
+      <Pulses poly={path} count={4} speed={0.28} size={0.011} color="#b2f2bb" sys="air" phase={0.45} />
+    </>
+  )
+}
+
+function SinusHazeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sin = part === 'lungs' && sub === 'sinuses'
+  const smell = part === 'lungs' && sub === 'smell'
+  const air = part === 'lungs' && sub === 'airways'
+  if (!sin && !smell && !air) return null
+  const haze = [V(0.05, 2.78, 0.28), V(0.03, 2.74, 0.34), V(0, 2.72, 0.36)]
+  return <Pulses poly={haze} count={sin || smell ? 5 : 3} speed={0.14 + life.breath * 0.18} size={0.011} color="#96f2d7" sys="air" />
+}
+
 function HeadPortals() {
   const mat = useMemo(() => portalMat(), [])
   const refs = useRef<THREE.Mesh[]>([])
   const headFocus = useStore((s) => {
     if (s.part === 'brain' && s.sub === 'sensory') return true
-    return s.part === 'eye' || s.part === 'ears' || (s.part === 'lungs' && s.sub === 'smell')
+    return s.part === 'eye' || s.part === 'ears' || s.part === 'mouth' || (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) || (s.part === 'bones' && s.sub === 'skull')
   })
 
   useFrame(() => {
@@ -124,6 +151,12 @@ function HeadPortals() {
     { pos: [0.35, 2.81, -0.03], scale: 0.045, part: 'ears', sub: 'ossicles', side: 1 },
     { pos: [0, 2.88, 0.11], scale: 0.05, part: 'eye', sub: 'chiasm' },
     { pos: [0, 2.72, 0.38], scale: 0.055, part: 'lungs', sub: 'smell' },
+    { pos: [0, 2.66, 0.44], scale: 0.05, part: 'mouth', sub: 'tongue' },
+    { pos: [0.05, 2.78, 0.3], scale: 0.04, part: 'lungs', sub: 'sinuses' },
+    { pos: [-0.05, 2.78, 0.3], scale: 0.04, part: 'lungs', sub: 'sinuses' },
+    { pos: [0, 3.02, 0.08], scale: 0.055, part: 'bones', sub: 'skull' },
+    { pos: [-0.33, 2.84, -0.05], scale: 0.042, part: 'ears', sub: 'cochlea', side: -1 },
+    { pos: [0.1, 2.84, 0.36], scale: 0.035, part: 'eye', sub: 'tears' },
   ]
 
   return (
@@ -176,6 +209,8 @@ function NoseOlfactory() {
       <SmellAirwaysLink />
       <SmellMemoryLink />
       <SensoryEyeEarWeaveLink />
+      <SinusHazeLink />
+      <FlavorSmellTongueLink />
     </group>
   )
 }
@@ -252,12 +287,110 @@ function OpticChiasmHub() {
   )
 }
 
+function CochleaSpiralNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffb3d9', { emissiveIntensity: 0.45 }), [])
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'cochlea' || sub === 'ossicles' || sub === 'brain')
+  const cochTap = insideTap('ears', 'ears', undefined, 'cochlea')
+  const pts = useMemo(() => {
+    const rel: [number, number, number][] = []
+    for (let i = 0; i < 8; i++) {
+      const a = i * 0.55
+      rel.push([Math.cos(a) * 0.022, Math.sin(a) * 0.018, -0.05 - i * 0.004])
+    }
+    return rel
+  }, [])
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const ripple = life.soundRipple
+    mat.emissiveIntensity = on ? 0.5 + ripple * 0.35 + 0.1 * Math.sin(life.t * 4) : 0.18
+    mat.userData.mult = on ? 1 : 0.45
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).flatMap((side) =>
+        pts.map((rel, i) => (
+          <mesh
+            key={`${side}-${i}`}
+            position={[side * 0.33 + rel[0], 2.84 + rel[1], rel[2]]}
+            scale={0.014 - i * 0.0008}
+            material={mat}
+            onClick={cochTap}
+            onPointerOver={hover}
+            onPointerOut={unhover}
+          >
+            <sphereGeometry args={[1, 8, 6]} />
+          </mesh>
+        )),
+      )}
+    </group>
+  )
+}
+
+function SinusPockets() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('air', '#96f2d7', { opacity: 0.75, emissiveIntensity: 0.35 }), [])
+  const sinTap = insideTap('air', 'lungs', undefined, 'sinuses')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'sinuses' || sub === 'smell' || sub === 'airways')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.4 + 0.15 * life.breath : 0.12
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-0.05, 0.05] as const).map((x) => (
+        <mesh key={x} position={[x, 2.78, 0.28]} scale={[0.028, 0.022, 0.02]} material={mat} onClick={sinTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 10, 8]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function TearBeads() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeOut', '#74c0fc', { opacity: 0.85, emissiveIntensity: 0.4 }), [])
+  const tearTap = insideTap('eyeOut', 'eye', undefined, 'tears')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'tears' || sub === 'cornea' || sub === 'pupil')
+  const blink = life.blink > 0.35
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? (blink ? 0.65 : 0.42) : 0.15
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-0.11, 0.11] as const).map((x) => (
+        <mesh key={x} position={[x, 2.84, 0.36]} scale={blink && on ? 0.014 : 0.01} material={mat} onClick={tearTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
       <HeadPortals />
       <NoseOlfactory />
+      <SinusPockets />
       <MiddleEarBones />
+      <CochleaSpiralNest />
+      <TearBeads />
       <OpticChiasmHub />
     </group>
   )

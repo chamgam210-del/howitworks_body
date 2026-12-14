@@ -291,6 +291,9 @@ function Driver() {
       else if (st.part === 'ears' && st.sub === 'ossicles')
         puff.textContent = life.soundRipple > 0.35 ? '🔗 bone amp' : '🔗 cochlea leap'
       else if (st.part === 'eye' && st.sub === 'chiasm') puff.textContent = '✖️ L/R split'
+      else if (st.part === 'eye' && st.sub === 'tears') puff.textContent = life.blink > 0.32 ? '💧 blink wash' : '💧 tear film'
+      else if (st.part === 'lungs' && st.sub === 'sinuses') puff.textContent = life.breath > 0.4 ? '🫧 sinus haze' : '🌬️ sniff breeze'
+      else if (st.part === 'mouth' && st.sub === 'tongue') puff.textContent = life.breath > 0.45 ? '👅 flavor team' : '👅 taste foam'
       else if (st.part === 'ears' && st.sub === 'drum' && life.soundRipple > 0.3) puff.textContent = '🔗 bone amp'
       else if (st.part === 'brain' && st.sub === 'cerebellum') puff.textContent = '🤸 canal coach'
       else if (st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💦 water budget'
