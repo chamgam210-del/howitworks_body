@@ -145,7 +145,8 @@ function HeadPortals() {
           s.sub === 'ethmoid' ||
           s.sub === 'frontal' ||
           s.sub === 'maxillary' ||
-          s.sub === 'sphenoid')) ||
+          s.sub === 'sphenoid' ||
+          s.sub === 'vomer')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
       (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
@@ -269,6 +270,10 @@ function HeadPortals() {
     { pos: [-0.38, 2.8, -0.02], scale: 0.036, part: 'ears', sub: 'tympanic', side: -1 },
     { pos: [-0.3, 2.87, -0.06], scale: 0.03, part: 'ears', sub: 'utricle', side: -1 },
     { pos: [-0.29, 2.865, -0.055], scale: 0.028, part: 'ears', sub: 'saccule', side: -1 },
+    { pos: [0, 2.72, 0.3], scale: 0.032, part: 'lungs', sub: 'vomer' },
+    { pos: [0.17, 2.848, 0.4], scale: 0.028, part: 'eye', sub: 'schlemm' },
+    { pos: [0.14, 2.85, 0.35], scale: 0.034, part: 'eye', sub: 'macula' },
+    { pos: [-0.33, 2.84, -0.045], scale: 0.032, part: 'ears', sub: 'endolymph', side: -1 },
   ]
 
   return (
@@ -3683,6 +3688,175 @@ function SacculeLiftPouch() {
   )
 }
 
+function VomerSeptumKeelLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vom = part === 'lungs' && sub === 'vomer'
+  const sep = part === 'lungs' && sub === 'septum'
+  const pal = part === 'mouth' && sub === 'palate'
+  if (!vom && !sep && !pal) return null
+  const keel = [V(0, 2.72, 0.3), V(0, 2.73, 0.33)]
+  return <Pulses poly={keel} count={vom || sep ? 4 : 3} speed={0.22 + life.breath * 0.16} size={0.01} color="#f8f0c8" sys="skull" phase={0.1} />
+}
+
+function VomerSeptumKeelPlate() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('skull', '#f8f0c8', { emissiveIntensity: 0.36 }), [])
+  const vomTap = insideTap('skull', 'lungs', undefined, 'vomer')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'vomer' || sub === 'septum')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.46 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.72, 0.28]}>
+      <mesh scale={[0.012, 0.04, 0.02]} material={mat} onClick={vomTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <VomerSeptumKeelLink />
+    </group>
+  )
+}
+
+function SchlemmAqueousDrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sch = part === 'eye' && sub === 'schlemm'
+  const aq = part === 'eye' && sub === 'aqueous'
+  const cil = part === 'eye' && sub === 'ciliary'
+  if (!sch && !aq && !cil) return null
+  const ring = [V(0.17, 2.848, 0.4), V(0.15, 2.846, 0.39)]
+  return <Pulses poly={ring} count={sch || aq ? 4 : 3} speed={0.2} size={0.009} color="#20c997" sys="eyeIn" phase={0.15} />
+}
+
+function SchlemmDrainRing() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeIn', '#20c997', {
+        opacity: 0.55,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.4,
+      }),
+    [],
+  )
+  const schTap = insideTap('eyeIn', 'eye', undefined, 'schlemm')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'schlemm' || sub === 'aqueous' || sub === 'ciliary')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.52 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.16, 2.847, 0.38]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} scale={0.042} material={mat} onClick={schTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.08, 8, 24]} />
+      </mesh>
+      <SchlemmAqueousDrainLink />
+    </group>
+  )
+}
+
+function MaculaFoveaDiscLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mac = part === 'eye' && sub === 'macula'
+  const fov = part === 'eye' && sub === 'fovea'
+  const lens = part === 'eye' && sub === 'lens'
+  if (!mac && !fov && !lens) return null
+  const disc = [V(0.14, 2.85, 0.35), V(0.13, 2.85, 0.36)]
+  return <Pulses poly={disc} count={mac || fov ? 4 : 3} speed={0.26} size={0.01} color="#ffe066" sys="eyeIn" phase={0.12} />
+}
+
+function MaculaRetinaDisc() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeIn', '#ffe066', {
+        opacity: 0.35,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.42,
+      }),
+    [],
+  )
+  const macTap = insideTap('eyeIn', 'eye', undefined, 'macula')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'macula' || sub === 'fovea' || sub === 'retina')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.55 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.14, 2.85, 0.33]}>
+      <mesh rotation={[0, 0, 0]} scale={0.022} material={mat} onClick={macTap} onPointerOver={hover} onPointerOut={unhover}>
+        <circleGeometry args={[1, 14]} />
+      </mesh>
+      <MaculaFoveaDiscLink />
+    </group>
+  )
+}
+
+function EndolymphCochleaBathLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const endo = part === 'ears' && sub === 'endolymph'
+  const coch = part === 'ears' && sub === 'cochlea'
+  const round = part === 'ears' && sub === 'roundwindow'
+  if (!endo && !coch && !round) return null
+  const bath = [V(-0.33, 2.84, -0.045), V(-0.32, 2.845, -0.05)]
+  const spd = 0.3 + life.soundRipple * 0.35
+  return <Pulses poly={bath} count={endo || coch ? 5 : 3} speed={spd} size={0.01} color="#9775fa" sys="ears" phase={0.1} />
+}
+
+function EndolymphSpiralBath() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('ears', '#9775fa', {
+        opacity: 0.28,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.4,
+      }),
+    [],
+  )
+  const endoTap = insideTap('ears', 'ears', undefined, 'endolymph')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'endolymph' || sub === 'cochlea' || sub === 'vestibule')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.opacity = on ? 0.36 : 0.14
+    mat.emissiveIntensity = on ? 0.52 + life.soundRipple * 0.25 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[-0.33, 2.84, -0.05]}>
+      <mesh scale={[0.02, 0.03, 0.025]} rotation={[0, 0.5, 0.2]} material={mat} onClick={endoTap} onPointerOver={hover} onPointerOut={unhover}>
+        <capsuleGeometry args={[1, 0.8, 4, 8]} />
+      </mesh>
+      <EndolymphCochleaBathLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
@@ -3694,6 +3868,7 @@ export function HeadDepth() {
       <MaxillarySinusCheekVault />
       <SphenoidSinusSkullCave />
       <NasalSeptumPlate />
+      <VomerSeptumKeelPlate />
       <NasalTurbinateScrolls />
       <SinusPockets />
       <UvulaBellMesh />
@@ -3709,6 +3884,7 @@ export function HeadDepth() {
       <MastoidHoneycombBumps />
       <ChordaTympaniTasteString />
       <CochleaSpiralNest />
+      <EndolymphSpiralBath />
       <CochleaAudioZapLink />
       <EarCanalTubes />
       <PinnaAuricleCurlNest />
@@ -3731,9 +3907,11 @@ export function HeadDepth() {
       <ScleraWhiteRing />
       <CiliaryAqueousCrown />
       <AqueousChamberDrip />
+      <SchlemmDrainRing />
       <IrisRingDonut />
       <VitreousGelGlobe />
       <ChoroidVeinCoatLayer />
+      <MaculaRetinaDisc />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
       <BuccinatorCheekBand />
