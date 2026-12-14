@@ -7,7 +7,7 @@ import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
 const R = 0.086
-const SKIN_LID = '#f7dad4'
+const SKIN_LID = '#f8dbd6'
 
 function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   const part = useStore((s) => s.part)
@@ -287,7 +287,7 @@ export function Eye({ x }: { x: number }) {
       sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
       iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
-      lid: shellMat(SKIN_LID, { roughness: 0.72 }),
+      lid: shellMat(SKIN_LID, { roughness: 0.68, clearcoat: 0.12, sheen: 0.28 }),
       outer: shellMat('#fffaf6', { sheen: 0.2, roughness: 0.35 }),
       lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
       cornea: sysMat('eyeOut', '#d8f8ff', { opacity: 0.4, emissiveIntensity: 0.25, roughness: 0.08 }),

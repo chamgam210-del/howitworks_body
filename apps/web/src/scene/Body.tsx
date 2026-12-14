@@ -7,7 +7,7 @@ import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { hover, unhover, outsideTap } from './common'
 
-const SKIN = '#f8e3dd'
+const SKIN = '#f8e4de'
 const SHIRT = '#539bf7'
 const SHORTS = '#416fcd'
 const SHOES = '#ea5c74'
@@ -88,12 +88,12 @@ export function Body() {
 
   const m = useMemo(
     () => ({
-      skin: shellMat(SKIN, { sheen: 0.42, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.62, clearcoat: 0.15 }),
+      skin: shellMat(SKIN, { sheen: 0.44, sheenColor: new THREE.Color('#ffe9dd'), roughness: 0.6, clearcoat: 0.17 }),
       shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
       hair: shellMat(HAIR, { sheen: 0.36, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.62 }),
-      cheek: shellMat('#efada2', { opacity: 0.48, roughness: 0.95, transparent: true }),
+      cheek: shellMat('#f0b0a5', { opacity: 0.5, roughness: 0.93, transparent: true }),
       nose: shellMat('#e6b08c', { roughness: 0.58 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#342018'),
