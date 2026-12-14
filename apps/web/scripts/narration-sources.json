@@ -288,7 +288,12 @@
       [
         "fgfbind",
         "FGF dock",
-        "FGF docks are growth-factor parking spots on sulfated heparan — fibroblast growth factor hangs here until cells need a repair or growth cue. Peel the rose **growth docks** on **Sulfation** **charge beads** — mesh nest."
+        "FGF docks are growth-factor parking spots on sulfated heparan — fibroblast growth factor hangs here until cells need a repair or growth cue. Peel **growth docks**, then tap **FGFR** **antenna buds** that catch docked FGF on the cell face — docks → antennas, one nest."
+      ],
+      [
+        "fgfr",
+        "FGFR",
+        "FGF receptors are antenna buds on the cell surface — they bind FGF presented on heparan docks and spark repair/growth signals inward. Peel the coral **antenna buds** on **FGF dock** **growth docks** — mesh nest."
       ],
       [
         "macrophage",
@@ -655,7 +660,12 @@
       [
         "complexin",
         "Complexin",
-        "Complexin is a clamp band on primed SNAREs — it keeps vesicles ready but sealed until synaptotagmin feels calcium and pops the lock. Peel the pale **clamp band** on **Synaptotagmin** **Ca sensor** — mesh nest."
+        "Complexin is a clamp band on primed SNAREs — it keeps vesicles ready but sealed until synaptotagmin feels calcium and pops the lock. Peel **clamp band**, then tap **Munc18** **prime chaperone** that stages SNAREs before the clamp — clamp → chaperone, one nest."
+      ],
+      [
+        "munc18",
+        "Munc18",
+        "Munc18 is a prime chaperone for SNARE assembly — it opens syntaxin so vesicles can dock and complexin can clamp them ready. Peel the lavender **prime chaperone** beads on **Complexin** **clamp band** — mesh nest."
       ],
       [
         "organofcorti",
@@ -891,7 +901,12 @@
       [
         "lattice",
         "Crystal lattice",
-        "The crystal lattice is the lattice stack that grows from an apatite seed — ordered Ca–phosphate layers that harden chalk pores from the inside. Peel the soft-white **lattice stack** plates on **Apatite seed** **crystal seed** — mesh nest."
+        "The crystal lattice is the lattice stack that grows from an apatite seed — ordered Ca–phosphate layers that harden chalk pores from the inside. Peel **lattice stack**, then tap **Fluorapatite finish** **F cap** that fluoride locks onto the top layer — stack → cap, one nest."
+      ],
+      [
+        "fluseed",
+        "Fluorapatite finish",
+        "Fluorapatite finish is the F cap on a growing lattice — fluoride swaps into the crystal top so acid struggles to etch it again. Peel the ice-blue **F cap** on **Crystal lattice** **lattice stack** — mesh nest."
       ],
       [
         "tongue",
@@ -1269,7 +1284,12 @@
       [
         "clion",
         "Cl⁻ influx",
-        "Cl⁻ influx is the chloride spark through open glycine receptors — negative charge enters and briefly hyperpolarizes the LSO cell. Peel the ice **chloride sparks** on **Gephyrin** **scaffold lattice** — mesh nest."
+        "Cl⁻ influx is the chloride spark through open glycine receptors — negative charge enters and briefly hyperpolarizes the LSO cell. Peel **chloride sparks**, then tap **KCC2** **Cl⁻ pump** that keeps intracellular chloride low so the spark stays inhibitory — sparks → pump, one nest."
+      ],
+      [
+        "kcc2",
+        "KCC2",
+        "KCC2 is the Cl⁻ pump that exports chloride from LSO neurons — it sets the gradient so glycine-gated Cl⁻ influx hyperpolarizes instead of exciting. Peel the soft-blue **Cl⁻ pump** ring on **Cl⁻ influx** **chloride sparks** — mesh nest."
       ],
       [
         "nigra",
