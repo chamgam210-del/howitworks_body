@@ -74,7 +74,7 @@ export function Body() {
       skin: shellMat(SKIN, { sheen: 0.36, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.68, clearcoat: 0.12 }),
       shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
-      shoes: shellMat(SHOES, { sheen: 0.1, roughness: 0.5 }),
+      shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
       hair: shellMat(HAIR, { sheen: 0.48, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.55 }),
       cheek: shellMat('#f2a4a4', { opacity: 1, roughness: 0.95 }),
       nose: shellMat('#e4ad88', { roughness: 0.6 }),
