@@ -85,7 +85,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'outer', title: 'Outer ear', emoji: '👂', text: 'The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost!', hl: ['ears'] },
       { id: 'drum', title: 'Eardrum', emoji: '🥁', text: 'The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass.', hl: ['ears'] },
       { id: 'cochlea', title: 'Cochlea', emoji: '🐚', text: 'The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard.', hl: ['ears', 'nerves'] },
-      { id: 'balance', title: 'Semicircular canals', emoji: '🌀', text: 'Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round.', hl: ['ears', 'brain'] },
+      { id: 'balance', title: 'Semicircular canals', emoji: '🌀', text: 'Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh.', hl: ['ears', 'brain'] },
       { id: 'brain', title: 'Vestibulocochlear nerve', emoji: '🧠', text: 'Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot.', hl: ['nerves', 'brain', 'ears'] },
     ],
   },
@@ -151,6 +151,7 @@ export const PARTS: Record<Part, PartInfo> = {
     text: 'The nervous system is electrical text messages: sensory neurons in, interneurons decide, motor neurons out. The spinal cord is a fast back-up highway when the brain is still catching up.',
     subs: [
       { id: 'spinal', title: 'Spinal cord', emoji: '🪜', text: 'Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter.', hl: ['nerves', 'spine'] },
+      { id: 'myelin', title: 'Myelin', emoji: '🧈', text: 'Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open.', hl: ['nerves', 'spine'] },
       { id: 'signals', title: 'Action potentials', emoji: '💥', text: 'Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here.', hl: ['nerves', 'brain'] },
       { id: 'reflex', title: 'Reflex arc', emoji: '🦵', text: 'A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc flash on the arm path.', hl: ['nerves', 'spine', 'muscles'] },
     ],
@@ -177,7 +178,7 @@ export const PARTS: Record<Part, PartInfo> = {
     text: 'Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.',
     subs: [
       { id: 'stomach', title: 'Stomach', emoji: '🥣', text: 'Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer.', hl: ['gut'] },
-      { id: 'gut', title: 'Intestines', emoji: '🌀', text: 'Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave. Large intestine pulls out water and hosts helpful bacteria.', hl: ['gut'] },
+      { id: 'gut', title: 'Intestines', emoji: '🌀', text: 'Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil even before you open this chip. Large intestine pulls out water and hosts helpful bacteria.', hl: ['gut'] },
       { id: 'liver', title: 'Liver', emoji: '🟤', text: 'The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach.', hl: ['gut'] },
       { id: 'bile', title: 'Bile & gallbladder', emoji: '💛', text: 'Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open.', hl: ['gut'] },
       { id: 'pancreas', title: 'Pancreas', emoji: '🍬', text: 'The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — same idea as the Hormones stop.', hl: ['gut', 'hormones'] },

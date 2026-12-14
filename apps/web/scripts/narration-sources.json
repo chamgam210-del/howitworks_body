@@ -145,7 +145,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh."
       ],
       [
         "brain",
@@ -278,6 +278,11 @@
         "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter."
       ],
       [
+        "myelin",
+        "Myelin",
+        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open."
+      ],
+      [
         "signals",
         "Action potentials",
         "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here."
@@ -332,7 +337,7 @@
       [
         "gut",
         "Intestines",
-        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave. Large intestine pulls out water and hosts helpful bacteria."
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil even before you open this chip. Large intestine pulls out water and hosts helpful bacteria."
       ],
       [
         "liver",
