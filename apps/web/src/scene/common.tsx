@@ -76,7 +76,7 @@ export function Pulses({
     <>
       {refs.map((r, i) => (
         <mesh key={i} ref={(m) => (r.current = m)}>
-          <icosahedronGeometry args={[size, 0]} />
+          <icosahedronGeometry args={[size, 1]} />
           <meshBasicMaterial color={color} toneMapped={false} />
         </mesh>
       ))}

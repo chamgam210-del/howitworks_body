@@ -30,8 +30,9 @@ export function Heart() {
   )
 
   useFrame(() => {
-    g.current.scale.setScalar(1.18 * (1 + 0.07 * life.vent + 0.015 * life.atria))
-    const v = 1 - 0.16 * life.vent
+    g.current.scale.setScalar(1.18 * (1 + 0.1 * life.vent + 0.02 * life.atria))
+    const v = 1 - 0.24 * life.vent
+    for (const k of Object.keys(m)) (m as any)[k].userData.glow = 0.7 * life.vent
     rv.current.scale.set(0.1 * v, 0.14 * v, 0.1 * v)
     lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
     const a = 1 - 0.22 * life.atria

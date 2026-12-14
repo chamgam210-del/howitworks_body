@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { sysMat } from '../materials'
 import { life } from '../life'
+import { useStore } from '../store'
 import { Heart } from './Heart'
 import { Blood } from './Blood'
 import { Pulses, V, hover, unhover, insideTap } from './common'
@@ -58,6 +59,11 @@ function Skeleton() {
   const verts = useMemo(() => Array.from({ length: 13 }, (_, i) => ({ y: 2.5 - i * 0.092, z: -0.13 - Math.sin((i / 12) * Math.PI) * 0.04 })), [])
   const cord = useMemo(() => verts.map((v) => V(0, v.y, v.z + 0.045)), [verts])
   const cordCurve = useMemo(() => new THREE.CatmullRomCurve3(cord), [cord])
+  useFrame(() => {
+    const a = useStore.getState().part === 'arm' ? 0.04 : 1
+    bone.userData.mult = a
+    joint.userData.mult = a
+  })
   const tap = insideTap('spine', 'brain')
   const legTap = insideTap('limbBones', 'arm')
   return (
@@ -94,6 +100,9 @@ function Skeleton() {
 
 function LegMuscles() {
   const mat = useMemo(() => sysMat('muscles', '#ff6b6b'), [])
+  useFrame(() => {
+    mat.userData.mult = useStore.getState().part === 'arm' ? 0.04 : 1
+  })
   return (
     <group>
       {[-1, 1].map((s) => (

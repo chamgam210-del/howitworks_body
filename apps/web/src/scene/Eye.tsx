@@ -8,6 +8,15 @@ import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
 const R = 0.118
 
+function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
+  const geo = useMemo(() => {
+    const path = new THREE.CurvePath<THREE.Vector3>()
+    for (let i = 0; i < pts.length - 1; i++) path.add(new THREE.LineCurve3(pts[i], pts[i + 1]))
+    return new THREE.TubeGeometry(path, 12, 0.005, 4, false)
+  }, [pts])
+  return <mesh geometry={geo} material={mat} />
+}
+
 export function Eye({ x }: { x: number }) {
   const ball = useRef<THREE.Group>(null!)
   const lid = useRef<THREE.Mesh>(null!)
@@ -18,10 +27,11 @@ export function Eye({ x }: { x: number }) {
     const clip = { clippingPlanes: [clipPlane] }
     return {
       sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
-      iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3 }),
-      pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2 }),
+      iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
       lid: shellMat('#f0b48e'),
-      lens: sysMat('eyeIn', '#7fe7ff', { opacity: 0.75, roughness: 0.1 }),
+      lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
+      ray: sysMat('eyeIn', '#ffe14a', { opacity: 0.55, emissiveIntensity: 0.9 }),
       retina: sysMat('eyeIn', '#ff9f43', { emissiveIntensity: 0.2 }),
       fovea: sysMat('eyeIn', '#ffe066', { emissiveIntensity: 0.6 }),
     }
@@ -65,7 +75,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.pupil} attach="material" />
         </mesh>
 
-        <mesh ref={lensRef} position={[0, 0, R * 0.42]} scale={[1, 1, 0.45]} onClick={insideTap('eyeIn', 'eye', undefined, 'lens')} onPointerOver={hover} onPointerOut={unhover}>
+        <mesh ref={lensRef} position={[0, 0, R * 0.42]} scale={[1.1, 1.1, 0.5]} onClick={insideTap('eyeIn', 'eye', undefined, 'lens')} onPointerOver={hover} onPointerOut={unhover}>
           <icosahedronGeometry args={[R * 0.42, 1]} />
           <primitive object={m.lens} attach="material" />
         </mesh>
@@ -84,7 +94,11 @@ export function Eye({ x }: { x: number }) {
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
         <primitive object={nerveMat} attach="material" />
       </mesh>
-      <Pulses curve={nerve} count={3} speed={0.5} size={0.022} color="#fff36b" sys="nerves" />
+      <Pulses curve={nerve} count={3} speed={0.5} size={0.012} color="#fff36b" sys="nerves" />
+      <mesh position={[0.04, 0.045, R * 1.03]}>
+        <sphereGeometry args={[0.014, 10, 8]} />
+        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+      </mesh>
       <mesh ref={lid} position={[0, 0.0, 0]} rotation={[-1.1, 0, 0]}>
         <sphereGeometry args={[R * 1.1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <primitive object={m.lid} attach="material" />

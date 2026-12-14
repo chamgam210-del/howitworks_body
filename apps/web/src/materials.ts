@@ -61,7 +61,7 @@ export function applyAlpha(system: string, a: number, time: number) {
       m.opacity = op
       m.depthWrite = op > 0.7
       m.visible = op > 0.01
-      m.emissiveIntensity = pulse
+      m.emissiveIntensity = pulse + (m.userData.glow ?? 0)
     }
   }
 }

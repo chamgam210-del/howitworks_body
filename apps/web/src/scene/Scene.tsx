@@ -12,6 +12,8 @@ import { useStore } from '../store'
 
 const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'eyeIn', 'air']
 
+const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.7, heart: 1.25, lungs: 1.25, eye: 1.25, brain: 1.3, tummy: 1.35 }
+
 const ease = (x: number) => x * x * (3 - 2 * x)
 
 function Driver() {
@@ -20,6 +22,7 @@ function Driver() {
   const n = useMemo(() => new THREE.Vector3(), [])
   const q = useMemo(() => new THREE.Vector3(), [])
   const inited = useRef(false)
+  const vo = useRef(0.1)
 
   useFrame((state, dtRaw) => {
     const dt = Math.min(dtRaw, 0.05)
@@ -57,7 +60,8 @@ function Driver() {
 
     const portrait = size.width < size.height
     const wide = size.width >= 760 && !portrait
-    camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * 0.13 : 0, size.width, size.height)
+    vo.current += ((st.part === 'body' ? 0.08 : 0.2) - vo.current) * (1 - Math.exp(-dt * 4))
+    camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * vo.current : 0, size.width, size.height)
     camera.updateMatrixWorld()
     for (const { el, pos } of pinReg.values()) {
       if (!el.isConnected) continue
@@ -78,13 +82,14 @@ function CameraRig() {
   const tmp = useMemo(() => new THREE.Vector3(), [])
 
   useEffect(() => {
-    camera.position.set(1, 2, 7.2)
+    const portrait = size.width < size.height
+    camera.position.set(0.12 * 7.5, 1.65 + 0.5, (portrait ? 7.8 : 6.0))
     return useStore.subscribe((s, prev) => {
       if (s.part === prev.part && s.side === prev.side) return
       const f = focusFor(s.part, s.side)
       const portrait = size.width < size.height
       goal.current.target.set(...f.target)
-      goal.current.dist = f.dist * (portrait ? (s.part === 'body' ? 1.12 : 1.18) : 1)
+      goal.current.dist = f.dist * (portrait ? PORTRAIT[s.part] : 1)
       goal.current.dir = new THREE.Vector3(...f.dir).normalize()
       goal.current.t = 0
     })

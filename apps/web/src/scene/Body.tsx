@@ -31,6 +31,7 @@ export function Body() {
       mouth: shellMat('#c4475b', { roughness: 0.4 }),
       brow: shellMat('#4a2a18'),
       white: shellMat('#ffffff'),
+      lips: shellMat('#e8808f', { roughness: 0.35 }),
     }),
     []
   )
@@ -40,10 +41,11 @@ export function Body() {
     const beat = life.beat
     root.current.position.y = Math.sin(life.t * 1.1) * 0.006 + life.bounce * 0.12
     root.current.rotation.y = Math.sin(life.t * 0.45) * 0.035
-    torso.current.scale.set(1 + 0.022 * b + 0.004 * beat, 1 + 0.012 * b, 1 + 0.045 * b + 0.006 * beat)
-    shoulders.current.position.y = 0.012 * b
+    torso.current.scale.set(1 + 0.05 * b + 0.006 * beat, 1 + 0.03 * b, 1 + 0.1 * b + 0.01 * beat)
+    shoulders.current.position.y = 0.03 * b
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.025
-    head.current.rotation.x = Math.sin(life.t * 0.9) * 0.015 - 0.012 * b
+    head.current.rotation.x = Math.sin(life.t * 0.9) * 0.015 - 0.03 * b
+    head.current.position.y = 2.84 + 0.02 * b
   })
 
   return (
@@ -104,9 +106,11 @@ export function Body() {
           <primitive object={m.hair} attach="material" />
         </mesh>
         {[
-          [-0.18, 0.43, 0.2, 0.1],
-          [0.0, 0.5, 0.17, 0.11],
-          [0.2, 0.44, 0.17, 0.1],
+          [-0.3, 0.2, -0.1, 0.17],
+          [0.3, 0.2, -0.1, 0.17],
+          [0.0, 0.46, -0.1, 0.2],
+          [-0.2, 0.42, 0.12, 0.1],
+          [0.22, 0.4, 0.14, 0.1],
         ].map(([x, y, z, r], i) => (
           <mesh key={i} position={[x, y, z]} raycast={skinRaycast}>
             <sphereGeometry args={[r, 14, 10]} />
@@ -124,7 +128,7 @@ export function Body() {
               <primitive object={m.cheek} attach="material" />
             </mesh>
             <mesh position={[s * 0.17, 0.17, 0.42]} rotation={[0, 0, -s * 0.14]} raycast={skinRaycast}>
-              <capsuleGeometry args={[0.014, 0.12, 4, 8]} />
+              <capsuleGeometry args={[0.02, 0.13, 4, 8]} />
               <primitive object={m.brow} attach="material" />
             </mesh>
           </group>
@@ -137,6 +141,16 @@ export function Body() {
           <torusGeometry args={[0.1, 0.014, 8, 20, Math.PI * 0.9]} />
           <primitive object={m.mouth} attach="material" />
         </mesh>
+        <mesh position={[0, -0.18, 0.425]} scale={[1.5, 0.4, 0.5]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.04, 14, 10]} />
+          <primitive object={m.lips} attach="material" />
+        </mesh>
+        {[-1, 1].map((s) => (
+          <mesh key={'f' + s} position={[s * 0.19, 0.29, 0.38]} rotation={[-0.35, s * 0.4, -s * 0.25]} scale={[1.5, 0.45, 0.5]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.14, 16, 10]} />
+            <primitive object={m.hair} attach="material" />
+          </mesh>
+        ))}
         <group position={[0, 0, 0]}>
           <Eye x={-0.175} />
           <Eye x={0.175} />

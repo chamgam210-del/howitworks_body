@@ -91,7 +91,7 @@ export const PARTS: Record<Part, PartInfo> = {
 export type Vis = Partial<Record<Sys, number>>
 
 const base: Record<Sys, number> = {
-  skin: 0.2, skull: 0.28, trunk: 1, spine: 1, ribs: 0.55, limbBones: 1, muscles: 0.85, vessels: 1,
+  skin: 0.13, skull: 0.28, trunk: 1, spine: 1, ribs: 0.55, limbBones: 1, muscles: 0.85, vessels: 1,
   nerves: 0.9, heart: 1, lungs: 0.9, brain: 1, gut: 1, eyeIn: 0.35, eyeOut: 0.3, air: 0.8,
 }
 
@@ -100,8 +100,8 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   const set = (o: Vis) => Object.assign(v, o)
   if (part === 'heart') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.9, ribs: 0.12, lungs: 0.3, spine: 0.12, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, air: 0.1, skin: 0.1 })
   if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.1 })
-  if (part === 'eye') set({ trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.3, air: 0.05, skin: 0.1 })
-  if (part === 'arm') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.06, ribs: 0.2, heart: 0.3, lungs: 0.15, spine: 0.25, brain: 0.15, gut: 0.05, skull: 0.05, air: 0.05, skin: 0.12 })
+  if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, air: 0.05, skin: 0.05 })
+  if (part === 'arm') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.05, ribs: 0.1, heart: 0.1, lungs: 0.08, spine: 0.15, brain: 0.12, gut: 0.05, skull: 0.05, air: 0.05, skin: 0.04 })
   if (part === 'brain') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.15, ribs: 0.12, heart: 0.12, lungs: 0.1, limbBones: 0.12, muscles: 0.1, vessels: 0.15, gut: 0.05, skull: 0.12, air: 0.05, spine: 0.5, skin: 0.1 })
   if (part === 'tummy') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.2, ribs: 0.2, heart: 0.2, lungs: 0.2, limbBones: 0.15, muscles: 0.1, vessels: 0.15, nerves: 0.1, brain: 0.1, skull: 0.05, air: 0.05, spine: 0.3, gut: 1, skin: 0.1 })
   if (sub) {
@@ -128,10 +128,10 @@ export function focusFor(part: Part, side: 1 | -1): FocusCfg {
   switch (part) {
     case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
     case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
-    case 'eye': return { target: [0.1, 2.83, 0.4], dist: 1.25, dir: [0.45, 0.08, 0.9], cutOff: 0, cut: [0.17, 2.83, 0.37] }
+    case 'eye': return { target: [0.16, 2.83, 0.4], dist: 0.8, dir: [0.4, 0.08, 0.92], cutOff: 0, cut: [0.17, 2.83, 0.37] }
     case 'brain': return { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }
     case 'tummy': return { target: [0, 1.5, 0.05], dist: 2.4, dir: [0, 0.1, 1], cutOff: 0 }
-    case 'arm': return { target: [side * 0.7, 1.65, 0], dist: 2.1, dir: [side * 0.75, 0.1, 0.65], cutOff: 0 }
+    case 'arm': return { target: [side * 0.7, 1.58, 0.05], dist: 2.0, dir: [side * 0.88, 0.08, 0.47], cutOff: 0 }
     default: return { target: [0, 1.65, 0], dist: 6.0, dir: [0.12, 0.08, 1], cutOff: 0 }
   }
 }
