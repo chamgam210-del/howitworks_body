@@ -35,6 +35,32 @@
       ]
     ]
   },
+  "blood": {
+    "title": "Blood",
+    "text": "Blood is a living tissue: red blood cells carry oxygen on hemoglobin, plasma is the fluid highway, and platelets patch leaks. The cartoon colours follow oxygen — not the colour of blood in a test tube.",
+    "subs": [
+      [
+        "arteries",
+        "Arteries",
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing."
+      ],
+      [
+        "veins",
+        "Veins",
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs."
+      ],
+      [
+        "pulmonary",
+        "Lung loop",
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood!"
+      ],
+      [
+        "cells",
+        "Cells & plasma",
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river."
+      ]
+    ]
+  },
   "lungs": {
     "title": "Lungs",
     "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run.",
@@ -181,6 +207,27 @@
       ]
     ]
   },
+  "nerves": {
+    "title": "Nerves",
+    "text": "The nervous system is electrical text messages: sensory neurons in, interneurons decide, motor neurons out. The spinal cord is a fast back-up highway when the brain is still catching up.",
+    "subs": [
+      [
+        "spinal",
+        "Spinal cord",
+        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter."
+      ],
+      [
+        "signals",
+        "Action potentials",
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here."
+      ],
+      [
+        "reflex",
+        "Reflex arc",
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc flash on the arm path."
+      ]
+    ]
+  },
   "tummy": {
     "title": "Tummy",
     "text": "Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.",
@@ -272,6 +319,11 @@
         "melanin",
         "Melanin",
         "Melanocytes make melanin pigment that soaks up UV before it damages DNA. More sun exposure often means more pigment — sunscreen still matters!"
+      ],
+      [
+        "touch",
+        "Touch",
+        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp."
       ],
       [
         "defense",

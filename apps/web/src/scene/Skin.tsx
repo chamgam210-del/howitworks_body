@@ -23,6 +23,7 @@ export function Skin() {
   const sweatTap = insideTap('sweat', 'skin', undefined, 'sweat')
   const sunTap = insideTap('dermis', 'skin', undefined, 'melanin')
   const defTap = insideTap('immune', 'skin', undefined, 'defense')
+  const touchTap = insideTap('nerves', 'skin', undefined, 'touch')
 
   useFrame((_, dt) => {
     const st = useStore.getState()
@@ -70,6 +71,13 @@ export function Skin() {
           [-0.12, 0.15, 0.025], [0.1, -0.1, 0.02], [0.05, 0.2, 0.022],
         ].map((p, i) => (
           <mesh key={i} position={p as [number, number, number]} scale={0.035} material={melaninMat} onClick={sunTap}>
+            <icosahedronGeometry args={[1, 0]} />
+          </mesh>
+        ))}
+        {[
+          [-0.08, 0.05, 0.03], [0.14, -0.05, 0.028], [-0.15, -0.12, 0.032],
+        ].map((p, i) => (
+          <mesh key={'t' + i} position={p as [number, number, number]} scale={0.022} material={immuneMat} onClick={touchTap}>
             <icosahedronGeometry args={[1, 0]} />
           </mesh>
         ))}

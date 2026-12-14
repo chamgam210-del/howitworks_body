@@ -29,6 +29,8 @@ function PinLayer() {
         { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.55, 2.86, 0.05], inOnly: true, onTap: go('ears') },
         { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.68, 0.45], inOnly: true, onTap: go('mouth') },
         { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.98, 0.42], onTap: go('heart') },
+        { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
+        { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },
         { id: 'lungs', emoji: '🫁', label: 'Lungs', pos: [-0.5, 2.0, 0.3], inOnly: true, onTap: go('lungs') },
         { id: 'brain', emoji: '🧠', label: 'Brain', pos: [-0.55, 3.15, 0.0], inOnly: true, onTap: go('brain') },
         { id: 'tummy', emoji: '🍎', label: 'Tummy', pos: [0.45, 1.55, 0.35], inOnly: true, onTap: go('tummy') },
@@ -43,8 +45,10 @@ function PinLayer() {
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
       outer: [-0.48, 2.82, 0.12], drum: [-0.38, 2.8, 0.02], cochlea: [-0.32, 2.84, -0.04], earsBalance: [-0.28, 2.88, -0.06], earsBrain: [0.05, 2.98, -0.05],
       teeth: [0.05, 2.7, 0.48], tongue: [0.02, 2.65, 0.46], chew: [0.08, 2.66, 0.42], saliva: [0.12, 2.64, 0.44],
-      layers: [0.12, 1.82, 0.42], sweat: [0.42, 1.72, 0.4], melanin: [0.02, 1.95, 0.38], defense: [-0.18, 1.88, 0.32],
-      bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],
+      layers: [0.12, 1.82, 0.42], sweat: [0.42, 1.72, 0.4], melanin: [0.02, 1.95, 0.38], touch: [0.28, 1.78, 0.36], defense: [-0.18, 1.88, 0.32],
+      arteries: [0.2, 2.05, 0.35], veins: [-0.25, 2.2, 0.25], pulmonary: [-0.15, 1.95, 0.3], cells: [0.05, 1.9, 0.4],
+      spinal: [0, 2.25, -0.02], signals: [0.15, 2.95, 0.05], reflex: [0.55, 1.7, 0.25],
+      bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25],
       skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15],
@@ -62,6 +66,8 @@ function PinLayer() {
       if (part === 'ears' && id === 'balance') return 'earsBalance'
       if (part === 'ears' && id === 'brain') return 'earsBrain'
       if (part === 'brain' && id === 'balance') return 'brainBalance'
+      if (part === 'arm' && id === 'blood') return 'armBlood'
+      if (part === 'arm' && id === 'nerves') return 'armNerves'
       return id
     }
     return [...extra, ...PARTS[part].subs.filter((s) => !(extra.length && s.id === 'muscles')).map((s) => ({

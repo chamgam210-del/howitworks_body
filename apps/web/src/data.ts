@@ -34,6 +34,19 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'circulation', title: 'Two loops', emoji: '🔁', text: 'Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes!', hl: ['vessels', 'heart', 'lungs'] },
     ],
   },
+  blood: {
+    id: 'blood',
+    title: 'Blood',
+    emoji: '🩸',
+    color: '#ff6b6b',
+    text: 'Blood is a living tissue: red blood cells carry oxygen on hemoglobin, plasma is the fluid highway, and platelets patch leaks. The cartoon colours follow oxygen — not the colour of blood in a test tube.',
+    subs: [
+      { id: 'arteries', title: 'Arteries', emoji: '➡️', text: 'Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing.', hl: ['vessels', 'heart'] },
+      { id: 'veins', title: 'Veins', emoji: '⬅️', text: 'Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs.', hl: ['vessels'] },
+      { id: 'pulmonary', title: 'Lung loop', emoji: '🫁', text: 'Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood!', hl: ['vessels', 'lungs', 'heart'] },
+      { id: 'cells', title: 'Cells & plasma', emoji: '🔴', text: 'Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river.', hl: ['vessels'] },
+    ],
+  },
   lungs: {
     id: 'lungs',
     title: 'Lungs',
@@ -110,6 +123,18 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'balance', title: 'Balance', emoji: '🤸', text: 'Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team.', hl: ['brain', 'spine', 'nerves'] },
     ],
   },
+  nerves: {
+    id: 'nerves',
+    title: 'Nerves',
+    emoji: '⚡',
+    color: '#ffd43b',
+    text: 'The nervous system is electrical text messages: sensory neurons in, interneurons decide, motor neurons out. The spinal cord is a fast back-up highway when the brain is still catching up.',
+    subs: [
+      { id: 'spinal', title: 'Spinal cord', emoji: '🪜', text: 'Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter.', hl: ['nerves', 'spine'] },
+      { id: 'signals', title: 'Action potentials', emoji: '💥', text: 'Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here.', hl: ['nerves', 'brain'] },
+      { id: 'reflex', title: 'Reflex arc', emoji: '🦵', text: 'A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc flash on the arm path.', hl: ['nerves', 'spine', 'muscles'] },
+    ],
+  },
   tummy: {
     id: 'tummy',
     title: 'Tummy',
@@ -158,6 +183,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'layers', title: 'Layers', emoji: '📚', text: 'Epidermis (barrier), dermis (strength, nerves, vessels), and hypodermis (fat padding). The slab here peels apart so you can see the stack — like a cartoon cross-section, not a microscope slide.', hl: ['dermis', 'skin'] },
       { id: 'sweat', title: 'Sweat', emoji: '💦', text: 'Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action.', hl: ['sweat', 'dermis'] },
       { id: 'melanin', title: 'Melanin', emoji: '☀️', text: 'Melanocytes make melanin pigment that soaks up UV before it damages DNA. More sun exposure often means more pigment — sunscreen still matters!', hl: ['dermis'] },
+      { id: 'touch', title: 'Touch', emoji: '✋', text: 'Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp.', hl: ['dermis', 'nerves'] },
       { id: 'defense', title: 'Immune patrol', emoji: '🛡️', text: 'Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut.', hl: ['immune', 'vessels'] },
     ],
   },
@@ -175,6 +201,8 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   const v = { ...base }
   const set = (o: Vis) => Object.assign(v, o)
   if (part === 'heart') set({ eyeIn: 0.02, eyeOut: 0.15, trunk: 0.95, ribs: 0.06, lungs: 0.05, spine: 0.08, limbBones: 0.06, muscles: 0.04, nerves: 0.04, brain: 0.05, gut: 0.05, skull: 0.03, air: 0.05, skin: 0.03 })
+  if (part === 'blood') set({ eyeIn: 0.04, eyeOut: 0.2, trunk: 0.2, ribs: 0.12, heart: 0.65, lungs: 0.45, limbBones: 0.15, muscles: 0.12, brain: 0.1, gut: 0.08, skull: 0.06, kidneys: 0.1, ears: 0.06, mouth: 0.05, air: 0.05, skin: 0.05, vessels: 1, nerves: 0.15 })
+  if (part === 'nerves') set({ eyeIn: 0.05, eyeOut: 0.22, trunk: 0.12, ribs: 0.1, heart: 0.12, lungs: 0.1, limbBones: 0.14, muscles: 0.35, brain: 0.55, gut: 0.08, skull: 0.08, kidneys: 0.06, vessels: 0.2, skin: 0.06, nerves: 1, spine: 0.85 })
   if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.05 })
   if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, ears: 0.08, mouth: 0.06, air: 0.05, skin: 0.05 })
   if (part === 'ears') set({ eyeIn: 0.08, eyeOut: 0.35, trunk: 0.06, ribs: 0.06, heart: 0.08, lungs: 0.06, limbBones: 0.06, muscles: 0.05, vessels: 0.08, gut: 0.05, skull: 0.08, kidneys: 0.04, mouth: 0.05, air: 0.04, skin: 0.05, ears: 1, brain: 0.45, nerves: 0.85 })
@@ -208,6 +236,8 @@ export interface FocusCfg {
 export function focusFor(part: Part, side: 1 | -1): FocusCfg {
   switch (part) {
     case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
+    case 'blood': return { target: [0.05, 1.85, 0.15], dist: 2.3, dir: [0.12, 0.08, 1], cutOff: 0 }
+    case 'nerves': return { target: [0, 2.15, 0], dist: 2.0, dir: [0.2, 0.12, 0.95], cutOff: 0 }
     case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
     case 'eye': return { target: [0.16, 2.83, 0.4], dist: 0.8, dir: [0.4, 0.08, 0.92], cutOff: 0, cut: [0.17, 2.83, 0.37] }
     case 'ears': return { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }

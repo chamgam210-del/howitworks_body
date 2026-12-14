@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { sysMat } from '../materials'
 import { life } from '../life'
-import { V } from './common'
+import { V, hover, unhover, insideTap } from './common'
 
 const LV = V(0.17, 1.98, 0.09)
 const RA = V(0.0, 2.08, 0.1)
@@ -61,6 +61,10 @@ const blue = new THREE.Color('#3a70ff')
 const tmpC = new THREE.Color()
 
 function CircuitView({ c }: { c: Circuit }) {
+  const artTap = insideTap('vessels', 'blood', undefined, 'arteries')
+  const veinTap = insideTap('vessels', 'blood', undefined, 'veins')
+  const pulmTap = insideTap('vessels', 'blood', undefined, 'pulmonary')
+  const cellTap = insideTap('vessels', 'blood', undefined, 'cells')
   const im = useRef<THREE.InstancedMesh>(null!)
   const phase = useRef(Math.random())
   const N = c.n * 2
@@ -97,11 +101,13 @@ function CircuitView({ c }: { c: Circuit }) {
     im.current.instanceMatrix.needsUpdate = true
     if (im.current.instanceColor) im.current.instanceColor.needsUpdate = true
   })
+  const onOut = c.pulm ? pulmTap : artTap
+  const onBack = c.pulm ? pulmTap : veinTap
   return (
     <>
-      <mesh geometry={outGeo} material={m.a} />
-      <mesh geometry={backGeo} material={m.b} />
-      <instancedMesh ref={im} args={[undefined, undefined, N]} material={m.cell} frustumCulled={false}>
+      <mesh geometry={outGeo} material={m.a} onClick={onOut} onPointerOver={hover} onPointerOut={unhover} />
+      <mesh geometry={backGeo} material={m.b} onClick={onBack} onPointerOver={hover} onPointerOut={unhover} />
+      <instancedMesh ref={im} args={[undefined, undefined, N]} material={m.cell} frustumCulled={false} onClick={cellTap}>
         <dodecahedronGeometry args={[c.r * 0.95, 0]} />
       </instancedMesh>
     </>
