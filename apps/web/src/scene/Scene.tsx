@@ -15,7 +15,7 @@ import { useStore } from '../store'
 
 const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'eyeIn', 'air']
 
-const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.7, heart: 1.25, lungs: 1.25, eye: 1.25, brain: 1.3, tummy: 1.35 }
+const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.7, heart: 1.25, lungs: 1.25, eye: 2.0, brain: 1.5, tummy: 1.5 }
 
 const hud: Record<string, HTMLElement | null> = {}
 const ease = (x: number) => x * x * (3 - 2 * x)
@@ -52,7 +52,7 @@ function Driver() {
     const k = 1 - Math.exp(-dt * 5)
     for (const key of Object.keys(vis)) cur[key] += (vis[key as Sys] - cur[key]) * k
 
-    const want = st.inside || st.part !== 'body' ? 1 : 0
+    const want = st.part !== 'body' ? 1 : st.peelTarget
     world.peel += (want - world.peel) * (1 - Math.exp(-dt * 2.6))
     if (Math.abs(want - world.peel) < 0.002) world.peel = want
     const p = world.peel
@@ -97,7 +97,9 @@ function Driver() {
       const x = (q.x * 0.5 + 0.5) * size.width
       const y = (-q.y * 0.5 + 0.5) * size.height
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
-      el.style.opacity = q.z < 1 ? '1' : '0'
+      const vis = q.z < 1 && y > 70
+      el.style.opacity = vis ? '1' : '0'
+      el.style.pointerEvents = vis ? 'auto' : 'none'
       if (key.endsWith('biceps') || key.endsWith('triceps')) {
         const em = el.querySelector('em')
         const b = key.endsWith('biceps')

@@ -77,7 +77,7 @@ function PinLayer() {
 }
 
 export function UI() {
-  const { part, sub, inside, excite, flash, reading, sound } = useStore()
+  const { part, sub, inside, excite, flash, reading, sound, peelTarget } = useStore()
   const st = useStore.getState()
   const info = PARTS[part]
   const subInfo = info.subs.find((s) => s.id === sub)
@@ -100,10 +100,27 @@ export function UI() {
   }
 
   const focused = part !== 'body'
+  void inside
 
   return (
     <div className="ui">
       <PinLayer />
+      {!focused && (
+        <div className="peel">
+          <span>🔍</span>
+          <input
+            id="peel-slider"
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={peelTarget}
+            onChange={(e) => st.setPeel(+e.target.value)}
+            aria-label="Peel the skin"
+          />
+          <span>🧒</span>
+        </div>
+      )}
       <div className="top">
         {focused || sub ? (
           <button className="btn round back" onClick={() => st.back()} aria-label="Back">

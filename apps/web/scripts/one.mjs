@@ -7,6 +7,6 @@ const ctx = await b.newContext({ viewport: m ? { width: 390, height: 780 } : { w
 const p = await ctx.newPage()
 p.on('pageerror', (e) => console.log('ERR', e.message))
 await p.goto('http://localhost:4173/'); await p.waitForTimeout(2000)
-await p.evaluate(([part, sub]) => { const s = window.__store; if (part === 'inside') s.setState({ inside: true }); else if (part !== 'outside') { s.getState().focusPart(part); s.setState({ inside: true }); } if (sub && sub !== '-') s.getState().setSub(sub) }, [part, sub])
+await p.evaluate(([part, sub]) => { const s = window.__store; if (part === 'inside') s.setState({ inside: true, peelTarget: 1 }); else if (part !== 'outside') { s.getState().focusPart(part); s.setState({ inside: true }); } if (sub && sub !== '-') s.getState().setSub(sub) }, [part, sub])
 if (process.env.FLASH) await p.evaluate(() => window.__store.setState({ flash: true })); await p.waitForTimeout(+(wait || 3500))
 await p.screenshot({ path: out }); await b.close()
