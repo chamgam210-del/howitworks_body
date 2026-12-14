@@ -247,6 +247,11 @@ interface State {
   /** Feed burp/toot comedy (default on). Off = calm eat→digest→poop only. */
   sillyGuts: boolean
   toggleSillyGuts: () => void
+  /** Soft sparkle on first visit to a major part (R18). */
+  celebrate: boolean
+  toggleCelebrate: () => void
+  celebrateBurst: Part | null
+  clearCelebrateBurst: () => void
   flipSide: () => void
   focusPart: (p: Part, side?: 1 | -1) => void
   peekHead: () => void
@@ -714,6 +719,10 @@ export const useStore = create<State>((set, get) => ({
   toggleDeepCopy: () => set((s) => ({ deepCopy: !s.deepCopy })),
   sillyGuts: true,
   toggleSillyGuts: () => set((s) => ({ sillyGuts: !s.sillyGuts })),
+  celebrate: true,
+  toggleCelebrate: () => set((s) => ({ celebrate: !s.celebrate })),
+  celebrateBurst: null,
+  clearCelebrateBurst: () => set({ celebrateBurst: null }),
   flipSide: () => set((s) => ({ side: s.side === 1 ? -1 : 1 })),
   handoff: null,
   peeked: false,
@@ -832,6 +841,8 @@ export const useStore = create<State>((set, get) => ({
         peelTarget,
         visited: nextVisited,
         sparkReady,
+        // R18: soft celebrate on first major-part visit (no scores).
+        celebrateBurst: first && get().celebrate ? part : get().celebrateBurst,
         handoff:
           part === 'arm' && first
             ? null

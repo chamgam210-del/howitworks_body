@@ -51,3 +51,23 @@ export function breathSound(inhale: boolean) {
 export function unlockAudio() {
   ac()
 }
+
+/** Soft stamp chime for first-visit celebrate (R18). */
+export function stampChime() {
+  const c = ac()
+  const t = c.currentTime
+  const ding = (freq: number, when: number, vol: number) => {
+    const o = c.createOscillator()
+    const g = c.createGain()
+    o.type = 'triangle'
+    o.frequency.setValueAtTime(freq, t + when)
+    g.gain.setValueAtTime(0.0001, t + when)
+    g.gain.exponentialRampToValueAtTime(vol, t + when + 0.02)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + when + 0.28)
+    o.connect(g).connect(c.destination)
+    o.start(t + when)
+    o.stop(t + when + 0.32)
+  }
+  ding(660, 0, 0.12)
+  ding(880, 0.08, 0.09)
+}

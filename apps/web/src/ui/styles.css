@@ -127,7 +127,52 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   font-size: 15px; font-weight: 600; line-height: 1.35;
 }
 .parent-tip-list li { opacity: 0.92; }
+.parent-tip-list-v2 {
+  list-style: none; padding: 0;
+}
+.parent-tip-list-v2 li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 14px; background: #f8f9fa; border: 2px solid #e9ecef;
+}
+.parent-tip-text { flex: 1; font-size: 14px; line-height: 1.35; }
+.parent-tip-play {
+  flex: none; min-height: 40px; padding: 0 14px; border-radius: 12px;
+  border: 2px solid #74c0fc; background: #e7f5ff; font-weight: 800; cursor: pointer;
+}
 .parent-tips-sheet .btn.big { width: 100%; }
+.bottom-tap-guard {
+  position: absolute; left: 0; right: 0; bottom: -6px; height: 10px;
+  pointer-events: none;
+}
+.btn.big.inside-guard { outline: 2px dashed rgba(255, 146, 43, 0.55); outline-offset: 2px; }
+.celebrate-burst {
+  position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
+  z-index: 12; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92); border: 2px solid #ffe066;
+  box-shadow: 0 4px 0 rgba(80, 50, 120, 0.1);
+  animation: celebratePop 1.35s ease-out forwards;
+}
+.celebrate-burst b { font-size: 16px; font-weight: 800; color: var(--ink); }
+.celebrate-spark {
+  font-size: 18px; color: #fab005;
+  animation: celebrateSpark 1.35s ease-out forwards;
+}
+@keyframes celebratePop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.92); }
+  18% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.04); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(1); }
+}
+@keyframes celebrateSpark {
+  0% { transform: rotate(-12deg) scale(0.6); opacity: 0; }
+  20% { transform: rotate(8deg) scale(1.2); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-burst, .celebrate-spark { animation: none !important; opacity: 1; }
+}
 .arm-side-flip {
   display: inline-flex; align-items: center; gap: 6px; justify-content: center;
   margin: 8px auto 2px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.72);

@@ -257,7 +257,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🥁 Lub sprint pacemaker', part: 'heart', sub: 'pacemaker', handoff: '🥁 **lub sprint** — Reflex arc on Jump!.' },
   { label: '🥁 Lub sprint reflex', part: 'nerves', sub: 'reflex', handoff: '🥁 **lub sprint** — Pacemaker beat meets shortcut.' },
 ]
-import { unlockAudio } from '../audio'
+import { unlockAudio, stampChime } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 import { highlight } from '../materials'
 
@@ -453,12 +453,16 @@ function DepthCrumbs({ part, sub }: { part: Part; sub: string | null }) {
   )
 }
 
-const PARENT_TIPS = [
-  'Feed Milo, then press Jump! — food trip + heart race.',
-  'Turn Sounds on near an ear — watch the drum wiggle.',
-  'Tickle, then flip L/R arm — same zap, other side.',
-  'Sip a drink tour, then peel Kidneys for the filter.',
-  'Booboo tour, then open Skin → Defense for the patrol.',
+/** R18 parent prompt pack v2 — mapped to shipped tours. */
+const PARENT_TIPS_V2: { tour: string; emoji: string; tip: string; play: () => void }[] = [
+  { tour: 'Feed', emoji: '🍎', tip: 'Feed Milo, then press Jump! — food trip + heart race.', play: () => useStore.getState().startFeed() },
+  { tour: 'Jump', emoji: '🏃', tip: 'Run Jump! together — watch heart and lungs speed up.', play: () => useStore.getState().startJumpTour() },
+  { tour: 'Rest', emoji: '😴', tip: 'After Jump, play Rest — feel the calm vs the race.', play: () => useStore.getState().startRestTour() },
+  { tour: 'Tickle', emoji: '🤭', tip: 'Tickle, then flip L/R arm — same zap, other side.', play: () => useStore.getState().startTickleTour() },
+  { tour: 'Smell', emoji: '👃', tip: 'Smell tour, then peel Nose layers — sniff → memory.', play: () => useStore.getState().startSmellTour() },
+  { tour: 'Sip', emoji: '🥤', tip: 'Sip a drink tour, then peel Kidneys for the filter.', play: () => useStore.getState().startSipTour() },
+  { tour: 'Booboo', emoji: '🩹', tip: 'Booboo tour, then open Skin → Defense for the patrol.', play: () => useStore.getState().startBoobooTour() },
+  { tour: 'Light', emoji: '🔦', tip: 'Light tour with Flashlight on — cornea → retina.', play: () => useStore.getState().startLightTour() },
 ]
 
 function ParentTipsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -470,10 +474,24 @@ function ParentTipsDrawer({ open, onClose }: { open: boolean; onClose: () => voi
           <h3>🧑‍🧒 Try with a grown-up</h3>
           <button type="button" className="btn round" onClick={onClose} aria-label="Close tips">✕</button>
         </div>
-        <p className="sheet-sub">Short play prompts — pick one and explore together.</p>
-        <ul className="parent-tip-list">
-          {PARENT_TIPS.map((tip) => (
-            <li key={tip}>{tip}</li>
+        <p className="sheet-sub">8 short prompts — tap Play to start that tour together.</p>
+        <ul className="parent-tip-list parent-tip-list-v2">
+          {PARENT_TIPS_V2.map((row) => (
+            <li key={row.tour}>
+              <span className="parent-tip-text">
+                <b>{row.emoji} {row.tour}</b> — {row.tip}
+              </span>
+              <button
+                type="button"
+                className="btn parent-tip-play"
+                onClick={() => {
+                  row.play()
+                  onClose()
+                }}
+              >
+                Play
+              </button>
+            </li>
           ))}
         </ul>
         <button type="button" className="btn big" onClick={onClose}>
@@ -516,6 +534,7 @@ function OptionsDrawer({ open, onClose, onParentTips }: { open: boolean; onClose
   const reducedMotion = useStore((s) => s.reducedMotion)
   const deepCopy = useStore((s) => s.deepCopy)
   const sillyGuts = useStore((s) => s.sillyGuts)
+  const celebrate = useStore((s) => s.celebrate)
   const visited = useStore((s) => s.visited)
   const st = useStore.getState
   if (!open) return null
@@ -532,6 +551,9 @@ function OptionsDrawer({ open, onClose, onParentTips }: { open: boolean; onClose
           </button>
           <button type="button" className={'opt-row' + (sillyGuts ? ' on' : '')} onClick={() => st().toggleSillyGuts()}>
             <span>💨</span> <b>Silly guts</b> <em>{sillyGuts ? 'on' : 'off'}</em>
+          </button>
+          <button type="button" className={'opt-row' + (celebrate ? ' on' : '')} onClick={() => st().toggleCelebrate()}>
+            <span>✨</span> <b>Celebrate</b> <em>{celebrate ? 'on' : 'off'}</em>
           </button>
           <button type="button" className={'opt-row' + (showLabels ? ' on' : '')} onClick={() => st().toggleLabels()}>
             <span>🏷️</span> <b>Labels</b> <em>{showLabels ? 'on' : 'off'}</em>
@@ -4699,6 +4721,9 @@ export function UI() {
   const favOn = focused && favoritePart === part
   const favPress = useRef<number | null>(null)
   const favLong = useRef(false)
+  const insideGuardAt = useRef(0)
+  const celebrateBurst = useStore((s) => s.celebrateBurst)
+  const soundOn = useStore((s) => s.sound)
   useEffect(() => {
     setLayerMore(false)
   }, [part, sub])
@@ -4734,6 +4759,16 @@ export function UI() {
     const t = window.setTimeout(() => useStore.getState().clearActionCoach(), 4000)
     return () => window.clearTimeout(t)
   }, [actionCoach?.key])
+  const reducedMotion = useStore((s) => s.reducedMotion)
+  useEffect(() => {
+    if (!celebrateBurst) return
+    if (soundOn && !reducedMotion) {
+      unlockAudio()
+      stampChime()
+    }
+    const t = window.setTimeout(() => useStore.getState().clearCelebrateBurst(), reducedMotion ? 600 : 1400)
+    return () => window.clearTimeout(t)
+  }, [celebrateBurst, soundOn, reducedMotion])
   const hint = welcome || hintGone || actionCoach ? null : hintRaw
   const handoffShow = handoff && !handoffGone && !welcome && !ending
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0 && !headCoach
@@ -4749,6 +4784,7 @@ export function UI() {
       data-fever={feverWarm > 0.08 ? '1' : '0'}
       data-tummy-full={tummyFull ? '1' : '0'}
       data-deep-zoom={deepZoomLandmark ? '1' : '0'}
+      data-celebrate={celebrateBurst ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <ToursHub
@@ -5069,17 +5105,41 @@ export function UI() {
                 (nudgeInside ? ' nudge' : '') +
                 (inside ? ' on' : '') +
                 (headCoach && !inside ? ' inside-secondary' : '') +
-                (peeked && !inside ? ' inside-secondary' : '')
+                (peeked && !inside ? ' inside-secondary' : '') +
+                (tourBusy ? ' inside-guard' : '')
               }
-              onClick={() => st.toggleInside()}
+              onClick={() => {
+                // R18: mid-trail tap-guard — confirm before peeling cancels a tour.
+                if (tourBusy) {
+                  const now = Date.now()
+                  if (now - insideGuardAt.current > 1600) {
+                    insideGuardAt.current = now
+                    useStore.getState().setActionCoach('tours', 'Tour playing — tap again to peel')
+                    return
+                  }
+                }
+                insideGuardAt.current = 0
+                st.toggleInside()
+              }}
             >
               {inside ? '🙈' : peelTarget > 0.35 ? '🧴' : '🔍'}{' '}
               <b>{inside ? 'Cover up' : peelTarget > 0.35 ? 'Peel skin' : 'Look inside'}</b>
             </button>
           )}
           </div>
+          {tourBusy ? <div className="bottom-tap-guard" aria-hidden /> : null}
         </div>
       </div>
+      {celebrateBurst ? (
+        <div className="celebrate-burst" aria-live="polite">
+          <span className="celebrate-spark" aria-hidden>
+            ✦
+          </span>
+          <b>
+            {PARTS[celebrateBurst].emoji} {PARTS[celebrateBurst].title}
+          </b>
+        </div>
+      ) : null}
     </div>
   )
 }
