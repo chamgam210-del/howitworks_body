@@ -203,8 +203,8 @@ export function Body() {
         ))}
         {[-1, 1].map((s) => (
           <group key={s}>
-            <mesh position={[s * 0.38, -0.03, -0.04]} rotation={[0, s * 0.48, 0]} scale={[0.3, 0.48, 0.17]} raycast={skinRaycast} onClick={outsideTap('ears')}>
-              <sphereGeometry args={[0.09, 14, 10]} />
+            <mesh position={[s * 0.38, -0.03, -0.04]} rotation={[0, s * 0.48, 0]} scale={[0.31, 0.5, 0.18]} raycast={skinRaycast} onClick={outsideTap('ears')}>
+              <sphereGeometry args={[0.09, 16, 12]} />
               <primitive object={m.skin} attach="material" />
             </mesh>
             <mesh position={[s * 0.24, -0.09, 0.32]} scale={[0.85, 0.55, 0.28]} raycast={skinRaycast}>
