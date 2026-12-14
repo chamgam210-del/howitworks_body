@@ -6,6 +6,22 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ZapsSignalsStemLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const zaps = part === 'brain' && sub === 'zaps'
+  const sig = part === 'nerves' && sub === 'signals'
+  if (!zaps && !sig) return null
+  const down = [V(0.1, 2.88, -0.05), V(0.05, 2.45, -0.08), V(0, 2.1, -0.08)]
+  const up = [V(0, 2.1, -0.08), V(0, 2.55, -0.09), V(0, 2.92, -0.1)]
+  return (
+    <>
+      <Pulses poly={down} count={sig ? 5 : 4} speed={sig ? 0.42 : 0.3} size={0.014} color="#fff36b" sys="nerves" />
+      <Pulses poly={up} count={zaps ? 4 : 3} speed={zaps ? 0.36 : 0.24} size={0.012} color="#fff3bf" sys="brain" phase={0.4} />
+    </>
+  )
+}
+
 export function Nerves() {
   const cord = useRef<THREE.Mesh>(null!)
   const mat = useMemo(() => sysMat('nerves', '#ffe066', { emissiveIntensity: 0.35 }), [])
@@ -113,6 +129,7 @@ export function Nerves() {
       <mesh position={[0.1, 2.88, -0.05]} scale={0.035} material={nodeMat} onClick={signalTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <ZapsSignalsStemLink />
     </group>
   )
 }

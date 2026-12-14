@@ -93,10 +93,20 @@ function Driver() {
     else if (hud.heart) hud.heart.style.filter = ''
     if (hud.lung && stressHUD) hud.lung.style.filter = `brightness(${1 + 0.12 * life.excite})`
     else if (hud.lung) hud.lung.style.filter = ''
+    const adhHUD = (st.part === 'kidneys' && st.sub === 'adh') || (st.part === 'skin' && st.sub === 'sweat')
+    if (adhHUD && hud.br && !st.excite) {
+      hud.br.textContent = String(Math.round(12 * (st.part === 'kidneys' && st.sub === 'adh' ? 0.88 : 0.92)))
+    } else if (adhHUD && hud.br && st.excite) {
+      hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.2)))
+    }
+    if (adhHUD && hud.lung) hud.lung.style.filter = `brightness(${0.92 + 0.08 * Math.sin(life.t * 2)})`
+    else if (hud.lung && !stressHUD) hud.lung.style.filter = ''
     const puff = document.getElementById('hud-breath-puff')
     if (puff) {
       const onBody = st.part === 'body' && world.peel < 0.2
-      puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
+      if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '💧 conserve'
+      else if (adhHUD && st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💧 budget'
+      else puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
     }
 
     const open = st.part === 'heart' && (st.sub === 'atria' || st.sub === 'ventricles') ? 0 : 0.6

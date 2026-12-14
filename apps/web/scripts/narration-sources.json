@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. They are **cardiac muscle** — open Muscles → Cardiac to see the same wall tissue glow in sync."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. They are **cardiac muscle** — open Muscles → Cardiac to see the same wall tissue glow in sync. Blood → **Arteries** lights the systemic red highways and **Jump!** squeezes them harder in time with each ventricle beat."
       ],
       [
         "vessels",
@@ -47,7 +47,7 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Vessels** lights the aortic root pulses — same red highway leaving the ventricles. Arm → **Blood supply** jumps faster on **Jump!** with matching red motes in the limb."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Vessels** or **Ventricles** lights the aortic root pulses — same red highway leaving the squeeze. **Jump!** here matches ventricle contraction and speeds red motes in the limb on Arm → **Blood supply**."
       ],
       [
         "veins",
@@ -93,12 +93,12 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall. Blood → **Lung loop** previews the same gas swap; Heart → **Two loops** brightens the blue pulmonary cells at the same time — press **Jump!** on either chip to race O₂ and CO₂ faster."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings, steady O₂ motes on the wall, and cyan/amber crossing pulses. Blood → **Lung loop** previews the same gas swap with a matching ring — **Jump!** races both."
       ],
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out. **Jump!** on either chip syncs the belly band and dome flare. Bones → **Rib cage** expands bigger when this chip is open."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Muscles → **Smooth** ripples the belly band in sync with breath — pink pulses link dome and abs without Jump!. **Jump!** still flares both faster. Bones → **Rib cage** expands on inhale."
       ]
     ]
   },
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple. Bones → **Joints & fluid** lights teal synovial beads when this chip is open. Lungs → **Diaphragm** previews the pink pulses between belly and dome; Jump! boosts both."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Lungs → **Diaphragm** previews dual pink belly+dome pulses locked to inhale — Jump! optional for sprint squeezes."
       ],
       [
         "fiber",
@@ -228,7 +228,7 @@
       [
         "muscles",
         "Muscles",
-        "Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend — repeated practice sends a sparkle trail toward Brain → Memory."
+        "Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend — repeated practice sends a sparkle trail toward Brain → Memory. **Jump!** while either chip is open fires a brighter gold arc up to Memory in one beat."
       ],
       [
         "blood",
@@ -249,7 +249,7 @@
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Yellow zaps sync with Nerves → Action potentials on the spinal highway."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Yellow zaps sync with Nerves → Action potentials — watch a second pulse train run **down the stem** and back up when both chips are open."
       ],
       [
         "memory",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Brain → Neurons fires the same yellow arcs inside the skull. Heart → **Pacemaker** shares the gold SA sparkle path steady — no Jump! required."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Brain → Neurons fires arcs inside the skull plus a stem highway when you have this chip open. Heart → **Pacemaker** shares the gold SA sparkle path steady — no Jump! required."
       ],
       [
         "reflex",
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** tints the pink and blue hemispheres inside when this chip is open — cartoon “X-ray” peek."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** or **Memory** tints the cortex inside — gold memory spark and pink pulses through the bone cartoon."
       ],
       [
         "spine",
