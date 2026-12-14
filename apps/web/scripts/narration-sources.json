@@ -1,0 +1,283 @@
+{
+  "body": {
+    "title": "My Amazing Body",
+    "text": "Your body is a living machine: pumps, pipes, wires, and chemistry all running at once. Tap glowing dots or press Look inside to peel back the cartoon skin and watch how each system actually works.",
+    "subs": []
+  },
+  "heart": {
+    "title": "Heart",
+    "text": "Your heart is a double pump made of cardiac muscle. It beats about 70–100 times a minute, moving roughly 5 litres of blood every minute — without you thinking about it.",
+    "subs": [
+      [
+        "atria",
+        "Atria",
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push."
+      ],
+      [
+        "ventricles",
+        "Ventricles",
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body."
+      ],
+      [
+        "vessels",
+        "Vessels",
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker."
+      ],
+      [
+        "valves",
+        "Valves",
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on, then try Jump! to speed it up."
+      ],
+      [
+        "circulation",
+        "Two loops",
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes!"
+      ]
+    ]
+  },
+  "lungs": {
+    "title": "Lungs",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run.",
+    "subs": [
+      [
+        "airways",
+        "Airways",
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze."
+      ],
+      [
+        "sacs",
+        "Alveoli",
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. They puff up on inhale and shrink on exhale here."
+      ],
+      [
+        "diaphragm",
+        "Diaphragm",
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes."
+      ]
+    ]
+  },
+  "eye": {
+    "title": "Eyes",
+    "text": "Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion.",
+    "subs": [
+      [
+        "pupil",
+        "Pupil & iris",
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight!"
+      ],
+      [
+        "lens",
+        "Lens",
+        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point."
+      ],
+      [
+        "retina",
+        "Retina",
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience."
+      ]
+    ]
+  },
+  "ears": {
+    "title": "Ears",
+    "text": "Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning.",
+    "subs": [
+      [
+        "outer",
+        "Outer ear",
+        "The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost!"
+      ],
+      [
+        "drum",
+        "Eardrum",
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass."
+      ],
+      [
+        "cochlea",
+        "Cochlea",
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard."
+      ],
+      [
+        "balance",
+        "Semicircular canals",
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round."
+      ],
+      [
+        "brain",
+        "Vestibulocochlear nerve",
+        "Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot."
+      ]
+    ]
+  },
+  "mouth": {
+    "title": "Mouth",
+    "text": "Digestion starts before the stomach: teeth increase surface area, saliva begins starch breakdown, and the tongue forms a bolus you can swallow safely.",
+    "subs": [
+      [
+        "teeth",
+        "Teeth",
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it!"
+      ],
+      [
+        "tongue",
+        "Tongue",
+        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus."
+      ],
+      [
+        "chew",
+        "Mastication",
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the jaws — that mechanical + chemical prep feeds the gut below."
+      ],
+      [
+        "saliva",
+        "Saliva",
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew."
+      ]
+    ]
+  },
+  "arm": {
+    "title": "Arm",
+    "text": "A limb is a lever system: bones provide rigid beams, joints are hinges, skeletal muscle pulls on tendons, and nerves plus blood supply make it all controllable.",
+    "subs": [
+      [
+        "bones",
+        "Bones",
+        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. Compact bone is strong on the outside, marrow inside makes new blood cells."
+      ],
+      [
+        "muscles",
+        "Muscles",
+        "Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend!"
+      ],
+      [
+        "blood",
+        "Blood supply",
+        "Arterioles bring oxygen and glucose for aerobic muscle work; veins carry away CO₂ and waste. Faster pumping when you Jump! shows demand rising."
+      ],
+      [
+        "nerves",
+        "Nerves",
+        "Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons."
+      ]
+    ]
+  },
+  "brain": {
+    "title": "Brain",
+    "text": "The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep.",
+    "subs": [
+      [
+        "zaps",
+        "Neurons",
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast."
+      ],
+      [
+        "memory",
+        "Memory",
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill."
+      ],
+      [
+        "balance",
+        "Balance",
+        "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team."
+      ]
+    ]
+  },
+  "tummy": {
+    "title": "Tummy",
+    "text": "Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.",
+    "subs": [
+      [
+        "stomach",
+        "Stomach",
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer."
+      ],
+      [
+        "gut",
+        "Intestines",
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave. Large intestine pulls out water and hosts helpful bacteria."
+      ],
+      [
+        "liver",
+        "Liver",
+        "The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach."
+      ]
+    ]
+  },
+  "bones": {
+    "title": "Bones",
+    "text": "The skeleton is living tissue: rigid matrix for leverage, armour for organs, and a factory for blood cells in marrow — all wrapped in cartilage at joints.",
+    "subs": [
+      [
+        "skull",
+        "Skull",
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull!"
+      ],
+      [
+        "spine",
+        "Spine",
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body."
+      ],
+      [
+        "ribs",
+        "Rib cage",
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale!"
+      ],
+      [
+        "legs",
+        "Lower limb",
+        "Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension."
+      ]
+    ]
+  },
+  "kidneys": {
+    "title": "Kidneys",
+    "text": "Kidneys filter about 180 litres of fluid a day — mostly reclaiming water and salts — and fine-tune blood chemistry while making urine from leftover waste.",
+    "subs": [
+      [
+        "nephron",
+        "Nephron",
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Sparkles = our cartoon filtrate."
+      ],
+      [
+        "filter",
+        "Filtration",
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops!"
+      ],
+      [
+        "bladder",
+        "Bladder",
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying."
+      ],
+      [
+        "out",
+        "Urethra",
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job."
+      ]
+    ]
+  },
+  "skin": {
+    "title": "Skin",
+    "text": "Skin is your waterproof wrapper, thermometer, and first line of defense. The outer layer replaces itself constantly; below, blood vessels, nerves, and immune cells keep you sealed and sensing.",
+    "subs": [
+      [
+        "layers",
+        "Layers",
+        "Epidermis (barrier), dermis (strength, nerves, vessels), and hypodermis (fat padding). The slab here peels apart so you can see the stack — like a cartoon cross-section, not a microscope slide."
+      ],
+      [
+        "sweat",
+        "Sweat",
+        "Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action."
+      ],
+      [
+        "melanin",
+        "Melanin",
+        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. More sun exposure often means more pigment — sunscreen still matters!"
+      ],
+      [
+        "defense",
+        "Immune patrol",
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut."
+      ]
+    ]
+  }
+}

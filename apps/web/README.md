@@ -25,7 +25,7 @@ npm run build      # static site in apps/web/dist, host anywhere (relative base)
 - **Jump!** makes the kid run on the spot so breathing and heart rate speed up.
 - On phones, when you zoom into a body part the info card tucks into a small strip — tap **Tap for more** to read or pick sub-parts.
 - **Sounds** (off by default) plays lub-dub and breath whooshes using WebAudio.
-- **Read aloud** uses the browser Web Speech API (free, no key).
+- **Read aloud** plays pre-rendered Kokoro narration (`public/audio/`, regen via `npx vite-node scripts/sync-narration-json.mjs` then `python3 scripts/gen-narration.py`). Pick **Milo (bright)** or **Milo (warm)** — not device TTS.
 
 ## Dev tools
 

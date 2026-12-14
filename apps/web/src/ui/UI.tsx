@@ -4,7 +4,7 @@ import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
 import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
-import { canSpeak, speak, stopSpeaking } from '../speech'
+import { canSpeak, speak, speakSample, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 
 interface PinDef { id: string; emoji: string; label: string; pos: [number, number, number]; inOnly?: boolean; onTap: () => void }
 
@@ -96,7 +96,36 @@ function PinLayer() {
   )
 }
 
-function Welcome() {
+function VoicePicker({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [voices, setVoices] = useState<{ id: VoiceId; label: string }[]>([])
+  const [pick, setPick] = useState<VoiceId>(() => getVoice())
+  useEffect(() => {
+    if (open) void listVoices().then(setVoices)
+  }, [open])
+  if (!open) return null
+  return (
+    <div className="overlay voice-overlay" role="dialog" aria-label="Pick Milo's voice">
+      <div className="overlay-card voice-card">
+        <div className="big-emoji">🎙️</div>
+        <h1>Pick Milo&apos;s voice</h1>
+        <p className="overlay-sub">Pre-recorded cartoon voices — not your device&apos;s robot reader.</p>
+        <div className="voice-list">
+          {voices.map((v) => (
+            <button key={v.id} className={'chip voice-chip' + (pick === v.id ? ' on' : '')} onClick={() => { setPick(v.id); setVoice(v.id); void speakSample() }}>
+              {v.id === 'kokoro' ? '🌟' : '🧡'} {v.label}
+            </button>
+          ))}
+        </div>
+        <div className="row">
+          <button className="btn big go" onClick={onClose}>✓ <b>Use this voice</b></button>
+          <button className="btn big" onClick={onClose}>Close</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Welcome({ onVoice }: { onVoice: () => void }) {
   const start = useStore((s) => s.startPlay)
   return (
     <div className="overlay welcome">
@@ -109,7 +138,8 @@ function Welcome() {
           <li><span>2</span> Tap a glowing dot ❤️</li>
           <li><span>3</span> Try <b>Jump!</b> 🏃</li>
         </ol>
-        <button className="btn big go" onClick={() => { start(); unlockAudio() }}>
+        <button className="btn big soft-end" type="button" onClick={onVoice}>🎙️ <b>Pick Milo&apos;s voice</b></button>
+        <button className="btn big go" onClick={() => { start(); unlockAudio(); preloadNarration() }}>
           🚀 <b>Let's explore!</b>
         </button>
       </div>
@@ -201,7 +231,7 @@ export function UI() {
       st.setReading(false)
     } else {
       st.setReading(true)
-      speak(`${title}. ${text}`, () => useStore.getState().setReading(false))
+      void speak(part, sub, () => useStore.getState().setReading(false))
     }
   }
 
@@ -216,6 +246,7 @@ export function UI() {
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
+  const [voiceOpen, setVoiceOpen] = useState(false)
   useEffect(() => {
     setCardOpen(!focused)
   }, [focused, part, sub])
@@ -243,7 +274,8 @@ export function UI() {
 
   return (
     <div className="ui" data-inside={inside ? '1' : '0'} data-peel={peelTarget > 0.15 ? '1' : '0'}>
-      {welcome && <Welcome />}
+      <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
+      {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}
       {ending && !welcome && <Ending />}
       <PinLayer />
       {!focused && (
@@ -271,6 +303,7 @@ export function UI() {
           <div className="logo">
             <span className="logo-top">How it works</span>
             <span className="logo-main">My Body</span>
+            <button type="button" className="btn voice-link" onClick={() => setVoiceOpen(true)} aria-label="Pick narrator voice">🎙️</button>
           </div>
         )}
         <div className="hud" aria-hidden>
@@ -317,6 +350,7 @@ export function UI() {
             )}
           </div>
           <p>{text}</p>
+          {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
           {!focused && (
             <div className="chips picker">
               {TOUR.map((p) => (

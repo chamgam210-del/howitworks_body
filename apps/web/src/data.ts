@@ -1,7 +1,7 @@
 import type { Part } from './store'
 import type { Sys } from './materials'
 
-export interface SubInfo { id: string; title: string; emoji: string; text: string; hl?: Sys[] }
+export interface SubInfo { id: string; title: string; emoji: string; text: string; deep?: string; hl?: Sys[] }
 export interface PartInfo {
   id: Part
   title: string
