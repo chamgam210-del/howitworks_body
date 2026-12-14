@@ -345,10 +345,10 @@ const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
 
 /** Outside → inside order per head tour (each step zooms deeper). */
 export const HEAD_SUB_LADDER: Partial<Record<Part, readonly string[]>> = {
-  eye: ['cornea', 'pupil', 'lens', 'fovea', 'retina', 'chiasm', 'tears'],
+  eye: ['cornea', 'pupil', 'lens', 'fovea', 'retina', 'chiasm', 'tears', 'lacrimal'],
   ears: ['outer', 'drum', 'ossicles', 'cochlea', 'vestibule', 'balance', 'brain'],
-  mouth: ['teeth', 'enamel', 'tongue', 'taste', 'palate', 'chew', 'swallow', 'saliva', 'glands', 'tonsils'],
-  brain: ['sensory', 'hemispheres', 'zaps', 'memory', 'cerebellum', 'balance'],
+  mouth: ['teeth', 'enamel', 'tongue', 'taste', 'palate', 'chew', 'swallow', 'epiglottis', 'saliva', 'glands', 'tonsils'],
+  brain: ['sensory', 'thalamus', 'hemispheres', 'zaps', 'memory', 'cerebellum', 'balance'],
 }
 
 export function headSubTier(part: Part, sub: string | null) {
