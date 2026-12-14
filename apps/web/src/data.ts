@@ -56,9 +56,10 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Lungs',
     emoji: '🫁',
     color: '#ff9ab8',
-    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle).',
+    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle). New: **Nose & smell** links sniffing to the same airway tree.',
     subs: [
-      { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg.', hl: ['air', 'mouth', 'heart', 'ribs'] },
+      { id: 'smell', title: 'Nose & smell', emoji: '👃', text: 'Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Deep inhale on this chip sends green **sniff trail** zips toward **Brain → Head senses** — puff **sniff trail** / **scent memory** with **Memory**. Lungs → **Airways** shares **sniff breeze** on inhale — puff **sniff breeze**. Mouth → **Chew** still adds taste blobs; smell + taste = flavor team.', deep: 'Unlike touch or vision, many smell axons bypass the brain’s main relay (thalamus) and plug into emotion and memory circuits — that is why campfire smoke or baking bread can snap you back to a moment.', hl: ['air', 'lungs', 'brain', 'nerves', 'mouth'] },
+      { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Lungs → **Nose & smell** pairs **sniff breeze** when you inhale through the nose — puff **sniff breeze**; **sniff trail** to **Head senses**. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg.', hl: ['air', 'mouth', 'heart', 'ribs', 'brain'] },
       { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings, steady O₂ motes on the wall, and cyan/amber crossing pulses. Blood → **Lung loop** previews the same gas swap with a matching ring — **Jump!** races both.', hl: ['lungs', 'vessels', 'heart'] },
       { id: 'diaphragm', title: 'Diaphragm', emoji: '⬇️', text: 'The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Blood → **Lung loop** pairs **dome sync** zips up the blue leg — puff **dome sync** on pulmonary chip. Heart → **Atria** shares cyan **inhale fill** zips on deep breath — puff **inhale fill** (also on Atria chip). Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster.', hl: ['ribs', 'lungs', 'muscles', 'heart', 'vessels'] },
     ],
@@ -68,12 +69,12 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Eyes',
     emoji: '👁️',
     color: '#4dabf7',
-    text: 'Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion.',
+    text: 'Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion. With skin peeled, tap the glowing **eye portals** on the face to jump straight to cornea depth; pair with **Brain → Head senses** for the full face team.',
     subs: [
-      { id: 'cornea', title: 'Cornea', emoji: '💎', text: 'The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!.', hl: ['eyeIn', 'eyeOut'] },
-      { id: 'pupil', title: 'Pupil & iris', emoji: '⚫', text: 'The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Hormones → **Stress** pairs **arc blink** on Jump! when lids snap — puff **arc blink**; **sprint dub** without blink. **Reflex** **stem dub**. **Pacemaker** **lub blink**.', hl: ['eyeIn', 'eyeOut', 'heart', 'hormones', 'nerves'] },
-      { id: 'lens', title: 'Lens', emoji: '🔍', text: 'The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** shares the extended refraction highway to the fovea — center ray + **focus fovea** puff. Eye → **Retina** still glows when either chip is open. Flashlight flattens the lens for **glare focus**.', hl: ['eyeIn', 'eyeOut'] },
-      { id: 'retina', title: 'Retina', emoji: '🎞️', text: 'Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Eye → **Cornea** adds a pale **ray trace out** back toward the front of the eye — pedagogy for the light path you already bent inward. **Flashlight** still sends glare zips into memory. Brain → **Memory** feeds steady gold recall arcs.', hl: ['eyeIn', 'eyeOut', 'nerves', 'brain'] },
+      { id: 'cornea', title: 'Cornea', emoji: '💎', text: 'The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!. Brain → **Head senses** weaves **eye-ear map** zips when you hop face features.', deep: 'The cornea has no blood vessels — it drinks oxygen straight from the air (and tears). That is why contact lenses must breathe, and why a scratch here hurts but usually heals fast.', hl: ['eyeIn', 'eyeOut', 'brain'] },
+      { id: 'pupil', title: 'Pupil & iris', emoji: '⚫', text: 'The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Hormones → **Stress** pairs **arc blink** on Jump! when lids snap — puff **arc blink**; **sprint dub** without blink. **Reflex** **stem dub**. **Pacemaker** **lub blink**.', deep: 'The pupillary light reflex can shrink your pupil in under a second — sensory in, autonomic out — long before you consciously “decide” to squint.', hl: ['eyeIn', 'eyeOut', 'heart', 'hormones', 'nerves'] },
+      { id: 'lens', title: 'Lens', emoji: '🔍', text: 'The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** shares the extended refraction highway to the fovea — center ray + **focus fovea** puff. Eye → **Retina** still glows when either chip is open. Flashlight flattens the lens for **glare focus**.', deep: 'Ciliary muscles relax to flatten the lens for distance; they squeeze to beef up the lens for reading — kids can do this all day, which is why close-up work tires adult eyes sooner.', hl: ['eyeIn', 'eyeOut'] },
+      { id: 'retina', title: 'Retina', emoji: '🎞️', text: 'Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Eye → **Cornea** adds a pale **ray trace out** back toward the front of the eye — pedagogy for the light path you already bent inward. **Flashlight** still sends glare zips into memory. Brain → **Memory** feeds steady gold recall arcs.', deep: 'Your fovea packs cone cells tightest — only a thumb-width at arm’s length is truly “HD”; the brain stitches the sharper center with the fuzzier edges.', hl: ['eyeIn', 'eyeOut', 'nerves', 'brain'] },
     ],
   },
   ears: {
@@ -81,9 +82,9 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Ears',
     emoji: '👂',
     color: '#ffc9de',
-    text: 'Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning.',
+    text: 'Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning. Peeled view: tap the **ear portals** on the cheeks to open outer-ear depth without leaving the head.',
     subs: [
-      { id: 'outer', title: 'Outer ear', emoji: '👂', text: 'The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost!', hl: ['ears'] },
+      { id: 'outer', title: 'Outer ear', emoji: '👂', text: 'The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost! Brain → **Head senses** links **eye-ear map** when you tour face features together.', deep: 'Your pinna’s folds filter highs and lows differently left vs right — the brain compares those tiny time and volume cues to locate a crunch in leaves or a friend calling your name.', hl: ['ears', 'brain', 'eyeOut'] },
       { id: 'drum', title: 'Eardrum', emoji: '🥁', text: 'The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Semicircular canals** shares **dub weave** with inner-ear balance on mid-beat — puff **dub weave**; **Pacemaker** **spin lub**. **ripple lub** / **ripple dub**.', hl: ['ears', 'heart'] },
       { id: 'cochlea', title: 'Cochlea', emoji: '🐚', text: 'The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** shares **weave spin** with balance loops — puff **weave spin**; **phase lub** from **Pacemaker**. **Sounds** **live map**.', hl: ['ears', 'nerves', 'brain', 'heart'] },
       { id: 'balance', title: 'Semicircular canals', emoji: '🌀', text: 'Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Cochlea** pairs **weave spin** between spiral and canals — puff **weave spin**; **dub weave** with **Eardrum**. Jump! **spin weave**.', hl: ['ears', 'brain', 'heart'] },
@@ -135,10 +136,11 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Brain',
     emoji: '🧠',
     color: '#b197fc',
-    text: 'The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep.',
+    text: 'The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep. Start **Head senses** when teaching the face: peel skin, tap purple portals on eyes, ears, and nose, then follow the zips between chips.',
     subs: [
+      { id: 'sensory', title: 'Head senses', emoji: '🗺️', text: 'Eyes, ears, nose, and tongue are neighborhood sensors feeding specialized cortex maps — vision, hearing, smell, taste, plus balance tied to the cerebellum. Open this chip after peeling: violet **portals** on the face jump you into **Eyes**, **Ears**, or **Lungs → Nose & smell** without resetting the tour. Puff **eye-ear map** when ear + eye chips cross-link; **sniff trail** toward **Memory** on deep breath.', deep: 'Multisensory moments (smell + taste + texture) merge in association areas — your brain predicts “cookie” before you finish chewing because networks bind cues together.', hl: ['brain', 'eyeIn', 'eyeOut', 'ears', 'nerves', 'air', 'mouth'] },
       { id: 'zaps', title: 'Neurons', emoji: '⚡', text: 'Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Nerves → **Reflex arc** shares gold **fast arc** zips spine↔cortex on Jump! — puff **fast arc** on reflex chip. Brain → **Memory** sends gold **motor recall** down toward the arm on Jump! — puff **motor recall** / **zap train**. **Two halves** L/R mirror. **Skull** crest zips.', hl: ['brain', 'nerves', 'skull', 'muscles'] },
-      { id: 'memory', title: 'Memory', emoji: '📝', text: 'Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Rib cage** shares **cage recall** along the protected chest mid-breath — puff **cage recall**; **Spine** **canal recall**. **recall split** on Jump!.', hl: ['brain', 'muscles', 'eyeIn', 'skull', 'ears', 'nerves', 'spine', 'ribs'] },
+      { id: 'memory', title: 'Memory', emoji: '📝', text: 'Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Lungs → **Nose & smell** sends **scent memory** zips on deep inhale — puff **scent memory**; **sniff trail** with **Head senses**. Bones → **Rib cage** shares **cage recall** along the protected chest mid-breath — puff **cage recall**; **Spine** **canal recall**. **recall split** on Jump!.', hl: ['brain', 'muscles', 'eyeIn', 'skull', 'ears', 'nerves', 'spine', 'ribs', 'air'] },
       { id: 'balance', title: 'Balance', emoji: '🤸', text: 'Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team. Ears → **Semicircular canals** sways the purple cerebellum knob and inner-ear fluid in sync — open **Cerebellum** here to preview the same canal wobble without switching tours.', hl: ['brain', 'spine', 'nerves', 'ears'] },
       { id: 'hemispheres', title: 'Two halves', emoji: '🌓', text: 'Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Bones → **Skull** pairs **helmet split** along sutures mid-breath — puff **helmet split** (protected L/R map). **Memory** **recall split** on Jump!. **Spinal cord** **L/R highway**.', hl: ['brain', 'skull', 'eyeIn', 'ears', 'nerves', 'spine'] },
       { id: 'cerebellum', title: 'Cerebellum', emoji: '🎳', text: 'The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! Ears → **Semicircular canals** drives purple **canal coach** zips into this knob — puff **canal coach**. Nerves → **Reflex arc** still sends faster timing zips to the arm shortcut.', hl: ['brain', 'nerves', 'ears', 'muscles'] },
@@ -264,6 +266,11 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
       set(dim)
       for (const k of hl) v[k] = 1
     }
+    const tier = headSubTier(part, sub)
+    if (part === 'eye' && tier < 1) v.eyeIn = Math.max(v.eyeIn, 0.25 + tier * 0.75)
+    if (part === 'ears' && tier < 1) v.ears = Math.max(v.ears, 0.35 + tier * 0.65)
+    if (part === 'mouth' && tier < 1) v.mouth = Math.max(v.mouth, 0.4 + tier * 0.6)
+    if (part === 'brain' && tier < 1) v.brain = Math.max(v.brain, 0.3 + tier * 0.7)
   }
   return v
 }
@@ -278,31 +285,72 @@ export interface FocusCfg {
 
 const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
 
-/** Deeper peel when a subsystem chip is open — live explore zoom. */
-export function headPeelDepth(part: Part, sub: string | null) {
-  if (!HEAD_PARTS.includes(part)) return 1
-  if (sub) return 1
-  if (part === 'brain') return 0.62
-  return 0.5
+/** Outside → inside order per head tour (each step zooms deeper). */
+export const HEAD_SUB_LADDER: Partial<Record<Part, readonly string[]>> = {
+  eye: ['cornea', 'pupil', 'lens', 'retina'],
+  ears: ['outer', 'drum', 'cochlea', 'balance', 'brain'],
+  mouth: ['teeth', 'enamel', 'tongue', 'chew', 'saliva'],
+  brain: ['sensory', 'hemispheres', 'zaps', 'memory', 'cerebellum', 'balance'],
 }
 
-export function focusFor(part: Part, side: 1 | -1): FocusCfg {
+export function headSubTier(part: Part, sub: string | null) {
+  if (!sub) return 0
+  const ladder = HEAD_SUB_LADDER[part]
+  if (!ladder?.length) return 1
+  const i = ladder.indexOf(sub)
+  if (i < 0) return 0.7
+  return (i + 1) / ladder.length
+}
+
+export function headNextSub(part: Part, sub: string | null): string | null {
+  const ladder = HEAD_SUB_LADDER[part]
+  if (!ladder?.length) return null
+  if (!sub) return ladder[0] ?? null
+  const i = ladder.indexOf(sub)
+  if (i < 0 || i >= ladder.length - 1) return null
+  return ladder[i + 1] ?? null
+}
+
+/** Peel 0.48 → 1.0 as you open deeper head chips. */
+export function headPeelDepth(part: Part, sub: string | null) {
+  if (!HEAD_PARTS.includes(part)) return 1
+  if (!sub) return part === 'brain' ? 0.6 : 0.48
+  return 0.52 + headSubTier(part, sub) * 0.48
+}
+
+export function headFocusDistScale(part: Part, sub: string | null) {
+  if (!HEAD_PARTS.includes(part)) return 1
+  return 1.2 - headPeelDepth(part, sub) * 0.58
+}
+
+export function focusFor(part: Part, side: 1 | -1, sub: string | null = null): FocusCfg {
+  if (part === 'lungs' && sub === 'smell') return { target: [0, 2.74, 0.32], dist: 0.85, dir: [0.25, 0.06, 0.96], cutOff: 0, cut: [0, 2.72, 0.35] }
+  if (part === 'brain' && sub === 'sensory') return { target: [0, 2.88, 0.1], dist: 1.35, dir: [0.55, 0.12, 0.82], cutOff: 0, cut: [0, 2.84, 0.15] }
+  let cfg: FocusCfg
   switch (part) {
-    case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
-    case 'blood': return { target: [0.05, 1.85, 0.15], dist: 2.3, dir: [0.12, 0.08, 1], cutOff: 0 }
-    case 'nerves': return { target: [0, 2.15, 0], dist: 2.0, dir: [0.2, 0.12, 0.95], cutOff: 0 }
-    case 'hormones': return { target: [0, 2.1, 0.05], dist: 2.1, dir: [0.1, 0.1, 0.98], cutOff: 0 }
-    case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
-    case 'eye': return { target: [0.14, 2.8, 0.34], dist: 0.72, dir: [0.38, 0.08, 0.92], cutOff: 0, cut: [0.15, 2.8, 0.31] }
-    case 'ears': return { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }
-    case 'mouth': return { target: [0, 2.72, 0.38], dist: 0.72, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.7, 0.4] }
-    case 'brain': return { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }
-    case 'tummy': return { target: [0, 1.55, 0.05], dist: 1.7, dir: [0, 0.1, 1], cutOff: 0 }
-    case 'arm': return { target: [side * 0.7, 1.58, 0.05], dist: 2.0, dir: [side * 0.88, 0.08, 0.47], cutOff: 0 }
-    case 'muscles': return { target: [0, 1.75, 0.12], dist: 2.0, dir: [0.12, 0.08, 0.98], cutOff: 0 }
-    case 'bones': return { target: [0, 1.85, 0], dist: 2.4, dir: [0.15, 0.1, 1], cutOff: 0 }
-    case 'kidneys': return { target: [0, 1.45, -0.05], dist: 1.85, dir: [0, 0.12, 0.98], cutOff: 0 }
-    case 'skin': return { target: [0.08, 1.78, 0.2], dist: 1.65, dir: [0.15, 0.08, 0.98], cutOff: 0 }
-    default: return { target: [0, 1.65, 0], dist: 6.0, dir: [0.12, 0.08, 1], cutOff: 0 }
+    case 'heart': cfg = { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }; break
+    case 'blood': cfg = { target: [0.05, 1.85, 0.15], dist: 2.3, dir: [0.12, 0.08, 1], cutOff: 0 }; break
+    case 'nerves': cfg = { target: [0, 2.15, 0], dist: 2.0, dir: [0.2, 0.12, 0.95], cutOff: 0 }; break
+    case 'hormones': cfg = { target: [0, 2.1, 0.05], dist: 2.1, dir: [0.1, 0.1, 0.98], cutOff: 0 }; break
+    case 'lungs': cfg = { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }; break
+    case 'eye': cfg = { target: [0.14, 2.8, 0.34], dist: 0.72, dir: [0.38, 0.08, 0.92], cutOff: 0, cut: [0.15, 2.8, 0.31] }; break
+    case 'ears': cfg = { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }; break
+    case 'mouth': cfg = { target: [0, 2.72, 0.38], dist: 0.72, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.7, 0.4] }; break
+    case 'brain': cfg = { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }; break
+    case 'tummy': cfg = { target: [0, 1.55, 0.05], dist: 1.7, dir: [0, 0.1, 1], cutOff: 0 }; break
+    case 'arm': cfg = { target: [side * 0.7, 1.58, 0.05], dist: 2.0, dir: [side * 0.88, 0.08, 0.47], cutOff: 0 }; break
+    case 'muscles': cfg = { target: [0, 1.75, 0.12], dist: 2.0, dir: [0.12, 0.08, 0.98], cutOff: 0 }; break
+    case 'bones': cfg = { target: [0, 1.85, 0], dist: 2.4, dir: [0.15, 0.1, 1], cutOff: 0 }; break
+    case 'kidneys': cfg = { target: [0, 1.45, -0.05], dist: 1.85, dir: [0, 0.12, 0.98], cutOff: 0 }; break
+    case 'skin': cfg = { target: [0.08, 1.78, 0.2], dist: 1.65, dir: [0.15, 0.08, 0.98], cutOff: 0 }; break
+    default: cfg = { target: [0, 1.65, 0], dist: 6.0, dir: [0.12, 0.08, 1], cutOff: 0 }
   }
+  if (!HEAD_PARTS.includes(part)) return cfg
+  let target: [number, number, number] = [...cfg.target]
+  if (part === 'eye' && sub === 'lens') target = [0.15, 2.81, 0.3]
+  if (part === 'eye' && sub === 'retina') target = [0.14, 2.79, 0.26]
+  if (part === 'ears' && (sub === 'cochlea' || sub === 'balance')) target = [0, 2.83, -0.02]
+  if (part === 'mouth' && (sub === 'chew' || sub === 'saliva')) target = [0, 2.7, 0.36]
+  const scale = headFocusDistScale(part, sub)
+  return { ...cfg, target, dist: cfg.dist * scale }
 }
