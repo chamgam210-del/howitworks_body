@@ -136,8 +136,8 @@ function Lungs() {
 
   useFrame((_, dt) => {
     const b = life.breath
-    l.current.scale.set(0.17 * (1 + 0.24 * b), 0.31 * (1 + 0.16 * b), 0.15 * (1 + 0.32 * b))
-    r.current.scale.set(0.17 * (1 + 0.24 * b), 0.31 * (1 + 0.16 * b), 0.15 * (1 + 0.32 * b))
+    l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
+    r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
     sacs.current.forEach((s) => s && s.scale.setScalar(1 + 0.55 * b))
     sacMat.emissiveIntensity = 0.2 + 0.35 * b
     off.current += life.flow * dt * 0.28
@@ -229,7 +229,7 @@ function Gut() {
   const pts = useMemo(() => {
     const p: THREE.Vector3[] = []
     for (let r = 0; r < 6; r++) {
-      const y = 1.6 - r * 0.062
+      const y = 1.58 - r * 0.055
       const dir = r % 2 ? -1 : 1
       for (let i = 0; i <= 6; i++) p.push(V(dir * (-0.2 + (i / 6) * 0.4), y + Math.sin(i * 1.3 + r) * 0.01, 0.07 + Math.sin(i + r) * 0.02))
     }
@@ -266,7 +266,7 @@ function Gut() {
   const tap = insideTap('gut', 'tummy')
   return (
     <group>
-      <mesh ref={stomach} position={[0.1, 1.72, 0.07]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh ref={stomach} position={[0.12, 1.64, 0.08]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
       <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
