@@ -2518,6 +2518,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({ handoff: '🥁 **lub dub** timing shares with this drum wiggle.' })
         },
       },
+      {
+        key: 'ripple-lub-cochlea',
+        label: '↗ Ripple lub: Ears → Cochlea',
+        onClick: () => {
+          st().setSub('cochlea')
+          useStore.setState({ handoff: '🥁 **ripple lub** from membrane into spiral.' })
+        },
+      },
     )
   }
   if (part === 'lungs' && sub === 'sacs') {

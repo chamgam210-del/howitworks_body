@@ -330,7 +330,10 @@ export function Eye({ x }: { x: number }) {
     const blinkBoost = reflexPrev ? 1.25 + (reflexJump ? 0.35 * life.excite : 0) : 1
     const blinkAmt = life.blink * blinkBoost
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * blinkAmt
-    if (lash.current) lash.current.position.y = 0.012 - blinkAmt * 0.028
+    if (lash.current) {
+      lash.current.position.y = 0.012 - blinkAmt * 0.028
+      lash.current.rotation.x = -blinkAmt * 0.18
+    }
     const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
     const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
     const hormStress = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')

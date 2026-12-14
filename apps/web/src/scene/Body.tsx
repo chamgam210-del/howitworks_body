@@ -236,6 +236,10 @@ export function Body() {
               <capsuleGeometry args={[0.014, 0.08, 4, 8]} />
               <primitive object={m.brow} attach="material" />
             </mesh>
+            <mesh position={[s * 0.11, 0.14, 0.34]} scale={[0.55, 0.35, 0.28]} raycast={skinRaycast}>
+              <sphereGeometry args={[0.022, 8, 6]} />
+              <primitive object={m.skin} attach="material" />
+            </mesh>
           </group>
         ))}
         <mesh position={[0, -0.022, 0.408]} scale={[0.86, 0.74, 0.7]} raycast={skinRaycast}>
