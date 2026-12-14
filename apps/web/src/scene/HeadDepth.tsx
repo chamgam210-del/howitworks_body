@@ -126,7 +126,14 @@ function HeadPortals() {
   const refs = useRef<THREE.Mesh[]>([])
   const headFocus = useStore((s) => {
     if (s.part === 'brain' && s.sub === 'sensory') return true
-    return s.part === 'eye' || s.part === 'ears' || s.part === 'mouth' || (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) || (s.part === 'bones' && s.sub === 'skull')
+    return (
+      s.part === 'eye' ||
+      s.part === 'ears' ||
+      s.part === 'mouth' ||
+      s.part === 'hormones' ||
+      (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) ||
+      (s.part === 'bones' && s.sub === 'skull')
+    )
   })
 
   useFrame(() => {
@@ -157,6 +164,11 @@ function HeadPortals() {
     { pos: [0, 3.02, 0.08], scale: 0.055, part: 'bones', sub: 'skull' },
     { pos: [-0.33, 2.84, -0.05], scale: 0.042, part: 'ears', sub: 'cochlea', side: -1 },
     { pos: [0.1, 2.84, 0.36], scale: 0.035, part: 'eye', sub: 'tears' },
+    { pos: [-0.3, 2.87, -0.05], scale: 0.04, part: 'ears', sub: 'vestibule', side: -1 },
+    { pos: [-0.42, 2.74, 0.18], scale: 0.038, part: 'mouth', sub: 'glands' },
+    { pos: [0, 2.93, -0.04], scale: 0.045, part: 'ears', sub: 'brain' },
+    { pos: [0.04, 2.91, 0.06], scale: 0.04, part: 'hormones', sub: 'pituitary' },
+    { pos: [-0.28, 2.88, -0.06], scale: 0.038, part: 'ears', sub: 'balance', side: -1 },
   ]
 
   return (
@@ -356,6 +368,155 @@ function SinusPockets() {
   )
 }
 
+function VestibuleBalanceStemLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vest = part === 'ears' && sub === 'vestibule'
+  const bal = part === 'ears' && sub === 'balance'
+  const brainBal = part === 'brain' && sub === 'balance'
+  const earBrain = part === 'ears' && sub === 'brain'
+  if (!vest && !bal && !brainBal && !earBrain) return null
+  const sway = [V(-0.3, 2.86, -0.07), V(-0.2, 2.9, -0.06), V(-0.08, 2.94, -0.05), V(0, 2.95, -0.06)]
+  const wobble = life.excite > 0.3 ? 0.55 + life.excite * 0.25 : 0.32
+  return (
+    <>
+      <Pulses poly={sway} count={vest || bal ? 6 : 4} speed={wobble} size={0.012} color="#ffe066" sys="ears" phase={0.12} />
+      <Pulses poly={sway} count={earBrain || brainBal ? 5 : 3} speed={wobble * 0.85} size={0.011} color="#fff36b" sys="nerves" phase={0.38} />
+    </>
+  )
+}
+
+function GlandSalivaDripLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const gland = part === 'mouth' && sub === 'glands'
+  const saliva = part === 'mouth' && sub === 'saliva'
+  const chew = part === 'mouth' && sub === 'chew'
+  if (!gland && !saliva && !chew) return null
+  const drip = [V(-0.42, 2.74, 0.2), V(-0.2, 2.68, 0.32), V(-0.04, 2.64, 0.4)]
+  return <Pulses poly={drip} count={gland || saliva ? 5 : 4} speed={0.28} size={0.011} color="#ffa8c2" sys="mouth" phase={0.15} />
+}
+
+function PituitaryHeadStemLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pit = part === 'hormones' && sub === 'pituitary'
+  const sensory = part === 'brain' && sub === 'sensory'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!pit && !sensory && !mem) return null
+  const stem = [V(0.02, 2.9, 0.06), V(0.03, 2.92, 0.04), V(0.05, 2.94, 0.02), V(0.06, 2.98, 0.02)]
+  return (
+    <>
+      <Pulses poly={stem} count={pit ? 5 : 4} speed={0.24} size={0.012} color="#da77f2" sys="hormones" />
+      <Pulses poly={stem} count={3} speed={0.2} size={0.01} color="#fff3bf" sys="brain" phase={0.4} />
+    </>
+  )
+}
+
+function VestibuleOtolithNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffe066', { emissiveIntensity: 0.45 }), [])
+  const vestTap = insideTap('ears', 'ears', undefined, 'vestibule')
+  const balTap = insideTap('ears', 'ears', undefined, 'balance')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'vestibule' || sub === 'balance' || sub === 'brain')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const tilt = on ? 0.12 * Math.sin(life.t * 2.2) : 0
+    root.current.rotation.z = tilt
+    mat.emissiveIntensity = on ? 0.5 + 0.15 * Math.sin(life.t * 3) : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).flatMap((side) =>
+        [0, 1, 2].map((i) => (
+          <mesh
+            key={`${side}-${i}`}
+            position={[side * (0.3 + i * 0.012), 2.87 - i * 0.008, -0.07 + i * 0.006]}
+            scale={0.011 - i * 0.001}
+            material={mat}
+            onClick={i === 0 ? vestTap : balTap}
+            onPointerOver={hover}
+            onPointerOut={unhover}
+          >
+            <sphereGeometry args={[1, 8, 6]} />
+          </mesh>
+        )),
+      )}
+      <VestibuleBalanceStemLink />
+    </group>
+  )
+}
+
+function SalivaryGlandBeads() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('mouth', '#ffa8c2', { emissiveIntensity: 0.4 }), [])
+  const glandTap = insideTap('mouth', 'mouth', undefined, 'glands')
+  const salivaTap = insideTap('mouth', 'mouth', undefined, 'saliva')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'glands' || sub === 'saliva' || sub === 'chew')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 + 0.12 * Math.sin(life.t * 2.8) : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  const sites: [number, number, number][] = [
+    [-0.42, 2.74, 0.18],
+    [0.42, 2.74, 0.18],
+    [0, 2.62, 0.4],
+  ]
+
+  return (
+    <group ref={root}>
+      {sites.map((pos, i) => (
+        <mesh key={i} position={pos} scale={0.013} material={mat} onClick={i < 2 ? glandTap : salivaTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <GlandSalivaDripLink />
+    </group>
+  )
+}
+
+function CranialStemHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#fff36b', { emissiveIntensity: 0.5 }), [])
+  const pitMat = useMemo(() => sysMat('hormones', '#da77f2', { emissiveIntensity: 0.45 }), [])
+  const earBrainTap = insideTap('nerves', 'ears', undefined, 'brain')
+  const pitTap = insideTap('hormones', 'hormones', undefined, 'pituitary')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on =
+    (part === 'ears' && sub === 'brain') ||
+    (part === 'hormones' && sub === 'pituitary') ||
+    (part === 'brain' && sub === 'sensory')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.42
+    mat.emissiveIntensity = on ? 0.62 + 0.18 * Math.sin(life.t * 3) : 0.22
+    pitMat.emissiveIntensity = on ? 0.55 : 0.18
+  })
+
+  return (
+    <group ref={root} position={[0, 2.93, -0.05]}>
+      <mesh scale={0.028} material={mat} onClick={earBrainTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[0.04, -0.03, 0.04]} scale={0.022} material={pitMat} onClick={pitTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <PituitaryHeadStemLink />
+    </group>
+  )
+}
+
 function TearBeads() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('eyeOut', '#74c0fc', { opacity: 0.85, emissiveIntensity: 0.4 }), [])
@@ -391,6 +552,9 @@ export function HeadDepth() {
       <MiddleEarBones />
       <CochleaSpiralNest />
       <TearBeads />
+      <VestibuleOtolithNest />
+      <SalivaryGlandBeads />
+      <CranialStemHub />
       <OpticChiasmHub />
     </group>
   )
