@@ -7,13 +7,24 @@ import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function BolusToStomach() {
-  const on = useStore((s) => (s.part === 'mouth' && s.sub === 'chew') || (s.part === 'tummy' && s.sub === 'stomach'))
+  const chew = useStore((s) => s.part === 'mouth' && s.sub === 'chew')
+  const stomach = useStore((s) => s.part === 'tummy' && s.sub === 'stomach')
+  const on = chew || stomach
   const path = useMemo(
     () => [V(0.06, 2.64, 0.4), V(0.1, 2.25, 0.32), V(0.12, 1.9, 0.22), V(0.12, 1.64, 0.12)],
     [],
   )
   if (!on) return null
-  return <Pulses poly={path} count={3} speed={0.1 + life.chew * 0.08} size={0.018} color="#ffa94d" sys="gut" />
+  return (
+    <Pulses
+      poly={path}
+      count={stomach ? 6 : 3}
+      speed={stomach ? 0.2 + life.chew * 0.12 : 0.1 + life.chew * 0.08}
+      size={stomach ? 0.024 : 0.018}
+      color="#ffa94d"
+      sys="gut"
+    />
+  )
 }
 
 export function Mouth() {

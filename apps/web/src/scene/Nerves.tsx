@@ -30,11 +30,16 @@ export function Nerves() {
   const brainZaps = useStore((s) => s.part === 'brain' && s.sub === 'zaps')
   const signals = useStore((s) => s.part === 'nerves' && s.sub === 'signals')
   const neuralLink = brainZaps || signals
+  const stressJump = useStore(
+    (s) => s.excite && s.part === 'hormones' && (s.sub === 'stress' || s.sub === 'adrenal'),
+  )
 
   useFrame(() => {
     const st = useStore.getState()
-    const flash =
-      st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5)
+    const stressBurst =
+      st.excite && st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
+    const flash = stressBurst ? 0.42 + 0.3 * Math.sin(life.t * 7)
+      : st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5)
       : st.part === 'brain' && st.sub === 'zaps' ? 0.28 + 0.2 * Math.sin(life.t * 4.5) : 0.15
     mat.emissiveIntensity = flash
     const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
@@ -69,8 +74,15 @@ export function Nerves() {
         color="#fff36b"
         sys="nerves"
       />
-      {neuralLink ? (
-        <Pulses poly={[V(0.08, 2.9, -0.06), V(0.1, 2.88, -0.05), V(0.12, 2.5, -0.07)]} count={3} speed={0.85} size={0.014} color="#fff36b" sys="brain" />
+      {neuralLink || stressJump ? (
+        <Pulses
+          poly={[V(0.08, 2.9, -0.06), V(0.1, 2.88, -0.05), V(0.12, 2.5, -0.07)]}
+          count={stressJump ? 4 : 3}
+          speed={stressJump ? 0.95 : 0.85}
+          size={0.014}
+          color="#fff36b"
+          sys="brain"
+        />
       ) : null}
       <Pulses poly={[V(0.55, 2.1, 0.05), V(0.2, 2.15, 0), V(-0.55, 2.1, 0.05)]} count={3} speed={0.7} size={0.014} color="#ffd43b" sys="nerves" phase={0.2} />
       {soundStem ? (

@@ -11,6 +11,22 @@ function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: 
   return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
 }
 
+function PacemakerPulses({ path }: { path: THREE.Vector3[] }) {
+  const paceOn = useStore((s) => s.part === 'heart' && s.sub === 'pacemaker')
+  const sigPrev = useStore((s) => s.part === 'nerves' && s.sub === 'signals')
+  const link = paceOn || sigPrev
+  return (
+    <Pulses
+      poly={path}
+      count={link ? 8 : paceOn ? 6 : 4}
+      speed={link ? 0.7 : 0.55}
+      size={link ? 0.022 : 0.02}
+      color="#ffe066"
+      sys="nerves"
+    />
+  )
+}
+
 function PulmonaryLoopHint() {
   const on = useStore((s) => s.part === 'heart' && s.sub === 'circulation')
   if (!on) return null
@@ -103,8 +119,9 @@ export function Heart() {
         vr.scale.y = 0.018
       }
     }
-    const paceOn = useStore.getState().part === 'heart' && useStore.getState().sub === 'pacemaker'
-    saMat.userData.mult = paceOn ? 1 : 0.1
+    const paceOn = st.part === 'heart' && st.sub === 'pacemaker'
+    const sigPrev = st.part === 'nerves' && st.sub === 'signals'
+    saMat.userData.mult = paceOn || sigPrev ? 1 : 0.1
     if (saNode.current) {
       const rush = 1 + life.excite * 1.2 + life.vent * 0.35
       const flash = Math.exp(-((p - 0.05) ** 2) * (72 * rush)) * rush
@@ -154,7 +171,7 @@ export function Heart() {
       <mesh ref={saNode} position={[-0.11, 0.1, 0.02]} material={saMat} onClick={pacemakerTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
-      <Pulses poly={pacePath} count={6} speed={0.55} size={0.02} color="#ffe066" sys="nerves" phase={0} />
+      <PacemakerPulses path={pacePath} />
       <PulmonaryLoopHint />
       <Pulses poly={[V(-0.11, 0.1, 0.0), V(-0.09, 0.0, 0.03), V(-0.05, -0.07, 0.05), V(-0.04, 0.1, 0.06), V(-0.1, 0.24, 0.03)]} count={5} speed={0.35} size={0.016} color="#4d8dff" sys="heart" />
       <Pulses poly={[V(0.11, 0.12, -0.06), V(0.1, 0.02, -0.03), V(0.07, -0.08, 0.0), V(0.06, 0.12, -0.02), V(0.09, 0.26, -0.05)]} count={5} speed={0.35} size={0.016} color="#ff2e2e" sys="heart" phase={0.1} />
