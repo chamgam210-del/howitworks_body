@@ -8,7 +8,7 @@ import { Arm } from './Arm'
 import { hover, unhover, outsideTap } from './common'
 
 const SKIN = '#f4d0b8'
-const SHIRT = '#4d95f7'
+const SHIRT = '#5098f5'
 const SHORTS = '#3d6bc4'
 const SHOES = '#ea5f75'
 const HAIR = '#3a2616'

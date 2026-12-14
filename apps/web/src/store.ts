@@ -116,9 +116,11 @@ export const useStore = create<State>((set, get) => ({
       tummy: {
         gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.',
         stomach: '🥣 Press Jump! for a silly burp bubble rising toward your mouth.',
+        pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
       },
       brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
       hormones: {
+        messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
         stress: '🔥 Jump! for sprint hormones — with Stress open, tap Rest and watch green motes feed back to calm you.',
       },
       arm: { bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.' },
@@ -131,6 +133,7 @@ export const useStore = create<State>((set, get) => ({
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
         platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
+        cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
       },
       skin: { defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.' },
     }

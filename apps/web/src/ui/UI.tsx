@@ -2,6 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
+
+const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string }[] = [
+  { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
+  { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
+]
 import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -28,6 +33,25 @@ function BodyPartExplorer({ visited, next, onPick }: { visited: Part[]; next: Pa
           </button>
         ))}
       </div>
+      <details className="paired-lessons">
+        <summary>Paired tours</summary>
+        <div className="chips paired">
+          {PAIRED_TOURS.map((pair) => (
+            <button
+              key={pair.label}
+              type="button"
+              className="chip"
+              onClick={() => {
+                onPick(pair.part)
+                useStore.getState().setSub(pair.sub)
+                useStore.setState({ inside: true, peelTarget: 1, peeked: true, handoff: pair.handoff })
+              }}
+            >
+              {pair.label}
+            </button>
+          ))}
+        </div>
+      </details>
       <details className="all-parts">
         <summary>All body parts ({TOUR.length})</summary>
         <div className="chips picker">
@@ -348,6 +372,36 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       onClick: () => useStore.setState({ excite: true, handoff: '🩹 Green cells chase the red germ — tap Rest when done.' }),
     })
   }
+  if (part === 'blood' && sub === 'cells') {
+    links.push({
+      key: 'hormone-fleet',
+      label: '↗ Hormones → Chemical signals',
+      onClick: () => {
+        st().focusPart('hormones')
+        st().setSub('messengers')
+      },
+    })
+  }
+  if (part === 'tummy' && sub === 'pancreas') {
+    links.push({
+      key: 'hormones-next',
+      label: '↗ Try Hormones next',
+      onClick: () => {
+        st().focusPart('hormones')
+        st().setSub('messengers')
+      },
+    })
+  }
+  if (part === 'hormones' && sub === 'messengers') {
+    links.push({
+      key: 'pancreas-src',
+      label: '↗ Follow bridge to Tummy → Pancreas',
+      onClick: () => {
+        st().focusPart('tummy')
+        st().setSub('pancreas')
+      },
+    })
+  }
   if (part === 'skin' && sub === 'defense') {
     links.push({
       key: 'blood-lymph',
@@ -385,6 +439,9 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'blood' && sub === 'platelets' && !excite) return 'Press Jump! to watch green defenders chase the red germ on the loop. 🩹'
   if (part === 'blood' && sub === 'capillaries') return 'Faint green motes preview lymph drainage — use the Lymph cross-link below. 💧'
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'Press Jump! for a silly burp bubble rising toward your mouth. 🥣'
+  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
+  if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'
+  if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
   return null
 }
 
@@ -529,6 +586,9 @@ export function UI() {
             )}
           </div>
           <p>{text}</p>
+          {part === 'tummy' && sub === 'pancreas' && excite ? (
+            <p className="hud-glucose" aria-live="polite">🍬 Blood sugar ↑ (cartoon)</p>
+          ) : null}
           <SubCrossLinks part={part} sub={sub} />
           {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
           {!focused && (
