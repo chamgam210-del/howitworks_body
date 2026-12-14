@@ -23,6 +23,7 @@ npm run build      # static site in apps/web/dist, host anywhere (relative base)
   - Arm: bones, muscles (striped biceps squeeze and triceps relax with live labels), blood, nerves with zaps.
   - Tummy: stomach and a segmented gut that squeezes in waves.
 - **Jump!** makes the kid run on the spot so breathing and heart rate speed up.
+- On phones, when you zoom into a body part the info card tucks into a small strip — tap **Tap for more** to read or pick sub-parts.
 - **Sounds** (off by default) plays lub-dub and breath whooshes using WebAudio.
 - **Read aloud** uses the browser Web Speech API (free, no key).
 
@@ -33,6 +34,8 @@ node scripts/shoot.mjs <outDir> [url] [mobile]   # full screenshot tour via syst
 node scripts/living.mjs <outDir>                 # exhale/inhale, blink, heart relaxed/squeezed frames
 node scripts/walkthrough.mjs <outDir> [mobile]   # recorded real-click walkthrough video
 node scripts/taptest.mjs                         # touch tap vs drag check
+node scripts/journey.mjs <outDir> [mobile]       # short welcome→inside→heart→ending capture
+node scripts/qa.mjs <outDir> [mobile]            # automated corner-test tour (logs PROBLEMS)
 node scripts/perf.mjs                            # draw calls / triangles
 ```
 
