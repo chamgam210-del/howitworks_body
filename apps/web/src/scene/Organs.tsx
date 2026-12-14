@@ -215,7 +215,12 @@ function Lungs() {
       mouthBreath
     airMat.userData.mult = airFull ? 1 : airPrev ? (mouthBreath ? 0.55 : 0.62) : 0.28
     airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? (mouthBreath ? 0.3 : 0.34) : 0.15
-    const capVis = exchange ? 1 : pulmLink ? 0.55 : preview ? 0.38 : 0.18
+    const circSacs = st.part === 'heart' && st.sub === 'circulation'
+    const capVis = exchange ? 1 : sacs && circSacs ? 0.65 : pulmLink ? 0.55 : circSacs ? 0.42 : preview ? 0.38 : 0.18
+    if (circSacs && !exchange) {
+      o2Mat.userData.mult = Math.max(o2Mat.userData.mult as number, 0.32)
+      co2Mat.userData.mult = Math.max(co2Mat.userData.mult as number, 0.28)
+    }
     capMat.userData.mult = capVis
     o2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.42 : preview ? 0.3 : 0
     co2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.38 : preview ? 0.28 : 0
@@ -481,6 +486,42 @@ function BalanceEarBrainLink() {
   const path = [V(0.08, 2.86, -0.24), V(-0.12, 2.87, -0.16), V(-0.3, 2.86, -0.08)]
   return (
     <Pulses poly={path} count={brain ? 4 : 3} speed={0.2 + life.excite * 0.15} size={0.013} color="#b197fc" sys="brain" />
+  )
+}
+
+function TouchMyelinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const touch = part === 'skin' && sub === 'touch'
+  const myelin = part === 'nerves' && (sub === 'myelin' || sub === 'spinal')
+  if (!touch && !myelin) return null
+  const path = [V(-0.08, 1.88, 0.3), V(-0.04, 2.05, 0.18), V(0, 2.35, -0.06)]
+  return (
+    <Pulses poly={path} count={touch ? 4 : 2} speed={touch ? 0.2 : 0.11} size={0.012} color="#f1f3f5" sys="nerves" />
+  )
+}
+
+function CirculationSacsLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const circ = part === 'heart' && sub === 'circulation'
+  const sacs = part === 'lungs' && sub === 'sacs'
+  if (!circ && !sacs) return null
+  const path = [V(0.1, 1.98, 0.12), V(0.05, 1.92, 0.08), V(0.22, 1.78, 0.06), V(0.28, 1.76, 0.06)]
+  return (
+    <Pulses poly={path} count={circ ? 4 : 3} speed={0.16 + life.breath * 0.12} size={0.013} color="#74ffda" sys="lungs" />
+  )
+}
+
+function BladderOutLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  const out = part === 'kidneys' && sub === 'out'
+  if (!bladder && !out) return null
+  const path = [V(0, 1.22, 0.06), V(0, 1.16, 0.1), V(0, 1.12, 0.12)]
+  return (
+    <Pulses poly={path} count={out ? 4 : 3} speed={out ? 0.18 : 0.1} size={0.012} color="#e8b4f8" sys="kidneys" />
   )
 }
 
@@ -792,6 +833,9 @@ export function Organs() {
       <ArteryHeartLink />
       <BileLiverLink />
       <BalanceEarBrainLink />
+      <TouchMyelinLink />
+      <CirculationSacsLink />
+      <BladderOutLink />
       <MouthAirwayLink />
       <SalivaStomachLink />
       <AlveolarPulmonaryLink />

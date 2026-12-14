@@ -26,6 +26,8 @@ export function Skin() {
   const defTap = insideTap('immune', 'skin', undefined, 'defense')
   const touchTap = insideTap('nerves', 'skin', undefined, 'touch')
   const defenseOn = useStore((s) => s.part === 'skin' && s.sub === 'defense')
+  const touchOn = useStore((s) => s.part === 'skin' && s.sub === 'touch')
+  const myelinPrev = useStore((s) => s.part === 'nerves' && (s.sub === 'myelin' || s.sub === 'spinal'))
   const plateLink = useStore((s) => s.part === 'blood' && s.sub === 'platelets')
   const patrolJump = useStore((s) => s.excite && ((s.part === 'skin' && s.sub === 'defense') || (s.part === 'blood' && s.sub === 'platelets')))
 
@@ -69,6 +71,9 @@ export function Skin() {
     const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35)
     melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
     melaninMat.userData.mult = sun ? 1 : 0.85
+    const touchHot = (st.part === 'skin' && st.sub === 'touch') || (st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal'))
+    immuneMat.userData.mult = touchHot ? 1 : 0.9
+    if (touchHot) immuneMat.emissiveIntensity = Math.max(immuneMat.emissiveIntensity, 0.42 + 0.15 * Math.sin(life.t * 3))
     melaninDots.current.forEach((m, i) => {
       if (!m) return
       const sc = sun ? 0.035 + 0.018 * Math.sin(life.t * 2.5 + i) : 0.035
@@ -125,6 +130,16 @@ export function Skin() {
         color="#b8ff9e"
         sys="immune"
       />
+      {touchOn || myelinPrev ? (
+        <Pulses
+          poly={[V(-0.08, 1.88, 0.28), V(0, 2.0, 0.15), V(0, 2.35, -0.08)]}
+          count={touchOn ? 3 : 2}
+          speed={touchOn ? 0.22 : 0.12}
+          size={0.012}
+          color="#fff3bf"
+          sys="nerves"
+        />
+      ) : null}
       {plateLink || defenseOn ? (
         <Pulses
           poly={[V(0.12, 1.92, 0.26), V(0.14, 1.88, 0.2), V(0.12, 1.82, 0.14)]}

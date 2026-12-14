@@ -44,8 +44,12 @@ export function Nerves() {
       : st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5)
       : st.part === 'brain' && st.sub === 'zaps' ? 0.28 + 0.2 * Math.sin(life.t * 4.5) : 0.15
     mat.emissiveIntensity = flash
+    const touchLink = st.part === 'skin' && st.sub === 'touch'
     const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
-    myelinMat.userData.mult = myelinOn ? 1 : 0.12
+    myelinMat.userData.mult = myelinOn || touchLink ? 1 : 0.12
+    myelinMat.emissiveIntensity = touchLink
+      ? 0.2 + 0.15 * Math.sin(life.t * 3)
+      : myelinOn ? 0.16 + 0.08 * Math.sin(life.t * 2) : 0.12
     if (cord.current) cord.current.scale.x = 1 + 0.08 * Math.sin(life.t * 2.2)
     const reflexFlash =
       (st.part === 'nerves' && st.sub === 'reflex') ||
