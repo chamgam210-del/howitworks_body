@@ -11,6 +11,10 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
   { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue loop + airway bubbles — try Lungs → Airways next.' },
   { label: '🥣 Stomach + gut wave', part: 'tummy', sub: 'stomach', handoff: '🌀 Peristalsis preview on the coil — open Intestines chip next.' },
+  { label: '❤️ Cardiac sync', part: 'heart', sub: 'ventricles', handoff: '💪 Pink bridge = same wall as Muscles → Cardiac.' },
+  { label: '💪 Motor practice', part: 'arm', sub: 'muscles', handoff: '✨ Bend or Jump! — sparkle trail to Brain → Memory.', armSide: 1 },
+  { label: '🦴 Lever demo', part: 'muscles', sub: 'skeletal', handoff: '🦴 Open Arm → Bones on the outside arm — flex the hinge.', armSide: 1 },
+  { label: '🫁 Atria + lung return', part: 'heart', sub: 'atria', handoff: '🫁 Pink motes bridge Blood → Lung loop when either chip is open.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -521,12 +525,53 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'blood' && sub === 'pulmonary') {
+    links.push(
+      {
+        key: 'heart-loops',
+        label: '↗ Preview: Heart → Two loops',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('circulation')
+        },
+      },
+      {
+        key: 'atria-return',
+        label: '↗ Return side: Heart → Atria',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('atria')
+        },
+      },
+    )
+  }
+  if (part === 'heart' && sub === 'atria') {
     links.push({
-      key: 'heart-loops',
-      label: '↗ Preview: Heart → Two loops',
+      key: 'pulmonary-return',
+      label: '↗ Lung loop: Blood → Lung loop',
       onClick: () => {
-        st().focusPart('heart')
-        st().setSub('circulation')
+        st().focusPart('blood')
+        st().setSub('pulmonary')
+      },
+    })
+  }
+  if (part === 'muscles' && sub === 'skeletal') {
+    links.push({
+      key: 'arm-lever',
+      label: '↗ Demo lever: Arm → Bones',
+      onClick: () => {
+        st().focusPart('arm', 1)
+        st().setSub('bones')
+        useStore.setState({ handoff: '🦴 Bend the elbow — muscles glow with the gold hinge.' })
+      },
+    })
+  }
+  if (part === 'arm' && sub === 'bones') {
+    links.push({
+      key: 'skeletal-chip',
+      label: '↗ Same tissue: Muscles → Skeletal',
+      onClick: () => {
+        st().focusPart('muscles')
+        st().setSub('skeletal')
       },
     })
   }
@@ -583,6 +628,47 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       onClick: () => st().setSub('stomach'),
     })
   }
+  if (part === 'heart' && sub === 'ventricles') {
+    links.push({
+      key: 'cardiac-muscle',
+      label: '↗ Same tissue: Muscles → Cardiac',
+      onClick: () => {
+        st().focusPart('muscles')
+        st().setSub('cardiac')
+      },
+    })
+  }
+  if (part === 'muscles' && sub === 'cardiac') {
+    links.push({
+      key: 'ventricles-heart',
+      label: '↗ Pump side: Heart → Ventricles',
+      onClick: () => {
+        st().focusPart('heart')
+        st().setSub('ventricles')
+      },
+    })
+  }
+  if (part === 'arm' && sub === 'muscles') {
+    links.push({
+      key: 'memory-trail',
+      label: '↗ Spark trail: Brain → Memory',
+      onClick: () => {
+        st().focusPart('brain')
+        st().setSub('memory')
+      },
+    })
+  }
+  if (part === 'brain' && sub === 'memory') {
+    links.push({
+      key: 'arm-practice',
+      label: '↗ Practice: Arm → Muscles',
+      onClick: () => {
+        st().focusPart('arm', 1)
+        st().setSub('muscles')
+        useStore.setState({ handoff: '💪 Bend or Jump! — gold motes climb to memory sparkles.' })
+      },
+    })
+  }
   if (part === 'ears' && (sub === 'cochlea' || sub === 'brain')) {
     links.push(
       {
@@ -637,16 +723,23 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! for the cortisol surge — pink motes race through the blood loops. 🔥'
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Open Stress & Jump! or press Jump! here to see adrenal bursts in the vessels. 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
-  if (part === 'arm' && (sub === 'nerves' || sub === 'muscles') && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
+  if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
   if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
   if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
   if (part === 'lungs' && sub === 'airways') return 'Cyan breeze bubbles — brighter preview on Heart → Two loops. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
-  if (part === 'blood' && sub === 'pulmonary') return 'Same loop previewed on Heart → Two loops — cells race blue to lungs. 🫁'
+  if (part === 'blood' && sub === 'pulmonary') return 'Atria glow + pink return motes — cross-link Heart → Atria. 🫁'
+  if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'
+  if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
+  if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'Tap Sounds — drums and waves sync with heartbeat ripples. 🔔'
   if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; pupil pins on Pupil & iris. 🔦'
+  if (part === 'heart' && sub === 'ventricles') return 'Cardiac muscle wall — use the Muscles → Cardiac cross-link. ❤️'
+  if (part === 'muscles' && sub === 'cardiac') return 'Pink pulses bridge to Heart → Ventricles in sync with the beat. 💓'
+  if (part === 'arm' && sub === 'muscles' && !excite) return 'Flex or Jump! — sparkle trail runs toward Brain → Memory. ✨'
+  if (part === 'brain' && sub === 'memory') return 'Motor practice on Arm → Muscles sends gold motes here. 💪'
   return null
 }
 

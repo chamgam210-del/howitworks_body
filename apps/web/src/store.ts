@@ -126,7 +126,10 @@ export const useStore = create<State>((set, get) => ({
         gut: '🌀 Peristalsis wave is strongest here — you saw a preview on Stomach too.',
         pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
       },
-      brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
+      brain: {
+        balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.',
+        memory: '🧠 Sparkles = skill memory — flex Arm → Muscles or Jump! to send gold motes up.',
+      },
       hormones: {
         messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
         adrenal: '🔥 Adrenals sit on the kidneys — Jump! on Stress sends purple/pink motes through the blood.',
@@ -137,21 +140,23 @@ export const useStore = create<State>((set, get) => ({
         reflex: '🦵 Shortcut arc on the arm — open Arm → Nerves and Jump! to see it sprint.',
       },
       arm: {
-        bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.',
+        bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
         nerves: '⚡ Jump! speeds the same reflex arc you see on Nerves → Reflex.',
-        muscles: '💪 Flex + Jump! — watch muscles bunch as the reflex arc streaks faster.',
+        muscles: '💪 Flex or Jump! — biceps bunch and gold motes streak toward Brain → Memory.',
       },
       heart: {
         pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.',
         valves: '🚪 Turn Sounds on — valve flaps pulse with lub-dub even outside the Valves chip.',
         circulation: '🔁 Blue blood loop + cyan airway bubbles preview — open Lungs → Airways for the full wind path.',
+        ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
+        atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
       },
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
         platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
         cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
-        pulmonary: '🫁 Previewed on Heart → Two loops — same blue/red cells racing lung vs body routes.',
+        pulmonary: '🫁 Lung loop return tops up the atria — pink motes + atria glow when this chip is open.',
       },
       ears: {
         drum: '🥁 Turn Sounds on — drums and cyan waves pulse with heartbeat ripples in the mix.',
@@ -164,7 +169,11 @@ export const useStore = create<State>((set, get) => ({
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
       },
-      muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
+      muscles: {
+        smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.',
+        cardiac: '❤️ Same tissue as Heart → Ventricles — watch pink pulses bridge when either chip is open.',
+        skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
+      },
       mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
       bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
       skin: {
