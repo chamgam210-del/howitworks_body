@@ -36,7 +36,7 @@
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here, and cyan **airway** bubbles preview the wind path (full detail on Lungs → Airways)."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here, and cyan **airway** bubbles preview the wind path (full detail on Lungs → Airways). Lungs → **Alveoli** previews the same pulmonary swap — capillary rings and O₂/CO₂ motes glow steady without Jump!."
       ]
     ]
   },
@@ -62,7 +62,7 @@
       [
         "cells",
         "Cells & plasma",
-        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). Bones → **Marrow** glows when this chip is open — that is where new cells are born."
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). **Jump!** races the hormone preview motes. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
       ],
       [
         "platelets",
@@ -88,12 +88,12 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs). Tap the **fork** where bronchi split — easier hit target on this chip."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs). Tap the **fork** where bronchi split — easier hit target on this chip. Mouth → **Chew** sends a faint breeze trail from the throat."
       ],
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall. Blood → **Lung loop** previews the same gas swap; press **Jump!** on either chip to race O₂ and CO₂ faster."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall. Blood → **Lung loop** previews the same gas swap; Heart → **Two loops** brightens the blue pulmonary cells at the same time — press **Jump!** on either chip to race O₂ and CO₂ faster."
       ],
       [
         "diaphragm",
@@ -119,7 +119,7 @@
       [
         "lens",
         "Lens",
-        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point."
+        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. Open this chip and press **Flashlight** — the lens flattens a bit while yellow rays brighten, showing focus changing with a bright glare."
       ],
       [
         "retina",
@@ -181,7 +181,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach, where the orange stream gets thicker and faster."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach, where the orange stream gets thicker and faster. Cyan **airway** bubbles preview toward the lungs while you chew."
       ],
       [
         "saliva",
@@ -285,7 +285,7 @@
       [
         "myelin",
         "Myelin",
-        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open."
+        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open. Skin → **Touch** glows the same dermis spots and shows sensory zips starting where your finger would press."
       ],
       [
         "signals",
@@ -321,7 +321,7 @@
       [
         "messengers",
         "Chemical signals",
-        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — follow the bridge from Tummy → Pancreas when insulin dumps after a meal. Jump! speeds the fleet."
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — follow the bridge from Tummy → Pancreas when insulin dumps after a meal. Jump! speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
       ],
       [
         "stress",
@@ -419,12 +419,12 @@
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Switch to **Urethra** — the pink tube and drain pulses light the path out while the balloon stays bright."
       ],
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Open **Bladder** to see the balloon swell and ureter drips feeding it — same plumbing story from storage to exit."
       ]
     ]
   },
@@ -450,7 +450,7 @@
       [
         "touch",
         "Touch",
-        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp."
+        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Nerves → **Myelin** (or Spinal cord) previews the white insulation rings and a signal streak from your touch spots toward the spine."
       ],
       [
         "defense",

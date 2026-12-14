@@ -61,18 +61,21 @@ export function Kidneys() {
   )
   const adhOn = useStore((s) => s.part === 'kidneys' && s.sub === 'adh')
   const sweatLink = useStore((s) => s.part === 'skin' && s.sub === 'sweat')
+  const bladderChip = useStore((s) => s.part === 'kidneys' && s.sub === 'bladder')
+  const outChip = useStore((s) => s.part === 'kidneys' && s.sub === 'out')
   const skinAdhBridge = useMemo(
     () => [V(-0.06, 1.72, 0.18), V(-0.02, 1.78, 0.28), V(0.05, 1.82, 0.34)],
     [],
   )
 
   useFrame((_, dt) => {
+    const { part, sub } = useStore.getState()
     const fill = life.bladder
     const s = 0.11 + 0.14 * fill
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
-    bladderMat.emissiveIntensity = 0.08 + 0.35 * fill
-    const sub = useStore.getState().sub
-    const part = useStore.getState().part
+    const plumbing = part === 'kidneys' && (sub === 'bladder' || sub === 'out')
+    bladderMat.emissiveIntensity = plumbing ? 0.15 + 0.45 * fill + (sub === 'out' ? 0.15 * Math.sin(life.t * 3) : 0) : 0.08 + 0.35 * fill
+    tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
     const adh = part === 'kidneys' && sub === 'adh'
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
