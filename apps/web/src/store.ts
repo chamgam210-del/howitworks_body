@@ -135,6 +135,7 @@ export const useStore = create<State>((set, get) => ({
         messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
         stress: '🔥 Jump! — cortisol pink zips in vessels + spinal nerve arc to the brain.',
+        thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
         myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.',
@@ -156,7 +157,7 @@ export const useStore = create<State>((set, get) => ({
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
-        platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
+        platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
         cells: '🔴 Red motes from Bones → Marrow climb into vessels when this chip is open.',
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
       },
@@ -167,7 +168,7 @@ export const useStore = create<State>((set, get) => ({
       lungs: {
         airways: '🌬️ Tap the wide fork where bronchi split — cyan bubbles ride the one-way breeze.',
         sacs: '🫧 O₂/CO₂ motes swap at sacs — pair Blood → Lung loop; Jump! speeds the exchange.',
-        diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.',
+        diaphragm: '⬇️ Pink bridge to Muscles → Smooth — Jump! syncs dome flare and belly squeeze.',
       },
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
@@ -175,17 +176,20 @@ export const useStore = create<State>((set, get) => ({
         nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
       },
       muscles: {
-        smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.',
+        smooth: '🌊 Belly band + Lungs → Diaphragm — Jump! boosts the pink pulse link.',
         cardiac: '❤️ Same tissue as Heart → Ventricles — watch pink pulses bridge when either chip is open.',
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
-      mouth: { chew: '🍊 Orange bolus dots race down — open Tummy → Stomach for the boosted stream.' },
+      mouth: {
+        chew: '🍊 Orange bolus dots race down — open Tummy → Stomach for the boosted stream.',
+        teeth: '🦷 Enamel + iodine trail preview — open Hormones → Thyroid for the butterfly gland.',
+      },
       bones: {
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
         marrow: '🩸 Marrow factory — red motes bridge to Blood → Cells & plasma.',
       },
       skin: {
-        defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.',
+        defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',
         sweat: '💦 Sweat dumps water out; when Kidneys → ADH reclaims, beads here move slower.',
       },
     }

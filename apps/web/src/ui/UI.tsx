@@ -21,6 +21,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🍊 Bolus path', part: 'mouth', sub: 'chew', handoff: '🍊 Follow orange dots to Tummy → Stomach (thicker stream).' },
   { label: '🫧 Gas exchange', part: 'lungs', sub: 'sacs', handoff: '🫧 Jump! races O₂/CO₂ — try Blood → Lung loop too.' },
   { label: '🔔 Lub-dub feel', part: 'heart', sub: 'valves', handoff: '🔔 Eardrums wiggle too — open Ears → Eardrum.' },
+  { label: '🛡️ Immune patrol', part: 'skin', sub: 'defense', handoff: '🩹 Pair Blood → Platelets — Jump! on either chip.' },
+  { label: '⬇️ Breathe out', part: 'lungs', sub: 'diaphragm', handoff: '⬇️ Jump! syncs dome + Muscles → Smooth belly band.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -324,24 +326,46 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   const st = useStore.getState
   const links: { key: string; label: string; onClick: () => void }[] = []
   if (part === 'lungs' && sub === 'diaphragm') {
-    links.push({
-      key: 'smooth',
-      label: '↗ Also in Muscles → Smooth',
-      onClick: () => {
-        st().focusPart('muscles')
-        st().setSub('smooth')
+    links.push(
+      {
+        key: 'smooth',
+        label: '↗ Also in Muscles → Smooth',
+        onClick: () => {
+          st().focusPart('muscles')
+          st().setSub('smooth')
+        },
       },
-    })
+      {
+        key: 'diaphragm-jump',
+        label: '↗ Press Jump! — sync belly + dome',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '⬇️ Pink pulses race between diaphragm and smooth belly band.',
+          }),
+      },
+    )
   }
   if (part === 'muscles' && sub === 'smooth') {
-    links.push({
-      key: 'diaphragm',
-      label: '↗ Pairs with Lungs → Diaphragm',
-      onClick: () => {
-        st().focusPart('lungs')
-        st().setSub('diaphragm')
+    links.push(
+      {
+        key: 'diaphragm',
+        label: '↗ Pairs with Lungs → Diaphragm',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('diaphragm')
+        },
       },
-    })
+      {
+        key: 'smooth-jump',
+        label: '↗ Press Jump! — sync with dome',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🌊 Belly squeeze links to the breathing dome — try Lungs → Diaphragm.',
+          }),
+      },
+    )
   }
   if (part === 'mouth' && (sub === 'chew' || sub === 'teeth')) {
     links.push({
@@ -423,11 +447,25 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'blood' && sub === 'platelets') {
-    links.push({
-      key: 'germ-chase',
-      label: '↗ Press Jump! — germ chase on loop',
-      onClick: () => useStore.setState({ excite: true, handoff: '🩹 Green cells chase the red germ — tap Rest when done.' }),
-    })
+    links.push(
+      {
+        key: 'germ-chase',
+        label: '↗ Press Jump! — germ chase on loop',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🩹 Green chase + Skin → Immune patrol sync — tap Rest when done.',
+          }),
+      },
+      {
+        key: 'skin-patrol',
+        label: '↗ Under skin: Skin → Immune',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('defense')
+        },
+      },
+    )
   }
   if (part === 'blood' && sub === 'cells') {
     links.push({
@@ -460,12 +498,51 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'skin' && sub === 'defense') {
+    links.push(
+      {
+        key: 'platelets-chase',
+        label: '↗ Same chase: Blood → Platelets',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('platelets')
+        },
+      },
+      {
+        key: 'defense-jump',
+        label: '↗ Press Jump! — speed patrol',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🛡️ Green cruisers sync with the platelet germ chase.',
+          }),
+      },
+      {
+        key: 'blood-lymph',
+        label: '↗ Drain story: Blood → Lymph',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('lymph')
+        },
+      },
+    )
+  }
+  if (part === 'hormones' && sub === 'thyroid') {
     links.push({
-      key: 'blood-lymph',
-      label: '↗ Follow green motes in Blood → Lymph',
+      key: 'mouth-iodine',
+      label: '↗ Iodine from: Mouth → Teeth',
       onClick: () => {
-        st().focusPart('blood')
-        st().setSub('lymph')
+        st().focusPart('mouth')
+        st().setSub('teeth')
+      },
+    })
+  }
+  if (part === 'mouth' && sub === 'teeth') {
+    links.push({
+      key: 'thyroid-gland',
+      label: '↗ Metabolism: Hormones → Thyroid',
+      onClick: () => {
+        st().focusPart('hormones')
+        st().setSub('thyroid')
       },
     })
   }
@@ -873,7 +950,12 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   }
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
-  if (part === 'blood' && sub === 'platelets' && !excite) return 'Press Jump! to watch green defenders chase the red germ on the loop. 🩹'
+  if (part === 'blood' && sub === 'platelets' && !excite) return 'Jump! — germ chase + amber motes link Skin → Immune patrol. 🩹'
+  if (part === 'skin' && sub === 'defense' && !excite) return 'Jump! speeds patrol — pairs Blood → Platelets chase. 🛡️'
+  if (part === 'lungs' && sub === 'diaphragm' && !excite) return 'Jump! syncs dome flare with Muscles → Smooth belly band. ⬇️'
+  if (part === 'muscles' && sub === 'smooth' && !excite) return 'Belly ripple links Lungs → Diaphragm — Jump! to boost both. 🌊'
+  if (part === 'hormones' && sub === 'thyroid') return 'Pink iodine trail from Mouth → Teeth feeds this butterfly gland. 🦋'
+  if (part === 'mouth' && sub === 'teeth') return 'Faint trail toward Hormones → Thyroid — iodine from food. 🦷'
   if (part === 'blood' && sub === 'capillaries') return 'Mesh + lymph motes — Filtration on Kidneys shows the glomerulus bridge. 🕸️'
   if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) return 'Glomerulus meets capillaries — cross-link Blood → Capillaries. 🔬'
   if (part === 'brain' && sub === 'zaps') return 'Tap the yellow zap arcs — cord pulses sync on Nerves → Action potentials. ⚡'
