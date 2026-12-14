@@ -78,15 +78,15 @@ function CircuitView({ c }: { c: Circuit }) {
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
   useFrame((_, dt) => {
-    const rush = 1 + life.vent * 2.8 + life.beat * 0.85 + life.excite * 1.5
-    phase.current += Math.min(dt, 0.05) * 0.19 * rush
+    const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6
+    phase.current += Math.min(dt, 0.05) * 0.21 * rush
     for (let i = 0; i < N; i++) {
       const u = (phase.current + i / N) % 1
       full.getPointAt(u, pt)
       dummy.position.copy(pt)
       const nearHeart = Math.min(Math.abs(u - 0.05), Math.abs(u - 0.98))
-      const beatPop = 1 + 0.28 * life.vent * Math.exp(-(nearHeart * nearHeart) * 120)
-      dummy.scale.setScalar((1 + 0.38 * Math.sin(u * Math.PI * 2 * 3 + i)) * beatPop)
+      const beatPop = 1 + 0.4 * life.vent * Math.exp(-(nearHeart * nearHeart) * 120)
+      dummy.scale.setScalar((1 + 0.42 * Math.sin(u * Math.PI * 2 * 3 + i)) * beatPop)
       dummy.updateMatrix()
       im.current.setMatrixAt(i, dummy.matrix)
       const s = THREE.MathUtils.smoothstep(u, 0.42, 0.58)
