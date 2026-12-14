@@ -50,6 +50,17 @@ export function Kidneys() {
   const filterTap = insideTap('kidneys', 'kidneys', undefined, 'filter')
   const bladderTap = insideTap('kidneys', 'kidneys', undefined, 'bladder')
   const peeTap = insideTap('kidneys', 'kidneys', undefined, 'out')
+  const adhTap = insideTap('kidneys', 'kidneys', undefined, 'adh')
+  const adhSignal = useMemo(
+    () => [V(0, 2.84, -0.06), V(-0.12, 2.05, -0.04), V(-0.22, 1.54, -0.1)],
+    [],
+  )
+  const reclaimPath = useMemo(
+    () => [V(-0.22, 1.46, -0.1), V(-0.14, 1.58, 0.02), V(-0.06, 1.72, 0.18), V(0.02, 1.78, 0.3)],
+    [],
+  )
+  const adhOn = useStore((s) => s.part === 'kidneys' && s.sub === 'adh')
+  const sweatLink = useStore((s) => s.part === 'skin' && s.sub === 'sweat')
 
   useFrame((_, dt) => {
     const fill = life.bladder
@@ -58,12 +69,14 @@ export function Kidneys() {
     bladderMat.emissiveIntensity = 0.08 + 0.35 * fill
     const sub = useStore.getState().sub
     const part = useStore.getState().part
-    const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+    const adh = part === 'kidneys' && sub === 'adh'
+    const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
     nephronMat.userData.mult = nephOn ? 1 : 0.08
     glomMat.userData.mult = nephOn ? 1 : 0.12
     glomMat.emissiveIntensity = nephOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : 0.15
-    const spd = teach ? 0.55 : 0.22
+    const spd = adh ? 0.35 : teach ? 0.55 : 0.22
+    kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : 0
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
       let u = (filterOff.current + i / N) % 1
@@ -101,6 +114,19 @@ export function Kidneys() {
       <mesh position={[0, 1.12, 0.12]} scale={[0.04, 0.06, 0.04]} material={tubeMat} onClick={peeTap}>
         <cylinderGeometry args={[1, 0.7, 1, 5]} />
       </mesh>
+      {adhOn || sweatLink ? (
+        <group onClick={adhTap} onPointerOver={hover} onPointerOut={unhover}>
+          {adhOn ? <Pulses poly={adhSignal} count={3} speed={0.14} size={0.012} color="#69db7c" sys="hormones" /> : null}
+          <Pulses
+            poly={reclaimPath}
+            count={adhOn ? 5 : 2}
+            speed={adhOn ? 0.22 : 0.09}
+            size={0.013}
+            color="#74c0fc"
+            sys="sweat"
+          />
+        </group>
+      ) : null}
     </group>
   )
 }
