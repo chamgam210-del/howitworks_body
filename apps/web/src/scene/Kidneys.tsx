@@ -74,10 +74,14 @@ export function Kidneys() {
     const fill = life.bladder
     const s = 0.11 + 0.14 * fill
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
-    const plumbing = part === 'kidneys' && (sub === 'bladder' || sub === 'out')
-    bladderMat.emissiveIntensity = plumbing ? 0.15 + 0.45 * fill + (sub === 'out' ? 0.15 * Math.sin(life.t * 3) : 0) : 0.08 + 0.35 * fill
-    tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
     const adh = part === 'kidneys' && sub === 'adh'
+    const plumbing = part === 'kidneys' && (sub === 'bladder' || sub === 'out')
+    const adhDim = adh && fill > 0.45
+    bladderMat.emissiveIntensity = plumbing
+      ? 0.15 + 0.45 * fill + (sub === 'out' ? 0.15 * Math.sin(life.t * 3) : 0)
+      : adhDim ? 0.06 + 0.22 * fill : 0.08 + 0.35 * fill
+    tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
+    const platePrev = part === 'blood' && sub === 'platelets'
     const pitLink = part === 'hormones' && sub === 'pituitary'
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
@@ -89,7 +93,9 @@ export function Kidneys() {
     const capJump = excite && (capLink || filtOn || nephOn)
     glomMat.emissiveIntensity = capJump
       ? 0.45 + 0.25 * life.excite + 0.12 * Math.sin(life.t * 4)
-      : nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
+      : platePrev && (filtOn || nephOn)
+        ? 0.38 + 0.2 * Math.sin(life.t * 3.5)
+        : nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
     glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
     const veinPrev = part === 'blood' && sub === 'veins'

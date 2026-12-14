@@ -119,8 +119,11 @@ function Driver() {
     if (puff) {
       const onBody = st.part === 'body' && world.peel < 0.2
       if (twoLoopHUD) puff.textContent = '🔁 two loops'
-      else if (nephAdhHUD && st.sub === 'nephron') puff.textContent = '💧 tubule reclaim'
-      else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '💧 conserve'
+      else if (st.part === 'kidneys' && (st.sub === 'bladder' || st.sub === 'out'))
+        puff.textContent = `🫧 ${Math.round(32 + 63 * life.bladder)}%`
+      else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') {
+        puff.textContent = life.bladder > 0.55 ? '💧 conserve · hold' : '💧 conserve'
+      }       else if (nephAdhHUD && st.sub === 'nephron') puff.textContent = '💧 tubule reclaim'
       else if (adhHUD && st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💧 budget'
       else puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
     }

@@ -31,12 +31,12 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Ventricles** shares lub-dub valve flashes timed to the same spark reaching the thick walls. Nerves → **Action potentials** previews the yellow highway into the SA node."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Ears → **Eardrum** shares the beat with Sounds off — cream pulses land on the drum in time with ventricle squeeze."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here, and cyan **airway** bubbles preview the wind path (full detail on Lungs → Airways). Lungs → **Alveoli** previews the same pulmonary swap — capillary rings and O₂/CO₂ motes glow steady without Jump!."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — Lungs → **Airways** adds cyan wind down to the pulmonary leg when either chip is open. HUD still tints ❤️+🫁 with puff **two loops**."
       ]
     ]
   },
@@ -52,12 +52,12 @@
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Kidneys → **ADH & water** sends blue reclaim motes back into the blue return loop when you conserve water — steady preview without Jump!. Bones → **Legs** still pumps on Jump!."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Kidneys → **Nephron** or **Filtration** sends pale blue reclaim zips into the return loop after the tubule holds water — steady preview. ADH & sweat still tint the HUD water budget."
       ],
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Atria** lights the pink return arc and brightens pulmonary pipes on inhale. Lungs → **Alveoli** adds the steady O₂ ring — **Jump!** to sprint both legs of the loop."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Two loops** shares the dual-loop HUD tint and blue/red bridge zips when either chip is open. **Jump!** sprints cells on both legs."
       ],
       [
         "cells",
@@ -67,7 +67,7 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Blood → **Lymph** shares a steady green highway to skin nodes (Jump! still runs the germ chase). Bones → **Marrow** adds the amber factory trail."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Kidneys → **Filtration** sends amber zips to the glomerulus knob — cartoon clot plug at the filter, no Jump! required."
       ],
       [
         "capillaries",
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Bones → **Rib cage** expands with breath and sends cyan sternum→trachea pulses when this chip is open — chest volume for asthma-style teaching. Hormones → **Stress** with Jump! still widens bronchi."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Heart → **Two loops** bridges wind to the blue pulmonary leg — inhale meets lung circulation without Jump!. Bones → **Rib cage** still expands with breath."
       ],
       [
         "sacs",
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** flashes the gold flaps in sync here without audio — **ValveDrum** pulses show the shared beat for quiet classrooms."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** or **Pacemaker** wiggles the drum to the same lub-dub **without audio** — gold pulses trace SA→drum for quiet classrooms."
       ],
       [
         "cochlea",
@@ -202,7 +202,7 @@
       [
         "cardiac",
         "Cardiac",
-        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Pink pulses bridge to Heart → Ventricles when either chip is open. Blood → **Arteries** surges red on **Jump!** from here — same ventricle beat pushing blood out."
+        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Hormones → **Stress** with Jump! doubles lub-dub bumps here — pink duplicate pulses on the chest wall. Blood → **Arteries** still surges red on Jump!."
       ],
       [
         "smooth",
@@ -249,7 +249,7 @@
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Yellow zaps sync with Nerves → Action potentials — watch a second pulse train run **down the stem** and back up when both chips are open."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync — open either chip to see the matched spark trains."
       ],
       [
         "memory",
@@ -264,12 +264,12 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Bones → **Skull** glows the helmet shell when this chip is open — pulses link bone to cortex."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Neurons** fires matching yellow arcs on both halves — symmetry teaching for action potentials. Bones → **Skull** still glows the helmet shell."
       ],
       [
         "cerebellum",
         "Cerebellum",
-        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip. Ears → **Semicircular canals** sway in sync when this chip is open — purple pulses link ear loops to this knob."
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip. Nerves → **Reflex arc** sends faster purple timing zips down to the arm shortcut — open either chip to see the coach trail."
       ]
     ]
   },
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Bones → **Spine** or Nerves → **Spinal cord** lights myelin rings on the same route. **Jump!** sprints the arc."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Brain → **Cerebellum** wobbles faster on this chip — motor timing coach without full consciousness. **Jump!** sprints both arcs."
       ]
     ]
   },
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Watch the HUD: **beats/min** and **breaths/min** climb together; pink lung motes and heart pulses streak even if you hop to Heart or Lungs mid-sprint. Heart → **Pacemaker** SA gold doubles tempo on the same Jump. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Muscles → **Cardiac** with Jump! stacks a **double dub** on the valve flashes — fight-or-flight meets wall muscle. Watch the HUD: **beats/min** and **breaths/min** climb together. Press Rest and watch green motes cruise back to the pituitary."
       ]
     ]
   },
@@ -409,17 +409,17 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! The glomerulus taps **capillaries** — open Blood → Capillaries or **Nephron** for the fuzzy mesh and pink pulse preview (steady, no Jump!)."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Platelets** previews amber platelet zips docking the glomerulus — teaching “plug the leak” without a real clot. **Veins** still shows blue reclaim."
       ],
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD breath puff reads **conserve** and the heart icon gets a reclaim ring. Kidneys → **Nephron** previews the same blue tubule pulses without Jump!."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve** (or **hold** when the bladder is filling). Kidneys → **Bladder** previews the purple balloon — ADH dims its glow while you save water."
       ],
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Switch to **Urethra** — the pink tube and drain pulses light the path out while the balloon stays bright."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. The HUD puff shows **% full** on this chip. Kidneys → **ADH & water** sends blue reclaim zips along the ureter path and tells you to hold it when the balloon is swollen."
       ],
       [
         "out",
