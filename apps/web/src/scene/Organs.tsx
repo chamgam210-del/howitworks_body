@@ -471,11 +471,18 @@ function Brain() {
       cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) * sway : 1))
     }
     cereMat.emissiveIntensity = balChip || earBal ? 0.35 + 0.2 * Math.sin(life.t * 3) : cereOn ? 0.28 : 0.15
+    const sensoryChip = st.part === 'brain' && st.sub === 'sensory'
+    const smellPrev = st.part === 'lungs' && st.sub === 'smell'
     const neuralFlash =
       (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
-    mat.emissiveIntensity = neuralFlash ? 0.22 + 0.12 * Math.sin(life.t * 4) : 0.12
+    mat.emissiveIntensity = sensoryChip || smellPrev
+      ? 0.28 + 0.14 * Math.sin(life.t * 3.2)
+      : neuralFlash
+        ? 0.22 + 0.12 * Math.sin(life.t * 4)
+        : 0.12
   })
   const tap = insideTap('brain', 'brain')
+  const sensoryTap = insideTap('brain', 'brain', undefined, 'sensory')
   const memTap = insideTap('brain', 'brain', undefined, 'memory')
   const balTap = insideTap('brain', 'brain', undefined, 'balance')
   const hemiTap = insideTap('brain', 'brain', undefined, 'hemispheres')
@@ -496,6 +503,9 @@ function Brain() {
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
       <mesh ref={mem} position={[-0.12, 0.08, 0.12]} scale={0.045} material={sparkMat} onClick={memTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[0.02, 0.1, 0.2]} scale={0.038} material={sparkMat} onClick={sensoryTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <mesh ref={cere} position={[0.08, -0.06, -0.14]} material={cereMat} onClick={cereTap} onPointerOver={hover} onPointerOut={unhover}>

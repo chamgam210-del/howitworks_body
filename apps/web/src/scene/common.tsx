@@ -38,6 +38,19 @@ export function outsideTap(part: Part, side?: 1 | -1) {
   }
 }
 
+/** Peel-open head hops (eyes/ears/nose) — scene lane; exterior shell owned by PR #7. */
+export function headPortalTap(part: Part, sub?: string, side?: 1 | -1) {
+  return (e: any) => {
+    if (tap.moved) return
+    if (world.peel < 0.45) return
+    e.stopPropagation()
+    const st = useStore.getState()
+    st.focusPart(part, side)
+    if (sub) st.setSub(sub)
+    useStore.setState({ inside: true })
+  }
+}
+
 export function polyAt(pts: THREE.Vector3[], u: number, out = new THREE.Vector3()) {
   const n = pts.length - 1
   const f = Math.min(Math.max(u, 0), 0.9999) * n

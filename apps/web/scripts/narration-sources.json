@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Two loops** shares **surge return** along the systemic outlet after squeeze — puff **surge return**; **fill wave** from **Atria**. **vent return**. **vent surge** on Jump!."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Blood → **Arteries** meets **aortic surge** at the root — puff **aortic surge**; **surge return** after beat. **fill wave** / **vent surge** on Jump!."
       ],
       [
         "vessels",
@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Eardrum** sends **spin lub** along the hearing arc on gentle beats — puff **spin lub**; **Cochlea** **phase lub**. **sprint dub** on Jump!."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Nerves → **Reflex arc** shares **lub sprint** on Jump! — puff **lub sprint**; **spin lub** to **Eardrum**. **sprint dub** with **Stress**."
       ],
       [
         "circulation",
@@ -83,12 +83,17 @@
   },
   "lungs": {
     "title": "Lungs",
-    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle).",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle). New: **Nose & smell** links sniffing to the same airway tree.",
     "subs": [
+      [
+        "smell",
+        "Nose & smell",
+        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Deep inhale on this chip sends green **sniff trail** zips toward **Brain → Head senses** — puff **sniff trail** / **scent memory** with **Memory**. Lungs → **Airways** shares **sniff breeze** on inhale — puff **sniff breeze**. Mouth → **Chew** still adds taste blobs; smell + taste = flavor team."
+      ],
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Lungs → **Nose & smell** pairs **sniff breeze** when you inhale through the nose — puff **sniff breeze**; **sniff trail** to **Head senses**. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg."
       ],
       [
         "sacs",
@@ -104,12 +109,12 @@
   },
   "eye": {
     "title": "Eyes",
-    "text": "Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion.",
+    "text": "Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion. With skin peeled, tap the glowing **eye portals** on the face to jump straight to cornea depth; pair with **Brain → Head senses** for the full face team.",
     "subs": [
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!. Brain → **Head senses** weaves **eye-ear map** zips when you hop face features."
       ],
       [
         "pupil",
@@ -130,12 +135,12 @@
   },
   "ears": {
     "title": "Ears",
-    "text": "Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning.",
+    "text": "Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning. Peeled view: tap the **ear portals** on the cheeks to open outer-ear depth without leaving the head.",
     "subs": [
       [
         "outer",
         "Outer ear",
-        "The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost!"
+        "The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost! Brain → **Head senses** links **eye-ear map** when you tour face features together."
       ],
       [
         "drum",
@@ -145,12 +150,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Pacemaker** catches **phase lub** from the SA beat into the spiral — puff **phase lub**; **Eardrum** **ripple lub**. **dub wiggle** with **Valves**. **Sounds** **live map**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** shares **weave spin** with balance loops — puff **weave spin**; **phase lub** from **Pacemaker**. **Sounds** **live map**."
       ],
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Eardrum** weaves **dub weave** between balance and membrane on mid-beat — puff **dub weave**; **lub spin**. **dub spin**. Jump! **spin weave**."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Cochlea** pairs **weave spin** between spiral and canals — puff **weave spin**; **dub weave** with **Eardrum**. Jump! **spin weave**."
       ],
       [
         "brain",
@@ -176,7 +181,7 @@
       [
         "tongue",
         "Tongue",
-        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Mastication** meets **gate foam** at early chew — puff **gate foam**; **taste foam** while grinding. **taste rinse** with **Enamel**."
+        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Saliva** shares **wet gate** at the start of chew — puff **wet gate**; **gate foam** with **Mastication**."
       ],
       [
         "chew",
@@ -186,7 +191,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Enamel** rinses shields with **rinse wet** between chews — puff **rinse wet** (protective mineral wash). **wet foam** while chewing. **dry · conserve** on Jump! with **ADH**."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Tongue** gates moisture with **wet gate** early in chew — puff **wet gate**; **wet foam** while chewing. **dry · conserve** on Jump!."
       ]
     ]
   },
@@ -244,8 +249,13 @@
   },
   "brain": {
     "title": "Brain",
-    "text": "The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep.",
+    "text": "The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep. Start **Head senses** when teaching the face: peel skin, tap purple portals on eyes, ears, and nose, then follow the zips between chips.",
     "subs": [
+      [
+        "sensory",
+        "Head senses",
+        "Eyes, ears, nose, and tongue are neighborhood sensors feeding specialized cortex maps — vision, hearing, smell, taste, plus balance tied to the cerebellum. Open this chip after peeling: violet **portals** on the face jump you into **Eyes**, **Ears**, or **Lungs → Nose & smell** without resetting the tour. Puff **eye-ear map** when ear + eye chips cross-link; **sniff trail** toward **Memory** on deep breath."
+      ],
       [
         "zaps",
         "Neurons",
@@ -254,7 +264,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Rib cage** shares **cage recall** along the protected chest mid-breath — puff **cage recall**; **Spine** **canal recall**. **recall split** on Jump!."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Lungs → **Nose & smell** sends **scent memory** zips on deep inhale — puff **scent memory**; **sniff trail** with **Head senses**. Bones → **Rib cage** shares **cage recall** along the protected chest mid-breath — puff **cage recall**; **Spine** **canal recall**. **recall split** on Jump!."
       ],
       [
         "balance",
@@ -295,7 +305,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Hormones → **Stress** shares **blink arc** on Jump! when lids snap — puff **blink arc**; **stem sprint** without blink. **Pupil** **stem dub**. **Neurons** **fast arc**."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Heart → **Pacemaker** pairs **lub sprint** on Jump! when beat meets shortcut — puff **lub sprint**; **blink arc** with **Stress**. **stem sprint** without vent."
       ]
     ]
   },
@@ -368,7 +378,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Bones → **Spine** pairs **stack helmet** along the axial skeleton — puff **stack helmet**; **Ribs** **helmet cage**. **crest recall** with **Memory**."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Bones → **Rib cage** meets **cage helmet** along the thoracic guard — puff **cage helmet**; **stack helmet** with **Spine**."
       ],
       [
         "spine",
@@ -378,7 +388,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Skull** pairs **helmet cage** along the sternum–cranium guard mid-breath — puff **helmet cage**; **Memory** **cage recall**. **cage pump** on strong beat."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Skull** shares **cage helmet** sternum-to-cranium mid-breath — puff **cage helmet**; **stack helmet** with **Spine**. **cage pump** on beat."
       ],
       [
         "legs",
@@ -409,7 +419,7 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **ADH** pairs **reclaim coil** when hormones tighten water recovery on each beat — puff **reclaim coil**; **pressure coil** on strong vent. **coil drain** to **Bladder**."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Bladder** sends **purple hold** while storage mid-fills — puff **purple hold**; **reclaim coil** with **ADH**. **pressure coil** on beat."
       ],
       [
         "adh",
@@ -419,7 +429,7 @@
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **ADH** shares **hold reclaim** while ADH conserves water mid-fill — puff **hold reclaim**; **coil drain** while filling. **hold drain** when very full."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **Filtration** pairs **purple hold** along the ureter mid-fill — puff **purple hold**; **hold reclaim** with **ADH**. **coil drain** / **hold drain**."
       ],
       [
         "out",

@@ -7,6 +7,7 @@ import { ToneMappingMode } from 'postprocessing'
 import { useState } from 'react'
 import { pinReg } from '../pins'
 import { Body } from './Body'
+import { HeadDepth } from './HeadDepth'
 import { Organs } from './Organs'
 import { Flash } from './Flash'
 import { lubDub, breathSound } from '../audio'
@@ -69,7 +70,7 @@ function Driver() {
     applyAlpha('eyeOut', 1 + (cur.eyeOut - 1) * pe, time)
     applyShell(1 + (cur.skin - 1) * pe)
 
-    const f = focusFor(st.part, st.side)
+    const f = focusFor(st.part, st.side, st.sub)
     const c = f.cut ?? f.target
     center.lerp(q.set(c[0], c[1], c[2]), 1 - Math.exp(-dt * 4))
     n.copy(camera.position).sub(center).normalize()
@@ -282,6 +283,11 @@ function Driver() {
                 : life.vent > 0.42
                   ? '🥁 lub spin'
                   : '🤸 balance coach'
+      else if (st.part === 'brain' && st.sub === 'sensory')
+        puff.textContent = life.breath > 0.55 ? '👃 sniff trail' : life.vent > 0.42 ? '🗺️ eye-ear map' : '🗺️ head portals'
+      else if (st.part === 'lungs' && st.sub === 'smell')
+        puff.textContent =
+          life.breath > 0.55 ? '👃 scent memory' : life.breath > 0.35 ? '🌬️ sniff breeze' : '👃 sniff trail'
       else if (st.part === 'brain' && st.sub === 'cerebellum') puff.textContent = '🤸 canal coach'
       else if (st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💦 water budget'
       else if (st.part === 'muscles' && st.sub === 'smooth') puff.textContent = '🌊 post-meal wave'
@@ -661,7 +667,7 @@ function CameraRig() {
     camera.position.set(0.12 * 7.5, 1.65 + 0.5, (portrait ? 7.8 : 6.0))
     return useStore.subscribe((s, prev) => {
       if (s.part === prev.part && s.side === prev.side) return
-      const f = focusFor(s.part, s.side)
+      const f = focusFor(s.part, s.side, s.sub)
       const portrait = size.width < size.height
       goal.current.target.set(...f.target)
       goal.current.dist = f.dist * (portrait ? PORTRAIT[s.part] : 1)
@@ -823,6 +829,7 @@ export default function Scene() {
       <CameraRig />
       <Floor />
       <Body />
+      <HeadDepth />
       <Organs />
       <Flash />
       {fx && <Backdrop />}
