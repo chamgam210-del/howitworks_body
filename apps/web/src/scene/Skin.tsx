@@ -29,6 +29,7 @@ export function Skin() {
   const touchOn = useStore((s) => s.part === 'skin' && s.sub === 'touch')
   const myelinPrev = useStore((s) => s.part === 'nerves' && (s.sub === 'myelin' || s.sub === 'spinal'))
   const plateLink = useStore((s) => s.part === 'blood' && s.sub === 'platelets')
+  const lymphLink = useStore((s) => s.part === 'blood' && s.sub === 'lymph')
   const patrolJump = useStore((s) => s.excite && ((s.part === 'skin' && s.sub === 'defense') || (s.part === 'blood' && s.sub === 'platelets')))
 
   useFrame((_, dt) => {
@@ -57,14 +58,16 @@ export function Skin() {
     sweatMat.emissiveIntensity = adhPreview ? 0.35 + 0.2 * Math.sin(life.t * 2) : sweatChip ? 0.45 : 0.25
     if (nodes.current) {
       const show = st.part === 'skin' && st.sub === 'defense'
-      nodes.current.visible = show || st.part === 'skin'
+      const lymphNodes = st.part === 'blood' && st.sub === 'lymph'
+      nodes.current.visible = show || lymphNodes || st.part === 'skin'
       nodes.current.children.forEach((c, i) => {
-        const patrol = show || (st.part === 'blood' && (st.sub === 'platelets' || st.sub === 'lymph'))
+        const patrol = show || lymphNodes || (st.part === 'blood' && st.sub === 'platelets')
         c.scale.setScalar(patrol ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
       })
     }
+    const lymphPrev = st.part === 'blood' && st.sub === 'lymph'
     const patrolHot =
-      (st.part === 'skin' && st.sub === 'defense') || (st.part === 'blood' && st.sub === 'platelets')
+      (st.part === 'skin' && st.sub === 'defense') || (st.part === 'blood' && st.sub === 'platelets') || lymphPrev
     immuneMat.emissiveIntensity = patrolHot
       ? 0.45 + 0.2 * Math.sin(life.t * 2) + (st.excite && patrolHot ? 0.15 * life.excite : 0)
       : 0.35
@@ -138,6 +141,16 @@ export function Skin() {
           size={0.012}
           color="#fff3bf"
           sys="nerves"
+        />
+      ) : null}
+      {lymphLink || defenseOn ? (
+        <Pulses
+          poly={[V(-0.15, 1.85, 0.25), V(0, 1.72, 0.16), V(0.18, 1.72, 0.22)]}
+          count={lymphLink ? 4 : 3}
+          speed={lymphLink ? 0.14 : 0.1}
+          size={0.012}
+          color="#8ce99a"
+          sys="immune"
         />
       ) : null}
       {plateLink || defenseOn ? (

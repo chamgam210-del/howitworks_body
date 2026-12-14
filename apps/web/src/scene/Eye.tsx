@@ -8,6 +8,25 @@ import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
 const R = 0.092
 
+function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const retina = part === 'eye' && sub === 'retina'
+  const mem = part === 'brain' && sub === 'memory'
+  const jump = excite && (retina || mem)
+  return (
+    <Pulses
+      curve={curve}
+      count={jump ? 6 : retina || mem ? 4 : 3}
+      speed={jump ? 0.85 + life.excite * 0.4 : 0.5}
+      size={jump ? 0.008 : 0.006}
+      color="#fff36b"
+      sys="nerves"
+    />
+  )
+}
+
 function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
   const geo = useMemo(() => {
     const path = new THREE.CurvePath<THREE.Vector3>()
@@ -87,6 +106,13 @@ export function Eye({ x }: { x: number }) {
       m.ray.userData.mult = 1.35
       m.cornea.emissiveIntensity = 0.52
     }
+    const retinaOn = st.part === 'eye' && st.sub === 'retina'
+    const memPrev = st.part === 'brain' && st.sub === 'memory'
+    const retinaJump = st.excite && (retinaOn || memPrev)
+    m.retina.emissiveIntensity = retinaJump ? 0.42 + 0.25 * life.excite
+      : retinaOn || memPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
+    nerveMat.emissiveIntensity = retinaJump ? 0.55 + 0.3 * Math.sin(life.t * 6)
+      : retinaOn || memPrev ? 0.42 : 0.3
   })
 
   return (
@@ -128,7 +154,7 @@ export function Eye({ x }: { x: number }) {
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
         <primitive object={nerveMat} attach="material" />
       </mesh>
-      <Pulses curve={nerve} count={3} speed={0.5} size={0.006} color="#fff36b" sys="nerves" />
+      <OpticNervePulses curve={nerve} />
       <mesh position={[0.04, 0.045, R * 1.03]}>
         <sphereGeometry args={[0.014, 10, 8]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />
