@@ -15,7 +15,7 @@ const SHOES = '#ea5c74'
 const HAIR = '#3e2a1a'
 
 function childHeadGeo() {
-  const g = new THREE.SphereGeometry(0.36, 52, 40)
+  const g = new THREE.SphereGeometry(0.33, 52, 40)
   const p = g.attributes.position
   const v = new THREE.Vector3()
   for (let i = 0; i < p.count; i++) {
@@ -122,7 +122,7 @@ export function Body() {
     shoulders.current.rotation.x = -0.02 * b
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.016
     head.current.rotation.x = Math.sin(life.t * 0.9) * 0.01 - 0.02 * b
-    head.current.position.y = 2.72 + 0.012 * b
+    head.current.position.y = 2.66 + 0.012 * b
     const blush = 1 + 0.06 * b + life.excite * 0.08
     for (const ch of [cheekL.current, cheekR.current]) {
       if (!ch) continue
@@ -133,8 +133,8 @@ export function Body() {
   return (
     <group ref={root}>
       <group ref={torso} position={[0, 1.72, 0]}>
-        <mesh position={[0, 0.12, 0.02]} scale={[0.9, 1, 0.82]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.29, 0.58, 20, 44]} />
+        <mesh position={[0, 0.1, 0.02]} scale={[0.96, 0.94, 0.88]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.27, 0.52, 20, 44]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
         <mesh position={[0, 0.26, 0.035]} scale={[0.8, 0.36, 0.72]} raycast={skinRaycast}>
@@ -174,7 +174,7 @@ export function Body() {
           <primitive object={m.skin} attach="material" />
         </mesh>
 
-      <group ref={head} position={[0, 2.72, 0]} scale={1}>
+      <group ref={head} position={[0, 2.66, 0]} scale={0.96}>
         <mesh geometry={headGeo} raycast={skinRaycast} onClick={peekHeadTap()} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.skin} attach="material" />
         </mesh>

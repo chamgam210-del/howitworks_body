@@ -110,7 +110,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     if (upperSkinShell.current) upperSkinShell.current.visible = !outside
     if (elbowSkinShell.current) elbowSkinShell.current.visible = !outside
     if (skinSleeve.current) {
-      skinSleeve.current.visible = outside || world.peel <= 0.35
+      skinSleeve.current.visible = outside
       skinSleeve.current.scale.set(
         outside ? 0.92 : 0.88,
         outside ? 2.55 : 1.65,
