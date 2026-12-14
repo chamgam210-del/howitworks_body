@@ -247,10 +247,47 @@ function TickleTrail() {
   )
 }
 
+/** Sniff → nose → olfactory → brain memory. */
+const SMELL_PATH = [
+  V(0.02, 2.78, 0.48),
+  V(0.02, 2.74, 0.36),
+  V(0.04, 2.78, 0.22),
+  V(0.04, 2.9, 0.14),
+  V(0.02, 2.96, 0.08),
+]
+
+const SMELL_STAGES: Stage[] = [
+  { u: 0.05, part: 'lungs', sub: 'smell', peel: 0.55, handoff: '👃 Sniff into the nose…', puff: '👃 sniff' },
+  { u: 0.28, part: 'lungs', sub: 'turbinates', peel: 0.72, handoff: '🌀 Turbines swirl the scent!', puff: '🌀 swirl' },
+  { u: 0.55, part: 'brain', sub: 'olfactorybulb', peel: 0.9, handoff: '💡 Olfactory bulb lights up!', puff: '💡 bulb' },
+  { u: 0.8, part: 'brain', sub: 'memory', peel: 1, handoff: '🧠 Smell reaches memory!', puff: '🧠 memory' },
+]
+
+/** Drink → blood → kidneys → bladder → cartoon out. */
+const SIP_PATH = [
+  V(0.04, 2.7, 0.48),
+  V(0.02, 2.55, 0.36),
+  V(0.06, 2.15, 0.22),
+  V(0.1, 1.85, 0.16),
+  V(-0.2, 1.55, -0.05),
+  V(-0.08, 1.35, 0.12),
+  V(0.0, 1.05, 0.18),
+]
+
+const SIP_STAGES: Stage[] = [
+  { u: 0.05, part: 'mouth', sub: 'swallow', peel: 0.55, handoff: '🥤 Sip and swallow!', puff: '🥤 sip' },
+  { u: 0.28, part: 'blood', sub: 'cells', peel: 0.72, handoff: '🩸 Water joins the blood!', puff: '🩸 blood' },
+  { u: 0.5, part: 'kidneys', sub: 'filter', peel: 0.88, handoff: '✨ Kidneys filter the sip…', puff: '✨ filter' },
+  { u: 0.72, part: 'kidneys', sub: 'bladder', peel: 0.95, handoff: '🎈 Bladder fills a little.', puff: '🎈 fill' },
+  { u: 0.9, part: 'kidneys', sub: 'out', peel: 1, handoff: '🚽 Cartoon pee trip done!', puff: '🚽 out' },
+]
+
 export function SenseTrails() {
   const breathe = useStore((s) => s.breatheTrail)
   const hear = useStore((s) => s.hearTrail)
   const light = useStore((s) => s.lightTrail)
+  const smell = useStore((s) => s.smellTrail)
+  const sip = useStore((s) => s.sipTrail)
 
   return (
     <group>
@@ -294,6 +331,32 @@ export function SenseTrails() {
         onClear={(v) => useStore.setState(v === undefined ? { lightTrail: 0 } : { lightTrail: v })}
       />
       <TickleTrail />
+      <SenseTrail
+        active={smell}
+        path={SMELL_PATH}
+        stages={SMELL_STAGES}
+        color="#b2f2bb"
+        glowColor="#d8f5a2"
+        glowAt={[0.04, 2.93, 0.12]}
+        doneHandoff="👃 Smell trip done — try Tickle next!"
+        donePart="brain"
+        doneSub="memory"
+        speed={0.27}
+        onClear={(v) => useStore.setState(v === undefined ? { smellTrail: 0 } : { smellTrail: v })}
+      />
+      <SenseTrail
+        active={sip}
+        path={SIP_PATH}
+        stages={SIP_STAGES}
+        color="#74c0fc"
+        glowColor="#a5d8ff"
+        glowAt={[-0.08, 1.35, 0.12]}
+        doneHandoff="🥤 Sip trip done — drink → filter → out!"
+        donePart="kidneys"
+        doneSub="out"
+        speed={0.25}
+        onClear={(v) => useStore.setState(v === undefined ? { sipTrail: 0 } : { sipTrail: v })}
+      />
     </group>
   )
 }

@@ -17,7 +17,11 @@ export const TOUR: Part[] = ['heart', 'blood', 'lungs', 'brain', 'nerves', 'eye'
 
 const HEAD_FEATURE: Part[] = ['eye', 'ears', 'mouth']
 
-function clearOtherTrails(active: Partial<Record<'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail', number>>) {
+function clearOtherTrails(
+  active: Partial<
+    Record<'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail' | 'smellTrail' | 'sipTrail', number>
+  >,
+) {
   return {
     swallowTrail: 0,
     jumpTrail: 0,
@@ -25,6 +29,8 @@ function clearOtherTrails(active: Partial<Record<'swallowTrail' | 'jumpTrail' | 
     hearTrail: 0,
     lightTrail: 0,
     tickleTrail: 0,
+    smellTrail: 0,
+    sipTrail: 0,
     ...active,
   }
 }
@@ -44,6 +50,8 @@ interface State {
   hearTrail: number
   lightTrail: number
   tickleTrail: number
+  smellTrail: number
+  sipTrail: number
   feedFood: FeedFood
   startFeed: (food?: FeedFood) => void
   startJumpTour: () => void
@@ -51,6 +59,8 @@ interface State {
   startHearTour: () => void
   startLightTour: () => void
   startTickleTour: () => void
+  startSmellTour: () => void
+  startSipTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -110,6 +120,8 @@ export const useStore = create<State>((set, get) => ({
   hearTrail: 0,
   lightTrail: 0,
   tickleTrail: 0,
+  smellTrail: 0,
+  sipTrail: 0,
   feedFood: 'apple',
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
@@ -201,6 +213,34 @@ export const useStore = create<State>((set, get) => ({
       peelTarget: 0.25,
       excite: false,
       handoff: '🤭 Tickle → nerve zap → brain!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startSmellTour: () => {
+    set({
+      ...clearOtherTrails({ smellTrail: 0.02 }),
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: false,
+      handoff: '👃 Sniff → nose → bulb → memory!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startSipTour: () => {
+    set({
+      ...clearOtherTrails({ sipTrail: 0.02 }),
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🥤 Sip → blood → kidneys → out!',
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
