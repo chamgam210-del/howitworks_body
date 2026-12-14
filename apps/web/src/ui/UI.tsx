@@ -91,6 +91,16 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '💀 Skull zaps', part: 'bones', sub: 'skull', handoff: '💀 Helmet mirrors Brain → Neurons stem zaps.' },
   { label: '🌀 Gut veins', part: 'tummy', sub: 'gut', handoff: '🌀 Green squeeze zips toward Blood → Veins return.' },
   { label: '💧 Saliva ADH', part: 'mouth', sub: 'saliva', handoff: '💧 Puff **dry · conserve** — Kidneys → ADH reclaims water.' },
+  { label: '🎛️ Pituitary calm', part: 'hormones', sub: 'pituitary', handoff: '🌿 HUD **calm · feedback** — pair Stress without Jump!.' },
+  { label: '🦷 Enamel platelets', part: 'mouth', sub: 'teeth', handoff: '🦷 Amber guards Blood → Platelets at gums.' },
+  { label: '📡 Messengers thyroid', part: 'hormones', sub: 'messengers', handoff: '📡 HUD **broadcast** + Thyroid **throttle**.' },
+  { label: '🔦 Flash retina memory', part: 'eye', sub: 'cornea', handoff: '🔦 White zips meet Brain → Memory steady arc.' },
+  { label: '🛡️ Cage broadcast HUD', part: 'bones', sub: 'ribs', handoff: '🛡️ Puff **rib breath** — Lungs → Diaphragm lift.' },
+  { label: '🫁 Atria airways', part: 'heart', sub: 'atria', handoff: '🫁 **air meets heart** — Lungs → Airways inhale.' },
+  { label: '🕸️ Capillary smooth', part: 'blood', sub: 'capillaries', handoff: '🕸️ **mesh delivery** — Muscles → Smooth belly.' },
+  { label: '👁 Reflex pupil', part: 'nerves', sub: 'reflex', handoff: '👁 **blink arc** — Eye → Pupil shortcut.' },
+  { label: '💧 Lymph saliva', part: 'blood', sub: 'lymph', handoff: '💧 **tonsil patrol** — Mouth → Saliva dry pair.' },
+  { label: '🎹 Cochlea sound map', part: 'ears', sub: 'cochlea', handoff: '🎹 Turn Sounds on — HUD **live map**.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -2373,7 +2383,17 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'kidneys' && sub === 'out') return 'Open Bladder — ureter drips + swell tell the storage story. 🚽'
   if (part === 'eye' && sub === 'lens' && !flashOn) return 'Tap Flashlight — lens accommodates; rays meet at one point. 🔦'
   if (part === 'lungs' && sub === 'airways') return 'Cyan bronchi bridge Heart → Two loops on inhale — tap the fork. 🌬️'
-  if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Yellow stem forks Brain → Two halves — balance bridge too. 🐚'
+  if (part === 'ears' && sub === 'cochlea' && soundOn) return 'HUD **live map** — spiral motes race with Sounds on. 🎹'
+  if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'HUD **pitch map** — turn Sounds on for live spiral. 🎹'
+  if (part === 'heart' && sub === 'atria' && !excite) return 'HUD **air meets heart** — open Lungs → Airways on inhale. 🫁'
+  if (part === 'blood' && sub === 'capillaries' && !excite) return 'HUD **mesh delivery** — Muscles → Smooth ripples belly. 🕸️'
+  if (part === 'blood' && sub === 'lymph' && !excite) return 'HUD **tonsil patrol** — Mouth → Chew gate + Saliva. 💧'
+  if (part === 'nerves' && sub === 'reflex' && !excite) return 'HUD **reflex ready** — blink arc hits Eye → Pupil. 👁'
+  if (part === 'hormones' && sub === 'pituitary' && !excite) return 'HUD **calm · feedback** — try Stress without Jump!. 🌿'
+  if (part === 'hormones' && sub === 'messengers' && !excite) return 'HUD **broadcast** — Thyroid chip adds **throttle**. 📡'
+  if (part === 'mouth' && sub === 'teeth' && !excite) return 'Enamel glow sends amber to Blood → Platelets. 🦷'
+  if (part === 'bones' && sub === 'ribs' && !excite) return 'HUD **rib breath** — cage lift on inhale with Diaphragm. 🛡️'
+  if (part === 'eye' && sub === 'cornea' && flashOn) return 'Flash zips toward Brain → Memory via Retina. 🔦'
   if (part === 'ears' && sub === 'balance') return 'Cochlea chip previews the yellow hearing stem beside purple loops. 🌀'
   if (part === 'ears' && sub === 'brain') return 'Dual pulses toward the stem — open Cochlea for spiral glow. 🧠'
   if (part === 'hormones' && sub === 'pituitary') return 'ADH to kidneys + slow growth pulses to Bones → Joints. 🎛️'
