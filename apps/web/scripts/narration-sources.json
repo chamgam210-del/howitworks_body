@@ -263,7 +263,12 @@
       [
         "laminin",
         "Laminin",
-        "Laminin is an adhesive sheet of basement proteins that coats collagen — integrins prefer this sticky face when they clasp the glue layer. Peel the butter **adhesive sheet** on **Collagen** **basement mesh** — mesh nest."
+        "Laminin is an adhesive sheet of basement proteins that coats collagen — integrins prefer this sticky face when they clasp the glue layer. Peel **adhesive sheet**, then tap **Nidogen** **crosslink pins** that lace laminin to collagen IV — sheet → pins, one nest."
+      ],
+      [
+        "nidogen",
+        "Nidogen",
+        "Nidogen (entactin) forms crosslink pins that bridge laminin’s sticky sheet to type-IV collagen mesh — the glue that keeps the basement sandwich stacked. Peel the peach **crosslink pins** on **Laminin** **adhesive sheet** — mesh nest."
       ],
       [
         "macrophage",
@@ -605,7 +610,12 @@
       [
         "bushycell",
         "Bushy cells",
-        "Bushy cells are timing pods in the cochlear nucleus — round soma with a bushy dendrite that preserves auditory-nerve spike timing for the SOC. Peel the purple **timing pods** on **Cochlear nucleus** **relay nest** — mesh nest."
+        "Bushy cells are timing pods in the cochlear nucleus — round soma with a bushy dendrite that preserves auditory-nerve spike timing for the SOC. Peel **timing pods**, then tap **Endbulb of Held** **giant cup** that cups the soma for one-to-one timing — pods → cup, one nest."
+      ],
+      [
+        "endbulb",
+        "Endbulb of Held",
+        "The endbulb of Held is a giant cup synapse onto bushy cells — one auditory-nerve fiber wraps the soma so spike timing stays razor-sharp. Peel the magenta **giant cup** on **Bushy cells** **timing pods** — mesh nest."
       ],
       [
         "organofcorti",
@@ -816,7 +826,12 @@
       [
         "enamelpore",
         "Enamel pores",
-        "Enamel pores are nano gaps in demineralized crystal lattice — acid opens them so minerals leach and light scatters as chalk white. Peel the gray **nano gaps** beads on **White-spot lesion** **chalk patch** — mesh nest."
+        "Enamel pores are nano gaps in demineralized crystal lattice — acid opens them so minerals leach and light scatters as chalk white. Peel **nano gaps**, then tap **Pore fluid** **leach mist** that carries dissolved calcium out — gaps → mist, one nest."
+      ],
+      [
+        "porefluid",
+        "Pore fluid",
+        "Pore fluid is the leach mist inside enamel nano gaps — acidified water carrying dissolved calcium and phosphate away from the crystal lattice. Peel the pale **leach mist** beads on **Enamel pores** **nano gaps** — mesh nest."
       ],
       [
         "tongue",
@@ -1169,7 +1184,12 @@
       [
         "trapz",
         "Trapezoid body",
-        "The trapezoid body is a cross path of axons under the olive — bushy-cell fibers cross midline so both ears can meet in MSO/LSO. Peel the cyan **cross path** band under **SOC** **olive complex** — mesh nest."
+        "The trapezoid body is a cross path of axons under the olive — bushy-cell fibers cross midline so both ears can meet in MSO/LSO. Peel **cross path**, then tap **MNTB** **calyx nest** where crossed fibers form giant calyces — path → nest, one nest."
+      ],
+      [
+        "mntb",
+        "MNTB",
+        "The medial nucleus of the trapezoid body (MNTB) is a calyx nest — each neuron wears a giant calyx of Held from a contralateral bushy axon for ultra-fast inhibition to LSO. Peel the teal **calyx nest** on **Trapezoid body** **cross path** — mesh nest."
       ],
       [
         "nigra",
