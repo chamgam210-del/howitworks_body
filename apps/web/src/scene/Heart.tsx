@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { sysMat, cur, world, heartPlane } from '../materials'
 import { life } from '../life'
+import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
@@ -31,10 +32,13 @@ export function Heart() {
     []
   )
 
+  const focusPart = useStore((s) => s.part)
+
   useFrame(({ camera }) => {
     const p = life.beatT % 1
     const k = THREE.MathUtils.clamp((p - 0.08) / 0.35, 0, 1)
-    ring.current.visible = cur.heart * world.peel > 0.3 && k < 1
+    const beatRing = focusPart === 'body' || focusPart === 'heart'
+    ring.current.visible = beatRing && cur.heart * world.peel > 0.3 && k < 1
     ring.current.scale.setScalar(0.1 + k * 0.2)
     ringMat.opacity = (1 - k) * 0.78
     ring.current.quaternion.copy(camera.quaternion)

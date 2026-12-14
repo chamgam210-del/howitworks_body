@@ -12,7 +12,9 @@ function PinLayer() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const inside = useStore((s) => s.inside)
+  const visited = useStore((s) => s.visited)
   const side = useStore((s) => s.side)
+  const unlockInsidePins = visited.length > 0
 
   const pins: PinDef[] = useMemo(() => {
     const st = useStore.getState
@@ -49,13 +51,13 @@ function PinLayer() {
       pos: subPos[part === 'heart' && s.id === 'vessels' ? 'heart:vessels' : s.id] ?? [0, 2, 0.3],
       onTap: () => st().setSub(s.id === st().sub ? null : s.id),
     }))]
-  }, [part, side, sub])
+  }, [part, side, sub, inside, unlockInsidePins])
 
   useEffect(() => () => pinReg.clear(), [])
   return (
     <div className="pins">
       {pins.map((p) => {
-        if (p.inOnly && !inside) return null
+        if (p.inOnly && (!inside || !unlockInsidePins)) return null
         return (
           <button
             key={part + p.id}

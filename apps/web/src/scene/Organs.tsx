@@ -138,8 +138,9 @@ function Lungs() {
     const b = life.breath
     l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
     r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
-    sacs.current.forEach((s) => s && s.scale.setScalar(1 + 0.55 * b))
-    sacMat.emissiveIntensity = 0.2 + 0.35 * b
+    sacs.current.forEach((s) => s && s.scale.setScalar(0.72 + 0.75 * b))
+    sacMat.emissiveIntensity = 0.08 + 0.45 * b
+    sacMat.opacity = 0.45 + 0.5 * b
     off.current += life.flow * dt * 0.28
     for (let k = 0; k < 2; k++) {
       for (let i = 0; i < N; i++) {
@@ -147,7 +148,7 @@ function Lungs() {
         if (u < 0) u += 1
         curves[k].getPointAt(u, pt)
         dummy.position.copy(pt)
-        dummy.scale.setScalar(0.8 + 0.4 * Math.sin(i * 3))
+        dummy.scale.setScalar((0.35 + 0.65 * b) * (0.8 + 0.4 * Math.sin(i * 3)))
         dummy.updateMatrix()
         airIM.current.setMatrixAt(k * N + i, dummy.matrix)
       }
