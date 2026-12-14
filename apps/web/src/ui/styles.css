@@ -94,7 +94,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .pin.active { background: #ffd43b; color: var(--ink); animation: none; }
 .pin.active em { text-shadow: none; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,107,157,.7); } 100% { box-shadow: 0 0 0 16px rgba(255,107,157,0); } }
-.ui[data-peel="1"] .pin:not(.active) span { animation: ring 1.6s ease-out infinite; }
+.ui[data-body-outside="1"] .pin:not(.active):not(.pin-dim) span { animation: ring 1.6s ease-out 2; }
 .ui[data-coach="1"] .pin span,
 .ui[data-chest-coach="1"] .pin span { animation: none; }
 .ui[data-chest-coach="1"] .pin.pin-coach-step span { animation: coachPulse 0.42s ease-out 1; }

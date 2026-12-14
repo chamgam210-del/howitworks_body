@@ -335,6 +335,8 @@ const HEAD_PIN_IDS = new Set(['eye', 'ears', 'nose', 'mouth'])
 const HEAD_COACH_PULSE = ['eye', 'ears', 'nose', 'mouth'] as const
 const CHEST_PIN_IDS = new Set(['heart', 'lungs'])
 const CHEST_COACH_PULSE = ['heart', 'lungs'] as const
+/** Body overview: emoji-only pins + shallow inOnly gate (ideation R3 / vision). */
+const DEEP_PEEL_BODY = 0.7
 
 function PinLayer() {
   const part = useStore((s) => s.part)
@@ -346,12 +348,13 @@ function PinLayer() {
   const headCoach = useStore((s) => s.headCoach)
   const chestCoach = useStore((s) => s.chestCoach)
   const side = useStore((s) => s.side)
-  const deepPeelUnlock = peelTarget > 0.58
+  const deepPeelUnlock = peelTarget >= DEEP_PEEL_BODY
   const unlockInsidePins = deepPeelUnlock
   const focused = part !== 'body'
-  const iconOnlyOutside = part === 'body' && peelTarget < 0.58
-  const shallowBodyInside = part === 'body' && inside && peelTarget < 0.58
+  const iconOnlyOutside = part === 'body' && peelTarget < DEEP_PEEL_BODY
+  const shallowBodyInside = part === 'body' && inside && peelTarget < DEEP_PEEL_BODY
   const SHALLOW_BODY_PINS = new Set(['arm', 'heart', 'eye', 'ears', 'nose', 'mouth'])
+  const shallowPinOk = (id: string) => SHALLOW_BODY_PINS.has(id) || (chestCoach && id === 'lungs')
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 640)
   const [labelFlash, setLabelFlash] = useState<string | null>(null)
   const [coachPulse, setCoachPulse] = useState<string | null>(null)
@@ -488,7 +491,7 @@ function PinLayer() {
   return (
     <div className="pins">
       {pins.map((p) => {
-        if (shallowBodyInside && !SHALLOW_BODY_PINS.has(p.id)) return null
+        if (shallowBodyInside && !shallowPinOk(p.id)) return null
         if (p.inOnly && (!inside || !unlockInsidePins)) return null
         return (
           <button
@@ -4155,7 +4158,7 @@ export function UI() {
       data-peel={peelTarget > 0.15 ? '1' : '0'}
       data-coach={headCoach ? '1' : '0'}
       data-chest-coach={chestCoach ? '1' : '0'}
-      data-body-outside={!focused && peelTarget < 0.58 ? '1' : '0'}
+      data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}
