@@ -11,7 +11,7 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. MS-LS1 link: the **cardiovascular** subsystem meets **respiratory** input on inhale — Blood → **Veins** sends a stronger **echo surge** into the atria when breath and fill align (puff **echo surge**). **Ventricles** **fill surge**. **Two loops** **fill echo**."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Two loops** pairs **return surge** when return volume and breath rise — puff **return surge** (systemic leg topping up the atria). Blood → **Veins** **echo surge**. **Ventricles** **fill surge**."
       ],
       [
         "ventricles",
@@ -31,12 +31,12 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Hormones → **Stress** pairs **sprint dub** on Jump! — puff **sprint dub**. Nerves → **Reflex** **blink lub**. Eye → **Pupil** **lub blink**. Ears → **Eardrum** **ripple dub**."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Cross-system timing: Ears → **Eardrum** shows **lub dub** arcs from SA node to drum mid-beat — puff **lub dub** (electrical metronome meets sound). **Valves** **dub lub**. **Stress** **sprint dub**. **Reflex** **blink lub**."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Ventricles** shares red **surge echo** on vent squeeze — puff **surge echo**; **Atria** **fill echo** on inhale; else **root echo** with **Veins**. **Arteries** **aortic root**. **Rib cage** **sternum pump**. **Valves** systemic lub."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Nested chip tour: Heart → **Atria** while here shows **return surge** along the systemic return leg on inhale (puff **return surge**) — same loop, two stops. **Ventricles** **surge echo**. **Veins** **echo surge**. **fill echo** / **root echo**."
       ]
     ]
   },
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Heart → **Pacemaker** pairs **lub blink** on beat-timed blinks — puff **lub blink** when the lid snaps. Hormones → **Stress** **sprint blink** on Jump!. **Reflex arc** **stem blink**. **Adrenals** dilate zips."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Nerves → **Reflex arc** shares **stem dub** along the cranial nerve shortcut when the lid snaps on a dub beat — puff **stem dub**. **Pacemaker** **lub blink**. **Stress** **sprint blink**."
       ],
       [
         "lens",
@@ -181,7 +181,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** links cyan **bubble gate** at the bolus — puff **bubble gate** between chews; **taste gate** while grinding. **Tongue** taste path. Skin → **Immune patrol** **chew shield** on Jump!. **Lymph** tonsil gate."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Teeth** shares **bubble foam** at the bolus while molars work — puff **bubble foam** (mechanical + fluid mix before swallow). **Saliva** **bubble gate**. **grind foam** on enamel. **Immune patrol** **chew shield** on Jump!."
       ],
       [
         "saliva",
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Skull** shares gold **helmet crest** along the cranium — puff **helmet crest** mid-breath. **Spine** **canal crest**. **Spinal cord** **recall coach** on Jump!. **Neurons** **motor recall**."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Two halves** shares **recall split** pink/blue arcs on Jump! — puff **recall split** (memory networks meeting L/R highways). **Skull** **helmet crest**. **Spine** **canal crest**. **Neurons** **motor recall**."
       ],
       [
         "balance",
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Nervous + skeletal protection: Bones → **Skull** shows **split crest** pink/blue arcs along the cranium mid-breath — puff **split crest**. **helmet split** on skull chip. Nerves → **Spinal cord** **L/R highway**. **Memory** **recall split** on Jump!."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** pairs **recall split** on Jump! — puff **recall split** (L/R highways strengthening a stored trace). **Skull** **split crest**. **Spinal cord** **L/R highway**."
       ],
       [
         "cerebellum",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Feedback across subsystems: Hormones → **Stress** pairs **blink dub** on Jump! or lid snap — puff **blink dub** (fast nerve loop meets stress hormones). **sprint lub**. **Pacemaker** **blink lub**. **Neurons** **fast arc** on Jump!."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Eye subsystem link: Eye → **Pupil** pairs **stem dub** on lid snap timed to ventricular **dub** — puff **stem dub** (cranial reflex meets heartbeat). **blink dub** on Jump!. **Stress** **sprint lub**. **Neurons** **fast arc**."
       ]
     ]
   },
@@ -404,7 +404,7 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **Bladder** sends green **tubule drain** along the ureter when filling — puff **tubule drain**; **ADH** **tubule ring**. **pressure coil** on strong beat. **Filtration** paths."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Excretory depth: Kidneys → **Urethra** extends **tubule drain** along the full plumbing path when the bladder is full — puff **tubule drain**; **purple drain** while emptying. **Bladder** **hold ring**. **Filtration** **pressure coil**."
       ],
       [
         "filter",
@@ -424,7 +424,7 @@
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Kidneys → **Filtration** pairs **purple drain** while the bladder empties — puff **purple drain** (waste leaving the body). **ADH** **cool drain**. Skin → **Sweat** **cool budget**."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Kidneys → **Nephron** pairs **tubule drain** while the bladder fills (puff **tubule drain**); **purple drain** during release. **Filtration** waste path. **Sweat** **cool budget**."
       ]
     ]
   },

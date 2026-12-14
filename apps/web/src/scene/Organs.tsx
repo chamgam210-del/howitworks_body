@@ -1438,6 +1438,59 @@ function AtriaCirculationFillEchoLink() {
   )
 }
 
+function CirculationAtriaReturnSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const circ = part === 'heart' && sub === 'circulation'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!circ && !atria) return null
+  const ret = [V(-0.24, 1.88, 0.02), V(-0.16, 1.96, 0.05), V(-0.1, 2.02, 0.08), V(-0.04, 2.06, 0.1), V(0.0, 2.08, 0.1)]
+  const surge = life.breath > 0.55 && life.atria > 0.42
+  const spd = 0.15 + life.atria * 0.36 + life.breath * 0.22 + (surge ? 0.06 : 0)
+  return (
+    <>
+      <Pulses poly={ret} count={circ && atria ? 7 : 6} speed={spd} size={0.014} color="#6eb5ff" sys="heart" />
+      <Pulses poly={ret} count={5} speed={spd * 1.05} size={0.013} color="#ff9ab8" sys="heart" phase={0.28} />
+    </>
+  )
+}
+
+function MemoryHemispheresRecallSplitLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const mem = part === 'brain' && sub === 'memory'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  if (!mem && !hemi) return null
+  const split = [V(-0.11, 2.96, 0.06), V(-0.02, 2.98, 0.04), V(0.08, 2.96, 0.05)]
+  const jump = excite && (mem || hemi)
+  const spd = jump ? 0.52 : 0.26
+  return (
+    <>
+      <Pulses poly={split} count={jump ? 6 : 5} speed={spd} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={split} count={4} speed={spd * 0.94} size={0.011} color="#ff9ecf" sys="brain" phase={0.18} />
+      <Pulses poly={split} count={4} speed={spd * 0.96} size={0.011} color="#9ecbff" sys="brain" phase={0.55} />
+    </>
+  )
+}
+
+function NephronOutTubuleDrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const out = part === 'kidneys' && sub === 'out'
+  if (!neph && !out) return null
+  const tubule = [V(-0.2, 1.52, -0.08), V(-0.12, 1.42, 0.0), V(-0.04, 1.32, 0.06), V(0, 1.22, 0.1), V(0, 1.14, 0.12)]
+  const draining = life.bladderT % 1 >= 0.55
+  const spd = 0.11 + life.bladder * 0.14 + (draining ? 0.1 : 0)
+  return (
+    <>
+      <Pulses poly={tubule} count={neph && out ? 6 : 5} speed={spd} size={0.012} color="#63e6be" sys="kidneys" />
+      <Pulses poly={tubule} count={4} speed={spd * 0.88} size={0.011} color="#b197fc" sys="kidneys" phase={0.42} />
+    </>
+  )
+}
+
 function BladderAdhHoldRingLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2327,6 +2380,7 @@ export function Organs() {
       <VesselsAtriaReturnWaveLink />
       <VesselsVentricleWaveSurgeLink />
       <AtriaCirculationFillEchoLink />
+      <CirculationAtriaReturnSurgeLink />
       <VentricleCirculationSurgeEchoLink />
       <SpineMemoryCanalRecallLink />
       <SpineMemoryCanalCrestLink />
@@ -2361,6 +2415,7 @@ export function Organs() {
       <RibAtriaCageFillLink />
       <ValveCirculationLink />
       <MemoryHemispheresLink />
+      <MemoryHemispheresRecallSplitLink />
       <StressCardiacLink />
       <CirculationPulmonaryLink />
       <AirwaysCirculationLink />
@@ -2371,6 +2426,7 @@ export function Organs() {
       <CerebellumReflexLink />
       <NephronAdhTubuleRingLink />
       <NephronBladderTubuleDrainLink />
+      <NephronOutTubuleDrainLink />
       <NephronAdhReclaimLink />
       <ReflexSpinalLink />
       <ReflexPacemakerBlinkLubLink />
