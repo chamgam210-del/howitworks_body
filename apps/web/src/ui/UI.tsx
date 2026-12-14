@@ -177,7 +177,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
     if (!inside && next && visited.length >= 1) return `Ready for ${PARTS[next].title}? Look inside and tap the dot! ${PARTS[next].emoji}`
     return null
   }
-  if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : 'Everything works harder when you run!'
+  if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
   return null
 }
