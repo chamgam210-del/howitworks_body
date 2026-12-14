@@ -16,6 +16,7 @@ export function Skin() {
   const sweatMat = useMemo(() => sysMat('sweat', '#9be7ff', { emissiveIntensity: 0.45, opacity: 0.8 }), [])
   const immuneMat = useMemo(() => sysMat('immune', '#7bd34a', { emissiveIntensity: 0.35 }), [])
   const melaninMat = useMemo(() => sysMat('dermis', '#c47a5a', { emissiveIntensity: 0.12 }), [])
+  const melaninDots = useRef<THREE.Mesh[]>([])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const N = 18
 
@@ -48,7 +49,14 @@ export function Skin() {
         c.scale.setScalar(show ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
       })
     }
-    melaninMat.emissiveIntensity = st.sub === 'melanin' ? 0.35 + 0.2 * Math.sin(life.t * 2) : 0.12
+    const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35)
+    melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
+    melaninMat.userData.mult = sun ? 1 : 0.85
+    melaninDots.current.forEach((m, i) => {
+      if (!m) return
+      const sc = sun ? 0.035 + 0.018 * Math.sin(life.t * 2.5 + i) : 0.035
+      m.scale.setScalar(sc)
+    })
   })
 
   const nodePos: [number, number, number][] = [
@@ -70,7 +78,7 @@ export function Skin() {
         {[
           [-0.12, 0.15, 0.025], [0.1, -0.1, 0.02], [0.05, 0.2, 0.022],
         ].map((p, i) => (
-          <mesh key={i} position={p as [number, number, number]} scale={0.035} material={melaninMat} onClick={sunTap}>
+          <mesh key={i} position={p as [number, number, number]} scale={0.035} material={melaninMat} onClick={sunTap} ref={(el) => { if (el) melaninDots.current[i] = el }}>
             <icosahedronGeometry args={[1, 0]} />
           </mesh>
         ))}

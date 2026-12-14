@@ -171,10 +171,11 @@ function Lungs() {
   useFrame((_, dt) => {
     const st = useStore.getState()
     const exchange = st.part === 'lungs' && st.sub === 'sacs'
-    const capVis = exchange ? 1 : 0.18
+    const preview = st.part === 'lungs' && st.sub !== 'sacs'
+    const capVis = exchange ? 1 : preview ? 0.38 : 0.18
     capMat.userData.mult = capVis
-    o2Mat.userData.mult = exchange ? 1 : 0
-    co2Mat.userData.mult = exchange ? 1 : 0
+    o2Mat.userData.mult = exchange ? 1 : preview ? 0.3 : 0
+    co2Mat.userData.mult = exchange ? 1 : preview ? 0.28 : 0
     const b = life.breath
     l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
     r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
@@ -198,7 +199,7 @@ function Lungs() {
       diaphragm.current.position.y = 1.68 - 0.08 * b
       diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
     }
-    if (o2IM.current && co2IM.current) {
+    if (o2IM.current && co2IM.current && (exchange || preview)) {
       const t = life.t
       for (let i = 0; i < 4; i++) {
         const [cx, cy, cz] = capSites[i % capSites.length]
@@ -286,25 +287,48 @@ function Brain() {
     return g.toNonIndexed()
   }, [])
   const mem = useRef<THREE.Mesh>(null!)
+  const cere = useRef<THREE.Mesh>(null!)
+  const hemiL = useRef<THREE.Mesh>(null!)
+  const hemiR = useRef<THREE.Mesh>(null!)
+  const hemiLMat = useMemo(() => sysMat('brain', '#ff9ecf', { opacity: 0.55, emissiveIntensity: 0.2 }), [])
+  const hemiRMat = useMemo(() => sysMat('brain', '#9ecbff', { opacity: 0.55, emissiveIntensity: 0.2 }), [])
+  const cereMat = useMemo(() => sysMat('brain', '#b197fc', { emissiveIntensity: 0.25 }), [])
   useFrame(() => {
     const st = useStore.getState()
     const s = 1 + 0.012 * Math.sin(life.t * 2.1)
     const memPulse = st.part === 'brain' && st.sub === 'memory' ? 1 + 0.12 * Math.sin(life.t * 4.5) : 1
     ref.current.scale.set(0.31 * s * memPulse, 0.25 * s * memPulse, 0.29 * s * memPulse)
     if (mem.current) mem.current.visible = st.sub === 'memory'
+    const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
+    hemiLMat.userData.mult = hemiOn ? 1 : 0
+    hemiRMat.userData.mult = hemiOn ? 1 : 0
+    const cereOn = st.part === 'brain' && (st.sub === 'cerebellum' || st.sub === 'balance' || life.excite > 0.3)
+    cereMat.userData.mult = cereOn ? 1 : 0.5
+    if (cere.current) {
+      cere.current.rotation.z = cereOn ? Math.sin(life.t * 4) * 0.08 * (1 + life.excite) : 0
+      cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) : 1))
+    }
   })
   const tap = insideTap('brain', 'brain')
   const memTap = insideTap('brain', 'brain', undefined, 'memory')
   const balTap = insideTap('brain', 'brain', undefined, 'balance')
+  const hemiTap = insideTap('brain', 'brain', undefined, 'hemispheres')
+  const cereTap = insideTap('brain', 'brain', undefined, 'cerebellum')
   const sparkMat = useMemo(() => sysMat('brain', '#fff3bf', { emissiveIntensity: 0.65 }), [])
   const zaps = useMemo(() => [[-0.18, 0.1, 0.1, 0.1, 0.3, 0.0], [0.2, 0.0, 0.1, -0.1, 0.3, -0.1]], [])
   return (
     <group position={[0, 2.92, -0.1]}>
       <mesh ref={ref} geometry={geo} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover} />
+      <mesh ref={hemiL} position={[-0.1, 0.02, 0.05]} scale={[0.14, 0.18, 0.2]} material={hemiLMat} onClick={hemiTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={hemiR} position={[0.11, 0.02, 0.04]} scale={[0.14, 0.18, 0.2]} material={hemiRMat} onClick={hemiTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
       <mesh ref={mem} position={[-0.12, 0.08, 0.12]} scale={0.045} material={sparkMat} onClick={memTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
-      <mesh position={[0.08, -0.06, -0.14]} scale={0.055} material={mat} onClick={balTap}>
+      <mesh ref={cere} position={[0.08, -0.06, -0.14]} material={cereMat} onClick={cereTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       {zaps.map((z, i) => (

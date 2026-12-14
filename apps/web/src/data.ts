@@ -55,7 +55,7 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Lungs',
     emoji: '🫁',
     color: '#ff9ab8',
-    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run.',
+    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries.',
     subs: [
       { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze.', hl: ['air'] },
       { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall.', hl: ['lungs', 'vessels'] },
@@ -139,6 +139,8 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'zaps', title: 'Neurons', emoji: '⚡', text: 'Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast.', hl: ['brain', 'nerves'] },
       { id: 'memory', title: 'Memory', emoji: '📝', text: 'Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill.', hl: ['brain'] },
       { id: 'balance', title: 'Balance', emoji: '🤸', text: 'Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team.', hl: ['brain', 'spine', 'nerves'] },
+      { id: 'hemispheres', title: 'Two halves', emoji: '🌓', text: 'Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan.', hl: ['brain'] },
+      { id: 'cerebellum', title: 'Cerebellum', emoji: '🎳', text: 'The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip.', hl: ['brain', 'nerves'] },
     ],
   },
   nerves: {
@@ -217,7 +219,7 @@ export const PARTS: Record<Part, PartInfo> = {
     subs: [
       { id: 'layers', title: 'Layers', emoji: '📚', text: 'Epidermis (barrier), dermis (strength, nerves, vessels), and hypodermis (fat padding). The slab here peels apart so you can see the stack — like a cartoon cross-section, not a microscope slide.', hl: ['dermis', 'skin'] },
       { id: 'sweat', title: 'Sweat', emoji: '💦', text: 'Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action.', hl: ['sweat', 'dermis'] },
-      { id: 'melanin', title: 'Melanin', emoji: '☀️', text: 'Melanocytes make melanin pigment that soaks up UV before it damages DNA. More sun exposure often means more pigment — sunscreen still matters!', hl: ['dermis'] },
+      { id: 'melanin', title: 'Melanin', emoji: '☀️', text: 'Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Real sunscreen still matters!', hl: ['dermis'] },
       { id: 'touch', title: 'Touch', emoji: '✋', text: 'Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp.', hl: ['dermis', 'nerves'] },
       { id: 'defense', title: 'Immune patrol', emoji: '🛡️', text: 'Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut.', hl: ['immune', 'vessels'] },
     ],

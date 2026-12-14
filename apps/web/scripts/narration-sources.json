@@ -78,7 +78,7 @@
   },
   "lungs": {
     "title": "Lungs",
-    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run.",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries.",
     "subs": [
       [
         "airways",
@@ -255,6 +255,16 @@
         "balance",
         "Balance",
         "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team."
+      ],
+      [
+        "hemispheres",
+        "Two halves",
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan."
+      ],
+      [
+        "cerebellum",
+        "Cerebellum",
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip."
       ]
     ]
   },
@@ -415,7 +425,7 @@
       [
         "melanin",
         "Melanin",
-        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. More sun exposure often means more pigment — sunscreen still matters!"
+        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Real sunscreen still matters!"
       ],
       [
         "touch",
