@@ -363,7 +363,12 @@
       [
         "sealclamp",
         "Seal clamp",
-        "Seal clamp is the epi rings that lock sheet seal to the air–blood edge — a clamped barrier finish. Peel the pale **epi rings** on **Sheet seal** **epi pads** — mesh nest."
+        "Seal clamp is the epi rings that lock sheet seal to the air–blood edge — a clamped barrier finish. Peel **epi rings**, then tap **edge glue** **glue beads** that cement the rim — rings → glue, one nest."
+      ],
+      [
+        "edgeglue",
+        "Edge glue",
+        "Edge glue is the glue beads that cement seal clamp to the air–blood rim — sticky finish on the barrier. Peel the pale **glue beads** on **Seal clamp** **epi rings** — mesh nest."
       ],
       [
         "macrophage",
@@ -805,7 +810,12 @@
       [
         "bushydrive",
         "Bushy drive",
-        "Bushy drive is the drive sparks after spike amp — the push that fires bushy-cell timing. Peel the bright **drive sparks** on **Spike amp** **amp bars** — mesh nest."
+        "Bushy drive is the drive sparks after spike amp — the push that fires bushy-cell timing. Peel **drive sparks**, then tap **timing push** **push pulse** that sharpens the beat — drive → push, one nest."
+      ],
+      [
+        "timingpush",
+        "Timing push",
+        "Timing push is the push pulse after bushy drive — a sharpened beat that locks coincidence timing. Peel the bright **push pulse** on **Bushy drive** **drive sparks** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1116,7 +1126,12 @@
       [
         "biteguard",
         "Bite guard",
-        "Bite guard is the bite rim after meal guard — a chew-edge ring that keeps acid off healed enamel. Peel the green **bite rim** on **Meal guard** **meal canopy** — mesh nest."
+        "Bite guard is the bite rim after meal guard — a chew-edge ring that keeps acid off healed enamel. Peel **bite rim**, then tap **chew shield** **shield cap** that covers the bite — rim → cap, one nest."
+      ],
+      [
+        "chewshield",
+        "Chew shield",
+        "Chew shield is the shield cap after bite guard — a hard cover over the chew edge of healed enamel. Peel the green **shield cap** on **Bite guard** **bite rim** — mesh nest."
       ],
       [
         "tongue",
@@ -1569,7 +1584,12 @@
       [
         "placelock",
         "Place lock",
-        "Place lock is the lock pin after where lock — the pinned left/right place tag for maps. Peel the deep **lock pin** on **Where lock** **lock beacon** — mesh nest."
+        "Place lock is the lock pin after where lock — the pinned left/right place tag for maps. Peel **lock pin**, then tap **map anchor** **anchor stub** that stakes the place — pin → stub, one nest."
+      ],
+      [
+        "mapanchor",
+        "Map anchor",
+        "Map anchor is the anchor stub after place lock — a staked place tag on the auditory map. Peel the deep **anchor stub** on **Place lock** **lock pin** — mesh nest."
       ],
       [
         "nigra",
