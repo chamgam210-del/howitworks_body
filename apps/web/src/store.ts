@@ -610,7 +610,8 @@ export const useStore = create<State>((set, get) => ({
         brain: 'Nerve pathway toward the brain stem.',
       },
       lungs: {
-        smell: '👃 Sniff layer — open Turbinates or Sinuses to zoom deeper.',
+        smell: '👃 Sniff layer — open Nares or Turbinates to zoom deeper.',
+        nares: '👃 Nostril openings — air enters here before turbinates warm it.',
         turbinates: '🌀 Scroll shelves warm air — Sinuses are the cave layer next.',
         sinuses: '🫧 Skull air pockets — try Ethmoid, Frontal, or Maxillary chips.',
         ethmoid: '🐝 Honeycomb between the eyes — shares pressure with **sinus haze**.',
