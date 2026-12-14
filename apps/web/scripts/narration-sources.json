@@ -203,7 +203,12 @@
       [
         "endothelium",
         "Capillary endothelium",
-        "Capillary endothelium is the vessel skin lining pulmonary capillaries — the blood half of the gas swap. Peel the crimson **vessel skin** under **Blood–air barrier** **thin cross**; O₂ steps into red cells here — mesh nest."
+        "Capillary endothelium is the vessel skin lining pulmonary capillaries — the blood half of the gas swap. Peel **vessel skin**, then tap **Basement membrane** **glue sheet** sandwiched with type I — skin → glue, one nest."
+      ],
+      [
+        "basement",
+        "Basement membrane",
+        "The basement membrane is a shared glue sheet between type I cells and capillary endothelium — the middle of the blood–air sandwich. Peel the pale **glue sheet** under **Endothelium** **vessel skin**; gas still crosses the whole stack — mesh nest."
       ],
       [
         "macrophage",
@@ -485,7 +490,12 @@
       [
         "stereocilia",
         "Stereocilia",
-        "Stereocilia are the tip hairs on hair cells — graded bristles that open ion gates when the tectorial gel shears them. Peel the pink **tip hairs** tufts on **Inner** / **Outer** rows; tip links stitch them like zippers — mesh nest."
+        "Stereocilia are the tip hairs on hair cells — graded bristles that open ion gates when the tectorial gel shears them. Peel **tip hairs**, then tap **Tip links** **zipper links** that stitch tall to short hairs — tips → zippers, one nest."
+      ],
+      [
+        "tiplinks",
+        "Tip links",
+        "Tip links are molecular zipper links between stereocilia — pull opens the ion channel that starts the hearing zap. Peel the gold **zipper links** on **Stereocilia** **tip hairs**; **Tectorial** still shears the bundle — mesh nest."
       ],
       [
         "organofcorti",
@@ -626,7 +636,12 @@
       [
         "dentin",
         "Dentin",
-        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel the peach **ivory core**, then tap **Pulp** **nerve glow** at the tooth center — enamel → dentin → pulp."
+        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel **ivory core**, then nest **Dentinal tubules** **tube paths** or **Pulp** **nerve glow** — ivory → tubes / glow."
+      ],
+      [
+        "denttubules",
+        "Dentinal tubules",
+        "Dentinal tubules are microscopic tube paths through ivory — fluid and odontoblast processes carry cold and sweet toward pulp. Peel the peach **tube paths** lines in **Dentin** **ivory core**; **Odontoblasts** still make the wall — mesh nest."
       ],
       [
         "pulp",
@@ -636,7 +651,7 @@
       [
         "odontoblast",
         "Odontoblasts",
-        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel the peach **dentin makers** rim inside **Pulp** **nerve glow**; cold zips along their tubes — mesh nest."
+        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel the peach **dentin makers** rim inside **Pulp** **nerve glow**; **Dentinal tubules** still carry the zing — mesh nest."
       ],
       [
         "tongue",
@@ -929,7 +944,12 @@
       [
         "midbrain",
         "Midbrain",
-        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel **top stem**, then tap **Substantia nigra** **dopamine band** for the dark motor stripe — stem → band, one nest."
+        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel **top stem**, then nest **Superior colliculus** **gaze hill**, **Substantia nigra** **dopamine band**, or **Red nucleus** **crawl hub** — one click per nest."
+      ],
+      [
+        "colliculus",
+        "Superior colliculus",
+        "The superior colliculus is a midbrain gaze hill — it maps visual space and helps snap eyes toward sudden motion. Peel the amber **gaze hill** on **Midbrain** **top stem**; **Optic** paths still feed it — mesh nest."
       ],
       [
         "nigra",
