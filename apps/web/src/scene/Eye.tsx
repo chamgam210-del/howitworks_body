@@ -28,6 +28,19 @@ function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   )
 }
 
+function ReflexPupilStemBlinkLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!reflex && !pupil) return null
+  const stem = [V(0, 2.35, -0.04), V(0.1, 2.42, 0.06), V(0.28, 2.5, 0.12), V(0.42, 2.05, 0.14)]
+  const blink = life.blink > 0.32
+  return (
+    <Pulses poly={stem} count={blink ? 5 : 4} speed={blink ? 1.1 : 0.45} size={0.012} color="#fff36b" sys="nerves" phase={0.2} />
+  )
+}
+
 function ReflexPupilLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -364,6 +377,7 @@ export function Eye({ x }: { x: number }) {
         <CorneaLensLink />
         <RetinaCorneaRayLink />
         <AdrenalPupilLink />
+        <ReflexPupilStemBlinkLink />
         <ReflexPupilLink />
         <FlashRetinaMemoryLink />
         <FlashPupilCorneaLink />
