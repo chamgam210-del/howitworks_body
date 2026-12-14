@@ -91,7 +91,9 @@
       "muscles__smooth": "kokoro/muscles__smooth.wav",
       "muscles__fiber": "kokoro/muscles__fiber.wav",
       "blood__capillaries": "kokoro/blood__capillaries.wav",
-      "tummy__pancreas": "kokoro/tummy__pancreas.wav"
+      "tummy__pancreas": "kokoro/tummy__pancreas.wav",
+      "heart__pacemaker": "kokoro/heart__pacemaker.wav",
+      "tummy__bile": "kokoro/tummy__bile.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -173,7 +175,9 @@
       "muscles__smooth": "warm/muscles__smooth.wav",
       "muscles__fiber": "warm/muscles__fiber.wav",
       "blood__capillaries": "warm/blood__capillaries.wav",
-      "tummy__pancreas": "warm/tummy__pancreas.wav"
+      "tummy__pancreas": "warm/tummy__pancreas.wav",
+      "heart__pacemaker": "warm/heart__pacemaker.wav",
+      "tummy__bile": "warm/tummy__bile.wav"
     }
   }
 }
