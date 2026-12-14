@@ -57,6 +57,22 @@ function MelaninVitaminLink() {
   )
 }
 
+function InsulinThyroidThrottleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const thy = part === 'hormones' && sub === 'thyroid'
+  const panc = part === 'tummy' && sub === 'pancreas'
+  if (!thy && !panc) return null
+  const path = [V(-0.1, 1.62, 0.2), V(0.02, 1.78, 0.12), V(0.04, 2.2, 0.08), V(0, 2.48, 0.02)]
+  const spd = 0.16 + life.vent * 0.14 + (thy ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={path} count={thy && panc ? 6 : 5} speed={spd} size={0.013} color="#ffd43b" sys="hormones" />
+      <Pulses poly={path} count={4} speed={spd * 0.88} size={0.012} color="#ff9de2" sys="hormones" phase={0.42} />
+    </>
+  )
+}
+
 function ThyroidMouthLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -243,6 +259,7 @@ export function Hormones() {
       <PituitaryGrowthLink />
       <ThyroidCirculationLink />
       <ThyroidVentricleSqueezeLink />
+      <InsulinThyroidThrottleLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>

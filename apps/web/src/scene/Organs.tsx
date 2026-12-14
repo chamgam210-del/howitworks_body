@@ -33,14 +33,15 @@ function Ribcage() {
     const ribsOn = st.part === 'bones' && st.sub === 'ribs'
     const diaphPrev = st.part === 'lungs' && st.sub === 'diaphragm'
     const airPrev = st.part === 'lungs' && st.sub === 'airways'
+    const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const circPrev = st.part === 'heart' && st.sub === 'circulation'
-    const teach = ribsOn || diaphPrev || airPrev || circPrev
+    const teach = ribsOn || diaphPrev || airPrev || circPrev || atriaPrev
     const b = life.breath * (teach ? 1.45 : 1)
     const pump = circPrev ? 1 + 0.04 * life.vent : 1
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set((1 + 0.06 * b + lift) * pump, (1 + 0.02 * b + lift * 0.4) * pump, (1 + 0.1 * b + lift * 0.8) * pump)
     mat.userData.mult = teach ? 1 : 0.92
-    const cageInhale = ribsOn || diaphPrev || airPrev
+    const cageInhale = ribsOn || diaphPrev || airPrev || atriaPrev
     mat.emissiveIntensity = circPrev
       ? 0.12 + 0.18 * life.vent + 0.06 * life.breath
       : cageInhale ? 0.08 + 0.14 * life.breath + (airPrev && !ribsOn ? 0.04 : 0) : 0
@@ -291,8 +292,11 @@ function Lungs() {
       }
     }
     airIM.current.instanceMatrix.needsUpdate = true
+    const pulmDiaph = st.part === 'blood' && st.sub === 'pulmonary'
     const diaphTeach =
-      (st.part === 'lungs' && st.sub === 'diaphragm') || (st.part === 'muscles' && st.sub === 'smooth')
+      (st.part === 'lungs' && st.sub === 'diaphragm') ||
+      (st.part === 'muscles' && st.sub === 'smooth') ||
+      pulmDiaph
     const diaphJump = st.excite && diaphTeach
     diaphragmMat.emissiveIntensity = diaphTeach
       ? 0.35 + 0.35 * b + (diaphJump ? 0.22 * life.excite : 0)
@@ -816,6 +820,40 @@ function ValvePacemakerLink() {
     <>
       <Pulses poly={saToValve} count={valves && pace ? 5 : 4} speed={dub} size={0.014} color="#ffe066" sys="nerves" phase={0.05} />
       <Pulses poly={[V(0.04, 1.98, 0.1), V(0.02, 2.0, 0.11)]} count={3} speed={dub * 1.12} size={0.013} color="#ffd8a8" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
+function PacemakerValvesDubPhaseLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const pace = part === 'heart' && sub === 'pacemaker'
+  if (!valves && !pace) return null
+  const lub = [V(-0.11, 2.02, 0.12), V(-0.07, 2.04, 0.1), V(-0.05, 2.05, 0.09)]
+  const dub = [V(0.04, 1.98, 0.1), V(0.08, 2.0, 0.08), V(0.1, 2.02, 0.06)]
+  const lubSpd = 0.24 + life.atria * 0.42
+  const dubSpd = 0.2 + life.vent * 0.44
+  return (
+    <>
+      <Pulses poly={lub} count={valves && pace ? 5 : 4} speed={lubSpd} size={0.013} color="#ffe066" sys="nerves" phase={0.04} />
+      <Pulses poly={dub} count={4} speed={dubSpd} size={0.013} color="#ffd8a8" sys="heart" phase={0.58} />
+    </>
+  )
+}
+
+function RibAtriaCageFillLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!ribs && !atria) return null
+  const fill = [V(0, 2.12, 0.18), V(-0.03, 2.09, 0.12), V(-0.05, 2.06, 0.09), V(-0.06, 2.06, 0.08)]
+  const spd = 0.14 + life.breath * 0.22 + life.atria * 0.14
+  return (
+    <>
+      <Pulses poly={fill} count={ribs && atria ? 6 : 5} speed={spd} size={0.013} color="#fff0c0" sys="ribs" />
+      <Pulses poly={fill} count={4} speed={spd * 1.05} size={0.012} color="#ff9ab8" sys="heart" phase={0.3} />
     </>
   )
 }
@@ -1728,6 +1766,8 @@ export function Organs() {
       <PacemakerStressLink />
       <PacemakerVentricleLink />
       <ValvePacemakerLink />
+      <PacemakerValvesDubPhaseLink />
+      <RibAtriaCageFillLink />
       <ValveCirculationLink />
       <MemoryHemispheresLink />
       <StressCardiacLink />

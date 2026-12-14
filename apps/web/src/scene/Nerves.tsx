@@ -6,6 +6,30 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function SpinalReflexBlinkCoachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const spinal = part === 'nerves' && (sub === 'spinal' || sub === 'myelin')
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!reflex && !spinal && !pupil) return null
+  const coach = [V(0, 2.35, -0.04), V(0.12, 2.42, 0.08), V(0.28, 2.52, 0.14)]
+  const blink = life.blink > 0.32
+  const jump = excite && reflex
+  return (
+    <Pulses
+      poly={coach}
+      count={blink || jump ? 5 : 4}
+      speed={blink ? 1.15 : jump ? 0.98 : spinal ? 0.48 : 0.55}
+      size={0.012}
+      color="#fff36b"
+      sys="nerves"
+      phase={0.18}
+    />
+  )
+}
+
 function ReflexZapsFastLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -177,6 +201,7 @@ export function Nerves() {
       <ZapsSignalsStemLink />
       <ZapsMemoryMotorLink />
       <ReflexZapsFastLink />
+      <SpinalReflexBlinkCoachLink />
     </group>
   )
 }
