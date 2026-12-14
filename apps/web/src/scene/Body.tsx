@@ -94,7 +94,7 @@ export function Body() {
       shoes: shellMat(SHOES, { sheen: 0.16, roughness: 0.45, clearcoat: 0.18 }),
       hair: shellMat(HAIR, { sheen: 0.38, sheenColor: new THREE.Color('#6a4228'), roughness: 0.6 }),
       cheek: shellMat('#f2b4a8', { opacity: 0.52, roughness: 0.9, sheen: 0.12, transparent: true }),
-      nose: shellMat('#e7b28e', { roughness: 0.56, clearcoat: 0.08 }),
+      nose: shellMat('#e8b490', { roughness: 0.54, clearcoat: 0.1 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#3a2419'),
       lips: shellMat('#da6c82', { roughness: 0.26, sheen: 0.26 }),
