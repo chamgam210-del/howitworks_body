@@ -158,10 +158,10 @@ function ImmuneTraffic() {
     const plate = st.part === 'blood' && st.sub === 'platelets'
     const skinDef = st.part === 'skin' && st.sub === 'defense'
     const on = plate || skinDef
-    const dim = skinDef && !plate
-    const chase = plate && st.excite && life.excite > 0.25
+    const dim = skinDef && !plate && !st.excite
+    const chase = st.excite && (plate || skinDef) && life.excite > 0.25
     wMat.userData.mult = on ? (dim ? 0.55 : 1) : 0
-    pMat.userData.mult = plate ? 1 : 0
+    pMat.userData.mult = plate ? 1 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
     germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
     const rush = 1 + life.excite * (chase ? 4.5 : 2.2) + life.vent * 0.5
@@ -234,6 +234,27 @@ function LymphFlow() {
         <Pulses key={i} poly={poly} count={count} speed={speed + i * 0.02} size={size} color="#b8ff7a" sys="immune" />
       ))}
     </group>
+  )
+}
+
+function DefensePatrolLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const plate = part === 'blood' && sub === 'platelets'
+  const def = part === 'skin' && sub === 'defense'
+  if (!plate && !def) return null
+  const path = [V(0.14, 1.9, 0.22), V(0.16, 1.82, 0.16), V(0.1, 1.78, 0.12), V(0.06, 1.85, 0.1)]
+  const jump = excite && (plate || def)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 5 : plate ? 3 : 2}
+      speed={jump ? 0.35 : 0.12}
+      size={0.013}
+      color="#69db7c"
+      sys="immune"
+    />
   )
 }
 
@@ -397,6 +418,7 @@ export function Blood() {
       <CortisolSurge />
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
+      <DefensePatrolLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

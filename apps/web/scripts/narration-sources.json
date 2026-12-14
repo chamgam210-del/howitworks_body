@@ -67,7 +67,7 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Same defenders rush on Skin → Immune patrol."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Same defenders rush on Skin → Immune patrol — **Jump!** there too to sync the chase and amber platelet motes under the skin."
       ],
       [
         "capillaries",
@@ -98,7 +98,7 @@
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out. **Jump!** on either chip syncs the belly band and dome flare."
       ]
     ]
   },
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple. Lungs → **Diaphragm** previews the pink pulses between belly and dome; Jump! boosts both."
       ],
       [
         "fiber",
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** lights a faint pink trail to the butterfly gland."
       ],
       [
         "adrenal",
@@ -455,7 +455,7 @@
       [
         "defense",
         "Immune patrol",
-        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin."
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Open **Platelets & WBC** for vessel chasers; Jump! on either chip runs the germ chase and amber patch motes."
       ]
     ]
   }

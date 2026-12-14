@@ -6,6 +6,18 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ThyroidMouthLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const thy = part === 'hormones' && sub === 'thyroid'
+  const mouth = part === 'mouth' && (sub === 'teeth' || sub === 'chew')
+  if (!thy && !mouth) return null
+  const path = [V(0, 2.48, 0.02), V(0.03, 2.56, 0.18), V(0.06, 2.64, 0.34)]
+  return (
+    <Pulses poly={path} count={thy ? 3 : 2} speed={thy ? 0.14 : 0.09} size={0.012} color="#ff9de2" sys="hormones" />
+  )
+}
+
 function StressFeedback() {
   const calm = useStore((s) => s.part === 'hormones' && s.sub === 'stress' && !s.excite)
   const path = useMemo(
@@ -68,6 +80,10 @@ export function Hormones() {
     const ad = adrenalBurst ? 1.35 : 1
     if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
     if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s * ad)
+    const mouthLink = st.part === 'mouth' && (st.sub === 'teeth' || st.sub === 'chew')
+    const thyOn = st.part === 'hormones' && st.sub === 'thyroid'
+    thyMat.emissiveIntensity = thyOn || mouthLink ? 0.32 + 0.22 * Math.sin(life.t * 2.5) : 0.3
+    thyMat.userData.mult = thyOn || mouthLink ? 1 : 0.75
   })
 
   return (
@@ -89,6 +105,7 @@ export function Hormones() {
       </instancedMesh>
       <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
       <StressFeedback />
+      <ThyroidMouthLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>

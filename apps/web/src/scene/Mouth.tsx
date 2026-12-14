@@ -66,6 +66,8 @@ export function Mouth() {
       spitIM.current.setMatrixAt(i, dummy.matrix)
     }
     spitIM.current.instanceMatrix.needsUpdate = true
+    const thyLink = st.part === 'hormones' && st.sub === 'thyroid'
+    toothMat.emissiveIntensity = thyLink ? 0.14 + 0.1 * Math.sin(life.t * 2) : 0.08
     const enamelOn = st.part === 'mouth' && st.sub === 'enamel'
     enamelMat.userData.mult = enamelOn ? 1 : 0
     enamelMat.emissiveIntensity = enamelOn ? 0.25 + 0.2 * Math.sin(life.t * 2) : 0
