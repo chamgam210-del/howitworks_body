@@ -158,9 +158,14 @@
         "The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost! Brain → **Head senses** links **eye-ear map** when you tour face features together."
       ],
       [
+        "canal",
+        "Ear canal",
+        "The auditory tube funnels sound from the pinna to the drum; cerumen (earwax) traps junk before it reaches the middle ear. Peel shows cyan **canal wave** tubes on both sides — tap to open this chip; **Outer ear** **canal boost** when Sounds ripple. **Eardrum** **wave drum** next."
+      ],
+      [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — open **Middle ear bones** (peel + tap the amber chain behind the drum) for the hammer→anvil→stirrup lever cartoon. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Middle ear bones** pairs **bone amp** zips on ripple — puff **bone amp**; **cochlea leap** toward the spiral. **Semicircular canals** **dub weave** on mid-beat."
+        "The tympanic membrane vibrates with the sound wave. Ears → **Ear canal** sends **wave drum** zips on Sounds — puff **wave drum** / **canal boost**; **Middle ear bones** **bone amp**. Turn **Sounds** on for heartbeat ripples in the mix."
       ],
       [
         "ossicles",
@@ -222,6 +227,11 @@
         "glands",
         "Salivary glands",
         "Three pairs wet the mouth: by the ear (parotid), under the jaw, and under the tongue. Open from **Head senses** cheek portals or peel and tap the pink gland beads — puff **gland drip** toward **Saliva** / **Chew**. Lungs → **Sinuses** still shares mucus **sinus haze** for the nasal half of flavor."
+      ],
+      [
+        "tonsils",
+        "Tonsils",
+        "Palatine tonsils are lymph tissue guards at the throat — they sample germs from food and air before you swallow. Peel the green **gate** beads beside the tongue; Blood → **Lymph** **tonsil gate** zips match **Enamel** shields — puff **tonsil gate** / **throat patrol**."
       ]
     ]
   },
@@ -284,12 +294,12 @@
       [
         "sensory",
         "Head senses",
-        "Eyes, ears, nose, and tongue are neighborhood sensors feeding specialized cortex maps — vision, hearing, smell, taste, plus balance tied to the cerebellum. Violet **portals** jump to tours; nested meshes include **cochlea spiral**, **sinus** pockets, **tear** beads, and a **skull** crown hop to **Bones → Skull**. Puff **eye-ear map**, **flavor team**, **sinus haze**, **cochlea leap**."
+        "Eyes, ears, nose, tongue, and cheek touch are neighborhood sensors feeding cortex maps. Violet **portals** to **Ear canal**, **Face touch**, **Enamel** / **Tonsils**, **Thyroid** neck, plus vestibule otoliths and cranial stem hub. Puff **cheek spark**, **canal boost**, **tonsil gate**, **audio zaps**."
       ],
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Nerves → **Reflex arc** shares gold **fast arc** zips spine↔cortex on Jump! — puff **fast arc** on reflex chip. Brain → **Memory** sends gold **motor recall** down toward the arm on Jump! — puff **motor recall** / **zap train**. **Two halves** L/R mirror. **Skull** crest zips."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. Ears → **Cochlea** **audio zaps** streak when **Sounds** maps pitch — puff **audio zaps**; **live map** with CN VIII. **Reflex arc** **fast arc** on Jump!; **Memory** **motor recall**."
       ],
       [
         "memory",
@@ -496,6 +506,11 @@
         "defense",
         "Immune patrol",
         "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Steady **node loop** arcs link all three chips without Jump! — puff **steady patrol** / **rush nodes** on Jump!. Blood → **Platelets** still runs the germ chase animation."
+      ],
+      [
+        "face",
+        "Face touch",
+        "Cheeks, lips, and forehead pack mechanoreceptors — you feel wind, a kiss, or a bug landing. Peel shows amber **cheek spark** spots; they send zips toward **Brain → Head senses** and **Nerves → Myelin**. Mouth → **Tonsils** **throat patrol** at the throat gate."
       ]
     ]
   }

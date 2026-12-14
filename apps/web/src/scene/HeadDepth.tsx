@@ -131,6 +131,7 @@ function HeadPortals() {
       s.part === 'ears' ||
       s.part === 'mouth' ||
       s.part === 'hormones' ||
+      s.part === 'skin' ||
       (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) ||
       (s.part === 'bones' && s.sub === 'skull')
     )
@@ -169,6 +170,11 @@ function HeadPortals() {
     { pos: [0, 2.93, -0.04], scale: 0.045, part: 'ears', sub: 'brain' },
     { pos: [0.04, 2.91, 0.06], scale: 0.04, part: 'hormones', sub: 'pituitary' },
     { pos: [-0.28, 2.88, -0.06], scale: 0.038, part: 'ears', sub: 'balance', side: -1 },
+    { pos: [-0.39, 2.805, 0.02], scale: 0.038, part: 'ears', sub: 'canal', side: -1 },
+    { pos: [0, 2.54, 0.34], scale: 0.045, part: 'hormones', sub: 'thyroid' },
+    { pos: [0.22, 2.78, 0.34], scale: 0.038, part: 'skin', sub: 'face' },
+    { pos: [0.04, 2.68, 0.43], scale: 0.036, part: 'mouth', sub: 'enamel' },
+    { pos: [0, 2.6, 0.37], scale: 0.034, part: 'mouth', sub: 'tonsils' },
   ]
 
   return (
@@ -485,6 +491,153 @@ function SalivaryGlandBeads() {
   )
 }
 
+function CanalDrumWaveLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const canal = part === 'ears' && sub === 'canal'
+  const drum = part === 'ears' && sub === 'drum'
+  const outer = part === 'ears' && sub === 'outer'
+  if (!canal && !drum && !outer) return null
+  const wave = [V(-0.4, 2.8, 0.06), V(-0.39, 2.8, 0.0), V(-0.38, 2.8, -0.02)]
+  const spd = 0.4 + life.soundRipple * 0.7
+  return <Pulses poly={wave} count={canal || drum ? 6 : 4} speed={spd} size={0.012} color="#b8f2ff" sys="ears" phase={0.1} />
+}
+
+function CochleaAudioZapLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sound = useStore((s) => s.sound)
+  const coch = part === 'ears' && sub === 'cochlea'
+  const zaps = part === 'brain' && sub === 'zaps'
+  const earBrain = part === 'ears' && sub === 'brain'
+  if (!coch && !zaps && !earBrain && !sound) return null
+  const audio = [V(-0.33, 2.84, -0.05), V(-0.2, 2.9, -0.04), V(-0.1, 2.95, -0.05), V(0.08, 3.0, 0.0)]
+  const spd = sound ? 0.55 + life.soundRipple * 0.4 : 0.32
+  return <Pulses poly={audio} count={sound || coch ? 6 : 4} speed={spd} size={0.012} color="#fff36b" sys="nerves" phase={0.15} />
+}
+
+function FaceTouchSensoryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const face = part === 'skin' && sub === 'face'
+  const sensory = part === 'brain' && sub === 'sensory'
+  const touch = part === 'skin' && sub === 'touch'
+  if (!face && !sensory && !touch) return null
+  const cheek = [V(-0.24, 2.78, 0.34), V(-0.12, 2.86, 0.2), V(-0.06, 2.94, 0.08)]
+  return <Pulses poly={cheek} count={face ? 5 : 3} speed={0.34} size={0.011} color="#ffc9a8" sys="dermis" phase={0.2} />
+}
+
+function TonsilLymphGateLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tonsil = part === 'mouth' && sub === 'tonsils'
+  const lymph = part === 'blood' && sub === 'lymph'
+  const enamel = part === 'mouth' && sub === 'enamel'
+  if (!tonsil && !lymph && !enamel) return null
+  const gate = [V(0.06, 2.6, 0.36), V(0.04, 2.58, 0.3), V(0.02, 2.55, 0.22)]
+  return <Pulses poly={gate} count={tonsil || lymph ? 5 : 4} speed={0.26} size={0.012} color="#69db7c" sys="immune" phase={0.12} />
+}
+
+function EarCanalTubes() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#b8f2ff', { opacity: 0.7, emissiveIntensity: 0.45 }), [])
+  const canalTap = insideTap('ears', 'ears', undefined, 'canal')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'canal' || sub === 'outer' || sub === 'drum')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.5 + life.soundRipple * 0.35 : 0.2
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.39, 2.805, 0.02]}
+          rotation={[0, side * 0.5, 0]}
+          scale={[0.018, 0.012, 0.035]}
+          material={mat}
+          onClick={canalTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <capsuleGeometry args={[1, 0.8, 4, 8]} />
+        </mesh>
+      ))}
+      <CanalDrumWaveLink />
+    </group>
+  )
+}
+
+function FaceTouchSpots() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('dermis', '#ffc9a8', { emissiveIntensity: 0.35 }), [])
+  const faceTap = insideTap('dermis', 'skin', undefined, 'face')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'skin' && (sub === 'face' || sub === 'touch')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.45 + 0.1 * Math.sin(life.t * 2.5) : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  const spots: [number, number, number][] = [
+    [-0.24, 2.78, 0.34],
+    [0.24, 2.78, 0.34],
+    [0, 2.82, 0.36],
+  ]
+
+  return (
+    <group ref={root}>
+      {spots.map((pos, i) => (
+        <mesh key={i} position={pos} scale={0.012} material={mat} onClick={faceTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <FaceTouchSensoryLink />
+    </group>
+  )
+}
+
+function EnamelTonsilNest() {
+  const root = useRef<THREE.Group>(null!)
+  const enamelMat = useMemo(() => sysMat('mouth', '#f8f0ff', { emissiveIntensity: 0.4 }), [])
+  const tonsilMat = useMemo(() => sysMat('immune', '#69db7c', { emissiveIntensity: 0.45 }), [])
+  const enamelTap = insideTap('mouth', 'mouth', undefined, 'enamel')
+  const tonsilTap = insideTap('mouth', 'mouth', undefined, 'tonsils')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    enamelMat.userData.mult = on ? 1 : 0.35
+    tonsilMat.userData.mult = on ? 1 : 0.3
+  })
+
+  return (
+    <group ref={root}>
+      {([-0.04, 0.04] as const).map((x) => (
+        <mesh key={x} position={[x, 2.68, 0.42]} scale={0.01} material={enamelMat} onClick={enamelTap} onPointerOver={hover} onPointerOut={unhover}>
+          <boxGeometry args={[1, 0.6, 0.5]} />
+        </mesh>
+      ))}
+      {([-0.06, 0.06] as const).map((x) => (
+        <mesh key={'t' + x} position={[x, 2.6, 0.35]} scale={0.011} material={tonsilMat} onClick={tonsilTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <TonsilLymphGateLink />
+    </group>
+  )
+}
+
 function CranialStemHub() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('nerves', '#fff36b', { emissiveIntensity: 0.5 }), [])
@@ -551,6 +704,10 @@ export function HeadDepth() {
       <SinusPockets />
       <MiddleEarBones />
       <CochleaSpiralNest />
+      <CochleaAudioZapLink />
+      <EarCanalTubes />
+      <FaceTouchSpots />
+      <EnamelTonsilNest />
       <TearBeads />
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
