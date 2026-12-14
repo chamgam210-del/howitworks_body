@@ -85,7 +85,7 @@ function Welcome() {
         <h1>Hi, I'm Milo!</h1>
         <p>My body is busy right now. Can you see my tummy going up and down? That is me breathing!</p>
         <button className="btn big go" onClick={() => { start(); unlockAudio() }}>
-          ▶️ <b>Let's explore!</b>
+          🚀 <b>Let's explore!</b>
         </button>
       </div>
     </div>
