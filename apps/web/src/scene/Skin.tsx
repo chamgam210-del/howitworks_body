@@ -1,0 +1,97 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat } from '../materials'
+import { life } from '../life'
+import { useStore } from '../store'
+import { Pulses, V, hover, unhover, insideTap } from './common'
+
+export function Skin() {
+  const layers = useRef<THREE.Group>(null!)
+  const sweatIM = useRef<THREE.InstancedMesh>(null!)
+  const nodes = useRef<THREE.Group>(null!)
+  const epi = useMemo(() => sysMat('dermis', '#ffd8b5', { opacity: 0.92 }), [])
+  const derm = useMemo(() => sysMat('dermis', '#e8a87c', { opacity: 0.85 }), [])
+  const hypo = useMemo(() => sysMat('dermis', '#ffc9a8', { opacity: 0.7 }), [])
+  const sweatMat = useMemo(() => sysMat('sweat', '#9be7ff', { emissiveIntensity: 0.45, opacity: 0.8 }), [])
+  const immuneMat = useMemo(() => sysMat('immune', '#7bd34a', { emissiveIntensity: 0.35 }), [])
+  const melaninMat = useMemo(() => sysMat('dermis', '#c47a5a', { emissiveIntensity: 0.12 }), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const N = 18
+
+  const layerTap = insideTap('dermis', 'skin', undefined, 'layers')
+  const sweatTap = insideTap('sweat', 'skin', undefined, 'sweat')
+  const sunTap = insideTap('dermis', 'skin', undefined, 'melanin')
+  const defTap = insideTap('immune', 'skin', undefined, 'defense')
+
+  useFrame((_, dt) => {
+    const st = useStore.getState()
+    const peel = st.part === 'skin' && st.sub === 'layers' ? 0.22 + 0.12 * Math.sin(life.t * 1.5) : 0.08
+    if (layers.current) layers.current.position.z = peel
+    const sweatOn = st.part === 'skin' && (st.sub === 'sweat' || life.excite > 0.35)
+    const spd = sweatOn ? 0.35 + life.excite * 0.4 : 0.08
+    let off = (life.t * spd) % 1
+    for (let i = 0; i < N; i++) {
+      const u = (off + i / N) % 1
+      const side = i % 2 ? 1 : -1
+      dummy.position.set(side * (0.06 + (i % 5) * 0.02), 1.55 + u * 0.55, 0.38 + Math.sin(i * 2.1) * 0.03)
+      dummy.scale.setScalar(sweatOn ? 0.012 + 0.008 * Math.sin(u * Math.PI) : 0.006)
+      dummy.updateMatrix()
+      sweatIM.current.setMatrixAt(i, dummy.matrix)
+    }
+    sweatIM.current.instanceMatrix.needsUpdate = true
+    if (nodes.current) {
+      const show = st.part === 'skin' && st.sub === 'defense'
+      nodes.current.visible = show || st.part === 'skin'
+      nodes.current.children.forEach((c, i) => {
+        c.scale.setScalar(show ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
+      })
+    }
+    melaninMat.emissiveIntensity = st.sub === 'melanin' ? 0.35 + 0.2 * Math.sin(life.t * 2) : 0.12
+  })
+
+  const nodePos: [number, number, number][] = [
+    [-0.15, 1.85, 0.25], [0.18, 1.72, 0.22], [-0.22, 1.55, 0.28], [0.12, 2.05, 0.2],
+  ]
+
+  return (
+    <group position={[0.05, 0, 0]}>
+      <group ref={layers} position={[0, 1.78, 0.32]}>
+        <mesh scale={[0.42, 0.55, 0.04]} material={epi} onClick={layerTap} onPointerOver={hover} onPointerOut={unhover}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+        <mesh position={[0, 0, -0.045]} scale={[0.4, 0.5, 0.035]} material={derm} onClick={layerTap}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+        <mesh position={[0, 0, -0.085]} scale={[0.38, 0.46, 0.03]} material={hypo} onClick={layerTap}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+        {[
+          [-0.12, 0.15, 0.025], [0.1, -0.1, 0.02], [0.05, 0.2, 0.022],
+        ].map((p, i) => (
+          <mesh key={i} position={p as [number, number, number]} scale={0.035} material={melaninMat} onClick={sunTap}>
+            <icosahedronGeometry args={[1, 0]} />
+          </mesh>
+        ))}
+      </group>
+      <instancedMesh ref={sweatIM} args={[undefined, undefined, N]} material={sweatMat} frustumCulled={false} onClick={sweatTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </instancedMesh>
+      <group ref={nodes}>
+        {nodePos.map((p, i) => (
+          <mesh key={i} position={p} scale={0.04} material={immuneMat} onClick={defTap}>
+            <icosahedronGeometry args={[1, 1]} />
+          </mesh>
+        ))}
+      </group>
+      <Pulses
+        poly={[V(-0.15, 1.85, 0.25), V(0, 1.9, 0.3), V(0.15, 1.95, 0.28)]}
+        count={4}
+        speed={0.25}
+        size={0.014}
+        color="#b8ff9e"
+        sys="immune"
+      />
+    </group>
+  )
+}

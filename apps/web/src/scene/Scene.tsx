@@ -15,9 +15,9 @@ import { focusFor, PARTS, visFor } from '../data'
 import { life, updateLife } from '../life'
 import { useStore } from '../store'
 
-const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'kidneys', 'ears', 'mouth', 'eyeIn', 'air']
+const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'kidneys', 'ears', 'mouth', 'dermis', 'sweat', 'immune', 'eyeIn', 'air']
 
-const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.55, heart: 1.05, lungs: 1.15, eye: 2.0, brain: 1.45, tummy: 1.35, bones: 1.25, kidneys: 1.3, ears: 1.85, mouth: 2.1 }
+const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.55, heart: 1.05, lungs: 1.15, eye: 2.0, brain: 1.45, tummy: 1.35, bones: 1.25, kidneys: 1.3, ears: 1.85, mouth: 2.1, skin: 1.2 }
 
 const hud: Record<string, HTMLElement | null> = {}
 const ease = (x: number) => x * x * (3 - 2 * x)

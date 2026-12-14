@@ -34,6 +34,7 @@ function PinLayer() {
         { id: 'tummy', emoji: '🍎', label: 'Tummy', pos: [0.45, 1.55, 0.35], inOnly: true, onTap: go('tummy') },
         { id: 'bones', emoji: '🦴', label: 'Bones', pos: [0.0, 1.05, 0.25], inOnly: true, onTap: go('bones') },
         { id: 'kidneys', emoji: '💧', label: 'Kidneys', pos: [-0.35, 1.48, -0.15], inOnly: true, onTap: go('kidneys') },
+        { id: 'skin', emoji: '🧴', label: 'Skin', pos: [0.55, 1.85, 0.38], inOnly: true, onTap: go('skin') },
       ]
     }
     const subPos: Record<string, [number, number, number]> = {
@@ -41,7 +42,8 @@ function PinLayer() {
       airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2], diaphragm: [0.05, 1.72, 0.35],
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
       outer: [-0.48, 2.82, 0.12], drum: [-0.38, 2.8, 0.02], cochlea: [-0.32, 2.84, -0.04], earsBalance: [-0.28, 2.88, -0.06], earsBrain: [0.05, 2.98, -0.05],
-      teeth: [0.05, 2.7, 0.48], tongue: [0.02, 2.65, 0.46], chew: [0.08, 2.66, 0.42],
+      teeth: [0.05, 2.7, 0.48], tongue: [0.02, 2.65, 0.46], chew: [0.08, 2.66, 0.42], saliva: [0.12, 2.64, 0.44],
+      layers: [0.12, 1.82, 0.42], sweat: [0.42, 1.72, 0.4], melanin: [0.02, 1.95, 0.38], defense: [-0.18, 1.88, 0.32],
       bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25],

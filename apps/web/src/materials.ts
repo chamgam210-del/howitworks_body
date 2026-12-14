@@ -3,6 +3,7 @@ import * as THREE from 'three'
 export type Sys =
   | 'skin' | 'skull' | 'spine' | 'ribs' | 'limbBones' | 'muscles' | 'vessels'
   | 'trunk' | 'nerves' | 'heart' | 'lungs' | 'brain' | 'gut' | 'kidneys' | 'ears' | 'mouth'
+  | 'dermis' | 'sweat' | 'immune'
   | 'eyeIn' | 'eyeOut' | 'air'
 
 export const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100)

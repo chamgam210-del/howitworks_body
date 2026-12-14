@@ -14,10 +14,15 @@ export function Mouth() {
   const toothMat = useMemo(() => sysMat('mouth', '#fffef8', { opacity: 1, emissiveIntensity: 0.08 }), [])
   const gumMat = useMemo(() => sysMat('mouth', '#ff8fab', { opacity: 0.85 }), [])
   const tongueMat = useMemo(() => sysMat('mouth', '#ff6b8a', { emissiveIntensity: 0.18 }), [])
+  const spitMat = useMemo(() => sysMat('mouth', '#b8f0ff', { emissiveIntensity: 0.5, opacity: 0.85 }), [])
+  const spitIM = useRef<THREE.InstancedMesh>(null!)
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const M = 10
 
   const teethTap = insideTap('mouth', 'mouth', undefined, 'teeth')
   const tongueTap = insideTap('mouth', 'mouth', undefined, 'tongue')
   const chewTap = insideTap('mouth', 'mouth', undefined, 'chew')
+  const salivaTap = insideTap('mouth', 'mouth', undefined, 'saliva')
 
   useFrame(() => {
     const st = useStore.getState()
@@ -29,6 +34,15 @@ export function Mouth() {
     tongue.current.scale.set(1 + c * 0.15, 1 + c * 0.1, 1)
     teethBot.current.position.y = -open * 0.35
     teethTop.current.position.y = open * 0.12
+    const spitOn = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew')
+    for (let i = 0; i < M; i++) {
+      const ph = (life.t * 0.9 + i * 0.11) % 1
+      dummy.position.set((i - M / 2) * 0.015, -0.02 + ph * 0.06, 0.03 + Math.sin(i + life.t * 4) * 0.01)
+      dummy.scale.setScalar(spitOn ? 0.008 + c * 0.01 : 0)
+      dummy.updateMatrix()
+      spitIM.current.setMatrixAt(i, dummy.matrix)
+    }
+    spitIM.current.instanceMatrix.needsUpdate = true
   })
 
   const row = (n: number, y: number, s: number) =>
@@ -61,6 +75,9 @@ export function Mouth() {
           <icosahedronGeometry args={[1, 1]} />
         </mesh>
       </group>
+      <instancedMesh ref={spitIM} args={[undefined, undefined, M]} material={spitMat} frustumCulled={false} onClick={salivaTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </instancedMesh>
     </group>
   )
 }
