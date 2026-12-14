@@ -282,6 +282,10 @@ function HeadPortals() {
     { pos: [-0.328, 2.838, -0.042], scale: 0.028, part: 'ears', sub: 'haircells', side: -1 },
     { pos: [-0.27, 2.89, -0.07], scale: 0.034, part: 'ears', sub: 'canalloops', side: -1 },
     { pos: [0, 2.93, 0.03], scale: 0.036, part: 'brain', sub: 'csf' },
+    { pos: [0.18, 2.855, 0.44], scale: 0.03, part: 'eye', sub: 'conjunctiva' },
+    { pos: [0.12, 2.86, 0.28], scale: 0.028, part: 'eye', sub: 'opticdisc' },
+    { pos: [-0.325, 2.832, -0.04], scale: 0.026, part: 'ears', sub: 'stria', side: -1 },
+    { pos: [-0.265, 2.892, -0.072], scale: 0.024, part: 'ears', sub: 'cupula', side: -1 },
   ]
 
   return (
@@ -930,15 +934,16 @@ function VestibuleBalanceStemLink() {
   const vest = part === 'ears' && sub === 'vestibule'
   const otol = part === 'ears' && sub === 'otoliths'
   const loops = part === 'ears' && sub === 'canalloops'
+  const cup = part === 'ears' && sub === 'cupula'
   const bal = part === 'ears' && sub === 'balance'
   const brainBal = part === 'brain' && sub === 'balance'
   const earBrain = part === 'ears' && sub === 'brain'
-  if (!vest && !otol && !loops && !bal && !brainBal && !earBrain) return null
+  if (!vest && !otol && !loops && !cup && !bal && !brainBal && !earBrain) return null
   const sway = [V(-0.3, 2.86, -0.07), V(-0.2, 2.9, -0.06), V(-0.08, 2.94, -0.05), V(0, 2.95, -0.06)]
   const wobble = life.excite > 0.3 ? 0.55 + life.excite * 0.25 : 0.32
   return (
     <>
-      <Pulses poly={sway} count={vest || otol || loops || bal ? 6 : 4} speed={wobble} size={0.012} color="#ffe066" sys="ears" phase={0.12} />
+      <Pulses poly={sway} count={vest || otol || loops || cup || bal ? 6 : 4} speed={wobble} size={0.012} color="#ffe066" sys="ears" phase={0.12} />
       <Pulses poly={sway} count={earBrain || brainBal ? 5 : 3} speed={wobble * 0.85} size={0.011} color="#fff36b" sys="nerves" phase={0.38} />
     </>
   )
@@ -4110,10 +4115,11 @@ function HairCellCochleaAudioLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const hair = part === 'ears' && sub === 'haircells'
+  const stria = part === 'ears' && sub === 'stria'
   const coch = part === 'ears' && sub === 'cochlea'
   const endo = part === 'ears' && sub === 'endolymph'
   const earBrain = part === 'ears' && sub === 'brain'
-  if (!hair && !coch && !endo && !earBrain) return null
+  if (!hair && !stria && !coch && !endo && !earBrain) return null
   const comb = [V(-0.328, 2.838, -0.042), V(-0.2, 2.9, -0.05)]
   const spd = 0.32 + life.soundRipple * 0.45
   return (
@@ -4130,7 +4136,7 @@ function CochlearHairCellComb() {
   const hairTap = insideTap('ears', 'ears', undefined, 'haircells')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'haircells' || sub === 'cochlea' || sub === 'endolymph')
+  const on = part === 'ears' && (sub === 'haircells' || sub === 'stria' || sub === 'cochlea' || sub === 'endolymph')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -4162,15 +4168,16 @@ function CanalLoopsSpinCoachLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const loops = part === 'ears' && sub === 'canalloops'
+  const cup = part === 'ears' && sub === 'cupula'
   const bal = part === 'ears' && sub === 'balance'
   const cere = part === 'brain' && sub === 'cerebellum'
   const brainBal = part === 'brain' && sub === 'balance'
-  if (!loops && !bal && !cere && !brainBal) return null
+  if (!loops && !cup && !bal && !cere && !brainBal) return null
   const arc = [V(-0.27, 2.89, -0.07), V(-0.12, 2.94, -0.06), V(0.08, 2.86, -0.12)]
   const wobble = life.excite > 0.3 ? 0.6 + life.excite * 0.3 : 0.34
   return (
     <>
-      <Pulses poly={arc} count={loops || bal ? 6 : 4} speed={wobble} size={0.011} color="#cc5de8" sys="ears" phase={0.11} />
+      <Pulses poly={arc} count={loops || cup || bal ? 6 : 4} speed={wobble} size={0.011} color="#cc5de8" sys="ears" phase={0.11} />
       <Pulses poly={arc} count={cere || brainBal ? 5 : 2} speed={wobble * 0.85} size={0.01} color="#b197fc" sys="brain" phase={0.4} />
     </>
   )
@@ -4191,7 +4198,7 @@ function SemicircularCanalLoopArcs() {
   const loopsTap = insideTap('ears', 'ears', undefined, 'canalloops')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'canalloops' || sub === 'balance' || sub === 'vestibule')
+  const on = part === 'ears' && (sub === 'canalloops' || sub === 'cupula' || sub === 'balance' || sub === 'vestibule')
 
   const arcs: { pos: [number, number, number]; rot: [number, number, number]; scale: number }[] = [
     { pos: [-0.27, 2.895, -0.07], rot: [0.5, 0.2, 0.8], scale: 0.028 },
@@ -4235,6 +4242,165 @@ function CsfStemFloatLink() {
   if (!csf && !men && !stem) return null
   const drip = [V(0, 2.93, 0.03), V(0, 2.91, -0.01), V(0, 2.88, -0.02)]
   return <Pulses poly={drip} count={csf || men ? 5 : 3} speed={0.16} size={0.009} color="#a5d8ff" sys="brain" phase={0.18} />
+}
+
+function CupulaLoopFlagLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cup = part === 'ears' && sub === 'cupula'
+  const loops = part === 'ears' && sub === 'canalloops'
+  const bal = part === 'ears' && sub === 'balance'
+  if (!cup && !loops && !bal) return null
+  const flag = [V(-0.265, 2.892, -0.072), V(-0.27, 2.89, -0.07)]
+  const wobble = life.excite > 0.35 ? 0.65 : 0.3
+  return <Pulses poly={flag} count={cup || loops ? 5 : 3} speed={wobble} size={0.01} color="#ff8fab" sys="ears" phase={0.15} />
+}
+
+function CupulaCanalFlagTuft() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ff8fab', { emissiveIntensity: 0.46 }), [])
+  const cupTap = insideTap('ears', 'ears', undefined, 'cupula')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'cupula' || sub === 'canalloops' || sub === 'balance')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const sway = on ? 0.25 * Math.sin(life.t * (life.excite > 0.3 ? 5 : 2.5)) : 0
+    root.current.rotation.z = sway
+    mat.emissiveIntensity = on ? 0.55 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[-0.265, 2.892, -0.072]}>
+      <mesh scale={[0.008, 0.022, 0.006]} material={mat} onClick={cupTap} onPointerOver={hover} onPointerOut={unhover}>
+        <coneGeometry args={[1, 1.4, 6]} />
+      </mesh>
+      <CupulaLoopFlagLink />
+    </group>
+  )
+}
+
+function StriaEndolymphIonLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const stria = part === 'ears' && sub === 'stria'
+  const endo = part === 'ears' && sub === 'endolymph'
+  const hair = part === 'ears' && sub === 'haircells'
+  if (!stria && !endo && !hair) return null
+  const rail = [V(-0.325, 2.832, -0.04), V(-0.328, 2.838, -0.042)]
+  return <Pulses poly={rail} count={stria || endo ? 5 : 3} speed={0.26 + life.soundRipple * 0.2} size={0.009} color="#e03131" sys="vessels" phase={0.12} />
+}
+
+function StriaVascularisIonRail() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#e03131', { emissiveIntensity: 0.44 }), [])
+  const striaTap = insideTap('vessels', 'ears', undefined, 'stria')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'stria' || sub === 'endolymph' || sub === 'haircells' || sub === 'cochlea')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.52 + life.soundRipple * 0.25 : 0.16
+    mat.userData.mult = on ? 1 : 0.42
+  })
+
+  return (
+    <group ref={root} position={[-0.325, 2.832, -0.04]}>
+      <mesh rotation={[0, 0.4, 0.6]} scale={[0.022, 0.006, 0.008]} material={mat} onClick={striaTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <StriaEndolymphIonLink />
+    </group>
+  )
+}
+
+function ConjunctivaTearVeilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const conj = part === 'eye' && sub === 'conjunctiva'
+  const tears = part === 'eye' && sub === 'tears'
+  const scl = part === 'eye' && sub === 'sclera'
+  if (!conj && !tears && !scl) return null
+  const veil = [V(0.18, 2.855, 0.44), V(0.16, 2.85, 0.41)]
+  return <Pulses poly={veil} count={conj || tears ? 4 : 3} speed={0.2} size={0.009} color="#d0ebff" sys="eyeOut" phase={0.14} />
+}
+
+function ConjunctivaClearVeilSheath() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeOut', '#d0ebff', {
+        opacity: 0.2,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.32,
+      }),
+    [],
+  )
+  const conjTap = insideTap('eyeOut', 'eye', undefined, 'conjunctiva')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'conjunctiva' || sub === 'sclera' || sub === 'tears')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.opacity = on ? 0.28 : 0.12
+    mat.emissiveIntensity = on ? 0.42 : 0.14
+    mat.userData.mult = on ? 1 : 0.38
+  })
+
+  return (
+    <group ref={root} position={[0.17, 2.854, 0.41]}>
+      <mesh scale={0.048} material={mat} onClick={conjTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <ConjunctivaTearVeilLink />
+    </group>
+  )
+}
+
+function OpticDiscNerveCableLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const disc = part === 'eye' && sub === 'opticdisc'
+  const nerve = part === 'eye' && sub === 'opticnerve'
+  const ret = part === 'eye' && sub === 'retina'
+  const ch = part === 'eye' && sub === 'chiasm'
+  if (!disc && !nerve && !ret && !ch) return null
+  const dot = [V(0.12, 2.86, 0.28), V(0.1, 2.85, 0.26), V(0, 2.88, 0.1)]
+  return (
+    <>
+      <Pulses poly={dot} count={disc || nerve ? 5 : 3} speed={0.22} size={0.01} color="#343a40" sys="eyeIn" phase={0.1} />
+      <Pulses poly={dot} count={ch ? 4 : 2} speed={0.24} size={0.009} color="#fff36b" sys="nerves" phase={0.35} />
+    </>
+  )
+}
+
+function OpticDiscBlindSpotHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeIn', '#343a40', { emissiveIntensity: 0.4 }), [])
+  const discTap = insideTap('eyeIn', 'eye', undefined, 'opticdisc')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'opticdisc' || sub === 'opticnerve' || sub === 'retina')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.5 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.12, 2.86, 0.28]}>
+      <mesh scale={0.016} material={mat} onClick={discTap} onPointerOver={hover} onPointerOut={unhover}>
+        <circleGeometry args={[1, 12]} />
+      </mesh>
+      <OpticDiscNerveCableLink />
+    </group>
+  )
 }
 
 function CsfVentricularFloatBeads() {
@@ -4310,6 +4476,7 @@ export function HeadDepth() {
       <ChordaTympaniTasteString />
       <CochleaSpiralNest />
       <CochlearHairCellComb />
+      <StriaVascularisIonRail />
       <EndolymphSpiralBath />
       <PerilymphBonyBath />
       <CochleaAudioZapLink />
@@ -4327,6 +4494,7 @@ export function HeadDepth() {
       <VestibuleOtolithNest />
       <OtolithCrystalGritNest />
       <SemicircularCanalLoopArcs />
+      <CupulaCanalFlagTuft />
       <UtricleTiltPouch />
       <SacculeLiftPouch />
       <SalivaryGlandBeads />
@@ -4338,6 +4506,8 @@ export function HeadDepth() {
       <AqueousChamberDrip />
       <SchlemmDrainRing />
       <LimbusCorneaRimSeam />
+      <ConjunctivaClearVeilSheath />
+      <OpticDiscBlindSpotHub />
       <IrisRingDonut />
       <VitreousGelGlobe />
       <ChoroidVeinCoatLayer />
