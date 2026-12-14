@@ -303,7 +303,17 @@
       [
         "erk",
         "ERK",
-        "ERK is the nuclear run of the Ras–MAPK cascade — phosphorylated ERK slips into the nucleus and turns on repair/growth gene programs. Peel the coral **nuclear run** beads on **Ras–MAPK** **cascade sparks** — mesh nest."
+        "ERK is the nuclear run of the Ras–MAPK cascade — phosphorylated ERK slips into the nucleus and turns on repair/growth gene programs. Peel **nuclear run**, then tap **CREB** **gene switch** pads that unlock repair genes — run → switch, one nest."
+      ],
+      [
+        "creb",
+        "CREB",
+        "CREB is a gene switch flipped by nuclear ERK — it binds DNA and starts repair/growth transcription programs. Peel **gene switch**, then tap **c-Fos** **immediate gene** burst that fires first — switch → burst, one nest."
+      ],
+      [
+        "fos",
+        "c-Fos",
+        "c-Fos is an immediate-early gene burst after CREB opens — a fast transcription flash that marks cells answering growth cues. Peel the deep-coral **immediate gene** sparks on **CREB** **gene switch** — mesh nest."
       ],
       [
         "macrophage",
@@ -685,7 +695,17 @@
       [
         "snap25",
         "SNAP-25",
-        "SNAP-25 is a SNARE helix on the plasma membrane — with syntaxin and synaptobrevin it zippers vesicles shut onto the active zone. Peel the soft-violet **SNARE helix** rods on **Munc13** **priming finger** — mesh nest."
+        "SNAP-25 is a SNARE helix on the plasma membrane — with syntaxin and synaptobrevin it zippers vesicles shut onto the active zone. Peel **SNARE helix**, then tap **VAMP** **vesicle helix** that completes the zipper from the vesicle side — helix → VAMP, one nest."
+      ],
+      [
+        "vamp",
+        "VAMP",
+        "VAMP (synaptobrevin) is the vesicle helix that zippers with SNAP-25 and syntaxin to pull membranes together. Peel **vesicle helix**, then tap **fusion pore** **pore ring** that opens when the zipper finishes — VAMP → pore, one nest."
+      ],
+      [
+        "fport",
+        "Fusion pore",
+        "The fusion pore is the pore ring that opens when SNARE zippers finish — a brief tunnel for glutamate to leave the vesicle. Peel the violet **pore ring** on **VAMP** **vesicle helix** — mesh nest."
       ],
       [
         "organofcorti",
@@ -936,7 +956,17 @@
       [
         "frelease",
         "F release",
-        "F release is the fluoride mist from CaF₂ vaults — spare F ions drift to soft spots and rebuild fluorapatite caps. Peel the soft-blue **fluoride mist** on **CaF₂ reservoir** **fluoride vault** — mesh nest."
+        "F release is the fluoride mist from CaF₂ vaults — spare F ions drift to soft spots and rebuild fluorapatite caps. Peel **fluoride mist**, then tap **acid buffer** **buffer halo** that softens plaque acid near the surface — mist → buffer, one nest."
+      ],
+      [
+        "acidbuf",
+        "Acid buffer",
+        "Acid buffer is the buffer halo from saliva and fluoride near enamel — it soaks H⁺ so lattice caps survive plaque bursts. Peel **buffer halo**, then tap **pH guard** **surface shield** that holds local pH safer — buffer → guard, one nest."
+      ],
+      [
+        "phguard",
+        "pH guard",
+        "pH guard is the surface shield that keeps enamel-face pH from crashing during acid attacks — the last soft wall before chalk returns. Peel the blue **surface shield** on **Acid buffer** **buffer halo** — mesh nest."
       ],
       [
         "tongue",
@@ -1329,7 +1359,17 @@
       [
         "ecl",
         "ECl",
-        "ECl is the chloride equilibrium potential — the voltage where Cl⁻ influx and efflux balance, set by KCC2 vs NKCC1. Peel the indigo **equilibrium glow** on **NKCC1** **Cl⁻ importer** — mesh nest."
+        "ECl is the chloride equilibrium potential — the voltage where Cl⁻ influx and efflux balance, set by KCC2 vs NKCC1. Peel **equilibrium glow**, then tap **shunting** **inhibition veil** that leaks current and hushes spikes — ECl → shunt, one nest."
+      ],
+      [
+        "shunt",
+        "Shunting",
+        "Shunting is the inhibition veil from open Cl⁻ channels near threshold — current leaks so spikes struggle to rise even without big hyperpolarization. Peel **inhibition veil**, then tap **ILD hush** **level pad** where side-level coding needs that quiet — shunt → hush, one nest."
+      ],
+      [
+        "ildhush",
+        "ILD hush",
+        "ILD hush is the level pad where shunting inhibition shapes interaural level difference coding — quieter on the louder-ear side so space stays sharp. Peel the indigo **level pad** on **Shunting** **inhibition veil** — mesh nest."
       ],
       [
         "nigra",
