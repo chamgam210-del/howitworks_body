@@ -137,3 +137,5 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   .actions .btn.big { flex: 1 1 42%; justify-content: center; }
   .actions .btn.big.next { flex: 1 1 100%; }
 }
+
+.overlay-sub { font-weight: 700; color: #5b4a86; margin: 0 0 6px !important; font-size: 15px; }

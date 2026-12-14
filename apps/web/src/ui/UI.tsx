@@ -102,6 +102,7 @@ function Ending() {
         <div className="big-emoji">{'⭐'.repeat(Math.min(3, Math.max(1, Math.ceil(visited.length / 2))))}</div>
         <h1>Great exploring!</h1>
         <p>You looked at {visited.length} of {TOUR.length} body parts.{left.length ? ' Want to see more?' : ' You saw them all!'}</p>
+        {left.length > 0 && <p className="overlay-sub">Still to try:</p>}
         <div className="picker">
           {left.map((p) => (
             <button key={p} className="chip" onClick={() => { st.setEnding(false); st.focusPart(p) }}>
