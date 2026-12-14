@@ -78,6 +78,23 @@ function PacemakerCochleaRipplePhaseLink() {
   )
 }
 
+function CochleaDrumSpinLubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const coch = part === 'ears' && sub === 'cochlea'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!coch && !drum) return null
+  const spin = [V(-0.33, 2.84, -0.05), V(-0.1, 2.78, 0.04), V(0.22, 2.64, 0.1), V(0.36, 2.78, 0.08)]
+  const lub = 0.22 + life.vent * 0.32
+  const spinSpd = 0.26 + life.breath * 0.14
+  return (
+    <>
+      <Pulses poly={spin} count={coch && drum ? 6 : 5} speed={lub} size={0.012} color="#ffe8cc" sys="ears" />
+      <Pulses poly={spin} count={4} speed={spinSpd} size={0.011} color="#b8f2ff" sys="ears" phase={0.5} />
+    </>
+  )
+}
+
 function CochleaDrumRippleLubLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -433,6 +450,7 @@ export function Ears() {
       </mesh>
       <ValveDrumLink />
       <DrumValvesDubWiggleLink />
+      <CochleaDrumSpinLubLink />
       <CochleaDrumRippleLubLink />
       <PacemakerCochleaRipplePhaseLink />
       <DrumPacemakerLink />

@@ -36,7 +36,7 @@
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Blood → **Arteries** shares red **aortic root** zips at the heart outlet — puff **aortic root** on arteries chip. Blood → **Veins** shares blue **return root** zips climbing the atria — puff **return root** when fill is high. Bones → **Rib cage** sends vertical **sternum pump** zips — HUD puff **sternum pump**. **Valves** shares systemic lub pulses. Lungs → **Airways** still bridges wind to the blue pulmonary leg."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Blood → **Veins** shares blue **root echo** at the atria inlet — puff **root echo** when fill is high. **Arteries** **aortic root**. **Rib cage** **sternum pump**. **Valves** systemic lub. **Airways** pulmonary leg."
       ]
     ]
   },
@@ -52,7 +52,7 @@
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Heart → **Vessels** shares **wave echo** on inhale — puff **wave echo**; **Atria** **return echo**; **return root** when fill is high. Gut **post-meal return**. Kidneys reclaim. **Smooth** after dinner."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Heart → **Two loops** **root echo** at fill — puff **root echo**; **Vessels** **wave echo** on inhale. **Atria** **return echo**. Gut **post-meal return**. Kidneys reclaim."
       ],
       [
         "pulmonary",
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Nerves → **Reflex arc** shares **stem blink** zips from the spinal canal — puff **stem blink** on lid snap. **Jump!** dilates wide; **Stress** **dilate · sprint**. **Blink arc** on reflex chip. **Adrenals** dilate preview."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Hormones → **Stress** pairs **sprint blink** on Jump! — puff **sprint blink** when the lid snaps. **Reflex arc** **stem blink**. **dilate · sprint** / preview. **Adrenals** dilate zips."
       ],
       [
         "lens",
@@ -140,12 +140,12 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Pacemaker** shares **ripple dub** zips on vent squeeze — puff **ripple dub**. **Cochlea** **ripple lub**. **Valves** **dub wiggle**. Phased **lub · dub** without Sounds."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** shares **spin lub** spiral→drum — puff **spin lub** on beat. **Pacemaker** **ripple dub**. **Valves** **dub wiggle**. **lub · dub** without Sounds."
       ],
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** shares **ripple spin** heartbeat+violet weave — puff **ripple spin** ( **spin weave** on Jump!). **Pacemaker** **ripple phase**. **Eardrum** **ripple lub**. **Sounds** **live map** / **pitch map**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Eardrum** **spin lub** cyan weave on vent — puff **spin lub**. **Semicircular canals** **ripple spin** / **spin weave**. **Pacemaker** **ripple phase**. **Sounds** **live map** / **pitch map**."
       ],
       [
         "balance",
@@ -166,17 +166,17 @@
       [
         "teeth",
         "Teeth",
-        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Mouth → **Tongue** shares pearly **grind gate** zips at the pad — puff **grind gate** while chewing. **Thyroid** iodine trail. Gut peristalsis after chew."
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Mouth → **Enamel** **shield grind** on chew rhythm — puff **shield grind**. **Tongue** **grind gate**. **Thyroid** iodine. Gut peristalsis."
       ],
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Saliva** links cyan **wet shield** zips — puff **wet shield**. Blood → **Lymph** links **tonsil gate** at the tonsils. Skin → **Immune patrol** still adds **mouth gate** on patrol chip. Blood → **Platelets** still adds icy shield zips toward vessel plugs."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Teeth** shares icy **shield grind** at the molars — puff **shield grind** while chewing. **Saliva** **wet shield**. **Lymph** **tonsil gate**. **Platelets** vessel plugs."
       ],
       [
         "tongue",
         "Tongue",
-        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Mastication** shares green **taste gate** zips when chew rhythm runs — puff **taste gate**. **Saliva** **taste wet** on the tongue pad."
+        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Teeth** **grind gate** on chew rhythm. **Mastication** **taste gate**. **Saliva** **taste wet**."
       ],
       [
         "chew",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Heart → **Pacemaker** adds **sprint lub** on Jump! — puff **sprint lub** on pacemaker chip. Heart → **Ventricles** / Blood → **Lung loop** add **vent surge** toward pulmonary on Jump! — puff **vent surge** on ventricles chip. Eye → **Pupil** **dilate · sprint**. **Pituitary** calm **feedback** when resting."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil & iris** shares purple **sprint blink** on Jump! with a lid snap — puff **sprint blink**. **Pacemaker** **sprint lub**. **Ventricles** / **Lung loop** **vent surge**. **Pituitary** **calm · feedback** when resting."
       ]
     ]
   },
@@ -373,12 +373,12 @@
       [
         "spine",
         "Spine",
-        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Brain → **Memory** shares gold **canal recall** zips along the canal — puff **canal recall**. Nerves → **Spinal cord** / **Myelin** yellow cord pulses inside the stack."
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Bones → **Rib cage** **stack recall** along the sternum. Brain → **Memory** still **canal recall** gold zips. **Spinal cord** / **Myelin** cord pulses."
       ],
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Ventricles** shares **cage pump** arcs with each squeeze — puff **cage pump**. Heart → **Two loops** shares **sternum pump** vertical zips — puff **sternum pump** on circulation chip. Heart → **Atria** shares **cage fill** on inhale. Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Spine** shares cream **stack recall** zips sternum→vertebrae — puff **stack recall** mid-breath. **Ventricles** **cage pump**. **Two loops** **sternum pump**. **Atria** **cage fill**. **Diaphragm** **cage lift**."
       ],
       [
         "legs",
@@ -404,7 +404,7 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **Filtration** pairs purple+red **pressure coil** zips along the tubule — puff **pressure coil** when vent is high; else **pressure pulse**. **ADH & water** **reclaim coach**; heart HUD **blue ring**."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH & water** shares blue **tubule ring** when the bladder is full — puff **tubule ring**; **pressure coil** on strong beat; else **pressure pulse**. **Filtration** paths. Heart HUD **blue ring**."
       ],
       [
         "filter",
@@ -414,7 +414,7 @@
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Filtration** shares **coil ring** zips when saving water — puff **coil ring** on a swollen bladder; else **dry skin zip**. **Nephron** **reclaim coach**. Mouth → **Saliva** **dry · conserve** on Jump!."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Nephron** pairs **tubule ring** reclaim zips — puff **tubule ring** on a full bladder; else **dry skin zip**. **Filtration** **coil ring**. Mouth → **Saliva** **dry · conserve** on Jump!."
       ],
       [
         "bladder",
