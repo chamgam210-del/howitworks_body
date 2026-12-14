@@ -280,6 +280,7 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
     { id: 'hear', emoji: '👂', name: 'Hear', ready: true, onPlay: () => useStore.getState().startHearTour() },
     { id: 'light', emoji: '🔦', name: 'Light', ready: true, onPlay: () => useStore.getState().startLightTour() },
     { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: true, onPlay: () => useStore.getState().startTickleTour() },
+    { id: 'booboo', emoji: '🩹', name: 'Booboo', ready: true, onPlay: () => useStore.getState().startBoobooTour() },
   ]
   return (
     <div className="sheet-backdrop" role="presentation" onClick={onClose}>
@@ -417,6 +418,7 @@ function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }
   const sound = useStore((s) => s.sound)
   const showLabels = useStore((s) => s.showLabels)
   const reducedMotion = useStore((s) => s.reducedMotion)
+  const deepCopy = useStore((s) => s.deepCopy)
   const visited = useStore((s) => s.visited)
   const st = useStore.getState
   if (!open) return null
@@ -428,6 +430,9 @@ function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }
           <button type="button" className="btn round" onClick={onClose} aria-label="Close options">✕</button>
         </div>
         <div className="opt-list">
+          <button type="button" className={'opt-row' + (deepCopy ? ' on' : '')} onClick={() => st().toggleDeepCopy()}>
+            <span>{deepCopy ? '📚' : '🧒'}</span> <b>Copy</b> <em>{deepCopy ? 'Deeper' : 'Kid'}</em>
+          </button>
           <button type="button" className={'opt-row' + (showLabels ? ' on' : '')} onClick={() => st().toggleLabels()}>
             <span>🏷️</span> <b>Labels</b> <em>{showLabels ? 'on' : 'off'}</em>
           </button>
@@ -4351,8 +4356,9 @@ export function UI() {
         : subInfo
           ? subInfo.text
           : info.text
-  // Light copy per layer when a zoom ladder is active (avoid info dump).
-  const text = focused && zoomLadderFor(part) ? layerBrief(rawText) : rawText
+  const deepCopy = useStore((s) => s.deepCopy)
+  // Kid: short layer briefs. Deeper: full chip text (+ deep fact below).
+  const text = deepCopy ? rawText : focused && zoomLadderFor(part) ? layerBrief(rawText) : rawText
   const next = st.nextPart()
   const deeperId = layerNextSub(part, sub) ?? (part === 'arm' ? armNextSub(sub) : headNextSub(part, sub))
   const deeperInfo = deeperId ? info.subs.find((s) => s.id === deeperId) : null
@@ -4490,7 +4496,7 @@ export function UI() {
             <p className="hud-water" aria-live="polite">💧 Water budget: ADH reclaim ↔ sweat out</p>
           ) : null}
           <SubCrossLinks part={part} sub={sub} />
-          {subInfo?.deep && (
+          {deepCopy && subInfo?.deep && (
             <p className="deep-fact">
               <span className="deep-label">Deeper dive</span> {richHint(subInfo.deep)}
             </p>

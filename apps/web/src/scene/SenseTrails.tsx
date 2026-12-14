@@ -282,12 +282,29 @@ const SIP_STAGES: Stage[] = [
   { u: 0.9, part: 'kidneys', sub: 'out', peel: 1, handoff: '🚽 Cartoon pee trip done!', puff: '🚽 out' },
 ]
 
+/** Scrape → platelets/WBC → scab seal (cartoon, not gory). */
+const BOOBOO_PATH = [
+  V(0.48, 1.55, 0.38),
+  V(0.35, 1.65, 0.28),
+  V(0.18, 1.78, 0.22),
+  V(0.12, 1.72, 0.32),
+  V(0.22, 1.62, 0.36),
+]
+
+const BOOBOO_STAGES: Stage[] = [
+  { u: 0.05, part: 'skin', sub: 'touch', peel: 0.55, handoff: '🩹 Tiny scrape on the skin!', puff: '🩹 scrape' },
+  { u: 0.32, part: 'blood', sub: 'platelets', peel: 0.78, handoff: '🩹 Platelets rush to plug!', puff: '🩹 plug' },
+  { u: 0.58, part: 'skin', sub: 'defense', peel: 0.9, handoff: '🛡️ Immune helpers clean up.', puff: '🛡️ clean' },
+  { u: 0.82, part: 'skin', sub: 'layers', peel: 1, handoff: '🎀 Scab seal — healing starts!', puff: '🎀 seal' },
+]
+
 export function SenseTrails() {
   const breathe = useStore((s) => s.breatheTrail)
   const hear = useStore((s) => s.hearTrail)
   const light = useStore((s) => s.lightTrail)
   const smell = useStore((s) => s.smellTrail)
   const sip = useStore((s) => s.sipTrail)
+  const booboo = useStore((s) => s.boobooTrail)
 
   return (
     <group>
@@ -356,6 +373,19 @@ export function SenseTrails() {
         doneSub="out"
         speed={0.25}
         onClear={(v) => useStore.setState(v === undefined ? { sipTrail: 0 } : { sipTrail: v })}
+      />
+      <SenseTrail
+        active={booboo}
+        path={BOOBOO_PATH}
+        stages={BOOBOO_STAGES}
+        color="#ff8787"
+        glowColor="#ffc9c9"
+        glowAt={[0.22, 1.62, 0.36]}
+        doneHandoff="🩹 Booboo trip done — scrape → plug → seal!"
+        donePart="skin"
+        doneSub="layers"
+        speed={0.26}
+        onClear={(v) => useStore.setState(v === undefined ? { boobooTrail: 0 } : { boobooTrail: v })}
       />
     </group>
   )

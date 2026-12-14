@@ -19,7 +19,10 @@ const HEAD_FEATURE: Part[] = ['eye', 'ears', 'mouth']
 
 function clearOtherTrails(
   active: Partial<
-    Record<'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail' | 'smellTrail' | 'sipTrail', number>
+    Record<
+      'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail' | 'smellTrail' | 'sipTrail' | 'boobooTrail',
+      number
+    >
   >,
 ) {
   return {
@@ -31,6 +34,7 @@ function clearOtherTrails(
     tickleTrail: 0,
     smellTrail: 0,
     sipTrail: 0,
+    boobooTrail: 0,
     ...active,
   }
 }
@@ -52,6 +56,7 @@ interface State {
   tickleTrail: number
   smellTrail: number
   sipTrail: number
+  boobooTrail: number
   feedFood: FeedFood
   startFeed: (food?: FeedFood) => void
   startJumpTour: () => void
@@ -61,6 +66,7 @@ interface State {
   startTickleTour: () => void
   startSmellTour: () => void
   startSipTour: () => void
+  startBoobooTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -86,6 +92,9 @@ interface State {
   toggleLabels: () => void
   reducedMotion: boolean
   toggleReducedMotion: () => void
+  /** Deeper = full + HS deep facts; Kid (default) = short layer briefs. */
+  deepCopy: boolean
+  toggleDeepCopy: () => void
   focusPart: (p: Part, side?: 1 | -1) => void
   peekHead: () => void
   setSub: (s: string | null) => void
@@ -122,6 +131,7 @@ export const useStore = create<State>((set, get) => ({
   tickleTrail: 0,
   smellTrail: 0,
   sipTrail: 0,
+  boobooTrail: 0,
   feedFood: 'apple',
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
@@ -246,10 +256,26 @@ export const useStore = create<State>((set, get) => ({
       chestCoach: false,
     })
   },
+  startBoobooTour: () => {
+    set({
+      ...clearOtherTrails({ boobooTrail: 0.02 }),
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.28,
+      excite: false,
+      handoff: '🩹 Booboo → platelets → scab seal!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
   showLabels: false,
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   reducedMotion: false,
   toggleReducedMotion: () => set((s) => ({ reducedMotion: !s.reducedMotion })),
+  deepCopy: false,
+  toggleDeepCopy: () => set((s) => ({ deepCopy: !s.deepCopy })),
   handoff: null,
   peeked: false,
   visited: [],
