@@ -150,7 +150,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Balance** shows the cerebellum coach on the same purple link."
       ],
       [
         "brain",
@@ -186,7 +186,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Saliva helps neutralize harsh stomach acid — a faint cyan trail reaches Tummy → **Stomach** when this chip is open."
       ]
     ]
   },
@@ -259,7 +259,7 @@
       [
         "balance",
         "Balance",
-        "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team."
+        "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team. Purple motes sync with Ears → **Semicircular canals** when either balance chip is open."
       ],
       [
         "hemispheres",
@@ -337,7 +337,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. **Saliva** from the mouth previews as pale blue motes easing the acid load. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
       ],
       [
         "gut",

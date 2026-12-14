@@ -7,7 +7,7 @@ import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { hover, unhover, outsideTap } from './common'
 
-const SKIN = '#f5d1b9'
+const SKIN = '#f6d2ba'
 const SHIRT = '#539bf7'
 const SHORTS = '#416fcd'
 const SHOES = '#ea5c74'

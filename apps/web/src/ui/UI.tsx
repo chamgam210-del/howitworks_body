@@ -26,6 +26,9 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🫁 Ribs + dome', part: 'bones', sub: 'ribs', handoff: '🫁 Cream pulses — open Lungs → Diaphragm.' },
   { label: '🔴 Artery pulse', part: 'blood', sub: 'arteries', handoff: '🔴 Same red root as Heart → Vessels.' },
   { label: '🟡 Bile path', part: 'tummy', sub: 'bile', handoff: '🟡 Yellow trail from Tummy → Liver factory.' },
+  { label: '🔴 Arm artery Jump', part: 'arm', sub: 'blood', handoff: '🔴 Jump! — same red as Blood → Arteries.', armSide: 1 },
+  { label: '⚖️ Balance team', part: 'brain', sub: 'balance', handoff: '⚖️ Purple link to Ears → Semicircular canals.' },
+  { label: '💧 Saliva trail', part: 'mouth', sub: 'saliva', handoff: '💧 Cyan motes ease Tummy → Stomach acid.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -568,12 +571,82 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'blood' && sub === 'arteries') {
+    links.push(
+      {
+        key: 'heart-vessels',
+        label: '↗ Root pulse: Heart → Vessels',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('vessels')
+        },
+      },
+      {
+        key: 'arm-blood',
+        label: '↗ Limb side: Arm → Blood supply',
+        onClick: () => {
+          st().focusPart('arm', 1)
+          st().setSub('blood')
+        },
+      },
+      {
+        key: 'artery-jump',
+        label: '↗ Press Jump! — red surge',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🔴 Arm vessels pulse faster with the body loop.',
+          }),
+      },
+    )
+  }
+  if (part === 'arm' && sub === 'blood') {
+    links.push(
+      {
+        key: 'body-arteries',
+        label: '↗ Body loop: Blood → Arteries',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('arteries')
+        },
+      },
+      {
+        key: 'arm-blood-jump',
+        label: '↗ Press Jump! — sync pulses',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🔴 Matching motes race toward this arm.',
+          }),
+      },
+    )
+  }
+  if (part === 'brain' && sub === 'balance') {
     links.push({
-      key: 'heart-vessels',
-      label: '↗ Root pulse: Heart → Vessels',
+      key: 'ear-canals',
+      label: '↗ Inner ear: Ears → Semicircular canals',
       onClick: () => {
-        st().focusPart('heart')
-        st().setSub('vessels')
+        st().focusPart('ears')
+        st().setSub('balance')
+      },
+    })
+  }
+  if (part === 'ears' && sub === 'balance') {
+    links.push({
+      key: 'brain-balance',
+      label: '↗ Coach: Brain → Balance',
+      onClick: () => {
+        st().focusPart('brain')
+        st().setSub('balance')
+      },
+    })
+  }
+  if (part === 'mouth' && sub === 'saliva') {
+    links.push({
+      key: 'stomach-acid',
+      label: '↗ Downstream: Tummy → Stomach',
+      onClick: () => {
+        st().focusPart('tummy')
+        st().setSub('stomach')
       },
     })
   }
@@ -1043,8 +1116,14 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Gold flaps + eardrum wiggle — Sounds optional; try Ears → Eardrum. 🔔'
-  if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
-  if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
+  if (part === 'kidneys' && sub === 'adh') return 'Reclaim water + sweat bead preview — cross-link Skin → Sweat. 💧'
+  if (part === 'skin' && sub === 'sweat') return 'Jump! heats beads — slower drip when Kidneys → ADH reclaims. 💦'
+  if (part === 'arm' && sub === 'blood' && !excite) return 'Jump! — red link syncs Blood → Arteries on the body loop. 🔴'
+  if (part === 'blood' && sub === 'arteries' && !excite) return 'Press Jump! — same surge reaches Arm → Blood supply. 🔴'
+  if (part === 'brain' && sub === 'balance') return 'Purple motes sync Ears → Semicircular canals — try Jump! ⚖️'
+  if (part === 'ears' && sub === 'balance') return 'Canal slosh links Brain → Balance cerebellum coach. ⚖️'
+  if (part === 'mouth' && sub === 'saliva') return 'Cyan trail toward Tummy → Stomach — buffers acid. 💧'
+  if (part === 'tummy' && sub === 'stomach') return 'Orange bolus + blue saliva motes from Mouth → Saliva. 🍊'
   if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
   if (part === 'lungs' && sub === 'airways') return 'Tap the bronchi fork (wide hit zone) — cyan one-way breeze. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'

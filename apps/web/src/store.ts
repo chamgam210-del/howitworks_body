@@ -119,17 +119,15 @@ export const useStore = create<State>((set, get) => ({
       melanin: '☀️ Melanin granules pulse when this chip is open — they soak UV like tiny sun shields.',
     }
     const byPart: Record<string, Record<string, string>> = {
-      ears: { balance: '🌀 Inner-ear fluid sloshes harder when you Jump! — that is your tilt sense.' },
       tummy: {
-        gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.',
-        stomach: '🍊 Bolus stream from Mouth → Chew is thicker here — stomach glows when chew is open.',
-        gut: '🌀 Peristalsis wave is strongest here — you saw a preview on Stomach too.',
+        gut: '🌀 Peristalsis wave is strongest here — preview on Stomach too.',
+        stomach: '🍊 Bolus + pale blue saliva motes from Mouth → Saliva.',
         pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
         bile: '🟡 Yellow bile from Liver — storage squirt on this chip.',
       },
       brain: {
-        balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.',
+        balance: '⚖️ Purple link to Ears → Semicircular canals — Jump! wobbles the cerebellum coach.',
         memory: '🧠 Sparkles = skill memory — flex Arm → Muscles or Jump! to send gold motes up.',
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
@@ -148,6 +146,7 @@ export const useStore = create<State>((set, get) => ({
         bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
         nerves: '⚡ Jump! speeds the same reflex arc you see on Nerves → Reflex.',
         muscles: '💪 Flex or Jump! — biceps bunch and gold motes streak toward Brain → Memory.',
+        blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
       heart: {
         pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
@@ -160,7 +159,7 @@ export const useStore = create<State>((set, get) => ({
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
-        arteries: '🔴 Red pulses bridge Heart → Vessels — ventricle push in sync.',
+        arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
         cells: '🔴 Red motes from Bones → Marrow climb into vessels when this chip is open.',
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
@@ -168,6 +167,7 @@ export const useStore = create<State>((set, get) => ({
       ears: {
         drum: '🥁 Drums wiggle with Heart → Valves lub-dub — Sounds on makes it louder.',
         cochlea: '🐚 Sounds on lights the yellow stem to the brain — same nerve highway as Nerves.',
+        balance: '⚖️ Canal fluid slosh — purple sync to Brain → Balance.',
       },
       lungs: {
         airways: '🌬️ Tap the wide fork where bronchi split — cyan bubbles ride the one-way breeze.',
@@ -175,7 +175,7 @@ export const useStore = create<State>((set, get) => ({
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
       kidneys: {
-        adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
+        adh: '🏜️ Reclaim water here — sweat bead preview on Skin → Sweat slows when conserving.',
         filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
         nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
       },
@@ -187,6 +187,7 @@ export const useStore = create<State>((set, get) => ({
       mouth: {
         chew: '🍊 Orange bolus dots race down — open Tummy → Stomach for the boosted stream.',
         teeth: '🦷 Enamel + iodine trail preview — open Hormones → Thyroid for the butterfly gland.',
+        saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
       },
       bones: {
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
@@ -195,7 +196,7 @@ export const useStore = create<State>((set, get) => ({
       },
       skin: {
         defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',
-        sweat: '💦 Sweat dumps water out; when Kidneys → ADH reclaims, beads here move slower.',
+        sweat: '💦 Jump! heats beads — ADH reclaim on Kidneys slows the drip.',
       },
     }
     set((s) => {
