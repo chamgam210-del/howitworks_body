@@ -109,11 +109,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     if (outsideHand.current) outsideHand.current.visible = shell
     if (upperSkinShell.current) upperSkinShell.current.visible = !shell
     if (elbowSkinShell.current) elbowSkinShell.current.visible = !shell
-    if (skinSleeve.current) {
-      skinSleeve.current.visible = shell
-      skinSleeve.current.scale.set(0.94, 2.72, 0.92)
-      skinSleeve.current.position.y = -0.58
-    }
+    if (skinSleeve.current) skinSleeve.current.visible = shell
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15
     m.joint.emissiveIntensity = hinge ? 0.35 + 0.25 * Math.sin(life.t * 3) : 0.1
@@ -193,11 +189,11 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <sphereGeometry args={[0.09, 22, 16]} />
         <primitive object={shirt} attach="material" />
       </mesh>
-      <mesh ref={skinSleeve} position={[0, -0.44, 0.016]} scale={[0.96, 2.72, 0.92]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh ref={skinSleeve} position={[0, -0.38, 0.016]} scale={[0.94, 1.38, 0.9]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
         <capsuleGeometry args={[0.082, 0.94, 18, 36]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <group ref={outsideHand} position={[0, -1.38, 0.04]} visible={false}>
+      <group ref={outsideHand} position={[0, -0.92, 0.04]} visible={false}>
         <mesh scale={[0.92, 0.62, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[0.082, 18, 14]} />
           <primitive object={skin} attach="material" />
