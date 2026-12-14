@@ -6,7 +6,8 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
-const R = 0.092
+const R = 0.086
+const SKIN_LID = '#f2c9ae'
 
 function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
   const geo = useMemo(() => {
@@ -29,7 +30,8 @@ export function Eye({ x }: { x: number }) {
       sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
       iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
-      lid: shellMat('#f0b48e'),
+      lid: shellMat(SKIN_LID, { roughness: 0.72 }),
+      outer: shellMat('#fffaf6', { sheen: 0.2, roughness: 0.35 }),
       lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
       ray: sysMat('eyeIn', '#ffe14a', { opacity: 0.55, emissiveIntensity: 0.9 }),
       retina: sysMat('eyeIn', '#ff9f43', { emissiveIntensity: 0.2 }),
@@ -53,7 +55,7 @@ export function Eye({ x }: { x: number }) {
     const g = life.gaze
     ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
-    const target = st.flash ? 0.32 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
+    const target = st.flash ? 0.32 : 0.82 + 0.04 * Math.sin(life.t * 1.2)
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
@@ -65,7 +67,7 @@ export function Eye({ x }: { x: number }) {
       <group ref={ball}>
         <mesh onClick={outsideTap('eye')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R, 28, 20]} />
-          <primitive object={m.sclera} attach="material" />
+          <primitive object={m.outer} attach="material" />
         </mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]} onClick={insideTap('eyeOut', 'eye', undefined, 'pupil')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R * 1.012, 24, 8, 0, Math.PI * 2, 0, 0.82]} />

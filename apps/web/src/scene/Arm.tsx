@@ -149,11 +149,6 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
           <capsuleGeometry args={[0.084, 0.46, 16, 36]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[0, -0.54, 0.012]} scale={[1.02, 0.82, 0.92]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.086, 20, 16]} />
-          <primitive object={skin} attach="material" />
-        </mesh>
-
         <mesh position={[0, -0.3, 0]} material={m.bone} onClick={sub('bones', 'limbBones')} onPointerOver={hover} onPointerOut={unhover}>
           <cylinderGeometry args={[0.032, 0.032, 0.5, 6]} />
         </mesh>
@@ -177,17 +172,13 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
           <dodecahedronGeometry args={[0.02, 0]} />
         </instancedMesh>
 
-        <group ref={elbow} position={[0, -0.54, 0]}>
-          <mesh position={[0, -0.3, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <capsuleGeometry args={[0.074, 0.38, 16, 34]} />
+        <group ref={elbow} position={[0, -0.52, 0]}>
+          <mesh position={[0, -0.32, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <capsuleGeometry args={[0.072, 0.42, 16, 34]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.52, 0.02]} scale={[0.88, 0.8, 0.76]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.08, 22, 16]} />
-            <primitive object={skin} attach="material" />
-          </mesh>
-          <mesh position={[0, -0.64, 0.035]} scale={[0.95, 0.88, 0.72]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.088, 22, 16]} />
+          <mesh position={[0, -0.6, 0.03]} scale={[0.92, 0.86, 0.74]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.084, 22, 16]} />
             <primitive object={skin} attach="material" />
           </mesh>
 

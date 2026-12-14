@@ -4,7 +4,7 @@ import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
 import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
-import { canSpeak, speak, speakSample, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
+import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 
 interface PinDef { id: string; emoji: string; label: string; pos: [number, number, number]; inOnly?: boolean; onTap: () => void }
 
@@ -122,13 +122,18 @@ function VoicePicker({ open, onClose }: { open: boolean; onClose: () => void }) 
         <p className="overlay-sub">Pre-recorded cartoon voices — not your device&apos;s robot reader.</p>
         <div className="voice-list">
           {voices.map((v) => (
-            <button key={v.id} className={'chip voice-chip' + (pick === v.id ? ' on' : '')} onClick={() => { setPick(v.id); setVoice(v.id); void speakSample() }}>
-              {v.id === 'kokoro' ? '🌟' : '🧡'} {v.label}
-            </button>
+            <div key={v.id} className={'voice-row' + (pick === v.id ? ' on' : '')}>
+              <button type="button" className="chip voice-chip" onClick={() => setPick(v.id)}>
+                {v.id === 'kokoro' ? '🌟' : '🧡'} {v.label}
+              </button>
+              <button type="button" className="btn voice-preview" onClick={() => void speakSampleFor(v.id)} aria-label={`Hear sample for ${v.label}`}>
+                ▶ Hear
+              </button>
+            </div>
           ))}
         </div>
         <div className="row">
-          <button className="btn big go" onClick={onClose}>✓ <b>Use this voice</b></button>
+          <button className="btn big go" onClick={() => { setVoice(pick); onClose() }}>✓ <b>Use this voice</b></button>
           <button className="btn big" onClick={onClose}>Close</button>
         </div>
       </div>
@@ -148,6 +153,7 @@ function Welcome({ onVoice }: { onVoice: () => void }) {
           <li><span>1</span> Press <b>Look inside</b> 🔍</li>
           <li><span>2</span> Tap a glowing dot ❤️</li>
           <li><span>3</span> Try <b>Jump!</b> 🏃</li>
+          <li><span>4</span> Slide <b>🧒 → 🔍</b> on the right to peel skin (or tap <b>Look inside</b>)</li>
         </ol>
         <button className="btn big soft-end" type="button" onClick={onVoice}>🎙️ <b>Pick Milo&apos;s voice</b></button>
         <button className="btn big go" onClick={() => { start(); unlockAudio(); preloadNarration() }}>
@@ -291,7 +297,8 @@ export function UI() {
       <PinLayer />
       {!focused && (
         <div className="peel">
-          <span>🔍</span>
+          <span className="peel-cap" title="See inside">🔍</span>
+          <small className="peel-label">inside</small>
           <input
             id="peel-slider"
             type="range"
@@ -300,9 +307,10 @@ export function UI() {
             step={0.01}
             value={peelTarget}
             onChange={(e) => st.setPeel(+e.target.value)}
-            aria-label="Peel the skin"
+            aria-label="Peel from outside skin to inside layers"
           />
-          <span>🧒</span>
+          <small className="peel-label">skin</small>
+          <span className="peel-cap" title="Outside">🧒</span>
         </div>
       )}
       <div className="top">
@@ -355,7 +363,7 @@ export function UI() {
             <span className="card-emoji">{subInfo ? subInfo.emoji : info.emoji}</span>
             <h2>{title}</h2>
             {canSpeak && (
-              <button className={'btn round speak' + (reading ? ' on' : '')} onClick={(e) => { e.stopPropagation(); read() }} aria-label="Read aloud">
+              <button className={'btn round speak' + (reading ? ' on' : '')} onClick={(e) => { e.stopPropagation(); read() }} aria-label={reading ? 'Stop Milo talking' : 'Hear Milo read this (cartoon voice, not robot)'} title="Milo&apos;s recorded voice">
                 {reading ? '⏹' : '🔊'}
               </button>
             )}

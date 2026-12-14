@@ -75,6 +75,21 @@ export async function speak(part: string, sub: string | null, onEnd?: () => void
   void el.play()
 }
 
+export async function speakSampleFor(id: VoiceId, onEnd?: () => void) {
+  stopSpeaking()
+  const m = await loadManifest()
+  const rel = m.clips[id]?.sample ?? m.clips.kokoro?.sample
+  if (!rel) return onEnd?.()
+  const el = new Audio(`/audio/${rel}`)
+  audio = el
+  el.onended = () => {
+    if (audio === el) audio = null
+    onEnd?.()
+  }
+  el.onerror = () => onEnd?.()
+  void el.play()
+}
+
 export async function speakSample(onEnd?: () => void) {
   stopSpeaking()
   const m = await loadManifest()
