@@ -146,7 +146,7 @@ function HeadPortals() {
           s.sub === 'frontal' ||
           s.sub === 'maxillary' ||
           s.sub === 'sphenoid')) ||
-      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid')) ||
+      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
       (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
@@ -264,6 +264,11 @@ function HeadPortals() {
     { pos: [0.15, 2.84, 0.32], scale: 0.032, part: 'eye', sub: 'choroid' },
     { pos: [0.02, 2.82, 0.16], scale: 0.034, part: 'lungs', sub: 'sphenoid' },
     { pos: [0, 2.56, 0.28], scale: 0.038, part: 'bones', sub: 'hyoid' },
+    { pos: [0.08, 2.66, 0.36], scale: 0.034, part: 'bones', sub: 'tmj', side: 1 },
+    { pos: [0.39, 2.805, 0.04], scale: 0.026, part: 'ears', sub: 'tragus', side: 1 },
+    { pos: [-0.38, 2.8, -0.02], scale: 0.036, part: 'ears', sub: 'tympanic', side: -1 },
+    { pos: [-0.3, 2.87, -0.06], scale: 0.03, part: 'ears', sub: 'utricle', side: -1 },
+    { pos: [-0.29, 2.865, -0.055], scale: 0.028, part: 'ears', sub: 'saccule', side: -1 },
   ]
 
   return (
@@ -3447,6 +3452,237 @@ function HyoidUNeckFloat() {
   )
 }
 
+function TmjHingeSlipLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tmj = part === 'bones' && sub === 'tmj'
+  const jaw = part === 'bones' && sub === 'jaw'
+  const chew = part === 'mouth' && sub === 'chew'
+  if (!tmj && !jaw && !chew) return null
+  const slip = [V(0.08, 2.66, 0.36), V(0.04, 2.64, 0.38)]
+  return <Pulses poly={slip} count={tmj || chew ? 4 : 3} speed={0.3 + life.chew * 0.35} size={0.01} color="#e9ecef" sys="skull" phase={0.1} />
+}
+
+function TmjHingeSlipDisc() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('skull', '#e9ecef', { opacity: 0.85, emissiveIntensity: 0.38 }), [])
+  const tmjTap = insideTap('skull', 'bones', undefined, 'tmj')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'bones' && (sub === 'tmj' || sub === 'jaw') || (part === 'mouth' && sub === 'chew')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const slip = on ? life.chew * 0.08 : 0
+    root.current.position.y = 2.66 + slip
+    mat.emissiveIntensity = on ? 0.5 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.08, 2.66, 0.34]}>
+      <mesh scale={[0.022, 0.006, 0.014]} rotation={[0, 0.3, 0]} material={mat} onClick={tmjTap} onPointerOver={hover} onPointerOut={unhover}>
+        <cylinderGeometry args={[1, 1, 0.4, 10]} />
+      </mesh>
+      <TmjHingeSlipLink />
+    </group>
+  )
+}
+
+function TragusFlapCanalLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tra = part === 'ears' && sub === 'tragus'
+  const pin = part === 'ears' && sub === 'pinna'
+  const wax = part === 'ears' && sub === 'cerumen'
+  if (!tra && !pin && !wax) return null
+  const flap = [V(0.39, 2.805, 0.04), V(0.38, 2.8, 0.0)]
+  return <Pulses poly={flap} count={tra || pin ? 4 : 3} speed={0.28} size={0.009} color="#ffc9de" sys="ears" phase={0.12} />
+}
+
+function TragusFlapHinge() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffc9de', { emissiveIntensity: 0.4 }), [])
+  const traTap = insideTap('ears', 'ears', undefined, 'tragus')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'tragus' || sub === 'pinna' || sub === 'canal')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.39, 2.805, 0.04]}
+          rotation={[0, side * 0.4, side * 0.15]}
+          scale={[0.008, 0.014, 0.006]}
+          material={mat}
+          onClick={traTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+      <TragusFlapCanalLink />
+    </group>
+  )
+}
+
+function TympanicMembraneShimmerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tym = part === 'ears' && sub === 'tympanic'
+  const drum = part === 'ears' && sub === 'drum'
+  const mal = part === 'ears' && sub === 'malleus'
+  if (!tym && !drum && !mal) return null
+  const shim = [V(-0.38, 2.8, -0.02), V(-0.37, 2.805, -0.025)]
+  const spd = 0.34 + life.soundRipple * 0.55
+  return <Pulses poly={shim} count={tym || drum ? 5 : 3} speed={spd} size={0.01} color="#f8f9fa" sys="ears" phase={0.1} />
+}
+
+function TympanicMembraneShimmer() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('ears', '#f8f9fa', {
+        opacity: 0.75,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.42,
+      }),
+    [],
+  )
+  const tymTap = insideTap('ears', 'ears', undefined, 'tympanic')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'tympanic' || sub === 'drum' || sub === 'ossicles')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const wob = on ? 1 + life.soundRipple * 0.12 * Math.sin(life.t * 18) : 1
+    root.current.scale.set(wob, wob, 1)
+    mat.emissiveIntensity = on ? 0.55 + life.soundRipple * 0.35 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.38, 2.8, -0.02]}
+          rotation={[0, side * 0.15, 0]}
+          scale={0.02}
+          material={mat}
+          onClick={tymTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <circleGeometry args={[1, 12]} />
+        </mesh>
+      ))}
+      <TympanicMembraneShimmerLink />
+    </group>
+  )
+}
+
+function UtricleTiltVestLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const utr = part === 'ears' && sub === 'utricle'
+  const sac = part === 'ears' && sub === 'saccule'
+  const vest = part === 'ears' && sub === 'vestibule'
+  if (!utr && !sac && !vest) return null
+  const tilt = [V(-0.3, 2.87, -0.06), V(-0.28, 2.88, -0.06)]
+  return <Pulses poly={tilt} count={utr || vest ? 4 : 3} speed={0.26 + life.vent * 0.2} size={0.01} color="#ffe066" sys="ears" phase={0.14} />
+}
+
+function UtricleTiltPouch() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffe066', { emissiveIntensity: 0.44 }), [])
+  const utrTap = insideTap('ears', 'ears', undefined, 'utricle')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'utricle' || sub === 'vestibule' || sub === 'balance')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.52 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.3, 2.87, -0.06]}
+          scale={[0.018, 0.012, 0.01]}
+          material={mat}
+          onClick={utrTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 10, 8]} />
+        </mesh>
+      ))}
+      <UtricleTiltVestLink />
+    </group>
+  )
+}
+
+function SacculeLiftStemLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sac = part === 'ears' && sub === 'saccule'
+  const utr = part === 'ears' && sub === 'utricle'
+  const bal = part === 'brain' && sub === 'balance'
+  if (!sac && !utr && !bal) return null
+  const lift = [V(-0.29, 2.865, -0.055), V(-0.2, 2.9, -0.05)]
+  return <Pulses poly={lift} count={sac || bal ? 5 : 3} speed={0.28 + life.vent * 0.22} size={0.01} color="#ffc078" sys="ears" phase={0.16} />
+}
+
+function SacculeLiftPouch() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffc078', { emissiveIntensity: 0.42 }), [])
+  const sacTap = insideTap('ears', 'ears', undefined, 'saccule')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'saccule' || sub === 'utricle' || sub === 'vestibule')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.5 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.29, 2.865, -0.055]}
+          scale={0.014}
+          material={mat}
+          onClick={sacTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <SacculeLiftStemLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
@@ -3476,6 +3712,8 @@ export function HeadDepth() {
       <CochleaAudioZapLink />
       <EarCanalTubes />
       <PinnaAuricleCurlNest />
+      <TragusFlapHinge />
+      <TympanicMembraneShimmer />
       <CerumenWaxGuardBeads />
       <FaceTouchSpots />
       <EnamelTonsilNest />
@@ -3484,6 +3722,8 @@ export function HeadDepth() {
       <TearBeads />
       <EpiglottisFlapNest />
       <VestibuleOtolithNest />
+      <UtricleTiltPouch />
+      <SacculeLiftPouch />
       <SalivaryGlandBeads />
       <ParotidCheekSquirtNest />
       <SubmandibularJawDripNest />
@@ -3515,6 +3755,7 @@ export function HeadDepth() {
       <MeibomianLashBeads />
       <HypoglossalTongueRootHub />
       <JawHingeNest />
+      <TmjHingeSlipDisc />
       <HyoidUNeckFloat />
       <TrigeminalForkHub />
       <CranialStemHub />
