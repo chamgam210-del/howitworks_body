@@ -22,7 +22,10 @@ function childHeadGeo() {
     v.y *= 1.08
     v.x *= 0.9
     v.z *= 0.94
-    if (v.y < -0.08) v.z += 0.05 * (1 + v.y * 1.6)
+    if (v.y < -0.12) {
+      v.x *= 1.06
+      v.z += 0.06 * (1 + v.y * 1.4)
+    }
     if (v.y > 0.15) v.y += 0.02
     p.setXYZ(i, v.x, v.y, v.z)
   }
@@ -90,7 +93,7 @@ export function Body() {
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
       hair: shellMat(HAIR, { sheen: 0.36, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.62 }),
-      cheek: shellMat('#f2a4a4', { opacity: 1, roughness: 0.95 }),
+      cheek: shellMat('#efb0a0', { opacity: 0.52, roughness: 0.95, transparent: true }),
       nose: shellMat('#e4ad88', { roughness: 0.6 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#342018'),
@@ -214,7 +217,7 @@ export function Body() {
             </mesh>
           </group>
         ))}
-        <mesh position={[0, -0.03, 0.392]} scale={[0.78, 0.68, 0.58]} raycast={skinRaycast}>
+        <mesh position={[0, -0.025, 0.405]} scale={[0.82, 0.72, 0.68]} raycast={skinRaycast}>
           <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
         </mesh>

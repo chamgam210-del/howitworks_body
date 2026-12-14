@@ -17,12 +17,26 @@ const shot = async (name, wait = 4000) => {
   await page.waitForTimeout(wait)
   await page.screenshot({ path: `${out}/${name}.png` })
 }
-await shot('01-outside-v33', 500)
+await page.evaluate(() =>
+  window.__store.setState({ peelTarget: 0, inside: false, part: 'body', sub: null, excite: false }),
+)
+await shot('01-outside-v34', 500)
+await page.evaluate(() =>
+  window.__store.setState({ part: 'eye', sub: 'pupil', inside: true, peelTarget: 0.12, peeked: true }),
+)
+await shot('02-face-pupil-chip', 3500)
+await page.evaluate(() =>
+  window.__store.setState({ part: 'arm', sub: null, side: 1, inside: true, peelTarget: 0.1, peeked: true }),
+)
+await shot('03-arm-outside', 3500)
 await page.evaluate(() => window.__store.setState({ peelTarget: 0.35, inside: true }))
-await shot('02-peeled-mid', 5000)
+await shot('04-peeled-mid', 4000)
+await page.evaluate(() =>
+  window.__store.setState({ peelTarget: 0, inside: false, part: 'body', sub: null }),
+)
 await page.evaluate(() => {
   window.__store.setState({ peelTarget: 0, inside: false, part: 'body', sub: null, excite: false })
 })
-await shot('03-feed-milo-actions', 1500)
+await shot('05-feed-milo-actions', 1500)
 await browser.close()
 console.log('EXTERIOR-DONE', out)

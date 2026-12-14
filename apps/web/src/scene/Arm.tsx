@@ -43,6 +43,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const tricep = useRef<THREE.Mesh>(null!)
   const fore = useRef<THREE.Mesh>(null!)
   const skinSleeve = useRef<THREE.Mesh>(null!)
+  const outerPads = useRef<THREE.Group>(null!)
 
   const m = useMemo(
     () => ({
@@ -94,7 +95,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     for (const im of bloodRefs.current) {
       if (im) im.visible = peeled || st.part === 'arm'
     }
-    if (skinSleeve.current) skinSleeve.current.visible = world.peel <= 0.22
+    const outside = world.peel <= 0.22 && st.part !== 'arm'
+    if (outerPads.current) outerPads.current.visible = !outside
+    if (skinSleeve.current) {
+      skinSleeve.current.visible = world.peel <= 0.28
+      skinSleeve.current.scale.set(outside ? 1.02 : 0.96, outside ? 1.82 : 1.75, outside ? 0.96 : 0.9)
+    }
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15
     m.joint.emissiveIntensity = hinge ? 0.35 + 0.25 * Math.sin(life.t * 3) : 0.1
@@ -154,18 +160,20 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <sphereGeometry args={[0.102, 28, 22]} />
         <primitive object={shirt} attach="material" />
       </mesh>
-      <mesh position={[0, -0.03, 0.018]} scale={[1.02, 0.42, 0.82]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.1, 24, 18]} />
-        <primitive object={skin} attach="material" />
-      </mesh>
-      <mesh position={[0, -0.08, 0.015]} scale={[0.95, 0.52, 0.85]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.092, 0.06, 12, 24]} />
-        <primitive object={shirt} attach="material" />
-      </mesh>
-      <mesh position={[0, -0.1, 0.02]} scale={[0.9, 0.38, 0.78]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.095, 22, 16]} />
-        <primitive object={skin} attach="material" />
-      </mesh>
+      <group ref={outerPads}>
+        <mesh position={[0, -0.03, 0.018]} scale={[1.02, 0.42, 0.82]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.1, 24, 18]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.08, 0.015]} scale={[0.95, 0.52, 0.85]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.092, 0.06, 12, 24]} />
+          <primitive object={shirt} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.1, 0.02]} scale={[0.9, 0.38, 0.78]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.095, 22, 16]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+      </group>
       <mesh ref={skinSleeve} position={[0, -0.36, 0.018]} scale={[0.96, 1.75, 0.9]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
         <capsuleGeometry args={[0.076, 0.82, 16, 32]} />
         <primitive object={skin} attach="material" />

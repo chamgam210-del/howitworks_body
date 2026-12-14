@@ -23,6 +23,9 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🔔 Lub-dub feel', part: 'heart', sub: 'valves', handoff: '🔔 Eardrums wiggle too — open Ears → Eardrum.' },
   { label: '🛡️ Immune patrol', part: 'skin', sub: 'defense', handoff: '🩹 Pair Blood → Platelets — Jump! on either chip.' },
   { label: '⬇️ Breathe out', part: 'lungs', sub: 'diaphragm', handoff: '⬇️ Jump! syncs dome + Muscles → Smooth belly band.' },
+  { label: '🫁 Ribs + dome', part: 'bones', sub: 'ribs', handoff: '🫁 Cream pulses — open Lungs → Diaphragm.' },
+  { label: '🔴 Artery pulse', part: 'blood', sub: 'arteries', handoff: '🔴 Same red root as Heart → Vessels.' },
+  { label: '🟡 Bile path', part: 'tummy', sub: 'bile', handoff: '🟡 Yellow trail from Tummy → Liver factory.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -325,8 +328,26 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   if (!sub) return null
   const st = useStore.getState
   const links: { key: string; label: string; onClick: () => void }[] = []
+  if (part === 'bones' && sub === 'ribs') {
+    links.push({
+      key: 'ribs-diaph',
+      label: '↗ Lift team: Lungs → Diaphragm',
+      onClick: () => {
+        st().focusPart('lungs')
+        st().setSub('diaphragm')
+      },
+    })
+  }
   if (part === 'lungs' && sub === 'diaphragm') {
     links.push(
+      {
+        key: 'ribs-cage',
+        label: '↗ Rib basket: Bones → Rib cage',
+        onClick: () => {
+          st().focusPart('bones')
+          st().setSub('ribs')
+        },
+      },
       {
         key: 'smooth',
         label: '↗ Also in Muscles → Smooth',
@@ -543,6 +564,57 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       onClick: () => {
         st().focusPart('hormones')
         st().setSub('thyroid')
+      },
+    })
+  }
+  if (part === 'blood' && sub === 'arteries') {
+    links.push({
+      key: 'heart-vessels',
+      label: '↗ Root pulse: Heart → Vessels',
+      onClick: () => {
+        st().focusPart('heart')
+        st().setSub('vessels')
+      },
+    })
+  }
+  if (part === 'heart' && sub === 'vessels') {
+    links.push({
+      key: 'blood-arteries',
+      label: '↗ Highway: Blood → Arteries',
+      onClick: () => {
+        st().focusPart('blood')
+        st().setSub('arteries')
+      },
+    })
+  }
+  if (part === 'tummy' && sub === 'bile') {
+    links.push({
+      key: 'liver-factory',
+      label: '↗ Source: Tummy → Liver',
+      onClick: () => {
+        st().focusPart('tummy')
+        st().setSub('liver')
+      },
+    })
+  }
+  if (part === 'tummy' && sub === 'liver') {
+    links.push({
+      key: 'bile-storage',
+      label: '↗ Storage squirt: Bile chip',
+      onClick: () => {
+        st().focusPart('tummy')
+        st().setSub('bile')
+      },
+    })
+  }
+  if (part === 'eye' && sub === 'pupil') {
+    links.push({
+      key: 'stress-dilate',
+      label: '↗ Jump! on Hormones → Stress',
+      onClick: () => {
+        st().focusPart('hormones')
+        st().setSub('stress')
+        useStore.setState({ handoff: '🔥 Jump! — pupils dilate like adrenaline.' })
       },
     })
   }
@@ -985,7 +1057,12 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'lungs' && sub === 'sacs' && !excite) return 'Cyan O₂ in, amber CO₂ out — Jump! or open Blood → Lung loop. 🫧'
   if (part === 'bones' && sub === 'marrow') return 'Red marrow pulse — motes climb into Blood → Cells. 🩸'
   if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
-  if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; pupil pins on Pupil & iris. 🔦'
+  if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; Jump! on Stress dilates pupils. 🔦'
+  if (part === 'bones' && sub === 'ribs') return 'Rib cage expands on breath — link Lungs → Diaphragm. 🫁'
+  if (part === 'blood' && sub === 'arteries') return 'Red pulses sync Heart → Vessels at the aortic root. 🔴'
+  if (part === 'heart' && sub === 'vessels') return 'Same red highway as Blood → Arteries — watch the bridge. ❤️'
+  if (part === 'tummy' && sub === 'bile') return 'Yellow bile from Liver — cross-link the factory chip. 🟡'
+  if (part === 'tummy' && sub === 'liver') return 'Gallbladder + bile preview on Bile chip. 🫀'
   if (part === 'heart' && sub === 'ventricles') return 'Cardiac muscle wall — use the Muscles → Cardiac cross-link. ❤️'
   if (part === 'muscles' && sub === 'cardiac') return 'Pink pulses bridge to Heart → Ventricles in sync with the beat. 💓'
   if (part === 'arm' && sub === 'muscles' && !excite) return 'Flex or Jump! — sparkle trail runs toward Brain → Memory. ✨'

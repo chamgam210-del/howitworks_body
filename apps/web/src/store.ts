@@ -111,7 +111,7 @@ export const useStore = create<State>((set, get) => ({
   setSub: (sub) => {
     const common: Record<string, string> = {
       cornea: '💎 Cornea glows here — try **Pupil & iris** + Flashlight to see the pupil pin down.',
-      pupil: '⚫ Flashlight shrinks the pupil — cornea dome glows in the background too.',
+      pupil: '⚫ Flashlight shrinks the pupil — Jump! on Hormones → Stress dilates both eyes.',
       lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
@@ -125,6 +125,8 @@ export const useStore = create<State>((set, get) => ({
         stomach: '🍊 Bolus stream from Mouth → Chew is thicker here — stomach glows when chew is open.',
         gut: '🌀 Peristalsis wave is strongest here — you saw a preview on Stomach too.',
         pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
+        liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
+        bile: '🟡 Yellow bile from Liver — storage squirt on this chip.',
       },
       brain: {
         balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.',
@@ -134,7 +136,7 @@ export const useStore = create<State>((set, get) => ({
       hormones: {
         messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
-        stress: '🔥 Jump! — cortisol pink zips in vessels + spinal nerve arc to the brain.',
+        stress: '🔥 Jump! — pupils dilate (Eye) + cortisol zips + nerve arc up the cord.',
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
@@ -150,6 +152,7 @@ export const useStore = create<State>((set, get) => ({
       heart: {
         pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
         valves: '🚪 Lub-dub flaps sync with Ears → Eardrum wiggle even before Sounds on.',
+        vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue blood loop + cyan airway bubbles preview — open Lungs → Airways for the full wind path.',
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
         atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
@@ -157,6 +160,7 @@ export const useStore = create<State>((set, get) => ({
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
+        arteries: '🔴 Red pulses bridge Heart → Vessels — ventricle push in sync.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
         cells: '🔴 Red motes from Bones → Marrow climb into vessels when this chip is open.',
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
@@ -168,7 +172,7 @@ export const useStore = create<State>((set, get) => ({
       lungs: {
         airways: '🌬️ Tap the wide fork where bronchi split — cyan bubbles ride the one-way breeze.',
         sacs: '🫧 O₂/CO₂ motes swap at sacs — pair Blood → Lung loop; Jump! speeds the exchange.',
-        diaphragm: '⬇️ Pink bridge to Muscles → Smooth — Jump! syncs dome flare and belly squeeze.',
+        diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
@@ -187,6 +191,7 @@ export const useStore = create<State>((set, get) => ({
       bones: {
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
         marrow: '🩸 Marrow factory — red motes bridge to Blood → Cells & plasma.',
+        ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
       },
       skin: {
         defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',
