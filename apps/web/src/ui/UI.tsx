@@ -197,6 +197,10 @@ export function UI() {
   const hintRaw = hintFor(part, sub, inside, excite, visited, next)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
+  const [cardOpen, setCardOpen] = useState(false)
+  useEffect(() => {
+    setCardOpen(!focused)
+  }, [focused, part, sub])
   useEffect(() => {
     setHintGone(false)
     const t = setTimeout(() => setHintGone(true), 6000)
@@ -272,12 +276,19 @@ export function UI() {
       <div className={'bottom' + (focused ? ' bottom-focus' : '')}>
         {handoffShow && <HandoffBanner text={handoff} />}
         {hint && !handoffShow && <div className="hint">{hint}</div>}
-        <div className={'card' + (focused ? '' : ' bodycard')} style={{ ['--accent' as any]: info.color }}>
+        <div
+          className={'card' + (focused ? '' : ' bodycard') + (cardOpen ? ' card-open' : ' card-collapsed')}
+          style={{ ['--accent' as any]: info.color }}
+          onClick={focused ? () => setCardOpen((o) => !o) : undefined}
+          role={focused ? 'button' : undefined}
+          tabIndex={focused ? 0 : undefined}
+          onKeyDown={focused ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCardOpen((o) => !o) } } : undefined}
+        >
           <div className="card-head">
             <span className="card-emoji">{subInfo ? subInfo.emoji : info.emoji}</span>
             <h2>{title}</h2>
             {canSpeak && (
-              <button className={'btn round speak' + (reading ? ' on' : '')} onClick={read} aria-label="Read aloud">
+              <button className={'btn round speak' + (reading ? ' on' : '')} onClick={(e) => { e.stopPropagation(); read() }} aria-label="Read aloud">
                 {reading ? '⏹' : '🔊'}
               </button>
             )}
@@ -295,7 +306,7 @@ export function UI() {
           {info.subs.length > 0 && (
             <div className="chips">
               {info.subs.map((s) => (
-                <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={() => st.setSub(sub === s.id ? null : s.id)}>
+                <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={(e) => { e.stopPropagation(); st.setSub(sub === s.id ? null : s.id) }}>
                   <span>{s.emoji}</span> {s.title}
                 </button>
               ))}
