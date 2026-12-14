@@ -248,7 +248,12 @@
       [
         "talin",
         "Talin",
-        "Talin is an integrin bridge protein that couples vinculin/actin to membrane integrins — it transmits stretch into the seal scaffold. Peel the coral **integrin bridge** rods on **Vinculin** **anchor plaques** — mesh nest."
+        "Talin is an integrin bridge protein that couples vinculin/actin to membrane integrins — it transmits stretch into the seal scaffold. Peel **integrin bridge**, then tap **Integrin** **membrane clasp** that grips the basement — bridge → clasp, one nest."
+      ],
+      [
+        "integrin",
+        "Integrin",
+        "Integrins are membrane clasps that hook the cell to basement collagen — talin and vinculin hang the actin ropes from these clasps. Peel the gold **membrane clasp** rings on **Talin** **integrin bridge** — mesh nest."
       ],
       [
         "macrophage",
@@ -575,7 +580,12 @@
       [
         "cacurrent",
         "Ca²⁺ current",
-        "Ca²⁺ current is the calcium rush through open NMDA channels — it boosts and shapes the auditory-nerve spike after glutamate lands. Peel the cyan **calcium rush** sparks on **NMDA receptors** **slow pads** — mesh nest."
+        "Ca²⁺ current is the calcium rush through open NMDA channels — it boosts and shapes the auditory-nerve spike after glutamate lands. Peel **calcium rush**, then tap **Auditory nerve spike** **spike arc** that carries the sound code central — rush → spike, one nest."
+      ],
+      [
+        "anspike",
+        "Auditory nerve spike",
+        "The auditory nerve spike is the spike arc that leaves the synapse — a timed action potential racing toward spiral ganglion and brainstem maps. Peel the gold **spike arc** bolts on **Ca²⁺ current** **calcium rush** — mesh nest."
       ],
       [
         "organofcorti",
@@ -771,7 +781,12 @@
       [
         "plaque",
         "Dental plaque",
-        "Dental plaque is a biofilm mat of bacteria glued onto the enamel pellicle — they ferment sugars into acid that softens enamel. Peel the moss **biofilm mat** on **Enamel pellicle** **surface film** — mesh nest."
+        "Dental plaque is a biofilm mat of bacteria glued onto the enamel pellicle — they ferment sugars into acid that softens enamel. Peel **biofilm mat**, then tap **Plaque acid** **etch mist** that dissolves mineral — mat → mist, one nest."
+      ],
+      [
+        "plaqueacid",
+        "Plaque acid",
+        "Plaque acid is the etch mist from sugar fermentation — lactic and other acids pull calcium out of enamel under the biofilm. Peel the rose **etch mist** beads on **Dental plaque** **biofilm mat** — mesh nest."
       ],
       [
         "tongue",
@@ -1109,7 +1124,12 @@
       [
         "mso",
         "MSO",
-        "The medial superior olive (MSO) is a place-code hub — coincidence detectors along delay lines light a spot that means “sound from that angle.” Peel the mint **place code** pad on **Coincidence detectors** **sync beads** — mesh nest."
+        "The medial superior olive (MSO) is a place-code hub — coincidence detectors along delay lines light a spot that means “sound from that angle.” Peel **place code**, then tap **LSO** **level map** that compares ear loudness for high pitches — place → level, one nest."
+      ],
+      [
+        "lso",
+        "LSO",
+        "The lateral superior olive (LSO) is a level-map hub — it weighs which ear is louder (ILD) while MSO weighs which ear is earlier (ITD). Peel the cyan **level map** pad beside **MSO** **place code** — mesh nest."
       ],
       [
         "nigra",
