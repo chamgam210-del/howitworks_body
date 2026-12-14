@@ -355,6 +355,32 @@ function Brain() {
   )
 }
 
+const pancreasPts = [V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15), V(-0.14, 1.66, 0.18)]
+const insulinBridge = [
+  V(-0.1, 1.62, 0.2),
+  V(0.08, 1.88, 0.14),
+  V(0.22, 2.15, 0.08),
+  V(0, 2.84, -0.06),
+]
+
+function PancreasInsulinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const panc = part === 'tummy' && sub === 'pancreas'
+  const msg = part === 'hormones' && sub === 'messengers'
+  const stressRun = part === 'hormones' && sub === 'stress' && excite
+  if (!panc && !msg && !stressRun) return null
+  const spd = excite ? 0.52 : 0.34
+  const n = excite ? 5 : 3
+  return (
+    <>
+      <Pulses poly={pancreasPts} count={n} speed={spd} size={0.018} color="#ffd43b" sys="hormones" />
+      <Pulses poly={insulinBridge} count={excite ? 4 : 2} speed={spd * 0.88} size={0.014} color="#ffe066" sys="hormones" />
+    </>
+  )
+}
+
 function Gut() {
   const stomach = useRef<THREE.Mesh>(null!)
   const liver = useRef<THREE.Mesh>(null!)
@@ -390,9 +416,18 @@ function Gut() {
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
     if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
     if (pancreas.current) pancreas.current.scale.set(0.09 + 0.01 * Math.sin(life.t * 1.8), 0.05, 0.07)
-    const pancSub = useStore.getState().part === 'tummy' && useStore.getState().sub === 'pancreas'
-    pancreasMat.emissiveIntensity = pancSub ? 0.35 + 0.2 * Math.sin(life.t * 3) : 0.12
-    hormoneMat.userData.mult = pancSub ? 1 : 0.15
+    const pancSub = st.part === 'tummy' && st.sub === 'pancreas'
+    const hormLink = st.part === 'hormones' && st.sub === 'messengers'
+    const pancTeach = pancSub || hormLink
+    pancreasMat.emissiveIntensity = pancTeach ? 0.35 + 0.2 * Math.sin(life.t * 3) : 0.12
+    hormoneMat.userData.mult = pancTeach ? 1 : 0.15
+    if (pancreas.current && pancSub && st.excite) {
+      pancreas.current.scale.set(
+        0.09 + 0.02 * life.excite * Math.sin(life.t * 5),
+        0.05 + 0.01 * life.excite,
+        0.07 + 0.01 * life.excite,
+      )
+    }
     const bileOn = useStore.getState().part === 'tummy' && useStore.getState().sub === 'bile'
     bileMat.userData.mult = bileOn ? 1 : 0.1
     gallMat.userData.mult = bileOn ? 1 : 0.35
@@ -433,7 +468,6 @@ function Gut() {
   const liverTap = insideTap('gut', 'tummy', undefined, 'liver')
   const pancreasTap = insideTap('gut', 'tummy', undefined, 'pancreas')
   const bileTap = insideTap('gut', 'tummy', undefined, 'bile')
-  const pancreasPts = useMemo(() => [V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15), V(-0.14, 1.66, 0.18)], [])
   const gall = useRef<THREE.Mesh>(null!)
   const bileIM = useRef<THREE.InstancedMesh>(null!)
   const bileMat = useMemo(() => sysMat('gut', '#ffe066', { emissiveIntensity: 0.4, opacity: 0.9 }), [])
@@ -456,7 +490,6 @@ function Gut() {
       <instancedMesh ref={bileIM} args={[undefined, undefined, 8]} material={bileMat} frustumCulled={false} onClick={bileTap}>
         <sphereGeometry args={[1, 5, 5]} />
       </instancedMesh>
-      <Pulses poly={pancreasPts} count={3} speed={0.35} size={0.018} color="#ffd43b" sys="hormones" />
       <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </instancedMesh>
@@ -485,6 +518,7 @@ export function Organs() {
       <Heart />
       <Blood />
       <Brain />
+      <PancreasInsulinLink />
       <Gut />
       <Kidneys />
       <Ears />
