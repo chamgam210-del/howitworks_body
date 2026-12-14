@@ -4,6 +4,9 @@ import { useFrame } from '@react-three/fiber'
 import { cur, tap, world, type Sys } from '../materials'
 import { life } from '../life'
 import { useStore, type Part } from '../store'
+import { headPeelDepth, HEAD_SUB_LADDER } from '../data'
+
+const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 
@@ -18,7 +21,9 @@ export function unhover() {
 export function insideTap(sys: Sys, part: Part, extra?: () => void, sub?: string) {
   return (e: any) => {
     if (tap.moved) return
-    if ((cur[sys] ?? 0) * world.peel < 0.3) return
+    const st0 = useStore.getState()
+    const peelNeed = HEAD_FOCUS.includes(st0.part) ? 0.22 : 0.3
+    if ((cur[sys] ?? 0) * world.peel < peelNeed) return
     e.stopPropagation()
     const st = useStore.getState()
     if (sub) {
@@ -28,8 +33,6 @@ export function insideTap(sys: Sys, part: Part, extra?: () => void, sub?: string
     extra?.()
   }
 }
-
-import { headPeelDepth } from '../data'
 
 export function outsideTap(part: Part, side?: 1 | -1) {
   return (e: any) => {

@@ -283,6 +283,11 @@ export interface FocusCfg {
   cut?: [number, number, number]
 }
 
+/** First-run coach: frame Milo's face before trunk hotspots. */
+export function bodyFaceFocus(): FocusCfg {
+  return { target: [0, 2.78, 0.16], dist: 2.05, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.76, 0.22] }
+}
+
 const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
 
 /** Outside → inside order per head tour (each step zooms deeper). */

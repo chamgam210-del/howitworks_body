@@ -12,7 +12,7 @@ import { Organs } from './Organs'
 import { Flash } from './Flash'
 import { lubDub, breathSound } from '../audio'
 import { applyAlpha, applyShell, clipPlane, heartPlane, cur, highlight, tap, world, type Sys } from '../materials'
-import { focusFor, PARTS, visFor } from '../data'
+import { bodyFaceFocus, focusFor, PARTS, visFor } from '../data'
 import { life, updateLife } from '../life'
 import { useStore } from '../store'
 
@@ -666,8 +666,8 @@ function CameraRig() {
     const portrait = size.width < size.height
     camera.position.set(0.12 * 7.5, 1.65 + 0.5, (portrait ? 7.8 : 6.0))
     return useStore.subscribe((s, prev) => {
-      if (s.part === prev.part && s.side === prev.side) return
-      const f = focusFor(s.part, s.side, s.sub)
+      if (s.part === prev.part && s.side === prev.side && s.sub === prev.sub && s.faceIntro === prev.faceIntro) return
+      const f = s.faceIntro && s.part === 'body' ? bodyFaceFocus() : focusFor(s.part, s.side, s.sub)
       const portrait = size.width < size.height
       goal.current.target.set(...f.target)
       goal.current.dist = f.dist * (portrait ? PORTRAIT[s.part] : 1)

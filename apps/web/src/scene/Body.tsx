@@ -5,6 +5,7 @@ import { shellMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { Eye } from './Eye'
 import { Arm } from './Arm'
+import { useStore } from '../store'
 import { hover, unhover, outsideTap, peekHeadTap } from './common'
 
 const SKIN = '#f9e6e0'
@@ -222,7 +223,17 @@ export function Body() {
             </mesh>
           </group>
         ))}
-        <mesh position={[0, -0.022, 0.408]} scale={[0.86, 0.74, 0.7]} raycast={skinRaycast} onClick={outsideTap('mouth')} onPointerOver={hover} onPointerOut={unhover}>
+        <mesh
+          position={[0, -0.022, 0.408]}
+          scale={[0.86, 0.74, 0.7]}
+          raycast={skinRaycast}
+          onClick={(e) => {
+            outsideTap('lungs')(e)
+            useStore.getState().setSub('smell')
+          }}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
           <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
         </mesh>

@@ -6,9 +6,15 @@ export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'skin' | 'heart' 
 
 export const TOUR: Part[] = ['heart', 'blood', 'lungs', 'brain', 'nerves', 'eye', 'ears', 'mouth', 'arm', 'muscles', 'bones', 'tummy', 'kidneys', 'hormones', 'skin']
 
+const HEAD_FEATURE: Part[] = ['eye', 'ears', 'mouth']
+
 interface State {
   welcome: boolean
   startPlay: () => void
+  /** Ease camera to face until a head feature opens. */
+  faceIntro: boolean
+  /** Dim trunk/arm pins; run one-time icon pulse sequence. */
+  headCoach: boolean
   handoff: string | null
   peeked: boolean
   visited: Part[]
@@ -41,7 +47,19 @@ const skipWelcome = navigator.webdriver && !location.search.includes('welcome=1'
 
 export const useStore = create<State>((set, get) => ({
   welcome: !skipWelcome,
-  startPlay: () => set({ welcome: false }),
+  startPlay: () =>
+    set({
+      welcome: false,
+      faceIntro: true,
+      headCoach: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0,
+      handoff: 'Start at the head — tap an eye.',
+    }),
+  faceIntro: false,
+  headCoach: false,
   handoff: null,
   peeked: false,
   visited: [],
@@ -87,7 +105,8 @@ export const useStore = create<State>((set, get) => ({
       inside: true,
       peelTarget: 0.46,
       peeked: true,
-      handoff: 'Tap 👁 eyes, 👂 ears, or 👃 nose. Slide inside to zoom deeper.',
+      faceIntro: false,
+      handoff: 'Tap 👁 eyes, 👂 ears, or 👃 nose — zoom goes deeper.',
     }),
   focusPart: (part, side) => {
     const { visited, ending } = get()
@@ -115,6 +134,7 @@ export const useStore = create<State>((set, get) => ({
               : first
                 ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Explore ${PARTS[part].title}. ${PARTS[part].emoji}`
                 : null
+      const openedHead = HEAD_FEATURE.includes(part)
       set({
         part,
         sub: part === 'arm' && first ? 'muscles' : null,
@@ -127,6 +147,8 @@ export const useStore = create<State>((set, get) => ({
             ? 'Muscles → Blood → Nerves. Peel slider zooms under the skin.'
             : handoff,
         peeked: true,
+        faceIntro: openedHead ? false : get().faceIntro,
+        headCoach: openedHead ? false : get().headCoach,
       })
     }
   },
@@ -237,7 +259,14 @@ export const useStore = create<State>((set, get) => ({
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])
       const peelTarget = headPeelDepth(s.part, sub)
-      return { sub, peelTarget, handoff: tip ?? s.handoff }
+      const sniffHead = s.part === 'lungs' && sub === 'smell'
+      return {
+        sub,
+        peelTarget,
+        handoff: tip ?? s.handoff,
+        headCoach: sniffHead ? false : s.headCoach,
+        faceIntro: sniffHead ? false : s.faceIntro,
+      }
     })
   },
   back: () => {
