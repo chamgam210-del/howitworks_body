@@ -31,6 +31,7 @@ export function Eye({ x }: { x: number }) {
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
       lid: shellMat('#f0b48e'),
       lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
+      cornea: sysMat('eyeOut', '#d8f8ff', { opacity: 0.4, emissiveIntensity: 0.25, roughness: 0.08 }),
       ray: sysMat('eyeIn', '#ffe14a', { opacity: 0.55, emissiveIntensity: 0.9 }),
       retina: sysMat('eyeIn', '#ff9f43', { emissiveIntensity: 0.2 }),
       fovea: sysMat('eyeIn', '#ffe066', { emissiveIntensity: 0.6 }),
@@ -57,7 +58,12 @@ export function Eye({ x }: { x: number }) {
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
-    lensRef.current.scale.z = 0.45 + (st.flash ? 0 : 0.0)
+    const teachRay = st.part === 'eye' && (!st.sub || st.sub === 'cornea' || st.sub === 'lens' || st.sub === 'pupil')
+    const rayOn = st.flash || teachRay
+    m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : 0.85) : 0.15
+    m.cornea.userData.mult = st.part === 'eye' && st.sub === 'cornea' ? 1 : 0.55
+    m.cornea.emissiveIntensity = st.flash ? 0.45 : 0.2
+    lensRef.current.scale.z = 0.45 + (st.sub === 'lens' ? 0.12 * Math.sin(life.t * 1.5) : 0)
   })
 
   return (
@@ -66,6 +72,10 @@ export function Eye({ x }: { x: number }) {
         <mesh onClick={outsideTap('eye')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R, 28, 20]} />
           <primitive object={m.sclera} attach="material" />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]} onClick={insideTap('eyeOut', 'eye', undefined, 'cornea')} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[R * 1.015, 20, 10, 0, Math.PI * 2, 0, 0.38]} />
+          <primitive object={m.cornea} attach="material" />
         </mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]} onClick={insideTap('eyeOut', 'eye', undefined, 'pupil')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R * 1.012, 24, 8, 0, Math.PI * 2, 0, 0.82]} />

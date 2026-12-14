@@ -32,6 +32,18 @@ export function Kidneys() {
     [bladderPos],
   )
   const filterCurve = useMemo(() => new THREE.CatmullRomCurve3(filterPath), [filterPath])
+  const nephronPts = useMemo(() => {
+    const p: THREE.Vector3[] = []
+    const c = leftKidney
+    for (let i = 0; i < 28; i++) {
+      const t = i / 27
+      const a = t * Math.PI * 5
+      p.push(V(c.x + Math.cos(a) * 0.035 * (1 - t * 0.3), c.y + t * 0.12 - 0.02, c.z + Math.sin(a) * 0.025))
+    }
+    return p
+  }, [leftKidney])
+  const nephronMat = useMemo(() => sysMat('kidneys', '#e599f7', { emissiveIntensity: 0.35, opacity: 0.9 }), [])
+  const glomMat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.5 }), [])
 
   const kidneyTap = insideTap('kidneys', 'kidneys')
   const nephronTap = insideTap('kidneys', 'kidneys', undefined, 'nephron')
@@ -45,7 +57,12 @@ export function Kidneys() {
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
     bladderMat.emissiveIntensity = 0.08 + 0.35 * fill
     const sub = useStore.getState().sub
-    const teach = useStore.getState().part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+    const part = useStore.getState().part
+    const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+    const nephOn = part === 'kidneys' && sub === 'nephron'
+    nephronMat.userData.mult = nephOn ? 1 : 0.08
+    glomMat.userData.mult = nephOn ? 1 : 0.12
+    glomMat.emissiveIntensity = nephOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : 0.15
     const spd = teach ? 0.55 : 0.22
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
@@ -64,6 +81,10 @@ export function Kidneys() {
     <group>
       <mesh position={leftKidney} rotation={[0, 0.3, 0.15]} scale={[0.09, 0.14, 0.06]} material={kidneyMat} onClick={nephronTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <Tube pts={nephronPts} r={0.007} mat={nephronMat} onClick={nephronTap} />
+      <mesh position={[leftKidney.x + 0.02, leftKidney.y + 0.06, leftKidney.z + 0.02]} scale={0.025} material={glomMat} onClick={nephronTap}>
+        <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <mesh position={rightKidney} rotation={[0, -0.25, -0.1]} scale={[0.085, 0.13, 0.055]} material={kidneyMat} onClick={kidneyTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
