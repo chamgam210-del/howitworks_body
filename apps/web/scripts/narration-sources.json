@@ -273,7 +273,12 @@
       [
         "perlecan",
         "Perlecan",
-        "Perlecan is a sugar-brush proteoglycan in the basement — heparan sulfate chains filter ions and bind growth factors beside nidogen pins. Peel the cream **sugar brush** beads on **Nidogen** **crosslink pins** — mesh nest."
+        "Perlecan is a sugar-brush proteoglycan in the basement — heparan sulfate chains filter ions and bind growth factors beside nidogen pins. Peel **sugar brush**, then tap **Heparan sulfate** **sugar chains** that stick out from the core protein — brush → chains, one nest."
+      ],
+      [
+        "heparan",
+        "Heparan sulfate",
+        "Heparan sulfate chains are the sugar threads on perlecan — long anionic brushes that sieve ions and park growth factors in the basement. Peel the ivory **sugar chains** on **Perlecan** **sugar brush** — mesh nest."
       ],
       [
         "macrophage",
@@ -625,7 +630,12 @@
       [
         "activezone",
         "Active zones",
-        "Active zones are release pads inside the endbulb — dense spots where synaptic vesicles dock and fire glutamate onto the bushy soma in microsecond windows. Peel the pink **release pads** on **Endbulb of Held** **giant cup** — mesh nest."
+        "Active zones are release pads inside the endbulb — dense spots where synaptic vesicles dock and fire glutamate onto the bushy soma in microsecond windows. Peel **release pads**, then tap **SNARE** **fusion twists** that zipper vesicles open — pads → twists, one nest."
+      ],
+      [
+        "snare",
+        "SNARE",
+        "SNARE proteins are fusion twists at active zones — v- and t-SNAREs zipper so vesicles dump glutamate onto the bushy cell in a flash. Peel the pale **fusion twists** on **Active zones** **release pads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -846,7 +856,12 @@
       [
         "caion",
         "Calcium ions",
-        "Calcium ions are the Ca sparks dissolved in pore fluid — freed from hydroxyapatite when acid opens enamel pores. Peel the pale-gold **Ca sparks** on **Pore fluid** **leach mist** — mesh nest."
+        "Calcium ions are the Ca sparks dissolved in pore fluid — freed from hydroxyapatite when acid opens enamel pores. Peel **Ca sparks**, then tap **Phosphate** **P pairs** that travel with calcium in the leach mist — sparks → pairs, one nest."
+      ],
+      [
+        "phosphate",
+        "Phosphate",
+        "Phosphate ions are the P pairs beside calcium in pore fluid — together they can re-seed hydroxyapatite when pH rises. Peel the ice-blue **P pairs** on **Calcium ions** **Ca sparks** — mesh nest."
       ],
       [
         "tongue",
@@ -1209,7 +1224,12 @@
       [
         "glycine",
         "Glycine",
-        "Glycine is the inhibit spray from MNTB to LSO — fast glycinergic IPSPs that say “other ear louder” so level maps sharpen. Peel the cyan **inhibit spray** jets on **MNTB** **calyx nest** — mesh nest."
+        "Glycine is the inhibit spray from MNTB to LSO — fast glycinergic IPSPs that say “other ear louder” so level maps sharpen. Peel **inhibit spray**, then tap **Glycine receptors** **Cl⁻ gates** on LSO that open to chloride — spray → gates, one nest."
+      ],
+      [
+        "glyrec",
+        "Glycine receptors",
+        "Glycine receptors are Cl⁻ gates on LSO neurons — glycine opens them so chloride rushes in and the cell briefly hushes. Peel the pale-cyan **Cl⁻ gates** rings on **Glycine** **inhibit spray** — mesh nest."
       ],
       [
         "nigra",
