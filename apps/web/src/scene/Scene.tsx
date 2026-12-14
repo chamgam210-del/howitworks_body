@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { pinReg } from '../pins'
 import { Body } from './Body'
 import { HeadDepth } from './HeadDepth'
+import { FeedTrail } from './FeedTrail'
 import { Organs } from './Organs'
 import { Flash } from './Flash'
 import { lubDub, breathSound } from '../audio'
@@ -841,6 +842,7 @@ export default function Scene() {
       <CameraRig />
       <Floor />
       <Body />
+      <FeedTrail />
       <HeadDepth />
       <Organs />
       <Flash />

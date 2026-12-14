@@ -289,6 +289,38 @@ export interface FocusCfg {
   cut?: [number, number, number]
 }
 
+/** Arm zoom rungs (icon ladder — muscles → blood → nerves). */
+export const ARM_ZOOM_LADDER = ['muscles', 'blood', 'nerves'] as const
+
+export function armPeelDepth(sub: string | null) {
+  if (!sub) return 0.52
+  if (sub === 'muscles') return 0.62
+  if (sub === 'blood') return 0.78
+  if (sub === 'nerves') return 0.95
+  return 0.88
+}
+
+export function armNextSub(sub: string | null): string | null {
+  const ladder = ARM_ZOOM_LADDER
+  if (!sub) return ladder[0] ?? null
+  const i = ladder.indexOf(sub as (typeof ladder)[number])
+  if (i < 0 || i >= ladder.length - 1) return null
+  return ladder[i + 1] ?? null
+}
+
+const HEAD_SENSE_PARTS: Part[] = ['eye', 'ears', 'mouth']
+
+export function exploredHead(visited: readonly Part[]) {
+  return HEAD_SENSE_PARTS.some((p) => visited.includes(p))
+}
+
+export function shouldChestCoach(visited: readonly Part[], headCoach: boolean) {
+  if (headCoach) return false
+  if (!exploredHead(visited)) return false
+  if (visited.includes('heart') && visited.includes('lungs')) return false
+  return true
+}
+
 /** First-run coach: frame Milo's face before trunk hotspots. */
 export function bodyFaceFocus(): FocusCfg {
   return { target: [0, 2.78, 0.16], dist: 2.05, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.76, 0.22] }

@@ -95,7 +95,13 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .pin.active em { text-shadow: none; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,107,157,.7); } 100% { box-shadow: 0 0 0 16px rgba(255,107,157,0); } }
 .ui[data-peel="1"] .pin:not(.active) span { animation: ring 1.6s ease-out infinite; }
-.ui[data-coach="1"] .pin span { animation: none; }
+.ui[data-coach="1"] .pin span,
+.ui[data-chest-coach="1"] .pin span { animation: none; }
+.ui[data-chest-coach="1"] .pin.pin-coach-step span { animation: coachPulse 0.42s ease-out 1; }
+.arm-rungs { display: flex; gap: 10px; justify-content: center; margin: 10px 0 6px; }
+.arm-rung { font: inherit; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; background: #ff6b9d; box-shadow: 0 4px 0 rgba(0,0,0,.16); cursor: pointer; display: grid; place-items: center; font-size: 24px; }
+.arm-rung.on { background: #ffd43b; transform: scale(1.06); }
+.arm-rung span { line-height: 1; }
 .ui[data-coach="1"] .pin.pin-coach-step span { animation: coachPulse 0.42s ease-out 1; }
 .ui[data-body-outside="1"] .pin.pin-icon-only em { display: none; max-width: 0; overflow: hidden; opacity: 0; }
 .ui[data-body-outside="1"] .pin.pin-icon-only { padding: 4px; }

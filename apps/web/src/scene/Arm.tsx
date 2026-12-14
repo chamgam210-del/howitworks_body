@@ -86,6 +86,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     (s) => s.part === 'arm' && s.side === side && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
   )
   const nerveChip = useStore((s) => s.part === 'arm' && s.side === side && s.sub === 'nerves')
+  const flexPing = useStore((s) => s.armFlexPing)
 
   const flowPhase = useRef(0)
   const bloodRefs = useRef<THREE.InstancedMesh[]>([])
@@ -132,10 +133,17 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     const t = life.t
     if (skinSleeve.current && outside) skinSleeve.current.rotation.z = side * 0.02 * Math.sin(t * 1.1 + side)
     let f = 0.12 + 0.03 * Math.sin(t * 1.3)
+    if (flexPing === 'biceps' && flexing) f = Math.max(f, 0.72 + 0.12 * Math.sin(t * 7))
+    else if (flexPing === 'triceps' && flexing) f = Math.min(f, 0.18)
     if (flexing || life.excite > 0.05) {
       const ph = flexing ? t : t + (side > 0 ? 0 : 1.3)
       f = Math.max(f, 0.5 - 0.5 * Math.cos(ph * 1.7))
       if (!flexing) f *= life.excite
+    }
+    if (flexPing && flexing && st.sub === 'muscles') {
+      const pulse = 0.45 + 0.35 * Math.sin(t * 8)
+      if (flexPing === 'biceps') m.bicep.emissiveIntensity = Math.max(m.bicep.emissiveIntensity, pulse)
+      if (flexPing === 'triceps') m.tricep.emissiveIntensity = Math.max(m.tricep.emissiveIntensity, pulse * 0.9)
     }
     elbow.current.rotation.x = -f * 1.9
     upper.current.rotation.z = hang

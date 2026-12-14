@@ -1,6 +1,7 @@
 import { create } from 'zustand'
-import { PARTS, headPeelDepth } from './data'
+import { PARTS, armPeelDepth, headPeelDepth, shouldChestCoach, exploredHead } from './data'
 import { world } from './materials'
+import { life } from './life'
 
 export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'skin' | 'heart' | 'blood' | 'lungs' | 'brain' | 'nerves' | 'hormones' | 'muscles' | 'tummy' | 'bones' | 'kidneys'
 
@@ -15,6 +16,11 @@ interface State {
   faceIntro: boolean
   /** Dim trunk/arm pins; run one-time icon pulse sequence. */
   headCoach: boolean
+  chestCoach: boolean
+  armFlexPing: 'biceps' | 'triceps' | null
+  swallowTrail: number
+  startFeed: () => void
+  pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
   visited: Part[]
@@ -60,6 +66,29 @@ export const useStore = create<State>((set, get) => ({
     }),
   faceIntro: false,
   headCoach: false,
+  chestCoach: false,
+  armFlexPing: null,
+  swallowTrail: 0,
+  pingArmFlex: (which) => {
+    set({ armFlexPing: which })
+    window.setTimeout(() => {
+      if (useStore.getState().armFlexPing === which) set({ armFlexPing: null })
+    }, 2200)
+  },
+  startFeed: () => {
+    const st = get()
+    set({
+      swallowTrail: 0.02,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.12,
+      excite: false,
+      handoff: null,
+      headCoach: false,
+    })
+    life.chewT = 0
+  },
   handoff: null,
   peeked: false,
   visited: [],
@@ -120,7 +149,14 @@ export const useStore = create<State>((set, get) => ({
           : next && visited.length > 0
             ? `Back on the outside — try ${next} next, or tap Next inside a part!`
             : null
-      set({ part, sub: null, side: side ?? get().side, ending: done ? true : ending, handoff })
+      set({
+        part,
+        sub: null,
+        side: side ?? get().side,
+        ending: done ? true : ending,
+        handoff,
+        chestCoach: shouldChestCoach(visited, get().headCoach),
+      })
     } else {
       const first = !visited.includes(part)
       const tourIdx = TOUR.indexOf(part)
@@ -135,20 +171,33 @@ export const useStore = create<State>((set, get) => ({
                 ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Explore ${PARTS[part].title}. ${PARTS[part].emoji}`
                 : null
       const openedHead = HEAD_FEATURE.includes(part)
+      const nextVisited = visited.includes(part) ? visited : [...visited, part]
+      const nextHeadCoach = openedHead ? false : get().headCoach
+      const sniffHeadOpen = part === 'lungs'
+      const chestCoach = shouldChestCoach(nextVisited, nextHeadCoach) && !sniffHeadOpen
+      const openedChest = part === 'heart' || part === 'lungs'
+      const peelSub = part === 'arm' && first ? 'muscles' : null
+      const peelTarget =
+        part === 'arm' ? armPeelDepth(peelSub) : headPeelDepth(part, peelSub)
       set({
         part,
-        sub: part === 'arm' && first ? 'muscles' : null,
+        sub: peelSub,
         side: side ?? (part === 'arm' ? 1 : get().side),
         inside: true,
-        peelTarget: headPeelDepth(part, part === 'arm' && first ? 'muscles' : null),
-        visited: visited.includes(part) ? visited : [...visited, part],
+        peelTarget,
+        visited: nextVisited,
         handoff:
           part === 'arm' && first
-            ? 'Muscles → Blood → Nerves. Peel slider zooms under the skin.'
-            : handoff,
+            ? null
+            : part === 'heart' && first && chestCoach
+              ? '❤️ Jump! to feel the beat.'
+              : part === 'lungs' && first && chestCoach
+                ? '🫁 Jump! to feel breath swell.'
+                : handoff,
         peeked: true,
-        faceIntro: openedHead ? false : get().faceIntro,
-        headCoach: openedHead ? false : get().headCoach,
+        faceIntro: openedHead || sniffHeadOpen ? false : get().faceIntro,
+        headCoach: openedHead || sniffHeadOpen ? false : nextHeadCoach,
+        chestCoach: openedChest ? false : chestCoach,
       })
     }
   },
@@ -258,14 +307,21 @@ export const useStore = create<State>((set, get) => ({
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])
-      const peelTarget = headPeelDepth(s.part, sub)
+      const peelTarget =
+        s.part === 'arm' ? armPeelDepth(sub) : headPeelDepth(s.part, sub)
       const sniffHead = s.part === 'lungs' && sub === 'smell'
+      const visited = s.visited
+      const headCoachNext = sniffHead ? false : s.headCoach
       return {
         sub,
         peelTarget,
-        handoff: tip ?? s.handoff,
-        headCoach: sniffHead ? false : s.headCoach,
+        handoff: s.part === 'arm' ? null : tip ?? s.handoff,
+        headCoach: headCoachNext,
         faceIntro: sniffHead ? false : s.faceIntro,
+        chestCoach:
+          s.part === 'body'
+            ? shouldChestCoach(visited, headCoachNext) || (sniffHead && exploredHead(visited))
+            : false,
       }
     })
   },

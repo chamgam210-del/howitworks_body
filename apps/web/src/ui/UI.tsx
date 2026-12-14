@@ -2,9 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
-import { PARTS, HEAD_SUB_LADDER, headNextSub } from '../data'
+import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub } from '../data'
 
-const ARM_ZOOM_SUBS = ['muscles', 'blood', 'nerves', 'bones'] as const
+const ARM_RUNG_META: Record<(typeof ARM_ZOOM_LADDER)[number], string> = {
+  muscles: '💪',
+  blood: '🩸',
+  nerves: '⚡',
+}
 
 const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; armSide?: 1 | -1 }[] = [
   { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
@@ -257,9 +261,22 @@ import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 import { highlight } from '../materials'
 
-function BodyPartExplorer({ visited, next, onPick }: { visited: Part[]; next: Part | null; onPick: (p: Part) => void }) {
+function BodyPartExplorer({
+  visited,
+  next,
+  chestCoach,
+  onPick,
+}: {
+  visited: Part[]
+  next: Part | null
+  chestCoach: boolean
+  onPick: (p: Part) => void
+}) {
   const unvisited = TOUR.filter((p) => !visited.includes(p))
   const tryList = useMemo(() => {
+    if (chestCoach) {
+      return (['heart', 'lungs'] as Part[]).filter((p) => !visited.includes(p))
+    }
     const out: Part[] = []
     if (next && !out.includes(next)) out.push(next)
     for (const p of unvisited) {
@@ -267,7 +284,7 @@ function BodyPartExplorer({ visited, next, onPick }: { visited: Part[]; next: Pa
       if (!out.includes(p)) out.push(p)
     }
     return out
-  }, [next, unvisited])
+  }, [next, unvisited, chestCoach])
   return (
     <div className="part-explorer">
       <p className="overlay-sub try-next-label">Try next</p>
@@ -316,6 +333,8 @@ interface PinDef { id: string; emoji: string; label: string; pos: [number, numbe
 
 const HEAD_PIN_IDS = new Set(['eye', 'ears', 'nose', 'mouth'])
 const HEAD_COACH_PULSE = ['eye', 'ears', 'nose', 'mouth'] as const
+const CHEST_PIN_IDS = new Set(['heart', 'lungs'])
+const CHEST_COACH_PULSE = ['heart', 'lungs'] as const
 
 function PinLayer() {
   const part = useStore((s) => s.part)
@@ -325,6 +344,7 @@ function PinLayer() {
   const peeked = useStore((s) => s.peeked)
   const peelTarget = useStore((s) => s.peelTarget)
   const headCoach = useStore((s) => s.headCoach)
+  const chestCoach = useStore((s) => s.chestCoach)
   const side = useStore((s) => s.side)
   const unlockInsidePins = peeked || peelTarget > 0.45
   const focused = part !== 'body'
@@ -353,6 +373,23 @@ function PinLayer() {
     }, 420)
     return () => window.clearInterval(tick)
   }, [headCoach, part])
+
+  const [chestPulse, setChestPulse] = useState<string | null>(null)
+  useEffect(() => {
+    if (!chestCoach || part !== 'body') return
+    let i = 0
+    setChestPulse(CHEST_COACH_PULSE[0])
+    const tick = window.setInterval(() => {
+      i += 1
+      if (i >= CHEST_COACH_PULSE.length) {
+        window.clearInterval(tick)
+        setChestPulse(null)
+        return
+      }
+      setChestPulse(CHEST_COACH_PULSE[i])
+    }, 480)
+    return () => window.clearInterval(tick)
+  }, [chestCoach, part])
 
   const pins: PinDef[] = useMemo(() => {
     const st = useStore.getState
@@ -410,7 +447,7 @@ function PinLayer() {
               onTap: () => {
                 highlight.clear()
                 highlight.add('muscles')
-                useStore.setState({ handoff: '💪 Biceps on the front — watch them bunch when you Jump!' })
+                useStore.getState().pingArmFlex('biceps')
               },
             },
             {
@@ -418,7 +455,7 @@ function PinLayer() {
               onTap: () => {
                 highlight.clear()
                 highlight.add('muscles')
-                useStore.setState({ handoff: '🔶 Triceps on the back — they lengthen when the biceps flex.' })
+                useStore.getState().pingArmFlex('triceps')
               },
             },
           ]
@@ -460,7 +497,8 @@ function PinLayer() {
               (sub === p.id ? ' active' : '') +
               (iconOnlyOutside ? ' pin-icon-only' : '') +
               (headCoach && part === 'body' && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
-              (coachPulse === p.id ? ' pin-coach-step' : '') +
+              (chestCoach && part === 'body' && !CHEST_PIN_IDS.has(p.id) && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
+              (coachPulse === p.id || chestPulse === p.id ? ' pin-coach-step' : '') +
               (labelFlash === p.id ? ' pin-label-flash' : '') +
               (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress' || p.id === 'adh' || p.id === 'valves' || p.id === 'circulation' || p.id === 'drum') ? ' pin-mob-label' : '')
             }
@@ -3867,9 +3905,9 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   )
 }
 
-function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, flashOn: boolean, visited: Part[], next: Part | null, headCoach: boolean): string | null {
+function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, flashOn: boolean, visited: Part[], next: Part | null, headCoach: boolean, chestCoach: boolean): string | null {
   if (part === 'arm') {
-    if (!sub) return 'Open Muscles, then Blood, then Nerves — peel slider zooms under the skin.'
+    if (!sub) return 'Tap 💪 🩸 ⚡ to zoom deeper along the arm.'
     if (sub === 'muscles') return excite ? 'Muscles working harder!' : 'Bend the elbow. Next chip: Blood.'
     if (sub === 'blood') return excite ? 'Faster blood flow!' : 'Red arteries, blue veins. Next: Nerves.'
     if (sub === 'nerves') return excite ? 'Quick reflex zip!' : 'Signals to muscle. Optional: Bones chip.'
@@ -3883,6 +3921,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
     if (inside && visited.length === 0) return 'Tap 👁 👂 👃 on my face, or ❤️ on the chest.'
     if (inside && next && visited.length > 0) return `Tap a dot, or open ${PARTS[next].title} with the buttons below!`
     if (headCoach) return 'Tap a face icon — eyes, ears, nose, or mouth.'
+    if (chestCoach) return 'Tap ❤️ or 🫁 — Jump! to feel beat and breath.'
     if (!inside && next && visited.length >= 1) return `Ready for ${PARTS[next].title}? Tap its icon on Milo! ${PARTS[next].emoji}`
     return null
   }
@@ -4036,7 +4075,6 @@ export function UI() {
   const st = useStore.getState()
   const info = PARTS[part]
   const subInfo = info.subs.find((s) => s.id === sub)
-  const text = subInfo ? subInfo.text : info.text
   const title = subInfo ? `${info.title}: ${subInfo.title}` : info.title
 
   useEffect(() => {
@@ -4061,13 +4099,20 @@ export function UI() {
   const visited = useStore((s) => s.visited)
   const handoff = useStore((s) => s.handoff)
   const headCoach = useStore((s) => s.headCoach)
+  const chestCoach = useStore((s) => s.chestCoach)
+  const chestBoth = visited.includes('heart') && visited.includes('lungs')
+  const text =
+    !focused && part === 'body' && chestBoth
+      ? 'Tap icons on Milo. Jump! makes heart and lungs work harder.'
+      : subInfo
+        ? subInfo.text
+        : info.text
   const next = st.nextPart()
-  const armSubIdx = part === 'arm' && sub ? ARM_ZOOM_SUBS.indexOf(sub as (typeof ARM_ZOOM_SUBS)[number]) : -1
-  const armNextSub = armSubIdx >= 0 && armSubIdx < ARM_ZOOM_SUBS.length - 1 ? ARM_ZOOM_SUBS[armSubIdx + 1] : null
-  const armNextSubInfo = armNextSub ? info.subs.find((s) => s.id === armNextSub) : null
+  const armNextRung = part === 'arm' ? armNextSub(sub) : null
+  const armNextRungInfo = armNextRung ? info.subs.find((s) => s.id === armNextRung) : null
   const headDeeper = headNextSub(part, sub)
   const headDeeperInfo = headDeeper ? info.subs.find((s) => s.id === headDeeper) : null
-  const hintRaw = hintFor(part, sub, inside, excite, sound, flash, visited, next, headCoach)
+  const hintRaw = hintFor(part, sub, inside, excite, sound, flash, visited, next, headCoach, chestCoach)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -4104,6 +4149,7 @@ export function UI() {
       data-inside={inside ? '1' : '0'}
       data-peel={peelTarget > 0.15 ? '1' : '0'}
       data-coach={headCoach ? '1' : '0'}
+      data-chest-coach={chestCoach ? '1' : '0'}
       data-body-outside={!focused && peelTarget < 0.22 ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
@@ -4200,19 +4246,34 @@ export function UI() {
             </p>
           )}
           {!focused && (
-            <BodyPartExplorer visited={visited} next={next} onPick={(p) => st.focusPart(p)} />
+            <BodyPartExplorer visited={visited} next={next} chestCoach={chestCoach} onPick={(p) => st.focusPart(p)} />
           )}
           {info.subs.length > 0 && (
             <>
               {part === 'kidneys' && !sub ? (
                 <p className="chip-cluster-label">Filter, nephron, pee path — or ADH &amp; water for conservation</p>
               ) : null}
-              {part === 'arm' ? <p className="chip-cluster-label">Zoom: muscles → blood → nerves</p> : null}
               {(part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain') ? (
                 <p className="chip-cluster-label">Each chip zooms deeper inside</p>
               ) : null}
+              {part === 'arm' ? (
+                <div className="arm-rungs" onClick={(e) => e.stopPropagation()}>
+                  {ARM_ZOOM_LADDER.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={'arm-rung' + (sub === id ? ' on' : '')}
+                      aria-label={PARTS.arm.subs.find((s) => s.id === id)?.title ?? id}
+                      onClick={() => st.setSub(id)}
+                    >
+                      <span>{ARM_RUNG_META[id]}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <div className="chips">
                 {[...info.subs]
+                  .filter((s) => part !== 'arm' || !ARM_ZOOM_LADDER.includes(s.id as (typeof ARM_ZOOM_LADDER)[number]))
                   .sort((a, b) => {
                     const ladder = HEAD_SUB_LADDER[part]
                     if (!ladder) return 0
@@ -4230,15 +4291,14 @@ export function UI() {
         <div className="actions">
           {focused && (
             <div className="actions-row focus-nav">
-              {part === 'arm' && armNextSubInfo ? (
+              {part === 'arm' && armNextRungInfo ? (
                 <button
                   className="btn big next"
                   onClick={() => {
-                    st.setSub(armNextSub!)
-                    useStore.setState({ peelTarget: 1, inside: true })
+                    st.setSub(armNextRung!)
                   }}
                 >
-                  {armNextSubInfo.emoji} <b>Next: {armNextSubInfo.title}</b> ➜
+                  {armNextRungInfo.emoji} <b>Deeper: {armNextRungInfo.title}</b> ➜
                 </button>
               ) : headDeeperInfo ? (
                 <button
@@ -4275,20 +4335,7 @@ export function UI() {
             <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
           )}
           {!focused && (
-            <button
-              className="btn big feed"
-              onClick={() => {
-                st.focusPart('tummy')
-                st.setSub('stomach')
-                useStore.setState({
-                  inside: true,
-                  peelTarget: 1,
-                  peeked: true,
-                  excite: true,
-                  handoff: '🍎 Fed Milo! Press Jump! to see the cartoon burp bubble.',
-                })
-              }}
-            >
+            <button className="btn big feed" onClick={() => st.startFeed()}>
               🍎 <b>Feed Milo</b>
             </button>
           )}

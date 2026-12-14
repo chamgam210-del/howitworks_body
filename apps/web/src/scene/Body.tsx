@@ -111,7 +111,13 @@ export function Body() {
     const beat = life.beat
     root.current.position.y = Math.sin(life.t * 1.1) * 0.004 + life.bounce * 0.1
     root.current.rotation.y = Math.sin(life.t * 0.45) * 0.026
-    torso.current.scale.set(1 + 0.07 * b + 0.02 * beat, 1 + 0.05 * b + 0.008 * beat, 1 + 0.1 * b + 0.018 * beat)
+    const jump = life.excite
+    const chestBoost = 1 + jump * 0.12
+    torso.current.scale.set(
+      (1 + 0.07 * b + 0.02 * beat) * chestBoost,
+      (1 + 0.05 * b + 0.008 * beat) * (1 + jump * 0.1),
+      (1 + 0.1 * b + 0.018 * beat) * chestBoost,
+    )
     shoulders.current.position.y = 0.032 * b
     shoulders.current.rotation.x = -0.02 * b
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.016
