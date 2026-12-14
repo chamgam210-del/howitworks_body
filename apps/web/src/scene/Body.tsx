@@ -57,7 +57,7 @@ export function Body() {
           <capsuleGeometry args={[0.4, 0.36, 10, 28]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh ref={belly} position={[0, -0.5, 0]} scale={[1.3, 0.62, 0.86]} raycast={skinRaycast}>
+        <mesh ref={belly} position={[0, -0.54, -0.02]} scale={[1.22, 0.62, 0.7]} raycast={skinRaycast}>
           <sphereGeometry args={[0.36, 28, 18]} />
           <primitive object={m.shorts} attach="material" />
         </mesh>

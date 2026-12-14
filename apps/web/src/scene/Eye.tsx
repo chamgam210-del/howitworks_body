@@ -89,7 +89,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.fovea} attach="material" />
         </mesh>
         {rays.map((r, i) => (
-          <Pulses key={i} poly={r} count={3} speed={0.45} size={0.02} color="#ffe14a" sys="eyeIn" phase={i * 0.13} />
+          <Pulses key={i} poly={r} count={3} speed={0.45} size={0.011} color="#ffe14a" sys="eyeIn" phase={i * 0.13} />
         ))}
       </group>
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
