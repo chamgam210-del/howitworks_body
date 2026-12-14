@@ -124,10 +124,10 @@ export const useStore = create<State>((set, get) => ({
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
         gut: '🌀 Green peristalsis chains from Mouth → Chew/Teeth — orange bolus into the coil.',
-        stomach: '🍊 Stronger bolus stream + green peristalsis preview on Intestines below.',
+        stomach: '🍊 Bolus mixer + yellow **Bile** duct preview from gall sac.',
+        bile: '💛 Squirt animation — Tummy → Stomach catches slower duct bridge.',
         pancreas: '🍬 Steady gold bridge to Hormones → Chemical signals — Jump! sugar rush optional.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
-        bile: '🟡 Yellow bile from Liver — storage squirt on this chip.',
       },
       brain: {
         balance: '⚖️ Canal wobble + **Cerebellum** chip — purple bridge from Ears → Semicircular canals.',
@@ -137,7 +137,7 @@ export const useStore = create<State>((set, get) => ({
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
-        pituitary: '🎛️ Blue ADH loop to Kidneys → ADH & water — steady zips without Jump!.',
+        pituitary: '🎛️ ADH to kidneys + slow sky-blue growth zips to Bones → Joints.',
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — cyan airway streaks widen bronchi; Lungs → Airways preview.',
         stress: '🔥 HUD climb + Heart → Pacemaker SA gold doubles on same Jump!.',
@@ -165,17 +165,17 @@ export const useStore = create<State>((set, get) => ({
       },
       blood: {
         lymph: '💧 Green highway toward Skin → Immune patrol nodes — steady preview.',
-        capillaries: '🕸️ Steady pink link to Kidneys → Nephron / Filtration glomerulus.',
+        capillaries: '🕸️ Jump! — green waste zips race mesh → Kidneys → Nephron.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
-        platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
+        platelets: '🩹 Amber highway from Bones → Marrow — Jump! germ chase still syncs skin.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
         pulmonary: '🫁 Return motes timed to inhale — Heart → Atria tops up with breath.',
       },
       ears: {
         drum: '🥁 Wiggles with Heart → Valves — cream pulses work with Sounds **off**.',
-        cochlea: '🐚 Yellow stem to brain — steady without Sounds; Brain → Memory previews too.',
-        balance: '⚖️ Purple bridge to Brain → Balance or **Cerebellum** — canal loops sway steady.',
+        cochlea: '🐚 Hearing stem + purple bridge to Ears → Semicircular canals.',
+        balance: '⚖️ Canal sway + yellow↔purple cochlea link — same inner ear bundle.',
         brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
       },
       lungs: {
@@ -185,8 +185,8 @@ export const useStore = create<State>((set, get) => ({
       },
       kidneys: {
         adh: '🏜️ Pituitary fires ADH — open Hormones → Pituitary for mission control zips.',
-        nephron: '🔬 Glomerulus knob — Blood → Capillaries mesh preview (steady, no Jump!).',
-        filter: '🔬 Same mesh bridge — open Nephron for the purple coil close-up.',
+        nephron: '🔬 Jump! — bright green capillary↔glomerulus waste zips.',
+        filter: '🔬 Jump! with Blood → Capillaries — green waste zips + open Nephron coil.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
         out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
@@ -202,9 +202,9 @@ export const useStore = create<State>((set, get) => ({
       },
       bones: {
         skull: '💀 Cartoon X-ray — Brain → Two halves tints inside the helmet.',
-        joints: '🫧 Teal beads — Muscles → Smooth sends belly pulses up from knees.',
+        joints: '🫧 Sky-blue growth pulses from Hormones → Pituitary — cartilage cartoon.',
+        marrow: '🩸 Red Jump! rush + steady amber trail to Blood → Platelets.',
         spine: '🪜 Yellow zips inside stack — Nerves → Spinal cord preview.',
-        marrow: '🩸 Jump! races newborn cells — pairs Blood → Cells & plasma (no lungs chip).',
         ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },
