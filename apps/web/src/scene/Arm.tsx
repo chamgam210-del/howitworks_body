@@ -135,7 +135,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.44, 2.12, 0.03]}>
+    <group position={[side * 0.4, 2.1, 0.02]} rotation={[0, -side * 0.06, -side * 0.05]}>
       <mesh scale={[1.1, 0.52, 0.84]} raycast={skinRaycast}>
         <sphereGeometry args={[0.102, 28, 22]} />
         <primitive object={shirt} attach="material" />
@@ -189,8 +189,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
             <capsuleGeometry args={[0.072, 0.42, 16, 34]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.58, 0.02]} scale={[0.9, 0.68, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.08, 22, 16]} />
+          <mesh position={[0, -0.56, 0.02]} scale={[0.88, 0.62, 0.76]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.078, 22, 16]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
+          <mesh position={[0, -0.74, 0.028]} scale={[0.92, 0.55, 0.7]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.072, 18, 14]} />
             <primitive object={skin} attach="material" />
           </mesh>
 

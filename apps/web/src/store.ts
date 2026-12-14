@@ -102,7 +102,7 @@ export const useStore = create<State>((set, get) => ({
     }
   },
   setSub: (sub) => {
-    const teach: Record<string, string> = {
+    const common: Record<string, string> = {
       cornea: '💎 The cornea bends light first — tap Flashlight and watch the yellow rays sharpen!',
       lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
@@ -110,7 +110,16 @@ export const useStore = create<State>((set, get) => ({
       cerebellum: '🎳 The cerebellum coaches smooth moves — press Jump! and watch the back wobble with balance.',
       melanin: '☀️ Melanin granules pulse when this chip is open — they soak UV like tiny sun shields.',
     }
-    set((s) => ({ sub, handoff: sub && teach[sub] ? teach[sub] : s.handoff }))
+    const byPart: Record<string, Record<string, string>> = {
+      ears: { balance: '🌀 Inner-ear fluid sloshes harder when you Jump! — that is your tilt sense.' },
+      nerves: { myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.' },
+      tummy: { gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.' },
+      brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
+    }
+    set((s) => {
+      const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])
+      return { sub, handoff: tip ?? s.handoff }
+    })
   },
   back: () => {
     const { part, sub } = get()

@@ -98,7 +98,8 @@
       "mouth__enamel": "kokoro/mouth__enamel.wav",
       "eye__cornea": "kokoro/eye__cornea.wav",
       "brain__hemispheres": "kokoro/brain__hemispheres.wav",
-      "brain__cerebellum": "kokoro/brain__cerebellum.wav"
+      "brain__cerebellum": "kokoro/brain__cerebellum.wav",
+      "nerves__myelin": "kokoro/nerves__myelin.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -187,7 +188,8 @@
       "mouth__enamel": "warm/mouth__enamel.wav",
       "eye__cornea": "warm/eye__cornea.wav",
       "brain__hemispheres": "warm/brain__hemispheres.wav",
-      "brain__cerebellum": "warm/brain__cerebellum.wav"
+      "brain__cerebellum": "warm/brain__cerebellum.wav",
+      "nerves__myelin": "warm/nerves__myelin.wav"
     }
   }
 }
