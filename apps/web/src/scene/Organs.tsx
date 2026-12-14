@@ -371,6 +371,17 @@ const insulinBridge = [
   V(0, 2.84, -0.06),
 ]
 
+function AtriaPulmonaryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = (part === 'heart' && sub === 'atria') || (part === 'blood' && sub === 'pulmonary')
+  if (!on) return null
+  const path = [V(-0.22, 1.9, 0.0), V(-0.1, 2.08, 0.05), V(0.0, 2.08, 0.1), V(0.06, 1.95, 0.14)]
+  return (
+    <Pulses poly={path} count={on && sub === 'pulmonary' ? 4 : 3} speed={0.32} size={0.013} color="#ff9ab8" sys="heart" />
+  )
+}
+
 function CardiacMuscleBridge() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -561,6 +572,7 @@ export function Organs() {
       <Blood />
       <Brain />
       <PancreasInsulinLink />
+      <AtriaPulmonaryLink />
       <CardiacMuscleBridge />
       <MotorMemoryLink />
       <Gut />

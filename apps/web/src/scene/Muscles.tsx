@@ -33,10 +33,13 @@ export function Muscles() {
     heartMat.userData.mult = cardiacTeach ? 1 : 0.88
     const diaphLink = (st.part === 'muscles' && st.sub === 'smooth') || (st.part === 'lungs' && st.sub === 'diaphragm')
     gutMat.emissiveIntensity = diaphLink ? 0.3 + 0.25 * life.breath : 0.12
-    const show = st.part === 'muscles' && st.sub === 'fiber'
+    const skTeach =
+      (st.part === 'muscles' && st.sub === 'skeletal') || (st.part === 'arm' && st.sub === 'bones')
+    mat.emissiveIntensity = skTeach ? 0.12 + 0.15 * Math.sin(life.t * 2.5) : 0
+    const show = (st.part === 'muscles' && st.sub === 'fiber') || (st.part === 'arm' && st.sub === 'bones')
     for (let i = 0; i < 8; i++) {
       dummy.position.set(-0.12 + (i % 4) * 0.08, 1.72 - Math.floor(i / 4) * 0.06, 0.28)
-      dummy.scale.set(show ? 0.04 : 0.001, 0.012, 0.02)
+      dummy.scale.set(show ? (st.part === 'arm' ? 0.028 : 0.04) : 0.001, 0.012, 0.02)
       dummy.rotation.z = show ? 0.4 * Math.sin(life.t * 4 + i) : 0
       dummy.updateMatrix()
       stripes.current.setMatrixAt(i, dummy.matrix)
