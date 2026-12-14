@@ -25,6 +25,7 @@ export function Skin() {
   const sunTap = insideTap('dermis', 'skin', undefined, 'melanin')
   const defTap = insideTap('immune', 'skin', undefined, 'defense')
   const touchTap = insideTap('nerves', 'skin', undefined, 'touch')
+  const defenseOn = useStore((s) => s.part === 'skin' && s.sub === 'defense')
 
   useFrame((_, dt) => {
     const st = useStore.getState()
@@ -46,9 +47,12 @@ export function Skin() {
       const show = st.part === 'skin' && st.sub === 'defense'
       nodes.current.visible = show || st.part === 'skin'
       nodes.current.children.forEach((c, i) => {
-        c.scale.setScalar(show ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
+        const patrol = show || (st.part === 'blood' && (st.sub === 'platelets' || st.sub === 'lymph'))
+        c.scale.setScalar(patrol ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
       })
     }
+    immuneMat.emissiveIntensity =
+      st.part === 'skin' && st.sub === 'defense' ? 0.45 + 0.2 * Math.sin(life.t * 2) : 0.35
     const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35)
     melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
     melaninMat.userData.mult = sun ? 1 : 0.85
@@ -102,9 +106,9 @@ export function Skin() {
       </group>
       <Pulses
         poly={[V(-0.15, 1.85, 0.25), V(0, 1.9, 0.3), V(0.15, 1.95, 0.28)]}
-        count={4}
-        speed={0.25}
-        size={0.014}
+        count={defenseOn ? 5 : 4}
+        speed={defenseOn ? 0.32 : 0.25}
+        size={defenseOn ? 0.015 : 0.014}
         color="#b8ff9e"
         sys="immune"
       />

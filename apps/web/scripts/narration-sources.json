@@ -67,12 +67,17 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! to see defenders race faster, like after you scrape a knee."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! to see defenders race faster. Same green defenders rush when you open Skin → Immune patrol."
       ],
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Partner chip **Lymph** shows the return lane that skips the heart."
+      ],
+      [
+        "lymph",
+        "Lymph",
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway — compare Skin → Immune patrol nodes."
       ]
     ]
   },
@@ -383,7 +388,7 @@
       [
         "joints",
         "Joints & fluid",
-        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. The teal beads at the knees show that lubricant — compare the Arm stop’s elbow hinge too."
+        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too."
       ],
       [
         "marrow",
@@ -445,7 +450,7 @@
       [
         "defense",
         "Immune patrol",
-        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut."
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin."
       ]
     ]
   }
