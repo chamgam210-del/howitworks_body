@@ -21,6 +21,7 @@ const part = () => p.evaluate(() => window.__store.getState().part)
 
 await p.goto(base)
 await wait(2500)
+await p.evaluate(() => { delete window.__endingShown })
 await shot('welcome')
 await expect('welcome overlay visible', () => p.locator('.welcome').isVisible())
 await click('.welcome .go', 'start')
