@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { PARTS, tourPeelDepth, shouldChestCoach, exploredHead } from './data'
 import { world } from './materials'
-import { life } from './life'
+import { life, triggerTeachBlink } from './life'
 
 export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'skin' | 'heart' | 'blood' | 'lungs' | 'brain' | 'nerves' | 'hormones' | 'muscles' | 'tummy' | 'bones' | 'kidneys'
 
@@ -48,6 +48,11 @@ type TrailKey =
   | 'boobooTrail'
   | 'hotTrail'
   | 'coldTrail'
+
+
+function pushTourHistory(kind: TourKind, hist: TourKind[]): TourKind[] {
+  return [kind, ...hist.filter((k) => k !== kind)].slice(0, 3)
+}
 
 function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
   return {
@@ -170,6 +175,8 @@ interface State {
   coldTrail: number
   feedFood: FeedFood
   lastTour: TourKind | null
+  /** R19: last 3 tours for Tours hub stamp strip. */
+  tourHistory: TourKind[]
   /** Full-day playlist: non-null while Combo runs; queue holds upcoming legs. */
   playlist: { queue: TourKind[] } | null
   startFullDayTour: () => void
@@ -297,6 +304,7 @@ export const useStore = create<State>((set, get) => ({
   coldTrail: 0,
   feedFood: 'apple',
   lastTour: null,
+  tourHistory: [],
   playlist: null,
   feverWarm: 0,
   lastTourByPart: {},
@@ -311,6 +319,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ sparkTrail: 0.02 }),
       lastTour: 'spark',
+      tourHistory: pushTourHistory('spark', get().tourHistory),
       playlist: null,
       sparkReady: true,
       sparkPlayed: true,
@@ -371,6 +380,7 @@ export const useStore = create<State>((set, get) => ({
       feedFood: 'apple',
       playlist: { queue: ['sip'] },
       lastTour: 'feed',
+      tourHistory: pushTourHistory('feed', get().tourHistory),
       part: 'body',
       sub: null,
       inside: false,
@@ -489,6 +499,7 @@ export const useStore = create<State>((set, get) => ({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
       feedFood: food,
       lastTour: 'feed',
+      tourHistory: pushTourHistory('feed', get().tourHistory),
       playlist: opts?.keepPlaylist ? get().playlist : null,
       part: 'body',
       sub: null,
@@ -507,6 +518,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ jumpTrail: 0.02 }),
       lastTour: 'jump',
+      tourHistory: pushTourHistory('jump', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -524,6 +536,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ restTrail: 0.02 }),
       lastTour: 'rest',
+      tourHistory: pushTourHistory('rest', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -542,6 +555,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ compareTrail: 0.02 }),
       lastTour: 'compare',
+      tourHistory: pushTourHistory('compare', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -558,6 +572,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ breatheTrail: 0.02 }),
       lastTour: 'breathe',
+      tourHistory: pushTourHistory('breathe', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -574,6 +589,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ hearTrail: 0.02 }),
       lastTour: 'hear',
+      tourHistory: pushTourHistory('hear', get().tourHistory),
       playlist: null,
       sound: true,
       part: 'body',
@@ -591,6 +607,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ lightTrail: 0.02 }),
       lastTour: 'light',
+      tourHistory: pushTourHistory('light', get().tourHistory),
       playlist: null,
       flash: true,
       part: 'body',
@@ -608,6 +625,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ tickleTrail: 0.02 }),
       lastTour: 'tickle',
+      tourHistory: pushTourHistory('tickle', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -624,6 +642,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ smellTrail: 0.02 }),
       lastTour: 'smell',
+      tourHistory: pushTourHistory('smell', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -640,6 +659,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ sipTrail: 0.02 }),
       lastTour: 'sip',
+      tourHistory: pushTourHistory('sip', get().tourHistory),
       playlist: opts?.keepPlaylist ? get().playlist : null,
       part: 'body',
       sub: null,
@@ -659,6 +679,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ boobooTrail: 0.02 }),
       lastTour: 'booboo',
+      tourHistory: pushTourHistory('booboo', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -675,6 +696,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ hotTrail: 0.02 }),
       lastTour: 'hot',
+      tourHistory: pushTourHistory('hot', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -691,6 +713,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ coldTrail: 0.02 }),
       lastTour: 'cold',
+      tourHistory: pushTourHistory('cold', get().tourHistory),
       playlist: null,
       part: 'body',
       sub: null,
@@ -833,6 +856,9 @@ export const useStore = create<State>((set, get) => ({
         cur.lastTour && trailsActive(cur)
           ? { lastTourByPart: { ...cur.lastTourByPart, [part]: cur.lastTour } }
           : {}
+      if (part === 'eye' && first) {
+        triggerTeachBlink()
+      }
       set({
         part,
         sub: peelSub,
@@ -846,6 +872,8 @@ export const useStore = create<State>((set, get) => ({
         handoff:
           part === 'arm' && first
             ? null
+            : part === 'eye' && first
+              ? '👁 Lid tug — blink washes the eye!'
             : (part === 'lungs' || part === 'tummy' || part === 'kidneys') && first
               ? handoff
               : part === 'heart' && first && chestCoach

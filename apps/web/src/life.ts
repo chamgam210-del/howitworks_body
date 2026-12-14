@@ -31,6 +31,13 @@ export const life = {
   soundRipple: 0,
 }
 
+/** R19: one teaching blink (lid tug) when Eyes first focus. */
+export function triggerTeachBlink() {
+  life.blinkT = 0
+  life.doubleBlink = true
+  life.nextBlink = 0
+}
+
 export function updateLife(dt: number, excited: boolean) {
   const fr = (globalThis as any).__freeze
   if (fr) {

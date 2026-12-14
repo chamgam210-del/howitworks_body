@@ -346,8 +346,14 @@ export function Eye({ x }: { x: number }) {
     ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
     const reflexPrev = st.part === 'nerves' && st.sub === 'reflex'
     const reflexJump = reflexPrev && st.excite
-    const blinkBoost = reflexPrev ? 1.25 + (reflexJump ? 0.35 * life.excite : 0) : 1
-    const blinkAmt = life.blink * blinkBoost
+    // R19: slightly stronger lid tug while Eyes are the focused part.
+    const eyeTeach = st.part === 'eye'
+    const blinkBoost = eyeTeach
+      ? 1.3
+      : reflexPrev
+        ? 1.25 + (reflexJump ? 0.35 * life.excite : 0)
+        : 1
+    const blinkAmt = Math.min(1, life.blink * blinkBoost)
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * blinkAmt
     if (lash.current) {
       lash.current.position.y = 0.012 - blinkAmt * 0.028

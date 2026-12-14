@@ -140,6 +140,19 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   border: 2px solid #74c0fc; background: #e7f5ff; font-weight: 800; cursor: pointer;
 }
 .parent-tips-sheet .btn.big { width: 100%; }
+.tour-history {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 12px; padding: 8px 10px; border-radius: 14px;
+  background: #f8f9fa; border: 2px solid #e9ecef;
+}
+.tour-history-label { font-size: 13px; font-weight: 700; opacity: 0.7; margin-right: 2px; }
+.tour-history-stamp {
+  font: inherit; width: 44px; height: 44px; border-radius: 12px;
+  border: 2px solid #fff; background: #ffe066; box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  cursor: pointer; display: grid; place-items: center; font-size: 20px; padding: 0;
+}
+.tour-history-stamp:hover { transform: scale(1.05); }
+.tour-history-empty { font-size: 13px; font-weight: 600; opacity: 0.55; }
 .bottom-tap-guard {
   position: absolute; left: 0; right: 0; bottom: -6px; height: 10px;
   pointer-events: none;
@@ -218,7 +231,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 .pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-.pin { position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform; font: inherit; display: inline-flex; align-items: center; gap: 6px; border: 3px solid #fff; background: #ff6b9d; color: #fff; border-radius: 999px; padding: 4px 12px 4px 4px; min-height: 48px; box-shadow: 0 4px 0 rgba(0,0,0,.18); cursor: pointer; white-space: nowrap; }
+.pin { position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform; font: inherit; display: inline-flex; align-items: center; gap: 6px; border: 3px solid #fff; background: #ff6b9d; color: #fff; border-radius: 999px; padding: 4px 12px 4px 4px; min-height: 48px; min-width: 48px; box-sizing: border-box; box-shadow: 0 4px 0 rgba(0,0,0,.18); cursor: pointer; white-space: nowrap; }
 .pin span { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; }
 .pin em { font-style: normal; font-weight: 600; font-size: 15px; text-shadow: 0 1px 0 rgba(0,0,0,.2); }
 .pin.active { background: #ffd43b; color: var(--ink); animation: none; }
@@ -236,10 +249,12 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .ui[data-coach="1"] .pin.pin-coach-step span { animation: coachPulse 0.42s ease-out 1; }
 .ui[data-body-outside="1"] .pin.pin-icon-only em { display: none; max-width: 0; overflow: hidden; opacity: 0; }
 .ui[data-body-outside="1"] .pin.pin-icon-only {
-  padding: 2px; min-height: 40px; border-width: 2px; box-shadow: 0 3px 0 rgba(0,0,0,.14);
+  /* R19: hit target ≥52px even when visual disc stays smaller. */
+  padding: 8px; min-height: 52px; min-width: 52px; border-width: 2px; box-shadow: 0 3px 0 rgba(0,0,0,.14);
+  box-sizing: border-box; justify-content: center;
 }
 .ui[data-body-outside="1"] .pin.pin-icon-only span {
-  width: 32px; height: 32px; font-size: 18px;
+  width: 34px; height: 34px; font-size: 18px;
 }
 .ui[data-body-outside="1"] .pin.pin-icon-only.pin-label-flash { padding: 2px 10px 2px 2px; }
 .ui[data-body-outside="1"] .pin.pin-icon-only.pin-label-flash em { display: inline; max-width: 120px; opacity: 1; transition: opacity 0.35s ease; }

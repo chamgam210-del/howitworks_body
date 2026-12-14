@@ -269,10 +269,28 @@ type TourCard = {
   onPlay?: () => void
 }
 
+const TOUR_STAMP: Record<string, string> = {
+  feed: '🍎',
+  sip: '🥤',
+  jump: '🏃',
+  rest: '😴',
+  compare: '⚖️',
+  spark: '❤️',
+  breathe: '🫁',
+  smell: '👃',
+  hear: '👂',
+  light: '🔦',
+  tickle: '🤭',
+  hot: '🔥',
+  cold: '❄️',
+  booboo: '🩹',
+}
+
 function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () => void; onFeedPick: () => void }) {
   const seenJump = useStore((s) => s.seenJump)
   const seenRest = useStore((s) => s.seenRest)
   const sparkReady = useStore((s) => s.sparkReady)
+  const tourHistory = useStore((s) => s.tourHistory)
   const compareReady = seenJump && seenRest
   if (!open) return null
   const cards: TourCard[] = [
@@ -312,6 +330,28 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
           <button type="button" className="btn round" onClick={onClose} aria-label="Close tours">✕</button>
         </div>
         <p className="sheet-sub">Pick a trip — Full day plays Feed then Sip.</p>
+        <div className="tour-history" aria-label="Recent tours">
+          <span className="tour-history-label">Recent</span>
+          {tourHistory.length === 0 ? (
+            <span className="tour-history-empty">Play a tour to stamp it here</span>
+          ) : (
+            tourHistory.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                className="tour-history-stamp"
+                title={`Replay ${kind}`}
+                aria-label={`Replay ${kind}`}
+                onClick={() => {
+                  useStore.getState().replayTourKind(kind)
+                  onClose()
+                }}
+              >
+                {TOUR_STAMP[kind] ?? '🔁'}
+              </button>
+            ))
+          )}
+        </div>
         <div className="tour-grid">
           {cards.map((c) => (
             <button
