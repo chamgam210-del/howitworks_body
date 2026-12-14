@@ -91,7 +91,8 @@ function Driver() {
 
     const portrait = size.width < size.height
     const wide = size.width >= 760 && !portrait
-    vo.current += ((st.part === 'body' ? 0.08 : 0.2) - vo.current) * (1 - Math.exp(-dt * 4))
+    const voT = st.part === 'body' ? 0.08 : portrait ? 0.32 : 0.2
+    vo.current += (voT - vo.current) * (1 - Math.exp(-dt * 4))
     camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * vo.current : 0, size.width, size.height)
     camera.updateMatrixWorld()
     const placed: { x: number; y: number }[] = []

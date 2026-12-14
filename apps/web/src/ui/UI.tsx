@@ -269,7 +269,7 @@ export function UI() {
         </div>
       </div>
 
-      <div className="bottom">
+      <div className={'bottom' + (focused ? ' bottom-focus' : '')}>
         {handoffShow && <HandoffBanner text={handoff} />}
         {hint && !handoffShow && <div className="hint">{hint}</div>}
         <div className={'card' + (focused ? '' : ' bodycard')} style={{ ['--accent' as any]: info.color }}>

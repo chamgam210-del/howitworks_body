@@ -162,4 +162,10 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 @media (max-width: 640px) {
   .btn.big:has(b) b { display: inline; font-size: 15px; }
   .actions .btn.big { min-height: 52px; }
+  .bottom-focus .card { max-height: 26vh; padding: 8px 12px 10px; }
+  .bottom-focus .card p { -webkit-line-clamp: 2; font-size: 14px; margin-top: 4px; }
+  .bottom-focus .hint { display: none; }
+  .ui:has(.bottom-focus) .pin em { display: inline; font-size: 12px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
+  .bottom-focus .actions-row .btn.big.snd { flex: 0 0 auto; min-width: 52px; padding: 0 12px; }
+  .bottom-focus .actions-row .btn.big.snd b { display: none; }
 }
