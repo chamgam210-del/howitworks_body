@@ -102,6 +102,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     }
     const outside = world.peel <= 0.22 && st.part !== 'arm'
     if (outerPads.current) outerPads.current.visible = !outside
+    if (outerPads.current && outside) outerPads.current.scale.setScalar(0.98)
     if (skinSleeve.current) {
       skinSleeve.current.visible = world.peel <= 0.28
       skinSleeve.current.scale.set(outside ? 1.04 : 0.96, outside ? 1.84 : 1.75, outside ? 0.98 : 0.9)

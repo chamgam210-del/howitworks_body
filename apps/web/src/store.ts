@@ -49,6 +49,8 @@ export const useStore = create<State>((set, get) => ({
   rest: () => { world.peel = 0; set({ ending: false, excite: false, part: 'body', sub: null, inside: false, peelTarget: 0, handoff: null }) },
   nextPart: () => {
     const { visited, part } = get()
+    if (part === 'heart' && !visited.includes('lungs')) return 'lungs'
+    if (part === 'lungs' && !visited.includes('heart')) return 'heart'
     const todo = TOUR.filter((p) => p !== part && !visited.includes(p))
     if (!todo.length) return null
     const i = TOUR.indexOf(part)
@@ -134,6 +136,7 @@ export const useStore = create<State>((set, get) => ({
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
+        pituitary: '🎛️ Blue ADH loop to Kidneys → ADH & water — steady zips without Jump!.',
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
         stress: '🔥 Jump! — pupils dilate (Eye) + cortisol zips + nerve arc up the cord.',
@@ -163,14 +166,15 @@ export const useStore = create<State>((set, get) => ({
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
-        cells: '💌 Gold hormone motes in plasma — Jump! races them; pair Hormones → Chemical signals.',
+        cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
       },
       ears: {
         drum: '🥁 Drums wiggle with Heart → Valves lub-dub — Sounds on makes it louder.',
-        cochlea: '🐚 Sounds on lights the yellow stem to the brain — same nerve highway as Nerves.',
+        cochlea: '🐚 Yellow stem to brain — steady without Sounds; Brain → Memory previews too.',
         balance: '⚖️ Purple bridge to Brain → Balance or **Cerebellum** — canal loops sway steady.',
+        brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
       },
       lungs: {
         airways: '🌬️ Bronchi fork + faint trail from Mouth → Chew at the throat.',
@@ -178,7 +182,7 @@ export const useStore = create<State>((set, get) => ({
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
       kidneys: {
-        adh: '🏜️ Reclaim water here — sweat bead preview on Skin → Sweat slows when conserving.',
+        adh: '🏜️ Pituitary fires ADH — open Hormones → Pituitary for mission control zips.',
         filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
         nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
@@ -196,7 +200,7 @@ export const useStore = create<State>((set, get) => ({
       },
       bones: {
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
-        marrow: '🩸 Marrow factory — red motes bridge to Blood → Cells & plasma.',
+        marrow: '🩸 Jump! races newborn cells — pairs Blood → Cells & plasma (no lungs chip).',
         ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },

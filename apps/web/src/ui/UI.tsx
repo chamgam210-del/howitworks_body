@@ -38,6 +38,10 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🎞️ Sight → memory', part: 'eye', sub: 'retina', handoff: '🎞️ Optic zips to Brain → Memory — try Jump!' },
   { label: '🌀 Canals + cerebellum', part: 'ears', sub: 'balance', handoff: '🎳 Purple bridge to Brain → Cerebellum coach.' },
   { label: '💧 Lymph highway', part: 'blood', sub: 'lymph', handoff: '💧 Green motes toward Skin → Immune patrol.' },
+  { label: '❤️🫁 Pulse vs breath', part: 'heart', sub: 'ventricles', handoff: '❤️ Try Lungs tour next — Jump! both for sprint sync.' },
+  { label: '🐚 Cochlea stem', part: 'ears', sub: 'cochlea', handoff: '🐚 Yellow highway — Sounds optional; Brain → Memory too.' },
+  { label: '🎛️ ADH loop', part: 'hormones', sub: 'pituitary', handoff: '🎛️ Blue zips to Kidneys → ADH & water.' },
+  { label: '🩸 Marrow Jump', part: 'bones', sub: 'marrow', handoff: '🩸 Jump! — red cells race into Blood → Cells.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -1059,22 +1063,74 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'bones' && sub === 'marrow') {
+    links.push(
+      {
+        key: 'blood-cells-born',
+        label: '↗ Into vessels: Blood → Cells',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('cells')
+        },
+      },
+      {
+        key: 'marrow-jump',
+        label: '↗ Press Jump! — cell rush',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🩸 Red motes pour from marrow into the plasma river.',
+          }),
+      },
+    )
+  }
+  if (part === 'blood' && sub === 'cells') {
+    links.push(
+      {
+        key: 'marrow-factory',
+        label: '↗ Born in: Bones → Marrow',
+        onClick: () => {
+          st().focusPart('bones')
+          st().setSub('marrow')
+        },
+      },
+      {
+        key: 'cells-marrow-jump',
+        label: '↗ Press Jump! — marrow surge',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🩸 Same Jump! rush from Bones → Marrow factory.',
+          }),
+      },
+    )
+  }
+  if (part === 'hormones' && sub === 'pituitary') {
     links.push({
-      key: 'blood-cells-born',
-      label: '↗ Into vessels: Blood → Cells',
+      key: 'kidney-adh',
+      label: '↗ Reclaim loop: Kidneys → ADH',
       onClick: () => {
-        st().focusPart('blood')
-        st().setSub('cells')
+        st().focusPart('kidneys')
+        st().setSub('adh')
       },
     })
   }
-  if (part === 'blood' && sub === 'cells') {
+  if (part === 'heart' && !sub) {
     links.push({
-      key: 'marrow-factory',
-      label: '↗ Born in: Bones → Marrow',
+      key: 'try-lungs',
+      label: '↗ Try next: Lungs tour',
       onClick: () => {
-        st().focusPart('bones')
-        st().setSub('marrow')
+        st().focusPart('lungs')
+        useStore.setState({ handoff: '🫁 Compare breath rhythm — Jump! here after Heart sprint.' })
+      },
+    })
+  }
+  if (part === 'lungs' && !sub) {
+    links.push({
+      key: 'try-heart',
+      label: '↗ Pair tour: Heart',
+      onClick: () => {
+        st().focusPart('heart')
+        useStore.setState({ handoff: '❤️ Lub-dub vs breath — two systems, one body.' })
       },
     })
   }
@@ -1347,26 +1403,58 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     )
   }
-  if (part === 'ears' && (sub === 'cochlea' || sub === 'brain')) {
+  if (part === 'ears' && sub === 'cochlea') {
     links.push(
       {
+        key: 'brain-memory-aud',
+        label: '↗ Auditory path: Brain → Memory',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('memory')
+        },
+      },
+      {
+        key: 'ear-nerve',
+        label: '↗ Nerve VIII chip',
+        onClick: () => st().setSub('brain'),
+      },
+      {
         key: 'sounds-cochlea',
-        label: useStore.getState().sound ? '↗ Sounds on — auditory stem' : '↗ Turn Sounds on — cochlea stem',
+        label: useStore.getState().sound ? '↗ Sounds on — louder stem' : '↗ Turn Sounds on (optional)',
         onClick: () =>
           useStore.setState({
             sound: true,
             handoff: '🐚 Yellow pulses race cochlea → brain with the beat.',
           }),
       },
+    )
+  }
+  if (part === 'ears' && sub === 'brain') {
+    links.push(
       {
-        key: 'nerves-hear',
-        label: '↗ Compare Nerves → Action potentials',
+        key: 'cochlea-spiral',
+        label: '↗ Spiral: Cochlea',
+        onClick: () => st().setSub('cochlea'),
+      },
+      {
+        key: 'brain-memory-aud',
+        label: '↗ Cortex: Brain → Memory',
         onClick: () => {
-          st().focusPart('nerves')
-          st().setSub('signals')
+          st().focusPart('brain')
+          st().setSub('memory')
         },
       },
     )
+  }
+  if (part === 'brain' && (sub === 'memory' || sub === 'zaps' || !sub)) {
+    links.push({
+      key: 'cochlea-stem',
+      label: '↗ Hearing stem: Ears → Cochlea',
+      onClick: () => {
+        st().focusPart('ears')
+        st().setSub('cochlea')
+      },
+    })
   }
   if (!links.length) return null
   return (
@@ -1417,7 +1505,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Gold flaps + eardrum wiggle — Sounds optional; try Ears → Eardrum. 🔔'
-  if (part === 'kidneys' && sub === 'adh') return 'Reclaim water + sweat bead preview — cross-link Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats beads — slower drip when Kidneys → ADH reclaims. 💦'
   if (part === 'arm' && sub === 'blood' && !excite) return 'Jump! — red link syncs Blood → Arteries on the body loop. 🔴'
   if (part === 'blood' && sub === 'arteries' && !excite) return 'Press Jump! — same surge reaches Arm → Blood supply. 🔴'
@@ -1436,7 +1523,13 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'kidneys' && sub === 'out') return 'Open Bladder — ureter drips + swell tell the storage story. 🚽'
   if (part === 'eye' && sub === 'lens' && !flashOn) return 'Tap Flashlight — lens accommodates; rays meet at one point. 🔦'
   if (part === 'lungs' && sub === 'airways') return 'Tap the bronchi fork (wide hit zone) — cyan one-way breeze. 🌬️'
-  if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
+  if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Yellow stem runs steady — Sounds optional; try Brain → Memory. 🐚'
+  if (part === 'ears' && sub === 'brain') return 'Dual pulses toward the stem — open Cochlea for spiral glow. 🧠'
+  if (part === 'hormones' && sub === 'pituitary') return 'Blue ADH loop to Kidneys → ADH — steady without Jump!. 🎛️'
+  if (part === 'kidneys' && sub === 'adh') return 'Green pituitary zips from Hormones → Pituitary preview. 💧'
+  if (part === 'bones' && sub === 'marrow' && !excite) return 'Jump! with Blood → Cells — red birth rush (no lungs). 🩸'
+  if (part === 'heart' && !sub) return 'Try next chip: Lungs tour — compare pulse vs breath. ❤️'
+  if (part === 'lungs' && !sub) return 'Pair with Heart — Jump! both for sprint sync pedagogy. 🫁'
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'Gas motes link Alveoli — Jump! to race O₂ and CO₂. 🫧'
   if (part === 'blood' && sub === 'pulmonary' && excite) return 'Gas exchange rushing — open Lungs → Alveoli for the sac view. 🫁'
   if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'

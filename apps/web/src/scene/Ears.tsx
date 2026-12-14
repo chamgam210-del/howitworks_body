@@ -14,14 +14,20 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
 const cochleaBrainPath = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(0, 2.94, -0.06)]
 const cochleaStemPath = [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)]
 
-function CochleaBrainLink() {
+function useAuditoryCross() {
+  const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const sound = useStore((s) => s.sound)
   const cochlea = part === 'ears' && sub === 'cochlea'
   const earNerve = part === 'ears' && sub === 'brain'
+  const drum = part === 'ears' && sub === 'drum'
   const brainAud =
     part === 'brain' && (sub === 'memory' || sub === 'zaps' || sub === 'hemispheres' || !sub)
+  return { sound, cochlea, earNerve, drum, brainAud }
+}
+
+function CochleaBrainLink() {
+  const { sound, cochlea, earNerve, brainAud } = useAuditoryCross()
   if (!cochlea && !earNerve && !brainAud && !sound) return null
   return (
     <Pulses
@@ -37,15 +43,8 @@ function CochleaBrainLink() {
 }
 
 function CochleaAuditoryStem() {
-  const sound = useStore((s) => s.sound)
-  const part = useStore((s) => s.part)
-  const sub = useStore((s) => s.sub)
-  const cochlea = part === 'ears' && sub === 'cochlea'
-  const earNerve = part === 'ears' && sub === 'brain'
-  const brainAud =
-    part === 'brain' && (sub === 'memory' || sub === 'zaps' || sub === 'hemispheres' || !sub)
-  const show =
-    sound || cochlea || earNerve || brainAud || (part === 'ears' && sub === 'drum')
+  const { sound, cochlea, earNerve, drum, brainAud } = useAuditoryCross()
+  const show = sound || cochlea || earNerve || brainAud || drum
   if (!show) return null
   return (
     <Pulses
