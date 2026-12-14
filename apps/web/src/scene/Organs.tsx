@@ -187,6 +187,11 @@ function Lungs() {
     const st = useStore.getState()
     const exchange = st.part === 'lungs' && st.sub === 'sacs'
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
+    const airFull = st.part === 'lungs' && st.sub === 'airways'
+    const airPrev =
+      (st.part === 'lungs' && st.sub !== 'airways') || (st.part === 'heart' && st.sub === 'circulation')
+    airMat.userData.mult = airFull ? 1 : airPrev ? 0.62 : 0.28
+    airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? 0.34 : 0.15
     const capVis = exchange ? 1 : preview ? 0.38 : 0.18
     capMat.userData.mult = capVis
     o2Mat.userData.mult = exchange ? 1 : preview ? 0.3 : 0

@@ -36,7 +36,7 @@
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here (full detail on Blood → Lung loop)."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here, and cyan **airway** bubbles preview the wind path (full detail on Lungs → Airways)."
       ]
     ]
   },
@@ -83,12 +83,12 @@
   },
   "lungs": {
     "title": "Lungs",
-    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries.",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too.",
     "subs": [
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs)."
       ],
       [
         "sacs",
@@ -145,7 +145,7 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums."
       ],
       [
         "balance",
