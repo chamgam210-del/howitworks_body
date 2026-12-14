@@ -293,7 +293,12 @@
       [
         "fgfr",
         "FGFR",
-        "FGF receptors are antenna buds on the cell surface — they bind FGF presented on heparan docks and spark repair/growth signals inward. Peel the coral **antenna buds** on **FGF dock** **growth docks** — mesh nest."
+        "FGF receptors are antenna buds on the cell surface — they bind FGF presented on heparan docks and spark repair/growth signals inward. Peel **antenna buds**, then tap **Ras–MAPK** **cascade sparks** that carry the growth cue into the cell — antennas → cascade, one nest."
+      ],
+      [
+        "rasmapk",
+        "Ras–MAPK",
+        "Ras–MAPK is the cascade spark after FGFR fires — a chain of kinases that turns a docked growth factor into gene and repair programs. Peel the coral **cascade sparks** on **FGFR** **antenna buds** — mesh nest."
       ],
       [
         "macrophage",
@@ -665,7 +670,12 @@
       [
         "munc18",
         "Munc18",
-        "Munc18 is a prime chaperone for SNARE assembly — it opens syntaxin so vesicles can dock and complexin can clamp them ready. Peel the lavender **prime chaperone** beads on **Complexin** **clamp band** — mesh nest."
+        "Munc18 is a prime chaperone for SNARE assembly — it opens syntaxin so vesicles can dock and complexin can clamp them ready. Peel **prime chaperone**, then tap **Munc13** **priming finger** that opens the fusion site — chaperone → finger, one nest."
+      ],
+      [
+        "munc13",
+        "Munc13",
+        "Munc13 is the priming finger at active zones — it helps SNAREs open and vesicles sit fusion-ready after Munc18 chaperones syntaxin. Peel the soft-violet **priming finger** on **Munc18** **prime chaperone** — mesh nest."
       ],
       [
         "organofcorti",
@@ -906,7 +916,12 @@
       [
         "fluseed",
         "Fluorapatite finish",
-        "Fluorapatite finish is the F cap on a growing lattice — fluoride swaps into the crystal top so acid struggles to etch it again. Peel the ice-blue **F cap** on **Crystal lattice** **lattice stack** — mesh nest."
+        "Fluorapatite finish is the F cap on a growing lattice — fluoride swaps into the crystal top so acid struggles to etch it again. Peel **F cap**, then tap **CaF₂ reservoir** **fluoride vault** that holds spare F near the surface — cap → vault, one nest."
+      ],
+      [
+        "caf2",
+        "CaF₂ reservoir",
+        "CaF₂ reservoirs are fluoride vaults on enamel — calcium–fluoride-rich deposits that slowly release F to keep lattice caps topped up. Peel the ice **fluoride vault** beads on **Fluorapatite finish** **F cap** — mesh nest."
       ],
       [
         "tongue",
@@ -1289,7 +1304,12 @@
       [
         "kcc2",
         "KCC2",
-        "KCC2 is the Cl⁻ pump that exports chloride from LSO neurons — it sets the gradient so glycine-gated Cl⁻ influx hyperpolarizes instead of exciting. Peel the soft-blue **Cl⁻ pump** ring on **Cl⁻ influx** **chloride sparks** — mesh nest."
+        "KCC2 is the Cl⁻ pump that exports chloride from LSO neurons — it sets the gradient so glycine-gated Cl⁻ influx hyperpolarizes instead of exciting. Peel **Cl⁻ pump**, then tap **NKCC1** **Cl⁻ importer** that once raised chloride in immature neurons — pump → importer, one nest."
+      ],
+      [
+        "nkcc1",
+        "NKCC1",
+        "NKCC1 is the Cl⁻ importer that loads chloride into immature neurons — later KCC2 takes over so glycine hushes instead of sparks. Peel the indigo **Cl⁻ importer** ring on **KCC2** **Cl⁻ pump** — mesh nest."
       ],
       [
         "nigra",
