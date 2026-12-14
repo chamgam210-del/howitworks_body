@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Vessels** shares blue **wave surge** on fill+squeeze — puff **wave surge**. **Atria** **fill surge**. **Two loops** **surge echo**. **Rib cage** **cage pump**. Hormones → **Stress** **vent surge** on Jump!."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Two loops** pairs **vent return** on diastole while systemic blood refills the chambers — puff **vent return** (nested tour across ventricles + circulation). **wave surge** / **surge echo**. **Stress** **vent surge** on Jump!."
       ],
       [
         "vessels",
@@ -26,17 +26,17 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Cross-tour pedagogy: Ears → **Eardrum** carries both lub and dub as **dub lub** arcs from the flaps — puff **dub lub** (heart + hearing subsystems). **Cochlea** **dub spin**. **Pacemaker** **lub phase** / **dub phase**."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Pacemaker** shows **dub phase** zips when outlet valves close on the beat — puff **dub phase** (electrical timing meets mechanical flaps). **Eardrum** **dub lub**. **Cochlea** **dub spin**."
       ],
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Cross-system timing: Ears → **Eardrum** shows **lub dub** arcs from SA node to drum mid-beat — puff **lub dub** (electrical metronome meets sound). **Valves** **dub lub**. **Stress** **sprint dub**. **Reflex** **blink lub**."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Valves** pairs **dub phase** on outlet valve closure — puff **dub phase** (SA timing synced to flaps). **Eardrum** **lub dub**. **Stress** **sprint dub**. Nerves → **Action potentials** **sprint dub** to **Pupil** on Jump!."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Nested chip tour: Heart → **Atria** while here shows **return surge** along the systemic return leg on inhale (puff **return surge**) — same loop, two stops. **Ventricles** **surge echo**. **Veins** **echo surge**. **fill echo** / **root echo**."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Ventricles** shares **vent return** while chambers relax and refill — puff **vent return**; **return surge** on inhale with **Atria**. **surge echo** on squeeze. **Veins** **echo surge**."
       ]
     ]
   },
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Nerves → **Reflex arc** shares **stem dub** along the cranial nerve shortcut when the lid snaps on a dub beat — puff **stem dub**. **Pacemaker** **lub blink**. **Stress** **sprint blink**."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Nerves → **Action potentials** pairs **sprint dub** on Jump! — puff **sprint dub**; **stem dub** on lid snap with **Reflex arc**. **Pacemaker** **lub blink**. **Stress** **sprint blink**."
       ],
       [
         "lens",
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** shares **dub lub** zips — puff **dub lub** (same beat you feel in the chest). **Cochlea** **dub lub** arc. **Pacemaker** **ripple dub**."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Pacemaker** pairs **lub dub** from SA node to drum — puff **lub dub** (electrical beat becomes membrane motion). **Valves** **dub lub**. **ripple dub** on squeeze."
       ],
       [
         "cochlea",
@@ -166,7 +166,7 @@
       [
         "teeth",
         "Teeth",
-        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Digestive subsystem: mechanical breakdown meets **Enamel** — puff **grind foam** while molars work (saliva + mineral shield). **Saliva** **rinse gate**. **Tongue** **grind gate**."
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Mouth → **Mastication** shares **bubble foam** between early chews — puff **bubble foam**; **grind foam** when molars work hard. **Enamel** shields. **Saliva** **rinse gate**."
       ],
       [
         "enamel",
@@ -181,12 +181,12 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Teeth** shares **bubble foam** at the bolus while molars work — puff **bubble foam** (mechanical + fluid mix before swallow). **Saliva** **bubble gate**. **grind foam** on enamel. **Immune patrol** **chew shield** on Jump!."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** pairs **wet foam** while the bolus is moistened — puff **wet foam**; **Teeth** **bubble foam**. **grind foam** on hard chew. **Immune patrol** **chew shield** on Jump!."
       ],
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Enamel** **rinse foam** at shields — puff **rinse foam**. **Tongue** **foam gate**. **Mastication** **bubble gate**. **ADH** **dry · conserve** on Jump!."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Mastication** shares **wet foam** at the bolus while jaws work — puff **wet foam** (fluid + chew rhythm). **Teeth** **bubble foam**. **rinse foam** on **Enamel**. **dry · conserve** on Jump! with **ADH**."
       ]
     ]
   },
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** pairs **recall split** on Jump! — puff **recall split** (L/R highways strengthening a stored trace). **Skull** **split crest**. **Spinal cord** **L/R highway**."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Bones → **Skull** pairs **helmet split** along sutures mid-breath — puff **helmet split** (protected L/R map). **Memory** **recall split** on Jump!. **Spinal cord** **L/R highway**."
       ],
       [
         "cerebellum",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Nerves → **Reflex arc** shares **stem arc** zips brainstem→arm shortcut — puff **stem arc** ( **stem sprint** on Jump!). **Spinal cord** **stem split**. Heart → **Ventricles** **SA squeeze**. **Pacemaker** SA steady. Brain → **Neurons** stem highway."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Eye → **Pupil** shares **sprint dub** on Jump! along the cranial nerve path — puff **sprint dub** (fast spikes meet fight-or-flight timing). **Reflex arc** **stem arc**. **stem sprint**. **Pacemaker** SA squeeze."
       ],
       [
         "reflex",
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** pairs **split crest** along the sutures — puff **split crest** (structure protects function). **Memory** **helmet crest**. **Spine** **crest stack**. **Neurons** crest zips."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** shows **helmet split** pink/blue arcs along the cranium mid-breath — puff **helmet split** (bone case maps to L/R brain). **split crest**. **Memory** **helmet crest**. **Spine** **crest stack**."
       ],
       [
         "spine",
@@ -419,12 +419,12 @@
       [
         "bladder",
         "Bladder",
-        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **Nephron** **tubule drain** when the balloon swells — puff **tubule drain**; **Filtration** **drain ring**. **ADH** **hold ring** when very full; else HUD **% full**. **Urethra** **drain · %**."
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **Urethra** pairs **hold drain** while very full before release — puff **hold drain** (storage meets exit path). **Nephron** **tubule drain**. **ADH** **hold ring**. **purple drain** on empty."
       ],
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Kidneys → **Nephron** pairs **tubule drain** while the bladder fills (puff **tubule drain**); **purple drain** during release. **Filtration** waste path. **Sweat** **cool budget**."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Kidneys → **Bladder** shares **hold drain** when the balloon is stretched — puff **hold drain**; **tubule drain** while filling; **purple drain** during release. **Filtration** path. **Sweat** **cool budget**."
       ]
     ]
   },

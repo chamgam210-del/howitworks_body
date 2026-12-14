@@ -73,6 +73,24 @@ function ZapsMemoryMotorLink() {
   )
 }
 
+function SignalsPupilSprintDubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const sig = part === 'nerves' && sub === 'signals'
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!sig && !pupil) return null
+  const dub = [V(0.1, 2.88, -0.05), V(0.22, 2.72, 0.04), V(0.38, 2.52, 0.1), V(0.42, 2.05, 0.14)]
+  const jump = excite && sig
+  const spd = jump ? 0.85 + life.excite * 0.25 : 0.38 + life.vent * 0.28
+  return (
+    <>
+      <Pulses poly={dub} count={jump ? 7 : 5} speed={spd} size={0.013} color="#fff36b" sys="nerves" phase={0.1} />
+      <Pulses poly={dub} count={4} speed={spd * 1.1} size={0.012} color="#ffd8a8" sys="heart" phase={0.55} />
+    </>
+  )
+}
+
 function SignalsReflexStemArcLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -232,6 +250,7 @@ export function Nerves() {
       <mesh position={[0.1, 2.88, -0.05]} scale={0.035} material={nodeMat} onClick={signalTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <SignalsPupilSprintDubLink />
       <SignalsReflexStemArcLink />
       <SignalsSpinalStemSplitLink />
       <ZapsSignalsStemLink />
