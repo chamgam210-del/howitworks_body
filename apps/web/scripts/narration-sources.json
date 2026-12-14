@@ -58,6 +58,11 @@
         "cells",
         "Cells & plasma",
         "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river."
+      ],
+      [
+        "capillaries",
+        "Capillaries",
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up."
       ]
     ]
   },
@@ -303,6 +308,11 @@
         "liver",
         "Liver",
         "The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach."
+      ],
+      [
+        "pancreas",
+        "Pancreas",
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — same idea as the Hormones stop."
       ]
     ]
   },
