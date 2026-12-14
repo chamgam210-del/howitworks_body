@@ -1,0 +1,189 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat, skinRaycast } from '../materials'
+import { life } from '../life'
+import { useStore } from '../store'
+import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
+
+function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, r, 5, false), [pts, r])
+  return (
+    <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
+  )
+}
+
+export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material; shirt: THREE.Material }) {
+  const upper = useRef<THREE.Group>(null!)
+  const elbow = useRef<THREE.Group>(null!)
+  const bicep = useRef<THREE.Mesh>(null!)
+  const tricep = useRef<THREE.Mesh>(null!)
+  const fore = useRef<THREE.Mesh>(null!)
+
+  const m = useMemo(
+    () => ({
+      bone: sysMat('limbBones', '#fff3c4', { roughness: 0.5 }),
+      bicep: sysMat('muscles', '#ff4d6d'),
+      tricep: sysMat('muscles', '#e8590c'),
+      artery: sysMat('vessels', '#ff3b3b'),
+      vein: sysMat('vessels', '#3b82ff'),
+      nerve: sysMat('nerves', '#ffd43b', { emissiveIntensity: 0.3 }),
+    }),
+    []
+  )
+
+  const P = useMemo(() => {
+    const s = side
+    return {
+      artU: [V(0.035, -0.05, 0.0), V(0.035, -0.3, 0.0), V(0.03, -0.56, 0.0)],
+      veinU: [V(-0.035, -0.05, 0.0), V(-0.035, -0.3, 0.0), V(-0.03, -0.56, 0.0)],
+      nerveU: [V(0.0, -0.05, -0.05), V(0.0, -0.3, -0.055), V(0.0, -0.56, -0.04)],
+      artF: [V(0.03, 0.0, 0.0), V(0.03, -0.28, 0.0), V(0.02, -0.55, 0.0)],
+      veinF: [V(-0.03, 0.0, 0.0), V(-0.03, -0.28, 0.0), V(-0.02, -0.55, 0.0)],
+      nerveF: [V(0.0, 0.0, -0.045), V(0.0, -0.28, -0.045), V(0.0, -0.58, -0.03)],
+      s,
+    }
+  }, [side])
+
+  const loopU = useMemo(() => new THREE.CatmullRomCurve3([...P.artU, V(0, -0.58, 0), ...[...P.veinU].reverse()]), [P])
+  const loopF = useMemo(() => new THREE.CatmullRomCurve3([...P.artF, V(0, -0.6, 0), ...[...P.veinF].reverse()]), [P])
+  const nerveCurveU = useMemo(() => new THREE.CatmullRomCurve3(P.nerveU), [P])
+  const nerveCurveF = useMemo(() => new THREE.CatmullRomCurve3(P.nerveF), [P])
+
+  const bloodRefs = useRef<THREE.InstancedMesh[]>([])
+  const colU = useMemo(() => new THREE.Color(), [])
+  const tmp = useMemo(() => new THREE.Object3D(), [])
+  const cellMat = useMemo(() => sysMat('vessels', '#ffffff', { emissive: new THREE.Color('#555555') }), [])
+  const pt = useMemo(() => new THREE.Vector3(), [])
+
+  useFrame((_, dt) => {
+    const st = useStore.getState()
+    const flexing = st.part === 'arm' && (st.side === side)
+    const focusMult = st.part !== 'arm' ? 1 : flexing ? 1 : 0.12
+    for (const k of Object.keys(m)) (m as any)[k].userData.mult = focusMult
+    const hang = 0.1 * side
+    const t = life.t
+    let f = 0.12 + 0.03 * Math.sin(t * 1.3)
+    if (flexing || life.excite > 0.05) {
+      const ph = flexing ? t : t + (side > 0 ? 0 : 1.3)
+      f = Math.max(f, 0.5 - 0.5 * Math.cos(ph * 1.7))
+      if (!flexing) f *= life.excite
+    }
+    elbow.current.rotation.x = -f * 1.9
+    upper.current.rotation.z = hang
+    upper.current.rotation.x = 0.04 * Math.sin(t * 0.8 + side) - life.excite * 0.35 * Math.sin(t * 5.2 + side)
+    const bump = 1 + f * 0.5
+    bicep.current.scale.set(0.075 * bump, 0.2 * (1 - f * 0.28), 0.075 * bump)
+    tricep.current.scale.set(0.07 * (1 - f * 0.2), 0.18 * (1 + f * 0.1), 0.07 * (1 - f * 0.2))
+    fore.current.scale.set(0.06 * (1 + f * 0.1), 0.17, 0.06 * (1 + f * 0.1))
+
+    const speed = 0.22 * (1 + life.beat * 0.8 + life.excite)
+    const loops = [loopU, loopF]
+    for (let k = 0; k < 2; k++) {
+      const im = bloodRefs.current[k]
+      if (!im) continue
+      const N = 18
+      for (let i = 0; i < N; i++) {
+        const u = (t * speed + i / N + k * 0.31) % 1
+        loops[k].getPointAt(u, pt)
+        tmp.position.copy(pt)
+        tmp.scale.setScalar(1 + 0.25 * Math.sin(i * 7))
+        tmp.updateMatrix()
+        im.setMatrixAt(i, tmp.matrix)
+        const sw = THREE.MathUtils.smoothstep(u, 0.4, 0.6)
+        colU.setRGB(1, 0.2, 0.2).lerp(new THREE.Color(0.25, 0.5, 1), sw)
+        im.setColorAt(i, colU)
+      }
+      im.instanceMatrix.needsUpdate = true
+      if (im.instanceColor) im.instanceColor.needsUpdate = true
+    }
+  })
+
+  const armTap = outsideTap('arm', side)
+  const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
+
+  return (
+    <group position={[side * 0.56, 2.12, 0]}>
+      <group ref={upper}>
+        <mesh position={[0, -0.14, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.125, 0.12, 8, 18]} />
+          <primitive object={shirt} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.3, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.105, 0.4, 8, 18]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+
+        <mesh position={[0, -0.3, 0]} material={m.bone} onClick={sub('bones', 'limbBones')} onPointerOver={hover} onPointerOut={unhover}>
+          <cylinderGeometry args={[0.032, 0.032, 0.5, 6]} />
+        </mesh>
+        {[-0.02, -0.56].map((y, i) => (
+          <mesh key={i} position={[0, y, 0]} material={m.bone} onClick={sub('bones', 'limbBones')}>
+            <icosahedronGeometry args={[0.055, 0]} />
+          </mesh>
+        ))}
+        <mesh ref={bicep} position={[0, -0.3, 0.06]} material={m.bicep} onClick={sub('muscles', 'muscles')} onPointerOver={hover} onPointerOut={unhover}>
+          <icosahedronGeometry args={[1, 1]} />
+        </mesh>
+        <mesh ref={tricep} position={[0, -0.3, -0.06]} material={m.tricep} onClick={sub('muscles', 'muscles')} onPointerOver={hover} onPointerOut={unhover}>
+          <icosahedronGeometry args={[1, 1]} />
+        </mesh>
+        <Tube pts={P.artU} r={0.012} mat={m.artery} onClick={sub('blood', 'vessels')} />
+        <Tube pts={P.veinU} r={0.012} mat={m.vein} onClick={sub('blood', 'vessels')} />
+        <Tube pts={P.nerveU} r={0.008} mat={m.nerve} onClick={sub('nerves', 'nerves')} />
+        <Pulses curve={nerveCurveU} count={2} speed={0.9} size={0.02} sys="nerves" />
+        <instancedMesh ref={(r) => (bloodRefs.current[0] = r!)} args={[undefined, undefined, 18]} material={cellMat} frustumCulled={false}>
+          <dodecahedronGeometry args={[0.014, 0]} />
+        </instancedMesh>
+
+        <group ref={elbow} position={[0, -0.58, 0]}>
+          <mesh position={[0, -0.27, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <capsuleGeometry args={[0.092, 0.34, 8, 18]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
+          <mesh position={[0, -0.6, 0.0]} scale={[1, 1.1, 0.8]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.105, 20, 14]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
+          {[0.1, 0.04, -0.02, -0.08].map((x, i) => (
+            <mesh key={i} position={[x * 0.9, -0.7 - (i === 1 ? 0.01 : 0) , 0.0]} raycast={skinRaycast}>
+              <capsuleGeometry args={[0.022, 0.07, 4, 8]} />
+              <primitive object={skin} attach="material" />
+            </mesh>
+          ))}
+          <mesh position={[0.1 * -side + 0 , -0.6, 0.07]} rotation={[0.4, 0, -side * 0.7]} raycast={skinRaycast}>
+            <capsuleGeometry args={[0.025, 0.07, 4, 8]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
+
+          <mesh position={[-0.0, 0, 0]} material={m.bone}>
+            <icosahedronGeometry args={[0.05, 0]} />
+          </mesh>
+          {[0.018, -0.018].map((x, i) => (
+            <mesh key={i} position={[x, -0.29, 0]} material={m.bone} onClick={sub('bones', 'limbBones')} onPointerOver={hover} onPointerOut={unhover}>
+              <cylinderGeometry args={[0.02, 0.022, 0.52, 6]} />
+            </mesh>
+          ))}
+          <mesh position={[0, -0.6, 0]} material={m.bone} onClick={sub('bones', 'limbBones')}>
+            <boxGeometry args={[0.12, 0.07, 0.04]} />
+          </mesh>
+          {[-0.05, -0.025, 0, 0.025, 0.05].map((x, i) => (
+            <mesh key={i} position={[x * 1.4, -0.68, 0]} rotation={[0, 0, x * 1.2]} material={m.bone}>
+              <cylinderGeometry args={[0.009, 0.011, 0.08, 5]} />
+            </mesh>
+          ))}
+          <mesh ref={fore} position={[0, -0.22, 0.03]} material={m.bicep} onClick={sub('muscles', 'muscles')}>
+            <icosahedronGeometry args={[1, 1]} />
+          </mesh>
+          <Tube pts={P.artF} r={0.01} mat={m.artery} onClick={sub('blood', 'vessels')} />
+          <Tube pts={P.veinF} r={0.01} mat={m.vein} onClick={sub('blood', 'vessels')} />
+          <Tube pts={P.nerveF} r={0.007} mat={m.nerve} onClick={sub('nerves', 'nerves')} />
+          <Pulses curve={nerveCurveF} count={2} speed={0.9} size={0.018} sys="nerves" phase={0.25} />
+          <instancedMesh ref={(r) => (bloodRefs.current[1] = r!)} args={[undefined, undefined, 18]} material={cellMat} frustumCulled={false}>
+            <dodecahedronGeometry args={[0.012, 0]} />
+          </instancedMesh>
+        </group>
+      </group>
+    </group>
+  )
+}

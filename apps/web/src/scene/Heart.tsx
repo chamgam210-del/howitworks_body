@@ -1,0 +1,72 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat } from '../materials'
+import { life } from '../life'
+import { V, hover, unhover, insideTap } from './common'
+
+function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, r, 6, false), [pts, r])
+  return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
+}
+
+export function Heart() {
+  const g = useRef<THREE.Group>(null!)
+  const rv = useRef<THREE.Mesh>(null!)
+  const lv = useRef<THREE.Mesh>(null!)
+  const ra = useRef<THREE.Mesh>(null!)
+  const la = useRef<THREE.Mesh>(null!)
+
+  const m = useMemo(
+    () => ({
+      muscle: sysMat('heart', '#ff3d63', { opacity: 0.88, emissiveIntensity: 0.15 }),
+      muscleDark: sysMat('heart', '#e0264f', { opacity: 0.88 }),
+      atrium: sysMat('heart', '#ff7a93', { opacity: 0.8 }),
+      aorta: sysMat('heart', '#ff2e2e'),
+      pulm: sysMat('heart', '#4d8dff'),
+      cava: sysMat('heart', '#2f6bff'),
+    }),
+    []
+  )
+
+  useFrame(() => {
+    g.current.scale.setScalar(1.18 * (1 + 0.07 * life.vent + 0.015 * life.atria))
+    const v = 1 - 0.16 * life.vent
+    rv.current.scale.set(0.1 * v, 0.14 * v, 0.1 * v)
+    lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
+    const a = 1 - 0.22 * life.atria
+    ra.current.scale.setScalar(0.085 * a)
+    la.current.scale.setScalar(0.075 * a)
+  })
+
+  const ventTap = insideTap('heart', 'heart', undefined, 'ventricles')
+  const atrTap = insideTap('heart', 'heart', undefined, 'atria')
+  const pipeTap = insideTap('heart', 'heart', undefined, 'vessels')
+  const aorta = useMemo(() => [V(0.06, 0.06, -0.02), V(0.05, 0.18, -0.02), V(0.1, 0.27, -0.04), V(0.17, 0.2, -0.06), V(0.18, 0.04, -0.08)], [])
+  const pa = useMemo(() => [V(-0.03, 0.06, 0.06), V(-0.04, 0.17, 0.05), V(-0.11, 0.25, 0.03), V(-0.2, 0.26, 0.0)], [])
+  const pa2 = useMemo(() => [V(-0.04, 0.18, 0.05), V(0.04, 0.25, 0.0), V(0.14, 0.25, -0.02), V(0.22, 0.2, -0.03)], [])
+  const cava = useMemo(() => [V(-0.12, 0.1, -0.02), V(-0.13, 0.22, -0.03), V(-0.12, 0.34, -0.03)], [])
+  const cavaDown = useMemo(() => [V(-0.12, 0.0, -0.02), V(-0.13, -0.12, -0.03), V(-0.12, -0.24, -0.03)], [])
+
+  return (
+    <group ref={g} position={[0.1, 1.98, 0.1]} rotation={[0, 0, -0.15]}>
+      <mesh ref={rv} position={[-0.045, -0.04, 0.05]} material={m.muscleDark} onClick={ventTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={lv} position={[0.07, -0.05, 0.0]} rotation={[0, 0, -0.25]} material={m.muscle} onClick={ventTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={ra} position={[-0.11, 0.08, 0.0]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={la} position={[0.11, 0.1, -0.06]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <Tube pts={aorta} r={0.035} mat={m.aorta} onClick={pipeTap} />
+      <Tube pts={pa} r={0.028} mat={m.pulm} onClick={pipeTap} />
+      <Tube pts={pa2} r={0.024} mat={m.pulm} onClick={pipeTap} />
+      <Tube pts={cava} r={0.03} mat={m.cava} onClick={pipeTap} />
+      <Tube pts={cavaDown} r={0.03} mat={m.cava} onClick={pipeTap} />
+    </group>
+  )
+}

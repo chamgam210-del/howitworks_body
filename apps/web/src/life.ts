@@ -1,0 +1,71 @@
+const TAU = Math.PI * 2
+const g = (p: number, c: number, w: number) => {
+  let d = Math.abs(p - c)
+  d = Math.min(d, 1 - d)
+  return Math.exp(-(d * d) / (w * w))
+}
+
+export const life = {
+  t: 0,
+  breath: 0,
+  flow: 0,
+  beat: 0,
+  atria: 0,
+  vent: 0,
+  blink: 0,
+  excite: 0,
+  breathT: 0,
+  beatT: 0,
+  nextBlink: 2,
+  blinkT: -1,
+  doubleBlink: false,
+  gaze: [0, 0] as [number, number],
+  gazeGoal: [0, 0] as [number, number],
+  nextGaze: 3,
+  bounce: 0,
+}
+
+export function updateLife(dt: number, excited: boolean) {
+  life.t += dt
+  life.excite += ((excited ? 1 : 0) - life.excite) * (1 - Math.exp(-dt * 1.5))
+  const e = life.excite
+
+  const breathPeriod = 4.2 / (1 + e * 1.6)
+  life.breathT += dt / breathPeriod
+  const bp = life.breathT * TAU
+  life.breath = 0.5 - 0.5 * Math.cos(bp)
+  life.flow = (Math.PI / breathPeriod) * Math.sin(bp)
+
+  const beatPeriod = 0.85 / (1 + e * 1.1)
+  life.beatT += dt / beatPeriod
+  const p = life.beatT % 1
+  life.atria = g(p, 0.02, 0.05)
+  life.vent = g(p, 0.14, 0.055)
+  life.beat = Math.min(1, life.vent + 0.55 * g(p, 0.38, 0.045))
+
+  life.nextBlink -= dt
+  if (life.nextBlink <= 0 && life.blinkT < 0) {
+    life.blinkT = 0
+    life.doubleBlink = Math.random() < 0.25
+  }
+  if (life.blinkT >= 0) {
+    life.blinkT += dt / 0.2
+    life.blink = Math.sin(Math.min(life.blinkT, 1) * Math.PI)
+    if (life.blinkT >= 1) {
+      life.blinkT = -1
+      life.blink = 0
+      life.nextBlink = life.doubleBlink ? 0.12 : 2.5 + Math.random() * 3
+      life.doubleBlink = false
+    }
+  }
+
+  life.nextGaze -= dt
+  if (life.nextGaze <= 0) {
+    life.nextGaze = 1.8 + Math.random() * 2.5
+    life.gazeGoal = [(Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.3]
+  }
+  const k = 1 - Math.exp(-dt * 10)
+  life.gaze[0] += (life.gazeGoal[0] - life.gaze[0]) * k
+  life.gaze[1] += (life.gazeGoal[1] - life.gaze[1]) * k
+  life.bounce = e * Math.abs(Math.sin(life.t * 5.2))
+}

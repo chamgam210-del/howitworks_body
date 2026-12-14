@@ -1,0 +1,94 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { shellMat, sysMat, clipPlane } from '../materials'
+import { life } from '../life'
+import { useStore } from '../store'
+import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
+
+const R = 0.118
+
+export function Eye({ x }: { x: number }) {
+  const ball = useRef<THREE.Group>(null!)
+  const lid = useRef<THREE.Mesh>(null!)
+  const pupil = useRef<THREE.Mesh>(null!)
+  const lensRef = useRef<THREE.Mesh>(null!)
+
+  const m = useMemo(() => {
+    const clip = { clippingPlanes: [clipPlane] }
+    return {
+      sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
+      iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3 }),
+      pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2 }),
+      lid: shellMat('#f0b48e'),
+      lens: sysMat('eyeIn', '#7fe7ff', { opacity: 0.75, roughness: 0.1 }),
+      retina: sysMat('eyeIn', '#ff9f43', { emissiveIntensity: 0.2 }),
+      fovea: sysMat('eyeIn', '#ffe066', { emissiveIntensity: 0.6 }),
+    }
+  }, [])
+
+  const nerve = useMemo(() => {
+    return new THREE.CatmullRomCurve3([V(0, 0, -R * 0.95), V(-x * 0.3, 0.01, -0.22), V(-x * 0.85, 0.02, -0.42)])
+  }, [x])
+  const nerveGeo = useMemo(() => new THREE.TubeGeometry(nerve, 8, 0.02, 5, false), [nerve])
+  const nerveMat = useMemo(() => sysMat('nerves', '#ffd43b', { emissiveIntensity: 0.3 }), [])
+
+  const rays = useMemo(
+    () => [0.075, 0, -0.075].map((y) => [V(0, y * 2.4, R + 0.5), V(0, y * 0.55, R * 0.48), V(0, 0, -R * 0.93)]),
+    []
+  )
+
+  useFrame((_, dt) => {
+    const st = useStore.getState()
+    const g = life.gaze
+    ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
+    lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
+    const target = st.flash ? 0.5 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
+    const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
+    pupil.current.scale.set(s, s, 1)
+    lensRef.current.scale.z = 0.45 + (st.flash ? 0 : 0.0)
+  })
+
+  return (
+    <group position={[x, 0, 0.37]}>
+      <group ref={ball}>
+        <mesh onClick={outsideTap('eye')} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[R, 28, 20]} />
+          <primitive object={m.sclera} attach="material" />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]} onClick={insideTap('eyeOut', 'eye', undefined, 'pupil')} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[R * 1.012, 24, 8, 0, Math.PI * 2, 0, 0.82]} />
+          <primitive object={m.iris} attach="material" />
+        </mesh>
+        <mesh ref={pupil} rotation={[Math.PI / 2, 0, 0]}>
+          <sphereGeometry args={[R * 1.022, 20, 6, 0, Math.PI * 2, 0, 0.42]} />
+          <primitive object={m.pupil} attach="material" />
+        </mesh>
+
+        <mesh ref={lensRef} position={[0, 0, R * 0.42]} scale={[1, 1, 0.45]} onClick={insideTap('eyeIn', 'eye', undefined, 'lens')} onPointerOver={hover} onPointerOut={unhover}>
+          <icosahedronGeometry args={[R * 0.42, 1]} />
+          <primitive object={m.lens} attach="material" />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} onClick={insideTap('eyeIn', 'eye', undefined, 'retina')} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[R * 0.955, 14, 8, 0, Math.PI * 2, 0, 1.15]} />
+          <primitive object={m.retina} attach="material" />
+        </mesh>
+        <mesh position={[0, 0, -R * 0.93]} rotation={[-Math.PI / 2, 0, 0]}>
+          <sphereGeometry args={[R * 0.95, 10, 6, 0, Math.PI * 2, 0, 0.22]} />
+          <primitive object={m.fovea} attach="material" />
+        </mesh>
+        {rays.map((r, i) => (
+          <Pulses key={i} poly={r} count={3} speed={0.45} size={0.02} color="#ffe14a" sys="eyeIn" phase={i * 0.13} />
+        ))}
+      </group>
+      <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
+        <primitive object={nerveMat} attach="material" />
+      </mesh>
+      <Pulses curve={nerve} count={3} speed={0.5} size={0.022} color="#fff36b" sys="nerves" />
+      <mesh ref={lid} position={[0, 0.0, 0]} rotation={[-1.1, 0, 0]}>
+        <sphereGeometry args={[R * 1.1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <primitive object={m.lid} attach="material" />
+      </mesh>
+    </group>
+  )
+}

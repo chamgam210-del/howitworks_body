@@ -1,0 +1,185 @@
+import * as THREE from 'three'
+import { useEffect, useMemo, useRef } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
+import { pinReg } from '../pins'
+import { Body } from './Body'
+import { Organs } from './Organs'
+import { applyAlpha, applyShell, clipPlane, cur, highlight, tap, world, type Sys } from '../materials'
+import { focusFor, PARTS, visFor } from '../data'
+import { updateLife } from '../life'
+import { useStore } from '../store'
+
+const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'eyeIn', 'air']
+
+const ease = (x: number) => x * x * (3 - 2 * x)
+
+function Driver() {
+  const { camera, size } = useThree()
+  const center = useMemo(() => new THREE.Vector3(0, 1.7, 0), [])
+  const n = useMemo(() => new THREE.Vector3(), [])
+  const q = useMemo(() => new THREE.Vector3(), [])
+  const inited = useRef(false)
+
+  useFrame((state, dtRaw) => {
+    const dt = Math.min(dtRaw, 0.05)
+    const st = useStore.getState()
+    updateLife(dt, st.excite)
+
+    const vis = visFor(st.part, st.sub)
+    if (!inited.current) {
+      Object.assign(cur, vis)
+      inited.current = true
+    }
+    const k = 1 - Math.exp(-dt * 5)
+    for (const key of Object.keys(vis)) cur[key] += (vis[key as Sys] - cur[key]) * k
+
+    const want = st.inside || st.part !== 'body' ? 1 : 0
+    world.peel += (want - world.peel) * (1 - Math.exp(-dt * 2.6))
+    if (Math.abs(want - world.peel) < 0.002) world.peel = want
+    const p = world.peel
+    const pe = ease(THREE.MathUtils.clamp((p - 0.12) / 0.75, 0, 1))
+
+    const time = state.clock.elapsedTime
+    highlight.clear()
+    const hl = st.sub ? PARTS[st.part].subs.find((s) => s.id === st.sub)?.hl : undefined
+    hl?.forEach((h) => highlight.add(h))
+    for (const s of SYSTEMS) applyAlpha(s, cur[s] * pe, time)
+    applyAlpha('eyeOut', 1 + (cur.eyeOut - 1) * pe, time)
+    applyShell(1 + (cur.skin - 1) * pe)
+
+    const f = focusFor(st.part, st.side)
+    const c = f.cut ?? f.target
+    center.lerp(q.set(c[0], c[1], c[2]), 1 - Math.exp(-dt * 4))
+    n.copy(camera.position).sub(center).normalize()
+    const off = f.cutOff + (1 - ease(p)) * 0.7
+    clipPlane.setFromNormalAndCoplanarPoint(n.clone().negate(), q.copy(center).addScaledVector(n, off))
+
+    const portrait = size.width < size.height
+    const wide = size.width >= 760 && !portrait
+    camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * 0.13 : 0, size.width, size.height)
+    camera.updateMatrixWorld()
+    for (const { el, pos } of pinReg.values()) {
+      if (!el.isConnected) continue
+      q.copy(pos).project(camera)
+      const x = (q.x * 0.5 + 0.5) * size.width
+      const y = (-q.y * 0.5 + 0.5) * size.height
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
+      el.style.opacity = q.z < 1 ? '1' : '0'
+    }
+  })
+  return null
+}
+
+function CameraRig() {
+  const controls = useRef<any>(null)
+  const { camera, size } = useThree()
+  const goal = useRef({ target: new THREE.Vector3(0, 1.65, 0), dist: 7.2, dir: null as THREE.Vector3 | null, t: 0 })
+  const tmp = useMemo(() => new THREE.Vector3(), [])
+
+  useEffect(() => {
+    camera.position.set(1, 2, 7.2)
+    return useStore.subscribe((s, prev) => {
+      if (s.part === prev.part && s.side === prev.side) return
+      const f = focusFor(s.part, s.side)
+      const portrait = size.width < size.height
+      goal.current.target.set(...f.target)
+      goal.current.dist = f.dist * (portrait ? (s.part === 'body' ? 1.12 : 1.18) : 1)
+      goal.current.dir = new THREE.Vector3(...f.dir).normalize()
+      goal.current.t = 0
+    })
+  }, [camera, size])
+
+  useFrame((_, dtRaw) => {
+    const dt = Math.min(dtRaw, 0.05)
+    const c = controls.current
+    if (!c) return
+    const g = goal.current
+    if (g.t < 1.8) {
+      g.t += dt
+      const k = 1 - Math.exp(-dt * 3.2)
+      c.target.lerp(g.target, k)
+      tmp.copy(camera.position).sub(c.target)
+      const len = THREE.MathUtils.lerp(tmp.length(), g.dist, k)
+      tmp.normalize()
+      if (g.dir) tmp.lerp(g.dir, k).normalize()
+      camera.position.copy(c.target).addScaledVector(tmp, len)
+    }
+    c.update()
+  })
+
+  return (
+    <OrbitControls
+      ref={controls}
+      makeDefault
+      enablePan={false}
+      enableDamping
+      dampingFactor={0.08}
+      minDistance={0.45}
+      maxDistance={11}
+      rotateSpeed={0.8}
+      zoomSpeed={0.8}
+      target={[0, 1.65, 0]}
+    />
+  )
+}
+
+function Floor() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 256
+    const x = c.getContext('2d')!
+    const g = x.createRadialGradient(128, 128, 10, 128, 128, 126)
+    g.addColorStop(0, 'rgba(60,40,90,0.35)')
+    g.addColorStop(1, 'rgba(60,40,90,0)')
+    x.fillStyle = g
+    x.fillRect(0, 0, 256, 256)
+    return new THREE.CanvasTexture(c)
+  }, [])
+  return (
+    <group position={[0, -0.02, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[1.7, 48]} />
+        <meshStandardMaterial color="#ffe8c9" roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.003, 0]}>
+        <ringGeometry args={[1.55, 1.7, 48]} />
+        <meshStandardMaterial color="#ffb86b" roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
+        <planeGeometry args={[1.8, 1.8]} />
+        <meshBasicMaterial map={tex} transparent depthWrite={false} />
+      </mesh>
+    </group>
+  )
+}
+
+export default function Scene() {
+  return (
+    <Canvas
+      dpr={[1, 2]}
+      camera={{ fov: 36, near: 0.05, far: 60, position: [1, 2, 7.2] }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }}
+      onCreated={({ gl }) => {
+        gl.localClippingEnabled = true
+        gl.setClearColor(0x000000, 0)
+        gl.toneMapping = THREE.ACESFilmicToneMapping
+        gl.toneMappingExposure = 1.05
+        const el = gl.domElement
+        let sx = 0, sy = 0
+        el.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; tap.moved = false })
+        el.addEventListener('pointermove', (e) => { if (e.buttons && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) tap.moved = true })
+      }}
+    >
+      <hemisphereLight args={['#fff4e6', '#a8c8ff', 1.1]} />
+      <directionalLight position={[3, 6, 5]} intensity={2.1} color="#fff2e0" />
+      <directionalLight position={[-5, 3, 3]} intensity={0.9} color="#cfe3ff" />
+      <directionalLight position={[0, 4, -6]} intensity={0.9} color="#ffd6f0" />
+      <Driver />
+      <CameraRig />
+      <Floor />
+      <Body />
+      <Organs />
+    </Canvas>
+  )
+}

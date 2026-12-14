@@ -1,0 +1,116 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat } from '../materials'
+import { life } from '../life'
+import { V } from './common'
+
+const LV = V(0.17, 1.98, 0.09)
+const RA = V(0.0, 2.08, 0.1)
+const RV = V(0.06, 1.95, 0.14)
+const LA = V(0.2, 2.08, 0.05)
+
+interface Circuit { out: THREE.Vector3[]; back: THREE.Vector3[]; pulm?: boolean; n: number; r: number }
+
+function mirror(pts: THREE.Vector3[]) {
+  return pts.map((p) => V(-p.x, p.y, p.z))
+}
+
+const circuits: Circuit[] = (() => {
+  const head: Circuit = {
+    n: 14, r: 0.02,
+    out: [LV, V(0.13, 2.25, 0.07), V(0.06, 2.5, 0.04), V(0.05, 2.8, 0.0), V(0.02, 3.08, -0.02)],
+    back: [V(-0.06, 3.05, -0.02), V(-0.06, 2.75, 0.0), V(-0.05, 2.45, 0.04), V(-0.04, 2.25, 0.08), RA],
+  }
+  const legR: Circuit = {
+    n: 16, r: 0.02,
+    out: [LV, V(0.14, 1.7, 0.0), V(0.14, 1.35, -0.02), V(0.2, 0.95, 0.0), V(0.2, 0.55, 0.0), V(0.2, 0.2, 0.04)],
+    back: [V(0.15, 0.2, 0.04), V(0.15, 0.55, 0.0), V(0.15, 0.95, 0.0), V(0.05, 1.35, 0.0), V(0.0, 1.7, 0.05), RA],
+  }
+  const legL: Circuit = {
+    n: 16, r: 0.02,
+    out: [LV, V(0.1, 1.7, 0.0), V(-0.12, 1.35, -0.02), V(-0.2, 0.95, 0.0), V(-0.2, 0.55, 0.0), V(-0.2, 0.2, 0.04)],
+    back: [V(-0.15, 0.2, 0.04), V(-0.15, 0.55, 0.0), V(-0.15, 0.95, 0.0), V(-0.05, 1.35, 0.0), V(-0.0, 1.7, 0.06), RA],
+  }
+  const armR: Circuit = {
+    n: 8, r: 0.016,
+    out: [LV, V(0.15, 2.26, 0.05), V(0.36, 2.24, 0.0), V(0.56, 2.14, 0.0)],
+    back: [V(0.55, 2.1, 0.0), V(0.34, 2.18, 0.0), V(0.05, 2.22, 0.07), RA],
+  }
+  const armL: Circuit = {
+    n: 8, r: 0.016,
+    out: [LV, V(0.1, 2.29, 0.05), V(-0.3, 2.27, 0.0), V(-0.56, 2.14, 0.0)],
+    back: [V(-0.55, 2.1, 0.0), V(-0.34, 2.18, 0.0), V(-0.1, 2.2, 0.07), RA],
+  }
+  const lungR: Circuit = {
+    pulm: true, n: 12, r: 0.02,
+    out: [RV, V(0.05, 2.2, 0.14), V(-0.1, 2.2, 0.1), V(-0.22, 2.1, 0.05), V(-0.28, 1.9, 0.03)],
+    back: [V(-0.22, 1.9, 0.0), V(-0.18, 2.08, 0.0), V(-0.0, 2.18, 0.02), LA],
+  }
+  const lungL: Circuit = {
+    pulm: true, n: 10, r: 0.02,
+    out: [RV, V(0.1, 2.22, 0.14), V(0.24, 2.15, 0.1), V(0.3, 2.0, 0.05), V(0.3, 1.82, 0.04)],
+    back: [V(0.24, 1.82, 0.0), V(0.26, 2.0, 0.0), V(0.24, 2.1, 0.0), LA],
+  }
+  void mirror
+  return [head, legR, legL, armR, armL, lungR, lungL]
+})()
+
+const red = new THREE.Color('#ff3030')
+const blue = new THREE.Color('#3a70ff')
+const tmpC = new THREE.Color()
+
+function CircuitView({ c }: { c: Circuit }) {
+  const im = useRef<THREE.InstancedMesh>(null!)
+  const full = useMemo(() => new THREE.CatmullRomCurve3([...c.out, ...c.back], false, 'centripetal'), [c])
+  const outGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.out, false, 'centripetal'), 24, c.r * 0.55, 5, false), [c])
+  const backGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.back, false, 'centripetal'), 24, c.r * 0.55, 5, false), [c])
+  const m = useMemo(
+    () => ({
+      a: sysMat('trunk', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.75 }),
+      b: sysMat('trunk', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.75 }),
+      cell: sysMat('trunk', '#ffffff', { emissive: new THREE.Color('#555555') }),
+    }),
+    [c]
+  )
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const pt = useMemo(() => new THREE.Vector3(), [])
+  useFrame(() => {
+    const speed = 0.16 * (1 + life.beat * 0.9 + life.excite * 1.2)
+    life.t // keep reactive
+    c.n
+    for (let i = 0; i < c.n; i++) {
+      const u = (life.t * speed + i / c.n) % 1
+      full.getPointAt(u, pt)
+      dummy.position.copy(pt)
+      dummy.scale.setScalar(1)
+      dummy.updateMatrix()
+      im.current.setMatrixAt(i, dummy.matrix)
+      const s = THREE.MathUtils.smoothstep(u, 0.42, 0.58)
+      if (c.pulm) tmpC.copy(blue).lerp(red, s)
+      else tmpC.copy(red).lerp(blue, s)
+      im.current.setColorAt(i, tmpC)
+    }
+    im.current.instanceMatrix.needsUpdate = true
+    if (im.current.instanceColor) im.current.instanceColor.needsUpdate = true
+  })
+  return (
+    <>
+      <mesh geometry={outGeo} material={m.a} />
+      <mesh geometry={backGeo} material={m.b} />
+      <instancedMesh ref={im} args={[undefined, undefined, c.n]} material={m.cell} frustumCulled={false}>
+        <dodecahedronGeometry args={[c.r * 0.9, 0]} />
+      </instancedMesh>
+    </>
+  )
+}
+
+export function Blood() {
+  return (
+    <group>
+      {circuits.map((c, i) => (
+        <CircuitView key={i} c={c} />
+      ))}
+    </group>
+  )
+}
