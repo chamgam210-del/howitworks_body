@@ -462,7 +462,7 @@ export function armNextSub(sub: string | null): string | null {
 
 /** Core explore ladders — one click = one layer (no N+2 flood). */
 export const TUMMY_ZOOM_LADDER = ['stomach', 'gut', 'bile', 'pancreas', 'liver'] as const
-export const LUNGS_ZOOM_LADDER = ['smell', 'nares', 'turbinates', 'sinuses', 'airways', 'bronchioles', 'alveolarduct', 'sacs', 'type1', 'bloodair', 'basement', 'endothelium', 'pericyte', 'macrophage', 'surfactant', 'type2', 'lamellar', 'diaphragm', 'larynx', 'vocalfolds'] as const as const as const as const
+export const LUNGS_ZOOM_LADDER = ['smell', 'nares', 'turbinates', 'sinuses', 'airways', 'bronchioles', 'alveolarduct', 'sacs', 'type1', 'bloodair', 'basement', 'endothelium', 'pericyte', 'macrophage', 'surfactant', 'type2', 'lamellar', 'diaphragm', 'larynx', 'vocalfolds'] as const
 export const HEART_ZOOM_LADDER = ['ventricles', 'atria', 'valves', 'pacemaker', 'circulation', 'vessels'] as const
 export const KIDNEY_ZOOM_LADDER = ['filter', 'nephron', 'adh', 'bladder', 'out'] as const
 
@@ -489,9 +489,9 @@ const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
 /** Outside → inside order per head tour (each step zooms deeper). */
 export const HEAD_SUB_LADDER: Partial<Record<Part, readonly string[]>> = {
   eye: ['cornea', 'conjunctiva', 'limbus', 'sclera', 'pupil', 'iris', 'lens', 'lenscapsule', 'zonules', 'ciliary', 'aqueous', 'schlemm', 'vitreous', 'choroid', 'retina', 'rpe', 'macula', 'fovea', 'opticdisc', 'opticnerve', 'chiasm', 'tears', 'caruncle', 'lacrimal', 'nasolacrimal', 'meibomian'],
-  ears: ['outer', 'pinna', 'tragus', 'cerumen', 'mastoid', 'drum', 'tympanic', 'tympaniccavity', 'ossicles', 'malleus', 'incus', 'stapes', 'stapedius', 'tensortympani', 'ovalwindow', 'roundwindow', 'cochlea', 'basilar', 'scalamedia', 'reissner', 'haircells', 'innerhc', 'outerhc', 'stereocilia', 'organofcorti', 'spiralganglion', 'modiolus', 'tectorial', 'helicotrema', 'stria', 'endolymph', 'perilymph', 'vestibule', 'utricle', 'saccule', 'otoliths', 'canalloops', 'ampulla', 'crista', 'cupula', 'eustachian', 'balance', 'tiplinks', 'metchannel', 'brain'],
-  mouth: ['teeth', 'enamel', 'dentin', 'pulp', 'odontoblast', 'predentin', 'gingiva', 'periodontal', 'cementum', 'tongue', 'taste', 'palate', 'uvula', 'chew', 'masseter', 'buccinator', 'temporalis', 'chorda', 'scm', 'swallow', 'epiglottis', 'saliva', 'glands', 'parotid', 'submandibular', 'sublingual', 'tonsils', 'denttubules', 'adenoids'],
-  brain: ['sensory', 'olfactorytract', 'olfactorybulb', 'brainstem', 'midbrain', 'nigra', 'rednucleus', 'pons', 'medulla', 'meninges', 'dura', 'falx', 'tentorium', 'sagittalsinus', 'arachnoidgran', 'arachnoid', 'pia', 'choroidplexus', 'csf', 'aqueduct', 'fourthventricle', 'magendie', 'luschka', 'cisternamagna', 'thalamus', 'hypothalamus', 'hemispheres', 'corpus', 'zaps', 'memory', 'pineal', 'cerebellum', 'colliculus', 'incolliculus', 'balance'],
+  ears: ['outer', 'pinna', 'tragus', 'cerumen', 'mastoid', 'drum', 'tympanic', 'tympaniccavity', 'ossicles', 'malleus', 'incus', 'stapes', 'stapedius', 'tensortympani', 'ovalwindow', 'roundwindow', 'cochlea', 'basilar', 'scalamedia', 'reissner', 'haircells', 'innerhc', 'outerhc', 'stereocilia', 'tiplinks', 'metchannel', 'organofcorti', 'spiralganglion', 'modiolus', 'tectorial', 'helicotrema', 'stria', 'endolymph', 'perilymph', 'vestibule', 'utricle', 'saccule', 'otoliths', 'canalloops', 'ampulla', 'crista', 'cupula', 'eustachian', 'balance', 'brain'],
+  mouth: ['teeth', 'enamel', 'dentin', 'denttubules', 'pulp', 'odontoblast', 'predentin', 'gingiva', 'periodontal', 'cementum', 'tongue', 'taste', 'palate', 'uvula', 'chew', 'masseter', 'buccinator', 'temporalis', 'chorda', 'scm', 'swallow', 'epiglottis', 'saliva', 'glands', 'parotid', 'submandibular', 'sublingual', 'tonsils', 'adenoids'],
+  brain: ['sensory', 'olfactorytract', 'olfactorybulb', 'brainstem', 'midbrain', 'colliculus', 'incolliculus', 'nigra', 'rednucleus', 'pons', 'medulla', 'meninges', 'dura', 'falx', 'tentorium', 'sagittalsinus', 'arachnoidgran', 'arachnoid', 'pia', 'choroidplexus', 'csf', 'aqueduct', 'fourthventricle', 'magendie', 'luschka', 'cisternamagna', 'thalamus', 'hypothalamus', 'hemispheres', 'corpus', 'zaps', 'memory', 'pineal', 'cerebellum', 'balance'],
 }
 
 export function headSubTier(part: Part, sub: string | null) {

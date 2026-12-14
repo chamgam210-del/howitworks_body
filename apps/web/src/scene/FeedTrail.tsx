@@ -50,6 +50,7 @@ export function FeedTrail() {
   const crumbs = useRef<THREE.InstancedMesh>(null!)
   const stageIdx = useRef(-1)
   const burped = useRef(false)
+  const tooted = useRef(false)
   const crumbN = 18
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const mat = useMemo(() => sysMat('gut', foodMeta.color, { emissiveIntensity: 0.85, transparent: true, opacity: 0.92 }), [foodMeta.color])
@@ -76,9 +77,11 @@ export function FeedTrail() {
     if (st.swallowTrail <= 0) {
       stageIdx.current = -1
       burped.current = false
+      tooted.current = false
       return
     }
     const meta = FEED_FOODS[st.feedFood] ?? FEED_FOODS.apple
+    const silly = st.sillyGuts
     life.chewT += dt * 2.2
     const slow = st.reducedMotion ? 0.55 : 1
     const next = Math.min(1, st.swallowTrail + dt * meta.speed * slow)
@@ -99,11 +102,19 @@ export function FeedTrail() {
     }
     useStore.setState({ swallowTrail: next })
 
-    // Bean burp personality mid-stomach.
-    if (meta.burp && !burped.current && next > 0.42 && next < 0.55) {
+    // Silly guts: mid-stomach burp (bean always when silly; others get a soft burp too).
+    if (silly && !burped.current && next > 0.42 && next < 0.55) {
       burped.current = true
+      const line = meta.burp ? `${meta.emoji} Bean burp! Still the same tummy trip.` : `${meta.emoji} Tiny burp — tummy gas!`
       setHudPuff('💨 burp')
-      useStore.setState({ handoff: `${meta.emoji} Bean burp! Still the same tummy trip.` })
+      useStore.setState({ handoff: line })
+    }
+
+    // Soft toot near cartoon exit (silly only).
+    if (silly && !tooted.current && next > 0.82 && next < 0.92) {
+      tooted.current = true
+      setHudPuff('💨 toot')
+      useStore.setState({ handoff: `${meta.emoji} Soft toot — gut gas on the way out.` })
     }
 
     // One layer at a time along the trail.

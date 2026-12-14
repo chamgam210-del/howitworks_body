@@ -215,7 +215,12 @@ const TICKLE_STAGES: Stage[] = [
 
 function TickleTrail() {
   const active = useStore((s) => s.tickleTrail)
+  const side = useStore((s) => s.side)
   const yanked = useRef(false)
+  const path = useMemo(
+    () => TICKLE_PATH.map((p) => V(Math.abs(p.x) * side, p.y, p.z)),
+    [side],
+  )
 
   useFrame((_, dt) => {
     if (active <= 0) {
@@ -233,7 +238,7 @@ function TickleTrail() {
   return (
     <SenseTrail
       active={active}
-      path={TICKLE_PATH}
+      path={path}
       stages={TICKLE_STAGES}
       color="#ffc9c9"
       glowColor="#ffa8a8"

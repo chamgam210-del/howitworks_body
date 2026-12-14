@@ -95,6 +95,10 @@ interface State {
   /** Deeper = full + HS deep facts; Kid (default) = short layer briefs. */
   deepCopy: boolean
   toggleDeepCopy: () => void
+  /** Feed burp/toot comedy (default on). Off = calm eat→digest→poop only. */
+  sillyGuts: boolean
+  toggleSillyGuts: () => void
+  flipSide: () => void
   focusPart: (p: Part, side?: 1 | -1) => void
   peekHead: () => void
   setSub: (s: string | null) => void
@@ -276,6 +280,9 @@ export const useStore = create<State>((set, get) => ({
   toggleReducedMotion: () => set((s) => ({ reducedMotion: !s.reducedMotion })),
   deepCopy: false,
   toggleDeepCopy: () => set((s) => ({ deepCopy: !s.deepCopy })),
+  sillyGuts: true,
+  toggleSillyGuts: () => set((s) => ({ sillyGuts: !s.sillyGuts })),
+  flipSide: () => set((s) => ({ side: s.side === 1 ? -1 : 1 })),
   handoff: null,
   peeked: false,
   visited: [],

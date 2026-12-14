@@ -414,11 +414,69 @@ function DepthCrumbs({ part, sub }: { part: Part; sub: string | null }) {
   )
 }
 
-function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+const PARENT_TIPS = [
+  'Feed Milo, then press Jump! — food trip + heart race.',
+  'Turn Sounds on near an ear — watch the drum wiggle.',
+  'Tickle, then flip L/R arm — same zap, other side.',
+  'Sip a drink tour, then peel Kidneys for the filter.',
+  'Booboo tour, then open Skin → Defense for the patrol.',
+]
+
+function ParentTipsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  if (!open) return null
+  return (
+    <div className="sheet-backdrop" role="presentation" onClick={onClose}>
+      <div className="sheet parent-tips-sheet" role="dialog" aria-label="Try with a grown-up" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head">
+          <h3>🧑‍🧒 Try with a grown-up</h3>
+          <button type="button" className="btn round" onClick={onClose} aria-label="Close tips">✕</button>
+        </div>
+        <p className="sheet-sub">Short play prompts — pick one and explore together.</p>
+        <ul className="parent-tip-list">
+          {PARENT_TIPS.map((tip) => (
+            <li key={tip}>{tip}</li>
+          ))}
+        </ul>
+        <button type="button" className="btn big" onClick={onClose}>
+          Got it
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function ArmSideFlip({ show }: { show: boolean }) {
+  const side = useStore((s) => s.side)
+  if (!show) return null
+  return (
+    <div className="arm-side-flip" onClick={(e) => e.stopPropagation()}>
+      <span className="arm-side-label">Arm</span>
+      <button
+        type="button"
+        className={'arm-side-btn' + (side === -1 ? ' on' : '')}
+        aria-pressed={side === -1}
+        onClick={() => useStore.setState({ side: -1 })}
+      >
+        L
+      </button>
+      <button
+        type="button"
+        className={'arm-side-btn' + (side === 1 ? ' on' : '')}
+        aria-pressed={side === 1}
+        onClick={() => useStore.setState({ side: 1 })}
+      >
+        R
+      </button>
+    </div>
+  )
+}
+
+function OptionsDrawer({ open, onClose, onParentTips }: { open: boolean; onClose: () => void; onParentTips: () => void }) {
   const sound = useStore((s) => s.sound)
   const showLabels = useStore((s) => s.showLabels)
   const reducedMotion = useStore((s) => s.reducedMotion)
   const deepCopy = useStore((s) => s.deepCopy)
+  const sillyGuts = useStore((s) => s.sillyGuts)
   const visited = useStore((s) => s.visited)
   const st = useStore.getState
   if (!open) return null
@@ -432,6 +490,9 @@ function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }
         <div className="opt-list">
           <button type="button" className={'opt-row' + (deepCopy ? ' on' : '')} onClick={() => st().toggleDeepCopy()}>
             <span>{deepCopy ? '📚' : '🧒'}</span> <b>Copy</b> <em>{deepCopy ? 'Deeper' : 'Kid'}</em>
+          </button>
+          <button type="button" className={'opt-row' + (sillyGuts ? ' on' : '')} onClick={() => st().toggleSillyGuts()}>
+            <span>💨</span> <b>Silly guts</b> <em>{sillyGuts ? 'on' : 'off'}</em>
           </button>
           <button type="button" className={'opt-row' + (showLabels ? ' on' : '')} onClick={() => st().toggleLabels()}>
             <span>🏷️</span> <b>Labels</b> <em>{showLabels ? 'on' : 'off'}</em>
@@ -448,6 +509,16 @@ function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }
           </button>
           <button type="button" className={'opt-row' + (reducedMotion ? ' on' : '')} onClick={() => st().toggleReducedMotion()}>
             <span>🐢</span> <b>Calm motion</b> <em>{reducedMotion ? 'on' : 'off'}</em>
+          </button>
+          <button
+            type="button"
+            className="opt-row"
+            onClick={() => {
+              onClose()
+              onParentTips()
+            }}
+          >
+            <span>❓</span> <b>Grown-up tips</b> <em>play prompts</em>
           </button>
           <button
             type="button"
@@ -579,7 +650,8 @@ function PinLayer() {
   const deepPeelUnlock = peelTarget >= DEEP_PEEL_BODY
   const unlockInsidePins = deepPeelUnlock
   const focused = part !== 'body'
-  const iconOnlyOutside = part === 'body' && peelTarget < DEEP_PEEL_BODY && !showLabels
+  // Body pins stay icon-only unless Labels is on (avoids deep-peel text soup).
+  const iconOnlyOutside = part === 'body' && !showLabels
   const shallowBodyInside = part === 'body' && inside && peelTarget < DEEP_PEEL_BODY
   const SHALLOW_BODY_PINS = new Set(['arm', 'heart', 'eye', 'ears', 'nose', 'mouth'])
   const shallowPinOk = (id: string) => SHALLOW_BODY_PINS.has(id) || (chestCoach && id === 'lungs')
@@ -4375,6 +4447,10 @@ export function UI() {
   const [toursOpen, setToursOpen] = useState(false)
   const [feedOpen, setFeedOpen] = useState(false)
   const [optionsOpen, setOptionsOpen] = useState(false)
+  const [parentTipsOpen, setParentTipsOpen] = useState(false)
+  const jumpTrail = useStore((s) => s.jumpTrail)
+  const tickleTrail = useStore((s) => s.tickleTrail)
+  const showArmSide = part === 'arm' || jumpTrail > 0 || tickleTrail > 0
   useEffect(() => {
     setLayerMore(false)
   }, [part, sub])
@@ -4425,7 +4501,12 @@ export function UI() {
         onFeedPick={() => setFeedOpen(true)}
       />
       <FeedFoodPicker open={feedOpen} onClose={() => setFeedOpen(false)} />
-      <OptionsDrawer open={optionsOpen} onClose={() => setOptionsOpen(false)} />
+      <OptionsDrawer
+        open={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        onParentTips={() => setParentTipsOpen(true)}
+      />
+      <ParentTipsDrawer open={parentTipsOpen} onClose={() => setParentTipsOpen(false)} />
       {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}
       {ending && !welcome && <Ending />}
       <PinLayer />
@@ -4532,6 +4613,7 @@ export function UI() {
                   ))}
                 </div>
               ) : null}
+              {part === 'arm' ? <ArmSideFlip show /> : null}
               <div className="chips">
                 {[...info.subs]
                   .filter((s) => {
@@ -4588,6 +4670,7 @@ export function UI() {
             </div>
           )}
           <div className="actions-row">
+          <ArmSideFlip show={showArmSide && part !== 'arm'} />
           {part === 'eye' && (
             <button className={'btn big' + (flash ? ' on' : '')} onClick={st.toggleFlash}>
               🔦 <b>{flash ? 'Lights off' : 'Flashlight'}</b>

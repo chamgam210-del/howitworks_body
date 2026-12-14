@@ -122,6 +122,23 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .opt-row b { flex: 1; font-size: 16px; }
 .opt-row em { font-style: normal; font-weight: 700; font-size: 13px; opacity: 0.7; }
 .discovery-count { text-align: center; margin-top: 14px; }
+.parent-tip-list {
+  margin: 0 0 14px; padding: 0 0 0 1.1em; display: flex; flex-direction: column; gap: 8px;
+  font-size: 15px; font-weight: 600; line-height: 1.35;
+}
+.parent-tip-list li { opacity: 0.92; }
+.parent-tips-sheet .btn.big { width: 100%; }
+.arm-side-flip {
+  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+  margin: 8px auto 2px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.72);
+  border: 2px solid #ffe8a3;
+}
+.arm-side-label { font-size: 13px; font-weight: 700; opacity: 0.7; margin-right: 2px; }
+.arm-side-btn {
+  font: inherit; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff;
+  background: #adb5bd; color: #fff; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+.arm-side-btn.on { background: #ff6b9d; transform: scale(1.06); }
 .hud-glucose { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #e67700; }
 .hud-cortisol { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #ae3ec9; }
 .hud-water { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #1971c2; }
