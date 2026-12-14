@@ -1,0 +1,83 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat } from '../materials'
+import { life } from '../life'
+import { useStore } from '../store'
+import { V, hover, unhover, insideTap, Pulses } from './common'
+
+function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, r, 5, false), [pts, r])
+  return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
+}
+
+export function Kidneys() {
+  const bladder = useRef<THREE.Mesh>(null!)
+  const drops = useRef<THREE.InstancedMesh>(null!)
+  const kidneyMat = useMemo(() => sysMat('kidneys', '#c678dd', { opacity: 0.92 }), [])
+  const tubeMat = useMemo(() => sysMat('kidneys', '#9b59b6', { emissiveIntensity: 0.22 }), [])
+  const bladderMat = useMemo(() => sysMat('kidneys', '#e8b4f8', { opacity: 0.85 }), [])
+  const dropMat = useMemo(() => sysMat('kidneys', '#a8e6ff', { emissiveIntensity: 0.55 }), [])
+  const filterOff = useRef(0)
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const pt = useMemo(() => new THREE.Vector3(), [])
+  const N = 16
+  const leftKidney = V(-0.22, 1.52, -0.12)
+  const rightKidney = V(0.2, 1.48, -0.1)
+  const bladderPos = V(0, 1.22, 0.06)
+  const leftUreter = useMemo(() => [leftKidney, V(-0.12, 1.38, -0.02), V(-0.06, 1.28, 0.04), bladderPos], [leftKidney, bladderPos])
+  const rightUreter = useMemo(() => [rightKidney, V(0.1, 1.35, -0.02), V(0.05, 1.26, 0.05), bladderPos], [rightKidney, bladderPos])
+  const filterPath = useMemo(
+    () => [V(-0.22, 1.58, -0.08), V(-0.22, 1.52, -0.12), V(-0.18, 1.46, -0.1), V(-0.1, 1.38, -0.02), bladderPos],
+    [bladderPos],
+  )
+  const filterCurve = useMemo(() => new THREE.CatmullRomCurve3(filterPath), [filterPath])
+
+  const kidneyTap = insideTap('kidneys', 'kidneys')
+  const filterTap = insideTap('kidneys', 'kidneys', undefined, 'filter')
+  const bladderTap = insideTap('kidneys', 'kidneys', undefined, 'bladder')
+  const peeTap = insideTap('kidneys', 'kidneys', undefined, 'out')
+
+  useFrame((_, dt) => {
+    const fill = life.bladder
+    const s = 0.11 + 0.14 * fill
+    bladder.current.scale.set(s * 1.1, s, s * 0.85)
+    bladderMat.emissiveIntensity = 0.08 + 0.35 * fill
+    const teach = useStore.getState().part === 'kidneys' && useStore.getState().sub === 'filter'
+    const spd = teach ? 0.55 : 0.22
+    filterOff.current += dt * spd
+    for (let i = 0; i < N; i++) {
+      let u = (filterOff.current + i / N) % 1
+      filterCurve.getPointAt(u, pt)
+      dummy.position.copy(pt)
+      const pulse = 0.7 + 0.5 * Math.sin(u * Math.PI * 2)
+      dummy.scale.setScalar(0.018 * pulse * (teach ? 1.35 : 1))
+      dummy.updateMatrix()
+      drops.current.setMatrixAt(i, dummy.matrix)
+    }
+    drops.current.instanceMatrix.needsUpdate = true
+  })
+
+  return (
+    <group>
+      <mesh position={leftKidney} rotation={[0, 0.3, 0.15]} scale={[0.09, 0.14, 0.06]} material={kidneyMat} onClick={kidneyTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh position={rightKidney} rotation={[0, -0.25, -0.1]} scale={[0.085, 0.13, 0.055]} material={kidneyMat} onClick={kidneyTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <Tube pts={leftUreter} r={0.014} mat={tubeMat} onClick={bladderTap} />
+      <Tube pts={rightUreter} r={0.013} mat={tubeMat} onClick={bladderTap} />
+      <mesh ref={bladder} position={bladderPos} material={bladderMat} onClick={bladderTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <instancedMesh ref={drops} args={[undefined, undefined, N]} material={dropMat} frustumCulled={false} onClick={filterTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </instancedMesh>
+      <Pulses curve={filterCurve} count={3} speed={0.15} size={0.014} color="#d0f0ff" sys="kidneys" />
+      <mesh position={[0, 1.12, 0.12]} scale={[0.04, 0.06, 0.04]} material={tubeMat} onClick={peeTap}>
+        <cylinderGeometry args={[1, 0.7, 1, 5]} />
+      </mesh>
+    </group>
+  )
+}

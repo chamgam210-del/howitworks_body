@@ -18,6 +18,8 @@ export function Heart() {
   const ra = useRef<THREE.Mesh>(null!)
   const la = useRef<THREE.Mesh>(null!)
   const ring = useRef<THREE.Mesh>(null!)
+  const valveL = useRef<THREE.Mesh>(null!)
+  const valveR = useRef<THREE.Mesh>(null!)
   const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ff5d7a', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), [])
 
   const m = useMemo(
@@ -50,11 +52,19 @@ export function Heart() {
     const a = 1 - 0.22 * life.atria
     ra.current.scale.setScalar(0.085 * a)
     la.current.scale.setScalar(0.075 * a)
+    const vl = valveL.current
+    const vr = valveR.current
+    if (vl && vr) {
+      const snap = Math.sin(p * Math.PI * 2) > 0.3 ? 0.25 : 1
+      vl.rotation.z = snap * 0.55
+      vr.rotation.z = -snap * 0.55
+    }
   })
 
   const ventTap = insideTap('heart', 'heart', undefined, 'ventricles')
   const atrTap = insideTap('heart', 'heart', undefined, 'atria')
   const pipeTap = insideTap('heart', 'heart', undefined, 'vessels')
+  const valveTap = insideTap('heart', 'heart', undefined, 'valves')
   const aorta = useMemo(() => [V(0.06, 0.06, -0.02), V(0.05, 0.18, -0.02), V(0.1, 0.27, -0.04), V(0.17, 0.2, -0.06), V(0.18, 0.04, -0.08)], [])
   const pa = useMemo(() => [V(-0.03, 0.06, 0.06), V(-0.04, 0.17, 0.05), V(-0.11, 0.25, 0.03), V(-0.2, 0.26, 0.0)], [])
   const pa2 = useMemo(() => [V(-0.04, 0.18, 0.05), V(0.04, 0.25, 0.0), V(0.14, 0.25, -0.02), V(0.22, 0.2, -0.03)], [])
@@ -74,6 +84,12 @@ export function Heart() {
       </mesh>
       <mesh ref={la} position={[0.11, 0.1, -0.06]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={valveL} position={[-0.02, 0.02, 0.04]} rotation={[0.4, 0, 0]} scale={[0.06, 0.02, 0.05]} material={m.muscleDark} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <mesh ref={valveR} position={[0.04, 0.0, 0.02]} rotation={[0.5, 0.2, 0]} scale={[0.055, 0.018, 0.045]} material={m.muscleDark} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
       </mesh>
       <Pulses poly={[V(-0.11, 0.1, 0.0), V(-0.09, 0.0, 0.03), V(-0.05, -0.07, 0.05), V(-0.04, 0.1, 0.06), V(-0.1, 0.24, 0.03)]} count={5} speed={0.35} size={0.016} color="#4d8dff" sys="heart" />
       <Pulses poly={[V(0.11, 0.12, -0.06), V(0.1, 0.02, -0.03), V(0.07, -0.08, 0.0), V(0.06, 0.12, -0.02), V(0.09, 0.26, -0.05)]} count={5} speed={0.35} size={0.016} color="#ff2e2e" sys="heart" phase={0.1} />

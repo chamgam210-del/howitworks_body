@@ -24,6 +24,8 @@ export const life = {
   nextGaze: 3,
   bounce: 0,
   flex: 0,
+  bladder: 0,
+  bladderT: 0,
 }
 
 export function updateLife(dt: number, excited: boolean) {
@@ -74,4 +76,9 @@ export function updateLife(dt: number, excited: boolean) {
   life.gaze[0] += (life.gazeGoal[0] - life.gaze[0]) * k
   life.gaze[1] += (life.gazeGoal[1] - life.gaze[1]) * k
   life.bounce = e * Math.abs(Math.sin(life.t * 5.2))
+
+  const bladderPeriod = 9 / (1 + e * 0.35)
+  life.bladderT += dt / bladderPeriod
+  const bt = life.bladderT % 1
+  life.bladder = bt < 0.55 ? bt / 0.55 : Math.max(0, 1 - (bt - 0.55) / 0.45)
 }

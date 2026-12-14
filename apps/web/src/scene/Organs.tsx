@@ -6,6 +6,7 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Heart } from './Heart'
 import { Blood } from './Blood'
+import { Kidneys } from './Kidneys'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function Tube({ pts, r, mat, seg = 16, rad = 5, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; seg?: number; rad?: number; onClick?: (e: any) => void }) {
@@ -25,7 +26,7 @@ function Ribcage() {
     const b = life.breath
     g.current.scale.set(1 + 0.06 * b, 1 + 0.02 * b, 1 + 0.1 * b)
   })
-  const tap = insideTap('ribs', 'lungs')
+  const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (
     <group ref={g} position={[0, 0, -0.02]}>
       {rows.map((r, i) => (
@@ -50,6 +51,8 @@ function Ribcage() {
 }
 
 function Skeleton() {
+  const kneeL = useRef<THREE.Group>(null!)
+  const kneeR = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('spine', '#fff3c4'), [])
   const mat2 = useMemo(() => sysMat('spine', '#9bd7ff'), [])
   const skull = useMemo(() => sysMat('skull', '#f4f1ff', { opacity: 1 }), [])
@@ -60,22 +63,27 @@ function Skeleton() {
   const cord = useMemo(() => verts.map((v) => V(0, v.y, v.z + 0.045)), [verts])
   const cordCurve = useMemo(() => new THREE.CatmullRomCurve3(cord), [cord])
   useFrame(() => {
-    const a = useStore.getState().part === 'arm' ? 0.04 : 1
+    const st = useStore.getState()
+    const a = st.part === 'arm' ? 0.04 : 1
     bone.userData.mult = a
     joint.userData.mult = a
+    const swing = st.part === 'bones' && st.sub === 'legs' ? 0.35 + 0.25 * Math.sin(life.t * 2.2) : 0.12 + 0.08 * Math.sin(life.t * 1.1)
+    if (kneeL.current) kneeL.current.rotation.x = swing
+    if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
   })
-  const tap = insideTap('spine', 'brain')
-  const legTap = insideTap('limbBones', 'arm')
+  const skullTap = insideTap('skull', 'bones', undefined, 'skull')
+  const spineTap = insideTap('spine', 'bones', undefined, 'spine')
+  const legTap = insideTap('limbBones', 'bones', undefined, 'legs')
   return (
     <group>
-      <mesh position={[0, 2.86, -0.06]} scale={[1, 0.96, 1.04]} material={skull} onClick={tap}>
+      <mesh position={[0, 2.86, -0.06]} scale={[1, 0.96, 1.04]} material={skull} onClick={skullTap}>
         <icosahedronGeometry args={[0.4, 1]} />
       </mesh>
       <mesh position={[0, 2.5, 0.06]} scale={[0.85, 0.5, 0.75]} material={skull}>
         <icosahedronGeometry args={[0.22, 0]} />
       </mesh>
       {verts.map((v, i) => (
-        <mesh key={i} position={[0, v.y, v.z]} material={i % 2 ? mat : mat2} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+        <mesh key={i} position={[0, v.y, v.z]} material={i % 2 ? mat : mat2} onClick={spineTap} onPointerOver={hover} onPointerOut={unhover}>
           <cylinderGeometry args={[0.055 + i * 0.002, 0.058 + i * 0.002, 0.07, 6]} />
         </mesh>
       ))}
@@ -88,10 +96,12 @@ function Skeleton() {
         <group key={s} position={[s * 0.2, 0, 0]}>
           <mesh position={[0, 0.95, 0]} material={bone} onClick={legTap}><cylinderGeometry args={[0.04, 0.034, 0.52, 6]} /></mesh>
           <mesh position={[0, 1.22, 0]} material={joint}><icosahedronGeometry args={[0.065, 0]} /></mesh>
-          <mesh position={[0, 0.68, 0.01]} material={joint}><icosahedronGeometry args={[0.058, 0]} /></mesh>
-          <mesh position={[0, 0.45, 0]} material={bone}><cylinderGeometry args={[0.03, 0.026, 0.45, 6]} /></mesh>
-          <mesh position={[0, 0.22, 0]} material={joint}><icosahedronGeometry args={[0.045, 0]} /></mesh>
-          <mesh position={[0, 0.12, 0.08]} material={bone}><boxGeometry args={[0.1, 0.05, 0.2]} /></mesh>
+          <group ref={s < 0 ? kneeL : kneeR} position={[0, 0.68, 0.01]}>
+            <mesh position={[0, 0, 0]} material={joint}><icosahedronGeometry args={[0.058, 0]} /></mesh>
+            <mesh position={[0, -0.23, 0]} material={bone} onClick={legTap}><cylinderGeometry args={[0.03, 0.026, 0.45, 6]} /></mesh>
+            <mesh position={[0, -0.46, -0.02]} material={joint}><icosahedronGeometry args={[0.045, 0]} /></mesh>
+            <mesh position={[0, -0.56, 0.06]} material={bone}><boxGeometry args={[0.1, 0.05, 0.2]} /></mesh>
+          </group>
         </group>
       ))}
     </group>
@@ -154,11 +164,18 @@ function Lungs() {
       }
     }
     airIM.current.instanceMatrix.needsUpdate = true
+    if (diaphragm.current) {
+      diaphragm.current.position.y = 1.68 - 0.08 * b
+      diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
+    }
   })
 
+  const diaphragm = useRef<THREE.Mesh>(null!)
+  const diaphragmMat = useMemo(() => sysMat('muscles', '#ff8787', { opacity: 0.75 }), [])
   const lungTap = insideTap('lungs', 'lungs')
   const airTap = insideTap('air', 'lungs', undefined, 'airways')
   const sacTap = insideTap('lungs', 'lungs', undefined, 'sacs')
+  const diaphragmTap = insideTap('muscles', 'lungs', undefined, 'diaphragm')
   const sacPos = useMemo(
     () => [-1, 1].flatMap((s) => [[0.28, 1.76, 0.06], [0.3, 1.88, -0.03], [0.14, 1.66, 0.05], [0.18, 1.62, -0.05], [0.31, 2.0, 0.07]].map(([x, y, z]) => [s * x, y, z] as [number, number, number])),
     []
@@ -186,6 +203,9 @@ function Lungs() {
       <instancedMesh ref={airIM} args={[undefined, undefined, N * 2]} frustumCulled={false} material={sacMat}>
         <icosahedronGeometry args={[0.014, 0]} />
       </instancedMesh>
+      <mesh ref={diaphragm} rotation={[-Math.PI / 2, 0, 0]} position={[0, 1.68, 0.05]} material={diaphragmMat} onClick={diaphragmTap} onPointerOver={hover} onPointerOut={unhover}>
+        <circleGeometry args={[1, 24]} />
+      </mesh>
     </group>
   )
 }
@@ -206,15 +226,28 @@ function Brain() {
     g.computeVertexNormals()
     return g.toNonIndexed()
   }, [])
+  const mem = useRef<THREE.Mesh>(null!)
   useFrame(() => {
+    const st = useStore.getState()
     const s = 1 + 0.012 * Math.sin(life.t * 2.1)
-    ref.current.scale.set(0.31 * s, 0.25 * s, 0.29 * s)
+    const memPulse = st.part === 'brain' && st.sub === 'memory' ? 1 + 0.12 * Math.sin(life.t * 4.5) : 1
+    ref.current.scale.set(0.31 * s * memPulse, 0.25 * s * memPulse, 0.29 * s * memPulse)
+    if (mem.current) mem.current.visible = st.sub === 'memory'
   })
   const tap = insideTap('brain', 'brain')
+  const memTap = insideTap('brain', 'brain', undefined, 'memory')
+  const balTap = insideTap('brain', 'brain', undefined, 'balance')
+  const sparkMat = useMemo(() => sysMat('brain', '#fff3bf', { emissiveIntensity: 0.65 }), [])
   const zaps = useMemo(() => [[-0.18, 0.1, 0.1, 0.1, 0.3, 0.0], [0.2, 0.0, 0.1, -0.1, 0.3, -0.1]], [])
   return (
     <group position={[0, 2.92, -0.1]}>
       <mesh ref={ref} geometry={geo} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover} />
+      <mesh ref={mem} position={[-0.12, 0.08, 0.12]} scale={0.045} material={sparkMat} onClick={memTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[0.08, -0.06, -0.14]} scale={0.055} material={mat} onClick={balTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
       {zaps.map((z, i) => (
         <Pulses key={i} poly={[V(z[0], z[1], z[2]), V(z[3], z[4], z[5]), V(-z[0], z[1] - 0.1, -z[2])]} count={2} speed={0.8} size={0.02} color="#fff36b" sys="brain" phase={i * 0.3} />
       ))}
@@ -224,8 +257,10 @@ function Brain() {
 
 function Gut() {
   const stomach = useRef<THREE.Mesh>(null!)
+  const liver = useRef<THREE.Mesh>(null!)
   const links = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('gut', '#ffa94d'), [])
+  const liverMat = useMemo(() => sysMat('gut', '#c97b4a', { opacity: 0.88 }), [])
   const linkMat = useMemo(() => sysMat('gut', '#ffffff', { emissive: new THREE.Color('#aa6a20') }), [])
   const pts = useMemo(() => {
     const p: THREE.Vector3[] = []
@@ -247,6 +282,7 @@ function Gut() {
   useFrame(() => {
     const s = 1 + 0.08 * Math.sin(life.t * 1.6)
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
+    if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
       curve.getPointAt(u, pt)
@@ -265,8 +301,12 @@ function Gut() {
     if (links.current.instanceColor) links.current.instanceColor.needsUpdate = true
   })
   const tap = insideTap('gut', 'tummy')
+  const liverTap = insideTap('gut', 'tummy', undefined, 'liver')
   return (
     <group>
+      <mesh ref={liver} position={[-0.08, 1.72, 0.02]} rotation={[0, 0.2, 0.15]} material={liverMat} onClick={liverTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
       <mesh ref={stomach} position={[0.12, 1.64, 0.08]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
@@ -289,6 +329,7 @@ export function Organs() {
       <Blood />
       <Brain />
       <Gut />
+      <Kidneys />
     </group>
   )
 }

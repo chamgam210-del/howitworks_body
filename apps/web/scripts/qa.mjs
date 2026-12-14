@@ -46,8 +46,8 @@ await shot('jump-outside')
 await click('.btn.jump', 'jump off')
 
 let seenEnding = false
-const partIds = { Heart: 'heart', Lungs: 'lungs', Brain: 'brain', Eyes: 'eye', Arm: 'arm', Tummy: 'tummy' }
-const parts = ['Heart', 'Lungs', 'Brain', 'Eyes', 'Arm', 'Tummy']
+const partIds = { Heart: 'heart', Lungs: 'lungs', Brain: 'brain', Eyes: 'eye', Arm: 'arm', Bones: 'bones', Tummy: 'tummy', Kidneys: 'kidneys' }
+const parts = ['Heart', 'Lungs', 'Brain', 'Eyes', 'Arm', 'Bones', 'Tummy', 'Kidneys']
 for (const name of parts) {
   await p.evaluate((id) => window.__store.getState().focusPart(id), partIds[name])
   await wait(3000)

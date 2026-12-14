@@ -30,14 +30,19 @@ function PinLayer() {
         { id: 'lungs', emoji: '🫁', label: 'Lungs', pos: [-0.5, 2.0, 0.3], inOnly: true, onTap: go('lungs') },
         { id: 'brain', emoji: '🧠', label: 'Brain', pos: [-0.55, 3.15, 0.0], inOnly: true, onTap: go('brain') },
         { id: 'tummy', emoji: '🍎', label: 'Tummy', pos: [0.45, 1.55, 0.35], inOnly: true, onTap: go('tummy') },
+        { id: 'bones', emoji: '🦴', label: 'Bones', pos: [0.0, 1.05, 0.25], inOnly: true, onTap: go('bones') },
+        { id: 'kidneys', emoji: '💧', label: 'Kidneys', pos: [-0.35, 1.48, -0.15], inOnly: true, onTap: go('kidneys') },
       ]
     }
     const subPos: Record<string, [number, number, number]> = {
-      atria: [-0.05, 2.22, 0.35], ventricles: [0.35, 1.78, 0.35], 'heart:vessels': [-0.35, 2.35, 0.15],
-      airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2],
+      atria: [-0.05, 2.22, 0.35], ventricles: [0.35, 1.78, 0.35], 'heart:vessels': [-0.35, 2.35, 0.15], valves: [0.15, 1.95, 0.45],
+      airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2], diaphragm: [0.05, 1.72, 0.35],
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
       bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],
-      zaps: [0.3, 3.1, 0.2], stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3],
+      zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2],
+      stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25],
+      skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15],
+      filter: [-0.28, 1.55, -0.05], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
     }
     const extra: PinDef[] =
       part === 'arm' && st().sub === 'muscles'
@@ -129,7 +134,7 @@ function Ending() {
         <h1>{visited.length >= TOUR.length ? 'You saw everything!' : 'Nice job exploring!'}</h1>
         <p>
           {visited.length >= TOUR.length
-            ? 'You peeked at all six body parts. Milo is proud of you!'
+            ? `You peeked at all ${TOUR.length} body parts. Milo is proud of you!`
             : `You looked at ${visited.length} special ${visited.length === 1 ? 'place' : 'places'}.${left.length ? ' Want one more before you go?' : ''}`}
         </p>
         {left.length > 0 && <p className="overlay-sub">Still to try:</p>}

@@ -2,9 +2,9 @@ import { create } from 'zustand'
 import { PARTS } from './data'
 import { world } from './materials'
 
-export type Part = 'body' | 'arm' | 'eye' | 'heart' | 'lungs' | 'brain' | 'tummy'
+export type Part = 'body' | 'arm' | 'eye' | 'heart' | 'lungs' | 'brain' | 'tummy' | 'bones' | 'kidneys'
 
-export const TOUR: Part[] = ['heart', 'lungs', 'brain', 'eye', 'arm', 'tummy']
+export const TOUR: Part[] = ['heart', 'lungs', 'brain', 'eye', 'arm', 'bones', 'tummy', 'kidneys']
 
 interface State {
   welcome: boolean
