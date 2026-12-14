@@ -243,7 +243,12 @@
       [
         "vinculin",
         "Vinculin",
-        "Vinculin forms anchor plaques that pin actin cables to the cell membrane — the sticky feet under tight-junction scaffolds. Peel the orange **anchor plaques** beads on **Actin cables** **cell ropes** — mesh nest."
+        "Vinculin forms anchor plaques that pin actin cables to the cell membrane — the sticky feet under tight-junction scaffolds. Peel **anchor plaques**, then tap **Talin** **integrin bridge** that links vinculin toward the basement — plaques → bridge, one nest."
+      ],
+      [
+        "talin",
+        "Talin",
+        "Talin is an integrin bridge protein that couples vinculin/actin to membrane integrins — it transmits stretch into the seal scaffold. Peel the coral **integrin bridge** rods on **Vinculin** **anchor plaques** — mesh nest."
       ],
       [
         "macrophage",
@@ -565,7 +570,12 @@
       [
         "nmdarec",
         "NMDA receptors",
-        "NMDA receptors are slow pads beside AMPA — they open later and longer, shaping how the auditory nerve integrates glutamate. Peel the amber **slow pads** beside **AMPA receptors** **catch pads** — mesh nest."
+        "NMDA receptors are slow pads beside AMPA — they open later and longer, shaping how the auditory nerve integrates glutamate. Peel **slow pads**, then tap **Ca²⁺ current** **calcium rush** that NMDA lets into the nerve ending — pads → rush, one nest."
+      ],
+      [
+        "cacurrent",
+        "Ca²⁺ current",
+        "Ca²⁺ current is the calcium rush through open NMDA channels — it boosts and shapes the auditory-nerve spike after glutamate lands. Peel the cyan **calcium rush** sparks on **NMDA receptors** **slow pads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -756,7 +766,12 @@
       [
         "enamelpell",
         "Enamel pellicle",
-        "The enamel pellicle is a thin surface film of salivary proteins that coats teeth — it holds calcium/phosphate close to enamel for repair. Peel the cream **surface film** on **Salivary minerals** **ion mist** — mesh nest."
+        "The enamel pellicle is a thin surface film of salivary proteins that coats teeth — it holds calcium/phosphate close to enamel for repair. Peel **surface film**, then tap **Dental plaque** **biofilm mat** that colonizes the pellicle — film → mat, one nest."
+      ],
+      [
+        "plaque",
+        "Dental plaque",
+        "Dental plaque is a biofilm mat of bacteria glued onto the enamel pellicle — they ferment sugars into acid that softens enamel. Peel the moss **biofilm mat** on **Enamel pellicle** **surface film** — mesh nest."
       ],
       [
         "tongue",
@@ -1089,7 +1104,12 @@
       [
         "coincell",
         "Coincidence detectors",
-        "Coincidence detectors are sync beads that fire only when left- and right-ear spikes arrive together after the delay line — that place codes azimuth. Peel the teal **sync beads** on **Delay line** **lag ladder** — mesh nest."
+        "Coincidence detectors are sync beads that fire only when left- and right-ear spikes arrive together after the delay line — that place codes azimuth. Peel **sync beads**, then tap **MSO** **place code** where coincidence maps to left/right space — sync → place, one nest."
+      ],
+      [
+        "mso",
+        "MSO",
+        "The medial superior olive (MSO) is a place-code hub — coincidence detectors along delay lines light a spot that means “sound from that angle.” Peel the mint **place code** pad on **Coincidence detectors** **sync beads** — mesh nest."
       ],
       [
         "nigra",
