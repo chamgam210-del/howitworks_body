@@ -184,7 +184,12 @@
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. **Sclera** white coat wraps the rest of the globe — **Ciliary body** makes aqueous humor behind the iris."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Peel **Limbus** **rim seam** where clear cornea meets white sclera; **Sclera** wraps the rest — **Ciliary body** makes aqueous behind the iris."
+      ],
+      [
+        "limbus",
+        "Corneal limbus",
+        "The limbus is the border ring where clear cornea meets sclera — stem cells live here to heal surface scrapes. Peel the pale **rim seam** girdle; **Schlemm canal** **drain ring** sits nearby — puff **rim seam** / **drain ring**."
       ],
       [
         "sclera",
@@ -234,7 +239,12 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Choroid** **vein coat** feeds the retina with blood — puff **nerve cable** / **chiasm trace** toward **Optic nerve**."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **RPE** **pigment shield** nourishes photoreceptors beneath — puff **nerve cable** / **chiasm trace**."
+      ],
+      [
+        "rpe",
+        "Retinal pigment epithelium",
+        "The RPE is a dark cell layer behind the retina — it recycles worn photoreceptor bits and blocks stray light. Peel the charcoal **pigment shield** lining the globe; **Macula** **macula disc** sits just forward — puff **pigment shield** / **macula disc**."
       ],
       [
         "choroid",
@@ -370,7 +380,17 @@
       [
         "endolymph",
         "Endolymph",
-        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Round window** still vents pressure — puff **spiral bath** / **cochlea leap**."
+        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Perilymph** **bony bath** fills the surrounding space — puff **spiral bath** / **cochlea leap**."
+      ],
+      [
+        "perilymph",
+        "Perilymph",
+        "Perilymph is the fluid between bony cochlea and the membrane ducts — it cushions the spiral like water in a hose. Peel the aqua **bony bath** around the cochlea; **Endolymph** **spiral bath** is the inner ribbon — puff **bony bath** / **round vent**."
+      ],
+      [
+        "tympaniccavity",
+        "Tympanic cavity",
+        "The tympanic cavity is the air-filled middle-ear room housing the ossicles — it must stay vented through the Eustachian tube. Peel the faint **air box** behind the drum; **Eustachian tube** **ear pop** equalizes pressure — puff **air box** / **ear pop**."
       ],
       [
         "vestibule",
