@@ -42,6 +42,23 @@ function ReflexPupilStemBlinkLink() {
   )
 }
 
+function PupilReflexStemDubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!reflex && !pupil) return null
+  const dub = [V(0, 2.35, -0.04), V(0.14, 2.44, 0.08), V(0.32, 2.52, 0.12), V(0.42, 2.05, 0.14)]
+  const hit = life.blink > 0.32 && life.vent > 0.4
+  const spd = hit ? 0.55 + life.vent * 0.35 : 0.38
+  return (
+    <>
+      <Pulses poly={dub} count={hit ? 6 : 5} speed={spd} size={0.012} color="#fff36b" sys="nerves" phase={0.12} />
+      <Pulses poly={dub} count={4} speed={spd * 1.08} size={0.011} color="#ffd8a8" sys="heart" phase={0.55} />
+    </>
+  )
+}
+
 function ReflexPupilLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -430,6 +447,7 @@ export function Eye({ x }: { x: number }) {
         <PacemakerPupilLubBlinkLink />
         <AdrenalPupilLink />
         <ReflexPupilStemBlinkLink />
+        <PupilReflexStemDubLink />
         <ReflexPupilLink />
         <FlashRetinaMemoryLink />
         <FlashPupilCorneaLink />

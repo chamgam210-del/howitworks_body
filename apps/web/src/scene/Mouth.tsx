@@ -224,6 +224,23 @@ function SalivaEnamelWetShieldLink() {
   )
 }
 
+function ChewTeethBubbleFoamLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chew = part === 'mouth' && sub === 'chew'
+  const teeth = part === 'mouth' && sub === 'teeth'
+  if (!chew && !teeth) return null
+  const foam = [V(0.07, 2.58, 0.34), V(0.06, 2.54, 0.33), V(0.05, 2.5, 0.32), V(0.05, 2.48, 0.31)]
+  const c = life.chew
+  const spd = 0.1 + c * 0.14
+  return (
+    <>
+      <Pulses poly={foam} count={chew && teeth ? 7 : 6} speed={spd} size={0.012} color="#b8f0ff" sys="mouth" />
+      <Pulses poly={foam} count={4} speed={spd * 1.05} size={0.011} color="#fffef8" sys="mouth" phase={0.38} />
+    </>
+  )
+}
+
 function ChewSalivaBubbleGateLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -354,6 +371,7 @@ export function Mouth() {
     <EnamelPlateletLink />
     <PatrolChewShieldLink />
     <ChewSalivaWetLink />
+    <ChewTeethBubbleFoamLink />
     <ChewSalivaBubbleGateLink />
     <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
