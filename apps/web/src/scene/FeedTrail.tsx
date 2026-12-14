@@ -105,6 +105,8 @@ export function FeedTrail() {
       })
       st.focusPart('kidneys')
       st.setSub('out')
+      // Count completed feeds toward soft full-tummy pause (R16).
+      useStore.getState().noteFeedDone()
       setHudPuff(nextLeg ? '🥤 next' : '🚽 done')
       if (nextLeg === 'sip') {
         window.setTimeout(() => {

@@ -329,6 +329,7 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
 }
 
 function FeedFoodPicker({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const tummyFull = useStore((s) => s.tummyFull)
   if (!open) return null
   const foods = Object.entries(FEED_FOODS) as [FeedFood, (typeof FEED_FOODS)[FeedFood]][]
   return (
@@ -338,13 +339,16 @@ function FeedFoodPicker({ open, onClose }: { open: boolean; onClose: () => void 
           <h3>🍎 Feed</h3>
           <button type="button" className="btn round" onClick={onClose} aria-label="Close food picker">✕</button>
         </div>
-        <p className="sheet-sub">Different foods, same tummy trip.</p>
+        <p className="sheet-sub">
+          {tummyFull ? 'Tummy feels full — cozy pause. Sip is still OK!' : 'Different foods, same tummy trip.'}
+        </p>
         <div className="food-grid">
           {foods.map(([id, f]) => (
             <button
               key={id}
               type="button"
-              className="tour-card food-card"
+              className={'tour-card food-card' + (tummyFull ? ' soon' : '')}
+              disabled={tummyFull}
               onClick={() => {
                 useStore.getState().startFeed(id)
                 onClose()
@@ -352,10 +356,23 @@ function FeedFoodPicker({ open, onClose }: { open: boolean; onClose: () => void 
             >
               <span className="tour-emoji">{f.emoji}</span>
               <b>{f.name}</b>
-              <small>{f.burp ? 'slow · burp' : id === 'milk' ? 'fast' : 'classic'}</small>
+              <small>{tummyFull ? 'full' : f.burp ? 'slow · burp' : id === 'milk' ? 'fast' : 'classic'}</small>
             </button>
           ))}
         </div>
+        {tummyFull ? (
+          <button
+            type="button"
+            className="btn big"
+            style={{ width: '100%', marginTop: 12 }}
+            onClick={() => {
+              useStore.getState().startSipTour()
+              onClose()
+            }}
+          >
+            🥤 <b>Sip instead</b>
+          </button>
+        ) : null}
       </div>
     </div>
   )
@@ -726,7 +743,8 @@ function PinLayer() {
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
         { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.52, 2.82, 0.36], onTap: go('eye') },
         { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.48, 2.78, 0.02], onTap: go('ears') },
-        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.02, 2.76, 0.4], onTap: () => { go('lungs')(); useStore.getState().setSub('smell') } },
+        // Nose sits off-center so the disc does not cover Milo's face (R16).
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.16, 2.7, 0.38], onTap: () => { go('lungs')(); useStore.getState().setSub('smell') } },
         { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.64, 0.42], onTap: go('mouth') },
         { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.98, 0.42], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
@@ -4514,6 +4532,8 @@ export function UI() {
   const favoritePart = useStore((s) => s.favoritePart)
   const playlist = useStore((s) => s.playlist)
   const feverWarm = useStore((s) => s.feverWarm)
+  const tummyFull = useStore((s) => s.tummyFull)
+  const actionCoach = useStore((s) => s.actionCoach)
   const tourBusy = useStore(
     (s) =>
       s.jumpTrail > 0 ||
@@ -4566,7 +4586,12 @@ export function UI() {
     }, 4500)
     return () => clearTimeout(t)
   }, [handoff])
-  const hint = welcome || hintGone ? null : hintRaw
+  useEffect(() => {
+    if (!actionCoach) return
+    const t = window.setTimeout(() => useStore.getState().clearActionCoach(), 4000)
+    return () => window.clearTimeout(t)
+  }, [actionCoach?.key])
+  const hint = welcome || hintGone || actionCoach ? null : hintRaw
   const handoffShow = handoff && !handoffGone && !welcome && !ending
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0 && !headCoach
 
@@ -4579,6 +4604,7 @@ export function UI() {
       data-chest-coach={chestCoach ? '1' : '0'}
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
       data-fever={feverWarm > 0.08 ? '1' : '0'}
+      data-tummy-full={tummyFull ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <ToursHub
@@ -4765,16 +4791,36 @@ export function UI() {
           <button className={'btn big snd' + (sound ? ' on' : '')} onClick={() => { st.toggleSound(); unlockAudio() }} aria-label="Body sounds">
             {sound ? '🔔' : '🔕'} <b>Sounds</b>
           </button>
-          <button className={'btn big jump' + (excite ? ' on' : '')} onClick={st.toggleExcite}>
-            🏃 <b>{excite ? 'Rest' : 'Jump!'}</b>
-          </button>
+          <span className="action-wrap">
+            <button
+              className={'btn big jump' + (excite ? ' on' : '')}
+              onClick={() => {
+                st.toggleExcite()
+                useStore.getState().setActionCoach('jump', excite ? 'Resting — calm beat' : 'Jump! — feel the beat')
+              }}
+            >
+              🏃 <b>{excite ? 'Rest' : 'Jump!'}</b>
+            </button>
+            {actionCoach?.near === 'jump' ? <span className="action-coach" role="status">{actionCoach.text}</span> : null}
+          </span>
           {!focused && visited.length > 0 && (
             <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
           )}
           {!focused && (
-            <button className="btn big feed tours-btn" onClick={() => setToursOpen(true)}>
-              🎮 <b>Tours</b>
-            </button>
+            <span className="action-wrap">
+              <button
+                className="btn big feed tours-btn"
+                onClick={() => {
+                  setToursOpen(true)
+                  useStore.getState().setActionCoach('tours', 'Pick a trip — watch the path')
+                }}
+              >
+                🎮 <b>Tours</b>
+              </button>
+              {actionCoach?.near === 'tours' || actionCoach?.near === 'feed' ? (
+                <span className="action-coach" role="status">{actionCoach.text}</span>
+              ) : null}
+            </span>
           )}
           {showStopPlaylist && (
             <button

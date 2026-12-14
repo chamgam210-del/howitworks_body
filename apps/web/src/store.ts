@@ -173,6 +173,15 @@ interface State {
   lastTourByPart: Partial<Record<Part, TourKind>>
   replayTourKind: (kind: TourKind) => void
   replayTourForPart: (p: Part) => boolean
+  /** Short coach bubble beside Jump / Tours / Feed (auto-fades in UI). */
+  actionCoach: { near: 'jump' | 'tours' | 'feed'; text: string; key: number } | null
+  setActionCoach: (near: 'jump' | 'tours' | 'feed', text: string) => void
+  clearActionCoach: () => void
+  /** Feeds completed this session — soft full-tummy pause after 3. */
+  feedCount: number
+  tummyFull: boolean
+  noteFeedDone: () => void
+  clearTummyFull: () => void
   favoritePart: Part | null
   setFavoritePart: (p: Part | null) => void
   toggleFavoritePart: (p: Part) => void
@@ -273,6 +282,9 @@ export const useStore = create<State>((set, get) => ({
   playlist: null,
   feverWarm: 0,
   lastTourByPart: {},
+  actionCoach: null,
+  feedCount: 0,
+  tummyFull: false,
   favoritePart: readFav(),
   setFavoritePart: (p) => {
     writeFav(p)
@@ -287,7 +299,33 @@ export const useStore = create<State>((set, get) => ({
     if (!p) return
     get().focusPart(p)
   },
+  setActionCoach: (near, text) => {
+    set({ actionCoach: { near, text, key: Date.now() } })
+  },
+  clearActionCoach: () => set({ actionCoach: null }),
+  noteFeedDone: () => {
+    const n = get().feedCount + 1
+    if (n >= 3) {
+      set({
+        feedCount: n,
+        tummyFull: true,
+        handoff: '🟠 Soft full tummy — cozy pause. Sip is still OK anytime!',
+      })
+      window.setTimeout(() => {
+        if (useStore.getState().tummyFull) get().clearTummyFull()
+      }, 45000)
+    } else {
+      set({ feedCount: n })
+    }
+  },
+  clearTummyFull: () => set({ tummyFull: false, feedCount: 0 }),
   startFullDayTour: () => {
+    if (get().tummyFull) {
+      get().setActionCoach('feed', 'Tummy full — Sip only for now')
+      get().startSipTour()
+      set({ handoff: '🥤 Tummy feels full — sipping is perfect!' })
+      return
+    }
     const f = FEED_FOODS.apple
     set({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
@@ -305,6 +343,7 @@ export const useStore = create<State>((set, get) => ({
       chestCoach: false,
     })
     life.chewT = 0
+    get().setActionCoach('tours', 'Full day: eat trip, then drink')
   },
   stopPlaylist: () => {
     set({
@@ -322,7 +361,8 @@ export const useStore = create<State>((set, get) => ({
       feverWarm: 1,
       inside: true,
       peelTarget: Math.max(get().peelTarget, 0.88),
-      handoff: '🌡️ Soft warm glow + gentle heart tick — Skin defense helpers (cartoon, not scary).',
+      // Kid-friendly only — never clinical fever framing.
+      handoff: '🧡 Soft warm glow — skin helpers give a gentle hug. Heart ticks a little faster, still cozy.',
     })
   },
   replayTourKind: (kind) => {
@@ -395,6 +435,13 @@ export const useStore = create<State>((set, get) => ({
     }, 2200)
   },
   startFeed: (food = 'apple', opts) => {
+    if (get().tummyFull && !opts?.keepPlaylist) {
+      set({
+        handoff: '🟠 Tummy feels full — cozy pause. Try Sip, or wait a bit!',
+      })
+      get().setActionCoach('feed', 'Full tummy — Sip is OK')
+      return
+    }
     const f = FEED_FOODS[food] ?? FEED_FOODS.apple
     set({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
@@ -412,6 +459,7 @@ export const useStore = create<State>((set, get) => ({
       chestCoach: false,
     })
     life.chewT = 0
+    get().setActionCoach('feed', `${f.emoji} Watch the tummy trip`)
   },
   startJumpTour: () => {
     set({
@@ -428,6 +476,7 @@ export const useStore = create<State>((set, get) => ({
       faceIntro: false,
       chestCoach: false,
     })
+    get().setActionCoach('jump', 'Heart & lungs speed up!')
   },
   startRestTour: () => {
     set({
@@ -443,6 +492,8 @@ export const useStore = create<State>((set, get) => ({
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
+      tummyFull: false,
+      feedCount: 0,
     })
   },
   startCompareTour: () => {
@@ -557,6 +608,9 @@ export const useStore = create<State>((set, get) => ({
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
+      // Sip always welcome — clears soft full-tummy pause.
+      tummyFull: false,
+      feedCount: get().tummyFull ? 0 : get().feedCount,
     })
   },
   startBoobooTour: () => {
