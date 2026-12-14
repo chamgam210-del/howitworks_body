@@ -352,6 +352,22 @@ function VesselVeinsReturnWaveEchoLink() {
   )
 }
 
+function VeinAtriaEchoSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const veins = part === 'blood' && sub === 'veins'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!veins && !atria) return null
+  const surge = [V(-0.24, 1.88, 0.02), V(-0.14, 2.0, 0.05), V(-0.06, 2.05, 0.08), V(0.0, 2.08, 0.1)]
+  const spd = 0.16 + life.atria * 0.34 + life.breath * 0.2
+  return (
+    <>
+      <Pulses poly={surge} count={veins && atria ? 7 : 6} speed={spd} size={0.014} color="#4d8dff" sys="vessels" />
+      <Pulses poly={surge} count={5} speed={spd * 1.06} size={0.013} color="#ff9ab8" sys="heart" phase={0.28} />
+    </>
+  )
+}
+
 function VeinAtriaReturnWaveEchoLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -899,6 +915,7 @@ export function Blood() {
       <CapillaryMesh />
       <VesselVeinsReturnWaveEchoLink />
       <VeinAtriaReturnWaveEchoLink />
+      <VeinAtriaEchoSurgeLink />
       <CirculationVeinsRootEchoLink />
       <VeinCirculationReturnRootLink />
       <ArteryCirculationAorticRootLink />

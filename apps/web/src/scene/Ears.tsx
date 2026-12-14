@@ -49,6 +49,23 @@ function DrumPacemakerLink() {
   )
 }
 
+function ValvesDrumDubLubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!valves && !drum) return null
+  const arc = [V(0.06, 1.98, 0.1), V(0.16, 2.38, 0.11), V(0.32, 2.72, 0.09), V(0.38, 2.8, 0.1)]
+  const lub = 0.22 + life.vent * 0.34
+  const dub = lub * 1.14 + 0.05
+  return (
+    <>
+      <Pulses poly={arc} count={valves && drum ? 6 : 5} speed={lub} size={0.013} color="#ffd8a8" sys="heart" phase={0.1} />
+      <Pulses poly={arc} count={4} speed={dub} size={0.012} color="#ffe8cc" sys="ears" phase={0.55} />
+    </>
+  )
+}
+
 function ValveDrumLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -516,6 +533,7 @@ export function Ears() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <ValveDrumLink />
+      <ValvesDrumDubLubLink />
       <DrumValvesDubWiggleLink />
       <ValvesCochleaDubSpinLink />
       <DrumCochleaDubLubLink />
