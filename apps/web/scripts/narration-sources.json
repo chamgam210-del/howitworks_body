@@ -148,7 +148,12 @@
       [
         "septum",
         "Nasal septum",
-        "The septum is the wall dividing left and right nostrils — mostly cartilage and bone. Peel the pale **midline** plate in the nose; **Nasal turbinates** scroll on each side — puff **mid sniff** / **split breeze** when you breathe one nostril at a time (normal!)"
+        "The septum is the wall dividing left and right nostrils — mostly cartilage and bone. Peel the pale **midline** plate; **Vomer bone** **keel plate** forms the bony floor — puff **mid sniff** / **split breeze** when you breathe one nostril at a time (normal!)"
+      ],
+      [
+        "vomer",
+        "Vomer bone",
+        "The vomer is the thin keel bone that anchors the nasal septum down the midline — it meets the palate roof behind. Peel the ivory **keel plate** under the septum mesh; **Nasal septum** **mid sniff** still splits airflow — puff **keel plate** / **mid sniff**."
       ],
       [
         "airways",
@@ -194,7 +199,12 @@
       [
         "aqueous",
         "Aqueous humor",
-        "Aqueous humor is clear fluid between cornea and lens — it nourishes the cornea and keeps eye pressure steady. Peel the light **chamber drip** behind the iris ring; **Ciliary body** **focus crown** still pumps it — puff **chamber drip** / **aqueous drip**."
+        "Aqueous humor is clear fluid between cornea and lens — it nourishes the cornea and keeps eye pressure steady. Peel the light **chamber drip**; **Schlemm canal** **drain ring** carries fluid out — puff **chamber drip** / **drain ring**."
+      ],
+      [
+        "schlemm",
+        "Schlemm's canal",
+        "Schlemm’s canal is a circular drain around the cornea — aqueous humor exits here to control eye pressure. Peel the teal **drain ring** at the limbus; **Aqueous humor** **chamber drip** feeds in from ciliary body — puff **drain ring** / **aqueous drip**."
       ],
       [
         "pupil",
@@ -215,6 +225,11 @@
         "fovea",
         "Fovea",
         "The fovea is a tiny pit of packed cones — your sharpest color vision lives here. Peel the gold **pin** on the retina nest (or open **Lens**) — puff **fovea pin** / **focus fovea** when Flashlight bends rays to a point. **Optic chiasm** **chiasm trace** toward cortex."
+      ],
+      [
+        "macula",
+        "Macula",
+        "The macula is the retina’s central patch holding the fovea — your reading and face-recognition HQ. Peel the yellow **macula disc** inside the globe; **Fovea** **fovea pin** sits at its center — puff **macula disc** / **focus fovea**."
       ],
       [
         "retina",
@@ -350,7 +365,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Peel and tap the pink **spiral nest** behind the middle-ear chain — puff **cochlea leap** from **Middle ear bones** or **live map** with **Sounds** on. **Semicircular canals** **weave spin**; **Pacemaker** **phase lub**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Peel and tap the pink **spiral nest** — **Endolymph** **spiral bath** fills the duct — puff **cochlea leap** / **live map** with **Sounds** on."
+      ],
+      [
+        "endolymph",
+        "Endolymph",
+        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Round window** still vents pressure — puff **spiral bath** / **cochlea leap**."
       ],
       [
         "vestibule",
