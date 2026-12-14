@@ -108,12 +108,22 @@
       [
         "cribriform",
         "Cribriform plate",
-        "The cribriform plate is sieved bone between nose and brain — olfactory nerve fibers poke through like cables through a pegboard. Peel the perforated **scent sieve** at the skull roof; **Nose & smell** **sniff trail** climbs here — puff **scent sieve** / **sniff trail**."
+        "The cribriform plate is sieved bone between nose and brain — olfactory nerve fibers poke through like cables through a pegboard. **Olfactory tract** leads from here toward memory — puff **scent sieve** / **sniff trail**."
+      ],
+      [
+        "olfactorytract",
+        "Olfactory tract",
+        "Olfactory tract fibers run from the cribriform toward brain smell and memory areas — scent is wired for emotion fast. Peel the yellow **scent highway** under the frontal lobe; **Brain → Memory** **scent memory** on deep sniff — puff **scent highway** / **scent memory**."
       ],
       [
         "sinuses",
         "Sinuses",
-        "Air-filled spaces in the skull (shown as teal pockets when peeled) warm and humidify incoming air and lighten head weight. They drain mucus toward the nose — when blocked you feel “stuffy.” **Nasal turbinates** scrolls swirl air beside them — puff **turb swirl** with **sinus haze**."
+        "Air-filled spaces in the skull (shown as teal pockets when peeled) warm and humidify incoming air and lighten head weight. **Ethmoid** honeycomb sits between the eyes — puff **turb swirl** with **sinus haze**."
+      ],
+      [
+        "ethmoid",
+        "Ethmoid sinus",
+        "Ethmoid air cells form a honeycomb between your eyes — they drain into the nose and can ache with sinus pressure. Peel the gold **bee hive** beside the bridge; **Cribriform plate** **scent sieve** sits above — puff **hive drip** / **sinus haze**."
       ],
       [
         "turbinates",
@@ -215,6 +225,11 @@
         "meibomian",
         "Meibomian glands",
         "Tiny oil glands line the eyelid margins and squirt lipid into the tear film — the top layer that slows drying. Peel the amber **lash beads** along the lid rim; **Lacrimal gland** **duct drip** still washes underneath — puff **oil slick** / **blink wash** when lids close."
+      ],
+      [
+        "vitreous",
+        "Vitreous gel",
+        "The vitreous is clear jelly filling the eyeball behind the lens — it keeps the retina pressed flat. Peel the faint **gel globe** inside the white sclera; **Lens** **focus fovea** rays pass through — puff **gel float** (cartoon “floaters”) / **focus fovea**."
       ]
     ]
   },
@@ -255,7 +270,12 @@
       [
         "stapedius",
         "Stapedius muscle",
-        "The stapedius is the tiniest skeletal muscle in the body — it yanks the stirrup to protect the inner ear from loud snaps. Peel the red **snap clamp** beside the ossicles; Sounds ripple tightens it — puff **snap clamp** / **bone amp**."
+        "The stapedius is the tiniest skeletal muscle in the body — it yanks the stirrup to protect the inner ear from loud snaps. Peel the red **snap clamp** beside the ossicles; **Tensor tympani** **drum tug** dampens the malleus — puff **snap clamp** / **bone amp**."
+      ],
+      [
+        "tensortympani",
+        "Tensor tympani",
+        "The tensor tympani pulls the hammer (malleus) to stiffen the eardrum when you chew or hear loud clicks. Peel the orange **drum tug** beside the ossicle chain; **Stapedius** **snap clamp** pairs on Sounds — puff **drum tug** / **wave drum**."
       ],
       [
         "mastoid",
@@ -346,7 +366,17 @@
       [
         "temporalis",
         "Temporalis",
-        "The temporalis is a fan-shaped muscle over the temple that lifts the jaw for chewing — feel it bulge when you clench. Peel the red **temple fan** beside the ear; **Mandible & hinge** **jaw hinge** rocks with it — puff **temple clench** / **hinge chew**."
+        "The temporalis is a fan-shaped muscle over the temple that lifts the jaw for chewing — feel it bulge when you clench. **Masseter** on the cheek angle also slams the jaw shut — puff **temple clench** / **masseter bite**."
+      ],
+      [
+        "masseter",
+        "Masseter",
+        "The masseter is a thick cheek muscle that closes the jaw — one of the strongest muscles for its size. Peel the brick **bite block** on the jaw angle; **Mandible & hinge** **hinge chew** and **Tensor tympani** **drum tug** share chew timing — puff **masseter bite**."
+      ],
+      [
+        "scm",
+        "Sternocleidomastoid",
+        "SCM is the paired neck muscle that turns your head and helps you look around — it bulges when you rotate. Peel the cord along the neck beside **Carotid pulse**; **Accessory nerve** **shrug zip** feeds it — puff **neck turn** / **shrug zip**."
       ],
       [
         "chorda",
@@ -518,6 +548,11 @@
         "Cranial nerve IV innervates the superior oblique — the muscle that helps you look down and in. Peel the slim **tilt zip** by the orbit hub; **Oculomotor** **orbit steer** and **Iris ring** still flare together — puff **tilt steer** / **orbit steer**."
       ],
       [
+        "abducens",
+        "Abducens nerve",
+        "Cranial nerve VI drives the lateral rectus — the muscle that looks your eye outward (away from the nose). Peel the blue **side steer** zip on the orbit ring; **Oculomotor** and **Trochlear** still team for gaze — puff **side steer** / **orbit steer**."
+      ],
+      [
         "facial",
         "Facial nerve",
         "Cranial nerve VII runs from the brainstem out to the cheeks, eyelids, and tongue tip taste — think smiles, blinks, and tear duct squeeze. Peel the rose **smile arc** by the stem; **Skin → Face touch** **cheek spark** pairs with **Lacrimal gland** **duct drip** — puff **smile duct** / **cheek spark**."
@@ -634,6 +669,11 @@
         "foramen",
         "Foramen magnum",
         "The foramen magnum is the opening where the brainstem becomes the spinal cord — brain meets spine highway. Peel the oval **neck door** under the head; **Brainstem** **stem split** continues down — puff **neck door** / **stem split**."
+      ],
+      [
+        "zygomatic",
+        "Zygomatic arch",
+        "The zygomatic arch is the cheekbone bridge you feel in front of your ear — it protects the temple and anchors chewing muscles. Peel the ivory **cheek bridge** beside the ear; **Masseter** **masseter bite** clips underneath — puff **cheek bridge** / **masseter bite**."
       ],
       [
         "jaw",
