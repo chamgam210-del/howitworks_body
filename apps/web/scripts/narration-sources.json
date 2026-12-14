@@ -1,0 +1,2242 @@
+{
+  "body": {
+    "title": "My Amazing Body",
+    "text": "Your body is a living machine: pumps, pipes, wires, and chemistry all running at once. Tap glowing dots or press Look inside to peel back the cartoon skin and watch how each system actually works. Teaching tip: toggle **Heart** then **Lungs** (or press Jump! on each) to compare pulse vs breath — two systems, one body.",
+    "subs": []
+  },
+  "heart": {
+    "title": "Heart",
+    "text": "Your heart is a double pump made of cardiac muscle. It beats about 70–100 times a minute, moving roughly 5 litres of blood every minute — without you thinking about it. Pair with **Lungs** in the tour picker: watch lub-dub here, then switch tours to see breath rate — Jump! on both to feel sprint sync (pulse + breath pedagogy).",
+    "subs": [
+      [
+        "atria",
+        "Atria",
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Vessels** pairs **wave return** as veins pour in on inhale — puff **wave return**; **echo return** with **Two loops**. **fill wave** to **Ventricles**. **return surge**."
+      ],
+      [
+        "ventricles",
+        "Ventricles",
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Blood → **Arteries** meets **aortic surge** at the root — puff **aortic surge**; **surge return** after beat. **fill wave** / **vent surge** on Jump!."
+      ],
+      [
+        "vessels",
+        "Vessels",
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Atria** shares **wave return** on inhale while ventricles are still relaxed — puff **wave return** (great vessels meet upper chambers). **wave surge** with **Ventricles**. **wave echo** / **return wave**."
+      ],
+      [
+        "valves",
+        "Valves",
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Ears → **Cochlea** carries **dub wiggle** spirals on strong outlet closure — puff **dub wiggle** (hearing maps valve motion). **Pacemaker** **dub phase**. **Eardrum** **dub lub**."
+      ],
+      [
+        "pacemaker",
+        "Pacemaker",
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Nerves → **Reflex arc** shares **lub sprint** on Jump! — puff **lub sprint**; **spin lub** to **Eardrum**. **sprint dub** with **Stress**."
+      ],
+      [
+        "circulation",
+        "Two loops",
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Blood → **Veins** shares **root surge** when the systemic return leg peaks — puff **root surge**; **echo return** mid-breath. **sternum pump** at rest."
+      ]
+    ]
+  },
+  "blood": {
+    "title": "Blood",
+    "text": "Blood is a living tissue: red blood cells carry oxygen on hemoglobin, plasma is the fluid highway, and platelets patch leaks. The cartoon colours follow oxygen — not the colour of blood in a test tube. Great two-chip combo: **Capillaries** then **Lymph** to see delivery and drainage.",
+    "subs": [
+      [
+        "arteries",
+        "Arteries",
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. **Carotid pulse** at the neck feeds the brain every beat — peel bilateral neck beads. Heart → **Ventricles** **aortic surge** — puff **sprint pressure** on Jump!."
+      ],
+      [
+        "carotid",
+        "Carotid pulse",
+        "Left and right carotid arteries climb the neck and split to feed most of the brain — that is why doctors feel your pulse beside the Adam’s apple. Peel the twin red neck tubes on the Head tour; Brain → **Thalamus** **relay flash** brightens with each **vent surge** — puff **neck pulse** / **relay flash**."
+      ],
+      [
+        "jugular",
+        "Jugular return",
+        "Jugular veins carry oxygen-poor blood downhill from the brain toward the heart. Peel the twin blue neck tubes paired with **Carotid pulse** — puff **neck return** / **drain flash** on exhale. Blood → **Veins** **root surge** still lights the leg highway."
+      ],
+      [
+        "willis",
+        "Circle of Willis",
+        "Arteries at the brain base form a ring (Circle of Willis) so blood can reroute if one feeder narrows. Peel the red **brain ring** above **Carotid pulse** — **Thalamus** **relay flash** brightens with flow — puff **ring surge** / **neck pulse**."
+      ],
+      [
+        "veins",
+        "Veins",
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Blood → **Two loops** pairs **root surge** on strong inhale — puff **root surge** (venous leg meets pump tour). **echo surge** / **wave echo**. **post-meal return** from **Gut**."
+      ],
+      [
+        "pulmonary",
+        "Lung loop",
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Lungs → **Diaphragm** shares blue **dome sync** zips on inhale — puff **dome sync**. Heart → **Ventricles** shares breath-timed **vent surge** zips — puff **O₂ return**. **Cardiac** Jump! still sprints both loops. Heart → **Two loops** HUD tint."
+      ],
+      [
+        "cells",
+        "Cells & plasma",
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). Hormones → **Thyroid** speeds the loop when this chip is open — warmer HUD tint. **Jump!** here also surges red cells spawned from Bones → **Marrow** — HUD puff **factory surge**. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
+      ],
+      [
+        "platelets",
+        "Platelets & WBC",
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Blood → **Lymph** and Skin → **Immune patrol** add a **steady** green node loop without Jump! — HUD puff **steady patrol**. Mouth → **Enamel** still previews shield zips. Bones → **Marrow** previews the factory line."
+      ],
+      [
+        "capillaries",
+        "Capillaries",
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Bones → **Marrow** sends gold **factory mesh** zips leg→mesh — puff **factory mesh** on Jump!. Tummy → **Stomach** pairs orange+pink **stomach mesh** — HUD puff **stomach mesh**. **Arteries** **mesh leg**. Gut **waste return**. **Nephron** glomerulus + Jump! green zips."
+      ],
+      [
+        "lymph",
+        "Lymph",
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Enamel** shares **tonsil gate** zips at the shields — puff **tonsil gate**. Mouth → **Saliva** / chew adds steady tonsil loop too. **Platelets** / **Immune patrol** still show **node loop**. Kidneys → **Filtration** green glomerulus zips."
+      ]
+    ]
+  },
+  "lungs": {
+    "title": "Lungs",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle). New: **Nose & smell** links sniffing to the same airway tree.",
+    "subs": [
+      [
+        "smell",
+        "Nose & smell",
+        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Peel **Nares** **nostril pair** at the nose tip; **Olfactory bulb** **bulb spark** names scents — puff **sniff trail** / **scent sieve**."
+      ],
+      [
+        "nares",
+        "Nares (nostrils)",
+        "The nares are the paired nostril openings where inhaled air first enters — one side often flows more than the other (normal nasal cycle). Peel the pink **nostril pair** on the nose tip; **Nasal turbinates** **turb swirl** warms air deeper in — puff **nostril pair** / **sniff breeze**."
+      ],
+      [
+        "cribriform",
+        "Cribriform plate",
+        "The cribriform plate is sieved bone between nose and brain — olfactory nerve fibers poke through like cables through a pegboard. **Olfactory tract** leads from here toward memory — puff **scent sieve** / **sniff trail**."
+      ],
+      [
+        "olfactorytract",
+        "Olfactory tract",
+        "Olfactory tract fibers run from the cribriform toward brain smell and memory areas — scent is wired for emotion fast. Peel the yellow **scent highway** under the frontal lobe; **Brain → Memory** **scent memory** on deep sniff — puff **scent highway** / **scent memory**."
+      ],
+      [
+        "sinuses",
+        "Sinuses",
+        "Air-filled spaces in the skull (shown as teal pockets when peeled) warm and humidify incoming air and lighten head weight. **Ethmoid** honeycomb sits between the eyes — puff **turb swirl** with **sinus haze**."
+      ],
+      [
+        "ethmoid",
+        "Ethmoid sinus",
+        "Ethmoid air cells form a honeycomb between your eyes — they drain into the nose and can ache with sinus pressure. Peel the gold **bee hive** beside the bridge; **Cribriform plate** **scent sieve** sits above — puff **hive drip** / **sinus haze**."
+      ],
+      [
+        "frontal",
+        "Frontal sinus",
+        "Frontal sinuses sit in your forehead bone — they warm inhaled air and lighten the skull. Peel the pale **brow vault** pockets above the nose bridge; **Maxillary sinus** **cheek vault** and **Ethmoid** **hive drip** share pressure motes — puff **brow haze** / **sniff breeze**."
+      ],
+      [
+        "maxillary",
+        "Maxillary sinus",
+        "Maxillary sinuses are the largest — cave-like spaces in your cheek bones above the upper teeth. Peel the teal **cheek vault** beside the nose; **Sphenoid sinus** **skull cave** sits deeper behind — puff **cheek vault** / **sinus haze**."
+      ],
+      [
+        "sphenoid",
+        "Sphenoid sinus",
+        "Sphenoid sinuses are deep in the skull, near the pituitary — small in kids, roomy in adults. Peel the purple **skull cave** behind the nasal roof; **Pituitary** **head stem** neighbors this air space — puff **skull cave** / **sniff breeze**."
+      ],
+      [
+        "turbinates",
+        "Nasal turbinates",
+        "Curled shelves inside the nose slow airflow so it warms and wets. Open from **Nares** **nostril pair** inward, then peel the green **scroll** ridges — sniff deeper from smell → turbinates → sinuses, one layer per tap."
+      ],
+      [
+        "septum",
+        "Nasal septum",
+        "The septum is the wall dividing left and right nostrils — mostly cartilage and bone. Peel the pale **midline** plate; **Vomer bone** **keel plate** forms the bony floor — puff **mid sniff** / **split breeze** when you breathe one nostril at a time (normal!)"
+      ],
+      [
+        "vomer",
+        "Vomer bone",
+        "The vomer is the thin keel bone that anchors the nasal septum down the midline — it meets the palate roof behind. Peel the ivory **keel plate** under the septum mesh; **Nasal septum** **mid sniff** still splits airflow — puff **keel plate** / **mid sniff**."
+      ],
+      [
+        "airways",
+        "Airways",
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Peel the breeze path, then tap **Bronchioles** **twig breeze** for the thin twigs before **Alveoli** — one click per branch layer. **Larynx** **fold hum** sits above."
+      ],
+      [
+        "bronchioles",
+        "Bronchioles",
+        "Bronchioles are the skinny last airways before alveoli — no cartilage rings, just soft muscle that can widen or squeeze. Peel mint **twig breeze**, then tap **Alveolar ducts** **duct fan** before full **Alveoli** — twigs → ducts → sacs."
+      ],
+      [
+        "alveolarduct",
+        "Alveolar ducts",
+        "Alveolar ducts are short hallways that open into clusters of alveoli — the last air path before gas swap. Peel the soft **duct fan** beads past **Bronchioles** **twig breeze**; **Alveoli** nest opens next — one hallway per click."
+      ],
+      [
+        "larynx",
+        "Larynx",
+        "The larynx holds your vocal cords — they buzz as air rushes through to make speech and singing. Peel the pink **voice ring**, then tap **Vocal folds** **fold hum** for the vibrating ribbons — one click, one layer. **Epiglottis** **lid flip** still guards swallow."
+      ],
+      [
+        "vocalfolds",
+        "Vocal folds",
+        "Vocal folds are twin soft ribbons in the larynx that slap together on air — that buzz is your voice. Peel the coral **fold hum** bands inside the **voice ring**; **Airways** **hum breeze** still blows from below — peel deeper, not more HUD text."
+      ],
+      [
+        "sacs",
+        "Alveoli",
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Peel the sac nest, then tap **Type I cells** **gas wall** for the thin lining that does the swap — or **Surfactant** **soap film** next — ducts → sacs → wall / soap."
+      ],
+      [
+        "type1",
+        "Type I cells",
+        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel **gas wall**, then nest **Blood–air barrier** **thin cross** or **Alveolar macrophages** **dust eaters** — wall → cross / cleaners."
+      ],
+      [
+        "bloodair",
+        "Blood–air barrier",
+        "The blood–air barrier is the ultra-thin cross where alveolar air meets capillary blood — type I cell, basement membrane, and endothelium stacked. Peel **thin cross**, then tap **Capillary endothelium** **vessel skin** for the blood-side sheet — cross → vessel skin, one nest."
+      ],
+      [
+        "endothelium",
+        "Capillary endothelium",
+        "Capillary endothelium is the vessel skin lining pulmonary capillaries — the blood half of the gas swap. Peel **vessel skin**, then tap **Basement membrane** **glue sheet** sandwiched with type I — skin → glue, one nest."
+      ],
+      [
+        "basement",
+        "Basement membrane",
+        "The basement membrane is a shared glue sheet between type I cells and capillary endothelium — the middle of the blood–air sandwich. Peel **glue sheet**, then tap **Pericytes** **cap wrap** cells that hug the vessel — glue → wrap, one nest."
+      ],
+      [
+        "pericyte",
+        "Pericytes",
+        "Pericytes are cap-wrap cells that hug pulmonary capillaries — they stabilize endothelium and help plug leaks. Peel **cap wrap**, then tap **Tight junctions** **seal beads** that zipper endothelial cells shut — wrap → seals, one nest."
+      ],
+      [
+        "tightjunc",
+        "Tight junctions",
+        "Tight junctions are seal beads between capillary endothelial cells — they keep plasma from flooding the air sacs. Peel **seal beads**, then tap **Claudin** **zipper protein** that stitches the seals shut — seals → zipper, one nest."
+      ],
+      [
+        "claudin",
+        "Claudin",
+        "Claudin proteins are the zipper protein of endothelial tight junctions — they interlock neighbors so plasma stays in the vessel. Peel **zipper protein**, then tap **Occludin** **seal partner** that braces the zipper — protein → partner, one nest."
+      ],
+      [
+        "occludin",
+        "Occludin",
+        "Occludin is a seal-partner protein that braces claudin zippers in endothelial tight junctions — it helps keep the seal continuous. Peel **seal partner**, then tap **ZO-1** **scaffold ring** that anchors the zipper to the cell skeleton — partner → scaffold, one nest."
+      ],
+      [
+        "zo1",
+        "ZO-1",
+        "ZO-1 is a scaffold ring under tight-junction proteins — it ties occludin and claudin to the cytoskeleton so seals stay put. Peel **scaffold ring**, then tap **Actin cables** **cell ropes** that ZO-1 grips — ring → ropes, one nest."
+      ],
+      [
+        "actinlink",
+        "Actin cables",
+        "Actin cables are the cell ropes that ZO-1 grips — cytoskeleton filaments anchoring tight-junction seals against stretch. Peel **cell ropes**, then tap **Vinculin** **anchor plaques** that pin actin to the membrane — ropes → plaques, one nest."
+      ],
+      [
+        "vinculin",
+        "Vinculin",
+        "Vinculin forms anchor plaques that pin actin cables to the cell membrane — the sticky feet under tight-junction scaffolds. Peel **anchor plaques**, then tap **Talin** **integrin bridge** that links vinculin toward the basement — plaques → bridge, one nest."
+      ],
+      [
+        "talin",
+        "Talin",
+        "Talin is an integrin bridge protein that couples vinculin/actin to membrane integrins — it transmits stretch into the seal scaffold. Peel **integrin bridge**, then tap **Integrin** **membrane clasp** that grips the basement — bridge → clasp, one nest."
+      ],
+      [
+        "integrin",
+        "Integrin",
+        "Integrins are membrane clasps that hook the cell to basement collagen — talin and vinculin hang the actin ropes from these clasps. Peel **membrane clasp**, then tap **Collagen** **basement mesh** that integrins grip — clasp → mesh, one nest."
+      ],
+      [
+        "collagen",
+        "Collagen",
+        "Basement collagen is the basement mesh of type IV fibers that integrins clasp — the outdoor side of the endothelial glue sheet. Peel **basement mesh**, then tap **Laminin** **adhesive sheet** that coats collagen for integrin grip — mesh → sheet, one nest."
+      ],
+      [
+        "laminin",
+        "Laminin",
+        "Laminin is an adhesive sheet of basement proteins that coats collagen — integrins prefer this sticky face when they clasp the glue layer. Peel **adhesive sheet**, then tap **Nidogen** **crosslink pins** that lace laminin to collagen IV — sheet → pins, one nest."
+      ],
+      [
+        "nidogen",
+        "Nidogen",
+        "Nidogen (entactin) forms crosslink pins that bridge laminin’s sticky sheet to type-IV collagen mesh — the glue that keeps the basement sandwich stacked. Peel **crosslink pins**, then tap **Perlecan** **sugar brush** that coats the basement with heparan sulfate — pins → brush, one nest."
+      ],
+      [
+        "perlecan",
+        "Perlecan",
+        "Perlecan is a sugar-brush proteoglycan in the basement — heparan sulfate chains filter ions and bind growth factors beside nidogen pins. Peel **sugar brush**, then tap **Heparan sulfate** **sugar chains** that stick out from the core protein — brush → chains, one nest."
+      ],
+      [
+        "heparan",
+        "Heparan sulfate",
+        "Heparan sulfate chains are the sugar threads on perlecan — long anionic brushes that sieve ions and park growth factors in the basement. Peel **sugar chains**, then tap **Sulfation** **charge beads** that give the chains their negative punch — chains → beads, one nest."
+      ],
+      [
+        "sulfation",
+        "Sulfation",
+        "Sulfation marks are charge beads on heparan chains — sulfate groups that make the brush anionic so it traps cations and growth factors. Peel **charge beads**, then tap **FGF dock** **growth docks** where FGF sits on sulfated sugar — beads → docks, one nest."
+      ],
+      [
+        "fgfbind",
+        "FGF dock",
+        "FGF docks are growth-factor parking spots on sulfated heparan — fibroblast growth factor hangs here until cells need a repair or growth cue. Peel **growth docks**, then tap **FGFR** **antenna buds** that catch docked FGF on the cell face — docks → antennas, one nest."
+      ],
+      [
+        "fgfr",
+        "FGFR",
+        "FGF receptors are antenna buds on the cell surface — they bind FGF presented on heparan docks and spark repair/growth signals inward. Peel **antenna buds**, then tap **Ras–MAPK** **cascade sparks** that carry the growth cue into the cell — antennas → cascade, one nest."
+      ],
+      [
+        "rasmapk",
+        "Ras–MAPK",
+        "Ras–MAPK is the cascade spark after FGFR fires — a chain of kinases that turns a docked growth factor into gene and repair programs. Peel **cascade sparks**, then tap **ERK** **nuclear run** beads that carry the signal into the nucleus — cascade → nucleus, one nest."
+      ],
+      [
+        "erk",
+        "ERK",
+        "ERK is the nuclear run of the Ras–MAPK cascade — phosphorylated ERK slips into the nucleus and turns on repair/growth gene programs. Peel **nuclear run**, then tap **CREB** **gene switch** pads that unlock repair genes — run → switch, one nest."
+      ],
+      [
+        "creb",
+        "CREB",
+        "CREB is a gene switch flipped by nuclear ERK — it binds DNA and starts repair/growth transcription programs. Peel **gene switch**, then tap **c-Fos** **immediate gene** burst that fires first — switch → burst, one nest."
+      ],
+      [
+        "fos",
+        "c-Fos",
+        "c-Fos is an immediate-early gene burst after CREB opens — a fast transcription flash that marks cells answering growth cues. Peel **immediate gene**, then tap **c-Jun** **partner gene** beads that pair with Fos — burst → partner, one nest."
+      ],
+      [
+        "jun",
+        "c-Jun",
+        "c-Jun is the partner gene that dimers with c-Fos — together they build AP-1 and drive repair transcription. Peel **partner gene**, then tap **AP-1** **transcription dimer** that binds DNA — partner → dimer, one nest."
+      ],
+      [
+        "ap1",
+        "AP-1",
+        "AP-1 is the transcription dimer of Fos+Jun — it sits on DNA and turns FGFR/ERK cues into lasting gene programs. Peel **transcription dimer**, then tap **txn program** **gene ribbon** that lists repair genes — dimer → program, one nest."
+      ],
+      [
+        "txnprog",
+        "Txn program",
+        "Txn program is the gene ribbon AP-1 opens — a set of repair/growth transcripts the cell starts reading. Peel **gene ribbon**, then tap **matrix gene** **collagen cue** that builds basement fibers — program → matrix, one nest."
+      ],
+      [
+        "matrixgene",
+        "Matrix gene",
+        "Matrix gene is the collagen cue inside the txn program — transcripts that rebuild basement fibers after injury cues. Peel **collagen cue**, then tap **collagen synth** **fiber loom** that builds new strands — cue → loom, one nest."
+      ],
+      [
+        "collsyn",
+        "Collagen synth",
+        "Collagen synth is the fiber loom after matrix genes fire — cells spin new collagen for the basement. Peel **fiber loom**, then tap **fiber assemble** **lattice weave** that packs strands into sheets — loom → weave, one nest."
+      ],
+      [
+        "fibassemble",
+        "Fiber assemble",
+        "Fiber assemble is the lattice weave of new collagen — strands crosslink into a load-bearing basement sheet. Peel **lattice weave**, then tap **crosslink** **pin lattice** that locks strands — weave → pins, one nest."
+      ],
+      [
+        "crosslink",
+        "Crosslink",
+        "Crosslink is the pin lattice that locks assembled collagen — covalent pins stiffen the new basement. Peel **pin lattice**, then tap **basement sheet** **sheet weave** that finishes the layer — pins → sheet, one nest."
+      ],
+      [
+        "basesheet",
+        "Basement sheet",
+        "Basement sheet is the finished sheet weave of crosslinked collagen — the load-bearing plane under epithelium. Peel **sheet weave**, then tap **sheet seal** **epi pads** that close the barrier — sheet → seal, one nest."
+      ],
+      [
+        "sheetseal",
+        "Sheet seal",
+        "Sheet seal is the epi pads that close basement sheet to epithelium — a sealed air–blood plane. Peel **epi pads**, then tap **seal clamp** **epi rings** that lock the edge — pads → rings, one nest."
+      ],
+      [
+        "sealclamp",
+        "Seal clamp",
+        "Seal clamp is the epi rings that lock sheet seal to the air–blood edge — a clamped barrier finish. Peel **epi rings**, then tap **edge glue** **glue beads** that cement the rim — rings → glue, one nest."
+      ],
+      [
+        "edgeglue",
+        "Edge glue",
+        "Edge glue is the glue beads that cement seal clamp to the air–blood rim — sticky finish on the barrier. Peel **glue beads**, then tap **rim weld** **weld seam** that fuses the edge — glue → weld, one nest."
+      ],
+      [
+        "rimweld",
+        "Rim weld",
+        "Rim weld is the weld seam after edge glue — a fused barrier rim that stops leaks. Peel **weld seam**, then tap **seam cure** **cure film** that hardens the weld — seam → film, one nest."
+      ],
+      [
+        "seamcure",
+        "Seam cure",
+        "Seam cure is the cure film after rim weld — a hardened finish on the barrier seam. Peel **cure film**, then tap **flex skin** **breath film** that yields with breath — film → flex, one nest."
+      ],
+      [
+        "flexskin",
+        "Flex skin",
+        "Flex skin is the breath film after seam cure — a yielding skin that stretches with each breath without tearing the seam. Peel **breath film**, then tap **gas pass** **gas lane** that opens O₂/CO₂ flow — film → lane, one nest."
+      ],
+      [
+        "gaspass",
+        "Gas pass",
+        "Gas pass is the gas lane after flex skin — a thin lane for O₂/CO₂ across the sealed barrier. Peel **gas lane**, then tap **O₂ lane** **exchange path** that carries oxygen — lane → path, one nest."
+      ],
+      [
+        "o2lane",
+        "O₂ lane",
+        "O₂ lane is the exchange path after gas pass — the dedicated path oxygen takes across the barrier. Peel **exchange path**, then tap **transfer OK** **done bead** that confirms exchange — path → done, one nest."
+      ],
+      [
+        "transferok",
+        "Transfer OK",
+        "Transfer OK is the done bead after O₂ lane — a confirm that gas crossed the sealed barrier. Peel **done bead**, then tap **cross check** **verify spark** that double-checks exchange — done → verify, one nest."
+      ],
+      [
+        "crosscheck",
+        "Cross check",
+        "Cross check is the verify spark after transfer OK — a second look that gas truly crossed. Peel **verify spark**, then tap **barrier OK** **seal pass** that clears the barrier — verify → pass, one nest."
+      ],
+      [
+        "barrierok",
+        "Barrier OK",
+        "Barrier OK is the seal pass after cross check — the barrier cleared for ongoing exchange. Peel **seal pass**, then tap **exchange fix** **steady bead** that holds flow — pass → steady, one nest."
+      ],
+      [
+        "exchangefix",
+        "Exchange fix",
+        "Exchange fix is the steady bead after barrier OK — gas flow held steady across the seal. Peel **steady bead**, then tap **air–blood fix** **barrier seal** that locks the plane — steady → seal, one nest."
+      ],
+      [
+        "airbloodfix",
+        "Air–blood fix",
+        "Air–blood fix is the barrier seal after exchange fix — the air–blood plane locked for life. Peel **barrier seal**, then tap **plane lock** **plane pin** that pins the plane — seal → pin, one nest."
+      ],
+      [
+        "planelock",
+        "Plane lock",
+        "Plane lock is the plane pin after air–blood fix — the air–blood plane pinned shut. Peel **plane pin**, then tap **gas ready** **flow arm** that arms gas flow — pin → arm, one nest."
+      ],
+      [
+        "gasready",
+        "Gas ready",
+        "Gas ready is the flow arm after plane lock — gas flow armed across the pinned plane. Peel **flow arm**, then tap **O₂ ready** **oxygen arm** that arms oxygen — flow → oxygen, one nest."
+      ],
+      [
+        "o2ready",
+        "O₂ ready",
+        "O₂ ready is the oxygen arm after gas ready — oxygen specifically armed for exchange. Peel **oxygen arm**, then tap **breath OK** **cycle clear** that clears the breath — oxygen → clear, one nest."
+      ],
+      [
+        "breathok",
+        "Breath OK",
+        "Breath OK is the cycle clear after O₂ ready — the breath cycle cleared for the next inhale. Peel **cycle clear**, then tap **inhale go** **inhale cue** that cues the inhale — clear → cue, one nest."
+      ],
+      [
+        "inhalego",
+        "Inhale go",
+        "Inhale go is the inhale cue after breath OK — the next inhale cued on a cleared cycle. Peel **inhale cue**, then tap **fill ready** **fill arm** that arms the fill — cue → arm, one nest."
+      ],
+      [
+        "fillready",
+        "Fill ready",
+        "Fill ready is the fill arm after inhale go — lung fill armed for the cued inhale. Peel **fill arm**, then tap **air in** **air inflow** that lets air in — arm → inflow, one nest."
+      ],
+      [
+        "airin",
+        "Air in",
+        "Air in is the air inflow after fill ready — air entering the armed fill. Peel **air inflow**, then tap **cycle arm** **cycle arm** that arms the next cycle — inflow → arm, one nest."
+      ],
+      [
+        "cyclearm",
+        "Cycle arm",
+        "Cycle arm is the cycle arm after air in — the breath cycle armed after inflow. Peel the pale **cycle arm** on **Air in** **air inflow** — mesh nest."
+      ],
+      [
+        "macrophage",
+        "Alveolar macrophages",
+        "Alveolar macrophages are the dust eaters of the sacs — immune cells that swallow particles before they scar the gas wall. Peel the olive **dust eaters** beads on **Type I** **gas wall**; **Type II** still makes soap nearby — mesh nest."
+      ],
+      [
+        "surfactant",
+        "Surfactant",
+        "Surfactant is a soap-like film lining alveoli — it cuts surface tension so tiny sacs stay open between breaths. Peel **soap film**, then tap **Type II cells** **soap makers** that brew it — film → makers, one nest."
+      ],
+      [
+        "type2",
+        "Type II cells",
+        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel **soap makers**, then tap **Lamellar bodies** **soap vaults** that store the film inside — makers → vaults, one nest."
+      ],
+      [
+        "lamellar",
+        "Lamellar bodies",
+        "Lamellar bodies are stacked soap vaults inside type II cells — they package surfactant and spit it onto the sac wall. Peel the amber **soap vaults** beads on **Type II** **soap makers**; **Surfactant** still coats the surface — mesh nest."
+      ],
+      [
+        "diaphragm",
+        "Diaphragm",
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Blood → **Lung loop** pairs **dome sync** zips up the blue leg — puff **dome sync** on pulmonary chip. Heart → **Atria** shares cyan **inhale fill** zips on deep breath — puff **inhale fill** (also on Atria chip). Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
+      ]
+    ]
+  },
+  "eye": {
+    "title": "Eyes",
+    "text": "Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion. With skin peeled, tap the glowing **eye portals** on the face to jump straight to cornea depth; pair with **Brain → Head senses** for the full face team.",
+    "subs": [
+      [
+        "cornea",
+        "Cornea",
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Peel **Limbus** **rim seam** where clear cornea meets white sclera; **Sclera** wraps the rest — **Ciliary body** makes aqueous behind the iris."
+      ],
+      [
+        "limbus",
+        "Corneal limbus",
+        "The limbus is the border ring where clear cornea meets sclera — stem cells live here to heal surface scrapes. Peel the pale **rim seam** girdle; **Schlemm canal** **drain ring** sits nearby — puff **rim seam** / **drain ring**."
+      ],
+      [
+        "conjunctiva",
+        "Conjunctiva",
+        "The conjunctiva is a thin clear membrane lining the inside of lids and covering the sclera — it makes mucus that helps tears glide. Peel the glassy **clear veil** over the white; **Tear film** **blink wash** still sweeps the cornea — puff **clear veil** / **blink wash**."
+      ],
+      [
+        "sclera",
+        "Sclera",
+        "The sclera is the tough white outer coat of the eye — muscle tendons clip here to swivel the globe. Peel the matte **white ring** around the iris when skin is off; **Conjunctiva** **clear veil** wraps the surface — puff **white guard** / **nerve cable** at the **Optic disc**."
+      ],
+      [
+        "ciliary",
+        "Ciliary body",
+        "The ciliary body makes aqueous humor (clear fluid) and squeezes the lens for focus. Peel the teal **focus crown** behind the iris; **Aqueous humor** **chamber drip** fills the front chamber — puff **aqueous drip** / **focus fovea** with Flashlight."
+      ],
+      [
+        "aqueous",
+        "Aqueous humor",
+        "Aqueous humor is clear fluid between cornea and lens — it nourishes the cornea and keeps eye pressure steady. Peel the light **chamber drip**; **Schlemm canal** **drain ring** carries fluid out — puff **chamber drip** / **drain ring**."
+      ],
+      [
+        "schlemm",
+        "Schlemm's canal",
+        "Schlemm’s canal is a circular drain around the cornea — aqueous humor exits here to control eye pressure. Peel the teal **drain ring** at the limbus; **Aqueous humor** **chamber drip** feeds in from ciliary body — puff **drain ring** / **aqueous drip**."
+      ],
+      [
+        "pupil",
+        "Pupil & iris",
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Open **Iris ring** for the colored muscle donut peel — puff **iris flare** with Flashlight. Hormones → **Stress** **arc blink** on Jump!."
+      ],
+      [
+        "iris",
+        "Iris ring",
+        "The iris is pigmented muscle that controls pupil size — blue, brown, green is melanin amount, not magic. Peel the color **donut** around the pupil; **Oculomotor** **orbit steer** still aims the globe — puff **iris flare** / **arc blink** on bright Flashlight."
+      ],
+      [
+        "lens",
+        "Lens",
+        "The flexible lens changes shape for near vs far focus. Peel the lens nest, then tap **Lens capsule** **clear bag** for the thin wrap — lens → capsule → zonules, one click each."
+      ],
+      [
+        "lenscapsule",
+        "Lens capsule",
+        "The lens capsule is a clear elastic bag around the lens — zonules clip onto its rim to tug focus. Peel the glassy **clear bag** shell; **Zonule fibers** **suspender web** still pull the edge — mesh nest, not a text dump."
+      ],
+      [
+        "zonules",
+        "Zonule fibers",
+        "Zonules are tiny ligaments from the ciliary body to the **Lens capsule** rim — they pull the lens fatter or flatter. Peel the silver **suspender web**; **Ciliary body** **focus crown** still pumps aqueous."
+      ],
+      [
+        "fovea",
+        "Fovea",
+        "The fovea is a tiny pit of packed cones — your sharpest color vision lives here. Peel the gold **pin** on the retina nest (or open **Lens**) — puff **fovea pin** / **focus fovea** when Flashlight bends rays to a point. **Optic chiasm** **chiasm trace** toward cortex."
+      ],
+      [
+        "macula",
+        "Macula",
+        "The macula is the retina’s central patch holding the fovea — your reading and face-recognition HQ. Peel the yellow **macula disc** inside the globe; **Fovea** **fovea pin** sits at its center — puff **macula disc** / **focus fovea**."
+      ],
+      [
+        "retina",
+        "Retina",
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **RPE** **pigment shield** nourishes photoreceptors beneath — puff **nerve cable** / **chiasm trace**."
+      ],
+      [
+        "rpe",
+        "Retinal pigment epithelium",
+        "The RPE is a dark cell layer behind the retina — it recycles worn photoreceptor bits and blocks stray light. Peel the charcoal **pigment shield** lining the globe; **Macula** **macula disc** sits just forward — puff **pigment shield** / **macula disc**."
+      ],
+      [
+        "choroid",
+        "Choroid layer",
+        "The choroid is the blood-rich middle coat behind the retina — it feeds oxygen to photoreceptors. Peel the burgundy **vein coat** inside the sclera; **Retina** **fovea pin** sits just inside — puff **vein coat** / **nerve cable**."
+      ],
+      [
+        "opticdisc",
+        "Optic disc",
+        "The optic disc is where ganglion axons leave the retina — there are no photoreceptors here, so you get a natural blind spot your brain fills in. Peel the charcoal **blind dot** on the retina hub; **Optic nerve** **nerve cable** continues backward — puff **blind dot** / **chiasm trace**."
+      ],
+      [
+        "opticnerve",
+        "Optic nerve",
+        "Cranial nerve II bundles ganglion cell axons from the retina — not a brain tract, but a cable out the back of each eye. Peel the gold **nerve cable** behind the globe; **Optic disc** **blind dot** is the exit hole — puff **nerve cable** toward **Thalamus** **relay flash**."
+      ],
+      [
+        "chiasm",
+        "Optic chiasm",
+        "Both optic nerves meet at the chiasm; nasal-side fibers cross to the opposite hemisphere so the left visual field maps to right cortex (and vice versa). Open from peeled **Head senses** or tap the ✖️ bead mid-face — puff **L/R split** with **Two halves**; **chiasm trace** from **Retina**."
+      ],
+      [
+        "tears",
+        "Tear film",
+        "Lacrimal glands drip a slick film that washes dust, fights germs, and keeps the cornea from drying. Peel cyan beads at the inner corners; **Caruncle** **tear bead** is the pink nook beside the nose — puff **blink wash** / **duct sip**."
+      ],
+      [
+        "caruncle",
+        "Lacrimal caruncle",
+        "The caruncle is the small pink bead at the inner eye corner — it makes oily mucus and helps tears sheet across the eye. Peel the rose **tear bead** by the nose bridge; **Nasolacrimal duct** **duct sip** drains below — puff **tear bead** / **blink wash**."
+      ],
+      [
+        "lacrimal",
+        "Lacrimal gland",
+        "The lacrimal gland sits in the upper outer orbit and makes the watery layer of tears. Peel the teal **island** above the cheekbone — ducts drain toward the inner corner (see **Tear film** beads). **Nasolacrimal duct** **duct sip** carries tears into the nose — puff **duct drip** / **blink wash** when lids sweep. **Meibomian glands** **oil slick** in the lash line keeps evaporation down."
+      ],
+      [
+        "nasolacrimal",
+        "Nasolacrimal duct",
+        "Tears drain through tiny canals at the inner eye corner into the nose — that is partly why crying makes your nose run. Peel the cyan **duct sip** at the tear bead corner; **Lacrimal gland** **duct drip** fills upstream — puff **duct sip** / **sniff trail** when you cry."
+      ],
+      [
+        "meibomian",
+        "Meibomian glands",
+        "Tiny oil glands line the eyelid margins and squirt lipid into the tear film — the top layer that slows drying. Peel the amber **lash beads** along the lid rim; **Lacrimal gland** **duct drip** still washes underneath — puff **oil slick** / **blink wash** when lids close."
+      ],
+      [
+        "vitreous",
+        "Vitreous gel",
+        "The vitreous is clear jelly filling the eyeball behind the lens — it keeps the retina pressed flat. Peel the faint **gel globe** inside the white sclera; **Lens** **focus fovea** rays pass through — puff **gel float** (cartoon “floaters”) / **focus fovea**."
+      ]
+    ]
+  },
+  "ears": {
+    "title": "Ears",
+    "text": "Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning. Peeled view: tap the **ear portals** on the cheeks to open outer-ear depth without leaving the head.",
+    "subs": [
+      [
+        "outer",
+        "Outer ear",
+        "The pinna collects sound and helps your brain tell left from right. Peel **Pinna** folds on the auricle — **Ear canal** **canal boost** funnels waves inward. Brain → **Head senses** links **eye-ear map** when you tour face features together."
+      ],
+      [
+        "pinna",
+        "Pinna (auricle)",
+        "The pinna is the visible part of the outer ear — its curves help you tell if sound came from the left or right. Peel the pink **auricle curl** on the cheek portal; **Tragus** **flap hinge** guards the canal entrance — puff **auricle curl** / **canal boost**."
+      ],
+      [
+        "tragus",
+        "Tragus",
+        "The tragus is the small flap in front of the ear canal — it partly shields the opening and helps with front-back sound cues. Peel the tiny **flap hinge** by the canal lip; **Cerumen** **wax guard** beads sit just inside — puff **flap hinge** / **wax guard**."
+      ],
+      [
+        "canal",
+        "Ear canal",
+        "The auditory tube funnels sound from the pinna to the drum; cerumen (earwax) traps junk before it reaches the middle ear. Peel shows cyan **canal wave** tubes — **Cerumen** **wax guard** amber beads line the tube. **Outer ear** **canal boost** when Sounds ripple. **Eardrum** **wave drum** next."
+      ],
+      [
+        "cerumen",
+        "Cerumen (earwax)",
+        "Cerumen is sticky earwax made in the canal — it traps dust and bugs before they hit the drum. Peel amber **wax guard** beads inside the **Ear canal** tube; **Eardrum** still vibrates beyond — puff **wax guard** / **canal boost**."
+      ],
+      [
+        "drum",
+        "Eardrum",
+        "The tympanic membrane vibrates with the sound wave. Peel the pearl **membrane shimmer** at the canal end — **Ear canal** **wave drum** zips and **Malleus** **hammer amp** follow. Puff **wave drum** / **membrane shimmer** on Sounds."
+      ],
+      [
+        "tympanic",
+        "Tympanic membrane",
+        "Same drum, new peel angle — the tympanic membrane is the sound door between canal air and middle-ear bones. Tap the **membrane shimmer** disc; **Stapedius** **snap clamp** protects on loud snaps — puff **membrane shimmer** / **bone amp**."
+      ],
+      [
+        "ossicles",
+        "Middle ear bones",
+        "The malleus, incus, and stapes (hammer, anvil, stirrup) are the smallest bones in your body. They lever drum vibrations into the oval window with a pressure gain — like a bicycle pedal amplifying your foot. Peel **Malleus** **hammer amp** and **Stapes** **stirrup tap** on the chain; **Round window** vents cochlear fluid — puff **oval tap** / **round vent**."
+      ],
+      [
+        "malleus",
+        "Malleus (hammer)",
+        "The malleus is the hammer ossicle — it grips the eardrum and passes vibration to the anvil (incus). Peel the peach **hammer bead** nearest the drum; **Tensor tympani** **drum tug** stiffens this link when you chew — puff **hammer amp** / **wave drum**."
+      ],
+      [
+        "incus",
+        "Incus (anvil)",
+        "The incus is the middle anvil ossicle — it bridges hammer to stirrup in the middle-ear chain. Peel the copper **anvil link** between hammer and stirrup; **Malleus** **hammer amp** and **Stapes** **stirrup tap** still wiggle — puff **anvil link** / **bone amp**."
+      ],
+      [
+        "stapes",
+        "Stapes (stirrup)",
+        "The stapes is the stirrup — the smallest bone, pressing the oval window to move cochlear fluid. Peel the gold **stirrup tap** at the cochlea inlet; **Stapedius** **snap clamp** yanks it on loud sounds — puff **stirrup tap** / **oval tap**."
+      ],
+      [
+        "roundwindow",
+        "Round window",
+        "The round window is a flexible membrane on the cochlea’s wall — fluid pushed in at the oval window bulges out here, like a trampoline vent. Peel the mint **ear vent** beside the stirrup; **Oval window** **stapes tap** feeds in pressure — puff **round vent** / **oval tap**."
+      ],
+      [
+        "ovalwindow",
+        "Oval window",
+        "The oval window is where the stirrup (stapes) footplate pushes into cochlear fluid — the inlet that starts the wave after **Eardrum** vibration. Peel the amber **stapes tap** beside middle-ear bones; **Stapedius** tiny muscle dampens loud sounds — puff **oval tap** / **bone amp**."
+      ],
+      [
+        "stapedius",
+        "Stapedius muscle",
+        "The stapedius is the tiniest skeletal muscle in the body — it yanks the stirrup to protect the inner ear from loud snaps. Peel the red **snap clamp** beside the ossicles; **Tensor tympani** **drum tug** dampens the malleus — puff **snap clamp** / **bone amp**."
+      ],
+      [
+        "tensortympani",
+        "Tensor tympani",
+        "The tensor tympani pulls the hammer (malleus) to stiffen the eardrum when you chew or hear loud clicks. Peel the orange **drum tug** beside the ossicle chain; **Stapedius** **snap clamp** pairs on Sounds — puff **drum tug** / **wave drum**."
+      ],
+      [
+        "mastoid",
+        "Mastoid air cells",
+        "Behind the ear, mastoid bone is honeycombed with air pockets that drain toward the middle ear. Peel pale **honeycomb** bumps on the skull bank; **Eustachian tube** **ear pop** still vents pressure — puff **honey vent** / **ear pop**."
+      ],
+      [
+        "cochlea",
+        "Cochlea",
+        "The cochlea is a spiral filled with fluid. Peel the pink **spiral nest**, then tap **Basilar membrane** **wave floor** for the pitch carpet under **Organ of Corti** — spiral → floor → piano → gel roof."
+      ],
+      [
+        "basilar",
+        "Basilar membrane",
+        "The basilar membrane is the spiral’s vibrating floor — stiff near the base for highs, floppy at the tip for lows. Peel the aqua **wave floor**, then tap **Helicotrema** **tip vent** at the spiral tip — floor → tip vent, one nest."
+      ],
+      [
+        "helicotrema",
+        "Helicotrema",
+        "The helicotrema is the tiny tip opening where scala vestibuli meets scala tympani — perilymph turns the corner at the spiral’s end. Peel the mint **tip vent** bead at the cochlea apex; **Basilar** **wave floor** still carries the pitch map below."
+      ],
+      [
+        "haircells",
+        "Cochlear hair cells",
+        "Hair cells are the cochlea’s microphone bristles — bending them opens ion channels and fires auditory nerve spikes. Peel **hair comb**, then tap **Inner hair cells** **signal row** for the main hearing sensors — comb → signal row, one nest."
+      ],
+      [
+        "innerhc",
+        "Inner hair cells",
+        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel **signal row**, then nest **Outer hair cells** **amp row** or **Stereocilia** **tip hairs** — signal → amp / tips."
+      ],
+      [
+        "outerhc",
+        "Outer hair cells",
+        "Outer hair cells are the amp row — they dance to quiet sounds and sharpen pitch before the signal row fires. Peel the coral **amp row** beside **Inner hair cells** **signal row**; **Stereocilia** **tip hairs** still shear under **Tectorial** — mesh nest."
+      ],
+      [
+        "stereocilia",
+        "Stereocilia",
+        "Stereocilia are the tip hairs on hair cells — graded bristles that open ion gates when the tectorial gel shears them. Peel **tip hairs**, then tap **Tip links** **zipper links** that stitch tall to short hairs — tips → zippers, one nest."
+      ],
+      [
+        "tiplinks",
+        "Tip links",
+        "Tip links are molecular zipper links between stereocilia — pull opens the ion channel that starts the hearing zap. Peel **zipper links**, then tap **MET channel** **gate pore** at the tip — zipper → gate, one nest."
+      ],
+      [
+        "metchannel",
+        "MET channel",
+        "The MET (mechano-electrical transduction) channel is the gate pore at stereocilia tips — tip-link tug opens it so potassium floods in and the hair cell fires. Peel **gate pore**, then tap **K⁺ entry** **ion rush** for the potassium flood that starts the zap — gate → rush, one nest."
+      ],
+      [
+        "kentry",
+        "K⁺ entry",
+        "K⁺ entry is the ion rush through open MET channels — endolymph potassium pours in and depolarizes the hair cell toward a nerve spike. Peel **ion rush**, then tap **Hair-cell depol.** **voltage rise** as the cell tips toward firing — rush → rise, one nest."
+      ],
+      [
+        "hcdepol",
+        "Hair-cell depol.",
+        "Hair-cell depolarization is the voltage rise after K⁺ floods in — the membrane tips toward threshold so synapses can spark the auditory nerve. Peel **voltage rise**, then tap **Ribbon synapse** **ribbon dock** that releases glutamate to the nerve — rise → dock, one nest."
+      ],
+      [
+        "ribbonsyn",
+        "Ribbon synapse",
+        "The ribbon synapse is a specialized dock under hair cells — a dense ribbon holds glutamate vesicles for fast, graded sound coding. Peel **ribbon dock**, then tap **Glutamate vesicles** **vesicle cloud** queued on the ribbon — dock → cloud, one nest."
+      ],
+      [
+        "glutves",
+        "Glutamate vesicles",
+        "Glutamate vesicles are the vesicle cloud tethered to the hair-cell ribbon — each packet dumps glutamate onto the auditory nerve ending. Peel **vesicle cloud**, then tap **AMPA receptors** **catch pads** that catch the glutamate — cloud → pads, one nest."
+      ],
+      [
+        "amparec",
+        "AMPA receptors",
+        "AMPA receptors are catch pads on the auditory nerve ending — glutamate locks on and opens fast ion gates toward a spike. Peel **catch pads**, then tap **NMDA receptors** **slow pads** that add a longer glutamate gate — pads → slow pads, one nest."
+      ],
+      [
+        "nmdarec",
+        "NMDA receptors",
+        "NMDA receptors are slow pads beside AMPA — they open later and longer, shaping how the auditory nerve integrates glutamate. Peel **slow pads**, then tap **Ca²⁺ current** **calcium rush** that NMDA lets into the nerve ending — pads → rush, one nest."
+      ],
+      [
+        "cacurrent",
+        "Ca²⁺ current",
+        "Ca²⁺ current is the calcium rush through open NMDA channels — it boosts and shapes the auditory-nerve spike after glutamate lands. Peel **calcium rush**, then tap **Auditory nerve spike** **spike arc** that carries the sound code central — rush → spike, one nest."
+      ],
+      [
+        "anspike",
+        "Auditory nerve spike",
+        "The auditory nerve spike is the spike arc that leaves the synapse — a timed action potential racing toward spiral ganglion and brainstem maps. Peel **spike arc**, then tap **Cochlear nucleus** **relay nest** where the first brainstem stop sorts spikes — arc → relay, one nest."
+      ],
+      [
+        "cochnuc",
+        "Cochlear nucleus",
+        "The cochlear nucleus is the first brainstem relay nest for auditory-nerve spikes — bushy and stellate cells start the maps that feed the olive complex. Peel **relay nest**, then tap **Bushy cells** **timing pods** that lock spike timing for the olive — nest → pods, one nest."
+      ],
+      [
+        "bushycell",
+        "Bushy cells",
+        "Bushy cells are timing pods in the cochlear nucleus — round soma with a bushy dendrite that preserves auditory-nerve spike timing for the SOC. Peel **timing pods**, then tap **Endbulb of Held** **giant cup** that cups the soma for one-to-one timing — pods → cup, one nest."
+      ],
+      [
+        "endbulb",
+        "Endbulb of Held",
+        "The endbulb of Held is a giant cup synapse onto bushy cells — one auditory-nerve fiber wraps the soma so spike timing stays razor-sharp. Peel **giant cup**, then tap **Active zones** **release pads** where vesicles dock for timed glutamate — cup → pads, one nest."
+      ],
+      [
+        "activezone",
+        "Active zones",
+        "Active zones are release pads inside the endbulb — dense spots where synaptic vesicles dock and fire glutamate onto the bushy soma in microsecond windows. Peel **release pads**, then tap **SNARE** **fusion twists** that zipper vesicles open — pads → twists, one nest."
+      ],
+      [
+        "snare",
+        "SNARE",
+        "SNARE proteins are fusion twists at active zones — v- and t-SNAREs zipper so vesicles dump glutamate onto the bushy cell in a flash. Peel **fusion twists**, then tap **Synaptotagmin** **Ca sensor** that times the zipper to calcium — twists → sensor, one nest."
+      ],
+      [
+        "syt",
+        "Synaptotagmin",
+        "Synaptotagmin is the Ca sensor on vesicles — it feels calcium and triggers SNARE fusion so glutamate dumps only when a spike arrives. Peel **Ca sensor**, then tap **Complexin** **clamp band** that holds SNAREs ready until Ca hits — sensor → clamp, one nest."
+      ],
+      [
+        "complexin",
+        "Complexin",
+        "Complexin is a clamp band on primed SNAREs — it keeps vesicles ready but sealed until synaptotagmin feels calcium and pops the lock. Peel **clamp band**, then tap **Munc18** **prime chaperone** that stages SNAREs before the clamp — clamp → chaperone, one nest."
+      ],
+      [
+        "munc18",
+        "Munc18",
+        "Munc18 is a prime chaperone for SNARE assembly — it opens syntaxin so vesicles can dock and complexin can clamp them ready. Peel **prime chaperone**, then tap **Munc13** **priming finger** that opens the fusion site — chaperone → finger, one nest."
+      ],
+      [
+        "munc13",
+        "Munc13",
+        "Munc13 is the priming finger at active zones — it helps SNAREs open and vesicles sit fusion-ready after Munc18 chaperones syntaxin. Peel **priming finger**, then tap **SNAP-25** **SNARE helix** that zippers the fusion bundle — finger → helix, one nest."
+      ],
+      [
+        "snap25",
+        "SNAP-25",
+        "SNAP-25 is a SNARE helix on the plasma membrane — with syntaxin and synaptobrevin it zippers vesicles shut onto the active zone. Peel **SNARE helix**, then tap **VAMP** **vesicle helix** that completes the zipper from the vesicle side — helix → VAMP, one nest."
+      ],
+      [
+        "vamp",
+        "VAMP",
+        "VAMP (synaptobrevin) is the vesicle helix that zippers with SNAP-25 and syntaxin to pull membranes together. Peel **vesicle helix**, then tap **fusion pore** **pore ring** that opens when the zipper finishes — VAMP → pore, one nest."
+      ],
+      [
+        "fport",
+        "Fusion pore",
+        "The fusion pore is the pore ring that opens when SNARE zippers finish — a brief tunnel for glutamate to leave the vesicle. Peel **pore ring**, then tap **Glu efflux** **efflux spray** that shoots transmitter into the cleft — pore → efflux, one nest."
+      ],
+      [
+        "glutout",
+        "Glu efflux",
+        "Glu efflux is the glutamate spray through an open fusion pore — transmitter crosses into the cleft to hit AMPA/NMDA. Peel **efflux spray**, then tap **spillover** **cleft mist** that drifts beyond the cleft — efflux → spill, one nest."
+      ],
+      [
+        "spill",
+        "Spillover",
+        "Spillover is cleft mist of escaped glutamate — some transmitter drifts to extrasynaptic receptors and shapes timing. Peel **cleft mist**, then tap **extrasynaptic** **catch pads** outside the cleft — mist → pads, one nest."
+      ],
+      [
+        "extrasyn",
+        "Extrasynaptic",
+        "Extrasynaptic catch pads sit outside the cleft — they taste spillover glutamate and slow-tune the synapse. Peel **catch pads**, then tap **extra NMDA** **slow pads** that linger after spill — pads → NMDA, one nest."
+      ],
+      [
+        "nmdaextra",
+        "Extra NMDA",
+        "Extra NMDA are slow pads beyond the cleft — spillover-gated NMDA that stretch the glutamate echo. Peel **slow pads**, then tap **extra Ca²⁺** **spark mist** that enters through those pads — NMDA → Ca, one nest."
+      ],
+      [
+        "caextra",
+        "Extra Ca²⁺",
+        "Extra Ca²⁺ is spark mist through extrasynaptic NMDA — a slow calcium nudge that retunes the synapse. Peel **spark mist**, then tap **plastic tune** **gain knob** that sets how loud the echo stays — Ca → tune, one nest."
+      ],
+      [
+        "plastictune",
+        "Plastic tune",
+        "Plastic tune is the gain knob set by extrasynaptic Ca²⁺ — it adjusts how strongly later spikes land. Peel **gain knob**, then tap **gain set** **dial bead** that locks the new level — knob → dial, one nest."
+      ],
+      [
+        "gainset",
+        "Gain set",
+        "Gain set is the dial bead after plastic tune — a settled gain for later endbulb spikes. Peel **dial bead**, then tap **endbulb gain** **gain meter** that shows the live level — dial → meter, one nest."
+      ],
+      [
+        "endgain",
+        "Endbulb gain",
+        "Endbulb gain is the gain meter at the calyx — how loud each spike looks after plastic tuning. Peel **gain meter**, then tap **spike amp** **amp bars** that scale spike height — meter → amp, one nest."
+      ],
+      [
+        "spikeamp",
+        "Spike amp",
+        "Spike amp is the amp bars after endbulb gain — the height of each timed spike sent upstream. Peel **amp bars**, then tap **bushy drive** **drive sparks** that push bushy cells — amp → drive, one nest."
+      ],
+      [
+        "bushydrive",
+        "Bushy drive",
+        "Bushy drive is the drive sparks after spike amp — the push that fires bushy-cell timing. Peel **drive sparks**, then tap **timing push** **push pulse** that sharpens the beat — drive → push, one nest."
+      ],
+      [
+        "timingpush",
+        "Timing push",
+        "Timing push is the push pulse after bushy drive — a sharpened beat that locks coincidence timing. Peel **push pulse**, then tap **coincide lock** **lock gate** that seals the beat — push → gate, one nest."
+      ],
+      [
+        "coincidelock",
+        "Coincide lock",
+        "Coincide lock is the lock gate after timing push — a sealed coincidence window for bushy timing. Peel **lock gate**, then tap **beat snap** **snap click** that clicks the beat shut — gate → click, one nest."
+      ],
+      [
+        "beatsnap",
+        "Beat snap",
+        "Beat snap is the snap click after coincide lock — the click that seals a timing window. Peel **snap click**, then tap **zero lat** **null beads** that kill leftover delay — click → null, one nest."
+      ],
+      [
+        "zerolat",
+        "Zero lat",
+        "Zero lat is the null beads after beat snap — leftover delay wiped so coincidence stays sharp. Peel **null beads**, then tap **phase fit** **align beads** that square the phase — null → align, one nest."
+      ],
+      [
+        "phasefit",
+        "Phase fit",
+        "Phase fit is the align beads after zero lat — phase squared so coincidence lands on the nose. Peel **align beads**, then tap **sync pad** **beat pad** that holds the sync — align → pad, one nest."
+      ],
+      [
+        "syncpad",
+        "Sync pad",
+        "Sync pad is the beat pad after phase fit — a pad that holds coincidence in sync. Peel **beat pad**, then tap **lat lock** **timing seal** that freezes latency — pad → seal, one nest."
+      ],
+      [
+        "latlock",
+        "Lat lock",
+        "Lat lock is the timing seal after sync pad — latency frozen so coincidence stays locked. Peel **timing seal**, then tap **hold lat** **latency clamp** that keeps freeze — seal → clamp, one nest."
+      ],
+      [
+        "holdlat",
+        "Hold lat",
+        "Hold lat is the latency clamp after lat lock — freeze held so timing cannot thaw. Peel **latency clamp**, then tap **beat safe** **timing guard** that guards the beat — clamp → guard, one nest."
+      ],
+      [
+        "beatsafe",
+        "Beat safe",
+        "Beat safe is the timing guard after hold lat — a guard that keeps the frozen beat from slipping. Peel **timing guard**, then tap **timing OK** **beat clear** that clears the window — guard → clear, one nest."
+      ],
+      [
+        "timingok",
+        "Timing OK",
+        "Timing OK is the beat clear after beat safe — the window cleared for the next coincidence. Peel **beat clear**, then tap **coinc OK** **window pass** that passes the window — clear → pass, one nest."
+      ],
+      [
+        "coincok",
+        "Coinc OK",
+        "Coinc OK is the window pass after timing OK — coincidence cleared to fire. Peel **window pass**, then tap **fire go** **spike launch** that launches the spike — pass → launch, one nest."
+      ],
+      [
+        "firego",
+        "Fire go",
+        "Fire go is the spike launch after coinc OK — the spike cleared to leave the calyx. Peel **spike launch**, then tap **burst OK** **spike clear** that clears the burst — launch → clear, one nest."
+      ],
+      [
+        "burstok",
+        "Burst OK",
+        "Burst OK is the spike clear after fire go — the burst cleared for the next spike. Peel **spike clear**, then tap **spike OK** **nerve ready** that readies the nerve — clear → ready, one nest."
+      ],
+      [
+        "spikeok",
+        "Spike OK",
+        "Spike OK is the nerve ready after burst OK — the auditory nerve ready for the next spike. Peel **nerve ready**, then tap **nerve OK** **axon clear** that clears the axon — ready → clear, one nest."
+      ],
+      [
+        "nerveok",
+        "Nerve OK",
+        "Nerve OK is the axon clear after spike OK — the axon cleared for the next spike train. Peel **axon clear**, then tap **train go** **spike train** that launches the train — clear → train, one nest."
+      ],
+      [
+        "traingo",
+        "Train go",
+        "Train go is the spike train after nerve OK — spikes queued down the cleared axon. Peel **spike train**, then tap **axon run** **train run** that runs the train — train → run, one nest."
+      ],
+      [
+        "axonrun",
+        "Axon run",
+        "Axon run is the train run after train go — the spike train running along the axon. Peel **train run**, then tap **hear ready** **hear arm** that arms hearing — run → arm, one nest."
+      ],
+      [
+        "hearready",
+        "Hear ready",
+        "Hear ready is the hear arm after axon run — hearing armed from the running train. Peel **hear arm**, then tap **hear OK** **hear clear** that clears hearing — arm → clear, one nest."
+      ],
+      [
+        "hearok",
+        "Hear OK",
+        "Hear OK is the hear clear after hear ready — hearing cleared for the next train. Peel the bright **hear clear** on **Hear ready** **hear arm** — mesh nest."
+      ],
+      [
+        "organofcorti",
+        "Organ of Corti",
+        "The organ of Corti rides the **Basilar** **wave floor** — outer and inner hair cells laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Spiral ganglion** **nerve hub** for the cell bodies that ship sound zaps — or **Tectorial** **gel roof** over the tips."
+      ],
+      [
+        "spiralganglion",
+        "Spiral ganglion",
+        "The spiral ganglion is the coiled nerve hub inside the cochlea’s bony core — cell bodies that carry hair-cell zaps toward the brain. Peel **nerve hub**, then tap **Modiolus** **bony core** that houses the hub — hub → core, one nest."
+      ],
+      [
+        "modiolus",
+        "Modiolus",
+        "The modiolus is the porous bony core of the cochlea — the spiral ganglion sits in its canals like wires in a screw. Peel the ivory **bony core** under **Spiral ganglion** **nerve hub**; the spiral wraps around it — mesh nest."
+      ],
+      [
+        "tectorial",
+        "Tectorial membrane",
+        "The tectorial membrane is a soft gel roof that shears across hair-cell tips when the **Basilar** **wave floor** rocks — that shear is how sound becomes a nerve zap. Peel the pale **gel roof** over **Organ of Corti**."
+      ],
+      [
+        "stria",
+        "Stria vascularis",
+        "The stria vascularis is a blood-rich strip in the cochlear wall — it pumps ions to keep endolymph charged so hair cells can fire. Peel the crimson **ion rail** along the spiral; **Endolymph** **spiral bath** depends on this feed — puff **ion rail** / **hair comb**."
+      ],
+      [
+        "endolymph",
+        "Endolymph",
+        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells. Peel violet **spiral bath**, then tap **Scala media** **duct ribbon** for the cochlear duct that holds this bath — bath → ribbon, one nest."
+      ],
+      [
+        "scalamedia",
+        "Scala media",
+        "Scala media (cochlear duct) is the middle fluid ribbon that carries endolymph and the organ of Corti. Peel **duct ribbon**, then tap **Reissner’s membrane** **roof skin** that seals it from upper perilymph — ribbon → roof skin."
+      ],
+      [
+        "reissner",
+        "Reissner's membrane",
+        "Reissner’s membrane is the thin roof skin that separates scala media endolymph from scala vestibuli perilymph. Peel the pale **roof skin** over the **duct ribbon**; **Basilar** still floors the ribbon below — one click per seal."
+      ],
+      [
+        "perilymph",
+        "Perilymph",
+        "Perilymph is the fluid between bony cochlea and the membrane ducts — it cushions the spiral like water in a hose. Peel the aqua **bony bath** around the cochlea; **Scala media** **duct ribbon** is the endolymph channel inside — puff **bony bath** / **round vent**."
+      ],
+      [
+        "tympaniccavity",
+        "Tympanic cavity",
+        "The tympanic cavity is the air-filled middle-ear room housing the ossicles — it must stay vented through the Eustachian tube. Peel the faint **air box** behind the drum; **Eustachian tube** **ear pop** equalizes pressure — puff **air box** / **ear pop**."
+      ],
+      [
+        "vestibule",
+        "Vestibule",
+        "The utricle and saccule pouches sense gravity and straight-line acceleration — “which way is up?” Peel **Utricle** **tilt pouch** and **Otoliths** **crystal grit** on the gold beads; **Semicircular loops** **loop swirl** sense spin — puff **vest sway** / **stem sway**."
+      ],
+      [
+        "utricle",
+        "Utricle",
+        "The utricle is a vestibule pouch that senses head tilt and linear acceleration — otolith crystals slide on its hair cells. Peel the gold **tilt pouch** near the canals; **Saccule** **lift pouch** senses vertical shoves — puff **tilt pouch** / **vest sway**."
+      ],
+      [
+        "saccule",
+        "Saccule",
+        "The saccule senses vertical motion — elevators, jumps, and head nods. Peel the amber **lift pouch** tucked by the utricle; **Otoliths** **crystal grit** slide on its hairs — puff **lift pouch** / **stem sway** with **Brain → Balance**."
+      ],
+      [
+        "otoliths",
+        "Otolith organs",
+        "Otoliths are tiny calcium crystals riding on hair cells in the utricle and saccule — gravity tugs them so your brain knows tilt and linear shove. Peel the glitter **crystal grit** on the vestibule beads; **Semicircular loops** **loop swirl** handle spin separately — puff **crystal grit** / **tilt pouch**."
+      ],
+      [
+        "balance",
+        "Semicircular canals",
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open **Semicircular loops** for the purple **loop swirl** peel mesh; **Vestibule** **crystal grit** still senses tilt — puff **vest sway**; **Cochlea** **hair comb**."
+      ],
+      [
+        "canalloops",
+        "Semicircular loops",
+        "Each semicircular canal is a partial circle filled with fluid — head rotation pushes the fluid and bends the cupula hair tuft at the base. Peel the violet **loop swirl** arcs beside the cochlea; **Cupula** **flag tuft** is the hair sail each loop bends — puff **loop swirl** / **canal coach**."
+      ],
+      [
+        "ampulla",
+        "Canal ampulla",
+        "Each semicircular canal swells into an ampulla at the base — the bulge where hair cells sense fluid push. Peel the lavender **swell bulb**, then tap **Crista** **crest comb** for the hair ridge under **Cupula** — ampulla → crest → flag, one nest each."
+      ],
+      [
+        "crista",
+        "Crista ampullaris",
+        "The crista is the ridge of hair cells inside each ampulla — the real sensors under the cupula jelly. Peel the violet **crest comb** on the **swell bulb**; **Cupula** **flag tuft** caps the hairs — mesh nest, not a text flood."
+      ],
+      [
+        "cupula",
+        "Cupula",
+        "The cupula is a jelly cap over the **Crista** **crest comb** — spinning sloshes endolymph and bends that hair ridge like a windsock. Peel the pink **flag tuft**; **Semicircular loops** still arc above."
+      ],
+      [
+        "brain",
+        "Vestibulocochlear nerve",
+        "Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot. HeadDepth **stem hub** (peel) jumps here; **live map** when **Sounds** on. **Vestibule** **stem sway** zips."
+      ],
+      [
+        "eustachian",
+        "Eustachian tube",
+        "A narrow tube vents the middle ear to the throat — it equalizes pressure when you swallow or yawn (that pop on airplanes). Peel the mint **throat ear** tube behind the palate; **Swallow** **throat wave** opens it — puff **ear pop** / **vent tube**. Mouth → **Epiglottis** still guards below."
+      ]
+    ]
+  },
+  "mouth": {
+    "title": "Mouth",
+    "text": "Digestion starts before the stomach: teeth increase surface area, saliva begins starch breakdown, and the tongue forms a bolus you can swallow safely.",
+    "subs": [
+      [
+        "teeth",
+        "Teeth",
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. **Gingiva** **gum cuff** hugs each crown where enamel meets root — puff **taste foam** with **Tongue**; **grind foam** on hard chew."
+      ],
+      [
+        "gingiva",
+        "Gingiva (gums)",
+        "Gingiva is the pink gum tissue sealing teeth roots from bacteria. Peel the coral **gum cuff**, then tap **Periodontal ligament** **root hammock** that springs the tooth in bone — cuff → hammock, one nest."
+      ],
+      [
+        "periodontal",
+        "Periodontal ligament",
+        "The periodontal ligament is a springy fiber hammock that holds each tooth root in its socket. Peel tan **root hammock**, then tap **Cementum** **root coat** on the root surface — hammock → coat, one nest."
+      ],
+      [
+        "cementum",
+        "Cementum",
+        "Cementum is a thin mineral coat on tooth roots — periodontal fibers plug into it like anchors in plaster. Peel the ivory **root coat** under **Periodontal** **root hammock**; **Pulp** still glows deeper inside."
+      ],
+      [
+        "enamel",
+        "Enamel",
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. Peel the pearly **shield wrap**, then tap **Dentin** **ivory core** under the shell — enamel → dentin, one click each. **Gingiva** **gum cuff** still seals the neck."
+      ],
+      [
+        "dentin",
+        "Dentin",
+        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel **ivory core**, then nest **Dentinal tubules** **tube paths** or **Pulp** **nerve glow** — ivory → tubes / glow."
+      ],
+      [
+        "denttubules",
+        "Dentinal tubules",
+        "Dentinal tubules are microscopic tube paths through ivory — fluid and odontoblast processes carry cold and sweet toward pulp. Peel the peach **tube paths** lines in **Dentin** **ivory core**; **Odontoblasts** still make the wall — mesh nest."
+      ],
+      [
+        "pulp",
+        "Tooth pulp",
+        "Pulp is the soft living core of a tooth — nerves and vessels that feel cold and fuel dentin. Peel **nerve glow**, then tap **Odontoblasts** **dentin makers** lining the chamber wall — glow → makers, one nest."
+      ],
+      [
+        "odontoblast",
+        "Odontoblasts",
+        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel **dentin makers**, then tap **Predentin** **soft front** for the unmineralized layer they just laid — makers → soft front, one nest."
+      ],
+      [
+        "predentin",
+        "Predentin",
+        "Predentin is the soft front of new dentin — a collagen-rich layer before calcium hardens it into ivory. Peel **soft front**, then tap **Mineralization front** **hard front** where calcium locks collagen into dentin — soft → hard, one nest."
+      ],
+      [
+        "mineralfront",
+        "Mineralization front",
+        "The mineralization front is where soft predentin hardens into living ivory — calcium-phosphate crystals lock collagen fibers. Peel **hard front**, then tap **Hydroxyapatite** **crystal grit** that builds the mineral — front → grit, one nest."
+      ],
+      [
+        "hapcrystal",
+        "Hydroxyapatite",
+        "Hydroxyapatite is the crystal grit of dentin and enamel — calcium-phosphate lattice that makes teeth hard. Peel **crystal grit**, then tap **Fluorapatite** **F-crystal** when fluoride swaps into the lattice — grit → F-crystal, one nest."
+      ],
+      [
+        "fluorapat",
+        "Fluorapatite",
+        "Fluorapatite is F-crystal dentin/enamel — fluoride swaps into hydroxyapatite and resists acid better. Peel **F-crystal**, then tap **Remineralization** **rebuild glaze** that fills early acid pits — crystal → glaze, one nest."
+      ],
+      [
+        "remin",
+        "Remineralization",
+        "Remineralization is the rebuild glaze that deposits minerals back into early enamel/dentin soft spots — saliva and fluoride team up. Peel **rebuild glaze**, then tap **Salivary minerals** **ion mist** that supplies calcium and phosphate — glaze → mist, one nest."
+      ],
+      [
+        "salivamin",
+        "Salivary minerals",
+        "Salivary minerals are the ion mist of calcium and phosphate in spit — the raw stock for rebuilding soft enamel spots. Peel **ion mist**, then tap **Enamel pellicle** **surface film** that holds minerals on the tooth face — mist → film, one nest."
+      ],
+      [
+        "enamelpell",
+        "Enamel pellicle",
+        "The enamel pellicle is a thin surface film of salivary proteins that coats teeth — it holds calcium/phosphate close to enamel for repair. Peel **surface film**, then tap **Dental plaque** **biofilm mat** that colonizes the pellicle — film → mat, one nest."
+      ],
+      [
+        "plaque",
+        "Dental plaque",
+        "Dental plaque is a biofilm mat of bacteria glued onto the enamel pellicle — they ferment sugars into acid that softens enamel. Peel **biofilm mat**, then tap **Plaque acid** **etch mist** that dissolves mineral — mat → mist, one nest."
+      ],
+      [
+        "plaqueacid",
+        "Plaque acid",
+        "Plaque acid is the etch mist from sugar fermentation — lactic and other acids pull calcium out of enamel under the biofilm. Peel **etch mist**, then tap **White-spot lesion** **chalk patch** where demineralized enamel goes opaque — mist → patch, one nest."
+      ],
+      [
+        "whitespot",
+        "White-spot lesion",
+        "A white-spot lesion is a chalk patch of early demineralized enamel — still intact on the surface, softer underneath from acid etch. Peel **chalk patch**, then tap **Enamel pores** **nano gaps** where acid opened the crystal lattice — patch → gaps, one nest."
+      ],
+      [
+        "enamelpore",
+        "Enamel pores",
+        "Enamel pores are nano gaps in demineralized crystal lattice — acid opens them so minerals leach and light scatters as chalk white. Peel **nano gaps**, then tap **Pore fluid** **leach mist** that carries dissolved calcium out — gaps → mist, one nest."
+      ],
+      [
+        "porefluid",
+        "Pore fluid",
+        "Pore fluid is the leach mist inside enamel nano gaps — acidified water carrying dissolved calcium and phosphate away from the crystal lattice. Peel **leach mist**, then tap **Calcium ions** **Ca sparks** that float free after acid etch — mist → sparks, one nest."
+      ],
+      [
+        "caion",
+        "Calcium ions",
+        "Calcium ions are the Ca sparks dissolved in pore fluid — freed from hydroxyapatite when acid opens enamel pores. Peel **Ca sparks**, then tap **Phosphate** **P pairs** that travel with calcium in the leach mist — sparks → pairs, one nest."
+      ],
+      [
+        "phosphate",
+        "Phosphate",
+        "Phosphate ions are the P pairs beside calcium in pore fluid — together they can re-seed hydroxyapatite when pH rises. Peel **P pairs**, then tap **Apatite seed** **crystal seed** where Ca and phosphate nucleate new mineral — pairs → seed, one nest."
+      ],
+      [
+        "apatite",
+        "Apatite seed",
+        "An apatite seed is the first crystal seed when calcium and phosphate rejoin in a pore — the start of remineralizing chalk enamel. Peel **crystal seed**, then tap **Crystal lattice** **lattice stack** as layers thicken the seed — seed → stack, one nest."
+      ],
+      [
+        "lattice",
+        "Crystal lattice",
+        "The crystal lattice is the lattice stack that grows from an apatite seed — ordered Ca–phosphate layers that harden chalk pores from the inside. Peel **lattice stack**, then tap **Fluorapatite finish** **F cap** that fluoride locks onto the top layer — stack → cap, one nest."
+      ],
+      [
+        "fluseed",
+        "Fluorapatite finish",
+        "Fluorapatite finish is the F cap on a growing lattice — fluoride swaps into the crystal top so acid struggles to etch it again. Peel **F cap**, then tap **CaF₂ reservoir** **fluoride vault** that holds spare F near the surface — cap → vault, one nest."
+      ],
+      [
+        "caf2",
+        "CaF₂ reservoir",
+        "CaF₂ reservoirs are fluoride vaults on enamel — calcium–fluoride-rich deposits that slowly release F to keep lattice caps topped up. Peel **fluoride vault**, then tap **F release** **fluoride mist** that feeds the surface when acid attacks — vault → mist, one nest."
+      ],
+      [
+        "frelease",
+        "F release",
+        "F release is the fluoride mist from CaF₂ vaults — spare F ions drift to soft spots and rebuild fluorapatite caps. Peel **fluoride mist**, then tap **acid buffer** **buffer halo** that softens plaque acid near the surface — mist → buffer, one nest."
+      ],
+      [
+        "acidbuf",
+        "Acid buffer",
+        "Acid buffer is the buffer halo from saliva and fluoride near enamel — it soaks H⁺ so lattice caps survive plaque bursts. Peel **buffer halo**, then tap **pH guard** **surface shield** that holds local pH safer — buffer → guard, one nest."
+      ],
+      [
+        "phguard",
+        "pH guard",
+        "pH guard is the surface shield that keeps enamel-face pH from crashing during acid attacks — the last soft wall before chalk returns. Peel **surface shield**, then tap **remin lock** **crystal seal** that hardens the repaired face — guard → lock, one nest."
+      ],
+      [
+        "reminlock",
+        "Remin lock",
+        "Remin lock is the crystal seal that finishes a remineralized patch — ordered layers lock so acid struggles to reopen chalk. Peel **crystal seal**, then tap **chalk heal** **rebuild glaze** that restores shine — seal → glaze, one nest."
+      ],
+      [
+        "chalkheal",
+        "Chalk heal",
+        "Chalk heal is the rebuild glaze after remin lock — surface optics and hardness recover so white spots fade. Peel **rebuild glaze**, then tap **enamel shine** **gloss film** that restores specular gloss — glaze → shine, one nest."
+      ],
+      [
+        "enamelshine",
+        "Enamel shine",
+        "Enamel shine is the gloss film on healed chalk — light returns as the surface densifies. Peel **gloss film**, then tap **hard face** **enamel cap** that resists the next acid — shine → hard face, one nest."
+      ],
+      [
+        "hardface",
+        "Hard face",
+        "Hard face is the enamel cap after shine returns — a denser outer shell that shrugs off plaque acid better. Peel **enamel cap**, then tap **acid resist** **resist shell** that slows etch — cap → shell, one nest."
+      ],
+      [
+        "acidresist",
+        "Acid resist",
+        "Acid resist is the resist shell on a hard face — local chemistry that slows H⁺ attack on healed enamel. Peel **resist shell**, then tap **fluor armor** **armor coat** that crowns the shell with F — shell → armor, one nest."
+      ],
+      [
+        "fluorarmor",
+        "Fluor armor",
+        "Fluor armor is the armor coat of fluoride on acid-resist shells — a thin F-rich finish that hardens healed enamel further. Peel **armor coat**, then tap **plaque block** **barrier slab** that keeps biofilm off — armor → block, one nest."
+      ],
+      [
+        "plaqueblock",
+        "Plaque block",
+        "Plaque block is the barrier slab that slows biofilm settling on fluor-armored enamel. Peel **barrier slab**, then tap **sugar guard** **guard film** that blunts sugar acid — block → guard, one nest."
+      ],
+      [
+        "sugarguard",
+        "Sugar guard",
+        "Sugar guard is the guard film over plaque block — it softens sugar-driven acid before it reaches healed enamel. Peel **guard film**, then tap **meal guard** **meal canopy** that covers snack waves — guard → canopy, one nest."
+      ],
+      [
+        "mealguard",
+        "Meal guard",
+        "Meal guard is the meal canopy over sugar guard — a snack-time shield for healed enamel. Peel **meal canopy**, then tap **bite guard** **bite rim** that rings each chew — canopy → rim, one nest."
+      ],
+      [
+        "biteguard",
+        "Bite guard",
+        "Bite guard is the bite rim after meal guard — a chew-edge ring that keeps acid off healed enamel. Peel **bite rim**, then tap **chew shield** **shield cap** that covers the bite — rim → cap, one nest."
+      ],
+      [
+        "chewshield",
+        "Chew shield",
+        "Chew shield is the shield cap after bite guard — a hard cover over the chew edge of healed enamel. Peel **shield cap**, then tap **grind pad** **wear plate** that takes the grind — cap → plate, one nest."
+      ],
+      [
+        "grindpad",
+        "Grind pad",
+        "Grind pad is the wear plate after chew shield — a sacrificial plate that takes chewing force. Peel **wear plate**, then tap **force face** **load cap** that spreads bite load — plate → cap, one nest."
+      ],
+      [
+        "forceface",
+        "Force face",
+        "Force face is the load cap after grind pad — it spreads chewing force across healed enamel. Peel **load cap**, then tap **bite brace** **load ring** that braces the bite — cap → ring, one nest."
+      ],
+      [
+        "bitebrace",
+        "Bite brace",
+        "Bite brace is the load ring after force face — a brace that keeps bite force centered on healed enamel. Peel **load ring**, then tap **axis ring** **guide ring** that aims the bite — brace → guide, one nest."
+      ],
+      [
+        "axisring",
+        "Axis ring",
+        "Axis ring is the guide ring after bite brace — it aims chewing force down the enamel axis. Peel **guide ring**, then tap **bite axis** **force line** that draws the path — ring → line, one nest."
+      ],
+      [
+        "biteaxis",
+        "Bite axis",
+        "Bite axis is the force line after axis ring — the straight path bite force should follow. Peel **force line**, then tap **hold face** **enamel grip** that keeps contact — line → grip, one nest."
+      ],
+      [
+        "holdface",
+        "Hold face",
+        "Hold face is the enamel grip after bite axis — contact held so force stays on healed enamel. Peel **enamel grip**, then tap **grip set** **contact lock** that sets the grip — grip → lock, one nest."
+      ],
+      [
+        "gripset",
+        "Grip set",
+        "Grip set is the contact lock after hold face — grip locked so the next chew stays on-axis. Peel **contact lock**, then tap **enamel OK** **surface ready** that clears the surface — lock → ready, one nest."
+      ],
+      [
+        "enamelok",
+        "Enamel OK",
+        "Enamel OK is the surface ready after grip set — healed enamel cleared for the next load. Peel **surface ready**, then tap **bite OK** **chew ready** that arms the bite — ready → arm, one nest."
+      ],
+      [
+        "biteok",
+        "Bite OK",
+        "Bite OK is the chew ready after enamel OK — the bite armed for the next chew cycle. Peel **chew ready**, then tap **chew OK** **cycle go** that starts the cycle — ready → go, one nest."
+      ],
+      [
+        "chewok",
+        "Chew OK",
+        "Chew OK is the cycle go after bite OK — the chew cycle greenlit. Peel **cycle go**, then tap **chew run** **cycle spin** that spins the cycle — go → spin, one nest."
+      ],
+      [
+        "chewrun",
+        "Chew run",
+        "Chew run is the cycle spin after chew OK — the chew cycle spinning under load. Peel **cycle spin**, then tap **load go** **force cue** that cues the load — spin → cue, one nest."
+      ],
+      [
+        "loadgo",
+        "Load go",
+        "Load go is the force cue after chew run — the next load cued into the spinning cycle. Peel **force cue**, then tap **force OK** **load clear** that clears the load — cue → clear, one nest."
+      ],
+      [
+        "forceok",
+        "Force OK",
+        "Force OK is the load clear after load go — the cued load cleared onto enamel. Peel **load clear**, then tap **enamel go** **surface go** that greens the surface — clear → go, one nest."
+      ],
+      [
+        "enamelgo",
+        "Enamel go",
+        "Enamel go is the surface go after force OK — healed enamel greenlit for the next load. Peel **surface go**, then tap **surface OK** **surface clear** that clears the surface — go → clear, one nest."
+      ],
+      [
+        "surfaceok",
+        "Surface OK",
+        "Surface OK is the surface clear after enamel go — healed enamel cleared for the next bite. Peel **surface clear**, then tap **bite next** **bite cue** that cues the bite — clear → cue, one nest."
+      ],
+      [
+        "bitenext",
+        "Bite next",
+        "Bite next is the bite cue after surface OK — the next bite cued on cleared enamel. Peel **bite cue**, then tap **chew next** **chew cue** that cues the chew — bite → chew, one nest."
+      ],
+      [
+        "chewnext",
+        "Chew next",
+        "Chew next is the chew cue after bite next — the chew cued from the next bite. Peel **chew cue**, then tap **mouth OK** **mouth clear** that clears the mouth cycle — chew → clear, one nest."
+      ],
+      [
+        "mouthok",
+        "Mouth OK",
+        "Mouth OK is the mouth clear after chew next — the mouth cycle cleared for the next bite. Peel the green **mouth clear** on **Chew next** **chew cue** — mesh nest."
+      ],
+      [
+        "tongue",
+        "Tongue",
+        "Taste buds detect chemicals, but smell helps flavour too — hold your nose and apple vs onion blur together. Peel the **mouth portal** on the lips for this chip while touring **Head senses**. **Taste buds** chip for pink papillae bumps — puff **bud zip** with **Palate** seal. Lungs → **Nose & smell** sends **flavor team** zips when both chips are open — puff **flavor team**; **sinus haze** from **Sinuses**."
+      ],
+      [
+        "taste",
+        "Taste buds",
+        "Tiny taste receptors cluster in bumps (papillae) on the tongue tip and sides. Peel and tap the pink bead row — they sparkle with **Tongue** **taste foam** and **Nose & smell** **flavor team**. **Palate** roof **seal foam** keeps food from your nose while you chew."
+      ],
+      [
+        "palate",
+        "Palate",
+        "The hard palate is the bony roof that separates mouth from nose — why you can chew and still breathe through your nostrils. Peel the pale arch above the tongue; **Uvula** dangles from the soft palate behind it — puff **seal foam** / **roof seal**."
+      ],
+      [
+        "uvula",
+        "Uvula",
+        "The uvula hangs from the soft palate — it helps close off the nose during swallow and triggers gag if touched. Peel the pink **bell** above the tongue root; **Swallow** **throat wave** and **Epiglottis** **lid flip** team — puff **bell seal** / **gag spark**."
+      ],
+      [
+        "swallow",
+        "Swallow",
+        "The tongue shapes a bolus and pushes it past the epiglottis so food slides into the esophagus, not the windpipe. Tap the throat bead after peeling — **Epiglottis** **lid flip** seals the airway on the same wave. Tummy → **Stomach** catches **bolus drop** zips — puff **throat wave**."
+      ],
+      [
+        "epiglottis",
+        "Epiglottis",
+        "The epiglottis is a leaf-shaped flap that folds over the trachea when you swallow — like a trapdoor over the windpipe. Peel the pink **lid** behind the tongue; **Swallow** **bolus drop** and Lungs → **Airways** **lid flip** share the timing puff. **Tonsils** **throat patrol** still guards the entrance."
+      ],
+      [
+        "chew",
+        "Mastication",
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Bones → **Mandible & hinge** rocks the TMJ when this chip is open — puff **hinge chew** / **jaw hinge**. **Buccinator** cheek muscle keeps food between teeth — puff **cheek squeeze**."
+      ],
+      [
+        "buccinator",
+        "Buccinator",
+        "The buccinator is the cheek muscle that presses food against your teeth while you chew and lets you purse your lips to whistle. Peel the pink **cheek band** beside the molars; **Temporalis** temple band still pulls the jaw up — puff **cheek squeeze** / **cheek spark**."
+      ],
+      [
+        "temporalis",
+        "Temporalis",
+        "The temporalis is a fan-shaped muscle over the temple that lifts the jaw for chewing — feel it bulge when you clench. **Masseter** on the cheek angle also slams the jaw shut — puff **temple clench** / **masseter bite**."
+      ],
+      [
+        "masseter",
+        "Masseter",
+        "The masseter is a thick cheek muscle that closes the jaw — one of the strongest muscles for its size. Peel the brick **bite block** on the jaw angle; **Mandible & hinge** **hinge chew** and **Tensor tympani** **drum tug** share chew timing — puff **masseter bite**."
+      ],
+      [
+        "scm",
+        "Sternocleidomastoid",
+        "SCM is the paired neck muscle that turns your head and helps you look around — it bulges when you rotate. Peel the cord along the neck beside **Carotid pulse**; **Accessory nerve** **shrug zip** feeds it — puff **neck turn** / **shrug zip**."
+      ],
+      [
+        "chorda",
+        "Chorda tympani",
+        "A branch of CN VII (facial) crosses the middle ear carrying taste from the front tongue and dry-mouth signals. Peel the thin **taste string** by the ossicles; **Facial nerve** **smile duct** and **Taste buds** **bud zip** meet — puff **front taste** / **smile duct**."
+      ],
+      [
+        "saliva",
+        "Saliva",
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. Peel shows cheek **gland** droplets — tap them on the Head tour; they pair **gland drip** with **Tongue** **flavor team**. **wet gate** at chew start; **dry · conserve** on Jump!."
+      ],
+      [
+        "glands",
+        "Salivary glands",
+        "Three pairs wet the mouth: by the ear (parotid), under the jaw, and under the tongue. Open **Parotid gland** **cheek squirt** from the ear portal or peel pink gland beads — puff **gland drip** toward **Saliva** / **Chew**. Lungs → **Sinuses** still shares mucus **sinus haze** for the nasal half of flavor."
+      ],
+      [
+        "parotid",
+        "Parotid gland",
+        "The parotid is the largest salivary gland — it sits in front of the ear and squirts saliva near the upper molars. Peel the yellow **cheek squirt** bubble beside the ear; **Glossopharyngeal** **parotid zip** and **Saliva** **wet foam** share chew timing — puff **cheek squirt** / **gland drip**."
+      ],
+      [
+        "submandibular",
+        "Submandibular gland",
+        "The submandibular gland sits under the jaw angle and drips saliva near the floor of the mouth — much of your quiet drool between meals comes from here. Peel the teal **jaw drip** under the chin; **Sublingual gland** **floor bead** and **Parotid** **cheek squirt** share chew — puff **jaw drip** / **wet foam**."
+      ],
+      [
+        "sublingual",
+        "Sublingual gland",
+        "The sublingual glands lie under the tongue and secrete thinner saliva right onto the mouth floor — they help keep the tongue slick for speech. Peel the rose **floor bead** under the tongue root; **Taste buds** **bud zip** still meets flavor — puff **floor bead** / **taste foam**."
+      ],
+      [
+        "tonsils",
+        "Tonsils",
+        "Palatine tonsils are lymph tissue guards at the throat — they sample germs from food and air before you swallow. Peel the green **gate** beads beside the tongue; **Adenoids** hide higher in the nasopharynx — puff **tonsil gate** / **throat patrol**."
+      ],
+      [
+        "adenoids",
+        "Adenoids",
+        "Adenoid tissue sits behind the nasal cavity (you cannot see it in the mirror). It samples air germs like tonsils sample food. Peel the purple **nasal guard** above the soft palate; **Nasal turbinates** **turb swirl** passes air through — puff **nasal guard** / **node sniff**."
+      ]
+    ]
+  },
+  "muscles": {
+    "title": "Muscles",
+    "text": "Muscle tissue comes in three flavors: skeletal (voluntary, striated), cardiac (your heart wall), and smooth (gut, vessels). All use actin–myosin filaments sliding past each other — the sarcomere — to shorten and pull.",
+    "subs": [
+      [
+        "skeletal",
+        "Skeletal",
+        "Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter. Open Arm → Bones to see biceps/triceps glow as the lever moves."
+      ],
+      [
+        "cardiac",
+        "Cardiac",
+        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Blood → **Lung loop** pairs **CardiacPulmonaryJumpLink** on Jump! — HUD **sprint loops** tints heart+lungs. Hormones → **Stress** still doubles lub-dub bumps. Blood → **Arteries** surges red on Jump!."
+      ],
+      [
+        "smooth",
+        "Smooth",
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Tummy → **Pancreas** sends gold hormone waves into the belly band after a meal — puff **post-meal wave**. Blood → **Capillaries** still brightens nutrient mesh preview. Blood → **Veins** previews sluggish blue return."
+      ],
+      [
+        "fiber",
+        "Sarcomere",
+        "A sarcomere is the contractile unit between Z-lines. Actin and myosin ratchet together using ATP — the sliding filament theory you learn in bio class. The wiggling stripes are that microscopic slide, blown up huge."
+      ]
+    ]
+  },
+  "arm": {
+    "title": "Arm",
+    "text": "A limb is a lever system: bones provide rigid beams, joints are hinges, skeletal muscle pulls on tendons, and nerves plus blood supply make it all controllable.",
+    "subs": [
+      [
+        "bones",
+        "Bones",
+        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door. Skeletal muscle on the arm lights up too — same tissue as Muscles → Skeletal."
+      ],
+      [
+        "muscles",
+        "Muscles",
+        "Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend — repeated practice sends a sparkle trail toward Brain → Memory. **Jump!** while either chip is open fires a brighter gold arc up to Memory in one beat."
+      ],
+      [
+        "blood",
+        "Blood supply",
+        "Arterioles bring oxygen and glucose for aerobic muscle work; veins carry away CO₂ and waste. Faster pumping when you Jump! shows demand rising. Open Blood → **Arteries** for the same red surge along the body loops toward the arm."
+      ],
+      [
+        "nerves",
+        "Nerves",
+        "Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons — on Jump! the shortcut reflex arc in the Nerves tour streaks faster too. Nerves → **Reflex arc** shows the full spinal shortcut when this chip is open."
+      ]
+    ]
+  },
+  "brain": {
+    "title": "Brain",
+    "text": "The brain is billions of neurons talking in networks — sensing, deciding, moving, remembering, and keeping you balanced, even while you sleep. Start **Head senses** when teaching the face: peel skin, tap purple portals on eyes, ears, and nose, then follow the zips between chips.",
+    "subs": [
+      [
+        "sensory",
+        "Head senses",
+        "Eyes, ears, nose, tongue, cheek touch, and jaw hinge are neighborhood sensors. Violet **portals** plus **Olfactory bulb** **bulb spark**, **Thalamus** switchboard, **Carotid pulse**, lacrimal island, epiglottis lid, **Facial** smile arc. Puff **relay flash**, **neck pulse**, **duct drip**, **lid flip**."
+      ],
+      [
+        "olfactorybulb",
+        "Olfactory bulb",
+        "The olfactory bulb is the brain’s first smell processor — it sits on the cribriform highway and sparks before cortex names a scent. Peel the gold **bulb spark** under the frontal lobe; **Olfactory tract** **scent highway** and **Memory** **scent memory** branch — puff **bulb spark** / **sniff trail**."
+      ],
+      [
+        "zaps",
+        "Neurons",
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. Ears → **Cochlea** **audio zaps** streak when **Sounds** maps pitch — puff **audio zaps**; **live map** with CN VIII. **Reflex arc** **fast arc** on Jump!; **Memory** **motor recall**."
+      ],
+      [
+        "memory",
+        "Memory",
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Lungs → **Nose & smell** sends **scent memory** zips on deep inhale — puff **scent memory**; **sniff trail** with **Head senses**. Bones → **Rib cage** shares **cage recall** along the protected chest mid-breath — puff **cage recall**; **Spine** **canal recall**. **recall split** on Jump!."
+      ],
+      [
+        "balance",
+        "Balance",
+        "Cerebellum + inner ear + vision together estimate where you are in space. Ears → **Vestibule** **vest sway** meets otolith beads; **Semicircular canals** canal wobble — puff **vest sway** + **canal coach**. Jump! commands muscles to catch you — cerebellum knob wobbles in sync."
+      ],
+      [
+        "hemispheres",
+        "Two halves",
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. **Corpus callosum** **bridge band** links the halves — puff **L/R split** / **bridge band**."
+      ],
+      [
+        "corpus",
+        "Corpus callosum",
+        "The corpus callosum is a thick nerve bridge so left and right hemispheres share maps and language. Peel the white **bridge band** arching under the cortex; **Two halves** **recall split** on Jump! still fires — puff **bridge band** / **chiasm trace**."
+      ],
+      [
+        "cerebellum",
+        "Cerebellum",
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! Ears → **Semicircular canals** drives purple **canal coach** zips into this knob — puff **canal coach**. Nerves → **Reflex arc** still sends faster timing zips to the arm shortcut."
+      ],
+      [
+        "thalamus",
+        "Thalamus",
+        "Most sensory messages (except smell) pause in the thalamus — a relay hub deep in the brain — before cortex “lights up.” Peel the golden **switchboard** under **Head senses**; **Optic chiasm** **chiasm trace** and Lungs → **Nose & smell** **scent memory** both route through — puff **relay flash** / **scent memory**."
+      ],
+      [
+        "meninges",
+        "Meninges",
+        "Three membrane layers wrap the brain and cord. Peel **brain wrap**, then nest **Dura** **tough wrap** → **Arachnoid** **web veil** → **CSF** bath — one click, one layer."
+      ],
+      [
+        "dura",
+        "Dura mater",
+        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel **tough wrap**, then nest **Falx** **mid sail** or **Tentorium** **shelf tent** — dura folds first, then arachnoid deeper."
+      ],
+      [
+        "falx",
+        "Falx cerebri",
+        "The falx cerebri is a sickle-shaped dura fold between the two hemispheres — a midline sail that keeps the halves from flopping. Peel **mid sail**, then tap **Superior sagittal sinus** **mid vein** along the top edge — sail → vein, one nest."
+      ],
+      [
+        "tentorium",
+        "Tentorium cerebelli",
+        "The tentorium cerebelli is a dura shelf tent between cerebrum and cerebellum — it keeps the big brain from crushing the little brain. Peel the ivory **shelf tent** under **Dura**; **Cerebellum** sits beneath — mesh nest, not a HUD essay."
+      ],
+      [
+        "sagittalsinus",
+        "Superior sagittal sinus",
+        "The superior sagittal sinus is a big vein channel along the falx top — it drains brain blood and CSF into the venous system. Peel **mid vein**, then tap **Arachnoid granulations** **drain buds** that dump CSF into the vein — vein → buds, one nest."
+      ],
+      [
+        "arachnoidgran",
+        "Arachnoid granulations",
+        "Arachnoid granulations are tiny CSF drain buds that poke into the sagittal sinus — one-way valves for the bath. Peel the silver **drain buds** on the **mid vein**; **Arachnoid** **web veil** still makes the parent coat — mesh nest."
+      ],
+      [
+        "arachnoid",
+        "Arachnoid mater",
+        "The arachnoid is the middle meningeal layer — a wispy spider-web coat under the dura. Peel the silver **web veil**, then tap **Pia** **cling film** hugging the cortex — dura → web → cling → CSF."
+      ],
+      [
+        "pia",
+        "Pia mater",
+        "The pia is the innermost meningeal film — a cling-wrap that follows every brain fold. Peel the rose **cling film**; tap **Choroid plexus** **csf fountain** for where CSF is made — cling → fountain → float."
+      ],
+      [
+        "choroidplexus",
+        "Choroid plexus",
+        "Choroid plexus is a frilly blood filter that makes most CSF inside the brain ventricles. Peel the teal **csf fountain** nest under **Pia**; **CSF** **csf float** beads spill from here into the bath — mesh nest, not a HUD essay."
+      ],
+      [
+        "csf",
+        "Cerebrospinal fluid",
+        "CSF is clear fluid bathing the brain and cord — made at **Choroid plexus** **csf fountain**. Peel **csf float**, then tap **Cerebral aqueduct** **mid pipe** for the narrow drain between ventricles — fountain → float → pipe."
+      ],
+      [
+        "aqueduct",
+        "Cerebral aqueduct",
+        "The cerebral aqueduct is a thin midbrain pipe that drains CSF from the third ventricle to the fourth. Peel **mid pipe**, then tap **Fourth ventricle** **hind bath** where the pipe empties — pipe → hind bath, one nest."
+      ],
+      [
+        "fourthventricle",
+        "Fourth ventricle",
+        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel **hind bath**, then nest **Magendie** **mid exit** or **Luschka** **side exit** — bath → exits, one nest each."
+      ],
+      [
+        "magendie",
+        "Foramen of Magendie",
+        "The foramen of Magendie is the midline CSF exit from the fourth ventricle into the cisterna magna — the bath’s main drain. Peel **mid exit**, then tap **Cisterna magna** **hind cistern** where CSF pools — exit → cistern, one nest."
+      ],
+      [
+        "luschka",
+        "Foramen of Luschka",
+        "The foramina of Luschka are paired side exits from the fourth ventricle into the cerebellopontine cisterns. Peel the cyan **side exit** beads beside **Fourth ventricle** **hind bath**; **Magendie** still drains midline — mesh nest."
+      ],
+      [
+        "cisternamagna",
+        "Cisterna magna",
+        "The cisterna magna is a CSF pool behind the medulla under the cerebellum — Magendie’s outflow lands here first. Peel the teal **hind cistern** under **Magendie** **mid exit**; **CSF** still floats outward — mesh nest."
+      ],
+      [
+        "hypothalamus",
+        "Hypothalamus",
+        "The hypothalamus sits above the brainstem — it thermostats body temperature, thirst, hunger clocks, and nudges the pituitary. Peel the pink **thermo knob** under **Head senses**; Hormones → **Pituitary** **head stem** zips meet here — puff **thermo nudge** / **calm · feedback**."
+      ],
+      [
+        "pineal",
+        "Pineal gland",
+        "The pineal gland deep in the brain releases melatonin when it gets dark — your “sleep hormone” schedule. Peel the indigo **night bead** behind the thalamus; Skin → **Melanin** still talks day/night with light — puff **melatonin hush** / **night bead**."
+      ],
+      [
+        "brainstem",
+        "Brainstem",
+        "Medulla, pons, and midbrain form the brainstem. Peel **stem trunk**, then nest **Midbrain** **top stem** → **Pons** **bridge pad** → **Medulla** **breath knob** — one click per slab."
+      ],
+      [
+        "midbrain",
+        "Midbrain",
+        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel **top stem**, then nest **Superior colliculus** **gaze hill**, **Substantia nigra** **dopamine band**, or **Red nucleus** **crawl hub** — one click per nest."
+      ],
+      [
+        "colliculus",
+        "Superior colliculus",
+        "The superior colliculus is a midbrain gaze hill — it maps visual space and helps snap eyes toward sudden motion. Peel **gaze hill**, then tap **Inferior colliculus** **sound hill** just below for hearing reflexes — gaze → sound, one nest."
+      ],
+      [
+        "incolliculus",
+        "Inferior colliculus",
+        "The inferior colliculus is a midbrain sound hill — it integrates auditory maps before cortex and helps you orient to a sudden noise. Peel **sound hill**, then tap **Lateral lemniscus** **sound highway** feeding it from lower relays — hill → highway, one nest."
+      ],
+      [
+        "lemniscus",
+        "Lateral lemniscus",
+        "The lateral lemniscus is a sound highway of axons climbing toward the inferior colliculus — brainstem hearing stations ship maps upward. Peel **sound highway**, then tap **LL nuclei** **relay beads** that switch and sharpen maps along the tract — highway → relays, one nest."
+      ],
+      [
+        "llnuclei",
+        "LL nuclei",
+        "The nuclei of the lateral lemniscus are relay beads along the sound highway — they refine timing and laterality before the inferior colliculus. Peel **relay beads**, then tap **ILD map** **side map** that compares loudness between ears — relays → side map, one nest."
+      ],
+      [
+        "ildmap",
+        "ILD map",
+        "The ILD map is a side map of interaural level difference — which ear is louder helps point you toward a sound. Peel **side map**, then tap **ITD map** **timing map** that compares which ear hears first — side → timing, one nest."
+      ],
+      [
+        "itdmap",
+        "ITD map",
+        "The ITD map is a timing map of interaural time difference — microseconds of delay between ears aim you at a sound’s azimuth. Peel **timing map**, then tap **Delay line** **lag ladder** that matches ear-to-ear lag — map → ladder, one nest."
+      ],
+      [
+        "delayline",
+        "Delay line",
+        "The delay line is a lag ladder of axons that compensates ear-to-ear travel time — coincidence detectors fire when both sides arrive together. Peel **lag ladder**, then tap **Coincidence detectors** **sync beads** that light when both ears match — ladder → sync, one nest."
+      ],
+      [
+        "coincell",
+        "Coincidence detectors",
+        "Coincidence detectors are sync beads that fire only when left- and right-ear spikes arrive together after the delay line — that place codes azimuth. Peel **sync beads**, then tap **MSO** **place code** where coincidence maps to left/right space — sync → place, one nest."
+      ],
+      [
+        "mso",
+        "MSO",
+        "The medial superior olive (MSO) is a place-code hub — coincidence detectors along delay lines light a spot that means “sound from that angle.” Peel **place code**, then tap **LSO** **level map** that compares ear loudness for high pitches — place → level, one nest."
+      ],
+      [
+        "lso",
+        "LSO",
+        "The lateral superior olive (LSO) is a level-map hub — it weighs which ear is louder (ILD) while MSO weighs which ear is earlier (ITD). Peel **level map**, then tap **SOC** **olive complex** that houses MSO and LSO together — level → complex, one nest."
+      ],
+      [
+        "soc",
+        "SOC",
+        "The superior olivary complex (SOC) is the olive complex that packs MSO timing and LSO level maps — the brainstem HQ for “where is that sound?” Peel **olive complex**, then tap **Trapezoid body** **cross path** that carries bushy-cell axons across midline — complex → path, one nest."
+      ],
+      [
+        "trapz",
+        "Trapezoid body",
+        "The trapezoid body is a cross path of axons under the olive — bushy-cell fibers cross midline so both ears can meet in MSO/LSO. Peel **cross path**, then tap **MNTB** **calyx nest** where crossed fibers form giant calyces — path → nest, one nest."
+      ],
+      [
+        "mntb",
+        "MNTB",
+        "The medial nucleus of the trapezoid body (MNTB) is a calyx nest — each neuron wears a giant calyx of Held from a contralateral bushy axon for ultra-fast inhibition to LSO. Peel **calyx nest**, then tap **Glycine** **inhibit spray** that MNTB fires into LSO — nest → spray, one nest."
+      ],
+      [
+        "glycine",
+        "Glycine",
+        "Glycine is the inhibit spray from MNTB to LSO — fast glycinergic IPSPs that say “other ear louder” so level maps sharpen. Peel **inhibit spray**, then tap **Glycine receptors** **Cl⁻ gates** on LSO that open to chloride — spray → gates, one nest."
+      ],
+      [
+        "glyrec",
+        "Glycine receptors",
+        "Glycine receptors are Cl⁻ gates on LSO neurons — glycine opens them so chloride rushes in and the cell briefly hushes. Peel **Cl⁻ gates**, then tap **Gephyrin** **scaffold lattice** that pins the receptors at the synapse — gates → lattice, one nest."
+      ],
+      [
+        "gephyrin",
+        "Gephyrin",
+        "Gephyrin is the scaffold lattice under glycine receptors — it clusters Cl⁻ gates at MNTB→LSO synapses so inhibition stays sharp and local. Peel **scaffold lattice**, then tap **Cl⁻ influx** **chloride sparks** that rush in when gates open — lattice → sparks, one nest."
+      ],
+      [
+        "clion",
+        "Cl⁻ influx",
+        "Cl⁻ influx is the chloride spark through open glycine receptors — negative charge enters and briefly hyperpolarizes the LSO cell. Peel **chloride sparks**, then tap **KCC2** **Cl⁻ pump** that keeps intracellular chloride low so the spark stays inhibitory — sparks → pump, one nest."
+      ],
+      [
+        "kcc2",
+        "KCC2",
+        "KCC2 is the Cl⁻ pump that exports chloride from LSO neurons — it sets the gradient so glycine-gated Cl⁻ influx hyperpolarizes instead of exciting. Peel **Cl⁻ pump**, then tap **NKCC1** **Cl⁻ importer** that once raised chloride in immature neurons — pump → importer, one nest."
+      ],
+      [
+        "nkcc1",
+        "NKCC1",
+        "NKCC1 is the Cl⁻ importer that loads chloride into immature neurons — later KCC2 takes over so glycine hushes instead of sparks. Peel **Cl⁻ importer**, then tap **ECl** **equilibrium glow** that shows where chloride wants to sit — importer → ECl, one nest."
+      ],
+      [
+        "ecl",
+        "ECl",
+        "ECl is the chloride equilibrium potential — the voltage where Cl⁻ influx and efflux balance, set by KCC2 vs NKCC1. Peel **equilibrium glow**, then tap **shunting** **inhibition veil** that leaks current and hushes spikes — ECl → shunt, one nest."
+      ],
+      [
+        "shunt",
+        "Shunting",
+        "Shunting is the inhibition veil from open Cl⁻ channels near threshold — current leaks so spikes struggle to rise even without big hyperpolarization. Peel **inhibition veil**, then tap **ILD hush** **level pad** where side-level coding needs that quiet — shunt → hush, one nest."
+      ],
+      [
+        "ildhush",
+        "ILD hush",
+        "ILD hush is the level pad where shunting inhibition shapes interaural level difference coding — quieter on the louder-ear side so space stays sharp. Peel **level pad**, then tap **side bias** **level tilt** that weights which ear wins — hush → tilt, one nest."
+      ],
+      [
+        "sidebias",
+        "Side bias",
+        "Side bias is the level tilt from ILD hush — ipsilateral excitation vs contralateral inhibition tips which side owns the sound. Peel **level tilt**, then tap **space code** **place map** that turns tilt into where — tilt → map, one nest."
+      ],
+      [
+        "spacecode",
+        "Space code",
+        "Space code is the place map built from side bias — LSO/ILD output that tags sounds to left or right space. Peel **place map**, then tap **where cue** **space beacon** that flashes the winning side — map → beacon, one nest."
+      ],
+      [
+        "wherecue",
+        "Where cue",
+        "Where cue is the space beacon from the place map — a brief “this side” pulse the rest of the pathway can use. Peel **space beacon**, then tap **auditory space** **space field** that spreads the where — beacon → field, one nest."
+      ],
+      [
+        "audspace",
+        "Auditory space",
+        "Auditory space is the space field fed by where cues — a distributed map of left/right sound location. Peel **space field**, then tap **location map** **map grid** that tiles places — field → grid, one nest."
+      ],
+      [
+        "locmap",
+        "Location map",
+        "Location map is the map grid inside auditory space — discrete place tiles for left vs right sound. Peel **map grid**, then tap **hemifield** **side panel** that splits the world in two — grid → panels, one nest."
+      ],
+      [
+        "hemifield",
+        "Hemifield",
+        "Hemifield is the side panel split of the location map — left vs right halves of auditory space. Peel **side panels**, then tap **laterality** **chooser bars** that pick a winning side — panels → chooser, one nest."
+      ],
+      [
+        "laterality",
+        "Laterality",
+        "Laterality is the chooser that picks left vs right from hemifields — a binary ownership of the sound. Peel **chooser bars**, then tap **side select** **select arrow** that commits the choice — chooser → select, one nest."
+      ],
+      [
+        "sideselect",
+        "Side select",
+        "Side select is the select arrow that commits laterality — the final left/right tag sent upstream. Peel **select arrow**, then tap **where lock** **lock beacon** that freezes the side — select → lock, one nest."
+      ],
+      [
+        "wherelock",
+        "Where lock",
+        "Where lock is the lock beacon after side select — a frozen left/right tag for upstream maps. Peel **lock beacon**, then tap **place lock** **lock pin** that pins the tag — beacon → pin, one nest."
+      ],
+      [
+        "placelock",
+        "Place lock",
+        "Place lock is the lock pin after where lock — the pinned left/right place tag for maps. Peel **lock pin**, then tap **map anchor** **anchor stub** that stakes the place — pin → stub, one nest."
+      ],
+      [
+        "mapanchor",
+        "Map anchor",
+        "Map anchor is the anchor stub after place lock — a staked place tag on the auditory map. Peel **anchor stub**, then tap **grid stake** **stake peg** that pins the grid — stub → peg, one nest."
+      ],
+      [
+        "gridstake",
+        "Grid stake",
+        "Grid stake is the stake peg after map anchor — a peg that pins place onto the auditory grid. Peel **stake peg**, then tap **place peg** **grid pin** that locks the cell — peg → pin, one nest."
+      ],
+      [
+        "placepeg",
+        "Place peg",
+        "Place peg is the grid pin after grid stake — the final pin that locks place into one map cell. Peel **grid pin**, then tap **cell fix** **map bolt** that bolts the cell shut — pin → bolt, one nest."
+      ],
+      [
+        "cellfix",
+        "Cell fix",
+        "Cell fix is the map bolt after place peg — a bolt that freezes place into one auditory map cell. Peel **map bolt**, then tap **cell seal** **seal cap** that caps the cell — bolt → cap, one nest."
+      ],
+      [
+        "cellseal",
+        "Cell seal",
+        "Cell seal is the seal cap after cell fix — a cap that closes the map cell so place cannot leak. Peel **seal cap**, then tap **map cell** **place box** that owns the coordinate — cap → box, one nest."
+      ],
+      [
+        "mapcell",
+        "Map cell",
+        "Map cell is the place box after cell seal — the owned grid box that holds one where. Peel **place box**, then tap **where cell** **space tag** that labels the where — box → tag, one nest."
+      ],
+      [
+        "wherecell",
+        "Where cell",
+        "Where cell is the space tag after map cell — the label that names this cell as the where. Peel **space tag**, then tap **name tag** **where label** that prints the name — tag → label, one nest."
+      ],
+      [
+        "nametag",
+        "Name tag",
+        "Name tag is the where label after where cell — the printed name of this place cell. Peel **where label**, then tap **where tag** **side mark** that marks the side — label → mark, one nest."
+      ],
+      [
+        "wheretag",
+        "Where tag",
+        "Where tag is the side mark after name tag — a mark that binds the name to left or right. Peel **side mark**, then tap **side OK** **laterality clear** that clears the side — mark → clear, one nest."
+      ],
+      [
+        "sideok",
+        "Side OK",
+        "Side OK is the laterality clear after where tag — left/right cleared for upstream use. Peel **laterality clear**, then tap **where OK** **space clear** that clears the where — clear → space, one nest."
+      ],
+      [
+        "whereok",
+        "Where OK",
+        "Where OK is the space clear after side OK — the where cleared for maps upstream. Peel **space clear**, then tap **map ready** **grid arm** that arms the map — clear → arm, one nest."
+      ],
+      [
+        "mapready",
+        "Map ready",
+        "Map ready is the grid arm after where OK — the auditory map armed with a cleared where. Peel **grid arm**, then tap **space go** **map cue** that cues space coding — arm → cue, one nest."
+      ],
+      [
+        "spacego",
+        "Space go",
+        "Space go is the map cue after map ready — space coding cued on the armed grid. Peel **map cue**, then tap **place go** **where cue** that cues the place — cue → where, one nest."
+      ],
+      [
+        "placego",
+        "Place go",
+        "Place go is the where cue after space go — place coding cued from the space map. Peel **where cue**, then tap **aud OK** **space done** that finishes the where — cue → done, one nest."
+      ],
+      [
+        "audok",
+        "Aud OK",
+        "Aud OK is the space done after place go — auditory space coding finished for this where. Peel **space done**, then tap **loc go** **location cue** that cues the location — done → cue, one nest."
+      ],
+      [
+        "locgo",
+        "Loc go",
+        "Loc go is the location cue after aud OK — a location cued from finished space coding. Peel **location cue**, then tap **map done** **map finish** that finishes the map — cue → finish, one nest."
+      ],
+      [
+        "mapdone",
+        "Map done",
+        "Map done is the map finish after loc go — the auditory map finished for this location. Peel **map finish**, then tap **where done** **where finish** that finishes the where — finish → where, one nest."
+      ],
+      [
+        "wheredone",
+        "Where done",
+        "Where done is the where finish after map done — the where finished on the completed map. Peel **where finish**, then tap **loc OK** **loc clear** that clears the location — finish → clear, one nest."
+      ],
+      [
+        "locok",
+        "Loc OK",
+        "Loc OK is the loc clear after where done — the location cleared for the next where. Peel the deep **loc clear** on **Where done** **where finish** — mesh nest."
+      ],
+      [
+        "nigra",
+        "Substantia nigra",
+        "The substantia nigra is a dark dopamine band in the midbrain — it helps start and smooth voluntary moves. Peel the charcoal **dopamine band** under **Midbrain** **top stem**; **Red nucleus** **crawl hub** neighbors it — mesh nest."
+      ],
+      [
+        "rednucleus",
+        "Red nucleus",
+        "The red nucleus is a midbrain crawl hub — it helps coordinate flexor tone and early crawling/reaching paths. Peel the crimson **crawl hub** beside **Substantia nigra** **dopamine band**; **Pons** still bridges below — mesh nest."
+      ],
+      [
+        "pons",
+        "Pons",
+        "The pons is the middle brainstem bridge — it relays face and hearing signals and helps pace breathing with the medulla. Peel the lilac **bridge pad** between **Midbrain** **top stem** and **Medulla** **breath knob**."
+      ],
+      [
+        "medulla",
+        "Medulla oblongata",
+        "The medulla is the lowest brainstem slab — it keeps breathing and heart rhythm going without you thinking. Peel the coral **breath knob** under **Pons** **bridge pad**; **Vagus** **wander calm** still exits nearby."
+      ]
+    ]
+  },
+  "nerves": {
+    "title": "Nerves",
+    "text": "The nervous system is electrical text messages: sensory neurons in, interneurons decide, motor neurons out. The spinal cord is a fast back-up highway when the brain is still catching up.",
+    "subs": [
+      [
+        "spinal",
+        "Spinal cord",
+        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Nerves → **Action potentials** shares yellow **stem split** zips at the brainstem fork — puff **stem split**. Brain → **Two halves** **L/R highway** down the canal. Brain → **Memory** **recall coach** on Jump! **Reflex arc** **blink coach**. Bones → **Spine** glows the vertebrae column."
+      ],
+      [
+        "trigeminal",
+        "Trigeminal nerve",
+        "Cranial nerve V splits into three branches: forehead (V1), cheek (V2), and jaw (V3) — touch, chew, and toothache highway. Peel the gold **V-fork** by the stem hub or use the face portal — puff **V-fork zip** with **Face touch**; **jaw hinge** with **Mandible**. **Reflex arc** **blink coach** still hops to the eye."
+      ],
+      [
+        "oculomotor",
+        "Oculomotor nerves",
+        "Cranial nerves III, IV, and VI steer your extraocular muscles — they aim each eye together so you get single binocular vision. Peel the amber **orbit ring** beside the stem — puff **orbit steer** with **Pupil** / **Fovea**; **Trochlear** CN IV tilts the eye subtly."
+      ],
+      [
+        "trochlear",
+        "Trochlear nerve",
+        "Cranial nerve IV innervates the superior oblique — the muscle that helps you look down and in. Peel the slim **tilt zip** by the orbit hub; **Oculomotor** **orbit steer** and **Iris ring** still flare together — puff **tilt steer** / **orbit steer**."
+      ],
+      [
+        "abducens",
+        "Abducens nerve",
+        "Cranial nerve VI drives the lateral rectus — the muscle that looks your eye outward (away from the nose). Peel the blue **side steer** zip on the orbit ring; **Oculomotor** and **Trochlear** still team for gaze — puff **side steer** / **orbit steer**."
+      ],
+      [
+        "facial",
+        "Facial nerve",
+        "Cranial nerve VII runs from the brainstem out to the cheeks, eyelids, and tongue tip taste — think smiles, blinks, and tear duct squeeze. Peel the rose **smile arc** by the stem; **Skin → Face touch** **cheek spark** pairs with **Lacrimal gland** **duct drip** — puff **smile duct** / **cheek spark**."
+      ],
+      [
+        "hypoglossal",
+        "Hypoglossal nerve",
+        "Cranial nerve XII steers tongue muscles — speech, lick, and bolus shaping for **Swallow**. Peel the yellow **tongue root** zip beside the stem; **Taste buds** **bud zip** and **Mastication** **hinge chew** share the mouth team — puff **tongue steer** / **bolus shape**."
+      ],
+      [
+        "vagus",
+        "Vagus nerve",
+        "Cranial nerve X wanders chest and belly — in the head it helps throat swallowing and slows the heart when you calm down. Peel the teal **wander cord** at the stem; **Swallow** **throat wave** and Heart → **Pacemaker** **calm dub** pair on Rest — puff **wander calm** / **throat wave**."
+      ],
+      [
+        "glossopharyngeal",
+        "Glossopharyngeal nerve",
+        "Cranial nerve IX carries taste from the back of the tongue and throat touch — plus helps the parotid gland spit saliva. Peel the rose **throat taste** fork at the stem; **Tonsils** **throat patrol** and **Taste buds** **bud zip** bridge — puff **back taste** / **parotid zip**."
+      ],
+      [
+        "accessory",
+        "Accessory nerve",
+        "Cranial nerve XI powers neck and shoulder shrug muscles (and works with the vagus in the throat). Peel the silver **shrug zip** leaving the stem; **Brainstem** **stem split** shares the highway — puff **shrug zip** / **neck steer** on Jump!."
+      ],
+      [
+        "myelin",
+        "Myelin",
+        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. Nerves → **Trigeminal nerve** shows the same insulation on face branches — puff **V-fork zip** on cheek. **Reflex arc** **blink coach** toward the eye. **Spine** vertebrae glow."
+      ],
+      [
+        "signals",
+        "Action potentials",
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Hormones → **Stress** shares **dub arc** on Jump! when the beat is up — puff **dub arc**; **sprint arc** without vent. **stem arc** at rest."
+      ],
+      [
+        "reflex",
+        "Reflex arc",
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Heart → **Pacemaker** pairs **lub sprint** on Jump! when beat meets shortcut — puff **lub sprint**; **blink arc** with **Stress**. **stem sprint** without vent."
+      ]
+    ]
+  },
+  "hormones": {
+    "title": "Hormones",
+    "text": "The endocrine system sends chemical messages in your bloodstream — slower than nerves but longer-lasting. Glands release hormones that dial metabolism, growth, stress response, and more.",
+    "subs": [
+      [
+        "pituitary",
+        "Pituitary",
+        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Hormones → **Stress** (Rest) sends green calm feedback loops here — HUD puff **calm · feedback**. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated. Bones → **Joints & fluid** catches slow sky-blue growth pulses to the knees."
+      ],
+      [
+        "thyroid",
+        "Thyroid",
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Tummy → **Pancreas** shares **throttle meet** insulin arcs — puff **throttle meet** on pancreas chip. Heart → **Ventricles** pairs pink **metabolic squeeze** zips on each beat — HUD puff **metabolic squeeze**. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
+      ],
+      [
+        "adrenal",
+        "Adrenals",
+        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops, cyan **airway** streaks widen the bronchi, plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials). Lungs → **Airways** previews the bronchial breeze when this chip is open. Eye → **Pupil** previews steady iris dilation from this chip — the cartoon fight-or-flight wide eye."
+      ],
+      [
+        "messengers",
+        "Chemical signals",
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — Tummy → **Pancreas** keeps the yellow organ glowing and insulin pulses crossing even without Jump!. Hormones → **Thyroid** tints the butterfly gland pink and adds HUD puff **broadcast** / **throttle**. Jump! still speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
+      ],
+      [
+        "stress",
+        "Stress & Jump!",
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Nerves → **Action potentials** pairs **dub arc** on Jump! when heartbeat meets spike train — puff **dub arc**; **blink arc** with **Reflex**. **sprint arc** / **arc blink** on **Pupil**. **calm · feedback** when resting."
+      ]
+    ]
+  },
+  "tummy": {
+    "title": "Tummy",
+    "text": "Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.",
+    "subs": [
+      [
+        "stomach",
+        "Stomach",
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Blood → **Capillaries** shows **stomach mesh** absorb zips — puff **slow · mesh**. **Veins** cyan **slow return**. Bolus from chew. **Bile** drips. Jump! burp bubble."
+      ],
+      [
+        "gut",
+        "Intestines",
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Blood → **Capillaries** draws orange absorb zips plus green **waste return** — puff **waste return** on this chip. Tummy → **Pancreas** links gold **post-meal wave** into Muscles → **Smooth**. Blood → **Veins** still catches slow blue return after a meal."
+      ],
+      [
+        "liver",
+        "Liver",
+        "The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach. Open **Bile & gallbladder** for the full yellow drip animation from the green sac tucked under the liver. **Stomach** chip previews the same sac squeeze and yellow duct motes toward chyme."
+      ],
+      [
+        "bile",
+        "Bile & gallbladder",
+        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Pancreas** teams gold enzyme zips with bile at the duodenum — HUD puff **emulsify team** / **enzyme meet**; pancreas mesh glows on this chip without Jump!."
+      ],
+      [
+        "pancreas",
+        "Pancreas",
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast. Hormones → **Thyroid** links gold+pink **throttle meet** zips belly→neck — puff **throttle meet**. Muscles → **Smooth** ripples faster with **post-meal wave** zips when this chip is open — no Jump! required. Tummy → **Bile & gallbladder** still teams at the duodenum. Hormones → **Chemical signals** shows the steady bridge to mission control."
+      ]
+    ]
+  },
+  "bones": {
+    "title": "Bones",
+    "text": "The skeleton is living tissue: rigid matrix for leverage, armour for organs, and a factory for blood cells in marrow — all wrapped in cartilage at joints.",
+    "subs": [
+      [
+        "skull",
+        "Skull",
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge — open **Mandible & hinge** (peel) to watch the U-shaped jaw rock while you chew. **Sella turcica** **saddle pit** cradles **Pituitary** under the brain — **Foramen magnum** is the spinal doorway."
+      ],
+      [
+        "sella",
+        "Sella turcica",
+        "The sella turcica is a bony saddle in the sphenoid skull that cups the pituitary gland like an egg in a nest. Peel the tan **saddle pit** behind the nasal roof; **Sphenoid sinus** **skull cave** sits forward — puff **saddle pit** / **head stem** with Hormones → **Pituitary**."
+      ],
+      [
+        "foramen",
+        "Foramen magnum",
+        "The foramen magnum is the opening where the brainstem becomes the spinal cord — brain meets spine highway. Peel the oval **neck door** under the head; **Brainstem** **stem split** continues down — puff **neck door** / **stem split**."
+      ],
+      [
+        "zygomatic",
+        "Zygomatic arch",
+        "The zygomatic arch is the cheekbone bridge you feel in front of your ear — it protects the temple and anchors chewing muscles. Peel the ivory **cheek bridge** beside the ear; **Masseter** **masseter bite** clips underneath — puff **cheek bridge** / **masseter bite**."
+      ],
+      [
+        "jaw",
+        "Mandible & hinge",
+        "The mandible is the only skull bone that swings on a joint (TMJ) to open and close your mouth. Peel the bone arc — **TMJ disc** **hinge slip** shows the cartilage shim; **Hyoid bone** floats above — puff **jaw hinge** / **hinge chew**."
+      ],
+      [
+        "tmj",
+        "TMJ disc",
+        "The temporomandibular joint has a cartilage disc that slides as you open wide — it stops bone grinding on bone. Peel the pale **hinge slip** by the ear root; **Mandible** **hinge chew** wobbles with chew — puff **hinge slip** / **jaw hinge**."
+      ],
+      [
+        "hyoid",
+        "Hyoid bone",
+        "The hyoid is a U-shaped floating bone in the neck — no joint to other bones, but tongue and swallow muscles hang from it. Peel the ivory **U-neck float** above the larynx; **Swallow** **throat wave** and **Larynx** **voice box** share timing — puff **U-neck float** / **throat wave**."
+      ],
+      [
+        "spine",
+        "Spine",
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Bones → **Skull** shares **stack helmet** zips vertebrae toward the cranium mid-breath — puff **stack helmet**; **Memory** **canal recall**. **stack recall** with **Ribs**."
+      ],
+      [
+        "ribs",
+        "Rib cage",
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Skull** shares **cage helmet** sternum-to-cranium mid-breath — puff **cage helmet**; **stack helmet** with **Spine**. **cage pump** on beat."
+      ],
+      [
+        "legs",
+        "Lower limb",
+        "Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension. Blood → **Veins** lights the blue leg return highway; Jump! for a muscle pump surge."
+      ],
+      [
+        "joints",
+        "Joints & fluid",
+        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too. Hormones → **Pituitary** sends slow sky-blue growth hormone zips to the knees when you read about joints. Muscles → **Smooth** still ripples the belly band."
+      ],
+      [
+        "marrow",
+        "Marrow",
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Platelets & WBC** adds a dual amber+red factory trail from the femur — **Jump!** speeds platelets into the loop. Open **Cells & plasma** and Jump! for HUD puff **factory surge** — vessel rush without switching chips."
+      ]
+    ]
+  },
+  "kidneys": {
+    "title": "Kidneys",
+    "text": "Kidneys filter about 180 litres of fluid a day — mostly reclaiming water and salts — and fine-tune blood chemistry while making urine from leftover waste.",
+    "subs": [
+      [
+        "nephron",
+        "Nephron",
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH** shares **tubule reclaim** along the coil when water is scarce — puff **tubule reclaim**; **pressure coil** on strong beat. **tubule drain** when full."
+      ],
+      [
+        "filter",
+        "Filtration",
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Bladder** sends **purple hold** while storage mid-fills — puff **purple hold**; **reclaim coil** with **ADH**. **pressure coil** on beat."
+      ],
+      [
+        "adh",
+        "ADH & water",
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Bladder** pairs **hold reclaim** when storage is mid-fill — puff **hold reclaim**; **tubule reclaim** with **Nephron**. **hold ring** / **cool drain**."
+      ],
+      [
+        "bladder",
+        "Bladder",
+        "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying. Kidneys → **Filtration** pairs **purple hold** along the ureter mid-fill — puff **purple hold**; **hold reclaim** with **ADH**. **coil drain** / **hold drain**."
+      ],
+      [
+        "out",
+        "Urethra",
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Kidneys → **Bladder** shares **hold drain** when the balloon is stretched — puff **hold drain**; **tubule drain** while filling; **purple drain** during release. **Filtration** path. **Sweat** **cool budget**."
+      ]
+    ]
+  },
+  "skin": {
+    "title": "Skin",
+    "text": "Skin is your waterproof wrapper, thermometer, and first line of defense. The outer layer replaces itself constantly; below, blood vessels, nerves, and immune cells keep you sealed and sensing.",
+    "subs": [
+      [
+        "layers",
+        "Layers",
+        "Epidermis (barrier), dermis (strength, nerves, vessels), and hypodermis (fat padding). The slab here peels apart so you can see the stack — like a cartoon cross-section, not a microscope slide."
+      ],
+      [
+        "sweat",
+        "Sweat",
+        "Sweat glands dump water and salts to the surface; evaporation cools you. Skin → **Touch** sends cyan **thermal zip** from touch spots toward sweat beads — puff **heat flush** on Jump!. **Jump!** alone still heats you — puff **cool**. Kidneys → **Urethra** / **ADH** budget zips unchanged."
+      ],
+      [
+        "melanin",
+        "Melanin",
+        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Hormones → **Thyroid** sends a dual golden vitamin trail skin↔neck — HUD puff **vitamin trail**; thyroid butterfly brightens while this chip is open. Real sunscreen still matters!"
+      ],
+      [
+        "touch",
+        "Touch",
+        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Kidneys → **ADH** draws pale **dry skin** zips + dimmer sweat beads — puff **dry skin**. **Sweat** **thermal zip** / **heat flush** on Jump!. Nerves → **Myelin** toward the spine."
+      ],
+      [
+        "defense",
+        "Immune patrol",
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Steady **node loop** arcs link all three chips without Jump! — puff **steady patrol** / **rush nodes** on Jump!. Blood → **Platelets** still runs the germ chase animation."
+      ],
+      [
+        "face",
+        "Face touch",
+        "Cheeks, lips, and forehead pack mechanoreceptors — you feel wind, a kiss, or a bug landing. Peel shows amber **cheek spark** spots; they send zips toward **Brain → Head senses** and **Nerves → Myelin**. Mouth → **Tonsils** **throat patrol** at the throat gate."
+      ]
+    ]
+  }
+}
