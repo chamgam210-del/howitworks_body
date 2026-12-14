@@ -1054,6 +1054,23 @@ function NephronAdhReclaimLink() {
   )
 }
 
+function NephronAdhTubuleReclaimLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!neph && !adh) return null
+  const tubule = [V(-0.2, 1.52, -0.08), V(-0.17, 1.58, 0.0), V(-0.14, 1.64, 0.08), V(-0.1, 1.68, 0.12), V(-0.06, 1.72, 0.16)]
+  const reclaim = life.bladder < 0.45 && life.vent > 0.4
+  const spd = 0.12 + life.bladder * 0.08 + (reclaim ? 0.08 : 0) + (adh ? 0.04 : 0)
+  return (
+    <>
+      <Pulses poly={tubule} count={neph && adh ? 7 : 6} speed={spd} size={0.012} color="#63e6be" sys="kidneys" />
+      <Pulses poly={tubule} count={5} speed={spd * 0.92} size={0.011} color="#74c0fc" sys="kidneys" phase={0.46} />
+    </>
+  )
+}
+
 function FilterNephronPressureCoilLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1520,6 +1537,42 @@ function ReflexStressBlinkDubLink() {
   )
 }
 
+function ReflexStressBlinkArcLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  if (!reflex && !stress) return null
+  const arc = [V(0.38, 1.7, 0.1), V(0.1, 1.92, 0.02), V(-0.2, 2.15, -0.04), V(-0.21, 1.54, -0.08)]
+  const blink = life.blink > 0.32
+  const jump = excite && (reflex || stress)
+  const spd = jump && blink ? 0.82 + life.excite * 0.24 : jump ? 0.52 : blink ? 0.75 : 0.28
+  return (
+    <>
+      <Pulses poly={arc} count={jump && blink ? 7 : jump ? 6 : 5} speed={spd} size={0.013} color="#fff36b" sys="nerves" />
+      <Pulses poly={arc} count={4} speed={spd * 0.94} size={0.012} color="#e599f7" sys="hormones" phase={0.48} />
+    </>
+  )
+}
+
+function SkullRibsHelmetCageLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const ribs = part === 'bones' && sub === 'ribs'
+  if (!skull && !ribs) return null
+  const cage = [V(0, 2.65, 0.08), V(0, 2.35, 0.06), V(0, 2.08, 0.14), V(0, 1.85, 0.02)]
+  const mid = life.breath > 0.48 && life.breath < 0.58
+  const spd = 0.13 + life.breath * 0.18 + (mid ? 0.04 : 0)
+  return (
+    <>
+      <Pulses poly={cage} count={skull && ribs ? 7 : 6} speed={spd} size={0.013} color="#fff0c0" sys="limbBones" />
+      <Pulses poly={cage} count={5} speed={spd * 0.96} size={0.012} color="#e3f9ff" sys="ribs" phase={0.34} />
+    </>
+  )
+}
+
 function FilterBladderDrainRingLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1771,6 +1824,23 @@ function VesselsAtriaReturnWaveLink() {
     <>
       <Pulses poly={wave} count={vess && atria ? 6 : 5} speed={spd} size={0.013} color="#6eb5ff" sys="vessels" />
       <Pulses poly={wave} count={4} speed={spd * 1.04} size={0.012} color="#ff9ab8" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
+function VesselsAtriaWaveReturnLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vess = part === 'heart' && sub === 'vessels'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!vess && !atria) return null
+  const ret = [V(-0.26, 1.86, 0.02), V(-0.18, 1.94, 0.05), V(-0.12, 2.0, 0.07), V(-0.06, 2.05, 0.09), V(0.02, 2.07, 0.1)]
+  const mid = life.breath > 0.55 && life.atria > 0.44 && life.vent < 0.46
+  const spd = 0.14 + life.atria * 0.34 + life.breath * 0.18 + (mid ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={ret} count={vess && atria ? 7 : 6} speed={spd} size={0.013} color="#6eb5ff" sys="vessels" phase={0.06} />
+      <Pulses poly={ret} count={5} speed={spd * 1.03} size={0.012} color="#ff9ab8" sys="heart" phase={0.36} />
     </>
   )
 }
@@ -2588,12 +2658,14 @@ export function Organs() {
       <StomachBileLink />
       <BilePancreasLink />
       <RibSpineStackRecallLink />
+      <SkullRibsHelmetCageLink />
       <RibsMemoryCageRecallLink />
       <RibAirwayLink />
       <RibCirculationLink />
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <VesselsAtriaWaveReturnLink />
       <VesselsVentricleWaveSurgeLink />
       <AtriaCirculationFillEchoLink />
       <AtriaCirculationEchoReturnLink />
@@ -2618,6 +2690,7 @@ export function Organs() {
       <StressPacemakerSprintLubLink />
       <StressReflexSprintLubLink />
       <ReflexStressBlinkDubLink />
+      <ReflexStressBlinkArcLink />
       <MemorySpinalRecallCoachLink />
       <SkullBrainLink />
       <SkullHemispheresHelmetSplitLink />
@@ -2654,6 +2727,7 @@ export function Organs() {
       <NephronBladderTubuleDrainLink />
       <NephronOutTubuleDrainLink />
       <NephronAdhReclaimLink />
+      <NephronAdhTubuleReclaimLink />
       <ReflexSpinalLink />
       <ReflexPacemakerBlinkLubLink />
       <RibDiaphragmLink />

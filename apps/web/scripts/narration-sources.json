@@ -11,7 +11,7 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Two loops** pairs **echo return** as venous refill meets the pulmonary/systemic tour mid-breath — puff **echo return** (nested refill echo). **fill wave** to **Ventricles**. **return surge** on inhale."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Vessels** pairs **wave return** as veins pour in on inhale — puff **wave return**; **echo return** with **Two loops**. **fill wave** to **Ventricles**. **return surge**."
       ],
       [
         "ventricles",
@@ -21,7 +21,7 @@
       [
         "vessels",
         "Vessels",
-        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Ventricles** echoes **wave surge** zips when vent fills — puff **wave surge**. **Atria** **wave echo** / **return wave**. Blood → **Veins** **wave echo**."
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Atria** shares **wave return** on inhale while ventricles are still relaxed — puff **wave return** (great vessels meet upper chambers). **wave surge** with **Ventricles**. **wave echo** / **return wave**."
       ],
       [
         "valves",
@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Cochlea** sends **phase lub** into the spiral on early systole — puff **phase lub** (metronome meets pitch map). **Valves** **dub phase**. **sprint dub** on Jump!."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Eardrum** sends **spin lub** along the hearing arc on gentle beats — puff **spin lub**; **Cochlea** **phase lub**. **sprint dub** on Jump!."
       ],
       [
         "circulation",
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** pairs **ripple lub** into the spiral on early lub — puff **ripple lub**. **lub dub** from **Pacemaker**. **dub lub** / **ripple dub**."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Pacemaker** catches **spin lub** from the SA node to the membrane — puff **spin lub**; **Cochlea** **ripple lub**. **lub dub** / **ripple dub**."
       ],
       [
         "cochlea",
@@ -171,12 +171,12 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Mastication** meets **wet grind** while chewing — puff **wet grind**; **rinse wet** between chews with **Saliva**."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Tongue** shares **taste rinse** over shields between chews — puff **taste rinse**; **wet grind** while chewing. **rinse wet** with **Saliva**."
       ],
       [
         "tongue",
         "Tongue",
-        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Teeth** shares **taste foam** at crowns while chewing — puff **taste foam** (chemical + mechanical mix). **Saliva** **foam gate**. **grind gate**."
+        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Enamel** rinses crowns with **taste rinse** between chews — puff **taste rinse**; **Teeth** **taste foam** while grinding. **foam gate** with **Saliva**."
       ],
       [
         "chew",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Nerves → **Action potentials** pairs **stem sprint** on Jump! — puff **stem sprint** (shortcut loop meets spike train). **Pupil** **stem dub**. **blink dub** / **sprint lub**. **Neurons** **fast arc**."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Hormones → **Stress** shares **blink arc** on Jump! when lids snap — puff **blink arc**; **stem sprint** without blink. **Pupil** **stem dub**. **Neurons** **fast arc**."
       ]
     ]
   },
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil** shares **arc blink** when fight-or-flight meets lid snap on Jump! — puff **arc blink**; **sprint arc** with **Action potentials**. **blink dub**. **calm · feedback** when resting."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Nerves → **Reflex arc** meets **blink arc** on Jump! when the eyelid shortcut fires — puff **blink arc**; **sprint arc** with **Action potentials**. **Pupil** **arc blink**. **calm · feedback** when resting."
       ]
     ]
   },
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Memory** pairs **crest recall** along sutures mid-breath — puff **crest recall**. **helmet split** with **Two halves**. **helmet crest**. **Spine** **crest stack**."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Bones → **Rib cage** shares **helmet cage** zips cranium to sternum mid-breath — puff **helmet cage**; **Memory** **crest recall**. **helmet split** / **helmet crest**."
       ],
       [
         "spine",
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Memory** pairs **cage recall** gold zips sternum toward recall networks mid-breath — puff **cage recall**; **Spine** **stack recall**. **cage pump** on strong beat."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Bones → **Skull** pairs **helmet cage** along the sternum–cranium guard mid-breath — puff **helmet cage**; **Memory** **cage recall**. **cage pump** on strong beat."
       ],
       [
         "legs",
@@ -404,7 +404,7 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **Filtration** pairs **pressure coil** when ventricular pressure rises — puff **pressure coil**; **tubule drain** path. **coil drain** / **purple drain**."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH** shares **tubule reclaim** along the coil when water is scarce — puff **tubule reclaim**; **pressure coil** on strong beat. **tubule drain** when full."
       ],
       [
         "filter",
@@ -414,7 +414,7 @@
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Filtration** shares **reclaim coil** along the glomerulus when ADH is high and bladder is low — puff **reclaim coil**; **hold ring** with **Bladder**. **cool drain** on release. **dry · conserve** with **Saliva** on Jump!."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Nephron** pairs **tubule reclaim** on the purple coil while bladder is low — puff **tubule reclaim**; **reclaim coil** with **Filtration**. **hold ring** / **cool drain**."
       ],
       [
         "bladder",
