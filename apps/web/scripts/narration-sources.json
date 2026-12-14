@@ -103,7 +103,12 @@
       [
         "sinuses",
         "Sinuses",
-        "Air-filled spaces in the skull (shown as teal pockets when peeled) warm and humidify incoming air and lighten head weight. They drain mucus toward the nose — when blocked you feel “stuffy.” Lungs → **Nose & smell** pairs **sinus haze** motes into the sniff path — puff **sinus haze**; **Airways** **sniff breeze** on inhale. **Head senses** skull portal jumps to **Bones → Skull** helmet guard."
+        "Air-filled spaces in the skull (shown as teal pockets when peeled) warm and humidify incoming air and lighten head weight. They drain mucus toward the nose — when blocked you feel “stuffy.” **Nasal turbinates** scrolls swirl air beside them — puff **turb swirl** with **sinus haze**."
+      ],
+      [
+        "turbinates",
+        "Nasal turbinates",
+        "Curled shelves of bone and mucosa inside the nose slow airflow so it warms and wets before hitting the lungs. Peel the green **scroll** ridges in the sniff path; **Nose & smell** **sniff trail** and **Sinuses** **sinus haze** share warmed-air motes — puff **turb swirl** / **sniff breeze**."
       ],
       [
         "airways",
@@ -154,7 +159,12 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. With peel open, tap the gold **optic chiasm** hub (between the eyes) for **L/R split** toward **Two halves**. Eye → **Cornea** **ray trace out**. Brain → **Memory** recall arcs."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Optic nerve** **nerve cable** zips leave each eye toward **Optic chiasm** — puff **nerve cable** / **chiasm trace**."
+      ],
+      [
+        "opticnerve",
+        "Optic nerve",
+        "Cranial nerve II bundles ganglion cell axons from the retina — not a brain tract, but a cable out the back of each eye. Peel the gold **nerve cable** behind the globe; **Optic chiasm** **L/R split** continues the highway — puff **nerve cable** toward **Thalamus** **relay flash**."
       ],
       [
         "chiasm",
@@ -286,7 +296,12 @@
       [
         "tonsils",
         "Tonsils",
-        "Palatine tonsils are lymph tissue guards at the throat — they sample germs from food and air before you swallow. Peel the green **gate** beads beside the tongue; Blood → **Lymph** **tonsil gate** zips match **Enamel** shields — puff **tonsil gate** / **throat patrol**."
+        "Palatine tonsils are lymph tissue guards at the throat — they sample germs from food and air before you swallow. Peel the green **gate** beads beside the tongue; **Adenoids** hide higher in the nasopharynx — puff **tonsil gate** / **throat patrol**."
+      ],
+      [
+        "adenoids",
+        "Adenoids",
+        "Adenoid tissue sits behind the nasal cavity (you cannot see it in the mirror). It samples air germs like tonsils sample food. Peel the purple **nasal guard** above the soft palate; **Nasal turbinates** **turb swirl** passes air through — puff **nasal guard** / **node sniff**."
       ]
     ]
   },
@@ -380,6 +395,11 @@
         "thalamus",
         "Thalamus",
         "Most sensory messages (except smell) pause in the thalamus — a relay hub deep in the brain — before cortex “lights up.” Peel the golden **switchboard** under **Head senses**; **Optic chiasm** **chiasm trace** and Lungs → **Nose & smell** **scent memory** both route through — puff **relay flash** / **scent memory**."
+      ],
+      [
+        "meninges",
+        "Meninges",
+        "Three membrane layers (dura, arachnoid, pia) wrap the brain and spinal cord; cerebrospinal fluid cushions between them. Peel the faint **brain wrap** shell inside the skull portal — puff **csf float** / **wrap guard**. Bones → **Skull** **helmet chin** still guards outside."
       ]
     ]
   },
@@ -411,6 +431,11 @@
         "hypoglossal",
         "Hypoglossal nerve",
         "Cranial nerve XII steers tongue muscles — speech, lick, and bolus shaping for **Swallow**. Peel the yellow **tongue root** zip beside the stem; **Taste buds** **bud zip** and **Mastication** **hinge chew** share the mouth team — puff **tongue steer** / **bolus shape**."
+      ],
+      [
+        "vagus",
+        "Vagus nerve",
+        "Cranial nerve X wanders chest and belly — in the head it helps throat swallowing and slows the heart when you calm down. Peel the teal **wander cord** at the stem; **Swallow** **throat wave** and Heart → **Pacemaker** **calm dub** pair on Rest — puff **wander calm** / **throat wave**."
       ],
       [
         "myelin",
