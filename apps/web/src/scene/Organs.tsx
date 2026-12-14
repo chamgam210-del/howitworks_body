@@ -245,6 +245,7 @@ function Lungs() {
   const diaphragmMat = useMemo(() => sysMat('muscles', '#ff8787', { opacity: 0.75 }), [])
   const lungTap = insideTap('lungs', 'lungs')
   const airTap = insideTap('air', 'lungs', undefined, 'airways')
+  const bronchiHitMat = useMemo(() => sysMat('air', '#b9ecff', { opacity: 0.001, transparent: true }), [])
   const sacTap = insideTap('lungs', 'lungs', undefined, 'sacs')
   const diaphragmTap = insideTap('muscles', 'lungs', undefined, 'diaphragm')
   const sacPos = useMemo(
@@ -262,7 +263,10 @@ function Lungs() {
       </mesh>
       <Tube pts={tracheaPts} r={0.04} mat={airMat} onClick={airTap} />
       {bronchi.map((b, i) => (
-        <Tube key={i} pts={b} r={0.028} mat={airMat} onClick={airTap} />
+        <group key={i}>
+          <Tube pts={b} r={0.052} mat={bronchiHitMat} onClick={airTap} />
+          <Tube pts={b} r={0.028} mat={airMat} onClick={airTap} />
+        </group>
       ))}
       {sacPos.map((p, i) => (
         <group key={i} position={p} ref={(g) => (sacs.current[i] = g!)}>
@@ -524,7 +528,10 @@ function Gut() {
     }
     const gutFull = st.part === 'tummy' && st.sub === 'gut'
     const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
+    const bolusPrev = st.part === 'mouth' && st.sub === 'chew'
     const tummy = st.part === 'tummy'
+    mat.emissiveIntensity = stomachPrev || bolusPrev ? 0.22 + 0.12 * Math.sin(life.t * 2.4) : 0.08
+    if (stomachPrev && bolusPrev) mat.emissiveIntensity = 0.32 + 0.15 * Math.sin(life.t * 2.8)
     const waveSpd = gutFull ? 4.65 : stomachPrev ? 3.95 : tummy ? 3.25 : 3.2
     linkMat.emissiveIntensity = gutFull ? 0.45 + 0.18 * Math.sin(life.t * 2) : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) : tummy ? 0.3 : 0.2
     linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : tummy ? 0.45 : 0.35

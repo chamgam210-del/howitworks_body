@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too)."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Same yellow highway as Nerves → Action potentials — open that chip to preview the SA sparkles."
       ],
       [
         "circulation",
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs)."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs). Tap the **fork** where bronchi split — easier hit target on this chip."
       ],
       [
         "sacs",
@@ -181,7 +181,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach, where the orange stream gets thicker and faster."
       ],
       [
         "saliva",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Brain → Neurons fires the same yellow arcs inside the skull."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Brain → Neurons fires the same yellow arcs inside the skull. Heart → Pacemaker shares the gold sparkle path when this chip is open."
       ],
       [
         "reflex",
@@ -316,7 +316,7 @@
       [
         "adrenal",
         "Adrenals",
-        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops."
+        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials)."
       ],
       [
         "messengers",
@@ -337,7 +337,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
       ],
       [
         "gut",
