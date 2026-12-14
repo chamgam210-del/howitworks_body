@@ -303,6 +303,38 @@ const BOOBOO_STAGES: Stage[] = [
   { u: 0.82, part: 'skin', sub: 'layers', peel: 1, handoff: '🎀 Scab seal — healing starts!', puff: '🎀 seal' },
 ]
 
+/** Hot flush → nerve → brain thermostat. */
+const HOT_PATH = [
+  V(0.42, 1.72, 0.38),
+  V(0.28, 1.88, 0.28),
+  V(0.12, 2.15, 0.16),
+  V(0.04, 2.55, 0.1),
+  V(0.03, 2.89, 0.05),
+]
+
+const HOT_STAGES: Stage[] = [
+  { u: 0.05, part: 'skin', sub: 'layers', peel: 0.52, handoff: '🔥 Skin flushes warm!', puff: '🔥 flush' },
+  { u: 0.28, part: 'skin', sub: 'sweat', peel: 0.7, handoff: '💦 Sweat cools the heat…', puff: '💦 cool' },
+  { u: 0.55, part: 'nerves', sub: 'signals', peel: 0.88, handoff: '⚡ Hot signal races up!', puff: '⚡ hot zap' },
+  { u: 0.8, part: 'brain', sub: 'hypothalamus', peel: 1, handoff: '🌡️ Brain thermostat notices heat!', puff: '🌡️ thermo' },
+]
+
+/** Cold chill → nerve → brain thermostat. */
+const COLD_PATH = [
+  V(-0.4, 1.7, 0.36),
+  V(-0.26, 1.9, 0.26),
+  V(-0.1, 2.2, 0.14),
+  V(-0.02, 2.58, 0.1),
+  V(0.03, 2.89, 0.05),
+]
+
+const COLD_STAGES: Stage[] = [
+  { u: 0.05, part: 'skin', sub: 'layers', peel: 0.52, handoff: '❄️ Skin goes chilly blue!', puff: '❄️ chill' },
+  { u: 0.28, part: 'skin', sub: 'touch', peel: 0.7, handoff: '🧤 Touch sensors wake up…', puff: '🧤 sense' },
+  { u: 0.55, part: 'nerves', sub: 'signals', peel: 0.88, handoff: '⚡ Cold zap climbs the nerves!', puff: '⚡ cold zap' },
+  { u: 0.8, part: 'brain', sub: 'hypothalamus', peel: 1, handoff: '🌡️ Brain thermostat notices cold!', puff: '🌡️ thermo' },
+]
+
 export function SenseTrails() {
   const breathe = useStore((s) => s.breatheTrail)
   const hear = useStore((s) => s.hearTrail)
@@ -310,6 +342,8 @@ export function SenseTrails() {
   const smell = useStore((s) => s.smellTrail)
   const sip = useStore((s) => s.sipTrail)
   const booboo = useStore((s) => s.boobooTrail)
+  const hot = useStore((s) => s.hotTrail)
+  const cold = useStore((s) => s.coldTrail)
 
   return (
     <group>
@@ -391,6 +425,32 @@ export function SenseTrails() {
         doneSub="layers"
         speed={0.26}
         onClear={(v) => useStore.setState(v === undefined ? { boobooTrail: 0 } : { boobooTrail: v })}
+      />
+      <SenseTrail
+        active={hot}
+        path={HOT_PATH}
+        stages={HOT_STAGES}
+        color="#ff922b"
+        glowColor="#ffc078"
+        glowAt={[0.03, 2.89, 0.05]}
+        doneHandoff="🔥 Hot trip done — skin → nerves → thermostat!"
+        donePart="brain"
+        doneSub="hypothalamus"
+        speed={0.26}
+        onClear={(v) => useStore.setState(v === undefined ? { hotTrail: 0 } : { hotTrail: v })}
+      />
+      <SenseTrail
+        active={cold}
+        path={COLD_PATH}
+        stages={COLD_STAGES}
+        color="#74c0fc"
+        glowColor="#a5d8ff"
+        glowAt={[0.03, 2.89, 0.05]}
+        doneHandoff="❄️ Cold trip done — skin → nerves → thermostat!"
+        donePart="brain"
+        doneSub="hypothalamus"
+        speed={0.26}
+        onClear={(v) => useStore.setState(v === undefined ? { coldTrail: 0 } : { coldTrail: v })}
       />
     </group>
   )

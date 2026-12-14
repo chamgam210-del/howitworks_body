@@ -9,6 +9,7 @@ import { pinReg } from '../pins'
 import { Body } from './Body'
 import { HeadDepth } from './HeadDepth'
 import { FeedTrail } from './FeedTrail'
+import { RestTrail } from './RestTrail'
 import { JumpTrail } from './JumpTrail'
 import { SenseTrails } from './SenseTrails'
 import { Organs } from './Organs'
@@ -945,6 +946,7 @@ export default function Scene() {
       <Body />
       <FeedTrail />
       <JumpTrail />
+      <RestTrail />
       <SenseTrails />
       <HeadDepth />
       <Organs />

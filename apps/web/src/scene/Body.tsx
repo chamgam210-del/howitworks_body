@@ -59,8 +59,8 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
           <primitive object={shorts} attach="material" />
         </mesh>
         {/* Leg capsule bottoms into the shoe — no floating ankle ball */}
-        <mesh position={[0, -0.56, 0.01]} scale={[1, 1.05, 0.92]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.072, 1.22, 22, 44]} />
+        <mesh position={[0, -0.56, 0.01]} scale={[1.08, 1.05, 0.98]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.078, 1.2, 22, 44]} />
           <primitive object={skin} attach="material" />
         </mesh>
         {/* Ankle sits inside the shoe top */}
@@ -136,6 +136,7 @@ export function Body() {
   )
 
   useFrame(() => {
+    const st = useStore.getState()
     const b = life.breath
     const beat = life.beat
     // Keep plant glued to the floor unless Jump! lifts Milo.
@@ -143,10 +144,11 @@ export function Body() {
     root.current.rotation.y = Math.sin(life.t * 0.45) * 0.026
     const jump = life.excite
     const chestBoost = 1 + jump * 0.12
+    // Soft kid torso: a touch wider mid, less stick-capsule.
     torso.current.scale.set(
-      (1 + 0.07 * b + 0.02 * beat) * chestBoost,
+      (1.06 + 0.07 * b + 0.02 * beat) * chestBoost,
       (1 + 0.05 * b + 0.008 * beat) * (1 + jump * 0.1),
-      (1 + 0.1 * b + 0.018 * beat) * chestBoost,
+      (1.04 + 0.1 * b + 0.018 * beat) * chestBoost,
     )
     shoulders.current.position.y = SHOULDER_Y + 0.032 * b
     shoulders.current.rotation.x = -0.02 * b
@@ -155,22 +157,40 @@ export function Body() {
     // Lift chin off the collar so the neck column reads between shirt and face.
     head.current.position.y = 2.68 + 0.012 * b
     if (armpits.current) armpits.current.visible = world.peel > 0.55
-    const blush = 1 + 0.06 * b + life.excite * 0.08
+    const hot = st.hotTrail > 0 ? Math.min(1, st.hotTrail * 1.2) : 0
+    const cold = st.coldTrail > 0 ? Math.min(1, st.coldTrail * 1.2) : 0
+    const blush = 1 + 0.06 * b + life.excite * 0.08 + hot * 0.18
     for (const ch of [cheekL.current, cheekR.current]) {
       if (!ch) continue
       ch.scale.set(0.85 * blush, 0.55 * (1 + 0.04 * b), 0.28 * blush)
+      if (ch.material && 'color' in ch.material) {
+        ;(ch.material as THREE.MeshStandardMaterial).color.set(hot > 0.05 ? '#f08c7a' : cold > 0.05 ? '#c5d4e8' : '#f2b4a8')
+      }
+    }
+    if (m.skin && 'color' in m.skin) {
+      const skin = m.skin as THREE.MeshStandardMaterial
+      if (hot > 0.05) skin.color.setRGB(0.98, 0.78 - hot * 0.08, 0.72 - hot * 0.1)
+      else if (cold > 0.05) skin.color.setRGB(0.88 - cold * 0.06, 0.9, 0.96)
+      else skin.color.set(SKIN)
     }
   })
 
   return (
     <group ref={root}>
       <group ref={torso} position={[0, 1.68, 0]}>
-        <mesh position={[0, 0.04, 0.028]} scale={[1.02, 1.02, 0.94]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.3, 0.38, 26, 52]} />
+        <mesh position={[0, 0.04, 0.028]} scale={[1.06, 1.0, 0.96]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.31, 0.36, 26, 52]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh position={[0, -0.22, 0.014]} scale={[0.9, 0.52, 0.8]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.29, 0.16, 22, 44]} />
+        {/* Soft shoulder/sleeve starts — less stick-limb join. */}
+        {([-1, 1] as const).map((s) => (
+          <mesh key={'sh' + s} position={[s * 0.28, 0.28, 0.02]} scale={[0.42, 0.28, 0.34]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.16, 18, 14]} />
+            <primitive object={m.shirt} attach="material" />
+          </mesh>
+        ))}
+        <mesh position={[0, -0.24, 0.014]} scale={[0.98, 0.48, 0.86]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.3, 0.14, 22, 44]} />
           <primitive object={m.shorts} attach="material" />
         </mesh>
         <group ref={armpits}>

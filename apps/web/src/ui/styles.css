@@ -146,6 +146,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .paired-lessons, .all-parts { margin-top: 8px; }
 .paired-lessons summary, .all-parts summary { font-weight: 700; cursor: pointer; font-size: 15px; }
 .btn.big.feed { background: #fff3bf; border-color: #fab005; }
+.btn.big.again-btn { background: #e7f5ff; border-color: #74c0fc; }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 .pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }

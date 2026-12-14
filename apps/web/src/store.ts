@@ -17,17 +17,39 @@ export const TOUR: Part[] = ['heart', 'blood', 'lungs', 'brain', 'nerves', 'eye'
 
 const HEAD_FEATURE: Part[] = ['eye', 'ears', 'mouth']
 
-function clearOtherTrails(
-  active: Partial<
-    Record<
-      'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail' | 'smellTrail' | 'sipTrail' | 'boobooTrail',
-      number
-    >
-  >,
-) {
+export type TourKind =
+  | 'feed'
+  | 'jump'
+  | 'rest'
+  | 'breathe'
+  | 'hear'
+  | 'light'
+  | 'tickle'
+  | 'smell'
+  | 'sip'
+  | 'booboo'
+  | 'hot'
+  | 'cold'
+
+type TrailKey =
+  | 'swallowTrail'
+  | 'jumpTrail'
+  | 'restTrail'
+  | 'breatheTrail'
+  | 'hearTrail'
+  | 'lightTrail'
+  | 'tickleTrail'
+  | 'smellTrail'
+  | 'sipTrail'
+  | 'boobooTrail'
+  | 'hotTrail'
+  | 'coldTrail'
+
+function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
   return {
     swallowTrail: 0,
     jumpTrail: 0,
+    restTrail: 0,
     breatheTrail: 0,
     hearTrail: 0,
     lightTrail: 0,
@@ -35,6 +57,8 @@ function clearOtherTrails(
     smellTrail: 0,
     sipTrail: 0,
     boobooTrail: 0,
+    hotTrail: 0,
+    coldTrail: 0,
     ...active,
   }
 }
@@ -50,6 +74,7 @@ interface State {
   armFlexPing: 'biceps' | 'triceps' | null
   swallowTrail: number
   jumpTrail: number
+  restTrail: number
   breatheTrail: number
   hearTrail: number
   lightTrail: number
@@ -57,9 +82,13 @@ interface State {
   smellTrail: number
   sipTrail: number
   boobooTrail: number
+  hotTrail: number
+  coldTrail: number
   feedFood: FeedFood
+  lastTour: TourKind | null
   startFeed: (food?: FeedFood) => void
   startJumpTour: () => void
+  startRestTour: () => void
   startBreatheTour: () => void
   startHearTour: () => void
   startLightTour: () => void
@@ -67,6 +96,9 @@ interface State {
   startSmellTour: () => void
   startSipTour: () => void
   startBoobooTour: () => void
+  startHotTour: () => void
+  startColdTour: () => void
+  replayLastTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -129,6 +161,7 @@ export const useStore = create<State>((set, get) => ({
   armFlexPing: null,
   swallowTrail: 0,
   jumpTrail: 0,
+  restTrail: 0,
   breatheTrail: 0,
   hearTrail: 0,
   lightTrail: 0,
@@ -136,7 +169,10 @@ export const useStore = create<State>((set, get) => ({
   smellTrail: 0,
   sipTrail: 0,
   boobooTrail: 0,
+  hotTrail: 0,
+  coldTrail: 0,
   feedFood: 'apple',
+  lastTour: null,
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
     window.setTimeout(() => {
@@ -148,6 +184,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
       feedFood: food,
+      lastTour: 'feed',
       part: 'body',
       sub: null,
       inside: false,
@@ -163,6 +200,7 @@ export const useStore = create<State>((set, get) => ({
   startJumpTour: () => {
     set({
       ...clearOtherTrails({ jumpTrail: 0.02 }),
+      lastTour: 'jump',
       part: 'body',
       sub: null,
       inside: false,
@@ -174,9 +212,25 @@ export const useStore = create<State>((set, get) => ({
       chestCoach: false,
     })
   },
+  startRestTour: () => {
+    set({
+      ...clearOtherTrails({ restTrail: 0.02 }),
+      lastTour: 'rest',
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: false,
+      handoff: '😴 Heart → lungs settle — calm vs Jump!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
   startBreatheTour: () => {
     set({
       ...clearOtherTrails({ breatheTrail: 0.02 }),
+      lastTour: 'breathe',
       part: 'body',
       sub: null,
       inside: false,
@@ -191,6 +245,7 @@ export const useStore = create<State>((set, get) => ({
   startHearTour: () => {
     set({
       ...clearOtherTrails({ hearTrail: 0.02 }),
+      lastTour: 'hear',
       sound: true,
       part: 'body',
       sub: null,
@@ -206,6 +261,7 @@ export const useStore = create<State>((set, get) => ({
   startLightTour: () => {
     set({
       ...clearOtherTrails({ lightTrail: 0.02 }),
+      lastTour: 'light',
       flash: true,
       part: 'body',
       sub: null,
@@ -221,6 +277,7 @@ export const useStore = create<State>((set, get) => ({
   startTickleTour: () => {
     set({
       ...clearOtherTrails({ tickleTrail: 0.02 }),
+      lastTour: 'tickle',
       part: 'body',
       sub: null,
       inside: false,
@@ -235,6 +292,7 @@ export const useStore = create<State>((set, get) => ({
   startSmellTour: () => {
     set({
       ...clearOtherTrails({ smellTrail: 0.02 }),
+      lastTour: 'smell',
       part: 'body',
       sub: null,
       inside: false,
@@ -249,6 +307,7 @@ export const useStore = create<State>((set, get) => ({
   startSipTour: () => {
     set({
       ...clearOtherTrails({ sipTrail: 0.02 }),
+      lastTour: 'sip',
       part: 'body',
       sub: null,
       inside: false,
@@ -263,6 +322,7 @@ export const useStore = create<State>((set, get) => ({
   startBoobooTour: () => {
     set({
       ...clearOtherTrails({ boobooTrail: 0.02 }),
+      lastTour: 'booboo',
       part: 'body',
       sub: null,
       inside: false,
@@ -273,6 +333,79 @@ export const useStore = create<State>((set, get) => ({
       faceIntro: false,
       chestCoach: false,
     })
+  },
+  startHotTour: () => {
+    set({
+      ...clearOtherTrails({ hotTrail: 0.02 }),
+      lastTour: 'hot',
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.26,
+      excite: false,
+      handoff: '🔥 Hot flush → nerve → brain thermostat!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startColdTour: () => {
+    set({
+      ...clearOtherTrails({ coldTrail: 0.02 }),
+      lastTour: 'cold',
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.26,
+      excite: false,
+      handoff: '❄️ Cold chill → nerve → brain thermostat!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  replayLastTour: () => {
+    const { lastTour, feedFood } = get()
+    if (!lastTour) return
+    const st = get()
+    switch (lastTour) {
+      case 'feed':
+        st.startFeed(feedFood)
+        break
+      case 'jump':
+        st.startJumpTour()
+        break
+      case 'rest':
+        st.startRestTour()
+        break
+      case 'breathe':
+        st.startBreatheTour()
+        break
+      case 'hear':
+        st.startHearTour()
+        break
+      case 'light':
+        st.startLightTour()
+        break
+      case 'tickle':
+        st.startTickleTour()
+        break
+      case 'smell':
+        st.startSmellTour()
+        break
+      case 'sip':
+        st.startSipTour()
+        break
+      case 'booboo':
+        st.startBoobooTour()
+        break
+      case 'hot':
+        st.startHotTour()
+        break
+      case 'cold':
+        st.startColdTour()
+        break
+    }
   },
   showLabels: false,
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),

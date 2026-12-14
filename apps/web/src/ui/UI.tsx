@@ -275,11 +275,14 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
     { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: onFeedPick },
     { id: 'sip', emoji: '🥤', name: 'Sip', ready: true, onPlay: () => useStore.getState().startSipTour() },
     { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
+    { id: 'rest', emoji: '😴', name: 'Rest', ready: true, onPlay: () => useStore.getState().startRestTour() },
     { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: true, onPlay: () => useStore.getState().startBreatheTour() },
     { id: 'smell', emoji: '👃', name: 'Smell', ready: true, onPlay: () => useStore.getState().startSmellTour() },
     { id: 'hear', emoji: '👂', name: 'Hear', ready: true, onPlay: () => useStore.getState().startHearTour() },
     { id: 'light', emoji: '🔦', name: 'Light', ready: true, onPlay: () => useStore.getState().startLightTour() },
     { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: true, onPlay: () => useStore.getState().startTickleTour() },
+    { id: 'hot', emoji: '🔥', name: 'Hot', ready: true, onPlay: () => useStore.getState().startHotTour() },
+    { id: 'cold', emoji: '❄️', name: 'Cold', ready: true, onPlay: () => useStore.getState().startColdTour() },
     { id: 'booboo', emoji: '🩹', name: 'Booboo', ready: true, onPlay: () => useStore.getState().startBoobooTour() },
   ]
   return (
@@ -4451,6 +4454,23 @@ export function UI() {
   const [parentTipsOpen, setParentTipsOpen] = useState(false)
   const jumpTrail = useStore((s) => s.jumpTrail)
   const tickleTrail = useStore((s) => s.tickleTrail)
+  const lastTour = useStore((s) => s.lastTour)
+  const tourBusy = useStore(
+    (s) =>
+      s.jumpTrail > 0 ||
+      s.tickleTrail > 0 ||
+      s.swallowTrail > 0 ||
+      s.restTrail > 0 ||
+      s.hotTrail > 0 ||
+      s.coldTrail > 0 ||
+      s.breatheTrail > 0 ||
+      s.hearTrail > 0 ||
+      s.lightTrail > 0 ||
+      s.smellTrail > 0 ||
+      s.sipTrail > 0 ||
+      s.boobooTrail > 0,
+  )
+  const showAgain = !!lastTour && !tourBusy && !welcome
   const showArmSide = part === 'arm' || jumpTrail > 0 || tickleTrail > 0
   useEffect(() => {
     setLayerMore(false)
@@ -4689,6 +4709,15 @@ export function UI() {
           {!focused && (
             <button className="btn big feed tours-btn" onClick={() => setToursOpen(true)}>
               🎮 <b>Tours</b>
+            </button>
+          )}
+          {showAgain && (
+            <button
+              className="btn big again-btn"
+              onClick={() => useStore.getState().replayLastTour()}
+              aria-label="Play last tour again"
+            >
+              🔁 <b>Again</b>
             </button>
           )}
           {!focused && (
