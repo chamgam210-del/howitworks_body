@@ -184,12 +184,13 @@ function ImmuneTraffic() {
   useFrame((_, dt) => {
     const st = useStore.getState()
     const plate = st.part === 'blood' && st.sub === 'platelets'
+    const marrowPrev = st.part === 'bones' && st.sub === 'marrow'
     const skinDef = st.part === 'skin' && st.sub === 'defense'
-    const on = plate || skinDef
-    const dim = skinDef && !plate && !st.excite
+    const on = plate || skinDef || marrowPrev
+    const dim = skinDef && !plate && !st.excite && !marrowPrev
     const chase = st.excite && (plate || skinDef) && life.excite > 0.25
     wMat.userData.mult = on ? (dim ? 0.55 : 1) : 0
-    pMat.userData.mult = plate ? 1 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
+    pMat.userData.mult = plate ? 1 : marrowPrev ? 0.5 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
     germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
     const rush = 1 + life.excite * (chase ? 4.5 : 2.2) + life.vent * 0.5
@@ -340,20 +341,33 @@ function DefensePatrolLink() {
   )
 }
 
+function MarrowPlateletLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const marrow = part === 'bones' && sub === 'marrow'
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!marrow && !plate) return null
+  const path = [V(0.2, 0.95, 0.02), V(0.15, 1.28, 0.03), V(0.1, 1.62, 0.06), V(0.08, 1.9, 0.1)]
+  return (
+    <Pulses poly={path} count={plate ? 4 : 3} speed={plate ? 0.13 : 0.1} size={0.012} color="#ffd43b" sys="vessels" phase={0.2} />
+  )
+}
+
 function MarrowBloodLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const excite = useStore((s) => s.excite)
   const marrow = part === 'bones' && sub === 'marrow'
   const cells = part === 'blood' && sub === 'cells'
-  if (!marrow && !cells) return null
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!marrow && !cells && !plate) return null
   const jump = excite && (marrow || cells)
   const path = [V(0.2, 0.95, 0.02), V(0.16, 1.38, 0.04), V(0.11, 1.72, 0.08), V(0.08, 1.95, 0.12)]
   return (
     <Pulses
       poly={path}
-      count={jump ? 7 : marrow ? 5 : cells ? 4 : 2}
-      speed={jump ? 0.38 + life.excite * 0.25 : marrow ? 0.2 : 0.13}
+      count={jump ? 7 : marrow ? 5 : cells ? 4 : plate ? 3 : 2}
+      speed={jump ? 0.38 + life.excite * 0.25 : marrow ? 0.2 : plate ? 0.11 : 0.13}
       size={jump ? 0.016 : 0.014}
       color="#ff6b6b"
       sys="vessels"
@@ -473,8 +487,11 @@ function CapillaryMesh() {
     const on = st.part === 'blood' && st.sub === 'capillaries'
     const filterLink = st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')
     const nephron = st.part === 'kidneys' && st.sub === 'nephron'
+    const capJump = st.excite && (on || filterLink || nephron)
     mat.userData.mult = on ? 1 : filterLink ? 0.52 : 0.12
-    mat.emissiveIntensity = nephron || on ? 0.28 + 0.15 * Math.sin(life.t * 2.5) : filterLink ? 0.22 : 0.15
+    mat.emissiveIntensity = capJump
+      ? 0.34 + 0.2 * life.excite + 0.1 * Math.sin(life.t * 4)
+      : nephron || on ? 0.28 + 0.15 * Math.sin(life.t * 2.5) : filterLink ? 0.22 : 0.15
     if (!im.current) return
     const t = life.t
     for (let i = 0; i < sites.length; i++) {
@@ -510,6 +527,7 @@ export function Blood() {
       <CortisolSurge />
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
+      <MarrowPlateletLink />
       <DefensePatrolLink />
       <ArmBloodArteryLink />
       <VeinLegPumpLink />

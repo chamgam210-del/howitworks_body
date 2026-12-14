@@ -19,6 +19,18 @@ function ThyroidMouthLink() {
   )
 }
 
+function PituitaryGrowthLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pit = part === 'hormones' && sub === 'pituitary'
+  const joints = part === 'bones' && sub === 'joints'
+  if (!pit && !joints) return null
+  const path = [V(0, 2.84, -0.06), V(0.08, 2.35, 0.02), V(0.18, 1.62, 0.04), V(0.2, 1.22, 0.02)]
+  return (
+    <Pulses poly={path} count={pit && joints ? 4 : 3} speed={0.1 + (pit ? 0.04 : 0.02)} size={0.012} color="#b8f2ff" sys="hormones" phase={0.55} />
+  )
+}
+
 function PituitaryAdhLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -89,10 +101,11 @@ export function Hormones() {
     drops.current.instanceMatrix.needsUpdate = true
     const adhLink = st.part === 'kidneys' && st.sub === 'adh'
     const pitTeach = st.part === 'hormones' && st.sub === 'pituitary'
+    const growthLink = st.part === 'bones' && st.sub === 'joints'
     const adrenalBurst =
       st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') && st.excite
     mat.emissiveIntensity = adrenalBurst ? 0.45 + 0.35 * life.bounce
-      : adhLink || pitTeach ? 0.32 + 0.2 * Math.sin(life.t * 2.5) : 0.25
+      : adhLink || pitTeach ? 0.32 + 0.2 * Math.sin(life.t * 2.5) : growthLink ? 0.28 + 0.14 * Math.sin(life.t * 1.8) : 0.25
     const s = 1 + (st.excite ? 0.25 * life.bounce : 0.05 * Math.sin(life.t * 2))
     const ad = adrenalBurst ? 1.35 : 1
     if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
@@ -125,6 +138,7 @@ export function Hormones() {
       <StressFeedback />
       <ThyroidMouthLink />
       <PituitaryAdhLink />
+      <PituitaryGrowthLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>

@@ -67,12 +67,12 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Same defenders rush on Skin → Immune patrol — **Jump!** there too to sync the chase and amber platelet motes under the skin."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Bones → **Marrow** glows leg marrow and sends a steady amber platelet highway toward the vessels (red cell path still slower without Jump!)."
       ],
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Kidneys → **Nephron** or **Filtration** previews the glomerulus knob at the mesh end — steady pink pulses without Jump!. Watch faint green motes too: lymph picking up leaked fluid (full story on **Lymph**)."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Kidneys → **Nephron** sends steady pink glomerulus pulses; press **Jump!** for green waste zips racing capillary mesh → nephron knob. Watch faint green lymph motes too (**Lymph**)."
       ],
       [
         "lymph",
@@ -145,12 +145,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Ears → **Vestibulocochlear nerve** or Brain → **Memory** previews the same yellow auditory highway without Sounds on."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Ears → **Semicircular canals** sways the loops and sends a faint yellow↔purple bridge toward balance — same vestibulocochlear bundle."
       ],
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Balance** or **Cerebellum** previews the same purple knob and canal loops steady — purple pulses bridge inner ear and brain."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. **Cochlea** previews a slow yellow hearing stem beside the purple canal bridge — hearing and balance share the inner ear."
       ],
       [
         "brain",
@@ -181,7 +181,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach, where the orange stream gets thicker and faster. Cyan **airway** bubbles preview toward the lungs while you chew."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Orange bolus dots slide toward the stomach — Tummy → **Intestines** picks them up with a green peristalsis bridge while this chip is open. Cyan **airway** bubbles preview toward the lungs while you chew."
       ],
       [
         "saliva",
@@ -306,7 +306,7 @@
       [
         "pituitary",
         "Pituitary",
-        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated — open that chip to see the loop back."
+        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated. Bones → **Joints & fluid** catches slow sky-blue growth pulses to the knees — cartilage lengthening cartoon, no Jump!."
       ],
       [
         "thyroid",
@@ -337,7 +337,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. **Saliva** from the mouth previews as pale blue motes easing the acid load. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. **Bile & gallbladder** previews yellow drips from the green sac into the duodenum beside the stomach — fat emulsion on the way. Press Jump! for a silly burp bubble."
       ],
       [
         "gut",
@@ -347,12 +347,12 @@
       [
         "liver",
         "Liver",
-        "The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach. Open **Bile & gallbladder** for the full yellow drip animation from the green sac tucked under the liver."
+        "The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach. Open **Bile & gallbladder** for the full yellow drip animation from the green sac tucked under the liver. **Stomach** chip previews the same sac squeeze and yellow duct motes toward chyme."
       ],
       [
         "bile",
         "Bile & gallbladder",
-        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Liver** previews the gall bladder and slower yellow trickle from the same factory."
+        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Stomach** catches the duct bridge from gall sac to mixer — slower trickle without opening Liver."
       ],
       [
         "pancreas",
@@ -388,12 +388,12 @@
       [
         "joints",
         "Joints & fluid",
-        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too. Muscles → **Smooth** ripples the belly band and sends teal pulses up from the knees — organs squeeze with joint glide."
+        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too. Hormones → **Pituitary** sends slow sky-blue growth hormone zips to the knees when you read about joints. Muscles → **Smooth** still ripples the belly band."
       ],
       [
         "marrow",
         "Marrow",
-        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Cells & plasma** previews the same red highway; **Jump!** on either chip races newborn cells into the vessels (no lungs chip needed)."
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Cells & plasma** previews the red highway; **Platelets & WBC** adds a separate amber trail from the femur — no Jump! needed. **Jump!** still races newborn cells on either marrow or cells chip."
       ]
     ]
   },
@@ -404,7 +404,7 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Blood → **Capillaries** lights the fuzzy mesh that feeds the glomerulus — same steady link as Filtration."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Blood → **Capillaries** lights the mesh; **Jump!** sends bright green waste/nutrient zips along the capillary↔glomerulus bridge."
       ],
       [
         "filter",
