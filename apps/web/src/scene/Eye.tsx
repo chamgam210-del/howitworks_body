@@ -53,9 +53,10 @@ export function Eye({ x }: { x: number }) {
     const g = life.gaze
     ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
-    const target = st.flash ? 0.5 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
+    const target = st.flash ? 0.32 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
-    pupil.current.scale.set(s, s, 1)
+    pupil.current.scale.setScalar(s)
+    pupil.current.position.z = R * 1.022 * (1 - s)
     lensRef.current.scale.z = 0.45 + (st.flash ? 0 : 0.0)
   })
 
@@ -94,7 +95,7 @@ export function Eye({ x }: { x: number }) {
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
         <primitive object={nerveMat} attach="material" />
       </mesh>
-      <Pulses curve={nerve} count={3} speed={0.5} size={0.012} color="#fff36b" sys="nerves" />
+      <Pulses curve={nerve} count={3} speed={0.5} size={0.008} color="#fff36b" sys="nerves" />
       <mesh position={[0.04, 0.045, R * 1.03]}>
         <sphereGeometry args={[0.014, 10, 8]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />

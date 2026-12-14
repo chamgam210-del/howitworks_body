@@ -1,11 +1,14 @@
 import * as THREE from 'three'
 import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, PerformanceMonitor } from '@react-three/drei'
+import { useState } from 'react'
 import { pinReg } from '../pins'
 import { Body } from './Body'
 import { Organs } from './Organs'
-import { applyAlpha, applyShell, clipPlane, cur, highlight, tap, world, type Sys } from '../materials'
+import { Flash } from './Flash'
+import { lubDub, breathSound } from '../audio'
+import { applyAlpha, applyShell, clipPlane, heartPlane, cur, highlight, tap, world, type Sys } from '../materials'
 import { focusFor, PARTS, visFor } from '../data'
 import { life, updateLife } from '../life'
 import { useStore } from '../store'
@@ -24,11 +27,22 @@ function Driver() {
   const q = useMemo(() => new THREE.Vector3(), [])
   const inited = useRef(false)
   const vo = useRef(0.1)
+  const heartOff = useRef(0.6)
+  const hc = useMemo(() => new THREE.Vector3(), [])
 
   useFrame((state, dtRaw) => {
     const dt = Math.min(dtRaw, 0.05)
     const st = useStore.getState()
+    const prevBeat = life.beatT % 1
+    const prevBreath = life.breathT % 1
     updateLife(dt, st.excite)
+    if (st.sound) {
+      const nb = life.beatT % 1
+      if (prevBeat > nb || (prevBeat < 0.1 && nb >= 0.1)) lubDub()
+      const nr = life.breathT % 1
+      if (prevBreath > nr) breathSound(true)
+      else if (prevBreath < 0.5 && nr >= 0.5) breathSound(false)
+    }
 
     const vis = visFor(st.part, st.sub)
     if (!inited.current) {
@@ -67,6 +81,10 @@ function Driver() {
     if (hud.lung) hud.lung.style.transform = `scale(${0.85 + 0.45 * life.breath})`
     if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1)))
     if (hud.br) hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.6)))
+
+    const open = st.part === 'heart' && (st.sub === 'atria' || st.sub === 'ventricles') ? 0 : 0.6
+    heartOff.current += (open - heartOff.current) * (1 - Math.exp(-dt * 4))
+    heartPlane.setFromNormalAndCoplanarPoint(n.clone().negate(), hc.set(0.1, 1.98, 0.1).addScaledVector(n, heartOff.current))
 
     const portrait = size.width < size.height
     const wide = size.width >= 760 && !portrait
@@ -176,13 +194,15 @@ function Floor() {
 }
 
 export default function Scene() {
+  const [dpr, setDpr] = useState(1.75)
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={dpr}
       camera={{ fov: 36, near: 0.05, far: 60, position: [1, 2, 7.2] }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }}
       onCreated={({ gl }) => {
         gl.localClippingEnabled = true
+        ;(window as any).__gl = gl
         gl.setClearColor(0x000000, 0)
         gl.toneMapping = THREE.ACESFilmicToneMapping
         gl.toneMappingExposure = 1.05
@@ -196,11 +216,13 @@ export default function Scene() {
       <directionalLight position={[3, 6, 5]} intensity={2.1} color="#fff2e0" />
       <directionalLight position={[-5, 3, 3]} intensity={0.9} color="#cfe3ff" />
       <directionalLight position={[0, 4, -6]} intensity={0.9} color="#ffd6f0" />
+      <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.5))} flipflops={3} />
       <Driver />
       <CameraRig />
       <Floor />
       <Body />
       <Organs />
+      <Flash />
     </Canvas>
   )
 }

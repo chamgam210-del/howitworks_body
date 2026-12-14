@@ -9,6 +9,8 @@ interface State {
   side: 1 | -1
   excite: boolean
   flash: boolean
+  sound: boolean
+  toggleSound: () => void
   toggleFlash: () => void
   reading: boolean
   focusPart: (p: Part, side?: 1 | -1) => void
@@ -26,6 +28,8 @@ export const useStore = create<State>((set, get) => ({
   side: 1,
   excite: false,
   flash: false,
+  sound: false,
+  toggleSound: () => set((s) => ({ sound: !s.sound })),
   toggleFlash: () => set((s) => ({ flash: !s.flash })),
   reading: false,
   focusPart: (part, side) => set({ part, sub: null, side: side ?? get().side }),

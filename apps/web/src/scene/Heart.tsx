@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat, cur, world } from '../materials'
+import { sysMat, cur, world, heartPlane } from '../materials'
 import { life } from '../life'
-import { V, hover, unhover, insideTap } from './common'
+import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
   const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, r, 6, false), [pts, r])
@@ -21,9 +21,9 @@ export function Heart() {
 
   const m = useMemo(
     () => ({
-      muscle: sysMat('heart', '#ff3d63', { opacity: 0.88, emissiveIntensity: 0.15 }),
-      muscleDark: sysMat('heart', '#e0264f', { opacity: 0.88 }),
-      atrium: sysMat('heart', '#ff7a93', { opacity: 0.8 }),
+      muscle: sysMat('heart', '#ff3d63', { opacity: 0.88, emissiveIntensity: 0.15, clippingPlanes: [heartPlane] }),
+      muscleDark: sysMat('heart', '#e0264f', { opacity: 0.88, clippingPlanes: [heartPlane] }),
+      atrium: sysMat('heart', '#ff7a93', { opacity: 0.8, clippingPlanes: [heartPlane] }),
       aorta: sysMat('heart', '#ff2e2e'),
       pulm: sysMat('heart', '#4d8dff'),
       cava: sysMat('heart', '#2f6bff'),
@@ -71,6 +71,8 @@ export function Heart() {
       <mesh ref={la} position={[0.11, 0.1, -0.06]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
+      <Pulses poly={[V(-0.11, 0.1, 0.0), V(-0.09, 0.0, 0.03), V(-0.05, -0.07, 0.05), V(-0.04, 0.1, 0.06), V(-0.1, 0.24, 0.03)]} count={5} speed={0.35} size={0.016} color="#4d8dff" sys="heart" />
+      <Pulses poly={[V(0.11, 0.12, -0.06), V(0.1, 0.02, -0.03), V(0.07, -0.08, 0.0), V(0.06, 0.12, -0.02), V(0.09, 0.26, -0.05)]} count={5} speed={0.35} size={0.016} color="#ff2e2e" sys="heart" phase={0.1} />
       <mesh ref={ring} material={ringMat} position={[0.02, 0, 0.1]}>
         <ringGeometry args={[0.8, 1, 32]} />
       </mesh>

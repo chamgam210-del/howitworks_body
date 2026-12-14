@@ -6,6 +6,8 @@ export type Sys =
 
 export const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100)
 
+export const heartPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100)
+
 export const world = { peel: 0 }
 export const cur: Record<string, number> = {}
 export const highlight = new Set<string>()

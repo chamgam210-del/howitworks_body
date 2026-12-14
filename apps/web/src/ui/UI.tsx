@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, type Part } from '../store'
 import { PARTS } from '../data'
+import { unlockAudio } from '../audio'
 import { canSpeak, speak, stopSpeaking } from '../speech'
 
 interface PinDef { id: string; emoji: string; label: string; pos: [number, number, number]; inOnly?: boolean; onTap: () => void }
@@ -76,7 +77,7 @@ function PinLayer() {
 }
 
 export function UI() {
-  const { part, sub, inside, excite, flash, reading } = useStore()
+  const { part, sub, inside, excite, flash, reading, sound } = useStore()
   const st = useStore.getState()
   const info = PARTS[part]
   const subInfo = info.subs.find((s) => s.id === sub)
@@ -163,6 +164,9 @@ export function UI() {
               🔦 <b>{flash ? 'Lights off' : 'Flashlight'}</b>
             </button>
           )}
+          <button className={'btn big snd' + (sound ? ' on' : '')} onClick={() => { st.toggleSound(); unlockAudio() }} aria-label="Body sounds">
+            {sound ? '🔔' : '🔕'} <b>Sounds</b>
+          </button>
           <button className={'btn big jump' + (excite ? ' on' : '')} onClick={st.toggleExcite}>
             🏃 <b>{excite ? 'Rest' : 'Jump!'}</b>
           </button>
