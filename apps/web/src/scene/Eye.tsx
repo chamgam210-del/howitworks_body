@@ -393,7 +393,7 @@ export function Eye({ x }: { x: number }) {
     m.iris.emissiveIntensity =
       stressDilate ? 0.28 + 0.2 * Math.sin(life.t * 6)
       : adrenalChip && globalEye && !st.excite ? 0.18 + 0.12 * Math.sin(life.t * 2.5)
-      : pupilTeach || stressPrev ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
+      : pupilTeach || stressPrev ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08 + 0.03 * life.breath
     lensRef.current.scale.z =
       st.flash ? 0.58 + 0.08 * Math.sin(life.t * 6) : 0.45 + (lensOn ? 0.12 * Math.sin(life.t * 1.5) : 0)
     if (st.flash && lensOn) {
