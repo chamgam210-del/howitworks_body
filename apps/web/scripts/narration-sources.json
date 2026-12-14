@@ -126,6 +126,11 @@
         "Ethmoid air cells form a honeycomb between your eyes — they drain into the nose and can ache with sinus pressure. Peel the gold **bee hive** beside the bridge; **Cribriform plate** **scent sieve** sits above — puff **hive drip** / **sinus haze**."
       ],
       [
+        "frontal",
+        "Frontal sinus",
+        "Frontal sinuses sit in your forehead bone — they warm inhaled air and lighten the skull. Peel the pale **brow vault** pockets above the nose bridge; **Ethmoid** **hive drip** and **Sinuses** **sinus haze** share pressure motes — puff **brow haze** / **sniff breeze**."
+      ],
+      [
         "turbinates",
         "Nasal turbinates",
         "Curled shelves of bone and mucosa inside the nose slow airflow so it warms and wets before hitting the lungs. Peel the green **scroll** ridges in the sniff path; **Nose & smell** **sniff trail** and **Sinuses** **sinus haze** share warmed-air motes — puff **turb swirl** / **sniff breeze**."
@@ -174,7 +179,12 @@
       [
         "ciliary",
         "Ciliary body",
-        "The ciliary body makes aqueous humor (clear fluid) and squeezes the lens for focus. Peel the teal **focus crown** behind the iris; **Lens** accommodation and **Meibomian** tear layers still tie in — puff **aqueous drip** / **focus fovea** with Flashlight."
+        "The ciliary body makes aqueous humor (clear fluid) and squeezes the lens for focus. Peel the teal **focus crown** behind the iris; **Aqueous humor** **chamber drip** fills the front chamber — puff **aqueous drip** / **focus fovea** with Flashlight."
+      ],
+      [
+        "aqueous",
+        "Aqueous humor",
+        "Aqueous humor is clear fluid between cornea and lens — it nourishes the cornea and keeps eye pressure steady. Peel the light **chamber drip** behind the iris ring; **Ciliary body** **focus crown** still pumps it — puff **chamber drip** / **aqueous drip**."
       ],
       [
         "pupil",
@@ -266,6 +276,11 @@
         "malleus",
         "Malleus (hammer)",
         "The malleus is the hammer ossicle — it grips the eardrum and passes vibration to the anvil (incus). Peel the peach **hammer bead** nearest the drum; **Tensor tympani** **drum tug** stiffens this link when you chew — puff **hammer amp** / **wave drum**."
+      ],
+      [
+        "incus",
+        "Incus (anvil)",
+        "The incus is the middle anvil ossicle — it bridges hammer to stirrup in the middle-ear chain. Peel the copper **anvil link** between hammer and stirrup; **Malleus** **hammer amp** and **Stapes** **stirrup tap** still wiggle — puff **anvil link** / **bone amp**."
       ],
       [
         "stapes",
@@ -412,6 +427,11 @@
         "parotid",
         "Parotid gland",
         "The parotid is the largest salivary gland — it sits in front of the ear and squirts saliva near the upper molars. Peel the yellow **cheek squirt** bubble beside the ear; **Glossopharyngeal** **parotid zip** and **Saliva** **wet foam** share chew timing — puff **cheek squirt** / **gland drip**."
+      ],
+      [
+        "submandibular",
+        "Submandibular gland",
+        "The submandibular gland sits under the jaw angle and drips saliva near the floor of the mouth — much of your quiet drool between meals comes from here. Peel the teal **jaw drip** under the chin; **Parotid** **cheek squirt** and **Saliva** **wet gate** share chew — puff **jaw drip** / **wet foam**."
       ],
       [
         "tonsils",
