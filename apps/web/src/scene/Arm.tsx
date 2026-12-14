@@ -184,23 +184,38 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.38, -0.02, 0.02]} rotation={[0, -side * 0.05, -side * 0.045]}>
-      <mesh scale={[0.96, 0.44, 0.78]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.09, 22, 16]} />
+    // Slight A-stance: arms hang outward so they don’t hide the legs.
+    <group position={[side * 0.42, -0.08, 0.02]} rotation={[0.04, -side * 0.08, -side * 0.14]}>
+      <mesh scale={[1.02, 0.48, 0.82]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.095, 22, 16]} />
         <primitive object={shirt} attach="material" />
       </mesh>
-      <mesh ref={skinSleeve} position={[0, -0.38, 0.016]} scale={[0.94, 1.38, 0.9]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-        <capsuleGeometry args={[0.082, 0.94, 18, 36]} />
+      {/* Blue sleeve start — readable cuff before pale forearm */}
+      <mesh position={[0, -0.16, 0.01]} scale={[1.02, 0.72, 0.95]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.086, 0.22, 16, 32]} />
+        <primitive object={shirt} attach="material" />
+      </mesh>
+      <mesh ref={skinSleeve} position={[0, -0.52, 0.016]} scale={[0.92, 1.05, 0.88]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+        <capsuleGeometry args={[0.078, 0.72, 18, 36]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <group ref={outsideHand} position={[0, -0.92, 0.04]} visible={false}>
-        <mesh scale={[0.92, 0.62, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-          <sphereGeometry args={[0.082, 18, 14]} />
+      <group ref={outsideHand} position={[0, -0.98, 0.04]} visible={false}>
+        {/* Cuff ring so mitt reads as a hand, not a knee blob */}
+        <mesh position={[0, 0.08, 0]} scale={[1.05, 0.35, 1]} raycast={skinRaycast}>
+          <torusGeometry args={[0.07, 0.018, 8, 18]} />
+          <primitive object={shirt} attach="material" />
+        </mesh>
+        <mesh scale={[1.15, 0.72, 0.95]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[0.1, 18, 14]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0.02]}>
-          <circleGeometry args={[0.07, 16]} />
-          <meshBasicMaterial color="#2a1848" transparent opacity={0.18} depthWrite={false} />
+        <mesh position={[side * 0.055, 0.02, 0.02]} scale={[0.42, 0.5, 0.42]} raycast={skinRaycast} onClick={armTap}>
+          <sphereGeometry args={[0.045, 12, 10]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0.02]}>
+          <circleGeometry args={[0.09, 16]} />
+          <meshBasicMaterial color="#2a1848" transparent opacity={0.2} depthWrite={false} />
         </mesh>
       </group>
       <group ref={upper}>
