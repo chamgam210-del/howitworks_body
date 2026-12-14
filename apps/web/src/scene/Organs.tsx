@@ -645,6 +645,22 @@ function NephronCapillaryNutrientLink() {
   )
 }
 
+function RibSpineStackRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const spine = part === 'bones' && sub === 'spine'
+  if (!ribs && !spine) return null
+  const stack = [V(0, 2.02, 0.19), V(0, 1.85, -0.04), V(0, 1.55, -0.07), V(0, 1.35, -0.06)]
+  const spd = 0.12 + life.breath * 0.18
+  return (
+    <>
+      <Pulses poly={stack} count={ribs && spine ? 6 : 5} speed={spd} size={0.013} color="#e3f9ff" sys="ribs" />
+      <Pulses poly={stack} count={4} speed={spd * 0.95} size={0.012} color="#ffe066" sys="spine" phase={0.28} />
+    </>
+  )
+}
+
 function RibAirwayLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -989,6 +1005,22 @@ function PacemakerVentricleLink() {
     <>
       <Pulses poly={saToVent} count={pace && vent ? 6 : pace || vent ? 5 : 3} speed={lub} size={0.015} color="#ffe066" sys="nerves" />
       <Pulses poly={[V(0.06, 1.96, 0.14), V(0.1, 1.98, 0.1), V(0.12, 1.99, 0.08)]} count={4} speed={lub * 1.05} size={0.014} color="#ff5d7a" sys="heart" phase={0.12} />
+    </>
+  )
+}
+
+function NephronAdhTubuleRingLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!neph && !adh) return null
+  const tubule = [V(-0.2, 1.52, -0.08), V(-0.16, 1.6, 0.02), V(-0.12, 1.66, 0.1), V(-0.08, 1.7, 0.14)]
+  const spd = 0.13 + life.bladder * 0.12 + (adh ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={tubule} count={neph && adh ? 6 : 5} speed={spd} size={0.012} color="#74c0fc" sys="kidneys" />
+      <Pulses poly={tubule} count={4} speed={spd * 0.9} size={0.011} color="#63e6be" sys="kidneys" phase={0.48} />
     </>
   )
 }
@@ -1978,6 +2010,7 @@ export function Organs() {
       <NephronCapillaryNutrientLink />
       <StomachBileLink />
       <BilePancreasLink />
+      <RibSpineStackRecallLink />
       <RibAirwayLink />
       <RibCirculationLink />
       <VentricleRibsCagePumpLink />
@@ -2012,6 +2045,7 @@ export function Organs() {
       <HemispheresZapsLink />
       <BladderAdhLink />
       <CerebellumReflexLink />
+      <NephronAdhTubuleRingLink />
       <NephronAdhReclaimLink />
       <ReflexSpinalLink />
       <RibDiaphragmLink />

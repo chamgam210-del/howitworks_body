@@ -196,8 +196,11 @@ function Driver() {
       const onBody = st.part === 'body' && world.peel < 0.2
       const pupilChip = st.part === 'eye' && st.sub === 'pupil'
       const stressHorm = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
-      if (stressHUD && pupilChip) puff.textContent = st.excite ? '👁 dilate · sprint' : '👁 dilate preview'
-      else if (stressHUD && stressHorm && st.excite) puff.textContent = '👁 dilate · sprint'
+      if (stressHUD && pupilChip)
+        puff.textContent =
+          st.excite && life.blink > 0.32 ? '👁 sprint blink' : st.excite ? '👁 dilate · sprint' : '👁 dilate preview'
+      else if (stressHUD && stressHorm && st.excite)
+        puff.textContent = life.blink > 0.32 ? '👁 sprint blink' : '👁 dilate · sprint'
       else if (twoLoopHUD && st.part === 'heart' && st.sub === 'circulation') puff.textContent = '🫀 sternum pump'
       else if (twoLoopHUD) puff.textContent = '🔁 two loops'
       else if (st.part === 'heart' && st.sub === 'vessels')
@@ -217,7 +220,14 @@ function Driver() {
       else if (st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'pituitary') && !st.excite)
         puff.textContent = '🌿 calm · feedback'
       else if (st.part === 'bones' && st.sub === 'ribs')
-        puff.textContent = life.breath > 0.58 ? '↑ cage fill' : life.breath < 0.42 ? 'cage settle' : '🛡️ cage breeze'
+        puff.textContent =
+          life.breath > 0.58
+            ? '↑ cage fill'
+            : life.breath < 0.42
+              ? 'cage settle'
+              : life.breath > 0.45
+                ? '🪜 stack recall'
+                : '🛡️ cage breeze'
       else if (atriaAirHUD)
         puff.textContent =
           st.part === 'lungs' && st.sub === 'airways' && life.breath > 0.58
@@ -234,7 +244,8 @@ function Driver() {
       else if (st.part === 'skin' && st.sub === 'defense') puff.textContent = st.excite ? '🛡️ rush nodes' : '🛡️ steady patrol'
       else if (st.part === 'tummy' && st.sub === 'bile') puff.textContent = '🍋 emulsify team'
       else if (st.part === 'tummy' && st.sub === 'pancreas') puff.textContent = '🦋 throttle meet'
-      else if (st.part === 'mouth' && st.sub === 'enamel') puff.textContent = '💧 wet shield'
+      else if (st.part === 'mouth' && st.sub === 'enamel')
+        puff.textContent = life.chew > 0.35 ? '🛡️ shield grind' : '💧 wet shield'
       else if (st.part === 'skin' && st.sub === 'melanin') puff.textContent = st.excite ? '☀️ UV shield' : '☀️ vitamin trail'
       else if (st.part === 'tummy' && st.sub === 'gut') puff.textContent = '🔄 waste return'
       else if (st.part === 'blood' && st.sub === 'arteries' && !st.excite)
@@ -249,7 +260,7 @@ function Driver() {
           life.breath > 0.55 && life.atria > 0.42
             ? '🫀 wave echo'
             : life.atria > 0.42
-              ? '🫀 return root'
+              ? '🫀 root echo'
               : '🍽️ post-meal return'
       else if (st.part === 'kidneys' && st.sub === 'filter')
         puff.textContent =
@@ -258,10 +269,13 @@ function Driver() {
             : life.bladder > 0.38
               ? '💧 coil ring'
               : '💧 coach ring'
-      else if (st.part === 'kidneys' && st.sub === 'adh' && life.bladder > 0.38)
-        puff.textContent = '💧 coil ring'
       else if (st.part === 'kidneys' && st.sub === 'nephron')
-        puff.textContent = life.vent > 0.45 ? '💜 pressure coil' : '💓 pressure pulse'
+        puff.textContent =
+          life.vent > 0.45
+            ? '💜 pressure coil'
+            : life.bladder > 0.38
+              ? '💧 tubule ring'
+              : '💓 pressure pulse'
       else if (st.part === 'mouth' && st.sub === 'tongue')
         puff.textContent = life.chew > 0.35 ? '👅 taste gate' : '👅 taste wet'
       else if (st.part === 'bones' && st.sub === 'skull') puff.textContent = '⛑️ helmet split'
@@ -274,7 +288,8 @@ function Driver() {
       else if (st.part === 'brain' && st.sub === 'memory' && !st.sound)
         puff.textContent = st.excite ? '🧠 recall coach' : '🪖 helmet recall'
       else if (st.part === 'skin' && st.sub === 'touch') puff.textContent = st.excite ? '🌡️ heat flush' : life.bladder > 0.38 ? '🏜️ dry skin' : '🌡️ thermal zip'
-      else if (st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '🏜️ dry skin zip'
+      else if (st.part === 'kidneys' && st.sub === 'adh')
+        puff.textContent = life.bladder > 0.38 ? '💧 tubule ring' : '🏜️ dry skin zip'
       else if (st.part === 'heart' && st.sub === 'valves')
         puff.textContent =
           life.vent > 0.52
@@ -326,7 +341,13 @@ function Driver() {
                   : '🥁 lub · dub'
       else if (st.part === 'ears' && st.sub === 'drum')
         puff.textContent =
-          life.vent > 0.54 ? '🥁 ripple dub' : life.vent > 0.5 ? '🥁 dub wiggle' : life.vent > 0.42 ? '🥁 ripple lub' : '🥁 lub · dub'
+          life.vent > 0.54
+            ? '🥁 ripple dub'
+            : life.vent > 0.5
+              ? '🥁 dub wiggle'
+              : life.vent > 0.42
+                ? '🥁 spin lub'
+                : '🥁 lub · dub'
       else if (st.part === 'nerves' && (st.sub === 'spinal' || st.sub === 'myelin'))
         puff.textContent = life.blink > 0.32 ? '👁 blink coach' : '↔️ L/R highway'
       else if (st.part === 'bones' && st.sub === 'ribs' && life.vent > 0.5) puff.textContent = '🛡️ cage pump'
@@ -341,7 +362,7 @@ function Driver() {
         puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ fast arc' : '👁 stem blink'
       else if (st.part === 'eye' && st.sub === 'pupil' && life.blink > 0.32) puff.textContent = '👁 stem blink'
       else if (st.part === 'mouth' && st.sub === 'teeth') puff.textContent = life.chew > 0.35 ? '🦷 grind gate' : '🦷 enamel shine'
-      else if (st.part === 'bones' && st.sub === 'spine') puff.textContent = '🪜 canal recall'
+      else if (st.part === 'bones' && st.sub === 'spine') puff.textContent = '🪜 stack recall'
       else if (st.part === 'blood' && st.sub === 'capillaries')
         puff.textContent = st.excite ? '🕸️ factory mesh' : '🕸️ stomach mesh'
       else if (st.part === 'blood' && st.sub === 'lymph') puff.textContent = '💧 tonsil patrol'
@@ -349,9 +370,13 @@ function Driver() {
         puff.textContent = st.excite ? '🛡️ chew shield' : life.chew > 0.35 ? '👅 taste gate' : '💧 wet gate'
       else if (st.part === 'ears' && st.sub === 'cochlea' && !st.sound && !st.excite)
         puff.textContent =
-          life.atria > 0.42 && life.vent < 0.48 ? '🥁 ripple phase' : life.vent > 0.42 ? '🥁 ripple lub' : '🎹 pitch map'
+          life.atria > 0.42 && life.vent < 0.48
+            ? '🥁 ripple phase'
+            : life.vent > 0.42
+              ? '🥁 spin lub'
+              : '🎹 pitch map'
       else if (st.part === 'heart' && st.sub === 'circulation' && life.atria > 0.42 && !twoLoopHUD)
-        puff.textContent = '🫀 return root'
+        puff.textContent = '🫀 root echo'
       else if (st.part === 'ears' && st.sub === 'cochlea' && st.sound) puff.textContent = '🎹 live map'
       else if (cageHUD)
         puff.textContent = life.breath > 0.58 ? '↑ cage lift' : life.breath < 0.42 ? '↓ cage drop' : '🛡️ rib breath'

@@ -6,6 +6,23 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function EnamelTeethShieldGrindLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const enamel = part === 'mouth' && sub === 'enamel'
+  const teeth = part === 'mouth' && sub === 'teeth'
+  const chew = part === 'mouth' && sub === 'chew'
+  if (!enamel && !teeth && !chew) return null
+  const shield = [V(0.08, 2.64, 0.36), V(0.07, 2.58, 0.34), V(0.06, 2.52, 0.32)]
+  const c = life.chew
+  return (
+    <>
+      <Pulses poly={shield} count={enamel && (teeth || chew) ? 5 : 4} speed={0.1 + c * 0.1} size={0.012} color="#d8f8ff" sys="mouth" />
+      <Pulses poly={shield} count={3} speed={0.11} size={0.011} color="#fffef8" sys="mouth" phase={0.4} />
+    </>
+  )
+}
+
 function LymphEnamelTonsilGateLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -243,6 +260,7 @@ export function Mouth() {
     <TeethTongueGrindGateLink />
     <TongueChewTasteGateLink />
     <TongueSalivaTasteWetLink />
+    <EnamelTeethShieldGrindLink />
     <SalivaEnamelWetShieldLink />
     <LymphEnamelTonsilGateLink />
     <EnamelPatrolMouthGateLink />

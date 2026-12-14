@@ -106,6 +106,30 @@ function FlashPupilCorneaLink() {
   )
 }
 
+function StressPupilSprintBlinkLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!stress && !pupil) return null
+  const sprint = [V(-0.21, 1.54, -0.08), V(-0.16, 2.0, 0.06), V(-0.38, 2.78, 0.18)]
+  const jump = excite && (stress || pupil)
+  const blink = life.blink > 0.32
+  const spd = jump ? 0.55 + life.excite * 0.3 : blink ? 1.0 : 0.2
+  return (
+    <Pulses
+      poly={sprint}
+      count={jump ? 6 : blink ? 5 : 4}
+      speed={spd}
+      size={0.013}
+      color="#e599f7"
+      sys="hormones"
+      phase={0.15}
+    />
+  )
+}
+
 function AdrenalPupilLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -385,6 +409,7 @@ export function Eye({ x }: { x: number }) {
         </mesh>
         <CorneaLensLink />
         <RetinaCorneaRayLink />
+        <StressPupilSprintBlinkLink />
         <AdrenalPupilLink />
         <ReflexPupilStemBlinkLink />
         <ReflexPupilLink />
