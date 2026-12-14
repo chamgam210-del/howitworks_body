@@ -1,0 +1,4 @@
+# Other 11 languages (generate.py). Use a separate virtualenv: chatterbox pins its own torch and numpy.
+chatterbox-tts==0.1.7
+torch==2.6.0
+torchaudio==2.6.0

@@ -10,3 +10,4 @@
 .cxx/
 *.apk
 .kotlin/
+__pycache__/
