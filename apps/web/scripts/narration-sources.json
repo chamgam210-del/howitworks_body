@@ -228,7 +228,12 @@
       [
         "occludin",
         "Occludin",
-        "Occludin is a seal-partner protein that braces claudin zippers in endothelial tight junctions — it helps keep the seal continuous. Peel the slate **seal partner** beads on **Claudin** **zipper protein** — mesh nest."
+        "Occludin is a seal-partner protein that braces claudin zippers in endothelial tight junctions — it helps keep the seal continuous. Peel **seal partner**, then tap **ZO-1** **scaffold ring** that anchors the zipper to the cell skeleton — partner → scaffold, one nest."
+      ],
+      [
+        "zo1",
+        "ZO-1",
+        "ZO-1 is a scaffold ring under tight-junction proteins — it ties occludin and claudin to the cytoskeleton so seals stay put. Peel the indigo **scaffold ring** beads on **Occludin** **seal partner** — mesh nest."
       ],
       [
         "macrophage",
@@ -535,7 +540,12 @@
       [
         "ribbonsyn",
         "Ribbon synapse",
-        "The ribbon synapse is a specialized dock under hair cells — a dense ribbon holds glutamate vesicles for fast, graded sound coding. Peel the rose **ribbon dock** beads on **Hair-cell depol.** **voltage rise** — mesh nest."
+        "The ribbon synapse is a specialized dock under hair cells — a dense ribbon holds glutamate vesicles for fast, graded sound coding. Peel **ribbon dock**, then tap **Glutamate vesicles** **vesicle cloud** queued on the ribbon — dock → cloud, one nest."
+      ],
+      [
+        "glutves",
+        "Glutamate vesicles",
+        "Glutamate vesicles are the vesicle cloud tethered to the hair-cell ribbon — each packet dumps glutamate onto the auditory nerve ending. Peel the lilac **vesicle cloud** sparks on **Ribbon synapse** **ribbon dock** — mesh nest."
       ],
       [
         "organofcorti",
@@ -711,7 +721,12 @@
       [
         "fluorapat",
         "Fluorapatite",
-        "Fluorapatite is F-crystal dentin/enamel — fluoride swaps into hydroxyapatite and resists acid better. Peel the mint **F-crystal** sparks on **Hydroxyapatite** **crystal grit** — mesh nest."
+        "Fluorapatite is F-crystal dentin/enamel — fluoride swaps into hydroxyapatite and resists acid better. Peel **F-crystal**, then tap **Remineralization** **rebuild glaze** that fills early acid pits — crystal → glaze, one nest."
+      ],
+      [
+        "remin",
+        "Remineralization",
+        "Remineralization is the rebuild glaze that deposits minerals back into early enamel/dentin soft spots — saliva and fluoride team up. Peel the pearl **rebuild glaze** band on **Fluorapatite** **F-crystal** — mesh nest."
       ],
       [
         "tongue",
@@ -1029,7 +1044,12 @@
       [
         "ildmap",
         "ILD map",
-        "The ILD map is a side map of interaural level difference — which ear is louder helps point you toward a sound. Peel the coral **side map** beads on **LL nuclei** **relay beads** — mesh nest."
+        "The ILD map is a side map of interaural level difference — which ear is louder helps point you toward a sound. Peel **side map**, then tap **ITD map** **timing map** that compares which ear hears first — side → timing, one nest."
+      ],
+      [
+        "itdmap",
+        "ITD map",
+        "The ITD map is a timing map of interaural time difference — microseconds of delay between ears aim you at a sound’s azimuth. Peel the sky **timing map** beads beside **ILD map** **side map** — mesh nest."
       ],
       [
         "nigra",
