@@ -1314,6 +1314,62 @@ function VentricleCirculationSurgeEchoLink() {
   )
 }
 
+function FilterOutPurpleDrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  const out = part === 'kidneys' && sub === 'out'
+  if (!filt && !out) return null
+  const drain = [V(-0.2, 1.56, -0.08), V(-0.12, 1.42, 0.0), V(-0.04, 1.28, 0.08), V(0, 1.14, 0.12)]
+  const draining = life.bladderT % 1 >= 0.55
+  const spd = 0.12 + life.bladder * 0.12 + (draining ? 0.1 : 0)
+  return (
+    <>
+      <Pulses poly={drain} count={filt && out ? 6 : 5} speed={spd} size={0.012} color="#c678dd" sys="kidneys" />
+      <Pulses poly={drain} count={4} speed={spd * 0.88} size={0.011} color="#9b59b6" sys="kidneys" phase={0.5} />
+    </>
+  )
+}
+
+function HemispheresSkullSplitCrestLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  const skull = part === 'bones' && sub === 'skull'
+  if (!hemi && !skull) return null
+  const left = [V(-0.12, 2.98, 0.1), V(-0.1, 2.9, -0.02), V(-0.08, 2.86, -0.06)]
+  const right = [V(0.11, 2.94, 0.04), V(0.08, 2.88, -0.05), V(0.06, 2.86, -0.06)]
+  const crest = [V(0, 2.86, -0.06), V(-0.06, 2.92, 0.02), V(0.06, 2.92, 0.02)]
+  const spd = 0.14 + life.breath * 0.1
+  return (
+    <>
+      <Pulses poly={left} count={hemi && skull ? 5 : 4} speed={spd} size={0.012} color="#ff9ecf" sys="brain" />
+      <Pulses poly={right} count={4} speed={spd} size={0.012} color="#9ecbff" sys="brain" phase={0.5} />
+      <Pulses poly={crest} count={3} speed={spd * 0.95} size={0.011} color="#fff0c0" sys="limbBones" phase={0.35} />
+    </>
+  )
+}
+
+function ReflexStressBlinkDubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  if (!reflex && !stress) return null
+  const dub = [V(0.42, 1.64, 0.12), V(0.12, 1.88, 0.02), V(-0.21, 1.54, -0.08)]
+  const blink = life.blink > 0.32
+  const jump = excite && (reflex || stress)
+  const lub = 0.24 + life.vent * 0.3
+  const spd = jump ? 0.95 : blink ? 0.88 : lub * 1.1
+  return (
+    <>
+      <Pulses poly={dub} count={jump ? 7 : blink ? 6 : 5} speed={spd} size={0.013} color="#ffec99" sys="nerves" phase={0.52} />
+      <Pulses poly={dub} count={4} speed={lub} size={0.012} color="#e599f7" sys="hormones" phase={0.1} />
+    </>
+  )
+}
+
 function FilterBladderDrainRingLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2277,15 +2333,18 @@ export function Organs() {
       <SkullSpineCrestStackLink />
       <FilterNephronPressureCoilLink />
       <FilterBladderDrainRingLink />
+      <FilterOutPurpleDrainLink />
       <AdhFilterCoilRingLink />
       <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
       <HemispheresSpinalLRHighwayLink />
       <StressPacemakerSprintLubLink />
       <StressReflexSprintLubLink />
+      <ReflexStressBlinkDubLink />
       <MemorySpinalRecallCoachLink />
       <SkullBrainLink />
       <SkullHemispheresHelmetSplitLink />
+      <HemispheresSkullSplitCrestLink />
       <SkullMemoryHelmetRecallLink />
       <SkullMemoryHelmetCrestLink />
       <MemorySkullCrestRecallLink />
