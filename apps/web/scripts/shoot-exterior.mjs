@@ -20,7 +20,7 @@ const shot = async (name, wait = 4000) => {
 await page.evaluate(() =>
   window.__store.setState({ peelTarget: 0, inside: false, part: 'body', sub: null, excite: false }),
 )
-await shot('01-outside-v51', 500)
+await shot('01-outside-v52', 500)
 await page.evaluate(() =>
   window.__store.setState({ part: 'eye', sub: 'pupil', inside: true, peelTarget: 0.12, peeked: true }),
 )

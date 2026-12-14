@@ -101,6 +101,15 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '👁 Reflex pupil', part: 'nerves', sub: 'reflex', handoff: '👁 **blink arc** — Eye → Pupil shortcut.' },
   { label: '💧 Lymph saliva', part: 'blood', sub: 'lymph', handoff: '💧 **tonsil patrol** — Mouth → Saliva dry pair.' },
   { label: '🎹 Cochlea sound map', part: 'ears', sub: 'cochlea', handoff: '🎹 Turn Sounds on — HUD **live map**.' },
+  { label: '💎 Cornea fovea focus', part: 'eye', sub: 'cornea', handoff: '💎 **bend light** — Lens **focus fovea**.' },
+  { label: '🛡️ Patrol node loop', part: 'blood', sub: 'platelets', handoff: '🛡️ **steady patrol** — Lymph + Immune without Jump!.' },
+  { label: '🛡️ Cage breeze ribs', part: 'bones', sub: 'ribs', handoff: '🛡️ **cage breeze** on Airways inhale.' },
+  { label: '🍋 Bile enzyme team', part: 'tummy', sub: 'bile', handoff: '🍋 **emulsify team** ↔ Pancreas **enzyme meet**.' },
+  { label: '☀️ Vitamin thyroid', part: 'skin', sub: 'melanin', handoff: '☀️ **vitamin trail** to Hormones → Thyroid.' },
+  { label: '🔄 Gut cap waste', part: 'tummy', sub: 'gut', handoff: '🔄 **waste return** into capillary mesh.' },
+  { label: '🤸 Canal coach', part: 'ears', sub: 'balance', handoff: '🤸 **spin coach** Jump! to Brain → Cerebellum.' },
+  { label: '🕸️ Artery mesh leg', part: 'blood', sub: 'arteries', handoff: '🕸️ HUD **mesh leg** into Capillaries.' },
+  { label: '🌊 Post-meal wave', part: 'muscles', sub: 'smooth', handoff: '🌊 Pancreas insulin **post-meal wave**.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -2312,7 +2321,20 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   }
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
-  if (part === 'blood' && sub === 'platelets' && !excite) return 'Amber docks Kidneys → Filtration glomerulus — Jump! germ chase optional. 🩹'
+  if (part === 'blood' && sub === 'platelets' && !excite) return 'HUD **steady patrol** — Lymph node loop + Skin → Immune. 🛡️'
+  if (part === 'blood' && sub === 'lymph' && !excite) return 'HUD **node loop** — Platelets steady patrol without Jump!. 🛡️'
+  if (part === 'skin' && sub === 'defense' && !excite) return 'Same green node loop as Blood → Lymph / Platelets. 🛡️'
+  if (part === 'eye' && sub === 'cornea' && !flashOn) return 'HUD **bend light** — open Lens for **focus fovea**. 💎'
+  if (part === 'eye' && sub === 'lens' && !flashOn) return 'Yellow ray lands on fovea — Flash → **glare focus**. 🔍'
+  if (part === 'tummy' && sub === 'bile' && !excite) return 'HUD **emulsify team** — Pancreas **enzyme meet** at duodenum. 🍋'
+  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Smooth belly **post-meal wave** from Muscles chip. ⚗️'
+  if (part === 'skin' && sub === 'melanin' && !excite) return 'HUD **vitamin trail** arcs to Hormones → Thyroid. ☀️'
+  if (part === 'bones' && sub === 'ribs' && !excite) return 'HUD **cage breeze** / **rib wind** — try Lungs → Airways. 🛡️'
+  if (part === 'blood' && sub === 'arteries' && !excite) return 'Red **mesh leg** zips into Blood → Capillaries. 🕸️'
+  if (part === 'ears' && sub === 'balance' && !excite) return 'HUD **balance coach** — Jump! for **spin coach**. 🤸'
+  if (part === 'brain' && sub === 'cerebellum' && !excite) return 'Purple **canal coach** from Ears → Semicircular canals. 🤸'
+  if (part === 'tummy' && sub === 'gut' && !excite) return 'HUD **waste return** green arcs toward capillary mesh. 🔄'
+  if (part === 'muscles' && sub === 'smooth' && !excite) return 'HUD **post-meal wave** after Pancreas insulin. 🌊'
   if (part === 'blood' && sub === 'capillaries' && !excite) return 'Jump! — green waste zips race toward Kidneys → Nephron. 🕸️'
   if (part === 'blood' && sub === 'capillaries' && excite) return 'Green mesh rush — open Nephron for the glomerulus knob. 💚'
   if (part === 'kidneys' && (sub === 'nephron' || sub === 'filter') && excite) return 'Capillary↔glomerulus bridge bright — try Blood → Capillaries. 🔬'
@@ -2370,7 +2392,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'lungs' && sub === 'diaphragm' && !excite) return 'Breath-locked pink link to Muscles → Smooth belly band. ⬇️'
   if (part === 'muscles' && sub === 'smooth' && !excite) return 'Belly ripples with diaphragm on inhale — Jump! sprint optional. 🌊'
   if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && flashOn) return 'White glare zips through dome toward pupil — iris pins down. 🔦'
-  if (part === 'blood' && sub === 'lymph') return 'Drain highway to Kidneys → Filtration — Platelets patrol too. 💧'
   if (part === 'hormones' && sub === 'messengers') return 'Steady insulin bridge from Tummy → Pancreas — Jump! optional. 🍬'
   if (part === 'mouth' && sub === 'saliva') return 'HUD **dry · conserve** — Kidneys → ADH reclaims water. 💧'
   if (part === 'tummy' && sub === 'stomach') return 'Orange bolus + blue saliva motes from Mouth → Saliva. 🍊'
@@ -2387,7 +2408,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'HUD **pitch map** — turn Sounds on for live spiral. 🎹'
   if (part === 'heart' && sub === 'atria' && !excite) return 'HUD **air meets heart** — open Lungs → Airways on inhale. 🫁'
   if (part === 'blood' && sub === 'capillaries' && !excite) return 'HUD **mesh delivery** — Muscles → Smooth ripples belly. 🕸️'
-  if (part === 'blood' && sub === 'lymph' && !excite) return 'HUD **tonsil patrol** — Mouth → Chew gate + Saliva. 💧'
   if (part === 'nerves' && sub === 'reflex' && !excite) return 'HUD **reflex ready** — blink arc hits Eye → Pupil. 👁'
   if (part === 'hormones' && sub === 'pituitary' && !excite) return 'HUD **calm · feedback** — try Stress without Jump!. 🌿'
   if (part === 'hormones' && sub === 'messengers' && !excite) return 'HUD **broadcast** — Thyroid chip adds **throttle**. 📡'
