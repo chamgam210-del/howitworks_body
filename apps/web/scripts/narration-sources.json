@@ -193,7 +193,12 @@
       [
         "type1",
         "Type I cells",
-        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel **gas wall**, then tap **Alveolar macrophages** **dust eaters** that patrol the sac — wall → cleaners, one nest."
+        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel **gas wall**, then nest **Blood–air barrier** **thin cross** or **Alveolar macrophages** **dust eaters** — wall → cross / cleaners."
+      ],
+      [
+        "bloodair",
+        "Blood–air barrier",
+        "The blood–air barrier is the ultra-thin cross where alveolar air meets capillary blood — type I cell, basement membrane, and endothelium stacked. Peel the pale **thin cross** sheets on **Type I** **gas wall**; O₂ slips through here — mesh nest."
       ],
       [
         "macrophage",
@@ -465,7 +470,12 @@
       [
         "innerhc",
         "Inner hair cells",
-        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel the rose **signal row** beads under **Hair cells** **hair comb**; outer hair cells amplify nearby — mesh nest."
+        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel **signal row**, then tap **Outer hair cells** **amp row** that boost quiet sounds — signal → amp, one nest."
+      ],
+      [
+        "outerhc",
+        "Outer hair cells",
+        "Outer hair cells are the amp row — they dance to quiet sounds and sharpen pitch before the signal row fires. Peel the coral **amp row** beside **Inner hair cells** **signal row**; **Tectorial** still shears the tips — mesh nest."
       ],
       [
         "organofcorti",
@@ -869,12 +879,17 @@
       [
         "fourthventricle",
         "Fourth ventricle",
-        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel **hind bath**, then tap **Foramen of Magendie** **mid exit** for the midline outflow — bath → exit, one nest."
+        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel **hind bath**, then nest **Magendie** **mid exit** or **Luschka** **side exit** — bath → exits, one nest each."
       ],
       [
         "magendie",
         "Foramen of Magendie",
         "The foramen of Magendie is the midline CSF exit from the fourth ventricle into the cisterna magna — the bath’s main drain. Peel **mid exit**, then tap **Cisterna magna** **hind cistern** where CSF pools — exit → cistern, one nest."
+      ],
+      [
+        "luschka",
+        "Foramen of Luschka",
+        "The foramina of Luschka are paired side exits from the fourth ventricle into the cerebellopontine cisterns. Peel the cyan **side exit** beads beside **Fourth ventricle** **hind bath**; **Magendie** still drains midline — mesh nest."
       ],
       [
         "cisternamagna",
@@ -899,7 +914,12 @@
       [
         "midbrain",
         "Midbrain",
-        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel the amber **top stem** above **Pons**; **Aqueduct** **mid pipe** still drains CSF here — mesh nest."
+        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel **top stem**, then tap **Substantia nigra** **dopamine band** for the dark motor stripe — stem → band, one nest."
+      ],
+      [
+        "nigra",
+        "Substantia nigra",
+        "The substantia nigra is a dark dopamine band in the midbrain — it helps start and smooth voluntary moves. Peel the charcoal **dopamine band** under **Midbrain** **top stem**; loss here stiffens motion — mesh nest."
       ],
       [
         "pons",
