@@ -375,7 +375,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Peel and tap the pink **spiral nest** — **Endolymph** **spiral bath** fills the duct — puff **cochlea leap** / **live map** with **Sounds** on."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Peel and tap the pink **spiral nest** — **Hair cells** **hair comb** strip inside turns vibration to nerve zip — puff **cochlea leap** / **live map** with **Sounds** on."
+      ],
+      [
+        "haircells",
+        "Cochlear hair cells",
+        "Hair cells are the cochlea’s microphone bristles — bending them opens ion channels and fires auditory nerve spikes. Peel the pink **hair comb** along the spiral base; **Endolymph** **spiral bath** bathes the bristles — puff **hair comb** / **audio zaps** when Sounds ripple."
       ],
       [
         "endolymph",
@@ -395,7 +400,7 @@
       [
         "vestibule",
         "Vestibule",
-        "The utricle and saccule pouches sense gravity and straight-line acceleration — “which way is up?” Peel **Utricle** **tilt pouch** and **Saccule** **lift pouch** beside canal loops; **Semicircular canals** finish rotation sensing — puff **vest sway** / **stem sway**."
+        "The utricle and saccule pouches sense gravity and straight-line acceleration — “which way is up?” Peel **Utricle** **tilt pouch** and **Otoliths** **crystal grit** on the gold beads; **Semicircular loops** **loop swirl** sense spin — puff **vest sway** / **stem sway**."
       ],
       [
         "utricle",
@@ -405,12 +410,22 @@
       [
         "saccule",
         "Saccule",
-        "The saccule senses vertical motion — elevators, jumps, and head nods. Peel the amber **lift pouch** tucked by the utricle; **Utricle** still tracks tilt — puff **lift pouch** / **stem sway** with **Brain → Balance**."
+        "The saccule senses vertical motion — elevators, jumps, and head nods. Peel the amber **lift pouch** tucked by the utricle; **Otoliths** **crystal grit** slide on its hairs — puff **lift pouch** / **stem sway** with **Brain → Balance**."
+      ],
+      [
+        "otoliths",
+        "Otolith organs",
+        "Otoliths are tiny calcium crystals riding on hair cells in the utricle and saccule — gravity tugs them so your brain knows tilt and linear shove. Peel the glitter **crystal grit** on the vestibule beads; **Semicircular loops** **loop swirl** handle spin separately — puff **crystal grit** / **tilt pouch**."
       ],
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Vestibule** pairs **vest sway** with otolith beads — puff **vest sway**; **Cochlea** **weave spin**. **dub weave** with **Eardrum**. Jump! **spin weave**."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open **Semicircular loops** for the purple **loop swirl** peel mesh; **Vestibule** **crystal grit** still senses tilt — puff **vest sway**; **Cochlea** **hair comb**."
+      ],
+      [
+        "canalloops",
+        "Semicircular loops",
+        "Each semicircular canal is a partial circle filled with fluid — head rotation pushes the fluid and bends the cupula hair tuft at the base. Peel the violet **loop swirl** arcs beside the cochlea; **Semicircular canals** chip links **spin weave** on Jump! — puff **loop swirl** / **canal coach**."
       ],
       [
         "brain",
@@ -639,7 +654,12 @@
       [
         "meninges",
         "Meninges",
-        "Three membrane layers (dura, arachnoid, pia) wrap the brain and spinal cord; cerebrospinal fluid cushions between them. Peel the faint **brain wrap** shell inside the skull portal — puff **csf float** / **wrap guard**. Bones → **Skull** **helmet chin** still guards outside."
+        "Three membrane layers (dura, arachnoid, pia) wrap the brain and spinal cord; cerebrospinal fluid cushions between them. Peel the faint **brain wrap** shell inside the skull portal — **CSF** **csf float** motes show the cushion bath — puff **csf float** / **wrap guard**. Bones → **Skull** **helmet chin** still guards outside."
+      ],
+      [
+        "csf",
+        "Cerebrospinal fluid",
+        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads inside the meningeal shell; **Meninges** **wrap guard** still surrounds the brain — puff **csf float** / **stem split** down the canal."
       ],
       [
         "hypothalamus",
