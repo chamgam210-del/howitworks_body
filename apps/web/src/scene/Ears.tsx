@@ -14,6 +14,22 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
 const cochleaBrainPath = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(0, 2.94, -0.06)]
 const cochleaStemPath = [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)]
 
+function DrumPacemakerRippleDubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!pace && !drum) return null
+  const dubPath = [V(0.04, 1.98, 0.1), V(0.14, 2.35, 0.1), V(0.32, 2.72, 0.09), V(0.38, 2.8, 0.1)]
+  const dubSpd = 0.22 + life.vent * 0.44
+  return (
+    <>
+      <Pulses poly={dubPath} count={pace && drum ? 5 : 4} speed={dubSpd} size={0.013} color="#ffd8a8" sys="heart" phase={0.55} />
+      <Pulses poly={dubPath} count={3} speed={dubSpd * 1.04} size={0.012} color="#ffe8cc" sys="ears" phase={0.62} />
+    </>
+  )
+}
+
 function DrumPacemakerLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -403,6 +419,7 @@ export function Ears() {
       <CochleaDrumRippleLubLink />
       <PacemakerCochleaRipplePhaseLink />
       <DrumPacemakerLink />
+      <DrumPacemakerRippleDubLink />
       <CochleaBrainLink />
       <CochleaSoundMapLink />
       <CochleaHemispheresLink />
