@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Atria** pairs **fill wave** topping up diastole — puff **fill wave**; **vent return** with **Two loops**. **fill surge** / **surge echo** on squeeze. **Stress** **vent surge** on Jump!."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Two loops** shares **surge return** along the systemic outlet after squeeze — puff **surge return**; **fill wave** from **Atria**. **vent return**. **vent surge** on Jump!."
       ],
       [
         "vessels",
@@ -36,7 +36,7 @@
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Ventricles** shares **vent return** while chambers relax and refill — puff **vent return**; **return surge** on inhale with **Atria**. **surge echo** on squeeze. **Veins** **echo surge**."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Heart → **Ventricles** pairs **surge return** as the systemic leg rebounds after a squeeze — puff **surge return** (nested pump tour). **vent return** on diastole. **return surge** with **Atria**. **surge echo** on beat."
       ]
     ]
   },
@@ -140,12 +140,12 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Pacemaker** pairs **lub dub** from SA node to drum — puff **lub dub** (electrical beat becomes membrane motion). **Valves** **dub lub**. **ripple dub** on squeeze."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** pairs **ripple lub** into the spiral on early lub — puff **ripple lub**. **lub dub** from **Pacemaker**. **dub lub** / **ripple dub**."
       ],
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Heart → **Valves** pairs **dub wiggle** along the spiral when outlet valves snap — puff **dub wiggle**. **Eardrum** **dub lub**. **dub spin**. **Sounds** **live map**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Eardrum** sends **ripple lub** from membrane into the spiral — puff **ripple lub**. **Valves** **dub wiggle**. **dub lub**. **Sounds** **live map**."
       ],
       [
         "balance",
@@ -171,7 +171,7 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Teeth** shares **grind foam** at crowns during chew — puff **grind foam**; **rinse foam** between chews with **Saliva**. **Lymph** **tonsil gate**."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Saliva** wets shields with **rinse wet** between chews — puff **rinse wet**; **grind foam** while chewing. **Teeth** **bubble foam**."
       ],
       [
         "tongue",
@@ -186,7 +186,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Mastication** shares **wet foam** at the bolus while jaws work — puff **wet foam** (fluid + chew rhythm). **Teeth** **bubble foam**. **rinse foam** on **Enamel**. **dry · conserve** on Jump! with **ADH**."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Enamel** rinses shields with **rinse wet** between chews — puff **rinse wet** (protective mineral wash). **wet foam** while chewing. **dry · conserve** on Jump! with **ADH**."
       ]
     ]
   },
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Skull** shares **crest recall** gold arcs along the cranium mid-breath — puff **crest recall** (memory protected by bone). **recall split** on Jump!. **helmet crest**. **Spine** **canal crest**."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Spine** shares **canal recall** along the spinal canal — puff **canal recall** mid-breath. **Skull** **crest recall**. **recall split** on Jump!."
       ],
       [
         "balance",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Nerves → **Reflex arc** shares **stem sprint** on Jump! — puff **stem sprint** (fast brainstem highway meets shortcut loop). **Pupil** **sprint dub**. **stem arc** at rest. **Pacemaker** SA squeeze."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Hormones → **Stress** pairs **sprint arc** on Jump! — puff **sprint arc** alongside cortisol surge. **Reflex** **stem sprint**. **Pupil** **sprint dub**. **stem arc** at rest."
       ],
       [
         "reflex",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Nerves → **Reflex arc** shares **blink dub** when the fight-or-flight loop meets the eyelid reflex — puff **blink dub**. **Pacemaker** **sprint dub**. Eye → **Pupil** **sprint blink**. **Ventricles** **vent surge**. **calm · feedback** when resting."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Nerves → **Action potentials** shares **sprint arc** on Jump! — puff **sprint arc** (hormone surge meets spike train). **blink dub**. **sprint dub**. **Pupil** **sprint blink**. **calm · feedback** when resting."
       ]
     ]
   },
@@ -373,7 +373,7 @@
       [
         "spine",
         "Spine",
-        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Brain → **Memory** pairs **canal crest** gold zips along the cord — puff **canal crest** mid-breath; **Skull** **crest stack**. **Rib cage** **stack recall**. **Spinal cord** / **Myelin** cord pulses."
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Brain → **Memory** pairs **canal recall** gold zips along the cord mid-breath — puff **canal recall** (skeletal highway meets recall). **canal crest**. **stack recall** with **Ribs**."
       ],
       [
         "ribs",
@@ -404,12 +404,12 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Excretory depth: Kidneys → **Urethra** extends **tubule drain** along the full plumbing path when the bladder is full — puff **tubule drain**; **purple drain** while emptying. **Bladder** **hold ring**. **Filtration** **pressure coil**."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **Filtration** pairs **pressure coil** when ventricular pressure rises — puff **pressure coil**; **tubule drain** path. **coil drain** / **purple drain**."
       ],
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Bladder** sends **coil drain** along the ureter coil while storage fills — puff **coil drain** (filtration meets storage). **purple drain** on release. **tubule drain** / **drain ring**."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Nephron** shares **pressure coil** at the glomerulus on strong heartbeat — puff **pressure coil** (filtration meets tubule). **coil drain** to **Bladder**. **purple drain** on release."
       ],
       [
         "adh",

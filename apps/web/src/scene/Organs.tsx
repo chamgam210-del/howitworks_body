@@ -1330,6 +1330,54 @@ function VentricleCirculationVentReturnLink() {
   )
 }
 
+function CirculationVentricleSurgeReturnLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const circ = part === 'heart' && sub === 'circulation'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!circ && !vent) return null
+  const surge = [V(0.14, 2.08, 0.06), V(0.1, 2.0, 0.1), V(0.04, 1.97, 0.13), V(-0.02, 1.96, 0.14)]
+  const spd = 0.2 + life.vent * 0.34 + life.atria * 0.2 + life.breath * 0.08
+  return (
+    <>
+      <Pulses poly={surge} count={circ && vent ? 7 : 6} speed={spd} size={0.014} color="#ff5d7a" sys="heart" />
+      <Pulses poly={surge} count={5} speed={spd * 0.96} size={0.013} color="#6eb5ff" sys="heart" phase={0.26} />
+    </>
+  )
+}
+
+function NephronFilterPressureCoilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const filt = part === 'kidneys' && sub === 'filter'
+  if (!neph && !filt) return null
+  const coil = [V(-0.2, 1.54, -0.08), V(-0.18, 1.62, 0.02), V(-0.15, 1.68, 0.1), V(-0.12, 1.72, 0.13), V(-0.08, 1.74, 0.14)]
+  const spd = 0.15 + life.vent * 0.28
+  return (
+    <>
+      <Pulses poly={coil} count={neph && filt ? 7 : 6} speed={spd} size={0.013} color="#63e6be" sys="kidneys" />
+      <Pulses poly={coil} count={4} speed={spd * 1.06} size={0.012} color="#ff6b6b" sys="vessels" phase={0.32} />
+    </>
+  )
+}
+
+function SpineMemoryCanalRecallNestLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const spine = part === 'bones' && sub === 'spine'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!spine && !mem) return null
+  const canal = [V(0, 2.28, -0.04), V(0, 2.05, -0.06), V(0, 1.78, -0.08), V(0, 1.55, -0.07)]
+  const spd = 0.13 + life.breath * 0.14 + (mem ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={canal} count={spine && mem ? 7 : 6} speed={spd} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={canal} count={4} speed={spd * 0.92} size={0.011} color="#ffe066" sys="spine" phase={0.4} />
+    </>
+  )
+}
+
 function ValvesPacemakerDubPhaseLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2499,10 +2547,13 @@ export function Organs() {
       <CirculationAtriaReturnSurgeLink />
       <VentricleCirculationSurgeEchoLink />
       <VentricleCirculationVentReturnLink />
+      <CirculationVentricleSurgeReturnLink />
       <SpineMemoryCanalRecallLink />
+      <SpineMemoryCanalRecallNestLink />
       <SpineMemoryCanalCrestLink />
       <SkullSpineCrestStackLink />
       <FilterNephronPressureCoilLink />
+      <NephronFilterPressureCoilLink />
       <FilterBladderDrainRingLink />
       <FilterBladderCoilDrainLink />
       <FilterOutPurpleDrainLink />

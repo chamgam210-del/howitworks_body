@@ -91,6 +91,24 @@ function SignalsPupilSprintDubLink() {
   )
 }
 
+function StressSignalsSprintArcLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const sig = part === 'nerves' && sub === 'signals'
+  if (!stress && !sig) return null
+  const arc = [V(0.1, 2.88, -0.05), V(0.04, 2.55, -0.07), V(0.0, 2.35, -0.05), V(0.12, 2.05, 0.08), V(0.32, 1.82, 0.02)]
+  const jump = excite && (stress || sig)
+  const spd = jump ? 0.72 + life.excite * 0.26 : 0.34
+  return (
+    <>
+      <Pulses poly={arc} count={jump ? 7 : 5} speed={spd} size={0.013} color="#e599f7" sys="hormones" phase={0.1} />
+      <Pulses poly={arc} count={4} speed={spd * 1.08} size={0.012} color="#fff36b" sys="nerves" phase={0.52} />
+    </>
+  )
+}
+
 function ReflexSignalsStemSprintLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -268,6 +286,7 @@ export function Nerves() {
       <mesh position={[0.1, 2.88, -0.05]} scale={0.035} material={nodeMat} onClick={signalTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <StressSignalsSprintArcLink />
       <SignalsPupilSprintDubLink />
       <ReflexSignalsStemSprintLink />
       <SignalsReflexStemArcLink />
