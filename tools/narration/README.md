@@ -16,7 +16,7 @@ edited, its clip stops matching and that line falls back to the phone voice unti
 
 ## Regenerating
 
-Roughly 2.5 hours on 4 CPU cores for all 12 languages (Chatterbox is the slow part; English takes a few minutes).
+Roughly 6 to 8 hours on 4 CPU cores for all 12 languages including the retry rounds (Chatterbox is the slow part and about one clip in four needs a retry; English takes a few minutes).
 
 ```bash
 sudo apt install espeak-ng ffmpeg

@@ -75,7 +75,7 @@ Ogg Opus, mono, 20 kbit/s: about 0.45 MB per language and about 7.7 MB for all 1
 
 ## Regenerating or changing the voice
 
-`tools/narration/README.md` has the full recipe (about 2.5 hours on 4 CPU cores). After you edit any caption, fact or cheer,
+`tools/narration/README.md` has the full recipe (about 6 to 8 hours on 4 CPU cores, mostly Chatterbox plus retries). After you edit any caption, fact or cheer,
 rerun it for the changed language; until then that one line falls back to the phone voice.
 
 ## Licences
