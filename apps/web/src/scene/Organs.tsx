@@ -35,9 +35,10 @@ function Ribcage() {
     const airPrev = st.part === 'lungs' && st.sub === 'airways'
     const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const circPrev = st.part === 'heart' && st.sub === 'circulation'
-    const teach = ribsOn || diaphPrev || airPrev || circPrev || atriaPrev
+    const vessPrev = st.part === 'heart' && st.sub === 'vessels'
+    const teach = ribsOn || diaphPrev || airPrev || circPrev || atriaPrev || vessPrev
     const b = life.breath * (teach ? 1.45 : 1)
-    const pump = circPrev ? 1 + 0.04 * life.vent : 1
+    const pump = circPrev || vessPrev ? 1 + 0.04 * life.vent + (vessPrev && !circPrev ? 0.02 * life.atria : 0) : 1
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set((1 + 0.06 * b + lift) * pump, (1 + 0.02 * b + lift * 0.4) * pump, (1 + 0.1 * b + lift * 0.8) * pump)
     mat.userData.mult = teach ? 1 : 0.92
@@ -1092,6 +1093,71 @@ function RibCirculationLink() {
   )
 }
 
+function CirculationRibsSternumPumpLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!ribs && !circ) return null
+  const sternum = [V(0, 2.2, 0.2), V(0, 2.14, 0.19), V(0, 2.08, 0.18), V(0, 2.02, 0.16)]
+  const spd = 0.2 + life.vent * 0.34 + life.breath * 0.1
+  return (
+    <>
+      <Pulses poly={sternum} count={ribs && circ ? 6 : 5} speed={spd} size={0.014} color="#ff5d7a" sys="heart" />
+      <Pulses poly={sternum} count={4} speed={spd * 0.92} size={0.013} color="#fff0c0" sys="ribs" phase={0.22} />
+    </>
+  )
+}
+
+function VesselsAtriaReturnWaveLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vess = part === 'heart' && sub === 'vessels'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!vess && !atria) return null
+  const wave = [V(-0.22, 1.9, 0.02), V(-0.14, 2.0, 0.06), V(-0.08, 2.04, 0.08), V(-0.06, 2.06, 0.08)]
+  const spd = 0.15 + life.atria * 0.3 + life.breath * 0.12
+  return (
+    <>
+      <Pulses poly={wave} count={vess && atria ? 6 : 5} speed={spd} size={0.013} color="#6eb5ff" sys="vessels" />
+      <Pulses poly={wave} count={4} speed={spd * 1.04} size={0.012} color="#ff9ab8" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
+function StressPacemakerSprintLubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  if (!pace && !stress) return null
+  const lub = [V(-0.11, 2.02, 0.12), V(-0.08, 2.04, 0.1), V(-0.06, 2.05, 0.09)]
+  const jump = excite && (pace || stress)
+  const spd = jump ? 0.58 + life.excite * 0.32 : 0.22 + life.atria * 0.38
+  return (
+    <Pulses poly={lub} count={jump ? 6 : pace || stress ? 4 : 3} speed={spd} size={jump ? 0.015 : 0.013} color="#ff6b8a" sys="heart" phase={0.1} />
+  )
+}
+
+function MemorySpinalRecallCoachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const mem = part === 'brain' && sub === 'memory'
+  const spinal = part === 'nerves' && (sub === 'spinal' || sub === 'myelin')
+  const spine = part === 'bones' && sub === 'spine'
+  if (!mem && !spinal && !spine) return null
+  const coach = [V(-0.1, 2.99, 0.04), V(0, 2.55, -0.07), V(0, 2.35, -0.05), V(0, 2.28, -0.04)]
+  const jump = excite && mem
+  return (
+    <>
+      <Pulses poly={coach} count={jump ? 5 : mem || spinal ? 4 : 3} speed={jump ? 0.52 : mem ? 0.3 : 0.2} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={coach} count={3} speed={0.16} size={0.011} color="#ffec99" sys="nerves" phase={0.42} />
+    </>
+  )
+}
+
 function RetinaMemoryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1757,6 +1823,10 @@ export function Organs() {
       <BilePancreasLink />
       <RibAirwayLink />
       <RibCirculationLink />
+      <CirculationRibsSternumPumpLink />
+      <VesselsAtriaReturnWaveLink />
+      <StressPacemakerSprintLubLink />
+      <MemorySpinalRecallCoachLink />
       <SkullBrainLink />
       <SkullZapsLink />
       <StressHeartLungLink />
