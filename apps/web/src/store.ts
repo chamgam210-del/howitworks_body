@@ -113,6 +113,7 @@ const SPARK_SEEN_KEY = 'milo-spark-hl'
 const FAV_KEY = 'milo-favorite-part'
 const JUMP_SEEN_KEY = 'milo-seen-jump'
 const REST_SEEN_KEY = 'milo-seen-rest'
+const ASK_GROWNUP_KEY = 'milo-ask-grownup-dismissed'
 
 function readFav(): Part | null {
   try {
@@ -197,6 +198,10 @@ interface State {
   tummyFull: boolean
   noteFeedDone: () => void
   clearTummyFull: () => void
+  /** R20 soft: optional ask-a-grown-up line after first Feed/Rest (dismiss forever OK). */
+  askGrownUp: string | null
+  dismissAskGrownUp: () => void
+  maybeAskGrownUp: (kind: 'feed' | 'rest') => void
   /** Heart+Lungs both visited → pulse↔breath spark unlock. */
   sparkReady: boolean
   sparkPlayed: boolean
@@ -351,6 +356,21 @@ export const useStore = create<State>((set, get) => ({
     set({ actionCoach: { near, text, key: Date.now() } })
   },
   clearActionCoach: () => set({ actionCoach: null }),
+  askGrownUp: null,
+  dismissAskGrownUp: () => {
+    writeFlag(ASK_GROWNUP_KEY, true)
+    set({ askGrownUp: null })
+  },
+  maybeAskGrownUp: (kind) => {
+    if (readFlag(ASK_GROWNUP_KEY)) return
+    if (get().askGrownUp) return
+    set({
+      askGrownUp:
+        kind === 'feed'
+          ? 'Ask a grown-up: where does food go next?'
+          : 'Ask a grown-up: how does Rest feel vs Jump?',
+    })
+  },
   noteFeedDone: () => {
     const n = get().feedCount + 1
     if (n >= 3) {
@@ -365,6 +385,7 @@ export const useStore = create<State>((set, get) => ({
     } else {
       set({ feedCount: n })
     }
+    if (n === 1) get().maybeAskGrownUp('feed')
   },
   clearTummyFull: () => set({ tummyFull: false, feedCount: 0 }),
   startFullDayTour: () => {
@@ -477,8 +498,10 @@ export const useStore = create<State>((set, get) => ({
     set({ seenJump: true })
   },
   markRestSeen: () => {
+    const first = !get().seenRest
     writeFlag(REST_SEEN_KEY, true)
     set({ seenRest: true })
+    if (first) get().maybeAskGrownUp('rest')
   },
   pingArmFlex: (which) => {
     set({ armFlexPing: which })

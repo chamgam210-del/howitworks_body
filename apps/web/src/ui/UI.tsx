@@ -600,13 +600,16 @@ function OptionsDrawer({ open, onClose, onParentTips }: { open: boolean; onClose
           </button>
           <button
             type="button"
-            className={'opt-row' + (sound ? ' on' : '')}
+            className={'opt-row' + (sound ? ' on' : ' mute-master')}
             onClick={() => {
               st().toggleSound()
               unlockAudio()
             }}
+            aria-pressed={!sound}
+            aria-label={sound ? 'Sounds on' : 'Sounds off — master mute'}
           >
-            <span>{sound ? '🔔' : '🔕'}</span> <b>Sounds</b> <em>{sound ? 'on' : 'off'}</em>
+            <span aria-hidden>{sound ? '🔔' : '🔕'}</span>{' '}
+            <b>{sound ? 'Sounds' : 'Sounds off'}</b> <em>{sound ? 'on' : 'mute'}</em>
           </button>
           <button type="button" className={'opt-row' + (reducedMotion ? ' on' : '')} onClick={() => st().toggleReducedMotion()}>
             <span>🐢</span> <b>Short trails</b> <em>{reducedMotion ? 'on' : 'off'}</em>
@@ -1060,6 +1063,20 @@ function Welcome({ onVoice }: { onVoice: () => void }) {
 
 function HandoffBanner({ text }: { text: string }) {
   return <div className="handoff" role="status">{richHint(text)}</div>
+}
+
+/** R20 soft: optional ask-grown-up spark (dismiss forever). */
+function AskGrownUpBanner() {
+  const ask = useStore((s) => s.askGrownUp)
+  if (!ask) return null
+  return (
+    <div className="ask-grownup" role="status">
+      <span>🧑‍🧒 {ask}</span>
+      <button type="button" className="ask-grownup-dismiss" onClick={() => useStore.getState().dismissAskGrownUp()} aria-label="Dismiss forever">
+        Got it
+      </button>
+    </div>
+  )
 }
 
 function richHint(text: string): ReactNode {
@@ -4885,6 +4902,7 @@ export function UI() {
       <div className={'bottom' + (focused ? ' bottom-focus' : '')}>
         {handoffShow && <HandoffBanner text={handoff} />}
         {hint && !handoffShow && <div className="hint">{richHint(hint)}</div>}
+        <AskGrownUpBanner />
         <div
           className={'card' + (focused ? '' : ' bodycard') + (cardOpen ? ' card-open' : ' card-collapsed')}
           style={{ ['--accent' as any]: info.color }}
@@ -5009,8 +5027,16 @@ export function UI() {
               🔦 <b>{flash ? 'Lights off' : 'Flashlight'}</b>
             </button>
           )}
-          <button className={'btn big snd' + (sound ? ' on' : '')} onClick={() => { st.toggleSound(); unlockAudio() }} aria-label="Body sounds">
-            {sound ? '🔔' : '🔕'} <b>Sounds</b>
+          <button
+            className={'btn big snd' + (sound ? ' on' : ' mute')}
+            onClick={() => {
+              st.toggleSound()
+              unlockAudio()
+            }}
+            aria-label={sound ? 'Sounds on' : 'Sounds off'}
+            aria-pressed={!sound}
+          >
+            {sound ? '🔔' : '🔕'} <b>{sound ? 'Sounds' : 'Mute'}</b>
           </button>
           <span className="action-wrap">
             <button
