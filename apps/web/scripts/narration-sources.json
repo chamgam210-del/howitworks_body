@@ -428,7 +428,12 @@
       [
         "gasready",
         "Gas ready",
-        "Gas ready is the flow arm after plane lock — gas flow armed across the pinned plane. Peel the pale **flow arm** on **Plane lock** **plane pin** — mesh nest."
+        "Gas ready is the flow arm after plane lock — gas flow armed across the pinned plane. Peel **flow arm**, then tap **O₂ ready** **oxygen arm** that arms oxygen — flow → oxygen, one nest."
+      ],
+      [
+        "o2ready",
+        "O₂ ready",
+        "O₂ ready is the oxygen arm after gas ready — oxygen specifically armed for exchange. Peel the pale **oxygen arm** on **Gas ready** **flow arm** — mesh nest."
       ],
       [
         "macrophage",
@@ -935,7 +940,12 @@
       [
         "burstok",
         "Burst OK",
-        "Burst OK is the spike clear after fire go — the burst cleared for the next spike. Peel the bright **spike clear** on **Fire go** **spike launch** — mesh nest."
+        "Burst OK is the spike clear after fire go — the burst cleared for the next spike. Peel **spike clear**, then tap **spike OK** **nerve ready** that readies the nerve — clear → ready, one nest."
+      ],
+      [
+        "spikeok",
+        "Spike OK",
+        "Spike OK is the nerve ready after burst OK — the auditory nerve ready for the next spike. Peel the bright **nerve ready** on **Burst OK** **spike clear** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1311,7 +1321,12 @@
       [
         "loadgo",
         "Load go",
-        "Load go is the force cue after chew run — the next load cued into the spinning cycle. Peel the green **force cue** on **Chew run** **cycle spin** — mesh nest."
+        "Load go is the force cue after chew run — the next load cued into the spinning cycle. Peel **force cue**, then tap **force OK** **load clear** that clears the load — cue → clear, one nest."
+      ],
+      [
+        "forceok",
+        "Force OK",
+        "Force OK is the load clear after load go — the cued load cleared onto enamel. Peel the green **load clear** on **Load go** **force cue** — mesh nest."
       ],
       [
         "tongue",
@@ -1829,7 +1844,12 @@
       [
         "spacego",
         "Space go",
-        "Space go is the map cue after map ready — space coding cued on the armed grid. Peel the deep **map cue** on **Map ready** **grid arm** — mesh nest."
+        "Space go is the map cue after map ready — space coding cued on the armed grid. Peel **map cue**, then tap **place go** **where cue** that cues the place — cue → where, one nest."
+      ],
+      [
+        "placego",
+        "Place go",
+        "Place go is the where cue after space go — place coding cued from the space map. Peel the deep **where cue** on **Space go** **map cue** — mesh nest."
       ],
       [
         "nigra",
