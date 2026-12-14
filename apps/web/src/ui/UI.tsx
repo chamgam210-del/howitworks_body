@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
@@ -160,7 +160,14 @@ export function UI() {
   const ending = useStore((s) => s.ending)
   const visited = useStore((s) => s.visited)
   const next = st.nextPart()
-  const hint = hintFor(part, sub, inside, excite, visited)
+  const hintRaw = hintFor(part, sub, inside, excite, visited)
+  const [hintGone, setHintGone] = useState(false)
+  useEffect(() => {
+    setHintGone(false)
+    const t = setTimeout(() => setHintGone(true), 6000)
+    return () => clearTimeout(t)
+  }, [hintRaw])
+  const hint = hintGone ? null : hintRaw
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0
 
   return (

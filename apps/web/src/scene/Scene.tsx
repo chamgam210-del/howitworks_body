@@ -93,13 +93,25 @@ function Driver() {
     vo.current += ((st.part === 'body' ? 0.08 : 0.2) - vo.current) * (1 - Math.exp(-dt * 4))
     camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * vo.current : 0, size.width, size.height)
     camera.updateMatrixWorld()
-    for (const [key, { el, pos }] of pinReg.entries()) {
-      if (!el.isConnected) continue
-      q.copy(pos).project(camera)
-      const x = (q.x * 0.5 + 0.5) * size.width
-      const y = (-q.y * 0.5 + 0.5) * size.height
+    const placed: { x: number; y: number }[] = []
+    const entries = [...pinReg.entries()]
+      .filter(([, v]) => v.el.isConnected)
+      .map(([key, v]) => {
+        q.copy(v.pos).project(camera)
+        let x = (q.x * 0.5 + 0.5) * size.width
+        if (portrait) x = THREE.MathUtils.clamp(x, 34, size.width - 78)
+        return { key, el: v.el, x, y: (-q.y * 0.5 + 0.5) * size.height, z: q.z }
+      })
+      .sort((a, b) => a.y - b.y)
+    for (const e of entries) {
+      for (const o of placed) {
+        if (Math.abs(o.x - e.x) < (portrait ? 70 : 130) && Math.abs(o.y - e.y) < (portrait ? 54 : 46)) e.y = o.y + (portrait ? 54 : 46)
+      }
+      placed.push(e)
+    }
+    for (const { key, el, x, y, z } of entries) {
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
-      const vis = q.z < 1 && y > 70
+      const vis = z < 1 && y > 70
       el.style.opacity = vis ? '1' : '0'
       el.style.pointerEvents = vis ? 'auto' : 'none'
       if (key.endsWith('biceps') || key.endsWith('triceps')) {
