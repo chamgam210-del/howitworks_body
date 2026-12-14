@@ -28,6 +28,21 @@ function EnamelPlateletLink() {
   )
 }
 
+function ChewSalivaWetLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chew = part === 'mouth' && (sub === 'chew' || sub === 'teeth')
+  const saliva = part === 'mouth' && sub === 'saliva'
+  if (!chew && !saliva) return null
+  const wet = [V(0.06, 2.64, 0.36), V(0.08, 2.52, 0.32), V(0.1, 2.4, 0.28), V(0.1, 2.35, 0.26)]
+  return (
+    <>
+      <Pulses poly={wet} count={chew && saliva ? 6 : 5} speed={chew ? 0.13 + life.chew * 0.06 : 0.1} size={0.012} color="#b8f0ff" sys="mouth" />
+      <Pulses poly={wet} count={3} speed={0.09} size={0.01} color="#8ce99a" sys="immune" phase={0.5} />
+    </>
+  )
+}
+
 function BolusToStomach() {
   const chew = useStore((s) => s.part === 'mouth' && (s.sub === 'chew' || s.sub === 'teeth'))
   const stomach = useStore((s) => s.part === 'tummy' && s.sub === 'stomach')
@@ -111,6 +126,7 @@ export function Mouth() {
   return (
     <>
     <EnamelPlateletLink />
+    <ChewSalivaWetLink />
     <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
       <mesh scale={[0.2, 0.12, 0.1]} material={gumMat} onClick={chewTap}>

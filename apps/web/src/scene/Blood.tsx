@@ -351,6 +351,21 @@ function ArteryCapillaryMeshLink() {
   )
 }
 
+function CapillaryStomachMeshLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const stomach = part === 'tummy' && sub === 'stomach'
+  const cap = part === 'blood' && sub === 'capillaries'
+  if (!stomach && !cap) return null
+  const mesh = [V(0.1, 1.62, 0.1), V(0.18, 1.66, 0.09), V(0.26, 1.72, 0.11), V(0.28, 1.74, 0.12)]
+  return (
+    <>
+      <Pulses poly={mesh} count={stomach && cap ? 6 : 5} speed={0.13 + life.vent * 0.08} size={0.012} color="#ffa8a8" sys="vessels" />
+      <Pulses poly={mesh} count={4} speed={0.11} size={0.011} color="#ffa94d" sys="gut" phase={0.38} />
+    </>
+  )
+}
+
 function CapillarySmoothLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -771,6 +786,7 @@ export function Blood() {
       <FilterArteryPressureLink />
       <VeinGutPostMealLink />
       <GutCapillaryWasteLink />
+      <CapillaryStomachMeshLink />
       <CapillarySmoothLink />
       <LymphSalivaLink />
       <HormonePlasmaPreview />

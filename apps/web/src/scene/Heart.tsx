@@ -102,6 +102,7 @@ export function Heart() {
     const atriaPulm = atriaTeach || pulmPrev || airPrev
     const artPrev = st.part === 'blood' && st.sub === 'arteries'
     const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
+    const atriaVentTeach = atriaTeach || ventPrev
     const ventPulmTeach = ventPrev || pulmPrev
     const vessOn = st.part === 'heart' && st.sub === 'vessels'
     const circChip = st.part === 'heart' && st.sub === 'circulation'
@@ -126,6 +127,13 @@ export function Heart() {
     } else {
       m.aorta.emissiveIntensity = 0.15
       m.pulm.emissiveIntensity = 0.12
+    }
+    if (atriaVentTeach) {
+      m.atrium.emissiveIntensity = 0.18 + 0.24 * life.atria + 0.1 * life.vent
+    } else if (atriaPulm) {
+      m.atrium.emissiveIntensity = 0.16 + 0.2 * life.atria + 0.08 * life.breath
+    } else {
+      m.atrium.emissiveIntensity = 0.12
     }
     const atriaChip = st.part === 'heart' && st.sub === 'atria'
     const atriaGlow = atriaTeach || pulmPrev || airPrev || (atriaChip && life.breath > 0.45)

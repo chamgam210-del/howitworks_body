@@ -11,12 +11,12 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Blood → **Lung loop** adds a second **return** pulse train into the left atrium — speed tracks **inhale** so oxygenated blood arrival matches breathing. Lungs → **Airways** pairs sky wind zips with pink inhale return — HUD puff **inhale return** / **air meets heart**."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Ventricles** shows pink **fill wave** zips — puff **fill wave** / **fill ventricles**. **Lung loop** return + **Airways** inhale bridges unchanged."
       ],
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Blood → **Lung loop** pairs **VentriclePulmonaryInhaleLink** — blue surge on inhale, HUD puff **lung surge** / **inhale surge**. **Pacemaker** still lands SA zips on the walls. **Arteries** lights systemic squeeze."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. **Atria** fills with **fill wave** preview. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop. **Lung loop** inhale surge + **Arteries** squeeze unchanged."
       ],
       [
         "vessels",
@@ -72,7 +72,7 @@
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Blood → **Arteries** feeds red **mesh leg** zips into the coil. Tummy → **Intestines** adds orange absorb + green **waste return** arcs — puff **waste return** on Gut. Kidneys → **Nephron** still sends pink glomerulus pulses; **Jump!** races green waste zips to the nephron knob."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Tummy → **Stomach** pairs orange+pink **stomach mesh** — HUD puff **stomach mesh**. **Arteries** **mesh leg**. Gut **waste return**. **Nephron** glomerulus + Jump! green zips."
       ],
       [
         "lymph",
@@ -181,7 +181,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Orange bolus dots slide toward the stomach — Tummy → **Intestines** picks them up with a green peristalsis bridge while this chip is open. Blood → **Lymph** previews tonsil patrol — puff **tonsil gate**. Cyan **airway** bubbles still reach the lungs while you chew."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** links cyan **wet gate** zips at the tonsils — puff **wet gate**. Orange bolus still slides toward stomach. **Lymph** tonsil gate on saliva chip. Cyan **airway** bubbles reach lungs while you chew."
       ],
       [
         "saliva",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Brain → Neurons fires arcs inside the skull plus a stem highway when you have this chip open. Heart → **Pacemaker** shares the gold SA sparkle path steady — no Jump! required."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Heart → **Ventricles** extends **SA squeeze** gold zips to the ventricle walls — puff **SA squeeze**. **Pacemaker** SA path steady. Brain → **Neurons** stem highway."
       ],
       [
         "reflex",
