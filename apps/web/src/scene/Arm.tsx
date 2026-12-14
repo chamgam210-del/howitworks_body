@@ -44,6 +44,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const fore = useRef<THREE.Mesh>(null!)
   const skinSleeve = useRef<THREE.Mesh>(null!)
   const outerPads = useRef<THREE.Group>(null!)
+  const hand = useRef<THREE.Group>(null!)
 
   const m = useMemo(
     () => ({
@@ -134,6 +135,11 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     if (flexing) life.flex = f
     tricep.current.scale.set(0.075 * (1 - f * 0.25), 0.2 * (1 + f * 0.1), 0.075 * (1 - f * 0.25))
     fore.current.scale.set(0.065 * (1 + f * 0.12), 0.2, 0.065 * (1 + f * 0.12))
+    if (hand.current) {
+      const outsideHand = world.peel <= 0.22 && st.part !== 'arm'
+      hand.current.rotation.x = outsideHand ? 0.08 + 0.04 * Math.sin(t * 1.2 + side) : f * 0.35
+      hand.current.rotation.z = side * (outsideHand ? 0.06 : -0.04 * f)
+    }
 
     const bloodTeach = flexing && st.sub === 'blood'
     const artLink = st.part === 'blood' && st.sub === 'arteries'
@@ -253,14 +259,22 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
             <sphereGeometry args={[0.076, 20, 14]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.66, 0.024]} scale={[1.22, 0.6, 0.94]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.078, 20, 16]} />
-            <primitive object={skin} attach="material" />
-          </mesh>
-          <mesh position={[side * 0.045, -0.64, 0.03]} scale={[0.35, 0.42, 0.38]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.04, 12, 10]} />
-            <primitive object={skin} attach="material" />
-          </mesh>
+          <group ref={hand} position={[0, -0.66, 0.02]}>
+            <mesh position={[0, 0, 0.004]} scale={[1.22, 0.6, 0.94]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+              <sphereGeometry args={[0.078, 20, 16]} />
+              <primitive object={skin} attach="material" />
+            </mesh>
+            <mesh position={[side * 0.045, 0.02, 0.01]} scale={[0.35, 0.42, 0.38]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+              <sphereGeometry args={[0.04, 12, 10]} />
+              <primitive object={skin} attach="material" />
+            </mesh>
+            {[-0.05, -0.025, 0, 0.025].map((fx, i) => (
+              <mesh key={i} position={[fx * 1.35, -0.05, 0.018]} scale={[0.32, 0.38, 0.3]} raycast={skinRaycast}>
+                <sphereGeometry args={[0.028, 10, 8]} />
+                <primitive object={skin} attach="material" />
+              </mesh>
+            ))}
+          </group>
 
           <mesh position={[-0.0, 0, 0]} material={m.bone}>
             <icosahedronGeometry args={[0.05, 0]} />

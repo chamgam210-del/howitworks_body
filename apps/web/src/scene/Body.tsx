@@ -84,6 +84,8 @@ export function Body() {
   const torso = useRef<THREE.Group>(null!)
   const head = useRef<THREE.Group>(null!)
   const shoulders = useRef<THREE.Group>(null!)
+  const cheekL = useRef<THREE.Mesh>(null!)
+  const cheekR = useRef<THREE.Mesh>(null!)
   const headGeo = useMemo(() => childHeadGeo(), [])
 
   const m = useMemo(
@@ -113,6 +115,11 @@ export function Body() {
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.016
     head.current.rotation.x = Math.sin(life.t * 0.9) * 0.01 - 0.02 * b
     head.current.position.y = 2.78 + 0.014 * b
+    const blush = 1 + 0.06 * b + life.excite * 0.08
+    for (const ch of [cheekL.current, cheekR.current]) {
+      if (!ch) continue
+      ch.scale.set(0.85 * blush, 0.55 * (1 + 0.04 * b), 0.28 * blush)
+    }
   })
 
   return (
@@ -207,9 +214,18 @@ export function Body() {
               <sphereGeometry args={[0.09, 16, 12]} />
               <primitive object={m.skin} attach="material" />
             </mesh>
-            <mesh position={[s * 0.24, -0.09, 0.32]} scale={[0.85, 0.55, 0.28]} raycast={skinRaycast}>
+            <mesh
+              ref={s < 0 ? cheekL : cheekR}
+              position={[s * 0.24, -0.09, 0.32]}
+              scale={[0.85, 0.55, 0.28]}
+              raycast={skinRaycast}
+            >
               <sphereGeometry args={[0.075, 14, 10]} />
               <primitive object={m.cheek} attach="material" />
+            </mesh>
+            <mesh position={[s * 0.41, -0.14, -0.02]} scale={[0.22, 0.34, 0.14]} raycast={skinRaycast}>
+              <sphereGeometry args={[0.05, 10, 8]} />
+              <primitive object={m.skin} attach="material" />
             </mesh>
             <mesh position={[s * 0.13, 0.05, 0.37]} rotation={[0, 0, -s * 0.09]} raycast={skinRaycast}>
               <capsuleGeometry args={[0.014, 0.08, 4, 8]} />
@@ -220,6 +236,10 @@ export function Body() {
         <mesh position={[0, -0.022, 0.408]} scale={[0.86, 0.74, 0.7]} raycast={skinRaycast}>
           <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.048, 0.392]} scale={[0.42, 0.55, 0.38]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.008, 0.024, 4, 8]} />
+          <primitive object={m.skin} attach="material" />
         </mesh>
         <mesh position={[0, -0.11, 0.382]} rotation={[0.1, 0, 0]} scale={[1.1, 0.9, 0.85]} raycast={skinRaycast}>
           <capsuleGeometry args={[0.02, 0.06, 6, 10]} />

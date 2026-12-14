@@ -295,6 +295,7 @@ function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
 export function Eye({ x }: { x: number }) {
   const ball = useRef<THREE.Group>(null!)
   const lid = useRef<THREE.Mesh>(null!)
+  const lash = useRef<THREE.Group>(null!)
   const pupil = useRef<THREE.Mesh>(null!)
   const lensRef = useRef<THREE.Mesh>(null!)
 
@@ -327,7 +328,9 @@ export function Eye({ x }: { x: number }) {
     const reflexPrev = st.part === 'nerves' && st.sub === 'reflex'
     const reflexJump = reflexPrev && st.excite
     const blinkBoost = reflexPrev ? 1.25 + (reflexJump ? 0.35 * life.excite : 0) : 1
-    lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink * blinkBoost
+    const blinkAmt = life.blink * blinkBoost
+    lid.current.rotation.x = -1.1 + (1.1 + 0.5) * blinkAmt
+    if (lash.current) lash.current.position.y = 0.012 - blinkAmt * 0.028
     const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
     const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
     const hormStress = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
@@ -465,6 +468,14 @@ export function Eye({ x }: { x: number }) {
         <sphereGeometry args={[R * 1.1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <primitive object={m.lid} attach="material" />
       </mesh>
+      <group ref={lash} position={[0, 0.04, R * 1.02]}>
+        {[-0.038, -0.02, 0.016, 0.038].map((lx, i) => (
+          <mesh key={i} position={[lx, 0, 0]} rotation={[0.35, x * 0.04, lx * 2.2]} scale={[0.55, 0.9, 0.45]}>
+            <capsuleGeometry args={[0.003, 0.022, 3, 6]} />
+            <meshStandardMaterial color="#2a1810" roughness={0.85} />
+          </mesh>
+        ))}
+      </group>
     </group>
   )
 }
