@@ -120,6 +120,58 @@ function CircuitView({ c }: { c: Circuit }) {
   )
 }
 
+function ImmuneTraffic() {
+  const wbc = useRef<THREE.InstancedMesh>(null!)
+  const plt = useRef<THREE.InstancedMesh>(null!)
+  const wMat = useMemo(() => sysMat('immune', '#69db7c', { emissiveIntensity: 0.5, opacity: 0.95 }), [])
+  const pMat = useMemo(() => sysMat('vessels', '#ffd43b', { emissiveIntensity: 0.4, opacity: 0.9 }), [])
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(circuits[0].out.concat(circuits[0].back), false, 'centripetal'), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const pt = useMemo(() => new THREE.Vector3(), [])
+  const phase = useRef(0)
+  const tap = insideTap('vessels', 'blood', undefined, 'platelets')
+  const NW = 6
+  const NP = 5
+  useFrame((_, dt) => {
+    const st = useStore.getState()
+    const on = st.part === 'blood' && st.sub === 'platelets'
+    wMat.userData.mult = on ? 1 : 0
+    pMat.userData.mult = on ? 1 : 0
+    if (!on || !wbc.current || !plt.current) return
+    const rush = 1 + life.excite * 2.2 + life.vent * 0.5
+    phase.current += dt * 0.18 * rush
+    for (let i = 0; i < NW; i++) {
+      const u = (phase.current + i / NW) % 1
+      curve.getPointAt(u, pt)
+      dummy.position.copy(pt)
+      dummy.scale.setScalar(0.028 + 0.01 * Math.sin(life.t * 4 + i))
+      dummy.updateMatrix()
+      wbc.current.setMatrixAt(i, dummy.matrix)
+    }
+    for (let i = 0; i < NP; i++) {
+      const u = (phase.current * 0.7 + i * 0.17) % 1
+      curve.getPointAt(u, pt)
+      dummy.position.copy(pt)
+      dummy.rotation.set(Math.PI / 2, 0, life.t + i)
+      dummy.scale.set(0.04, 0.04, 0.008)
+      dummy.updateMatrix()
+      plt.current.setMatrixAt(i, dummy.matrix)
+    }
+    wbc.current.instanceMatrix.needsUpdate = true
+    plt.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <>
+      <instancedMesh ref={wbc} args={[undefined, undefined, NW]} material={wMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </instancedMesh>
+      <instancedMesh ref={plt} args={[undefined, undefined, NP]} material={pMat} frustumCulled={false} onClick={tap}>
+        <cylinderGeometry args={[1, 1, 0.2, 6]} />
+      </instancedMesh>
+    </>
+  )
+}
+
 function CapillaryMesh() {
   const im = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('vessels', '#ffa8a8', { opacity: 0.35, emissiveIntensity: 0.25 }), [])
@@ -166,6 +218,7 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <ImmuneTraffic />
     </group>
   )
 }
