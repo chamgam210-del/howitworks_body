@@ -213,7 +213,12 @@
       [
         "pericyte",
         "Pericytes",
-        "Pericytes are cap-wrap cells that hug pulmonary capillaries — they stabilize endothelium and help plug leaks. Peel the rose **cap wrap** beads on **Basement membrane** / **Endothelium**; gas still crosses the thin cross — mesh nest."
+        "Pericytes are cap-wrap cells that hug pulmonary capillaries — they stabilize endothelium and help plug leaks. Peel **cap wrap**, then tap **Tight junctions** **seal beads** that zipper endothelial cells shut — wrap → seals, one nest."
+      ],
+      [
+        "tightjunc",
+        "Tight junctions",
+        "Tight junctions are seal beads between capillary endothelial cells — they keep plasma from flooding the air sacs. Peel the indigo **seal beads** on **Pericytes** **cap wrap**; gas still squeezes the thin cross — mesh nest."
       ],
       [
         "macrophage",
@@ -505,7 +510,12 @@
       [
         "metchannel",
         "MET channel",
-        "The MET (mechano-electrical transduction) channel is the gate pore at stereocilia tips — tip-link tug opens it so potassium floods in and the hair cell fires. Peel the cyan **gate pore** beads on **Tip links** **zipper links** — mesh nest."
+        "The MET (mechano-electrical transduction) channel is the gate pore at stereocilia tips — tip-link tug opens it so potassium floods in and the hair cell fires. Peel **gate pore**, then tap **K⁺ entry** **ion rush** for the potassium flood that starts the zap — gate → rush, one nest."
+      ],
+      [
+        "kentry",
+        "K⁺ entry",
+        "K⁺ entry is the ion rush through open MET channels — endolymph potassium pours in and depolarizes the hair cell toward a nerve spike. Peel the lime **ion rush** sparks on **MET channel** **gate pore** — mesh nest."
       ],
       [
         "organofcorti",
@@ -666,7 +676,12 @@
       [
         "predentin",
         "Predentin",
-        "Predentin is the soft front of new dentin — a collagen-rich layer before calcium hardens it into ivory. Peel the cream **soft front** band outside **Odontoblasts** **dentin makers**; **Dentinal tubules** still tunnel through — mesh nest."
+        "Predentin is the soft front of new dentin — a collagen-rich layer before calcium hardens it into ivory. Peel **soft front**, then tap **Mineralization front** **hard front** where calcium locks collagen into dentin — soft → hard, one nest."
+      ],
+      [
+        "mineralfront",
+        "Mineralization front",
+        "The mineralization front is where soft predentin hardens into living ivory — calcium-phosphate crystals lock collagen fibers. Peel the pearl **hard front** rim outside **Predentin** **soft front**; tubules still cut through — mesh nest."
       ],
       [
         "tongue",
@@ -969,7 +984,12 @@
       [
         "incolliculus",
         "Inferior colliculus",
-        "The inferior colliculus is a midbrain sound hill — it integrates auditory maps before cortex and helps you orient to a sudden noise. Peel the violet **sound hill** under **Superior colliculus** **gaze hill**; CN VIII still feeds upstream — mesh nest."
+        "The inferior colliculus is a midbrain sound hill — it integrates auditory maps before cortex and helps you orient to a sudden noise. Peel **sound hill**, then tap **Lateral lemniscus** **sound highway** feeding it from lower relays — hill → highway, one nest."
+      ],
+      [
+        "lemniscus",
+        "Lateral lemniscus",
+        "The lateral lemniscus is a sound highway of axons climbing toward the inferior colliculus — brainstem hearing stations ship maps upward. Peel the gold **sound highway** ribbon under **Inferior colliculus** **sound hill**; CN VIII still starts the trip — mesh nest."
       ],
       [
         "nigra",
