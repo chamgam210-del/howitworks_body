@@ -378,7 +378,12 @@
       [
         "seamcure",
         "Seam cure",
-        "Seam cure is the cure film after rim weld — a hardened finish on the barrier seam. Peel the pale **cure film** on **Rim weld** **weld seam** — mesh nest."
+        "Seam cure is the cure film after rim weld — a hardened finish on the barrier seam. Peel **cure film**, then tap **flex skin** **breath film** that yields with breath — film → flex, one nest."
+      ],
+      [
+        "flexskin",
+        "Flex skin",
+        "Flex skin is the breath film after seam cure — a yielding skin that stretches with each breath without tearing the seam. Peel the pale **breath film** on **Seam cure** **cure film** — mesh nest."
       ],
       [
         "macrophage",
@@ -835,7 +840,12 @@
       [
         "beatsnap",
         "Beat snap",
-        "Beat snap is the snap click after coincide lock — the click that seals a timing window. Peel the bright **snap click** on **Coincide lock** **lock gate** — mesh nest."
+        "Beat snap is the snap click after coincide lock — the click that seals a timing window. Peel **snap click**, then tap **zero lat** **null beads** that kill leftover delay — click → null, one nest."
+      ],
+      [
+        "zerolat",
+        "Zero lat",
+        "Zero lat is the null beads after beat snap — leftover delay wiped so coincidence stays sharp. Peel the bright **null beads** on **Beat snap** **snap click** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1161,7 +1171,12 @@
       [
         "forceface",
         "Force face",
-        "Force face is the load cap after grind pad — it spreads chewing force across healed enamel. Peel the green **load cap** on **Grind pad** **wear plate** — mesh nest."
+        "Force face is the load cap after grind pad — it spreads chewing force across healed enamel. Peel **load cap**, then tap **bite brace** **load ring** that braces the bite — cap → ring, one nest."
+      ],
+      [
+        "bitebrace",
+        "Bite brace",
+        "Bite brace is the load ring after force face — a brace that keeps bite force centered on healed enamel. Peel the green **load ring** on **Force face** **load cap** — mesh nest."
       ],
       [
         "tongue",
@@ -1629,7 +1644,12 @@
       [
         "placepeg",
         "Place peg",
-        "Place peg is the grid pin after grid stake — the final pin that locks place into one map cell. Peel the deep **grid pin** on **Grid stake** **stake peg** — mesh nest."
+        "Place peg is the grid pin after grid stake — the final pin that locks place into one map cell. Peel **grid pin**, then tap **cell fix** **map bolt** that bolts the cell shut — pin → bolt, one nest."
+      ],
+      [
+        "cellfix",
+        "Cell fix",
+        "Cell fix is the map bolt after place peg — a bolt that freezes place into one auditory map cell. Peel the deep **map bolt** on **Place peg** **grid pin** — mesh nest."
       ],
       [
         "nigra",
