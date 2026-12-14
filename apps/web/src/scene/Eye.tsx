@@ -15,14 +15,38 @@ function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   const retina = part === 'eye' && sub === 'retina'
   const mem = part === 'brain' && sub === 'memory'
   const jump = excite && (retina || mem)
+  const steady = retina || mem
   return (
     <Pulses
       curve={curve}
-      count={jump ? 6 : retina || mem ? 4 : 3}
-      speed={jump ? 0.85 + life.excite * 0.4 : 0.5}
+      count={jump ? 6 : steady ? 5 : 3}
+      speed={jump ? 0.85 + life.excite * 0.4 : steady ? 0.36 : 0.5}
       size={jump ? 0.008 : 0.006}
       color="#fff36b"
       sys="nerves"
+    />
+  )
+}
+
+function FlashPupilCorneaLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const flash = useStore((s) => s.flash)
+  if (!flash || part !== 'eye') return null
+  const pupil = sub === 'pupil'
+  const cornea = sub === 'cornea'
+  const lens = sub === 'lens'
+  if (!pupil && !cornea && !lens) return null
+  const path = [V(0, 0, R + 0.38), V(0, 0, R * 1.02), V(0, 0, R * 0.55)]
+  return (
+    <Pulses
+      poly={path}
+      count={5}
+      speed={0.65}
+      size={0.011}
+      color="#fff9db"
+      sys="eyeOut"
+      phase={0.08}
     />
   )
 }
@@ -161,7 +185,10 @@ export function Eye({ x }: { x: number }) {
     m.retina.emissiveIntensity = retinaJump ? 0.42 + 0.25 * life.excite
       : retinaOn || memPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
     nerveMat.emissiveIntensity = retinaJump ? 0.55 + 0.3 * Math.sin(life.t * 6)
-      : retinaOn || memPrev ? 0.42 : 0.3
+      : retinaOn || memPrev ? 0.48 + 0.12 * Math.sin(life.t * 2.5) : 0.3
+    if (st.flash && (pupilTeach || corneaTeach)) {
+      m.iris.emissiveIntensity = Math.max(m.iris.emissiveIntensity, 0.35 + 0.2 * Math.sin(life.t * 8))
+    }
   })
 
   return (
@@ -197,6 +224,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.fovea} attach="material" />
         </mesh>
         <CorneaLensLink />
+        <FlashPupilCorneaLink />
         <EyeRays />
       </group>
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>

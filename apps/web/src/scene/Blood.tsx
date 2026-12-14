@@ -95,6 +95,7 @@ function CircuitView({ c }: { c: Circuit }) {
     const artFocus = st.part === 'blood' && st.sub === 'arteries'
     const heartVess = st.part === 'heart' && st.sub === 'vessels'
     const veinFocus = st.part === 'blood' && st.sub === 'veins'
+    const adhVein = st.part === 'kidneys' && st.sub === 'adh'
     const legsJump = st.excite && (veinFocus || (st.part === 'bones' && st.sub === 'legs'))
     const sacsJump = st.excite && (pulmFocus || (st.part === 'lungs' && st.sub === 'sacs'))
     const marrowLink = st.part === 'bones' && st.sub === 'marrow'
@@ -114,10 +115,10 @@ function CircuitView({ c }: { c: Circuit }) {
     m.cell.userData.mult = c.pulm && (circTeach || sacsPrev) && !pulmFocus && !sacsJump ? 0.85 : 1
     const armRush =
       st.excite && ((st.part === 'arm' && st.sub === 'blood') || st.part === 'blood' && st.sub === 'arteries')
-    const veinMult = !c.pulm && (veinFocus || (st.part === 'bones' && st.sub === 'legs')) ? (veinFocus ? 1 : 0.72) : 1
+    const veinMult = !c.pulm && (veinFocus || adhVein || (st.part === 'bones' && st.sub === 'legs')) ? (veinFocus ? 1 : adhVein ? 0.78 : 0.72) : 1
     m.b.userData.mult = pulmMult * veinMult
-    if (!c.pulm && (veinFocus || st.part === 'bones' && st.sub === 'legs')) {
-      m.b.emissiveIntensity = 0.26 + 0.28 * life.vent + (legsJump ? 0.2 * life.excite : 0)
+    if (!c.pulm && (veinFocus || adhVein || st.part === 'bones' && st.sub === 'legs')) {
+      m.b.emissiveIntensity = 0.26 + 0.28 * life.vent + (legsJump ? 0.2 * life.excite : 0) + (adhVein ? 0.12 * Math.sin(life.t * 2) : 0)
     } else if (!c.pulm) {
       m.b.emissiveIntensity = 0.26
     }
@@ -298,6 +299,18 @@ function LymphFlow() {
         <Pulses key={i} poly={poly} count={count} speed={speed + i * 0.02} size={size} color="#b8ff7a" sys="immune" />
       ))}
     </group>
+  )
+}
+
+function VeinAdhReclaimLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const veins = part === 'blood' && sub === 'veins'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!veins && !adh) return null
+  const path = [V(-0.2, 1.72, -0.08), V(-0.08, 1.82, 0.02), V(0.05, 1.95, 0.12), V(0.08, 2.02, 0.14)]
+  return (
+    <Pulses poly={path} count={adh ? 5 : veins ? 4 : 3} speed={adh ? 0.15 : 0.11} size={0.012} color="#74c0fc" sys="vessels" phase={0.2} />
   )
 }
 
@@ -554,6 +567,7 @@ export function Blood() {
       <DefensePatrolLink />
       <ArmBloodArteryLink />
       <VeinLegPumpLink />
+      <VeinAdhReclaimLink />
       <LymphDefenseLink />
       <PatrolLymphSteadyLink />
       <LymphFlow />
