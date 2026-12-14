@@ -223,7 +223,12 @@
       [
         "claudin",
         "Claudin",
-        "Claudin proteins are the zipper protein of endothelial tight junctions — they interlock neighbors so plasma stays in the vessel. Peel the violet **zipper protein** beads on **Tight junctions** **seal beads**; gas still crosses the thin wall — mesh nest."
+        "Claudin proteins are the zipper protein of endothelial tight junctions — they interlock neighbors so plasma stays in the vessel. Peel **zipper protein**, then tap **Occludin** **seal partner** that braces the zipper — protein → partner, one nest."
+      ],
+      [
+        "occludin",
+        "Occludin",
+        "Occludin is a seal-partner protein that braces claudin zippers in endothelial tight junctions — it helps keep the seal continuous. Peel the slate **seal partner** beads on **Claudin** **zipper protein** — mesh nest."
       ],
       [
         "macrophage",
@@ -525,7 +530,12 @@
       [
         "hcdepol",
         "Hair-cell depol.",
-        "Hair-cell depolarization is the voltage rise after K⁺ floods in — the membrane tips toward threshold so synapses can spark the auditory nerve. Peel the amber **voltage rise** beads on **K⁺ entry** **ion rush** — mesh nest."
+        "Hair-cell depolarization is the voltage rise after K⁺ floods in — the membrane tips toward threshold so synapses can spark the auditory nerve. Peel **voltage rise**, then tap **Ribbon synapse** **ribbon dock** that releases glutamate to the nerve — rise → dock, one nest."
+      ],
+      [
+        "ribbonsyn",
+        "Ribbon synapse",
+        "The ribbon synapse is a specialized dock under hair cells — a dense ribbon holds glutamate vesicles for fast, graded sound coding. Peel the rose **ribbon dock** beads on **Hair-cell depol.** **voltage rise** — mesh nest."
       ],
       [
         "organofcorti",
@@ -696,7 +706,12 @@
       [
         "hapcrystal",
         "Hydroxyapatite",
-        "Hydroxyapatite is the crystal grit of dentin and enamel — calcium-phosphate lattice that makes teeth hard. Peel the white **crystal grit** sparks on **Mineralization front** **hard front**; collagen still scaffolds underneath — mesh nest."
+        "Hydroxyapatite is the crystal grit of dentin and enamel — calcium-phosphate lattice that makes teeth hard. Peel **crystal grit**, then tap **Fluorapatite** **F-crystal** when fluoride swaps into the lattice — grit → F-crystal, one nest."
+      ],
+      [
+        "fluorapat",
+        "Fluorapatite",
+        "Fluorapatite is F-crystal dentin/enamel — fluoride swaps into hydroxyapatite and resists acid better. Peel the mint **F-crystal** sparks on **Hydroxyapatite** **crystal grit** — mesh nest."
       ],
       [
         "tongue",
@@ -1009,7 +1024,12 @@
       [
         "llnuclei",
         "LL nuclei",
-        "The nuclei of the lateral lemniscus are relay beads along the sound highway — they refine timing and laterality before the inferior colliculus. Peel the teal **relay beads** on **Lateral lemniscus** **sound highway** — mesh nest."
+        "The nuclei of the lateral lemniscus are relay beads along the sound highway — they refine timing and laterality before the inferior colliculus. Peel **relay beads**, then tap **ILD map** **side map** that compares loudness between ears — relays → side map, one nest."
+      ],
+      [
+        "ildmap",
+        "ILD map",
+        "The ILD map is a side map of interaural level difference — which ear is louder helps point you toward a sound. Peel the coral **side map** beads on **LL nuclei** **relay beads** — mesh nest."
       ],
       [
         "nigra",
