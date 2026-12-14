@@ -64,6 +64,7 @@ export function Heart() {
   const ventTap = insideTap('heart', 'heart', undefined, 'ventricles')
   const atrTap = insideTap('heart', 'heart', undefined, 'atria')
   const pipeTap = insideTap('heart', 'heart', undefined, 'vessels')
+  const loopTap = insideTap('vessels', 'heart', undefined, 'circulation')
   const valveTap = insideTap('heart', 'heart', undefined, 'valves')
   const aorta = useMemo(() => [V(0.06, 0.06, -0.02), V(0.05, 0.18, -0.02), V(0.1, 0.27, -0.04), V(0.17, 0.2, -0.06), V(0.18, 0.04, -0.08)], [])
   const pa = useMemo(() => [V(-0.03, 0.06, 0.06), V(-0.04, 0.17, 0.05), V(-0.11, 0.25, 0.03), V(-0.2, 0.26, 0.0)], [])
@@ -96,7 +97,7 @@ export function Heart() {
       <mesh ref={ring} material={ringMat} position={[0.02, 0, 0.1]}>
         <ringGeometry args={[0.8, 1, 32]} />
       </mesh>
-      <Tube pts={aorta} r={0.035} mat={m.aorta} onClick={pipeTap} />
+      <Tube pts={aorta} r={0.035} mat={m.aorta} onClick={loopTap} />
       <Tube pts={pa} r={0.028} mat={m.pulm} onClick={pipeTap} />
       <Tube pts={pa2} r={0.024} mat={m.pulm} onClick={pipeTap} />
       <Tube pts={cava} r={0.03} mat={m.cava} onClick={pipeTap} />

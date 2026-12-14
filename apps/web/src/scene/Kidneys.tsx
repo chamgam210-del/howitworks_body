@@ -34,6 +34,7 @@ export function Kidneys() {
   const filterCurve = useMemo(() => new THREE.CatmullRomCurve3(filterPath), [filterPath])
 
   const kidneyTap = insideTap('kidneys', 'kidneys')
+  const nephronTap = insideTap('kidneys', 'kidneys', undefined, 'nephron')
   const filterTap = insideTap('kidneys', 'kidneys', undefined, 'filter')
   const bladderTap = insideTap('kidneys', 'kidneys', undefined, 'bladder')
   const peeTap = insideTap('kidneys', 'kidneys', undefined, 'out')
@@ -43,7 +44,8 @@ export function Kidneys() {
     const s = 0.11 + 0.14 * fill
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
     bladderMat.emissiveIntensity = 0.08 + 0.35 * fill
-    const teach = useStore.getState().part === 'kidneys' && useStore.getState().sub === 'filter'
+    const sub = useStore.getState().sub
+    const teach = useStore.getState().part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
     const spd = teach ? 0.55 : 0.22
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
@@ -60,7 +62,7 @@ export function Kidneys() {
 
   return (
     <group>
-      <mesh position={leftKidney} rotation={[0, 0.3, 0.15]} scale={[0.09, 0.14, 0.06]} material={kidneyMat} onClick={kidneyTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh position={leftKidney} rotation={[0, 0.3, 0.15]} scale={[0.09, 0.14, 0.06]} material={kidneyMat} onClick={nephronTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
       <mesh position={rightKidney} rotation={[0, -0.25, -0.1]} scale={[0.085, 0.13, 0.055]} material={kidneyMat} onClick={kidneyTap} onPointerOver={hover} onPointerOut={unhover}>

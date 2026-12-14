@@ -33,6 +33,7 @@ export function Ears() {
     [],
   )
 
+  const cochleaTap = insideTap('ears', 'ears', undefined, 'cochlea')
   const outerTap = insideTap('ears', 'ears', undefined, 'outer')
   const drumTap = insideTap('ears', 'ears', undefined, 'drum')
   const balanceTap = insideTap('ears', 'ears', undefined, 'balance')
@@ -75,6 +76,9 @@ export function Ears() {
       <Pulses poly={nerveL} count={3} speed={0.5} size={0.016} color="#fff36b" sys="nerves" phase={0.1} />
       <Pulses poly={nerveR} count={3} speed={0.5} size={0.016} color="#fff36b" sys="nerves" phase={0.35} />
       <Pulses poly={[V(-0.55, 2.8, 0.15), V(-0.42, 2.82, 0.1), V(-0.38, 2.8, -0.05)]} count={4} speed={0.9} size={0.012} color="#b8f2ff" sys="ears" />
+      <mesh position={[-0.33, 2.84, -0.05]} scale={0.035} material={nerveMat} onClick={cochleaTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
