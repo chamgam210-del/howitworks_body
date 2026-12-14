@@ -403,7 +403,12 @@
       [
         "crosscheck",
         "Cross check",
-        "Cross check is the verify spark after transfer OK — a second look that gas truly crossed. Peel the pale **verify spark** on **Transfer OK** **done bead** — mesh nest."
+        "Cross check is the verify spark after transfer OK — a second look that gas truly crossed. Peel **verify spark**, then tap **barrier OK** **seal pass** that clears the barrier — verify → pass, one nest."
+      ],
+      [
+        "barrierok",
+        "Barrier OK",
+        "Barrier OK is the seal pass after cross check — the barrier cleared for ongoing exchange. Peel the pale **seal pass** on **Cross check** **verify spark** — mesh nest."
       ],
       [
         "macrophage",
@@ -885,7 +890,12 @@
       [
         "holdlat",
         "Hold lat",
-        "Hold lat is the latency clamp after lat lock — freeze held so timing cannot thaw. Peel the bright **latency clamp** on **Lat lock** **timing seal** — mesh nest."
+        "Hold lat is the latency clamp after lat lock — freeze held so timing cannot thaw. Peel **latency clamp**, then tap **beat safe** **timing guard** that guards the beat — clamp → guard, one nest."
+      ],
+      [
+        "beatsafe",
+        "Beat safe",
+        "Beat safe is the timing guard after hold lat — a guard that keeps the frozen beat from slipping. Peel the bright **timing guard** on **Hold lat** **latency clamp** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1236,7 +1246,12 @@
       [
         "gripset",
         "Grip set",
-        "Grip set is the contact lock after hold face — grip locked so the next chew stays on-axis. Peel the green **contact lock** on **Hold face** **enamel grip** — mesh nest."
+        "Grip set is the contact lock after hold face — grip locked so the next chew stays on-axis. Peel **contact lock**, then tap **enamel OK** **surface ready** that clears the surface — lock → ready, one nest."
+      ],
+      [
+        "enamelok",
+        "Enamel OK",
+        "Enamel OK is the surface ready after grip set — healed enamel cleared for the next load. Peel the green **surface ready** on **Grip set** **contact lock** — mesh nest."
       ],
       [
         "tongue",
@@ -1729,7 +1744,12 @@
       [
         "nametag",
         "Name tag",
-        "Name tag is the where label after where cell — the printed name of this place cell. Peel the deep **where label** on **Where cell** **space tag** — mesh nest."
+        "Name tag is the where label after where cell — the printed name of this place cell. Peel **where label**, then tap **where tag** **side mark** that marks the side — label → mark, one nest."
+      ],
+      [
+        "wheretag",
+        "Where tag",
+        "Where tag is the side mark after name tag — a mark that binds the name to left or right. Peel the deep **side mark** on **Name tag** **where label** — mesh nest."
       ],
       [
         "nigra",
