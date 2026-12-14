@@ -27,9 +27,15 @@ export function Muscles() {
     chest.current.scale.set(0.5 * flex, 0.35 * breath, 0.22)
     const gutSqueeze = 0.5 + 0.5 * Math.sin(life.t * 3.2)
     abs.current.scale.set(0.42, 0.28 * (1.1 - 0.35 * gutSqueeze), 0.2)
+    const stressCardiac =
+      life.excite > 0.25 &&
+      ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) ||
+        (st.part === 'muscles' && st.sub === 'cardiac'))
     const cardiacTeach =
       (st.part === 'muscles' && st.sub === 'cardiac') || (st.part === 'heart' && st.sub === 'ventricles')
-    heartMat.emissiveIntensity = cardiacTeach ? 0.35 + 0.4 * life.vent : 0.2
+    heartMat.emissiveIntensity = stressCardiac
+      ? 0.42 + 0.45 * life.vent + 0.2 * life.excite
+      : cardiacTeach ? 0.35 + 0.4 * life.vent : 0.2
     heartMat.userData.mult = cardiacTeach ? 1 : 0.88
     const jointsPrev = st.part === 'bones' && st.sub === 'joints'
     const diaphLink =

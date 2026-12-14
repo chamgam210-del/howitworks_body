@@ -93,7 +93,12 @@ export function Kidneys() {
     glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
     const veinPrev = part === 'blood' && sub === 'veins'
-    kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : veinPrev ? 0.1 + 0.1 * Math.sin(life.t * 1.6) : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0
+    const filterChip = part === 'kidneys' && sub === 'filter'
+    kidneyMat.emissiveIntensity = adh
+      ? 0.15 + 0.2 * Math.sin(life.t * 2)
+      : veinPrev || filterChip
+        ? 0.1 + 0.1 * Math.sin(life.t * 1.6)
+        : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
       let u = (filterOff.current + i / N) % 1
