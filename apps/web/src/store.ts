@@ -112,13 +112,13 @@ export const useStore = create<State>((set, get) => ({
   },
   setSub: (sub) => {
     const common: Record<string, string> = {
-      cornea: '💎 Yellow ray bridge to Eye → Lens — refraction team without Flashlight.',
-      pupil: '⚫ Flashlight shrinks the pupil — Jump! on Hormones → Stress dilates both eyes.',
+      cornea: '💎 **Flashlight** — white glare zips dome → pupil while iris pins down.',
+      pupil: '⚫ Flashlight mirrors **Cornea** — same white streaks through the clear dome.',
       lens: '🔍 **Cornea** sends steady arcs through the lens — Flashlight still sharpens rays.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
-      retina: '🎞️ Optic nerve zips to Brain → Memory — Jump! races visual learning.',
+      retina: '🎞️ Steady gold highway to Brain → Memory — Jump! still speeds sight zips.',
       melanin: '☀️ Golden vitamin arc to Hormones → Thyroid — steady without Jump!.',
     }
     const byPart: Record<string, Record<string, string>> = {
@@ -131,7 +131,7 @@ export const useStore = create<State>((set, get) => ({
       },
       brain: {
         balance: '⚖️ Canal wobble + **Cerebellum** chip — purple bridge from Ears → Semicircular canals.',
-        memory: '🧠 Gold spark + Eye → Retina optic zips when either chip is open.',
+        memory: '🧠 Steady optic arc from Eye → Retina — Bones → Skull wraps same spark.',
         cerebellum: '🎳 Ear canal sway in sync — open Ears → Semicircular canals.',
         hemispheres: '🌓 Pink/blue split — Bones → Skull helmet pulses link inward.',
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
@@ -169,7 +169,7 @@ export const useStore = create<State>((set, get) => ({
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Steady green patrol to skin nodes — Jump! still runs germ chase.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
-        veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
+        veins: '⬅️ Blue reclaim pulses from Kidneys → ADH & water — steady without Jump!.',
         pulmonary: '🫁 Return motes timed to inhale — Heart → Atria tops up with breath.',
       },
       ears: {
@@ -181,17 +181,17 @@ export const useStore = create<State>((set, get) => ({
       lungs: {
         airways: '🌬️ Cyan sternum breeze from Bones → Rib cage expand on breath.',
         sacs: '🫧 Capillary rings sync Heart → Two loops pulmonary cells — Jump! races gas motes.',
-        diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
+        diaphragm: '⬇️ Pink belly+dome pulses lock to breath — Muscles → Smooth syncs without Jump!.',
       },
       kidneys: {
-        adh: '🏜️ Pituitary fires ADH — open Hormones → Pituitary for mission control zips.',
+        adh: '🏜️ Blue reclaim motes into Blood → Veins return loop — water budget cartoon.',
         nephron: '🔬 Jump! — bright green capillary↔glomerulus waste zips.',
         filter: '🔬 Jump! with Blood → Capillaries — green waste zips + open Nephron coil.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
         out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
       muscles: {
-        smooth: '🌊 Teal link from Bones → Joints — belly band ripple + organ squeeze.',
+        smooth: '🌊 Belly band ripples with Lungs → Diaphragm on every inhale — Jump! optional.',
         cardiac: '❤️ Same tissue as Heart → Ventricles — watch pink pulses bridge when either chip is open.',
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
@@ -201,7 +201,7 @@ export const useStore = create<State>((set, get) => ({
         saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
       },
       bones: {
-        skull: '💀 Cartoon X-ray — Brain → Two halves tints inside the helmet.',
+        skull: '💀 Gold memory spark through bone — open Brain → Memory or Two halves.',
         joints: '🫧 Sky-blue growth pulses from Hormones → Pituitary — cartilage cartoon.',
         marrow: '🩸 Red Jump! rush + steady amber trail to Blood → Platelets.',
         spine: '🪜 Yellow zips inside stack — Nerves → Spinal cord preview.',
