@@ -160,6 +160,32 @@
       ]
     ]
   },
+  "muscles": {
+    "title": "Muscles",
+    "text": "Muscle tissue comes in three flavors: skeletal (voluntary, striated), cardiac (your heart wall), and smooth (gut, vessels). All use actin–myosin filaments sliding past each other — the sarcomere — to shorten and pull.",
+    "subs": [
+      [
+        "skeletal",
+        "Skeletal",
+        "Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter."
+      ],
+      [
+        "cardiac",
+        "Cardiac",
+        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control."
+      ],
+      [
+        "smooth",
+        "Smooth",
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — watch the belly band ripple even when you are resting."
+      ],
+      [
+        "fiber",
+        "Sarcomere",
+        "A sarcomere is the contractile unit between Z-lines. Actin and myosin ratchet together using ATP — the sliding filament theory you learn in bio class. The wiggling stripes are that microscopic slide, blown up huge."
+      ]
+    ]
+  },
   "arm": {
     "title": "Arm",
     "text": "A limb is a lever system: bones provide rigid beams, joints are hinges, skeletal muscle pulls on tendons, and nerves plus blood supply make it all controllable.",
