@@ -1,12 +1,12 @@
 {
   "body": {
     "title": "My Amazing Body",
-    "text": "Your body is a living machine: pumps, pipes, wires, and chemistry all running at once. Tap glowing dots or press Look inside to peel back the cartoon skin and watch how each system actually works.",
+    "text": "Your body is a living machine: pumps, pipes, wires, and chemistry all running at once. Tap glowing dots or press Look inside to peel back the cartoon skin and watch how each system actually works. Teaching tip: toggle **Heart** then **Lungs** (or press Jump! on each) to compare pulse vs breath — two systems, one body.",
     "subs": []
   },
   "heart": {
     "title": "Heart",
-    "text": "Your heart is a double pump made of cardiac muscle. It beats about 70–100 times a minute, moving roughly 5 litres of blood every minute — without you thinking about it.",
+    "text": "Your heart is a double pump made of cardiac muscle. It beats about 70–100 times a minute, moving roughly 5 litres of blood every minute — without you thinking about it. Pair with **Lungs** in the tour picker: watch lub-dub here, then switch tours to see breath rate — Jump! on both to feel sprint sync (pulse + breath pedagogy).",
     "subs": [
       [
         "atria",
@@ -62,7 +62,7 @@
       [
         "cells",
         "Cells & plasma",
-        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). **Jump!** races the hormone preview motes. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). **Jump!** here also surges red cells spawned from Bones → **Marrow** — leg bone glow + vessel rush sync. Bones → **Marrow** glows when this chip is open — that is where new cells are born."
       ],
       [
         "platelets",
@@ -83,7 +83,7 @@
   },
   "lungs": {
     "title": "Lungs",
-    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too.",
+    "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle).",
     "subs": [
       [
         "airways",
@@ -145,7 +145,7 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Ears → **Vestibulocochlear nerve** or Brain → **Memory** previews the same yellow auditory highway without Sounds on."
       ],
       [
         "balance",
@@ -155,7 +155,7 @@
       [
         "brain",
         "Vestibulocochlear nerve",
-        "Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot."
+        "Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot. Open **Cochlea** for the steady spiral glow and dual yellow pulses toward the brain stem."
       ]
     ]
   },
@@ -306,7 +306,7 @@
       [
         "pituitary",
         "Pituitary",
-        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders."
+        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated — open that chip to see the loop back."
       ],
       [
         "thyroid",
@@ -393,7 +393,7 @@
       [
         "marrow",
         "Marrow",
-        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Open Blood → **Cells & plasma** for red motes climbing out of the leg bone and into the vessels."
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Blood → **Cells & plasma** previews the same red highway; **Jump!** on either chip races newborn cells into the vessels (no lungs chip needed)."
       ]
     ]
   },
@@ -414,7 +414,7 @@
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; pair with Skin → Sweat to see both sides of your water budget. This chip also previews **sweat beads** on the skin — less drip when you are conserving water."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; pair with Skin → Sweat to see both sides of your water budget. Hormones → **Pituitary** lights mission control and green signal zips down — steady preview without Jump!. This chip also previews **sweat beads** on the skin — less drip when you are conserving water."
       ],
       [
         "bladder",

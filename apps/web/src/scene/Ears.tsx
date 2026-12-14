@@ -11,19 +11,52 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
   return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
 }
 
+const cochleaBrainPath = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(0, 2.94, -0.06)]
+const cochleaStemPath = [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)]
+
+function CochleaBrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sound = useStore((s) => s.sound)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const earNerve = part === 'ears' && sub === 'brain'
+  const brainAud =
+    part === 'brain' && (sub === 'memory' || sub === 'zaps' || sub === 'hemispheres' || !sub)
+  if (!cochlea && !earNerve && !brainAud && !sound) return null
+  return (
+    <Pulses
+      poly={cochleaBrainPath}
+      count={sound ? 6 : cochlea || earNerve ? 5 : 3}
+      speed={sound ? 0.72 : cochlea || earNerve ? 0.42 : 0.28}
+      size={0.014}
+      color="#fff36b"
+      sys="nerves"
+      phase={0.12}
+    />
+  )
+}
+
 function CochleaAuditoryStem() {
   const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const earNerve = part === 'ears' && sub === 'brain'
+  const brainAud =
+    part === 'brain' && (sub === 'memory' || sub === 'zaps' || sub === 'hemispheres' || !sub)
   const show =
-    sound || (part === 'ears' && (sub === 'cochlea' || sub === 'drum' || sub === 'brain'))
+    sound || cochlea || earNerve || brainAud || (part === 'ears' && sub === 'drum')
   if (!show) return null
-  const path = useMemo(
-    () => [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)],
-    [],
-  )
   return (
-    <Pulses poly={path} count={sound ? 6 : 4} speed={sound ? 0.75 : 0.48} size={0.015} color="#fff36b" sys="nerves" phase={0.15} />
+    <Pulses
+      poly={cochleaStemPath}
+      count={sound ? 6 : cochlea || earNerve ? 5 : brainAud ? 3 : 4}
+      speed={sound ? 0.75 : cochlea || earNerve ? 0.52 : brainAud ? 0.34 : 0.48}
+      size={0.015}
+      color="#fff36b"
+      sys="nerves"
+      phase={0.15}
+    />
   )
 }
 
@@ -89,12 +122,22 @@ export function Ears() {
     waveMat.opacity = 0.35 + 0.4 * ripple
     drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple : 0.2
     const cochleaOn = st.part === 'ears' && st.sub === 'cochlea'
-    nerveMat.emissiveIntensity = soundOn || cochleaOn ? 0.55 + 0.3 * ripple : 0.45
+    const earBrain = st.part === 'ears' && st.sub === 'brain'
+    const brainAud =
+      st.part === 'brain' && (st.sub === 'memory' || st.sub === 'zaps' || st.sub === 'hemispheres' || !st.sub)
+    nerveMat.emissiveIntensity = soundOn || cochleaOn || earBrain
+      ? 0.55 + 0.3 * ripple
+      : brainAud ? 0.38 + 0.15 * Math.sin(life.t * 2.5) : 0.45
   })
   const soundWaves = useStore(
     (s) => s.sound || (s.part === 'ears' && s.sub === 'drum') || (s.part === 'heart' && s.sub === 'valves'),
   )
-  const cochleaGlow = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'cochlea'))
+  const cochleaGlow = useStore(
+    (s) =>
+      s.sound ||
+      (s.part === 'ears' && (s.sub === 'cochlea' || s.sub === 'brain')) ||
+      (s.part === 'brain' && (s.sub === 'memory' || s.sub === 'zaps' || s.sub === 'hemispheres' || !s.sub)),
+  )
 
   return (
     <group>
@@ -132,6 +175,7 @@ export function Ears() {
       <mesh position={[-0.33, 2.84, -0.05]} scale={cochleaGlow ? 0.04 : 0.035} material={nerveMat} onClick={cochleaTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <CochleaBrainLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
         <icosahedronGeometry args={[1, 0]} />

@@ -60,6 +60,7 @@ export function Kidneys() {
     [],
   )
   const adhOn = useStore((s) => s.part === 'kidneys' && s.sub === 'adh')
+  const pitPrev = useStore((s) => s.part === 'hormones' && s.sub === 'pituitary')
   const sweatLink = useStore((s) => s.part === 'skin' && s.sub === 'sweat')
   const bladderChip = useStore((s) => s.part === 'kidneys' && s.sub === 'bladder')
   const outChip = useStore((s) => s.part === 'kidneys' && s.sub === 'out')
@@ -77,6 +78,7 @@ export function Kidneys() {
     bladderMat.emissiveIntensity = plumbing ? 0.15 + 0.45 * fill + (sub === 'out' ? 0.15 * Math.sin(life.t * 3) : 0) : 0.08 + 0.35 * fill
     tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
     const adh = part === 'kidneys' && sub === 'adh'
+    const pitLink = part === 'hormones' && sub === 'pituitary'
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
     nephronMat.userData.mult = nephOn ? 1 : 0.08
@@ -86,7 +88,7 @@ export function Kidneys() {
       nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
     glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
-    kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : 0
+    kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
       let u = (filterOff.current + i / N) % 1
@@ -124,9 +126,11 @@ export function Kidneys() {
       <mesh position={[0, 1.12, 0.12]} scale={[0.04, 0.06, 0.04]} material={tubeMat} onClick={peeTap}>
         <cylinderGeometry args={[1, 0.7, 1, 5]} />
       </mesh>
-      {adhOn || sweatLink ? (
+      {adhOn || sweatLink || pitPrev ? (
         <group onClick={adhTap} onPointerOver={hover} onPointerOut={unhover}>
-          {adhOn ? <Pulses poly={adhSignal} count={4} speed={0.16} size={0.012} color="#69db7c" sys="hormones" /> : null}
+          {adhOn || pitPrev ? (
+            <Pulses poly={adhSignal} count={pitPrev ? 3 : 4} speed={pitPrev ? 0.12 : 0.16} size={0.012} color="#69db7c" sys="hormones" />
+          ) : null}
           <Pulses
             poly={reclaimPath}
             count={adhOn ? 6 : sweatLink ? 4 : 2}

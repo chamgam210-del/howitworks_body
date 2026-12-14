@@ -90,8 +90,10 @@ function Skeleton() {
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
     const marrow = st.part === 'bones' && st.sub === 'marrow'
     const cellsLink = st.part === 'blood' && st.sub === 'cells'
-    marrowMat.emissiveIntensity =
-      marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
+    const marrowJump = st.excite && (marrow || cellsLink)
+    marrowMat.emissiveIntensity = marrowJump
+      ? 0.5 + 0.35 * life.excite + 0.2 * Math.sin(life.t * 5)
+      : marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
     marrowMat.userData.mult = marrow || cellsLink ? 1 : 0.28
     const joints = st.part === 'bones' && st.sub === 'joints'
     synovMat.userData.mult = joints ? 1 : 0.12
