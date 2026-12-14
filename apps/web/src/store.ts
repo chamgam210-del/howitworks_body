@@ -71,7 +71,7 @@ export const useStore = create<State>((set, get) => ({
     set((s) => {
       const sound = !s.sound
       const handoff = sound
-        ? '🔔 Lub-dub! Open Heart → Valves — gold flaps flash with each beat (try Jump! faster).'
+        ? '🔔 Lub-dub on Heart → Valves — eardrums and cyan waves sync on Ears → Eardrum too.'
         : s.handoff
       return { sound, handoff }
     }),
@@ -142,6 +142,17 @@ export const useStore = create<State>((set, get) => ({
       heart: {
         pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.',
         valves: '🚪 Turn Sounds on — valve flaps pulse with lub-dub even outside the Valves chip.',
+        circulation: '🔁 Blue lung loop brightens here — open Blood → Lung loop for the full pulmonary tour.',
+      },
+      blood: {
+        lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
+        capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
+        platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
+        cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
+        pulmonary: '🫁 Previewed on Heart → Two loops — same blue/red cells racing lung vs body routes.',
+      },
+      ears: {
+        drum: '🥁 Turn Sounds on — drums and cyan waves pulse with heartbeat ripples in the mix.',
       },
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
@@ -150,12 +161,6 @@ export const useStore = create<State>((set, get) => ({
       muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
       mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
       bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
-      blood: {
-        lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
-        capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
-        platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
-        cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
-      },
       skin: {
         defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.',
         sweat: '💦 Sweat dumps water out; when Kidneys → ADH reclaims, beads here move slower.',

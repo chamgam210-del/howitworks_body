@@ -11,7 +11,7 @@ const SKIN = '#f4d0b8'
 const SHIRT = '#5098f5'
 const SHORTS = '#3f6ec8'
 const SHOES = '#e85a72'
-const HAIR = '#3a2616'
+const HAIR = '#3c2818'
 
 function childHeadGeo() {
   const g = new THREE.SphereGeometry(0.4, 52, 40)

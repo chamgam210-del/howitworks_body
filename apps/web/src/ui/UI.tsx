@@ -9,6 +9,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
+  { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue lung loop brightens — continue on Blood → Lung loop.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -185,7 +186,7 @@ function PinLayer() {
               if (el) pinReg.set(part + p.id, { el, pos: new THREE.Vector3(...p.pos) })
               else pinReg.delete(part + p.id)
             }}
-            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress' || p.id === 'adh' || p.id === 'valves') ? ' pin-mob-label' : '')}
+            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress' || p.id === 'adh' || p.id === 'valves' || p.id === 'circulation' || p.id === 'drum') ? ' pin-mob-label' : '')}
             onClick={p.onTap}
             aria-label={p.label}
           >
@@ -488,6 +489,37 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     })
   }
+  if (part === 'heart' && sub === 'circulation') {
+    links.push({
+      key: 'pulmonary-full',
+      label: '↗ Full tour: Blood → Lung loop',
+      onClick: () => {
+        st().focusPart('blood')
+        st().setSub('pulmonary')
+      },
+    })
+  }
+  if (part === 'blood' && sub === 'pulmonary') {
+    links.push({
+      key: 'heart-loops',
+      label: '↗ Preview: Heart → Two loops',
+      onClick: () => {
+        st().focusPart('heart')
+        st().setSub('circulation')
+      },
+    })
+  }
+  if (part === 'ears' && sub === 'drum') {
+    links.push({
+      key: 'sounds-ears',
+      label: useStore.getState().sound ? '↗ Sounds on — drums syncing' : '↗ Turn Sounds on — feel the drums',
+      onClick: () =>
+        useStore.setState({
+          sound: true,
+          handoff: '🥁 Eardrums and cyan waves pulse with lub-dub ripples.',
+        }),
+    })
+  }
   if (!links.length) return null
   return (
     <div className="cross-links">
@@ -525,6 +557,9 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
   if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
+  if (part === 'heart' && sub === 'circulation') return 'Watch the blue lung loop brighten — cross-link to Blood → Lung loop. 🔁'
+  if (part === 'blood' && sub === 'pulmonary') return 'Same loop previewed on Heart → Two loops — cells race blue to lungs. 🫁'
+  if (part === 'ears' && sub === 'drum' && !soundOn) return 'Tap Sounds — drums and waves sync with heartbeat ripples. 🔔'
   return null
 }
 
