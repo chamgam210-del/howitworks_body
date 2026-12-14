@@ -201,6 +201,11 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '💧 Rinse foam enamel', part: 'mouth', sub: 'enamel', handoff: '💧 **rinse foam** — Saliva shields between chews.' },
   { label: '⛑️ Helmet crest skull', part: 'bones', sub: 'skull', handoff: '⛑️ **helmet crest** — Memory gold mid-breath.' },
   { label: '🥁 Sprint dub pacemaker', part: 'heart', sub: 'pacemaker', handoff: '🥁 **sprint dub** — Stress Jump! doubles SA dub.' },
+  { label: '🫀 Echo surge atria', part: 'heart', sub: 'atria', handoff: '🫀 **echo surge** — Blood → Veins return on inhale.' },
+  { label: '💜 Purple drain filter', part: 'kidneys', sub: 'filter', handoff: '💜 **purple drain** — Urethra exit while emptying.' },
+  { label: '🛡️ Grind foam teeth', part: 'mouth', sub: 'teeth', handoff: '🛡️ **grind foam** — Enamel + Saliva while chewing.' },
+  { label: '↔️ Split crest skull', part: 'bones', sub: 'skull', handoff: '↔️ **split crest** — Two halves pink/blue sutures.' },
+  { label: '👁 Blink dub reflex', part: 'nerves', sub: 'reflex', handoff: '👁 **blink dub** — Stress Jump! lid meets dub beat.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -939,6 +944,16 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     )
   }
+  if (part === 'kidneys' && sub === 'filter') {
+    links.push({
+      key: 'purple-drain-out',
+      label: '↗ Purple drain: Urethra',
+      onClick: () => {
+        st().setSub('out')
+        useStore.setState({ handoff: '💜 **purple drain** along waste path while bladder empties.' })
+      },
+    })
+  }
   if (part === 'bones' && sub === 'skull') {
     links.push(
       {
@@ -986,6 +1001,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({ handoff: '⛑️ **helmet crest** gold recall along cranium mid-breath.' })
         },
       },
+      {
+        key: 'split-crest-hemispheres',
+        label: '↗ Split crest: Brain → Two halves',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('hemispheres')
+          useStore.setState({ handoff: '↔️ **split crest** pink/blue along sutures mid-breath.' })
+        },
+      },
     )
   }
   if (part === 'brain' && sub === 'hemispheres') {
@@ -1013,6 +1037,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           st().focusPart('nerves')
           st().setSub('spinal')
           useStore.setState({ handoff: '↔️ Gold **L/R highway** forks on the stem.' })
+        },
+      },
+      {
+        key: 'split-crest-skull',
+        label: '↗ Split crest: Bones → Skull',
+        onClick: () => {
+          st().focusPart('bones')
+          st().setSub('skull')
+          useStore.setState({ handoff: '↔️ **split crest** arcs on cranium with pink/blue cortex.' })
         },
       },
     )
@@ -1236,6 +1269,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({ handoff: '💧 Pink **return echo** on inhale refill.' })
         },
       },
+      {
+        key: 'echo-surge-atria',
+        label: '↗ Echo surge: Heart → Atria',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('atria')
+          useStore.setState({ handoff: '🫀 **echo surge** when breath + return align.' })
+        },
+      },
     )
   }
   if (part === 'bones' && sub === 'legs') {
@@ -1450,6 +1492,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({ handoff: '👅 **grind gate** — taste while jaws chew.' })
         },
       },
+      {
+        key: 'grind-foam-enamel',
+        label: '↗ Grind foam: Enamel chip',
+        onClick: () => {
+          st().setSub('enamel')
+          useStore.setState({ handoff: '🛡️ **grind foam** on shields while molars work.' })
+        },
+      },
     )
   }
   if (part === 'mouth' && sub === 'enamel') {
@@ -1494,6 +1544,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         onClick: () => {
           st().setSub('saliva')
           useStore.setState({ handoff: '💧 **rinse foam** shiny drops coat the shields.' })
+        },
+      },
+      {
+        key: 'grind-foam-teeth',
+        label: '↗ Grind foam: Teeth chip',
+        onClick: () => {
+          st().setSub('teeth')
+          useStore.setState({ handoff: '🦷 **grind foam** at crowns while chewing.' })
         },
       },
     )
@@ -2184,6 +2242,18 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         },
       },
       {
+        key: 'blink-dub-stress',
+        label: '↗ Blink dub: Hormones → Stress',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('stress')
+          useStore.setState({
+            excite: true,
+            handoff: '👁 **blink dub** — lid snap meets dub beat on Jump!.',
+          })
+        },
+      },
+      {
         key: 'zaps-fast',
         label: '↗ Stem sprint: Brain → Neurons',
         onClick: () => {
@@ -2460,6 +2530,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         onClick: () => {
           st().setSub('adh')
           useStore.setState({ handoff: '💦 **cool drain** cyan motes along exit while bladder empties.' })
+        },
+      },
+      {
+        key: 'purple-drain-filter',
+        label: '↗ Purple drain: Filtration',
+        onClick: () => {
+          st().setSub('filter')
+          useStore.setState({ handoff: '💜 **purple drain** pairs glomerulus output while draining.' })
         },
       },
     )
@@ -2905,6 +2983,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           st().focusPart('heart')
           st().setSub('ventricles')
           useStore.setState({ handoff: '💧 **fill surge** pours into walls before squeeze.' })
+        },
+      },
+      {
+        key: 'echo-surge-veins',
+        label: '↗ Echo surge: Blood → Veins',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('veins')
+          useStore.setState({ handoff: '🫀 **echo surge** blue return leg on deep inhale.' })
         },
       },
     )
@@ -3363,7 +3450,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'HUD **slow return** — open Blood → Veins after bolus. 🔵'
   if (part === 'mouth' && sub === 'chew' && !excite) return 'HUD **bubble gate** — Saliva foam + Lymph tonsil. 🫧'
   if (part === 'kidneys' && sub === 'adh' && !excite) return 'HUD **cool drain** / **hold ring** — Urethra exit while draining. 💧'
-  if (part === 'heart' && sub === 'atria' && !excite) return 'HUD **fill surge** / **fill echo** — Ventricles pour-down. 💧'
+  if (part === 'heart' && sub === 'atria' && !excite) return 'HUD **echo surge** / **fill surge** — Blood → Veins on inhale. 💧'
   if (part === 'brain' && sub === 'zaps' && excite) return 'HUD **motor recall** — Arm → Muscles practice highway. 🏃'
   if (part === 'hormones' && sub === 'stress' && excite) return 'HUD **sprint dub** / **sprint lub** — Pacemaker + Reflex arc. 🔥'
   if (part === 'nerves' && sub === 'signals' && !excite) return 'Gold stem lands on Ventricles — Heart → Pacemaker compares. 💛'
@@ -3378,7 +3465,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'heart' && sub === 'pacemaker' && !excite) return 'HUD **sprint dub** / **lub blink** — Stress Jump! or Pupil lid. 👁'
   if (part === 'bones' && sub === 'ribs' && !excite) return 'HUD **stack recall** — Spine sternum→vertebrae mid-breath. 🪜'
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'HUD **dome sync** / **O₂ return** with Diaphragm inhale. 🫁'
-  if (part === 'mouth' && sub === 'enamel' && !excite) return 'HUD **rinse foam** / **shield grind** — Saliva between chews. 🛡️'
+  if (part === 'mouth' && sub === 'enamel' && !excite) return 'HUD **grind foam** / **rinse foam** — Teeth crowns while chewing. 🛡️'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'HUD **throttle meet** — Hormones → Thyroid metabolic. 🦋'
   if (part === 'nerves' && sub === 'spinal' && !excite) return 'HUD **spinal zip** — Reflex **blink coach** when arc fires. 👁'
   if (part === 'heart' && sub === 'circulation' && !excite) return 'HUD **surge echo** / **fill echo** — Ventricle squeeze echo. 🫀'
@@ -3392,23 +3479,23 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'HUD **dub lub** / **lub spin** — Eardrum + Balance canals. 🥁'
   if (part === 'mouth' && sub === 'saliva' && !excite) return 'HUD **rinse foam** / **foam gate** — Enamel shields. 🫧'
   if (part === 'kidneys' && sub === 'adh' && !excite) return 'HUD **reclaim coach** — Nephron tubule + heart ring. 💧'
-  if (part === 'brain' && sub === 'hemispheres' && !excite) return 'HUD **L/R highway** — Nerves → Spinal fork. ↔️'
+  if (part === 'brain' && sub === 'hemispheres' && !excite) return 'HUD **split crest** / **L/R highway** — Bones → Skull mid-breath. ↔️'
   if (part === 'heart' && sub === 'pacemaker' && !excite) return 'HUD **ripple phase** — Ears → Cochlea spiral sync. 🥁'
   if (part === 'blood' && sub === 'veins' && !excite) return 'HUD **return root** / **post-meal return** — Two loops blue leg. 🫀'
-  if (part === 'kidneys' && sub === 'filter' && !excite) return 'HUD **drain ring** / **coach ring** — Bladder ureter. 💧'
+  if (part === 'kidneys' && sub === 'filter' && !excite) return 'HUD **purple drain** / **drain ring** — Urethra while emptying. 💜'
   if (part === 'mouth' && sub === 'tongue' && !excite) return 'HUD **foam gate** / **taste wet** — Saliva bubbles. 🫧'
-  if (part === 'bones' && sub === 'skull' && !excite) return 'HUD **helmet crest** / **crest stack** — Brain → Memory gold. ⛑️'
+  if (part === 'bones' && sub === 'skull' && !excite) return 'HUD **split crest** / **helmet crest** — Two halves pink/blue. ⛑️'
   if (part === 'nerves' && sub === 'signals' && !excite) return 'HUD **stem arc** / **stem split** — Reflex blink shares canal. ⚡'
   if (part === 'kidneys' && sub === 'nephron' && !excite) return 'HUD **tubule drain** / **tubule ring** — Bladder ureter. 💧'
-  if (part === 'blood' && sub === 'veins' && !excite) return 'HUD **return echo** + **return root** — Atria refill. 💧'
+  if (part === 'blood' && sub === 'veins' && !excite) return 'HUD **echo surge** / **return echo** — Heart → Atria on inhale. 💧'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'HUD **ripple dub** — Pacemaker + Valves phase. 🥁'
   if (part === 'mouth' && sub === 'chew' && !excite) return 'HUD **taste gate** / **wet gate** — Tongue + Saliva. 👅'
   if (part === 'bones' && sub === 'skull' && !excite) return 'HUD **crest recall** — Brain → Memory through bone. 🪖'
   if (part === 'nerves' && sub === 'reflex' && excite) return 'HUD **sprint lub** — Hormones → Stress Jump! arc. 🔥'
-  if (part === 'nerves' && sub === 'reflex' && !excite) return 'HUD **blink lub** — Pacemaker SA + Eye → Pupil. 👁'
-  if (part === 'mouth' && sub === 'teeth' && !excite) return 'HUD **grind gate** — Tongue taste gate while chewing. 🦷'
+  if (part === 'nerves' && sub === 'reflex' && !excite) return 'HUD **blink dub** / **blink lub** — Stress Jump! or Pupil lid. 👁'
+  if (part === 'mouth' && sub === 'teeth' && !excite) return 'HUD **grind foam** / **grind gate** — Enamel shields while chewing. 🦷'
   if (part === 'bones' && sub === 'spine' && !excite) return 'HUD **canal crest** — Brain → Memory gold. 🪜'
-  if (part === 'eye' && sub === 'pupil' && !excite) return 'HUD **lub blink** / **stem blink** — Pacemaker SA lub. 👁'
+  if (part === 'eye' && sub === 'pupil' && !excite) return 'HUD **blink dub** / **lub blink** — Reflex arc on dub beat. 👁'
   if (part === 'blood' && sub === 'pulmonary' && excite) return 'HUD **sprint loops** — pair Muscles → Cardiac Jump!. 🔁'
   if (part === 'blood' && sub === 'capillaries' && excite) return 'Green mesh rush — open Nephron for the glomerulus knob. 💚'
   if (part === 'kidneys' && (sub === 'nephron' || sub === 'filter') && excite) return 'Capillary↔glomerulus bridge bright — try Blood → Capillaries. 🔬'
@@ -3473,7 +3560,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'Pink return + HUD **two loops** with Heart → Two loops. 🫁'
   if (part === 'skin' && sub === 'touch') return 'Dermis hotspots — white zips link Nerves → Myelin on the cord. ✋'
   if (part === 'nerves' && sub === 'myelin') return 'Touch preview on Skin → Touch — sensory streak from dermis. 🧈'
-  if (part === 'kidneys' && sub === 'out') return 'HUD **cool drain** / **drain · %** — ADH reclaim while emptying. 🚽'
+  if (part === 'kidneys' && sub === 'out') return 'HUD **purple drain** / **cool drain** — Filtration waste exit. 🚽'
   if (part === 'kidneys' && sub === 'bladder') return 'HUD **tubule drain** / **hold ring** — Nephron reclaim. 🎈'
   if (part === 'eye' && sub === 'lens' && !flashOn) return 'Tap Flashlight — lens accommodates; rays meet at one point. 🔦'
   if (part === 'lungs' && sub === 'airways') return 'Cyan bronchi bridge Heart → Two loops on inhale — tap the fork. 🌬️'
