@@ -251,13 +251,13 @@ function Lungs() {
     const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
     const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
-    const airFull = st.part === 'lungs' && (st.sub === 'airways' || st.sub === 'bronchioles')
+    const airFull = st.part === 'lungs' && (st.sub === 'airways' || st.sub === 'bronchioles' || st.sub === 'alveolarduct')
     const ribsAir = st.part === 'bones' && st.sub === 'ribs'
     const mouthBreath = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'saliva')
     const adrenalAir =
-      st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') || st.part === 'lungs' && (st.sub === 'airways' || st.sub === 'bronchioles')
+      st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') || st.part === 'lungs' && (st.sub === 'airways' || st.sub === 'bronchioles' || st.sub === 'alveolarduct')
     const airPrev =
-      (st.part === 'lungs' && st.sub !== 'airways' && st.sub !== 'bronchioles') ||
+      (st.part === 'lungs' && st.sub !== 'airways' && st.sub !== 'bronchioles' && st.sub !== 'alveolarduct') ||
       (st.part === 'heart' && st.sub === 'circulation') ||
       mouthBreath ||
       adrenalAir

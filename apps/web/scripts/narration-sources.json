@@ -168,7 +168,12 @@
       [
         "bronchioles",
         "Bronchioles",
-        "Bronchioles are the skinny last airways before alveoli — no cartilage rings, just soft muscle that can widen or squeeze. Peel the mint **twig breeze** beads along the chest tree; **Alveoli** **sacs** open next for gas swap — airways → twigs → sacs."
+        "Bronchioles are the skinny last airways before alveoli — no cartilage rings, just soft muscle that can widen or squeeze. Peel mint **twig breeze**, then tap **Alveolar ducts** **duct fan** before full **Alveoli** — twigs → ducts → sacs."
+      ],
+      [
+        "alveolarduct",
+        "Alveolar ducts",
+        "Alveolar ducts are short hallways that open into clusters of alveoli — the last air path before gas swap. Peel the soft **duct fan** beads past **Bronchioles** **twig breeze**; **Alveoli** nest opens next — one hallway per click."
       ],
       [
         "larynx",
@@ -183,7 +188,7 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Open from **Bronchioles** **twig breeze**, then peel the sac nest for gas swap — twigs → sacs, one layer. Blood → **Lung loop** still previews the same ring."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Open from **Alveolar ducts** **duct fan**, then peel the sac nest — ducts → sacs, one layer. Blood → **Lung loop** still previews the same ring."
       ],
       [
         "diaphragm",
@@ -410,7 +415,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Peel and tap the pink **spiral nest** — **Hair cells** **hair comb** strip inside turns vibration to nerve zip — puff **cochlea leap** / **live map** with **Sounds** on."
+        "The cochlea is a spiral filled with fluid. Peel the pink **spiral nest**, then tap **Basilar membrane** **wave floor** for the pitch carpet under **Organ of Corti** — spiral → floor → piano → gel roof."
+      ],
+      [
+        "basilar",
+        "Basilar membrane",
+        "The basilar membrane is the spiral’s vibrating floor — stiff near the base for highs, floppy at the tip for lows. Peel the aqua **wave floor** under the **piano strip**; **Tectorial** **gel roof** shears above — one click per layer."
       ],
       [
         "haircells",
@@ -420,12 +430,12 @@
       [
         "organofcorti",
         "Organ of Corti",
-        "The organ of Corti is the cochlea’s sensory strip — outer and inner hair cells plus supporting cells, laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Tectorial membrane** **gel roof** over the hair tips — one layer deeper."
+        "The organ of Corti rides the **Basilar** **wave floor** — outer and inner hair cells laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Tectorial** **gel roof** over the tips."
       ],
       [
         "tectorial",
         "Tectorial membrane",
-        "The tectorial membrane is a soft gel roof that shears across hair-cell tips when the basilar membrane rocks — that shear is how sound becomes a nerve zap. Peel the pale **gel roof** over **Organ of Corti** **piano strip**; **Hair cells** **hair comb** bend underneath."
+        "The tectorial membrane is a soft gel roof that shears across hair-cell tips when the **Basilar** **wave floor** rocks — that shear is how sound becomes a nerve zap. Peel the pale **gel roof** over **Organ of Corti**."
       ],
       [
         "stria",
@@ -516,7 +526,12 @@
       [
         "gingiva",
         "Gingiva (gums)",
-        "Gingiva is the pink gum tissue sealing teeth roots from bacteria — brush along the **gum cuff** line, not just the crowns. Peel the coral **gum cuff** ring at each tooth neck; **Enamel** **shield wrap** still caps the top — puff **gum cuff** / **taste rinse**."
+        "Gingiva is the pink gum tissue sealing teeth roots from bacteria. Peel the coral **gum cuff**, then tap **Periodontal ligament** **root hammock** that springs the tooth in bone — cuff → hammock, one nest."
+      ],
+      [
+        "periodontal",
+        "Periodontal ligament",
+        "The periodontal ligament is a springy fiber hammock that holds each tooth root in its socket — it cushions bite shock. Peel the tan **root hammock** threads under **Gingiva** **gum cuff**; **Pulp** still glows inside the tooth."
       ],
       [
         "enamel",
@@ -749,12 +764,17 @@
       [
         "pia",
         "Pia mater",
-        "The pia is the innermost meningeal film — a cling-wrap that follows every brain fold. Peel the rose **cling film** under **Arachnoid** **web veil**; **CSF** still baths outside this coat — one click, one wrap."
+        "The pia is the innermost meningeal film — a cling-wrap that follows every brain fold. Peel the rose **cling film**; tap **Choroid plexus** **csf fountain** for where CSF is made — cling → fountain → float."
+      ],
+      [
+        "choroidplexus",
+        "Choroid plexus",
+        "Choroid plexus is a frilly blood filter that makes most CSF inside the brain ventricles. Peel the teal **csf fountain** nest under **Pia**; **CSF** **csf float** beads spill from here into the bath — mesh nest, not a HUD essay."
       ],
       [
         "csf",
         "Cerebrospinal fluid",
-        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads outside **Pia** **cling film**; **Arachnoid** **web veil** is the roof of that bath."
+        "CSF is clear fluid bathing the brain and cord — made at **Choroid plexus** **csf fountain**, then floating under **Arachnoid** **web veil**. Peel pale **csf float** beads; **Pia** hugs the cortex inside."
       ],
       [
         "hypothalamus",
