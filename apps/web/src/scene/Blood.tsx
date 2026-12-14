@@ -65,6 +65,7 @@ function CircuitView({ c }: { c: Circuit }) {
   const artTap = insideTap('vessels', 'blood', undefined, 'arteries')
   const veinTap = insideTap('vessels', 'blood', undefined, 'veins')
   const pulmTap = insideTap('vessels', 'blood', undefined, 'pulmonary')
+  const circTap = insideTap('vessels', 'heart', undefined, 'circulation')
   const cellTap = insideTap('vessels', 'blood', undefined, 'cells')
   const im = useRef<THREE.InstancedMesh>(null!)
   const phase = useRef(Math.random())
@@ -88,6 +89,13 @@ function CircuitView({ c }: { c: Circuit }) {
       return
     }
     im.current.visible = true
+    const st = useStore.getState()
+    const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
+    const circTeach = st.part === 'heart' && st.sub === 'circulation'
+    const pulmMult = c.pulm ? (pulmFocus ? 1 : circTeach ? 0.72 : 1) : circTeach ? 0.82 : 1
+    m.a.userData.mult = pulmMult
+    m.b.userData.mult = pulmMult
+    m.cell.userData.mult = c.pulm && circTeach && !pulmFocus ? 0.85 : 1
     const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6
     phase.current += Math.min(dt, 0.05) * 0.21 * rush
     for (let i = 0; i < N; i++) {
@@ -107,8 +115,11 @@ function CircuitView({ c }: { c: Circuit }) {
     im.current.instanceMatrix.needsUpdate = true
     if (im.current.instanceColor) im.current.instanceColor.needsUpdate = true
   })
-  const onOut = c.pulm ? pulmTap : artTap
-  const onBack = c.pulm ? pulmTap : veinTap
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const heartCirc = part === 'heart' && sub === 'circulation'
+  const onOut = c.pulm ? (heartCirc ? circTap : pulmTap) : artTap
+  const onBack = c.pulm ? (heartCirc ? circTap : pulmTap) : veinTap
   return (
     <>
       <mesh geometry={outGeo} material={m.a} onClick={onOut} onPointerOver={hover} onPointerOut={unhover} />

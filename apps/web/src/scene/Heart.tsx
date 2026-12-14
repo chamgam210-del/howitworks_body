@@ -11,6 +11,17 @@ function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: 
   return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
 }
 
+function PulmonaryLoopHint() {
+  const on = useStore((s) => s.part === 'heart' && s.sub === 'circulation')
+  if (!on) return null
+  return (
+  <>
+      <Pulses poly={[V(-0.03, 0.06, 0.06), V(-0.1, 0.2, 0.05), V(-0.2, 0.26, 0.0)]} count={4} speed={0.48} size={0.014} color="#4d8dff" sys="heart" />
+      <Pulses poly={[V(0.06, 0.06, -0.02), V(0.1, 0.27, -0.04), V(0.18, 0.04, -0.08)]} count={3} speed={0.42} size={0.013} color="#ff2e2e" sys="heart" phase={0.15} />
+    </>
+  )
+}
+
 export function Heart() {
   const g = useRef<THREE.Group>(null!)
   const rv = useRef<THREE.Mesh>(null!)
@@ -130,6 +141,7 @@ export function Heart() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <Pulses poly={pacePath} count={6} speed={0.55} size={0.02} color="#ffe066" sys="nerves" phase={0} />
+      <PulmonaryLoopHint />
       <Pulses poly={[V(-0.11, 0.1, 0.0), V(-0.09, 0.0, 0.03), V(-0.05, -0.07, 0.05), V(-0.04, 0.1, 0.06), V(-0.1, 0.24, 0.03)]} count={5} speed={0.35} size={0.016} color="#4d8dff" sys="heart" />
       <Pulses poly={[V(0.11, 0.12, -0.06), V(0.1, 0.02, -0.03), V(0.07, -0.08, 0.0), V(0.06, 0.12, -0.02), V(0.09, 0.26, -0.05)]} count={5} speed={0.35} size={0.016} color="#ff2e2e" sys="heart" phase={0.1} />
       <mesh ref={ring} material={ringMat} position={[0.02, 0, 0.1]}>
