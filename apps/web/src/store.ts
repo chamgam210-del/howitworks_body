@@ -113,7 +113,10 @@ export const useStore = create<State>((set, get) => ({
     const byPart: Record<string, Record<string, string>> = {
       ears: { balance: '🌀 Inner-ear fluid sloshes harder when you Jump! — that is your tilt sense.' },
       nerves: { myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.' },
-      tummy: { gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.' },
+      tummy: {
+        gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.',
+        stomach: '🥣 Press Jump! for a silly burp bubble rising toward your mouth.',
+      },
       brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
       hormones: {
         stress: '🔥 Jump! for sprint hormones — with Stress open, tap Rest and watch green motes feed back to calm you.',
@@ -126,7 +129,8 @@ export const useStore = create<State>((set, get) => ({
       bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
-        capillaries: '🕸️ Capillaries leak a little fluid — open Lymph next for the return highway.',
+        capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
+        platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
       },
       skin: { defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.' },
     }

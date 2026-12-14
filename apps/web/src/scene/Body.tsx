@@ -85,7 +85,7 @@ export function Body() {
 
   const m = useMemo(
     () => ({
-      skin: shellMat(SKIN, { sheen: 0.4, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.64, clearcoat: 0.14 }),
+      skin: shellMat(SKIN, { sheen: 0.42, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.62, clearcoat: 0.15 }),
       shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),

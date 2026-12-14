@@ -337,8 +337,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   if (part === 'blood' && sub === 'capillaries') {
     links.push({
       key: 'lymph-drain',
-      label: '↗ Leaked fluid? Blood → Lymph',
+      label: '↗ Green motes? Open Lymph chip',
       onClick: () => st().setSub('lymph'),
+    })
+  }
+  if (part === 'blood' && sub === 'platelets') {
+    links.push({
+      key: 'germ-chase',
+      label: '↗ Press Jump! — germ chase on loop',
+      onClick: () => useStore.setState({ excite: true, handoff: '🩹 Green cells chase the red germ — tap Rest when done.' }),
     })
   }
   if (part === 'skin' && sub === 'defense') {
@@ -375,6 +382,9 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   }
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
+  if (part === 'blood' && sub === 'platelets' && !excite) return 'Press Jump! to watch green defenders chase the red germ on the loop. 🩹'
+  if (part === 'blood' && sub === 'capillaries') return 'Faint green motes preview lymph drainage — use the Lymph cross-link below. 💧'
+  if (part === 'tummy' && sub === 'stomach' && !excite) return 'Press Jump! for a silly burp bubble rising toward your mouth. 🥣'
   return null
 }
 
@@ -561,6 +571,24 @@ export function UI() {
           </button>
           {!focused && visited.length > 0 && (
             <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
+          )}
+          {!focused && (
+            <button
+              className="btn big feed"
+              onClick={() => {
+                st.focusPart('tummy')
+                st.setSub('stomach')
+                useStore.setState({
+                  inside: true,
+                  peelTarget: 1,
+                  peeked: true,
+                  excite: true,
+                  handoff: '🍎 Fed Milo! Press Jump! to see the cartoon burp bubble.',
+                })
+              }}
+            >
+              🍎 <b>Feed Milo</b>
+            </button>
           )}
           {!focused && (
             <button className={'btn big inside' + (nudgeInside ? ' nudge' : '') + (inside ? ' on' : '')} onClick={() => st.toggleInside()}>
