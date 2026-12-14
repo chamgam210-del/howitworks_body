@@ -134,9 +134,9 @@ function HeadPortals() {
       s.part === 'hormones' ||
       s.part === 'skin' ||
       s.part === 'nerves' ||
-      (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) ||
+      (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses' || s.sub === 'larynx')) ||
+      (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw')) ||
-      (s.part === 'blood' && s.sub === 'carotid') ||
       (s.part === 'brain' && s.sub === 'thalamus')
     )
   })
@@ -194,6 +194,12 @@ function HeadPortals() {
     { pos: [0.04, 2.91, 0.06], scale: 0.04, part: 'brain', sub: 'thalamus' },
     { pos: [0.12, 2.56, 0.22], scale: 0.038, part: 'blood', sub: 'carotid', side: 1 },
     { pos: [-0.12, 2.56, 0.22], scale: 0.038, part: 'blood', sub: 'carotid', side: -1 },
+    { pos: [0.08, 2.54, 0.24], scale: 0.038, part: 'blood', sub: 'jugular', side: 1 },
+    { pos: [-0.08, 2.54, 0.24], scale: 0.038, part: 'blood', sub: 'jugular', side: -1 },
+    { pos: [0, 2.54, 0.3], scale: 0.04, part: 'lungs', sub: 'larynx' },
+    { pos: [-0.3, 2.76, 0.1], scale: 0.036, part: 'ears', sub: 'eustachian', side: -1 },
+    { pos: [0.11, 2.845, 0.41], scale: 0.028, part: 'eye', sub: 'meibomian' },
+    { pos: [0.03, 2.64, 0.41], scale: 0.034, part: 'nerves', sub: 'hypoglossal' },
   ]
 
   return (
@@ -1123,6 +1129,220 @@ function CarotidThalamusPulseLink() {
   return <Pulses poly={neck} count={carotid || thal ? 6 : 4} speed={spd} size={0.012} color="#ff6b6b" sys="vessels" phase={0.08} />
 }
 
+function JugularDrainFlashLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const jug = part === 'blood' && sub === 'jugular'
+  const veins = part === 'blood' && sub === 'veins'
+  const car = part === 'blood' && sub === 'carotid'
+  if (!jug && !veins && !car) return null
+  const drain = [V(-0.1, 2.55, 0.18), V(-0.06, 2.68, 0.14), V(-0.02, 2.82, 0.08), V(0.04, 2.92, 0.04)]
+  const spd = 0.22 + life.breath * 0.28
+  return <Pulses poly={drain} count={jug || veins ? 5 : 3} speed={spd} size={0.011} color="#74c0fc" sys="vessels" phase={0.22} />
+}
+
+function JugularNeckTubes() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#74c0fc', { emissiveIntensity: 0.38 }), [])
+  const jugTap = insideTap('vessels', 'blood', undefined, 'jugular')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'blood' && (sub === 'jugular' || sub === 'veins' || sub === 'carotid')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 + life.breath * 0.25 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.08, 2.54, 0.2]}
+          rotation={[0.25, side * 0.12, 0]}
+          scale={[0.012, 0.012, 0.048]}
+          material={mat}
+          onClick={jugTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <capsuleGeometry args={[1, 0.55, 4, 8]} />
+        </mesh>
+      ))}
+      <JugularDrainFlashLink />
+    </group>
+  )
+}
+
+function LarynxHumBreezeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lary = part === 'lungs' && sub === 'larynx'
+  const air = part === 'lungs' && sub === 'airways'
+  const epig = part === 'mouth' && sub === 'epiglottis'
+  if (!lary && !air && !epig) return null
+  const hum = [V(0, 2.54, 0.28), V(0.02, 2.48, 0.2), V(0.04, 2.38, 0.14)]
+  const spd = 0.18 + life.breath * 0.35
+  return <Pulses poly={hum} count={lary || air ? 5 : 3} speed={spd} size={0.012} color="#ffa8c8" sys="air" phase={0.1} />
+}
+
+function LarynxVoiceRingNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('air', '#ffa8c8', { emissiveIntensity: 0.4 }), [])
+  const laryTap = insideTap('air', 'lungs', undefined, 'larynx')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'larynx' || sub === 'airways')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const hum = on ? Math.sin(life.t * 12) * 0.02 : 0
+    root.current.scale.set(1 + hum, 1 + hum * 0.5, 1)
+    mat.emissiveIntensity = on ? 0.52 + life.breath * 0.3 : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.54, 0.28]}>
+      <mesh scale={0.032} material={mat} onClick={laryTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.2, 8, 16]} />
+      </mesh>
+      <LarynxHumBreezeLink />
+    </group>
+  )
+}
+
+function EustachianEarPopLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const eus = part === 'ears' && sub === 'eustachian'
+  const swallow = part === 'mouth' && sub === 'swallow'
+  const oss = part === 'ears' && sub === 'ossicles'
+  if (!eus && !swallow && !oss) return null
+  const vent = [V(-0.32, 2.78, 0.08), V(-0.2, 2.7, 0.18), V(-0.08, 2.62, 0.3), V(-0.05, 2.58, 0.34)]
+  const spd = life.chew > 0.3 || swallow ? 0.4 : 0.24
+  return <Pulses poly={vent} count={eus || swallow ? 5 : 3} speed={spd} size={0.011} color="#96f2d7" sys="ears" phase={0.15} />
+}
+
+function EustachianVentTubes() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#96f2d7', { opacity: 0.75, emissiveIntensity: 0.42 }), [])
+  const eusTap = insideTap('ears', 'ears', undefined, 'eustachian')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'eustachian' || sub === 'ossicles' || sub === 'drum')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.55 : 0.18
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.3, 2.76, 0.1]}
+          rotation={[0.2, side * 0.35, side * 0.15]}
+          scale={[0.01, 0.01, 0.04]}
+          material={mat}
+          onClick={eusTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <capsuleGeometry args={[1, 0.7, 4, 8]} />
+        </mesh>
+      ))}
+      <EustachianEarPopLink />
+    </group>
+  )
+}
+
+function MeibomianOilSlickLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mei = part === 'eye' && sub === 'meibomian'
+  const tears = part === 'eye' && (sub === 'tears' || sub === 'lacrimal')
+  if (!mei && !tears) return null
+  const slick = [V(0.11, 2.845, 0.4), V(0.04, 2.845, 0.42), V(-0.05, 2.845, 0.4)]
+  return <Pulses poly={slick} count={mei || tears ? 4 : 3} speed={life.blink > 0.3 ? 0.45 : 0.25} size={0.01} color="#fab005" sys="eyeOut" phase={0.1} />
+}
+
+function MeibomianLashBeads() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeOut', '#fab005', { emissiveIntensity: 0.42 }), [])
+  const meiTap = insideTap('eyeOut', 'eye', undefined, 'meibomian')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'meibomian' || sub === 'tears' || sub === 'cornea')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.5 + 0.1 * Math.sin(life.t * 2) : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  const beads: [number, number, number][] = [
+    [-0.1, 2.845, 0.4],
+    [0, 2.846, 0.41],
+    [0.1, 2.845, 0.4],
+  ]
+
+  return (
+    <group ref={root}>
+      {beads.map((pos, i) => (
+        <mesh key={i} position={pos} scale={0.008} material={mat} onClick={meiTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <MeibomianOilSlickLink />
+    </group>
+  )
+}
+
+function HypoglossalTongueSteerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const hypo = part === 'nerves' && sub === 'hypoglossal'
+  const tongue = part === 'mouth' && (sub === 'tongue' || sub === 'swallow' || sub === 'taste')
+  const chew = part === 'mouth' && sub === 'chew'
+  if (!hypo && !tongue && !chew) return null
+  const steer = [V(0.06, 2.88, 0.1), V(0.05, 2.74, 0.28), V(0.04, 2.64, 0.42)]
+  const spd = 0.3 + life.chew * 0.35
+  return <Pulses poly={steer} count={hypo || chew ? 5 : 4} speed={spd} size={0.011} color="#ffd43b" sys="nerves" phase={0.12} />
+}
+
+function HypoglossalTongueRootHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#ffe066', { emissiveIntensity: 0.5 }), [])
+  const hypoTap = insideTap('nerves', 'nerves', undefined, 'hypoglossal')
+  const tongueTap = insideTap('mouth', 'mouth', undefined, 'tongue')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'nerves' && sub === 'hypoglossal'
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.62 : 0.2
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.04, 2.65, 0.4]}>
+      <mesh scale={0.02} material={mat} onClick={hypoTap} onPointerOver={hover} onPointerOut={unhover}>
+        <coneGeometry args={[1, 1.4, 6]} />
+      </mesh>
+      <mesh position={[0, -0.03, 0.02]} scale={0.014} material={mat} onClick={tongueTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 8, 6]} />
+      </mesh>
+      <HypoglossalTongueSteerLink />
+    </group>
+  )
+}
+
 function CarotidNeckTubes() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.42 }), [])
@@ -1211,6 +1431,11 @@ export function HeadDepth() {
       <FacialSmileArcHub />
       <ThalamusSwitchboardHub />
       <CarotidNeckTubes />
+      <JugularNeckTubes />
+      <LarynxVoiceRingNest />
+      <EustachianVentTubes />
+      <MeibomianLashBeads />
+      <HypoglossalTongueRootHub />
       <JawHingeNest />
       <TrigeminalForkHub />
       <CranialStemHub />
