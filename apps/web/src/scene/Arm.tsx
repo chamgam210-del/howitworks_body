@@ -104,7 +104,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     if (outerPads.current) outerPads.current.visible = !outside
     if (skinSleeve.current) {
       skinSleeve.current.visible = world.peel <= 0.28
-      skinSleeve.current.scale.set(outside ? 1.02 : 0.96, outside ? 1.82 : 1.75, outside ? 0.96 : 0.9)
+      skinSleeve.current.scale.set(outside ? 1.04 : 0.96, outside ? 1.84 : 1.75, outside ? 0.98 : 0.9)
     }
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15

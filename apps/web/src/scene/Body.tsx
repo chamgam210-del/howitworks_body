@@ -7,7 +7,7 @@ import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { hover, unhover, outsideTap } from './common'
 
-const SKIN = '#f7d4bc'
+const SKIN = '#f7d5bd'
 const SHIRT = '#539bf7'
 const SHORTS = '#416fcd'
 const SHOES = '#ea5c74'
@@ -93,8 +93,8 @@ export function Body() {
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
       hair: shellMat(HAIR, { sheen: 0.36, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.62 }),
-      cheek: shellMat('#efb0a0', { opacity: 0.52, roughness: 0.95, transparent: true }),
-      nose: shellMat('#e4ad88', { roughness: 0.6 }),
+      cheek: shellMat('#efada2', { opacity: 0.48, roughness: 0.95, transparent: true }),
+      nose: shellMat('#e6b08c', { roughness: 0.58 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#342018'),
       lips: shellMat('#d86a7e', { roughness: 0.3, sheen: 0.2 }),
@@ -203,7 +203,7 @@ export function Body() {
         ))}
         {[-1, 1].map((s) => (
           <group key={s}>
-            <mesh position={[s * 0.39, -0.03, -0.05]} rotation={[0, s * 0.5, 0]} scale={[0.32, 0.5, 0.18]} raycast={skinRaycast} onClick={outsideTap('ears')}>
+            <mesh position={[s * 0.38, -0.03, -0.04]} rotation={[0, s * 0.48, 0]} scale={[0.3, 0.48, 0.17]} raycast={skinRaycast} onClick={outsideTap('ears')}>
               <sphereGeometry args={[0.09, 14, 10]} />
               <primitive object={m.skin} attach="material" />
             </mesh>
@@ -217,7 +217,7 @@ export function Body() {
             </mesh>
           </group>
         ))}
-        <mesh position={[0, -0.025, 0.405]} scale={[0.82, 0.72, 0.68]} raycast={skinRaycast}>
+        <mesh position={[0, -0.022, 0.408]} scale={[0.86, 0.74, 0.7]} raycast={skinRaycast}>
           <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
         </mesh>

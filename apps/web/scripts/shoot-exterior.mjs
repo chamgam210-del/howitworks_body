@@ -20,11 +20,16 @@ const shot = async (name, wait = 4000) => {
 await page.evaluate(() =>
   window.__store.setState({ peelTarget: 0, inside: false, part: 'body', sub: null, excite: false }),
 )
-await shot('01-outside-v37', 500)
+await shot('01-outside-v38', 500)
 await page.evaluate(() =>
   window.__store.setState({ part: 'eye', sub: 'pupil', inside: true, peelTarget: 0.12, peeked: true }),
 )
 await shot('02-face-pupil-chip', 3500)
+await page.evaluate(() =>
+  window.__store.setState({ part: 'eye', sub: 'lens', flash: true, inside: true, peelTarget: 0.12, peeked: true }),
+)
+await shot('02b-face-lens-flash', 2800)
+await page.evaluate(() => window.__store.setState({ flash: false, sub: 'pupil' }))
 await page.evaluate(() =>
   window.__store.setState({ part: 'arm', sub: null, side: 1, inside: true, peelTarget: 0.1, peeked: true }),
 )
