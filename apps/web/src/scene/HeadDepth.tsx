@@ -170,10 +170,10 @@ function HeadPortals() {
           s.sub === 'integrin' ||
           s.sub === 'collagen' ||
           s.sub === 'laminin' ||
-          s.sub === 'nidogen' || s.sub === 'perlecan' || s.sub === 'heparan' || s.sub === 'sulfation')) ||
+          s.sub === 'nidogen' || s.sub === 'perlecan' || s.sub === 'heparan' || s.sub === 'sulfation' || s.sub === 'fgfbind')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj' || s.sub === 'sella')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
-      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'colliculus' || s.sub === 'incolliculus' || s.sub === 'lemniscus' || s.sub === 'llnuclei' || s.sub === 'ildmap' || s.sub === 'itdmap' || s.sub === 'delayline' || s.sub === 'coincell' || s.sub === 'mso' || s.sub === 'lso' || s.sub === 'soc' || s.sub === 'trapz' || s.sub === 'mntb' || s.sub === 'glycine' || s.sub === 'glyrec' || s.sub === 'gephyrin' || s.sub === 'nigra' || s.sub === 'rednucleus' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
+      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'colliculus' || s.sub === 'incolliculus' || s.sub === 'lemniscus' || s.sub === 'llnuclei' || s.sub === 'ildmap' || s.sub === 'itdmap' || s.sub === 'delayline' || s.sub === 'coincell' || s.sub === 'mso' || s.sub === 'lso' || s.sub === 'soc' || s.sub === 'trapz' || s.sub === 'mntb' || s.sub === 'glycine' || s.sub === 'glyrec' || s.sub === 'gephyrin' || s.sub === 'clion' || s.sub === 'nigra' || s.sub === 'rednucleus' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
     )
   })
@@ -426,6 +426,10 @@ function HeadPortals() {
     { pos: [-0.318, 2.855, -0.031], scale: 0.0035, part: 'ears', sub: 'syt', side: -1 },
     { pos: [0.063, 2.691, 0.452], scale: 0.0055, part: 'mouth', sub: 'apatite' },
     { pos: [0.085, 2.882, -0.036], scale: 0.0085, part: 'brain', sub: 'gephyrin' },
+    { pos: [0.47, 1.78, 0.25], scale: 0.007, part: 'lungs', sub: 'fgfbind' },
+    { pos: [-0.3175, 2.856, -0.0305], scale: 0.0032, part: 'ears', sub: 'complexin', side: -1 },
+    { pos: [0.064, 2.692, 0.454], scale: 0.005, part: 'mouth', sub: 'lattice' },
+    { pos: [0.09, 2.88, -0.038], scale: 0.008, part: 'brain', sub: 'clion' },
   ]
 
   return (
@@ -1319,7 +1323,7 @@ function EnamelTonsilNest() {
   const sub = useStore((s) => s.sub)
   const gingTap = insideTap('mouth', 'mouth', undefined, 'gingiva')
   const gingMat = useMemo(() => sysMat('mouth', '#ff8fab', { emissiveIntensity: 0.42 }), [])
-  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp' || sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite')
+  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp' || sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -5586,7 +5590,7 @@ function MidbrainTopStem() {
   const ponsTap = insideTap('brain', 'brain', undefined, 'pons')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'midbrain' || sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'nigra' || sub === 'rednucleus' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
+  const on = part === 'brain' && (sub === 'midbrain' || sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'nigra' || sub === 'rednucleus' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6057,7 +6061,7 @@ function InnerHairSignalRow() {
   const hairTap = insideTap('ears', 'ears', undefined, 'haircells')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
+  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6174,7 +6178,7 @@ function BloodAirThinCross() {
   const t1Tap = insideTap('lungs', 'lungs', undefined, 'type1')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
+  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6209,7 +6213,7 @@ function OuterHairAmpRow() {
   const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
+  const on = part === 'ears' && (sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6304,7 +6308,7 @@ function EndotheliumVesselSkin() {
   const baTap = insideTap('vessels', 'lungs', undefined, 'bloodair')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'bloodair' || sub === 'type1' || sub === 'sacs')
+  const on = part === 'lungs' && (sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'bloodair' || sub === 'type1' || sub === 'sacs')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6338,7 +6342,7 @@ function StereociliaTipHairs() {
   const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'tectorial')
+  const on = part === 'ears' && (sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'tectorial')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6372,7 +6376,7 @@ function OdontoblastDentinMakers() {
   const pulpTap = insideTap('mouth', 'mouth', undefined, 'pulp')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'pulp' || sub === 'dentin' || sub === 'denttubules' || sub === 'teeth')
+  const on = part === 'mouth' && (sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'pulp' || sub === 'dentin' || sub === 'denttubules' || sub === 'teeth')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6442,7 +6446,7 @@ function BasementGlueSheet() {
   const endTap = insideTap('vessels', 'lungs', undefined, 'endothelium')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'endothelium' || sub === 'bloodair' || sub === 'type1')
+  const on = part === 'lungs' && (sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'endothelium' || sub === 'bloodair' || sub === 'type1')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6477,7 +6481,7 @@ function TipLinksZipper() {
   const sterTap = insideTap('ears', 'ears', undefined, 'stereocilia')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells')
+  const on = part === 'ears' && (sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6511,7 +6515,7 @@ function DentinalTubePaths() {
   const dentTap = insideTap('mouth', 'mouth', undefined, 'dentin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'denttubules' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'dentin' || sub === 'odontoblast' || sub === 'pulp' || sub === 'teeth')
+  const on = part === 'mouth' && (sub === 'denttubules' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'dentin' || sub === 'odontoblast' || sub === 'pulp' || sub === 'teeth')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6545,7 +6549,7 @@ function ColliculusGazeHill() {
   const midTap = insideTap('brain', 'brain', undefined, 'midbrain')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'midbrain' || sub === 'nigra' || sub === 'rednucleus' || sub === 'aqueduct')
+  const on = part === 'brain' && (sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'midbrain' || sub === 'nigra' || sub === 'rednucleus' || sub === 'aqueduct')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6572,7 +6576,7 @@ function PericyteCapWrap() {
   const baseTap = insideTap('lungs', 'lungs', undefined, 'basement')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'basement' || sub === 'endothelium' || sub === 'bloodair')
+  const on = part === 'lungs' && (sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'basement' || sub === 'endothelium' || sub === 'bloodair')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6606,7 +6610,7 @@ function MetChannelGatePore() {
   const tipTap = insideTap('ears', 'ears', undefined, 'tiplinks')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'haircells')
+  const on = part === 'ears' && (sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'haircells')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6649,7 +6653,7 @@ function PredentinSoftFront() {
   const odTap = insideTap('mouth', 'mouth', undefined, 'odontoblast')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp')
+  const on = part === 'mouth' && (sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6677,7 +6681,7 @@ function InColliculusSoundHill() {
   const colTap = insideTap('brain', 'brain', undefined, 'colliculus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'colliculus' || sub === 'midbrain' || sub === 'aqueduct' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'colliculus' || sub === 'midbrain' || sub === 'aqueduct' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6704,7 +6708,7 @@ function TightJuncSealBeads() {
   const perTap = insideTap('vessels', 'lungs', undefined, 'pericyte')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'pericyte' || sub === 'basement' || sub === 'endothelium')
+  const on = part === 'lungs' && (sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'pericyte' || sub === 'basement' || sub === 'endothelium')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.34
@@ -6738,7 +6742,7 @@ function KEntryIonRush() {
   const metTap = insideTap('ears', 'ears', undefined, 'metchannel')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6781,7 +6785,7 @@ function MineralFrontHardBand() {
   const preTap = insideTap('mouth', 'mouth', undefined, 'predentin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules')
+  const on = part === 'mouth' && (sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6809,7 +6813,7 @@ function LemniscusSoundHighway() {
   const inTap = insideTap('brain', 'brain', undefined, 'incolliculus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'midbrain' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'midbrain' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -6836,7 +6840,7 @@ function ClaudinZipperProtein() {
   const tjTap = insideTap('vessels', 'lungs', undefined, 'tightjunc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'tightjunc' || sub === 'pericyte' || sub === 'endothelium')
+  const on = part === 'lungs' && (sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'tightjunc' || sub === 'pericyte' || sub === 'endothelium')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.36
@@ -6870,7 +6874,7 @@ function HcDepolVoltageRise() {
   const kTap = insideTap('ears', 'ears', undefined, 'kentry')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'kentry' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'kentry' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -6904,7 +6908,7 @@ function HapCrystalGrit() {
   const minTap = insideTap('mouth', 'mouth', undefined, 'mineralfront')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'mineralfront' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'mineralfront' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6938,7 +6942,7 @@ function LlNucleiRelayBeads() {
   const lemTap = insideTap('brain', 'brain', undefined, 'lemniscus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -6972,7 +6976,7 @@ function OccludinSealPartner() {
   const clTap = insideTap('vessels', 'lungs', undefined, 'claudin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'claudin' || sub === 'tightjunc' || sub === 'pericyte')
+  const on = part === 'lungs' && (sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'claudin' || sub === 'tightjunc' || sub === 'pericyte')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -7006,7 +7010,7 @@ function RibbonSynapseDock() {
   const depTap = insideTap('ears', 'ears', undefined, 'hcdepol')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'hcdepol' || sub === 'kentry' || sub === 'metchannel' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'hcdepol' || sub === 'kentry' || sub === 'metchannel' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7040,7 +7044,7 @@ function FluorapatFCrystal() {
   const hapTap = insideTap('mouth', 'mouth', undefined, 'hapcrystal')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'predentin' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'predentin' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -7074,7 +7078,7 @@ function IldMapSideMap() {
   const llTap = insideTap('brain', 'brain', undefined, 'llnuclei')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7104,7 +7108,7 @@ function Zo1ScaffoldRing() {
   const actTap = insideTap('vessels', 'lungs', undefined, 'actinlink')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
+  const on = part === 'lungs' && (sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -7131,7 +7135,7 @@ function GlutVesicleCloud() {
   const ampaTap = insideTap('ears', 'ears', undefined, 'amparec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'kentry' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'kentry' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7174,7 +7178,7 @@ function ReminRebuildGlaze() {
   const salTap = insideTap('mouth', 'mouth', undefined, 'salivamin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7202,7 +7206,7 @@ function ItdMapTimingMap() {
   const delayTap = insideTap('brain', 'brain', undefined, 'delayline')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus')
+  const on = part === 'brain' && (sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7232,7 +7236,7 @@ function ActinCablesCellRopes() {
   const vinTap = insideTap('vessels', 'lungs', undefined, 'vinculin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
+  const on = part === 'lungs' && (sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -7267,7 +7271,7 @@ function AmpaCatchPads() {
   const nmdaTap = insideTap('ears', 'ears', undefined, 'nmdarec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7310,7 +7314,7 @@ function SalivaMineralMist() {
   const pellTap = insideTap('mouth', 'mouth', undefined, 'enamelpell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront')
+  const on = part === 'mouth' && (sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7345,7 +7349,7 @@ function DelayLineLagLadder() {
   const coinTap = insideTap('brain', 'brain', undefined, 'coincell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus')
+  const on = part === 'brain' && (sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7380,7 +7384,7 @@ function VinculinAnchorPlaques() {
   const talTap = insideTap('vessels', 'lungs', undefined, 'talin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin')
+  const on = part === 'lungs' && (sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -7414,7 +7418,7 @@ function NmdaSlowPads() {
   const caTap = insideTap('ears', 'ears', undefined, 'cacurrent')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'amparec' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'amparec' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7457,7 +7461,7 @@ function EnamelPellicleFilm() {
   const plaqueTap = insideTap('mouth', 'mouth', undefined, 'plaque')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal')
+  const on = part === 'mouth' && (sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7485,7 +7489,7 @@ function CoincidenceDetectorBeads() {
   const msoTap = insideTap('brain', 'brain', undefined, 'mso')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei')
+  const on = part === 'brain' && (sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7519,7 +7523,7 @@ function TalinIntegrinBridge() {
   const intTap = insideTap('vessels', 'lungs', undefined, 'integrin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin')
+  const on = part === 'lungs' && (sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7554,7 +7558,7 @@ function CaCurrentRushSparks() {
   const spikeTap = insideTap('ears', 'ears', undefined, 'anspike')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7597,7 +7601,7 @@ function DentalPlaqueBiofilmMat() {
   const acidTap = insideTap('mouth', 'mouth', undefined, 'plaqueacid')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat')
+  const on = part === 'mouth' && (sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7632,7 +7636,7 @@ function MsoPlaceCodePad() {
   const lsoTap = insideTap('brain', 'brain', undefined, 'lso')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'coincell' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'coincell' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -7662,7 +7666,7 @@ function IntegrinMembraneClasp() {
   const colTap = insideTap('vessels', 'lungs', undefined, 'collagen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1')
+  const on = part === 'lungs' && (sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7696,7 +7700,7 @@ function AuditoryNerveSpikeArc() {
   const cnTap = insideTap('ears', 'ears', undefined, 'cochnuc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves')
+  const on = part === 'ears' && (sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -7740,7 +7744,7 @@ function PlaqueAcidEtchMist() {
   const spotTap = insideTap('mouth', 'mouth', undefined, 'whitespot')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'plaque' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'plaque' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7775,7 +7779,7 @@ function LsoLevelMapPad() {
   const socTap = insideTap('brain', 'brain', undefined, 'soc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'mso' || sub === 'coincell' || sub === 'delayline' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'mso' || sub === 'coincell' || sub === 'delayline' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -7814,7 +7818,7 @@ function CollagenBasementMesh() {
   const lamTap = insideTap('vessels', 'lungs', undefined, 'laminin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink')
+  const on = part === 'lungs' && (sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7853,7 +7857,7 @@ function CochlearNucleusRelay() {
   const bushTap = insideTap('ears', 'ears', undefined, 'bushycell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec')
+  const on = part === 'ears' && (sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -7896,7 +7900,7 @@ function WhiteSpotLesionPatch() {
   const poreTap = insideTap('mouth', 'mouth', undefined, 'enamelpore')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'enamelpell' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'enamelpell' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -7924,7 +7928,7 @@ function SocOliveComplexHub() {
   const trapTap = insideTap('brain', 'brain', undefined, 'trapz')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'lso' || sub === 'mso' || sub === 'coincell' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'lso' || sub === 'mso' || sub === 'coincell' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -7964,7 +7968,7 @@ function LamininAdhesiveSheet() {
   const colTap = insideTap('vessels', 'lungs', undefined, 'collagen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'collagen' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin')
+  const on = part === 'lungs' && (sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'collagen' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -8012,7 +8016,7 @@ function NidogenCrosslinkPins() {
   const lamTap = insideTap('vessels', 'lungs', undefined, 'laminin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin' || sub === 'talin')
+  const on = part === 'lungs' && (sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin' || sub === 'talin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -8057,7 +8061,7 @@ function PerlecanSugarBrush() {
   const nidTap = insideTap('vessels', 'lungs', undefined, 'nidogen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin')
+  const on = part === 'lungs' && (sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -8102,7 +8106,7 @@ function HeparanSulfateChains() {
   const perlTap = insideTap('vessels', 'lungs', undefined, 'perlecan')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'heparan' || sub === 'sulfation' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen')
+  const on = part === 'lungs' && (sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -8143,10 +8147,11 @@ function SulfationChargeBeads() {
     [],
   )
   const sulTap = insideTap('vessels', 'lungs', undefined, 'sulfation')
+  const fgfTap = insideTap('vessels', 'lungs', undefined, 'fgfbind')
   const hepTap = insideTap('vessels', 'lungs', undefined, 'heparan')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin')
+  const on = part === 'lungs' && (sub === 'sulfation' || sub === 'fgfbind' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8163,11 +8168,55 @@ function SulfationChargeBeads() {
           position={[Math.sin(i * 1.6) * 0.0026, Math.cos(i * 1.2) * 0.0014, Math.cos(i * 1.8) * 0.002]}
           scale={0.001}
           material={mat}
-          onClick={i < 4 ? sulTap : hepTap}
+          onClick={i === 0 ? fgfTap : i < 4 ? sulTap : hepTap}
           onPointerOver={hover}
           onPointerOut={unhover}
         >
           <icosahedronGeometry args={[1, 0]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function FgfBindDockPods() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('vessels', '#ffe3e3', {
+        opacity: 0.4,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.5,
+      }),
+    [],
+  )
+  const fgfTap = insideTap('vessels', 'lungs', undefined, 'fgfbind')
+  const sulTap = insideTap('vessels', 'lungs', undefined, 'sulfation')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'fgfbind' || sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.62
+    mat.opacity = on ? 0.48 : 0.1
+    mat.emissiveIntensity = on ? 0.58 + life.breath * 0.08 : 0.12
+    mat.userData.mult = on ? 1 : 0.28
+  })
+
+  return (
+    <group ref={root} position={[0.47, 1.78, 0.25]}>
+      {[0, 1, 2, 3].map((i) => (
+        <mesh
+          key={i}
+          position={[Math.sin(i * 1.8) * 0.0024, (i % 2) * 0.0012, Math.cos(i * 1.5) * 0.002]}
+          scale={0.0013}
+          material={mat}
+          onClick={i < 3 ? fgfTap : sulTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 8, 6]} />
         </mesh>
       ))}
     </group>
@@ -8182,7 +8231,7 @@ function BushyCellTimingPods() {
   const cnTap = insideTap('ears', 'ears', undefined, 'cochnuc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec')
+  const on = part === 'ears' && (sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8217,7 +8266,7 @@ function EndbulbOfHeldCup() {
   const bushTap = insideTap('ears', 'ears', undefined, 'bushycell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent')
+  const on = part === 'ears' && (sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8255,7 +8304,7 @@ function ActiveZoneReleasePads() {
   const endTap = insideTap('ears', 'ears', undefined, 'endbulb')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike')
+  const on = part === 'ears' && (sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8290,7 +8339,7 @@ function SnareFusionTwists() {
   const zoneTap = insideTap('ears', 'ears', undefined, 'activezone')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'snare' || sub === 'syt' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc')
+  const on = part === 'ears' && (sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -8322,10 +8371,11 @@ function SynaptotagminCaSensor() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('ears', '#fae8ff', { emissiveIntensity: 0.62 }), [])
   const sytTap = insideTap('ears', 'ears', undefined, 'syt')
+  const cpxTap = insideTap('ears', 'ears', undefined, 'complexin')
   const snareTap = insideTap('ears', 'ears', undefined, 'snare')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'syt' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell')
+  const on = part === 'ears' && (sub === 'syt' || sub === 'complexin' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -8341,11 +8391,48 @@ function SynaptotagminCaSensor() {
           position={[Math.sin(i * 1.8) * 0.0016, (i % 2) * 0.001, Math.cos(i * 1.6) * 0.0014]}
           scale={0.0012}
           material={mat}
-          onClick={i < 3 ? sytTap : snareTap}
+          onClick={i === 0 ? cpxTap : i < 3 ? sytTap : snareTap}
           onPointerOver={hover}
           onPointerOut={unhover}
         >
           <dodecahedronGeometry args={[1, 0]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function ComplexinClampBand() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#f8f0fc', { emissiveIntensity: 0.58 }), [])
+  const cpxTap = insideTap('ears', 'ears', undefined, 'complexin')
+  const sytTap = insideTap('ears', 'ears', undefined, 'syt')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'complexin' || sub === 'syt' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.7
+    mat.emissiveIntensity = on ? 0.7 + life.soundRipple * 0.2 : 0.14
+    mat.userData.mult = on ? 1 : 0.3
+  })
+
+  return (
+    <group ref={root} position={[-0.3175, 2.856, -0.0305]}>
+      <mesh scale={[0.0035, 0.0008, 0.002]} rotation={[0.2, 0.5, 0]} material={mat} onClick={cpxTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      {[0, 1].map((i) => (
+        <mesh
+          key={i}
+          position={[Math.sin(i * 2.5) * 0.0014, 0.001, Math.cos(i * 2.5) * 0.0012]}
+          scale={0.001}
+          material={mat}
+          onClick={i === 0 ? cpxTap : sytTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 6, 4]} />
         </mesh>
       ))}
     </group>
@@ -8369,7 +8456,7 @@ function EnamelPoreNanogaps() {
   const spotTap = insideTap('mouth', 'mouth', undefined, 'whitespot')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -8414,7 +8501,7 @@ function PoreFluidLeachMist() {
   const poreTap = insideTap('mouth', 'mouth', undefined, 'enamelpore')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8459,7 +8546,7 @@ function CalciumIonSparks() {
   const fluidTap = insideTap('mouth', 'mouth', undefined, 'porefluid')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8504,7 +8591,7 @@ function PhosphateIonPairs() {
   const caTap = insideTap('mouth', 'mouth', undefined, 'caion')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'phosphate' || sub === 'apatite' || sub === 'caion' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'caion' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8545,10 +8632,11 @@ function ApatiteSeedCrystal() {
     [],
   )
   const apaTap = insideTap('mouth', 'mouth', undefined, 'apatite')
+  const latTap = insideTap('mouth', 'mouth', undefined, 'lattice')
   const phosTap = insideTap('mouth', 'mouth', undefined, 'phosphate')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'apatite' || sub === 'phosphate' || sub === 'caion' || sub === 'porefluid' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'apatite' || sub === 'lattice' || sub === 'phosphate' || sub === 'caion' || sub === 'porefluid' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -8559,7 +8647,7 @@ function ApatiteSeedCrystal() {
 
   return (
     <group ref={root} position={[0.063, 2.691, 0.452]}>
-      <mesh scale={[0.0022, 0.0035, 0.0022]} material={mat} onClick={apaTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh scale={[0.0022, 0.0035, 0.0022]} material={mat} onClick={latTap} onPointerOver={hover} onPointerOut={unhover}>
         <cylinderGeometry args={[1, 1, 1, 6]} />
       </mesh>
       {[0, 1].map((i) => (
@@ -8568,11 +8656,55 @@ function ApatiteSeedCrystal() {
           position={[Math.sin(i * 3.1) * 0.0018, -0.001, Math.cos(i * 3.1) * 0.0015]}
           scale={0.0009}
           material={mat}
-          onClick={i === 0 ? apaTap : phosTap}
+          onClick={i === 0 ? latTap : phosTap}
           onPointerOver={hover}
           onPointerOut={unhover}
         >
           <tetrahedronGeometry args={[1, 0]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function CrystalLatticeStack() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('mouth', '#f1f3f5', {
+        opacity: 0.42,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.48,
+      }),
+    [],
+  )
+  const latTap = insideTap('mouth', 'mouth', undefined, 'lattice')
+  const apaTap = insideTap('mouth', 'mouth', undefined, 'apatite')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'lattice' || sub === 'apatite' || sub === 'phosphate' || sub === 'caion' || sub === 'remin')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.68
+    mat.opacity = on ? 0.5 : 0.1
+    mat.emissiveIntensity = on ? 0.56 + life.chew * 0.08 : 0.12
+    mat.userData.mult = on ? 1 : 0.28
+  })
+
+  return (
+    <group ref={root} position={[0.064, 2.692, 0.454]}>
+      {[0, 1, 2].map((i) => (
+        <mesh
+          key={i}
+          position={[0, i * 0.0014 - 0.0014, 0]}
+          scale={[0.0024 - i * 0.0002, 0.0007, 0.0024 - i * 0.0002]}
+          material={mat}
+          onClick={i < 2 ? latTap : apaTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
         </mesh>
       ))}
     </group>
@@ -8587,7 +8719,7 @@ function TrapezoidBodyCrossPath() {
   const socTap = insideTap('brain', 'brain', undefined, 'soc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'soc' || sub === 'lso' || sub === 'mso' || sub === 'coincell')
+  const on = part === 'brain' && (sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'soc' || sub === 'lso' || sub === 'mso' || sub === 'coincell')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8618,7 +8750,7 @@ function MntbCalyxNest() {
   const trapTap = insideTap('brain', 'brain', undefined, 'trapz')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'trapz' || sub === 'soc' || sub === 'lso' || sub === 'mso')
+  const on = part === 'brain' && (sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'trapz' || sub === 'soc' || sub === 'lso' || sub === 'mso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8656,7 +8788,7 @@ function GlycineInhibitSpray() {
   const mntbTap = insideTap('brain', 'brain', undefined, 'mntb')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'mntb' || sub === 'trapz' || sub === 'soc' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'mntb' || sub === 'trapz' || sub === 'soc' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -8691,7 +8823,7 @@ function GlycineReceptorGates() {
   const glyTap = insideTap('brain', 'brain', undefined, 'glycine')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'glyrec' || sub === 'gephyrin' || sub === 'glycine' || sub === 'mntb' || sub === 'trapz' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'glycine' || sub === 'mntb' || sub === 'trapz' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -8722,10 +8854,11 @@ function GephyrinScaffoldLattice() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('brain', '#c5f6fa', { emissiveIntensity: 0.54 }), [])
   const gephTap = insideTap('brain', 'brain', undefined, 'gephyrin')
+  const clTap = insideTap('brain', 'brain', undefined, 'clion')
   const recTap = insideTap('brain', 'brain', undefined, 'glyrec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'gephyrin' || sub === 'glyrec' || sub === 'glycine' || sub === 'mntb' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'gephyrin' || sub === 'clion' || sub === 'glyrec' || sub === 'glycine' || sub === 'mntb' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.7
@@ -8741,11 +8874,45 @@ function GephyrinScaffoldLattice() {
           position={[Math.sin(i * 1.7) * 0.0028, (i % 2) * 0.0012, Math.cos(i * 1.5) * 0.0022]}
           scale={[0.002, 0.0008, 0.002]}
           material={mat}
-          onClick={i < 3 ? gephTap : recTap}
+          onClick={i === 0 ? clTap : i < 3 ? gephTap : recTap}
           onPointerOver={hover}
           onPointerOut={unhover}
         >
           <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function ChlorideInfluxSparks() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#e3fafc', { emissiveIntensity: 0.56 }), [])
+  const clTap = insideTap('brain', 'brain', undefined, 'clion')
+  const gephTap = insideTap('brain', 'brain', undefined, 'gephyrin')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'clion' || sub === 'gephyrin' || sub === 'glyrec' || sub === 'glycine' || sub === 'lso')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.72
+    mat.emissiveIntensity = on ? 0.68 : 0.14
+    mat.userData.mult = on ? 1 : 0.28
+  })
+
+  return (
+    <group ref={root} position={[0.09, 2.88, -0.038]}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh
+          key={i}
+          position={[Math.sin(i * 1.5) * 0.0026, i * 0.0006 - 0.001, Math.cos(i * 1.4) * 0.002]}
+          scale={0.0009}
+          material={mat}
+          onClick={i < 4 ? clTap : gephTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <tetrahedronGeometry args={[1, 0]} />
         </mesh>
       ))}
     </group>
@@ -8939,6 +9106,7 @@ export function HeadDepth() {
       <PerlecanSugarBrush />
       <HeparanSulfateChains />
       <SulfationChargeBeads />
+      <FgfBindDockPods />
       <MacrophageDustEaters />
       <Type2SoapMakers />
       <LamellarSoapVaults />
@@ -8968,6 +9136,7 @@ export function HeadDepth() {
       <ActiveZoneReleasePads />
       <SnareFusionTwists />
       <SynaptotagminCaSensor />
+      <ComplexinClampBand />
       <PeriodontalRootHammock />
       <ChoroidPlexusFountain />
       <LensCapsuleClearBag />
@@ -8992,6 +9161,7 @@ export function HeadDepth() {
       <GlycineInhibitSpray />
       <GlycineReceptorGates />
       <GephyrinScaffoldLattice />
+      <ChlorideInfluxSparks />
       <NigraDopamineBand />
       <RedNucleusCrawlHub />
       <MagendieMidExit />
@@ -9014,6 +9184,7 @@ export function HeadDepth() {
       <CalciumIonSparks />
       <PhosphateIonPairs />
       <ApatiteSeedCrystal />
+      <CrystalLatticeStack />
       <OpticNerveCablePair />
       <OpticChiasmHub />
     </group>

@@ -283,7 +283,12 @@
       [
         "sulfation",
         "Sulfation",
-        "Sulfation marks are charge beads on heparan chains — sulfate groups that make the brush anionic so it traps cations and growth factors. Peel the pale-gold **charge beads** on **Heparan sulfate** **sugar chains** — mesh nest."
+        "Sulfation marks are charge beads on heparan chains — sulfate groups that make the brush anionic so it traps cations and growth factors. Peel **charge beads**, then tap **FGF dock** **growth docks** where FGF sits on sulfated sugar — beads → docks, one nest."
+      ],
+      [
+        "fgfbind",
+        "FGF dock",
+        "FGF docks are growth-factor parking spots on sulfated heparan — fibroblast growth factor hangs here until cells need a repair or growth cue. Peel the rose **growth docks** on **Sulfation** **charge beads** — mesh nest."
       ],
       [
         "macrophage",
@@ -645,7 +650,12 @@
       [
         "syt",
         "Synaptotagmin",
-        "Synaptotagmin is the Ca sensor on vesicles — it feels calcium and triggers SNARE fusion so glutamate dumps only when a spike arrives. Peel the lilac **Ca sensor** beads on **SNARE** **fusion twists** — mesh nest."
+        "Synaptotagmin is the Ca sensor on vesicles — it feels calcium and triggers SNARE fusion so glutamate dumps only when a spike arrives. Peel **Ca sensor**, then tap **Complexin** **clamp band** that holds SNAREs ready until Ca hits — sensor → clamp, one nest."
+      ],
+      [
+        "complexin",
+        "Complexin",
+        "Complexin is a clamp band on primed SNAREs — it keeps vesicles ready but sealed until synaptotagmin feels calcium and pops the lock. Peel the pale **clamp band** on **Synaptotagmin** **Ca sensor** — mesh nest."
       ],
       [
         "organofcorti",
@@ -876,7 +886,12 @@
       [
         "apatite",
         "Apatite seed",
-        "An apatite seed is the first crystal seed when calcium and phosphate rejoin in a pore — the start of remineralizing chalk enamel. Peel the white **crystal seed** on **Phosphate** **P pairs** — mesh nest."
+        "An apatite seed is the first crystal seed when calcium and phosphate rejoin in a pore — the start of remineralizing chalk enamel. Peel **crystal seed**, then tap **Crystal lattice** **lattice stack** as layers thicken the seed — seed → stack, one nest."
+      ],
+      [
+        "lattice",
+        "Crystal lattice",
+        "The crystal lattice is the lattice stack that grows from an apatite seed — ordered Ca–phosphate layers that harden chalk pores from the inside. Peel the soft-white **lattice stack** plates on **Apatite seed** **crystal seed** — mesh nest."
       ],
       [
         "tongue",
@@ -1249,7 +1264,12 @@
       [
         "gephyrin",
         "Gephyrin",
-        "Gephyrin is the scaffold lattice under glycine receptors — it clusters Cl⁻ gates at MNTB→LSO synapses so inhibition stays sharp and local. Peel the mist **scaffold lattice** pads on **Glycine receptors** **Cl⁻ gates** — mesh nest."
+        "Gephyrin is the scaffold lattice under glycine receptors — it clusters Cl⁻ gates at MNTB→LSO synapses so inhibition stays sharp and local. Peel **scaffold lattice**, then tap **Cl⁻ influx** **chloride sparks** that rush in when gates open — lattice → sparks, one nest."
+      ],
+      [
+        "clion",
+        "Cl⁻ influx",
+        "Cl⁻ influx is the chloride spark through open glycine receptors — negative charge enters and briefly hyperpolarizes the LSO cell. Peel the ice **chloride sparks** on **Gephyrin** **scaffold lattice** — mesh nest."
       ],
       [
         "nigra",
