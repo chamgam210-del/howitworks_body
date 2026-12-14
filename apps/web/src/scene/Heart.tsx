@@ -59,6 +59,13 @@ export function Heart() {
       vl.rotation.z = snap * 0.55
       vr.rotation.z = -snap * 0.55
     }
+    const paceOn = useStore.getState().part === 'heart' && useStore.getState().sub === 'pacemaker'
+    saMat.userData.mult = paceOn ? 1 : 0.1
+    if (saNode.current) {
+      const flash = Math.exp(-((p - 0.05) ** 2) * 80)
+      saNode.current.scale.setScalar(0.045 + flash * 0.02)
+      saMat.emissiveIntensity = paceOn ? 0.45 + flash * 0.55 : 0.1
+    }
   })
 
   const ventTap = insideTap('heart', 'heart', undefined, 'ventricles')
@@ -66,6 +73,13 @@ export function Heart() {
   const pipeTap = insideTap('heart', 'heart', undefined, 'vessels')
   const loopTap = insideTap('vessels', 'heart', undefined, 'circulation')
   const valveTap = insideTap('heart', 'heart', undefined, 'valves')
+  const pacemakerTap = insideTap('nerves', 'heart', undefined, 'pacemaker')
+  const saNode = useRef<THREE.Mesh>(null!)
+  const saMat = useMemo(() => sysMat('nerves', '#ffe066', { emissiveIntensity: 0.65 }), [])
+  const pacePath = useMemo(
+    () => [V(-0.11, 0.1, 0.0), V(-0.09, 0.02, 0.02), V(-0.05, -0.06, 0.04), V(0.0, -0.05, 0.02), V(0.06, -0.06, 0.0)],
+    []
+  )
   const aorta = useMemo(() => [V(0.06, 0.06, -0.02), V(0.05, 0.18, -0.02), V(0.1, 0.27, -0.04), V(0.17, 0.2, -0.06), V(0.18, 0.04, -0.08)], [])
   const pa = useMemo(() => [V(-0.03, 0.06, 0.06), V(-0.04, 0.17, 0.05), V(-0.11, 0.25, 0.03), V(-0.2, 0.26, 0.0)], [])
   const pa2 = useMemo(() => [V(-0.04, 0.18, 0.05), V(0.04, 0.25, 0.0), V(0.14, 0.25, -0.02), V(0.22, 0.2, -0.03)], [])
@@ -92,6 +106,10 @@ export function Heart() {
       <mesh ref={valveR} position={[0.04, 0.0, 0.02]} rotation={[0.5, 0.2, 0]} scale={[0.055, 0.018, 0.045]} material={m.muscleDark} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
         <boxGeometry args={[1, 1, 1]} />
       </mesh>
+      <mesh ref={saNode} position={[-0.11, 0.1, 0.02]} material={saMat} onClick={pacemakerTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <Pulses poly={pacePath} count={6} speed={0.55} size={0.02} color="#ffe066" sys="nerves" phase={0} />
       <Pulses poly={[V(-0.11, 0.1, 0.0), V(-0.09, 0.0, 0.03), V(-0.05, -0.07, 0.05), V(-0.04, 0.1, 0.06), V(-0.1, 0.24, 0.03)]} count={5} speed={0.35} size={0.016} color="#4d8dff" sys="heart" />
       <Pulses poly={[V(0.11, 0.12, -0.06), V(0.1, 0.02, -0.03), V(0.07, -0.08, 0.0), V(0.06, 0.12, -0.02), V(0.09, 0.26, -0.05)]} count={5} speed={0.35} size={0.016} color="#ff2e2e" sys="heart" phase={0.1} />
       <mesh ref={ring} material={ringMat} position={[0.02, 0, 0.1]}>

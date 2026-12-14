@@ -34,6 +34,12 @@ if (hasBiceps) {
   bicepsWorks = JSON.stringify(before) !== JSON.stringify(after) || await p.evaluate(() => !!window.__store.getState().handoff)
 }
 const pickerChips = await p.evaluate(() => window.__store.getState().part === 'body' ? document.querySelectorAll('.picker .chip').length : 0)
+await p.evaluate(() => { window.__store.getState().focusPart('tummy'); window.__store.getState().setSub('liver') })
+await p.waitForTimeout(1200)
+const liverCopyMentionsBile = await p.locator('.card p').innerText().then((t) => /bile/i.test(t)).catch(() => false)
+await p.evaluate(() => window.__store.getState().setSub('bile'))
+await p.waitForTimeout(1200)
+const bileChipExists = await p.locator('.chip:has-text("Bile")').count()
 await p.screenshot({ path: '/opt/cursor/artifacts/playtest-mobile-heart.png' })
 await b.close()
 console.log(JSON.stringify({
@@ -45,4 +51,6 @@ console.log(JSON.stringify({
   tourPickerChipCount: pickerChips,
   armBicepsPinExists: hasBiceps,
   bicepsTapDoesSomething: bicepsWorks,
+  liverTextMentionsBile: liverCopyMentionsBile,
+  tummyBileChipInDom: bileChipExists > 0,
 }, null, 2))
