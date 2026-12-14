@@ -115,6 +115,11 @@ export const useStore = create<State>((set, get) => ({
       nerves: { myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.' },
       tummy: { gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.' },
       brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
+      hormones: {
+        stress: '🔥 Jump! for sprint hormones — with Stress open, tap Rest and watch green motes feed back to calm you.',
+      },
+      arm: { bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.' },
+      heart: { pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.' },
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])

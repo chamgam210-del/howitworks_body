@@ -183,8 +183,8 @@ export function Body() {
           <primitive object={m.hair} attach="material" />
         </mesh>
         {[-1, 1].map((s) => (
-          <mesh key={'bang' + s} position={[s * 0.1, 0.24, 0.34]} rotation={[0.15, s * 0.12, s * 0.06]} scale={[0.4, 0.5, 0.22]} raycast={skinRaycast}>
-            <capsuleGeometry args={[0.035, 0.1, 6, 12]} />
+          <mesh key={'bang' + s} position={[s * 0.11, 0.2, 0.32]} rotation={[0.22, s * 0.1, s * 0.05]} scale={[0.36, 0.42, 0.2]} raycast={skinRaycast}>
+            <capsuleGeometry args={[0.032, 0.08, 6, 12]} />
             <primitive object={m.hair} attach="material" />
           </mesh>
         ))}

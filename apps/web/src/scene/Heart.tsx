@@ -62,8 +62,9 @@ export function Heart() {
     const paceOn = useStore.getState().part === 'heart' && useStore.getState().sub === 'pacemaker'
     saMat.userData.mult = paceOn ? 1 : 0.1
     if (saNode.current) {
-      const flash = Math.exp(-((p - 0.05) ** 2) * 80)
-      saNode.current.scale.setScalar(0.045 + flash * 0.02)
+      const rush = 1 + life.excite * 1.2 + life.vent * 0.35
+      const flash = Math.exp(-((p - 0.05) ** 2) * (72 * rush)) * rush
+      saNode.current.scale.setScalar(0.045 + flash * 0.025)
       saMat.emissiveIntensity = paceOn ? 0.45 + flash * 0.55 : 0.1
     }
   })

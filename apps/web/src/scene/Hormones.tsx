@@ -6,6 +6,16 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function StressFeedback() {
+  const calm = useStore((s) => s.part === 'hormones' && s.sub === 'stress' && !s.excite)
+  const path = useMemo(
+    () => [V(-0.21, 1.54, -0.08), V(-0.12, 1.95, 0.02), V(-0.05, 2.45, -0.02), V(0, 2.84, -0.06)],
+    [],
+  )
+  if (!calm) return null
+  return <Pulses poly={path} count={3} speed={0.12} size={0.013} color="#69db7c" sys="hormones" phase={0.5} />
+}
+
 export function Hormones() {
   const adrenalL = useRef<THREE.Mesh>(null!)
   const adrenalR = useRef<THREE.Mesh>(null!)
@@ -31,11 +41,12 @@ export function Hormones() {
     ],
     [],
   )
-
   useFrame((_, dt) => {
     const st = useStore.getState()
     const rush = st.excite && st.part === 'hormones' ? 2.2 : 1
     const teach = st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'stress')
+    const calm = st.part === 'hormones' && st.sub === 'stress' && !st.excite
+    dropMat.userData.mult = teach || calm ? 1 : 0.6
     off.current += dt * (teach ? 0.45 : 0.18) * rush
     for (let i = 0; i < N; i++) {
       const path = paths[i % paths.length]
@@ -71,6 +82,7 @@ export function Hormones() {
         <icosahedronGeometry args={[1, 0]} />
       </instancedMesh>
       <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
+      <StressFeedback />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
