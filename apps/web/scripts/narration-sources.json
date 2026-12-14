@@ -373,7 +373,12 @@
       [
         "rimweld",
         "Rim weld",
-        "Rim weld is the weld seam after edge glue — a fused barrier rim that stops leaks. Peel the pale **weld seam** on **Edge glue** **glue beads** — mesh nest."
+        "Rim weld is the weld seam after edge glue — a fused barrier rim that stops leaks. Peel **weld seam**, then tap **seam cure** **cure film** that hardens the weld — seam → film, one nest."
+      ],
+      [
+        "seamcure",
+        "Seam cure",
+        "Seam cure is the cure film after rim weld — a hardened finish on the barrier seam. Peel the pale **cure film** on **Rim weld** **weld seam** — mesh nest."
       ],
       [
         "macrophage",
@@ -825,7 +830,12 @@
       [
         "coincidelock",
         "Coincide lock",
-        "Coincide lock is the lock gate after timing push — a sealed coincidence window for bushy timing. Peel the bright **lock gate** on **Timing push** **push pulse** — mesh nest."
+        "Coincide lock is the lock gate after timing push — a sealed coincidence window for bushy timing. Peel **lock gate**, then tap **beat snap** **snap click** that clicks the beat shut — gate → click, one nest."
+      ],
+      [
+        "beatsnap",
+        "Beat snap",
+        "Beat snap is the snap click after coincide lock — the click that seals a timing window. Peel the bright **snap click** on **Coincide lock** **lock gate** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1146,7 +1156,12 @@
       [
         "grindpad",
         "Grind pad",
-        "Grind pad is the wear plate after chew shield — a sacrificial plate that takes chewing force. Peel the green **wear plate** on **Chew shield** **shield cap** — mesh nest."
+        "Grind pad is the wear plate after chew shield — a sacrificial plate that takes chewing force. Peel **wear plate**, then tap **force face** **load cap** that spreads bite load — plate → cap, one nest."
+      ],
+      [
+        "forceface",
+        "Force face",
+        "Force face is the load cap after grind pad — it spreads chewing force across healed enamel. Peel the green **load cap** on **Grind pad** **wear plate** — mesh nest."
       ],
       [
         "tongue",
@@ -1609,7 +1624,12 @@
       [
         "gridstake",
         "Grid stake",
-        "Grid stake is the stake peg after map anchor — a peg that pins place onto the auditory grid. Peel the deep **stake peg** on **Map anchor** **anchor stub** — mesh nest."
+        "Grid stake is the stake peg after map anchor — a peg that pins place onto the auditory grid. Peel **stake peg**, then tap **place peg** **grid pin** that locks the cell — peg → pin, one nest."
+      ],
+      [
+        "placepeg",
+        "Place peg",
+        "Place peg is the grid pin after grid stake — the final pin that locks place into one map cell. Peel the deep **grid pin** on **Grid stake** **stake peg** — mesh nest."
       ],
       [
         "nigra",
