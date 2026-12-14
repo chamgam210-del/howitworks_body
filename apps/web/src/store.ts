@@ -112,21 +112,21 @@ export const useStore = create<State>((set, get) => ({
   },
   setSub: (sub) => {
     const common: Record<string, string> = {
-      cornea: '💎 Cornea glows here — try **Pupil & iris** + Flashlight to see the pupil pin down.',
+      cornea: '💎 Yellow ray bridge to Eye → Lens — refraction team without Flashlight.',
       pupil: '⚫ Flashlight shrinks the pupil — Jump! on Hormones → Stress dilates both eyes.',
-      lens: '🔍 Press **Flashlight** — lens flattens while yellow rays brighten (accommodation).',
+      lens: '🔍 **Cornea** sends steady arcs through the lens — Flashlight still sharpens rays.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
       retina: '🎞️ Optic nerve zips to Brain → Memory — Jump! races visual learning.',
-      melanin: '☀️ Melanin granules pulse when this chip is open — they soak UV like tiny sun shields.',
+      melanin: '☀️ Golden vitamin arc to Hormones → Thyroid — steady without Jump!.',
     }
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
         gut: '🌀 Green peristalsis chains from Mouth → Chew/Teeth — orange bolus into the coil.',
         stomach: '🍊 Bolus mixer + yellow **Bile** duct preview from gall sac.',
-        bile: '💛 Squirt animation — Tummy → Stomach catches slower duct bridge.',
-        pancreas: '🍬 Steady gold bridge to Hormones → Chemical signals — Jump! sugar rush optional.',
+        bile: '💛 Yellow meets gold enzymes on Tummy → Pancreas duodenum duct.',
+        pancreas: '🍬 Bile & gallbladder yellow drips link into enzyme duct — fat + chemistry.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
       },
       brain: {
@@ -141,7 +141,7 @@ export const useStore = create<State>((set, get) => ({
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — cyan airway streaks widen bronchi; Lungs → Airways preview.',
         stress: '🔥 HUD climb + Heart → Pacemaker SA gold doubles on same Jump!.',
-        thyroid: '🦋 Mouth → Teeth brightens enamel + steady pink iodine trail — no Jump! needed.',
+        thyroid: '🦋 Iodine from Teeth + golden sun arc from Skin → Melanin.',
       },
       nerves: {
         myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
@@ -164,10 +164,10 @@ export const useStore = create<State>((set, get) => ({
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
       },
       blood: {
-        lymph: '💧 Green highway toward Skin → Immune patrol nodes — steady preview.',
+        lymph: '💧 Steady patrol arc — Platelets chip lights same green node highway.',
         capillaries: '🕸️ Jump! — green waste zips race mesh → Kidneys → Nephron.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
-        platelets: '🩹 Amber highway from Bones → Marrow — Jump! germ chase still syncs skin.',
+        platelets: '🩹 Steady green patrol to skin nodes — Jump! still runs germ chase.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
         pulmonary: '🫁 Return motes timed to inhale — Heart → Atria tops up with breath.',
@@ -179,7 +179,7 @@ export const useStore = create<State>((set, get) => ({
         brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
       },
       lungs: {
-        airways: '🌬️ Hormones → Adrenals/Stress Jump! widens bronchi — purple/cyan streaks.',
+        airways: '🌬️ Cyan sternum breeze from Bones → Rib cage expand on breath.',
         sacs: '🫧 Capillary rings sync Heart → Two loops pulmonary cells — Jump! races gas motes.',
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
@@ -205,11 +205,11 @@ export const useStore = create<State>((set, get) => ({
         joints: '🫧 Sky-blue growth pulses from Hormones → Pituitary — cartilage cartoon.',
         marrow: '🩸 Red Jump! rush + steady amber trail to Blood → Platelets.',
         spine: '🪜 Yellow zips inside stack — Nerves → Spinal cord preview.',
-        ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
+        ribs: '🫁 Cyan airway pulses up sternum — pair Lungs → Airways bronchi.',
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },
       skin: {
-        defense: '🛡️ Blood → Lymph green highway to nodes — Jump! syncs platelet chase.',
+        defense: '🛡️ Steady green arc from Blood → Lymph or Platelets — Jump! optional chase.',
         sweat: '💦 Jump! heats beads — ADH reclaim on Kidneys slows the drip.',
         touch: '✋ Dermis hotspots — white streak toward Nerves → Myelin on the cord.',
       },

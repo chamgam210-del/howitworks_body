@@ -53,6 +53,11 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '💥 Signals + SA', part: 'nerves', sub: 'signals', handoff: '💛 Gold SA preview — open Heart → Pacemaker to compare.' },
   { label: '🦷 Iodine teeth', part: 'mouth', sub: 'teeth', handoff: '🦷 Pink trail feeds Hormones → Thyroid — enamel glows.' },
   { label: '🩹 Marrow platelets', part: 'blood', sub: 'platelets', handoff: '🩹 Steady amber trail from Bones → Marrow femur.' },
+  { label: '💎 Cornea + lens', part: 'eye', sub: 'cornea', handoff: '💎 Yellow refraction bridge — open Lens next.' },
+  { label: '🛡️ Patrol lymph', part: 'blood', sub: 'platelets', handoff: '🛡️ Steady green arc to Skin → Immune — no Jump!.' },
+  { label: '🛡️ Ribs + bronchi', part: 'bones', sub: 'ribs', handoff: '🌬️ Cyan sternum pulses — Lungs → Airways.' },
+  { label: '💛 Bile + enzymes', part: 'tummy', sub: 'bile', handoff: '💛 Duct duo with Tummy → Pancreas gold pulses.' },
+  { label: '☀️ Sun + thyroid', part: 'skin', sub: 'melanin', handoff: '☀️ Golden vitamin arc to Hormones → Thyroid.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -356,14 +361,25 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   const st = useStore.getState
   const links: { key: string; label: string; onClick: () => void }[] = []
   if (part === 'bones' && sub === 'ribs') {
-    links.push({
-      key: 'ribs-diaph',
-      label: '↗ Lift team: Lungs → Diaphragm',
-      onClick: () => {
-        st().focusPart('lungs')
-        st().setSub('diaphragm')
+    links.push(
+      {
+        key: 'ribs-airways',
+        label: '↗ Bronchi breeze: Lungs → Airways',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('airways')
+          useStore.setState({ handoff: '🌬️ Cyan motes climb sternum toward trachea.' })
+        },
       },
-    })
+      {
+        key: 'ribs-diaph',
+        label: '↗ Lift team: Lungs → Diaphragm',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('diaphragm')
+        },
+      },
+    )
   }
   if (part === 'lungs' && sub === 'diaphragm') {
     links.push(
@@ -491,6 +507,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         onClick: () => {
           st().focusPart('skin')
           st().setSub('defense')
+        },
+      },
+      {
+        key: 'platelets-patrol',
+        label: '↗ Same arc: Blood → Platelets',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('platelets')
         },
       },
       {
@@ -639,6 +663,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({ handoff: '🩹 Amber platelet highway climbs from the femur.' })
         },
       },
+      {
+        key: 'patrol-steady',
+        label: '↗ Steady patrol: Blood → Lymph',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('lymph')
+          useStore.setState({ handoff: '💚 Green arc to skin nodes without Jump!.' })
+        },
+      },
     )
   }
   if (part === 'blood' && sub === 'cells') {
@@ -706,6 +739,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   }
   if (part === 'tummy' && sub === 'pancreas') {
     links.push(
+      {
+        key: 'bile-duo',
+        label: '↗ Fat team: Bile & gallbladder',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('bile')
+          useStore.setState({ handoff: '💛 Yellow bile meets gold enzyme duct pulses.' })
+        },
+      },
       {
         key: 'hormones-messengers',
         label: '↗ Mission control: Hormones → Chemical signals',
@@ -784,14 +826,46 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'hormones' && sub === 'thyroid') {
-    links.push({
-      key: 'mouth-iodine',
-      label: '↗ Iodine from: Mouth → Teeth',
-      onClick: () => {
-        st().focusPart('mouth')
-        st().setSub('teeth')
+    links.push(
+      {
+        key: 'mouth-iodine',
+        label: '↗ Iodine from: Mouth → Teeth',
+        onClick: () => {
+          st().focusPart('mouth')
+          st().setSub('teeth')
+        },
       },
-    })
+      {
+        key: 'sun-melanin',
+        label: '↗ Sun vitamin: Skin → Melanin',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('melanin')
+        },
+      },
+    )
+  }
+  if (part === 'skin' && sub === 'melanin') {
+    links.push(
+      {
+        key: 'thyroid-vit',
+        label: '↗ Neck gland: Hormones → Thyroid',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('thyroid')
+          useStore.setState({ handoff: '☀️ Golden arc climbs toward the butterfly gland.' })
+        },
+      },
+      {
+        key: 'melanin-warm',
+        label: '↗ Press Jump! — granules swell',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '☀️ Cartoon skin warms — vitamin trail still steady.',
+          }),
+      },
+    )
   }
   if (part === 'mouth' && sub === 'teeth') {
     links.push(
@@ -974,6 +1048,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         onClick: () => {
           st().focusPart('tummy')
           st().setSub('stomach')
+        },
+      },
+      {
+        key: 'pancreas-enzyme',
+        label: '↗ Enzyme duct: Tummy → Pancreas',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('pancreas')
         },
       },
       {
@@ -1470,6 +1552,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           st().setSub('adrenal')
         },
       },
+      {
+        key: 'ribs-cage-air',
+        label: '↗ Chest volume: Bones → Rib cage',
+        onClick: () => {
+          st().focusPart('bones')
+          st().setSub('ribs')
+        },
+      },
     )
   }
   if (part === 'mouth' && sub === 'chew') {
@@ -1554,6 +1644,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   if (part === 'eye' && sub === 'cornea') {
     links.push(
       {
+        key: 'lens-rays',
+        label: '↗ Through lens: Lens chip',
+        onClick: () => {
+          st().setSub('lens')
+          useStore.setState({ handoff: '💎 Yellow refraction bridge lights both chips.' })
+        },
+      },
+      {
         key: 'pupil-team',
         label: '↗ Pair: Pupil & iris',
         onClick: () => st().setSub('pupil'),
@@ -1581,6 +1679,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   }
   if (part === 'eye' && sub === 'lens') {
     links.push(
+      {
+        key: 'cornea-dome',
+        label: '↗ Front bend: Cornea dome',
+        onClick: () => {
+          st().setSub('cornea')
+          useStore.setState({ handoff: '💎 Cornea–lens ray highway steady without Flashlight.' })
+        },
+      },
       {
         key: 'flash-lens',
         label: useStore.getState().flash ? '↗ Flashlight on' : '↗ Try Flashlight',
@@ -1782,7 +1888,10 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'blood' && sub === 'capillaries' && !excite) return 'Jump! — green waste zips race toward Kidneys → Nephron. 🕸️'
   if (part === 'blood' && sub === 'capillaries' && excite) return 'Green mesh rush — open Nephron for the glomerulus knob. 💚'
   if (part === 'kidneys' && (sub === 'nephron' || sub === 'filter') && excite) return 'Capillary↔glomerulus bridge bright — try Blood → Capillaries. 🔬'
-  if (part === 'skin' && sub === 'defense' && !excite) return 'Jump! speeds patrol — pairs Blood → Platelets chase. 🛡️'
+  if (part === 'skin' && sub === 'defense' && !excite) return 'Steady green arc from Blood → Lymph or Platelets — Jump! optional. 🛡️'
+  if (part === 'skin' && sub === 'melanin' && !excite) return 'Golden vitamin trail to Hormones → Thyroid — sunscreen still matters! ☀️'
+  if (part === 'eye' && sub === 'cornea' && !flashOn) return 'Yellow bridge to Lens chip — refraction team without Flashlight. 💎'
+  if (part === 'eye' && sub === 'lens' && !flashOn) return 'Cornea sends steady rays through the lens — try Flashlight too. 🔍'
   if (part === 'lungs' && sub === 'diaphragm' && !excite) return 'Jump! syncs dome flare with Muscles → Smooth belly band. ⬇️'
   if (part === 'muscles' && sub === 'smooth' && !excite) return 'Belly ripple links Lungs → Diaphragm — Jump! to boost both. 🌊'
   if (part === 'hormones' && sub === 'thyroid') return 'Open Mouth → Teeth — enamel glows + pink iodine trail (steady). 🦋'
@@ -1800,7 +1909,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'bones' && sub === 'spine') return 'Steady yellow zips — open Nerves → Spinal cord inside. 🪜'
   if (part === 'nerves' && sub === 'spinal') return 'Vertebrae glow from Bones → Spine shares the canal preview. 🪜'
   if (part === 'lungs' && sub === 'airways' && excite) return 'Bronchi widen with adrenal cortisol Jump! streaks. 🌬️'
-  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Gold bridge to Hormones → Chemical signals runs steady — Jump! for rush. 🍬'
   if (part === 'blood' && sub === 'cells' && excite) return 'Gold hormone motes racing — same fleet on Hormones → Chemical signals. 💌'
   if (part === 'blood' && sub === 'veins' && !excite) return 'Jump! with Bones → Legs — muscle pump pushes blue return flow. ⬅️'
   if (part === 'bones' && sub === 'legs' && !excite) return 'Knee sway + Jump! surges Blood → Veins — watch leg muscle bands. 🦵'
@@ -1823,7 +1931,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'balance') return 'Purple bridge — open Brain → Cerebellum or Balance. 🌀'
   if (part === 'brain' && sub === 'cerebellum') return 'Canal wobble from Ears → Semicircular canals in sync. 🎳'
   if (part === 'eye' && sub === 'retina' && !excite) return 'Jump! races optic zips to Brain → Memory. 🎞️'
-  if (part === 'blood' && sub === 'lymph') return 'Green highway toward Skin → Immune patrol nodes. 💧'
+  if (part === 'blood' && sub === 'lymph') return 'Steady patrol arc — Platelets chip lights the same green nodes. 💧'
   if (part === 'hormones' && sub === 'messengers') return 'Steady insulin bridge from Tummy → Pancreas — Jump! optional. 🍬'
   if (part === 'mouth' && sub === 'saliva') return 'Cyan trail toward Tummy → Stomach — buffers acid. 💧'
   if (part === 'tummy' && sub === 'stomach') return 'Orange bolus + blue saliva motes from Mouth → Saliva. 🍊'
@@ -1852,10 +1960,11 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'bones' && sub === 'marrow') return 'Red cells + steady amber trail to Blood → Platelets. 🩸'
   if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
   if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; Jump! on Stress dilates pupils. 🔦'
-  if (part === 'bones' && sub === 'ribs') return 'Rib cage expands on breath — link Lungs → Diaphragm. 🫁'
+  if (part === 'bones' && sub === 'ribs') return 'Cyan airway pulses on inhale — open Lungs → Airways bronchi. 🛡️'
   if (part === 'blood' && sub === 'arteries') return 'Red pulses sync Heart → Vessels at the aortic root. 🔴'
   if (part === 'heart' && sub === 'vessels') return 'Same red highway as Blood → Arteries — watch the bridge. ❤️'
-  if (part === 'tummy' && sub === 'bile') return 'Yellow bile from Liver — cross-link the factory chip. 🟡'
+  if (part === 'tummy' && sub === 'bile') return 'Yellow bile meets Pancreas enzyme duct — emulsify then digest. 💛'
+  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Gold insulin bridge + yellow bile link on Bile chip. 🍬'
   if (part === 'tummy' && sub === 'liver') return 'Gallbladder + bile preview on Bile chip. 🫀'
   if (part === 'heart' && sub === 'ventricles') return 'Cardiac muscle wall — use the Muscles → Cardiac cross-link. ❤️'
   if (part === 'muscles' && sub === 'cardiac') return 'Pink pulses bridge to Heart → Ventricles in sync with the beat. 💓'

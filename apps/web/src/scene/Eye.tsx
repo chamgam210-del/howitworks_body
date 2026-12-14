@@ -7,7 +7,7 @@ import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
 const R = 0.086
-const SKIN_LID = '#f7d6bf'
+const SKIN_LID = '#f7d7c0'
 
 function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   const part = useStore((s) => s.part)
