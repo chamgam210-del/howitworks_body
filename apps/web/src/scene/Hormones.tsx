@@ -29,8 +29,15 @@ function MelaninVitaminLink() {
   const thy = part === 'hormones' && sub === 'thyroid'
   if (!melanin && !thy) return null
   const path = [V(0.06, 1.82, 0.32), V(0.04, 2.1, 0.22), V(0.02, 2.42, 0.12), V(0, 2.48, 0.02)]
+  const sunDerm = [V(0.06, 1.82, 0.32), V(0.05, 1.9, 0.3), V(0.04, 1.98, 0.28)]
+  const team = melanin || thy
   return (
-    <Pulses poly={path} count={melanin && thy ? 4 : 3} speed={0.11} size={0.012} color="#ffc978" sys="hormones" phase={0.4} />
+    <>
+      <Pulses poly={path} count={team ? 5 : 3} speed={melanin ? 0.13 : 0.11} size={0.012} color="#ffc978" sys="hormones" phase={0.4} />
+      {team ? (
+        <Pulses poly={sunDerm} count={melanin ? 5 : 4} speed={0.12} size={0.011} color="#e8a87c" sys="dermis" phase={0.15} />
+      ) : null}
+    </>
   )
 }
 

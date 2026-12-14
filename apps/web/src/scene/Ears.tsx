@@ -110,6 +110,25 @@ function CochleaBrainLink() {
   )
 }
 
+function CanalCerebellumCoachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const ear = part === 'ears' && sub === 'balance'
+  const cere = part === 'brain' && sub === 'cerebellum'
+  const brainBal = part === 'brain' && sub === 'balance'
+  if (!ear && !cere && !brainBal) return null
+  const coach = [V(-0.3, 2.86, -0.08), V(-0.18, 2.9, -0.09), V(-0.06, 2.92, -0.06), V(0.02, 2.9, -0.05)]
+  const loop = [V(-0.32, 2.85, -0.1), V(-0.3, 2.87, -0.12), V(-0.28, 2.86, -0.08)]
+  const jump = excite && ear
+  return (
+    <>
+      <Pulses poly={coach} count={jump ? 7 : ear || cere ? 6 : 5} speed={jump ? 0.38 : ear ? 0.28 : 0.22} size={jump ? 0.014 : 0.013} color="#b197fc" sys="brain" />
+      <Pulses poly={loop} count={ear ? 5 : 4} speed={0.2 + life.excite * 0.08} size={0.012} color="#b8f2ff" sys="ears" phase={0.3} />
+    </>
+  )
+}
+
 function CochleaBalanceLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -284,6 +303,7 @@ export function Ears() {
       <CochleaSoundMapLink />
       <CochleaHemispheresLink />
       <CochleaBalanceLink />
+      <CanalCerebellumCoachLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
         <icosahedronGeometry args={[1, 0]} />

@@ -115,24 +115,62 @@ function AdrenalPupilLink() {
   )
 }
 
+function RetinaCorneaRayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const retina = part === 'eye' && sub === 'retina'
+  const cornea = part === 'eye' && sub === 'cornea'
+  const lens = part === 'eye' && sub === 'lens'
+  if (!retina && !cornea && !lens) return null
+  const backRay = [V(0, 0, -R * 0.93), V(0, 0, R * 0.05), V(0, 0, R * 0.44), V(0, 0, R + 0.38)]
+  const steady = retina || cornea || lens
+  return (
+    <Pulses
+      poly={backRay}
+      count={steady ? 5 : 3}
+      speed={retina ? 0.42 : 0.34}
+      size={0.01}
+      color="#fff9db"
+      sys="eyeOut"
+      phase={0.22}
+    />
+  )
+}
+
 function CorneaLensLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const cornea = part === 'eye' && sub === 'cornea'
   const lens = part === 'eye' && sub === 'lens'
+  const retina = part === 'eye' && sub === 'retina'
   const flash = useStore((s) => s.flash)
-  if (!cornea && !lens && !flash) return null
-  const path = [V(0, 0, R + 0.42), V(0, 0, R * 0.78), V(0, 0, R * 0.44)]
+  if (!cornea && !lens && !retina && !flash) return null
+  const bend = [V(0, 0, R + 0.42), V(0, 0, R * 0.78), V(0, 0, R * 0.44)]
+  const focus = [V(0, 0, R * 0.44), V(0, 0, R * 0.05), V(0, 0, -R * 0.93)]
+  const steady = cornea || lens || retina
   return (
-    <Pulses
-      poly={path}
-      count={flash ? 6 : cornea && lens ? 5 : 4}
-      speed={flash ? 0.85 : cornea || lens ? 0.38 : 0.28}
-      size={flash ? 0.013 : 0.01}
-      color="#fff6b0"
-      sys="eyeIn"
-      phase={0.2}
-    />
+    <>
+      <Pulses
+        poly={bend}
+        count={flash ? 6 : steady ? 5 : 4}
+        speed={flash ? 0.85 : steady ? 0.42 : 0.28}
+        size={flash ? 0.013 : 0.01}
+        color="#fff6b0"
+        sys="eyeIn"
+        phase={0.2}
+      />
+      {steady || flash ? (
+        <Pulses
+          poly={focus}
+          count={flash ? 7 : steady ? 6 : 3}
+          speed={flash ? 0.78 : steady ? 0.52 : 0.35}
+          size={flash ? 0.012 : 0.01}
+          color="#ffe14a"
+          sys="eyeIn"
+          phase={0.35}
+        />
+      ) : null}
+    </>
   )
 }
 
@@ -147,6 +185,10 @@ function EyeRays() {
     () => [0.075, 0, -0.075].map((y) => [V(0, y * 2.4, R + 0.5), V(0, y * 0.55, R * 0.48), V(0, 0, -R * 0.93)]),
     [],
   )
+  const centerRay = useMemo(
+    () => [V(0, 0, R + 0.52), V(0, 0, R * 0.44), V(0, 0, -R * 0.93), V(0, 0, -R * 0.95)] as [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3],
+    [],
+  )
   const on = flash || cross || (part === 'eye' && (!sub || sub === 'pupil'))
   if (!on) return null
   return (
@@ -155,14 +197,17 @@ function EyeRays() {
         <Pulses
           key={i}
           poly={r}
-          count={flash ? 5 : cross ? 4 : 3}
-          speed={flash ? 0.72 : cross ? 0.52 : 0.45}
-          size={flash ? 0.014 : 0.011}
+          count={flash ? 5 : cross ? 5 : 3}
+          speed={flash ? 0.72 : cross ? 0.55 : 0.45}
+          size={flash ? 0.014 : cross ? 0.012 : 0.011}
           color="#ffe14a"
           sys="eyeIn"
           phase={i * 0.13}
         />
       ))}
+      {cross || flash ? (
+        <Pulses poly={centerRay} count={flash ? 6 : 5} speed={flash ? 0.68 : 0.48} size={0.012} color="#fff9db" sys="eyeIn" phase={0.08} />
+      ) : null}
     </>
   )
 }
@@ -264,13 +309,23 @@ export function Eye({ x }: { x: number }) {
     const memPrev = st.part === 'brain' && st.sub === 'memory'
     const flashMem = st.flash && (retinaOn || memPrev)
     const retinaJump = st.excite && (retinaOn || memPrev || hemiPrev)
+    const focusTeach = corneaTeach || lensOn || retinaOn
     m.retina.emissiveIntensity = flashMem
       ? 0.55 + 0.25 * Math.sin(life.t * 8)
       : retinaJump
         ? 0.42 + 0.25 * life.excite
         : retinaOn || memPrev || hemiPrev
           ? 0.28 + 0.12 * Math.sin(life.t * 2)
-          : 0.2
+          : focusTeach
+            ? 0.24 + 0.1 * Math.sin(life.t * 1.8)
+            : 0.2
+    m.fovea.emissiveIntensity = flashMem
+      ? 0.85 + 0.15 * Math.sin(life.t * 9)
+      : focusTeach
+        ? 0.72 + 0.22 * Math.sin(life.t * 2.5)
+        : retinaOn
+          ? 0.65 + 0.15 * Math.sin(life.t * 2)
+          : 0.6
     nerveMat.emissiveIntensity = flashMem
       ? 0.68 + 0.2 * Math.sin(life.t * 7)
       : retinaJump
@@ -316,6 +371,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.fovea} attach="material" />
         </mesh>
         <CorneaLensLink />
+        <RetinaCorneaRayLink />
         <AdrenalPupilLink />
         <ReflexPupilLink />
         <FlashRetinaMemoryLink />

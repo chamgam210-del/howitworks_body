@@ -47,7 +47,7 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Ventricles** or Muscles → **Cardiac** previews the squeeze. **Jump!** from Cardiac or here fires a red surge through the body loops — same beat as the ventricles."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Blood → **Capillaries** extends a red+pink **mesh leg** into the hair-thin coil — HUD puff **mesh leg**. Heart → **Ventricles** still previews the squeeze. **Jump!** fires a red surge through the body loops."
       ],
       [
         "veins",
@@ -67,17 +67,17 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Mouth → **Enamel** previews mineral shield zips from teeth into the loop. Bones → **Marrow** previews the amber factory line — Jump! races both. Kidneys → **Filtration** still shows clot-at-glomerulus pedagogy."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Blood → **Lymph** and Skin → **Immune patrol** add a **steady** green node loop without Jump! — HUD puff **steady patrol**. Mouth → **Enamel** still previews shield zips. Bones → **Marrow** previews the factory line."
       ],
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Muscles → **Smooth** and Tummy → **Intestines** preview red+green belly delivery zips — HUD puff **mesh delivery**. Kidneys → **Nephron** still sends steady pink glomerulus pulses; press **Jump!** for green waste zips racing capillary mesh → nephron knob."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Blood → **Arteries** feeds red **mesh leg** zips into the coil. Tummy → **Intestines** adds orange absorb + green **waste return** arcs — puff **waste return** on Gut. Kidneys → **Nephron** still sends pink glomerulus pulses; **Jump!** races green waste zips to the nephron knob."
       ],
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Saliva** or **Chew** adds sky+green tonsil cartoon — HUD puff **tonsil patrol**. Kidneys → **Filtration** still sends immune green zips to the glomerulus."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Blood → **Platelets** and Skin → **Immune patrol** loop steady green arcs — puff **node loop**. Mouth → **Saliva** adds tonsil patrol. Kidneys → **Filtration** still zips green to the glomerulus."
       ]
     ]
   },
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Heart → **Atria** pairs wind-to-chamber zips with inhale-timed return — same HUD puff **inhale return** as the atria chip. Heart → **Two loops** still bridges the blue pulmonary leg. Bones → **Rib cage** expands with breath."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg."
       ],
       [
         "sacs",
@@ -109,7 +109,7 @@
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** still adds the yellow cornea–lens bridge without Flashlight."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!."
       ],
       [
         "pupil",
@@ -119,12 +119,12 @@
       [
         "lens",
         "Lens",
-        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** previews extra yellow arcs into the lens steady — same refraction highway. Flashlight still flattens the lens for a glare demo."
+        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** shares the extended refraction highway to the fovea — center ray + **focus fovea** puff. Eye → **Retina** still glows when either chip is open. Flashlight flattens the lens for **glare focus**."
       ],
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Flashlight** on this chip (or Brain → **Memory**) sends glare zips along the optic nerve — a cartoon afterimage into memory. Brain → **Memory** and **Two halves** still feed steady gold recall arcs."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Eye → **Cornea** adds a pale **ray trace out** back toward the front of the eye — pedagogy for the light path you already bent inward. **Flashlight** still sends glare zips into memory. Brain → **Memory** feeds steady gold recall arcs."
       ]
     ]
   },
@@ -150,7 +150,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. **Cochlea** previews a slow yellow hearing stem beside the purple canal bridge — hearing and balance share the inner ear."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Cerebellum** adds purple **balance coach** zips from canal to coach knob — puff **spin coach** on Jump!. **Cochlea** still previews the yellow hearing stem."
       ],
       [
         "brain",
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Blood → **Capillaries** brightens the belly nutrient mesh — puff **cap mesh preview**. Blood → **Veins** still previews sluggish blue return after digestion."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Tummy → **Pancreas** sends gold hormone waves into the belly band after a meal — puff **post-meal wave**. Blood → **Capillaries** still brightens nutrient mesh preview. Blood → **Veins** previews sluggish blue return."
       ],
       [
         "fiber",
@@ -269,7 +269,7 @@
       [
         "cerebellum",
         "Cerebellum",
-        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip. Nerves → **Reflex arc** sends faster purple timing zips down to the arm shortcut — open either chip to see the coach trail."
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! Ears → **Semicircular canals** drives purple **canal coach** zips into this knob — puff **canal coach**. Nerves → **Reflex arc** still sends faster timing zips to the arm shortcut."
       ]
     ]
   },
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Hormones → **Chemical signals** adds gold→pink broadcast zips and HUD **throttle**. Heart → **Two loops** and Blood → **Cells** share warmer metabolic HUD tint. Skin → **Melanin** adds a golden sun-vitamin arc without Jump!."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
       ],
       [
         "adrenal",
@@ -342,7 +342,7 @@
       [
         "gut",
         "Intestines",
-        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Mouth → **Chew** or **Teeth** sends orange bolus motes that chain into green peristalsis here and on **Stomach**. Blood → **Veins** catches slow blue return traffic after a meal. Large intestine pulls out water and hosts helpful bacteria."
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Blood → **Capillaries** draws orange absorb zips plus green **waste return** — puff **waste return** on this chip. Tummy → **Pancreas** links gold **post-meal wave** into Muscles → **Smooth**. Blood → **Veins** still catches slow blue return after a meal."
       ],
       [
         "liver",
@@ -352,12 +352,12 @@
       [
         "bile",
         "Bile & gallbladder",
-        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Pancreas** catches gold enzyme pulses meeting bile at the duodenum — emulsify then digest."
+        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Pancreas** teams gold enzyme zips with bile at the duodenum — HUD puff **emulsify team** / **enzyme meet**; pancreas mesh glows on this chip without Jump!."
       ],
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — Hormones → **Chemical signals** shows the same steady golden bridge to mission control without Jump!. Tummy → **Bile & gallbladder** links yellow bile drips into the enzyme duct — fat plus chemistry team."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast. Muscles → **Smooth** ripples faster with **post-meal wave** zips when this chip is open — no Jump! required. Tummy → **Bile & gallbladder** still teams at the duodenum — puff **enzyme meet**. Hormones → **Chemical signals** shows the steady bridge to mission control."
       ]
     ]
   },
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **cage lift** on this chip or Lungs → **Diaphragm**. Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea. Heart → **Two loops** sends red heartbeat zips along the sternum toward the aortic root."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **rib wind** / **cage breeze** here; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea. Heart → **Two loops** sends red zips along the sternum."
       ],
       [
         "legs",
@@ -424,7 +424,7 @@
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Open **Bladder** to see the balloon swell and ureter drips feeding it — same plumbing story from storage to exit. On this chip the HUD puff flips to **drain · %** while the cartoon bladder empties."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Skin → **Sweat** pairs a cyan **water budget** arc — puff **cool budget** beside **drain · %** when the bladder empties. You lose water two ways: sweat and pee — simplified cartoon. **Bladder** still shows the swell and ureter drips."
       ]
     ]
   },
@@ -440,12 +440,12 @@
       [
         "sweat",
         "Sweat",
-        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** to heat up — watch the blue beads slide and the HUD puff read **cool**. Kidneys → **ADH & water** shows the other side of your water budget — breath icon dims and the puff says **conserve** while sweat says **budget**."
+        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** heats you up — puff **cool**. Kidneys → **Urethra** draws cyan budget zips toward the bladder exit — puff **water budget** vs pee **cool budget**. Kidneys → **ADH & water** still shows conserve **dry mouth** when you save water."
       ],
       [
         "melanin",
         "Melanin",
-        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Hormones → **Thyroid** sends a slow golden vitamin trail toward the neck — sun helps your body activate vitamin D (simplified cartoon). Real sunscreen still matters!"
+        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Hormones → **Thyroid** sends a dual golden vitamin trail skin↔neck — HUD puff **vitamin trail**; thyroid butterfly brightens while this chip is open. Real sunscreen still matters!"
       ],
       [
         "touch",
@@ -455,7 +455,7 @@
       [
         "defense",
         "Immune patrol",
-        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Either blood chip lights a **steady** green arc into these nodes; Jump! on Platelets still runs the germ chase."
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Steady **node loop** arcs link all three chips without Jump! — puff **steady patrol** / **rush nodes** on Jump!. Blood → **Platelets** still runs the germ chase animation."
       ]
     ]
   }
