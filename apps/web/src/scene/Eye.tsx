@@ -287,7 +287,7 @@ export function Eye({ x }: { x: number }) {
       sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
       iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
-      lid: shellMat(SKIN_LID, { roughness: 0.68, clearcoat: 0.12, sheen: 0.28 }),
+      lid: shellMat(SKIN_LID, { roughness: 0.66, clearcoat: 0.14, sheen: 0.3 }),
       outer: shellMat('#fffaf6', { sheen: 0.2, roughness: 0.35 }),
       lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
       cornea: sysMat('eyeOut', '#d8f8ff', { opacity: 0.4, emissiveIntensity: 0.25, roughness: 0.08 }),
