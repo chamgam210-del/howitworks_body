@@ -45,6 +45,22 @@ function ValveDrumLink() {
   )
 }
 
+function DrumValvesDubWiggleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!valves && !drum) return null
+  const dub = [V(0.04, 1.98, 0.1), V(0.18, 2.42, 0.11), V(0.36, 2.78, 0.1)]
+  const dubSpd = 0.2 + life.vent * 0.42
+  return (
+    <>
+      <Pulses poly={dub} count={valves && drum ? 5 : 4} speed={dubSpd} size={0.013} color="#ffd8a8" sys="heart" phase={0.56} />
+      <Pulses poly={dub} count={3} speed={dubSpd * 1.06} size={0.012} color="#ffe8cc" sys="ears" phase={0.6} />
+    </>
+  )
+}
+
 function CochleaHemispheresLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -278,8 +294,10 @@ export function Ears() {
     const pacePrev = st.part === 'heart' && st.sub === 'pacemaker'
     const listen = soundOn || drumTeach || valvePrev || pacePrev
     const ripple = life.soundRipple * (listen ? 1.65 : 1)
+    const valveDrumTeam = valvePrev && drumTeach
     const lubDub = valvePrev || drumTeach ? 0.06 * life.vent + 0.05 * life.atria : 0
-    const drum = 0.85 + 0.2 * ripple + (soundOn ? lubDub : listen ? lubDub * 1.35 : 0)
+    const wiggle = valveDrumTeam ? 0.08 * life.vent * Math.sin(life.t * 8) : 0
+    const drum = 0.85 + 0.2 * ripple + wiggle + (soundOn ? lubDub : listen ? lubDub * 1.35 : 0)
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
@@ -346,6 +364,7 @@ export function Ears() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <ValveDrumLink />
+      <DrumValvesDubWiggleLink />
       <DrumPacemakerLink />
       <CochleaBrainLink />
       <CochleaSoundMapLink />
