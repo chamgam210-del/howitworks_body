@@ -208,7 +208,12 @@
       [
         "basement",
         "Basement membrane",
-        "The basement membrane is a shared glue sheet between type I cells and capillary endothelium — the middle of the blood–air sandwich. Peel the pale **glue sheet** under **Endothelium** **vessel skin**; gas still crosses the whole stack — mesh nest."
+        "The basement membrane is a shared glue sheet between type I cells and capillary endothelium — the middle of the blood–air sandwich. Peel **glue sheet**, then tap **Pericytes** **cap wrap** cells that hug the vessel — glue → wrap, one nest."
+      ],
+      [
+        "pericyte",
+        "Pericytes",
+        "Pericytes are cap-wrap cells that hug pulmonary capillaries — they stabilize endothelium and help plug leaks. Peel the rose **cap wrap** beads on **Basement membrane** / **Endothelium**; gas still crosses the thin cross — mesh nest."
       ],
       [
         "macrophage",
@@ -495,7 +500,12 @@
       [
         "tiplinks",
         "Tip links",
-        "Tip links are molecular zipper links between stereocilia — pull opens the ion channel that starts the hearing zap. Peel the gold **zipper links** on **Stereocilia** **tip hairs**; **Tectorial** still shears the bundle — mesh nest."
+        "Tip links are molecular zipper links between stereocilia — pull opens the ion channel that starts the hearing zap. Peel **zipper links**, then tap **MET channel** **gate pore** at the tip — zipper → gate, one nest."
+      ],
+      [
+        "metchannel",
+        "MET channel",
+        "The MET (mechano-electrical transduction) channel is the gate pore at stereocilia tips — tip-link tug opens it so potassium floods in and the hair cell fires. Peel the cyan **gate pore** beads on **Tip links** **zipper links** — mesh nest."
       ],
       [
         "organofcorti",
@@ -651,7 +661,12 @@
       [
         "odontoblast",
         "Odontoblasts",
-        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel the peach **dentin makers** rim inside **Pulp** **nerve glow**; **Dentinal tubules** still carry the zing — mesh nest."
+        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel **dentin makers**, then tap **Predentin** **soft front** for the unmineralized layer they just laid — makers → soft front, one nest."
+      ],
+      [
+        "predentin",
+        "Predentin",
+        "Predentin is the soft front of new dentin — a collagen-rich layer before calcium hardens it into ivory. Peel the cream **soft front** band outside **Odontoblasts** **dentin makers**; **Dentinal tubules** still tunnel through — mesh nest."
       ],
       [
         "tongue",
@@ -949,7 +964,12 @@
       [
         "colliculus",
         "Superior colliculus",
-        "The superior colliculus is a midbrain gaze hill — it maps visual space and helps snap eyes toward sudden motion. Peel the amber **gaze hill** on **Midbrain** **top stem**; **Optic** paths still feed it — mesh nest."
+        "The superior colliculus is a midbrain gaze hill — it maps visual space and helps snap eyes toward sudden motion. Peel **gaze hill**, then tap **Inferior colliculus** **sound hill** just below for hearing reflexes — gaze → sound, one nest."
+      ],
+      [
+        "incolliculus",
+        "Inferior colliculus",
+        "The inferior colliculus is a midbrain sound hill — it integrates auditory maps before cortex and helps you orient to a sudden noise. Peel the violet **sound hill** under **Superior colliculus** **gaze hill**; CN VIII still feeds upstream — mesh nest."
       ],
       [
         "nigra",
