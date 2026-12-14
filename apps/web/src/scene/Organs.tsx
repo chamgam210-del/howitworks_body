@@ -341,7 +341,7 @@ function Gut() {
   const c1 = useMemo(() => new THREE.Color('#ffd166'), [])
   const c2 = useMemo(() => new THREE.Color('#ffb4a2'), [])
   const tmpC = useMemo(() => new THREE.Color(), [])
-  useFrame(() => {
+  useFrame((_, dt) => {
     const s = 1 + 0.08 * Math.sin(life.t * 1.6)
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
     if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
@@ -349,6 +349,22 @@ function Gut() {
     const pancSub = useStore.getState().part === 'tummy' && useStore.getState().sub === 'pancreas'
     pancreasMat.emissiveIntensity = pancSub ? 0.35 + 0.2 * Math.sin(life.t * 3) : 0.12
     hormoneMat.userData.mult = pancSub ? 1 : 0.15
+    const bileOn = useStore.getState().part === 'tummy' && useStore.getState().sub === 'bile'
+    bileMat.userData.mult = bileOn ? 1 : 0.1
+    gallMat.userData.mult = bileOn ? 1 : 0.35
+    if (gall.current) gall.current.scale.set(0.06 + 0.008 * Math.sin(life.t * 1.4), 0.09, 0.05)
+    if (bileIM.current && bileOn) {
+      bileOff.current = (bileOff.current + dt * 0.15) % 1
+      for (let i = 0; i < 8; i++) {
+        const u = ((bileOff.current + i * 0.11) % 0.35) / 0.35
+        curve.getPointAt(u * 0.35 + 0.05, pt)
+        dummy.position.copy(pt)
+        dummy.scale.setScalar(0.022 + 0.01 * Math.sin(i + life.t * 4))
+        dummy.updateMatrix()
+        bileIM.current.setMatrixAt(i, dummy.matrix)
+      }
+      bileIM.current.instanceMatrix.needsUpdate = true
+    }
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
       curve.getPointAt(u, pt)
@@ -369,7 +385,13 @@ function Gut() {
   const tap = insideTap('gut', 'tummy')
   const liverTap = insideTap('gut', 'tummy', undefined, 'liver')
   const pancreasTap = insideTap('gut', 'tummy', undefined, 'pancreas')
+  const bileTap = insideTap('gut', 'tummy', undefined, 'bile')
   const pancreasPts = useMemo(() => [V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15), V(-0.14, 1.66, 0.18)], [])
+  const gall = useRef<THREE.Mesh>(null!)
+  const bileIM = useRef<THREE.InstancedMesh>(null!)
+  const bileMat = useMemo(() => sysMat('gut', '#ffe066', { emissiveIntensity: 0.4, opacity: 0.9 }), [])
+  const gallMat = useMemo(() => sysMat('gut', '#9ae66e', { opacity: 0.85 }), [])
+  const bileOff = useRef(0)
   return (
     <group>
       <mesh ref={liver} position={[-0.08, 1.72, 0.02]} rotation={[0, 0.2, 0.15]} material={liverMat} onClick={liverTap} onPointerOver={hover} onPointerOut={unhover}>
@@ -378,9 +400,15 @@ function Gut() {
       <mesh ref={stomach} position={[0.12, 1.64, 0.08]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
+      <mesh ref={gall} position={[-0.18, 1.68, 0.12]} rotation={[0.1, 0.2, -0.2]} material={gallMat} onClick={bileTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
       <mesh ref={pancreas} position={[-0.1, 1.62, 0.2]} rotation={[0.2, -0.3, 0.4]} material={pancreasMat} onClick={pancreasTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <instancedMesh ref={bileIM} args={[undefined, undefined, 8]} material={bileMat} frustumCulled={false} onClick={bileTap}>
+        <sphereGeometry args={[1, 5, 5]} />
+      </instancedMesh>
       <Pulses poly={pancreasPts} count={3} speed={0.35} size={0.018} color="#ffd43b" sys="hormones" />
       <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
