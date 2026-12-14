@@ -31,7 +31,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'ventricles', title: 'Ventricles', emoji: '💪', text: 'The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body.', hl: ['heart'] },
       { id: 'vessels', title: 'Vessels', emoji: '🩸', text: 'Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker.', hl: ['trunk', 'vessels'] },
       { id: 'valves', title: 'Valves', emoji: '🚪', text: 'One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on, then try Jump! to speed it up.', hl: ['heart'] },
-      { id: 'pacemaker', title: 'Pacemaker', emoji: '⚡', text: 'The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! speeds them up with your pulse.', hl: ['heart', 'nerves'] },
+      { id: 'pacemaker', title: 'Pacemaker', emoji: '⚡', text: 'The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too).', hl: ['heart', 'nerves'] },
       { id: 'circulation', title: 'Two loops', emoji: '🔁', text: 'Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes!', hl: ['vessels', 'heart', 'lungs'] },
     ],
   },
@@ -123,7 +123,7 @@ export const PARTS: Record<Part, PartInfo> = {
     color: '#ffa94d',
     text: 'A limb is a lever system: bones provide rigid beams, joints are hinges, skeletal muscle pulls on tendons, and nerves plus blood supply make it all controllable.',
     subs: [
-      { id: 'bones', title: 'Bones', emoji: '🦴', text: 'Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. Compact bone is strong on the outside, marrow inside makes new blood cells.', hl: ['limbBones'] },
+      { id: 'bones', title: 'Bones', emoji: '🦴', text: 'Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door.', hl: ['limbBones'] },
       { id: 'muscles', title: 'Muscles', emoji: '💪', text: 'Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend!', hl: ['muscles'] },
       { id: 'blood', title: 'Blood supply', emoji: '🩸', text: 'Arterioles bring oxygen and glucose for aerobic muscle work; veins carry away CO₂ and waste. Faster pumping when you Jump! shows demand rising.', hl: ['vessels'] },
       { id: 'nerves', title: 'Nerves', emoji: '⚡', text: 'Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons.', hl: ['nerves'] },
@@ -167,7 +167,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'thyroid', title: 'Thyroid', emoji: '🦋', text: 'The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish.', hl: ['hormones'] },
       { id: 'adrenal', title: 'Adrenals', emoji: '🔥', text: 'Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry.', hl: ['hormones', 'kidneys'] },
       { id: 'messengers', title: 'Chemical signals', emoji: '💌', text: 'Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network.', hl: ['hormones', 'vessels'] },
-      { id: 'stress', title: 'Stress & Jump!', emoji: '🏃', text: 'Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. When you rest, feedback loops bring levels back down.', hl: ['hormones', 'heart', 'vessels'] },
+      { id: 'stress', title: 'Stress & Jump!', emoji: '🏃', text: 'Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down.', hl: ['hormones', 'heart', 'vessels'] },
     ],
   },
   tummy: {

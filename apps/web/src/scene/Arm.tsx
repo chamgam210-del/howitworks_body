@@ -53,6 +53,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
       artery: sysMat('vessels', '#ff3b3b'),
       vein: sysMat('vessels', '#3b82ff'),
       nerve: sysMat('nerves', '#ffd43b', { emissiveIntensity: 0.3 }),
+      joint: sysMat('limbBones', '#ffe08a', { emissiveIntensity: 0.45 }),
     }),
     []
   )
@@ -92,6 +93,9 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     for (const im of bloodRefs.current) {
       if (im) im.visible = peeled || st.part === 'arm'
     }
+    const hinge = flexing && st.sub === 'bones'
+    m.joint.userData.mult = hinge ? 1 : 0.15
+    m.joint.emissiveIntensity = hinge ? 0.35 + 0.25 * Math.sin(life.t * 3) : 0.1
     const hang = (0.1 + 0.025 * life.breath) * side
     const t = life.t
     let f = 0.12 + 0.03 * Math.sin(t * 1.3)
@@ -178,6 +182,9 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         </instancedMesh>
 
         <group ref={elbow} position={[0, -0.54, 0]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={m.joint} onClick={sub('bones', 'limbBones')}>
+            <torusGeometry args={[0.058, 0.014, 6, 14]} />
+          </mesh>
           <mesh position={[0, -0.3, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
             <capsuleGeometry args={[0.074, 0.38, 16, 34]} />
             <primitive object={skin} attach="material" />

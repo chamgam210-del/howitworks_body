@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! speeds them up with your pulse."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too)."
       ],
       [
         "circulation",
@@ -218,7 +218,7 @@
       [
         "bones",
         "Bones",
-        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. Compact bone is strong on the outside, marrow inside makes new blood cells."
+        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door."
       ],
       [
         "muscles",
@@ -321,7 +321,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. When you rest, feedback loops bring levels back down."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
       ]
     ]
   },
