@@ -31,12 +31,12 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Hormones → **Stress** Jump! adds **sprint lub** zips — puff **sprint lub**. Heart → **Valves** pairs phased **lub phase** / **dub phase** zips. Ears → **Eardrum** still doubles **lub · dub** zips (no Sounds); coil spin weave stays on canals only."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Ears → **Cochlea** shares phased **ripple phase** zips SA→spiral — puff **ripple phase** on lub beat (no Sounds). Hormones → **Stress** Jump! adds **sprint lub** zips — puff **sprint lub**. Heart → **Valves** pairs **lub phase** / **dub phase**. Blood → **Veins** still blue **return root** at the atria inlet."
       ],
       [
         "circulation",
         "Two loops",
-        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Bones → **Rib cage** sends vertical **sternum pump** zips with ventricle beat — HUD puff **sternum pump** (also **two loops** tint). **Valves** shares the systemic lub pulses along the aortic root. Hormones → **Thyroid** warms the metabolic HUD tint and sends pink throttle zips to the aortic root. Lungs → **Airways** still bridges wind to the blue pulmonary leg."
+        "Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Blood → **Arteries** shares red **aortic root** zips at the heart outlet — puff **aortic root** on arteries chip. Blood → **Veins** shares blue **return root** zips climbing the atria — puff **return root** when fill is high. Bones → **Rib cage** sends vertical **sternum pump** zips — HUD puff **sternum pump**. **Valves** shares systemic lub pulses. Lungs → **Airways** still bridges wind to the blue pulmonary leg."
       ]
     ]
   },
@@ -47,12 +47,12 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Kidneys → **Filtration** sends red **pressure pulse** zips upstream when you watch glomerulus pressure — puff **sprint pressure** on Jump! here. **Capillaries** still shows **mesh leg**. **Jump!** fires a red surge through the body loops."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Two loops** pairs **aortic root** zips at the outlet — puff **aortic root** on beat. Kidneys → **Filtration** sends red **pressure pulse** zips upstream — puff **sprint pressure** on Jump!. **Capillaries** still shows **mesh leg**. **Jump!** fires a red surge through the body loops."
       ],
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Tummy → **Intestines** extends blue **post-meal return** with orange gut tail — HUD puff **post-meal return**. Kidneys → **Nephron** / **Filtration** still sends reclaim zips. Peristalsis + **Smooth** slows cells after dinner."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Heart → **Two loops** shares blue **return root** zips at the atria inlet — puff **return root** when fill is high; otherwise **post-meal return** from Tummy → **Intestines**. Kidneys → **Nephron** / **Filtration** still sends reclaim zips. Peristalsis + **Smooth** slows cells after dinner."
       ],
       [
         "pulmonary",
@@ -140,12 +140,12 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** pairs **dub wiggle** zips on vent squeeze — puff **dub wiggle**. Heart → **Pacemaker** sends phased **lub · dub** gold+cream zips **without audio** — quiet-classroom pedagogy."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** shares **ripple lub** zips spiral→drum — puff **ripple lub**. Heart → **Valves** pairs **dub wiggle** on vent squeeze. Heart → **Pacemaker** sends phased **lub · dub** zips **without audio** — quiet-classroom pedagogy."
       ],
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** with Jump! weaves **spin weave** zips between canal loops and the spiral — HUD puff **spin weave**. Brain → **Memory** recalls gold **ear recall** zips up the stem when you studied a jingle. **Sounds** on = **live map**; off = **pitch map** crawl."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Heart → **Pacemaker** shares phased **ripple phase** zips SA→spiral — puff **ripple phase** on lub beat. Ears → **Eardrum** still **ripple lub** when Sounds off. **Semicircular canals** Jump! **spin weave**. Brain → **Memory** **ear recall**. **Sounds** on = **live map**; off = **pitch map**."
       ],
       [
         "balance",
@@ -171,12 +171,12 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Blood → **Lymph** links green **tonsil gate** at the tonsils — puff **tonsil gate**. Skin → **Immune patrol** still adds **mouth gate** zips on patrol chip. Blood → **Platelets** still adds icy shield zips toward vessel plugs."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Saliva** links cyan **wet shield** zips — puff **wet shield**. Blood → **Lymph** links **tonsil gate** at the tonsils. Skin → **Immune patrol** still adds **mouth gate** on patrol chip. Blood → **Platelets** still adds icy shield zips toward vessel plugs."
       ],
       [
         "tongue",
         "Tongue",
-        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus."
+        "Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus. Mouth → **Saliva** links pink+cyan **taste wet** zips on the tongue pad — puff **taste wet**."
       ],
       [
         "chew",
@@ -186,7 +186,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Mastication** shares **wet gate** cyan zips — puff **wet gate** on chew. **Lymph** **tonsil gate**. **ADH** **dry · conserve** on Jump!."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Tongue** shares **taste wet** zips — puff **taste wet**. Mouth → **Enamel** still **wet shield** at the tooth shields. Mouth → **Mastication** **wet gate** on chew. **Lymph** **tonsil gate**. **ADH** **dry · conserve** on Jump!."
       ]
     ]
   },
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** extends **L/R recall** bridge + gold cross-spark — puff **recall split** on Jump!. Eye → **Retina** and Ears → **Cochlea** still fan L/R map pulses."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Bones → **Skull** shares **helmet split** zips along the cranium — puff **helmet split** on skull chip. Nerves → **Spinal cord** sends pink/blue **L/R highway** zips — puff **L/R highway**. Brain → **Memory** **recall split** on Jump!. Eye → **Retina** and Ears → **Cochlea** fan L/R map pulses."
       ],
       [
         "cerebellum",
@@ -280,7 +280,7 @@
       [
         "spinal",
         "Spinal cord",
-        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Brain → **Memory** shares **recall coach** zips brain→canal on Jump! — puff **recall coach** on memory chip. Nerves → **Reflex arc** pairs **blink coach** zips canal→eye when the lid blinks — puff **blink coach**. Bones → **Spine** glows the vertebrae column and shares steady yellow zips along the canal."
+        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Nerves → **Action potentials** shares yellow **stem split** zips at the brainstem fork — puff **stem split**. Brain → **Two halves** **L/R highway** down the canal. Brain → **Memory** **recall coach** on Jump! **Reflex arc** **blink coach**. Bones → **Spine** glows the vertebrae column."
       ],
       [
         "myelin",
@@ -290,7 +290,7 @@
       [
         "signals",
         "Action potentials",
-        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Heart → **Ventricles** extends **SA squeeze** gold zips to the ventricle walls — puff **SA squeeze**. **Pacemaker** SA path steady. Brain → **Neurons** stem highway."
+        "Neurons fire brief voltage spikes down the axon; at synapses they release neurotransmitters to the next cell. The yellow zips are that spike train in cartoon form — real signals are faster than any animation here. Nerves → **Spinal cord** shares **stem split** zips brainstem→canal — puff **stem split** ( **stem sprint** on Jump!). Heart → **Ventricles** **SA squeeze** to the ventricle walls. **Pacemaker** SA path steady. Brain → **Neurons** stem highway."
       ],
       [
         "reflex",
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Neurons** sends yellow helmet sparkles across the bone — Nerves → **Action potentials** lights the same crest zips. **Two halves** or **Memory** still tint the cortex inside."
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** shares pink/blue **helmet split** zips across the cranium — puff **helmet split**. Brain → **Neurons** still sends yellow helmet sparkles — Nerves → **Action potentials** lights crest zips. **Memory** still tints the cortex inside."
       ],
       [
         "spine",
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Two loops** shares **sternum pump** vertical zips — puff **sternum pump** on circulation chip. Heart → **Atria** shares **cage fill** zips toward the upper chambers — puff **cage fill** on inhale. See the basket expand on inhale; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Ventricles** shares **cage pump** arcs with each squeeze — puff **cage pump**. Heart → **Two loops** shares **sternum pump** vertical zips — puff **sternum pump** on circulation chip. Heart → **Atria** shares **cage fill** on inhale. Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea."
       ],
       [
         "legs",
@@ -404,17 +404,17 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH & water** shows blue reclaim zips along the tubule and a soft **blue ring** on the heart HUD — water heading back to blood."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH & water** pairs **reclaim coach** zips along the tubule — puff **reclaim coach**; soft **blue ring** on the heart HUD."
       ],
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Arteries** shows red **pressure pulse** zips toward the aorta — puff **pressure pulse**. **Lymph** / **Platelets** still show immune cartoons. **Veins** blue reclaim."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **ADH & water** pairs purple+blue **coach ring** zips at the glomerulus — puff **coach ring**; soft **blue ring** on the heart HUD. Blood → **Arteries** still **pressure pulse** zips — puff **pressure pulse**. **Lymph** / **Platelets** immune cartoons. **Veins** blue reclaim."
       ],
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve · dry mouth** (or **hold** when the bladder is filling). Skin → **Touch** links **dry skin zip** toward dermis — puff **dry skin** on touch chip. Mouth → **Saliva** **dry · conserve** on Jump!. **Bladder** preview dims while saving water."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Filtration** shares **coach ring** zips — puff **coach ring** on filter chip; **reclaim coach** on **Nephron**. Skin → **Touch** **dry skin zip** — puff **dry skin**. Mouth → **Saliva** **dry · conserve** on Jump!. **Bladder** preview dims while saving water."
       ],
       [
         "bladder",

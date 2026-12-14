@@ -336,6 +336,22 @@ function GutCapillaryWasteLink() {
   )
 }
 
+function VeinCirculationReturnRootLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const veins = part === 'blood' && sub === 'veins'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!veins && !circ) return null
+  const root = [V(-0.22, 1.9, 0.02), V(-0.14, 1.95, 0.06), V(-0.08, 2.0, 0.08), V(-0.06, 2.06, 0.08)]
+  const spd = 0.14 + life.atria * 0.22 + life.breath * 0.1
+  return (
+    <>
+      <Pulses poly={root} count={veins && circ ? 6 : 5} speed={spd} size={0.013} color="#4d8dff" sys="vessels" />
+      <Pulses poly={root} count={4} speed={spd * 0.95} size={0.012} color="#6eb5ff" sys="heart" phase={0.25} />
+    </>
+  )
+}
+
 function ArteryCirculationAorticRootLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -833,6 +849,7 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <VeinCirculationReturnRootLink />
       <ArteryCirculationAorticRootLink />
       <ArteryCapillaryMeshLink />
       <FilterArteryPressureLink />
