@@ -118,10 +118,13 @@ function CircuitView({ c }: { c: Circuit }) {
     } else if (!c.pulm) {
       m.b.emissiveIntensity = 0.26
     }
+    const marrowCellsJump = st.excite && (cellsFocus || marrowLink)
     const rush =
-      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (legsJump && !c.pulm ? 1.5 : 0)
+      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (legsJump && !c.pulm ? 1.5 : 0) + (marrowCellsJump ? 2 : 0)
     if (cellsFocus || marrowLink) {
-      m.cell.emissiveIntensity = marrowLink && cellsFocus ? 0.75 : marrowLink || cellsFocus ? 0.65 : 0.55
+      m.cell.emissiveIntensity = marrowCellsJump ? 0.82 + 0.15 * life.excite
+        : marrowLink && cellsFocus ? 0.75
+        : marrowLink || cellsFocus ? 0.65 : 0.55
     } else if (!c.pulm && (artFocus || heartVess)) {
       m.cell.emissiveIntensity = artFocus ? 0.62 : 0.55
     } else {
@@ -337,16 +340,18 @@ function DefensePatrolLink() {
 function MarrowBloodLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const marrow = part === 'bones' && sub === 'marrow'
   const cells = part === 'blood' && sub === 'cells'
   if (!marrow && !cells) return null
+  const jump = excite && (marrow || cells)
   const path = [V(0.2, 0.95, 0.02), V(0.16, 1.38, 0.04), V(0.11, 1.72, 0.08), V(0.08, 1.95, 0.12)]
   return (
     <Pulses
       poly={path}
-      count={marrow ? 5 : 2}
-      speed={marrow ? 0.2 : 0.11}
-      size={0.014}
+      count={jump ? 7 : marrow ? 5 : cells ? 4 : 2}
+      speed={jump ? 0.38 + life.excite * 0.25 : marrow ? 0.2 : 0.13}
+      size={jump ? 0.016 : 0.014}
       color="#ff6b6b"
       sys="vessels"
     />

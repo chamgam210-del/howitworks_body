@@ -18,6 +18,18 @@ function ThyroidMouthLink() {
   )
 }
 
+function PituitaryAdhLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pit = part === 'hormones' && sub === 'pituitary'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!pit && !adh) return null
+  const path = [V(0, 2.84, -0.06), V(-0.1, 2.35, -0.06), V(-0.2, 1.72, -0.08), V(-0.22, 1.46, -0.1)]
+  return (
+    <Pulses poly={path} count={pit ? 4 : 3} speed={pit ? 0.18 : 0.12} size={0.012} color="#74c0fc" sys="hormones" />
+  )
+}
+
 function StressFeedback() {
   const calm = useStore((s) => s.part === 'hormones' && s.sub === 'stress' && !s.excite)
   const path = useMemo(
@@ -74,9 +86,12 @@ export function Hormones() {
       drops.current.setMatrixAt(i, dummy.matrix)
     }
     drops.current.instanceMatrix.needsUpdate = true
+    const adhLink = st.part === 'kidneys' && st.sub === 'adh'
+    const pitTeach = st.part === 'hormones' && st.sub === 'pituitary'
     const adrenalBurst =
       st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') && st.excite
-    mat.emissiveIntensity = adrenalBurst ? 0.45 + 0.35 * life.bounce : 0.25
+    mat.emissiveIntensity = adrenalBurst ? 0.45 + 0.35 * life.bounce
+      : adhLink || pitTeach ? 0.32 + 0.2 * Math.sin(life.t * 2.5) : 0.25
     const s = 1 + (st.excite ? 0.25 * life.bounce : 0.05 * Math.sin(life.t * 2))
     const ad = adrenalBurst ? 1.35 : 1
     if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
@@ -107,6 +122,7 @@ export function Hormones() {
       <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
       <StressFeedback />
       <ThyroidMouthLink />
+      <PituitaryAdhLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
