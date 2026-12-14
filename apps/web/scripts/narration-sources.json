@@ -93,7 +93,7 @@
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out."
       ]
     ]
   },
@@ -176,7 +176,7 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the jaws — that mechanical + chemical prep feeds the gut below."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach."
       ],
       [
         "saliva",
@@ -202,7 +202,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — watch the belly band ripple even when you are resting."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple."
       ],
       [
         "fiber",
@@ -332,7 +332,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above."
       ],
       [
         "gut",
@@ -379,6 +379,11 @@
         "legs",
         "Lower limb",
         "Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension."
+      ],
+      [
+        "joints",
+        "Joints & fluid",
+        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. The teal beads at the knees show that lubricant — compare the Arm stop’s elbow hinge too."
       ],
       [
         "marrow",
