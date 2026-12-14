@@ -38,6 +38,10 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
   })
   return (
     <group ref={root} position={[side * 0.19, 0.72, side * 0.02]} rotation={[0, -side * 0.03, side * 0.035]}>
+      <mesh position={[0, 0.02, 0.012]} scale={[0.96, 1.05, 0.9]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.07, 0.72, 18, 36]} />
+        <primitive object={skin} attach="material" />
+      </mesh>
       <mesh position={[0, 0.34, -0.01]} scale={[1.1, 0.58, 1]} raycast={skinRaycast}>
         <sphereGeometry args={[0.088, 22, 18]} />
         <primitive object={skin} attach="material" />
@@ -88,7 +92,7 @@ export function Body() {
       nose: shellMat('#e4ad88', { roughness: 0.6 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#342018'),
-      lips: shellMat('#da7a8a', { roughness: 0.34 }),
+      lips: shellMat('#d86a7e', { roughness: 0.3, sheen: 0.2 }),
       sock: shellMat('#fafafa', { roughness: 0.94, sheen: 0 }),
     }),
     []
@@ -208,16 +212,16 @@ export function Body() {
             </mesh>
           </group>
         ))}
-        <mesh position={[0, -0.04, 0.38]} scale={[0.7, 0.6, 0.5]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.05, 14, 10]} />
+        <mesh position={[0, -0.03, 0.392]} scale={[0.78, 0.68, 0.58]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
         </mesh>
-        <mesh position={[0, -0.12, 0.37]} rotation={[0.08, 0, 0]} raycast={skinRaycast}>
-          <capsuleGeometry args={[0.018, 0.055, 6, 10]} />
+        <mesh position={[0, -0.11, 0.382]} rotation={[0.1, 0, 0]} scale={[1.1, 0.9, 0.85]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.02, 0.06, 6, 10]} />
           <primitive object={m.mouth} attach="material" />
         </mesh>
-        <mesh position={[0, -0.14, 0.368]} scale={[1.28, 0.34, 0.42]} raycast={skinRaycast} onClick={outsideTap('mouth')}>
-          <sphereGeometry args={[0.03, 12, 8]} />
+        <mesh position={[0, -0.13, 0.378]} scale={[1.35, 0.38, 0.48]} raycast={skinRaycast} onClick={outsideTap('mouth')}>
+          <sphereGeometry args={[0.032, 12, 8]} />
           <primitive object={m.lips} attach="material" />
         </mesh>
         <group position={[0, -0.09, 0.025]}>
