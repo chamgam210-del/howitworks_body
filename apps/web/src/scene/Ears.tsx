@@ -57,11 +57,17 @@ export function Ears() {
       }
       fluidIM.current.instanceMatrix.needsUpdate = true
     }
-    const drum = 0.85 + 0.2 * life.soundRipple
+    const soundOn = st.sound
+    const drumTeach = st.part === 'ears' && st.sub === 'drum'
+    const listen = soundOn || drumTeach
+    const ripple = life.soundRipple * (listen ? 1.65 : 1)
+    const drum = 0.85 + 0.2 * ripple + (soundOn ? 0.06 * life.vent : 0)
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
-    waveMat.opacity = 0.35 + 0.4 * life.soundRipple
+    waveMat.opacity = 0.35 + 0.4 * ripple
+    drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple : 0.2
   })
+  const soundWaves = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'drum'))
 
   return (
     <group>
@@ -92,7 +98,10 @@ export function Ears() {
       </group>
       <Pulses poly={nerveL} count={3} speed={0.5} size={0.016} color="#fff36b" sys="nerves" phase={0.1} />
       <Pulses poly={nerveR} count={3} speed={0.5} size={0.016} color="#fff36b" sys="nerves" phase={0.35} />
-      <Pulses poly={[V(-0.55, 2.8, 0.15), V(-0.42, 2.82, 0.1), V(-0.38, 2.8, -0.05)]} count={4} speed={0.9} size={0.012} color="#b8f2ff" sys="ears" />
+      <Pulses poly={[V(-0.55, 2.8, 0.15), V(-0.42, 2.82, 0.1), V(-0.38, 2.8, -0.05)]} count={soundWaves ? 6 : 4} speed={soundWaves ? 1.25 : 0.9} size={soundWaves ? 0.014 : 0.012} color="#b8f2ff" sys="ears" />
+      {soundWaves ? (
+        <Pulses poly={[V(0.55, 2.8, 0.12), V(0.42, 2.82, 0.08), V(0.38, 2.8, -0.04)]} count={5} speed={1.2} size={0.013} color="#b8f2ff" sys="ears" phase={0.2} />
+      ) : null}
       <mesh position={[-0.33, 2.84, -0.05]} scale={0.035} material={nerveMat} onClick={cochleaTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
