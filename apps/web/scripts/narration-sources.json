@@ -443,7 +443,12 @@
       [
         "inhalego",
         "Inhale go",
-        "Inhale go is the inhale cue after breath OK — the next inhale cued on a cleared cycle. Peel the pale **inhale cue** on **Breath OK** **cycle clear** — mesh nest."
+        "Inhale go is the inhale cue after breath OK — the next inhale cued on a cleared cycle. Peel **inhale cue**, then tap **fill ready** **fill arm** that arms the fill — cue → arm, one nest."
+      ],
+      [
+        "fillready",
+        "Fill ready",
+        "Fill ready is the fill arm after inhale go — lung fill armed for the cued inhale. Peel the pale **fill arm** on **Inhale go** **inhale cue** — mesh nest."
       ],
       [
         "macrophage",
@@ -965,7 +970,12 @@
       [
         "traingo",
         "Train go",
-        "Train go is the spike train after nerve OK — spikes queued down the cleared axon. Peel the bright **spike train** on **Nerve OK** **axon clear** — mesh nest."
+        "Train go is the spike train after nerve OK — spikes queued down the cleared axon. Peel **spike train**, then tap **axon run** **train run** that runs the train — train → run, one nest."
+      ],
+      [
+        "axonrun",
+        "Axon run",
+        "Axon run is the train run after train go — the spike train running along the axon. Peel the bright **train run** on **Train go** **spike train** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1356,7 +1366,12 @@
       [
         "surfaceok",
         "Surface OK",
-        "Surface OK is the surface clear after enamel go — healed enamel cleared for the next bite. Peel the green **surface clear** on **Enamel go** **surface go** — mesh nest."
+        "Surface OK is the surface clear after enamel go — healed enamel cleared for the next bite. Peel **surface clear**, then tap **bite next** **bite cue** that cues the bite — clear → cue, one nest."
+      ],
+      [
+        "bitenext",
+        "Bite next",
+        "Bite next is the bite cue after surface OK — the next bite cued on cleared enamel. Peel the green **bite cue** on **Surface OK** **surface clear** — mesh nest."
       ],
       [
         "tongue",
@@ -1889,7 +1904,12 @@
       [
         "locgo",
         "Loc go",
-        "Loc go is the location cue after aud OK — a location cued from finished space coding. Peel the deep **location cue** on **Aud OK** **space done** — mesh nest."
+        "Loc go is the location cue after aud OK — a location cued from finished space coding. Peel **location cue**, then tap **map done** **map finish** that finishes the map — cue → finish, one nest."
+      ],
+      [
+        "mapdone",
+        "Map done",
+        "Map done is the map finish after loc go — the auditory map finished for this location. Peel the deep **map finish** on **Loc go** **location cue** — mesh nest."
       ],
       [
         "nigra",
