@@ -145,8 +145,8 @@ export const useStore = create<State>((set, get) => ({
       },
       nerves: {
         myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
-        spinal: '🪜 Cord inside vertebrae — Bones → Spine steady preview.',
-        reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
+        spinal: '🪜 Reflex arc shares canal — Bones → Spine vertebrae glow.',
+        reflex: '🦵 Gold spinal highway — open Spinal cord or Bones → Spine.',
         signals: '⚡ Brain → Neurons adds stem zips down the cord — Heart → Pacemaker too.',
       },
       arm: {
@@ -156,12 +156,12 @@ export const useStore = create<State>((set, get) => ({
         blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
       heart: {
-        pacemaker: '💛 SA gold — Nerves → Action potentials previews same path steady.',
-        atria: '🫁 Pink return bridge speeds on **inhale** — Blood → Lung loop pairs.',
+        pacemaker: '💛 Gold zips reach Heart → Ventricles — lub-dub timed to SA spark.',
+        ventricles: '💪 Pacemaker spark lands on walls; Blood → Arteries surges each squeeze.',
+        atria: '🫁 Dual arcs: blue toward lungs + pink return on inhale with Lung loop.',
         valves: '🚪 Lub-dub — cream pulses reach Ears → Eardrum with Sounds **off**.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
-        ventricles: '💪 Squeeze lights Blood → Arteries — Jump! matches each pump.',
       },
       blood: {
         lymph: '💧 Steady patrol arc — Platelets chip lights same green node highway.',
@@ -170,7 +170,7 @@ export const useStore = create<State>((set, get) => ({
         platelets: '🩹 Steady green patrol to skin nodes — Jump! still runs germ chase.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue reclaim pulses from Kidneys → ADH & water — steady without Jump!.',
-        pulmonary: '🫁 O₂ ring on Lungs → Alveoli — steady swap; Jump! sprints gas.',
+        pulmonary: '🫁 Pink return train into atria — Heart → Atria brightens on breath in.',
       },
       ears: {
         drum: '🥁 Wiggles with Heart → Valves — cream pulses work with Sounds **off**.',
@@ -184,15 +184,15 @@ export const useStore = create<State>((set, get) => ({
         diaphragm: '⬇️ Pink belly+dome pulses lock to breath — Muscles → Smooth syncs without Jump!.',
       },
       kidneys: {
-        adh: '🏜️ HUD puff **conserve** — breath slows; pair Skin → Sweat **budget**.',
-        nephron: '🔬 Jump! — bright green capillary↔glomerulus waste zips.',
+        adh: '🏜️ Reclaim ring on heart HUD — Kidneys → Nephron shows tubule pulses.',
+        nephron: '🔬 Blue tubule reclaim + heart HUD ring — pair Kidneys → ADH & water.',
         filter: '🔬 Jump! with Blood → Capillaries — green waste zips + open Nephron coil.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
         out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
       muscles: {
         smooth: '🌊 Belly band ripples with Lungs → Diaphragm on every inhale — Jump! optional.',
-        cardiac: '❤️ Same tissue as Heart → Ventricles — watch pink pulses bridge when either chip is open.',
+        cardiac: '❤️ Jump! — red surge through Blood → Arteries matches ventricle beat.',
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
       mouth: {
