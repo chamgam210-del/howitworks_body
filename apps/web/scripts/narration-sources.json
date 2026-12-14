@@ -268,7 +268,12 @@
       [
         "nidogen",
         "Nidogen",
-        "Nidogen (entactin) forms crosslink pins that bridge laminin’s sticky sheet to type-IV collagen mesh — the glue that keeps the basement sandwich stacked. Peel the peach **crosslink pins** on **Laminin** **adhesive sheet** — mesh nest."
+        "Nidogen (entactin) forms crosslink pins that bridge laminin’s sticky sheet to type-IV collagen mesh — the glue that keeps the basement sandwich stacked. Peel **crosslink pins**, then tap **Perlecan** **sugar brush** that coats the basement with heparan sulfate — pins → brush, one nest."
+      ],
+      [
+        "perlecan",
+        "Perlecan",
+        "Perlecan is a sugar-brush proteoglycan in the basement — heparan sulfate chains filter ions and bind growth factors beside nidogen pins. Peel the cream **sugar brush** beads on **Nidogen** **crosslink pins** — mesh nest."
       ],
       [
         "macrophage",
@@ -615,7 +620,12 @@
       [
         "endbulb",
         "Endbulb of Held",
-        "The endbulb of Held is a giant cup synapse onto bushy cells — one auditory-nerve fiber wraps the soma so spike timing stays razor-sharp. Peel the magenta **giant cup** on **Bushy cells** **timing pods** — mesh nest."
+        "The endbulb of Held is a giant cup synapse onto bushy cells — one auditory-nerve fiber wraps the soma so spike timing stays razor-sharp. Peel **giant cup**, then tap **Active zones** **release pads** where vesicles dock for timed glutamate — cup → pads, one nest."
+      ],
+      [
+        "activezone",
+        "Active zones",
+        "Active zones are release pads inside the endbulb — dense spots where synaptic vesicles dock and fire glutamate onto the bushy soma in microsecond windows. Peel the pink **release pads** on **Endbulb of Held** **giant cup** — mesh nest."
       ],
       [
         "organofcorti",
@@ -831,7 +841,12 @@
       [
         "porefluid",
         "Pore fluid",
-        "Pore fluid is the leach mist inside enamel nano gaps — acidified water carrying dissolved calcium and phosphate away from the crystal lattice. Peel the pale **leach mist** beads on **Enamel pores** **nano gaps** — mesh nest."
+        "Pore fluid is the leach mist inside enamel nano gaps — acidified water carrying dissolved calcium and phosphate away from the crystal lattice. Peel **leach mist**, then tap **Calcium ions** **Ca sparks** that float free after acid etch — mist → sparks, one nest."
+      ],
+      [
+        "caion",
+        "Calcium ions",
+        "Calcium ions are the Ca sparks dissolved in pore fluid — freed from hydroxyapatite when acid opens enamel pores. Peel the pale-gold **Ca sparks** on **Pore fluid** **leach mist** — mesh nest."
       ],
       [
         "tongue",
@@ -1189,7 +1204,12 @@
       [
         "mntb",
         "MNTB",
-        "The medial nucleus of the trapezoid body (MNTB) is a calyx nest — each neuron wears a giant calyx of Held from a contralateral bushy axon for ultra-fast inhibition to LSO. Peel the teal **calyx nest** on **Trapezoid body** **cross path** — mesh nest."
+        "The medial nucleus of the trapezoid body (MNTB) is a calyx nest — each neuron wears a giant calyx of Held from a contralateral bushy axon for ultra-fast inhibition to LSO. Peel **calyx nest**, then tap **Glycine** **inhibit spray** that MNTB fires into LSO — nest → spray, one nest."
+      ],
+      [
+        "glycine",
+        "Glycine",
+        "Glycine is the inhibit spray from MNTB to LSO — fast glycinergic IPSPs that say “other ear louder” so level maps sharpen. Peel the cyan **inhibit spray** jets on **MNTB** **calyx nest** — mesh nest."
       ],
       [
         "nigra",
