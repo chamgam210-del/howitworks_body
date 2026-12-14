@@ -7,13 +7,14 @@ import { Body } from './Body'
 import { Organs } from './Organs'
 import { applyAlpha, applyShell, clipPlane, cur, highlight, tap, world, type Sys } from '../materials'
 import { focusFor, PARTS, visFor } from '../data'
-import { updateLife } from '../life'
+import { life, updateLife } from '../life'
 import { useStore } from '../store'
 
 const SYSTEMS: Sys[] = ['trunk', 'skull', 'spine', 'ribs', 'limbBones', 'muscles', 'vessels', 'nerves', 'heart', 'lungs', 'brain', 'gut', 'eyeIn', 'air']
 
 const PORTRAIT: Record<string, number> = { body: 1.3, arm: 1.7, heart: 1.25, lungs: 1.25, eye: 1.25, brain: 1.3, tummy: 1.35 }
 
+const hud: Record<string, HTMLElement | null> = {}
 const ease = (x: number) => x * x * (3 - 2 * x)
 
 function Driver() {
@@ -58,18 +59,33 @@ function Driver() {
     const off = f.cutOff + (1 - ease(p)) * 0.7
     clipPlane.setFromNormalAndCoplanarPoint(n.clone().negate(), q.copy(center).addScaledVector(n, off))
 
+    hud.heart ??= document.getElementById('hud-heart')
+    hud.lung ??= document.getElementById('hud-lung')
+    hud.bpm ??= document.getElementById('hud-bpm')
+    hud.br ??= document.getElementById('hud-br')
+    if (hud.heart) hud.heart.style.transform = `scale(${1 + 0.45 * life.vent + 0.1 * life.atria})`
+    if (hud.lung) hud.lung.style.transform = `scale(${0.85 + 0.45 * life.breath})`
+    if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1)))
+    if (hud.br) hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.6)))
+
     const portrait = size.width < size.height
     const wide = size.width >= 760 && !portrait
     vo.current += ((st.part === 'body' ? 0.08 : 0.2) - vo.current) * (1 - Math.exp(-dt * 4))
     camera.setViewOffset(size.width, size.height, wide ? -150 : 0, portrait ? size.height * vo.current : 0, size.width, size.height)
     camera.updateMatrixWorld()
-    for (const { el, pos } of pinReg.values()) {
+    for (const [key, { el, pos }] of pinReg.entries()) {
       if (!el.isConnected) continue
       q.copy(pos).project(camera)
       const x = (q.x * 0.5 + 0.5) * size.width
       const y = (-q.y * 0.5 + 0.5) * size.height
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
       el.style.opacity = q.z < 1 ? '1' : '0'
+      if (key.endsWith('biceps') || key.endsWith('triceps')) {
+        const em = el.querySelector('em')
+        const b = key.endsWith('biceps')
+        const f = life.flex
+        if (em) em.textContent = b ? (f > 0.45 ? 'Biceps SQUEEZE!' : 'Biceps relax') : f > 0.45 ? 'Triceps relax' : 'Triceps pull'
+      }
     }
   })
   return null

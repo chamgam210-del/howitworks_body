@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat } from '../materials'
+import { sysMat, cur, world } from '../materials'
 import { life } from '../life'
 import { V, hover, unhover, insideTap } from './common'
 
@@ -16,6 +16,8 @@ export function Heart() {
   const lv = useRef<THREE.Mesh>(null!)
   const ra = useRef<THREE.Mesh>(null!)
   const la = useRef<THREE.Mesh>(null!)
+  const ring = useRef<THREE.Mesh>(null!)
+  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ff5d7a', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), [])
 
   const m = useMemo(
     () => ({
@@ -29,7 +31,13 @@ export function Heart() {
     []
   )
 
-  useFrame(() => {
+  useFrame(({ camera }) => {
+    const p = life.beatT % 1
+    const k = THREE.MathUtils.clamp((p - 0.08) / 0.35, 0, 1)
+    ring.current.visible = cur.heart * world.peel > 0.3 && k < 1
+    ring.current.scale.setScalar(0.12 + k * 0.17)
+    ringMat.opacity = (1 - k) * 0.6
+    ring.current.quaternion.copy(camera.quaternion)
     g.current.scale.setScalar(1.18 * (1 + 0.1 * life.vent + 0.02 * life.atria))
     const v = 1 - 0.24 * life.vent
     for (const k of Object.keys(m)) (m as any)[k].userData.glow = 0.7 * life.vent
@@ -62,6 +70,9 @@ export function Heart() {
       </mesh>
       <mesh ref={la} position={[0.11, 0.1, -0.06]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh ref={ring} material={ringMat} position={[0.02, 0, 0.1]}>
+        <ringGeometry args={[0.8, 1, 32]} />
       </mesh>
       <Tube pts={aorta} r={0.035} mat={m.aorta} onClick={pipeTap} />
       <Tube pts={pa} r={0.028} mat={m.pulm} onClick={pipeTap} />

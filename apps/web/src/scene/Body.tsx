@@ -18,6 +18,7 @@ export function Body() {
   const torso = useRef<THREE.Group>(null!)
   const head = useRef<THREE.Group>(null!)
   const shoulders = useRef<THREE.Group>(null!)
+  const belly = useRef<THREE.Mesh>(null!)
 
   const m = useMemo(
     () => ({
@@ -41,8 +42,9 @@ export function Body() {
     const beat = life.beat
     root.current.position.y = Math.sin(life.t * 1.1) * 0.006 + life.bounce * 0.12
     root.current.rotation.y = Math.sin(life.t * 0.45) * 0.035
-    torso.current.scale.set(1 + 0.05 * b + 0.006 * beat, 1 + 0.03 * b, 1 + 0.1 * b + 0.01 * beat)
-    shoulders.current.position.y = 0.03 * b
+    torso.current.scale.set(1 + 0.075 * b + 0.01 * beat, 1 + 0.04 * b, 1 + 0.16 * b + 0.02 * beat)
+    shoulders.current.position.y = 0.045 * b
+    belly.current.scale.set(1 + 0.02 * b, 1, 1 + 0.04 * b)
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.025
     head.current.rotation.x = Math.sin(life.t * 0.9) * 0.015 - 0.03 * b
     head.current.position.y = 2.84 + 0.02 * b
@@ -55,7 +57,7 @@ export function Body() {
           <capsuleGeometry args={[0.4, 0.36, 10, 28]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh position={[0, -0.45, 0]} scale={[1.17, 1, 0.8]} raycast={skinRaycast}>
+        <mesh ref={belly} position={[0, -0.45, 0]} scale={[1.17, 1, 0.8]} raycast={skinRaycast}>
           <capsuleGeometry args={[0.38, 0.16, 8, 24]} />
           <primitive object={m.shorts} attach="material" />
         </mesh>
@@ -83,6 +85,18 @@ export function Body() {
           <mesh position={[0, 0.2, -0.01]} raycast={skinRaycast}>
             <cylinderGeometry args={[0.14, 0.14, 0.09, 16]} />
             <primitive object={m.white} attach="material" />
+          </mesh>
+          <mesh position={[0, 0.7, 0.01]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.14, 20, 14]} />
+            <primitive object={m.skin} attach="material" />
+          </mesh>
+          <mesh position={[0, 0.25, 0.0]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.125, 18, 12]} />
+            <primitive object={m.skin} attach="material" />
+          </mesh>
+          <mesh position={[0, 1.2, 0]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.18, 20, 14]} />
+            <primitive object={m.shorts} attach="material" />
           </mesh>
         </group>
       ))}

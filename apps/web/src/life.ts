@@ -23,6 +23,7 @@ export const life = {
   gazeGoal: [0, 0] as [number, number],
   nextGaze: 3,
   bounce: 0,
+  flex: 0,
 }
 
 export function updateLife(dt: number, excited: boolean) {

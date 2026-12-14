@@ -33,15 +33,22 @@ function PinLayer() {
       atria: [0.0, 2.2, 0.3], ventricles: [0.28, 1.84, 0.3], 'heart:vessels': [-0.2, 2.3, 0.2],
       airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2],
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
-      bones: [side * 0.66, 1.78, 0.1], muscles: [side * 0.55, 2.0, 0.2], blood: [side * 0.62, 1.55, 0.1], nerves: [side * 0.62, 1.4, -0.1],
+      bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2],
     }
-    return PARTS[part].subs.map((s) => ({
+    const extra: PinDef[] =
+      part === 'arm' && st().sub === 'muscles'
+        ? [
+            { id: 'biceps', emoji: '💪', label: 'Biceps', pos: [side * 0.66, 1.86, 0.2], onTap: () => {} },
+            { id: 'triceps', emoji: '🔶', label: 'Triceps', pos: [side * 0.66, 1.86, -0.2], onTap: () => {} },
+          ]
+        : []
+    return [...extra, ...PARTS[part].subs.map((s) => ({
       id: s.id, emoji: s.emoji, label: s.title,
       pos: subPos[part === 'heart' && s.id === 'vessels' ? 'heart:vessels' : s.id] ?? [0, 2, 0.3],
       onTap: () => st().setSub(s.id === st().sub ? null : s.id),
-    }))
-  }, [part, side])
+    }))]
+  }, [part, side, sub])
 
   useEffect(() => () => pinReg.clear(), [])
   return (
@@ -107,6 +114,10 @@ export function UI() {
             <span className="logo-main">My Body</span>
           </div>
         )}
+        <div className="hud" aria-hidden>
+          <div className="hud-item"><span id="hud-heart">❤️</span><b id="hud-bpm">75</b><small>beats/min</small></div>
+          <div className="hud-item"><span id="hud-lung">🫁</span><b id="hud-br">15</b><small>breaths/min</small></div>
+        </div>
         <div className="crumbs">
           {focused && (
             <>

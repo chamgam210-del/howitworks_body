@@ -62,28 +62,28 @@ const tmpC = new THREE.Color()
 
 function CircuitView({ c }: { c: Circuit }) {
   const im = useRef<THREE.InstancedMesh>(null!)
+  const phase = useRef(Math.random())
+  const N = c.n * 2
   const full = useMemo(() => new THREE.CatmullRomCurve3([...c.out, ...c.back], false, 'centripetal'), [c])
-  const outGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.out, false, 'centripetal'), 24, c.r * 0.55, 5, false), [c])
-  const backGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.back, false, 'centripetal'), 24, c.r * 0.55, 5, false), [c])
+  const outGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.out, false, 'centripetal'), 24, c.r * 0.45, 5, false), [c])
+  const backGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.back, false, 'centripetal'), 24, c.r * 0.45, 5, false), [c])
   const m = useMemo(
     () => ({
-      a: sysMat('trunk', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.75 }),
-      b: sysMat('trunk', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.75 }),
+      a: sysMat('trunk', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.45 }),
+      b: sysMat('trunk', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.45 }),
       cell: sysMat('trunk', '#ffffff', { emissive: new THREE.Color('#555555') }),
     }),
     [c]
   )
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
-  useFrame(() => {
-    const speed = 0.16 * (1 + life.beat * 0.9 + life.excite * 1.2)
-    life.t // keep reactive
-    c.n
-    for (let i = 0; i < c.n; i++) {
-      const u = (life.t * speed + i / c.n) % 1
+  useFrame((_, dt) => {
+    phase.current += Math.min(dt, 0.05) * 0.17 * (1 + life.vent * 2.2 + life.beat * 0.6 + life.excite * 1.4)
+    for (let i = 0; i < N; i++) {
+      const u = (phase.current + i / N) % 1
       full.getPointAt(u, pt)
       dummy.position.copy(pt)
-      dummy.scale.setScalar(1)
+      dummy.scale.setScalar(1 + 0.35 * Math.sin(u * Math.PI * 2 * 3 + i))
       dummy.updateMatrix()
       im.current.setMatrixAt(i, dummy.matrix)
       const s = THREE.MathUtils.smoothstep(u, 0.42, 0.58)
@@ -98,8 +98,8 @@ function CircuitView({ c }: { c: Circuit }) {
     <>
       <mesh geometry={outGeo} material={m.a} />
       <mesh geometry={backGeo} material={m.b} />
-      <instancedMesh ref={im} args={[undefined, undefined, c.n]} material={m.cell} frustumCulled={false}>
-        <dodecahedronGeometry args={[c.r * 0.9, 0]} />
+      <instancedMesh ref={im} args={[undefined, undefined, N]} material={m.cell} frustumCulled={false}>
+        <dodecahedronGeometry args={[c.r * 0.95, 0]} />
       </instancedMesh>
     </>
   )
