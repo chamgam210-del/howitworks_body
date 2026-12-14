@@ -17,7 +17,7 @@ const shot = async (name, wait = 4000) => {
   await page.waitForTimeout(wait)
   await page.screenshot({ path: `${out}/${name}.png` })
 }
-await shot('01-outside-v25', 500)
+await shot('01-outside-v26', 500)
 await page.evaluate(() => window.__store.setState({ peelTarget: 0.35, inside: true }))
 await shot('02-peeled-mid', 5000)
 await page.evaluate(() => {

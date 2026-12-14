@@ -9,7 +9,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
-  { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue lung loop brightens — continue on Blood → Lung loop.' },
+  { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue loop + airway bubbles — try Lungs → Airways next.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -490,12 +490,32 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'heart' && sub === 'circulation') {
+    links.push(
+      {
+        key: 'pulmonary-full',
+        label: '↗ Blood side: Blood → Lung loop',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('pulmonary')
+        },
+      },
+      {
+        key: 'airways-prev',
+        label: '↗ Air side: Lungs → Airways',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('airways')
+        },
+      },
+    )
+  }
+  if (part === 'lungs' && sub === 'airways') {
     links.push({
-      key: 'pulmonary-full',
-      label: '↗ Full tour: Blood → Lung loop',
+      key: 'heart-loops-air',
+      label: '↗ Preview on Heart → Two loops',
       onClick: () => {
-        st().focusPart('blood')
-        st().setSub('pulmonary')
+        st().focusPart('heart')
+        st().setSub('circulation')
       },
     })
   }
@@ -519,6 +539,27 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           handoff: '🥁 Eardrums and cyan waves pulse with lub-dub ripples.',
         }),
     })
+  }
+  if (part === 'ears' && (sub === 'cochlea' || sub === 'brain')) {
+    links.push(
+      {
+        key: 'sounds-cochlea',
+        label: useStore.getState().sound ? '↗ Sounds on — auditory stem' : '↗ Turn Sounds on — cochlea stem',
+        onClick: () =>
+          useStore.setState({
+            sound: true,
+            handoff: '🐚 Yellow pulses race cochlea → brain with the beat.',
+          }),
+      },
+      {
+        key: 'nerves-hear',
+        label: '↗ Compare Nerves → Action potentials',
+        onClick: () => {
+          st().focusPart('nerves')
+          st().setSub('signals')
+        },
+      },
+    )
   }
   if (!links.length) return null
   return (
@@ -557,7 +598,9 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
   if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
-  if (part === 'heart' && sub === 'circulation') return 'Watch the blue lung loop brighten — cross-link to Blood → Lung loop. 🔁'
+  if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
+  if (part === 'lungs' && sub === 'airways') return 'Cyan breeze bubbles — brighter preview on Heart → Two loops. 🌬️'
+  if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
   if (part === 'blood' && sub === 'pulmonary') return 'Same loop previewed on Heart → Two loops — cells race blue to lungs. 🫁'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'Tap Sounds — drums and waves sync with heartbeat ripples. 🔔'
   return null

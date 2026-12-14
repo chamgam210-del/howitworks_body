@@ -71,7 +71,7 @@ export const useStore = create<State>((set, get) => ({
     set((s) => {
       const sound = !s.sound
       const handoff = sound
-        ? '🔔 Lub-dub on Heart → Valves — eardrums and cyan waves sync on Ears → Eardrum too.'
+        ? '🔔 Lub-dub on Heart → Valves; eardrums on Ears → Eardrum; yellow cochlea stem to brain when Sounds is on.'
         : s.handoff
       return { sound, handoff }
     }),
@@ -142,7 +142,7 @@ export const useStore = create<State>((set, get) => ({
       heart: {
         pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.',
         valves: '🚪 Turn Sounds on — valve flaps pulse with lub-dub even outside the Valves chip.',
-        circulation: '🔁 Blue lung loop brightens here — open Blood → Lung loop for the full pulmonary tour.',
+        circulation: '🔁 Blue blood loop + cyan airway bubbles preview — open Lungs → Airways for the full wind path.',
       },
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
@@ -153,11 +153,15 @@ export const useStore = create<State>((set, get) => ({
       },
       ears: {
         drum: '🥁 Turn Sounds on — drums and cyan waves pulse with heartbeat ripples in the mix.',
+        cochlea: '🐚 Sounds on lights the yellow stem to the brain — same nerve highway as Nerves.',
+      },
+      lungs: {
+        airways: '🌬️ Cyan bubbles preview on other chips — see them boosted on Heart → Two loops.',
+        diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.',
       },
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
       },
-      lungs: { diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.' },
       muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
       mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
       bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
