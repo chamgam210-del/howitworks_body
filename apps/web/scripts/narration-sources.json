@@ -368,7 +368,12 @@
       [
         "edgeglue",
         "Edge glue",
-        "Edge glue is the glue beads that cement seal clamp to the air–blood rim — sticky finish on the barrier. Peel the pale **glue beads** on **Seal clamp** **epi rings** — mesh nest."
+        "Edge glue is the glue beads that cement seal clamp to the air–blood rim — sticky finish on the barrier. Peel **glue beads**, then tap **rim weld** **weld seam** that fuses the edge — glue → weld, one nest."
+      ],
+      [
+        "rimweld",
+        "Rim weld",
+        "Rim weld is the weld seam after edge glue — a fused barrier rim that stops leaks. Peel the pale **weld seam** on **Edge glue** **glue beads** — mesh nest."
       ],
       [
         "macrophage",
@@ -815,7 +820,12 @@
       [
         "timingpush",
         "Timing push",
-        "Timing push is the push pulse after bushy drive — a sharpened beat that locks coincidence timing. Peel the bright **push pulse** on **Bushy drive** **drive sparks** — mesh nest."
+        "Timing push is the push pulse after bushy drive — a sharpened beat that locks coincidence timing. Peel **push pulse**, then tap **coincide lock** **lock gate** that seals the beat — push → gate, one nest."
+      ],
+      [
+        "coincidelock",
+        "Coincide lock",
+        "Coincide lock is the lock gate after timing push — a sealed coincidence window for bushy timing. Peel the bright **lock gate** on **Timing push** **push pulse** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1131,7 +1141,12 @@
       [
         "chewshield",
         "Chew shield",
-        "Chew shield is the shield cap after bite guard — a hard cover over the chew edge of healed enamel. Peel the green **shield cap** on **Bite guard** **bite rim** — mesh nest."
+        "Chew shield is the shield cap after bite guard — a hard cover over the chew edge of healed enamel. Peel **shield cap**, then tap **grind pad** **wear plate** that takes the grind — cap → plate, one nest."
+      ],
+      [
+        "grindpad",
+        "Grind pad",
+        "Grind pad is the wear plate after chew shield — a sacrificial plate that takes chewing force. Peel the green **wear plate** on **Chew shield** **shield cap** — mesh nest."
       ],
       [
         "tongue",
@@ -1589,7 +1604,12 @@
       [
         "mapanchor",
         "Map anchor",
-        "Map anchor is the anchor stub after place lock — a staked place tag on the auditory map. Peel the deep **anchor stub** on **Place lock** **lock pin** — mesh nest."
+        "Map anchor is the anchor stub after place lock — a staked place tag on the auditory map. Peel **anchor stub**, then tap **grid stake** **stake peg** that pins the grid — stub → peg, one nest."
+      ],
+      [
+        "gridstake",
+        "Grid stake",
+        "Grid stake is the stake peg after map anchor — a peg that pins place onto the auditory grid. Peel the deep **stake peg** on **Map anchor** **anchor stub** — mesh nest."
       ],
       [
         "nigra",
