@@ -168,7 +168,12 @@
       [
         "larynx",
         "Larynx",
-        "The larynx holds your vocal cords — they buzz as air rushes through to make speech and singing. Peel the pink **voice ring** over the trachea top; **Epiglottis** **lid flip** guards the airway while swallowing. Mouth → **Swallow** **throat wave** shares timing — puff **voice box** / **hum breeze** on exhale."
+        "The larynx holds your vocal cords — they buzz as air rushes through to make speech and singing. Peel the pink **voice ring**, then tap **Vocal folds** **fold hum** for the vibrating ribbons — one click, one layer. **Epiglottis** **lid flip** still guards swallow."
+      ],
+      [
+        "vocalfolds",
+        "Vocal folds",
+        "Vocal folds are twin soft ribbons in the larynx that slap together on air — that buzz is your voice. Peel the coral **fold hum** bands inside the **voice ring**; **Airways** **hum breeze** still blows from below — peel deeper, not more HUD text."
       ],
       [
         "sacs",
@@ -410,7 +415,12 @@
       [
         "organofcorti",
         "Organ of Corti",
-        "The organ of Corti is the cochlea’s sensory strip — outer and inner hair cells plus supporting cells, laid out like piano keys by pitch. Peel the rose **piano strip** on the spiral wall; **Stria vascularis** **ion rail** charges the bath — puff **piano strip** / **cochlea leap**."
+        "The organ of Corti is the cochlea’s sensory strip — outer and inner hair cells plus supporting cells, laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Tectorial membrane** **gel roof** over the hair tips — one layer deeper."
+      ],
+      [
+        "tectorial",
+        "Tectorial membrane",
+        "The tectorial membrane is a soft gel roof that shears across hair-cell tips when the basilar membrane rocks — that shear is how sound becomes a nerve zap. Peel the pale **gel roof** over **Organ of Corti** **piano strip**; **Hair cells** **hair comb** bend underneath."
       ],
       [
         "stria",
@@ -501,7 +511,12 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Mouth → **Tongue** shares **taste rinse** over shields between chews — puff **taste rinse**; **wet grind** while chewing. **rinse wet** with **Saliva**."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. Peel the pearly **shield wrap**, then tap **Dentin** **ivory core** under the shell — enamel → dentin, one click each. **Gingiva** **gum cuff** still seals the neck."
+      ],
+      [
+        "dentin",
+        "Dentin",
+        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel the peach **ivory core** under each **Enamel** shield; **Gingiva** **gum cuff** still hugs the neck — go deeper by mesh, not HUD dump."
       ],
       [
         "tongue",
@@ -704,17 +719,22 @@
       [
         "meninges",
         "Meninges",
-        "Three membrane layers wrap the brain and cord. Peel the faint **brain wrap**, then tap **Dura mater** **tough wrap** for the outer leather coat, or **CSF** for the fluid bath between softer layers — one click, one layer."
+        "Three membrane layers wrap the brain and cord. Peel **brain wrap**, then nest **Dura** **tough wrap** → **Arachnoid** **web veil** → **CSF** bath — one click, one layer."
       ],
       [
         "dura",
         "Dura mater",
-        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel the ivory **tough wrap** shell under **Meninges**; **CSF** **csf float** pools beneath softer layers — puff **tough wrap** / **wrap guard**."
+        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel the ivory **tough wrap**; next tap **Arachnoid** **web veil** for the spider-web middle coat — CSF still floats deeper."
+      ],
+      [
+        "arachnoid",
+        "Arachnoid mater",
+        "The arachnoid is the middle meningeal layer — a wispy spider-web coat under the dura. Peel the silver **web veil** shell; **CSF** **csf float** pools in the space beneath — dura → arachnoid → fluid, one nest at a time."
       ],
       [
         "csf",
         "Cerebrospinal fluid",
-        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads inside the meningeal shell; **Dura mater** **tough wrap** is the outer coat — puff **csf float** / **stem split** down the canal."
+        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads under the **Arachnoid** **web veil**; **Dura** is the outer leather — puff **csf float** / **stem split** down the canal."
       ],
       [
         "hypothalamus",
