@@ -84,10 +84,34 @@ function Welcome() {
         <div className="big-emoji">👋🧒</div>
         <h1>Hi, I'm Milo!</h1>
         <p>My body is busy right now. Can you see my tummy going up and down? That is me breathing!</p>
+        <ol className="onboard-steps">
+          <li><span>1</span> Press <b>Look inside</b> 🔍</li>
+          <li><span>2</span> Tap a glowing dot ❤️</li>
+          <li><span>3</span> Try <b>Jump!</b> 🏃</li>
+        </ol>
         <button className="btn big go" onClick={() => { start(); unlockAudio() }}>
           🚀 <b>Let's explore!</b>
         </button>
       </div>
+    </div>
+  )
+}
+
+function HandoffBanner({ text }: { text: string }) {
+  return <div className="handoff" role="status">{text}</div>
+}
+
+function TourProgress() {
+  const visited = useStore((s) => s.visited)
+  const part = useStore((s) => s.part)
+  if (part === 'body' && !visited.length) return null
+  return (
+    <div className="tour-progress" aria-label={`Explored ${visited.length} of ${TOUR.length} parts`}>
+      {TOUR.map((p) => (
+        <span key={p} className={'dot' + (visited.includes(p) ? ' done' : '') + (part === p ? ' here' : '')} title={PARTS[p].title}>
+          {PARTS[p].emoji}
+        </span>
+      ))}
     </div>
   )
 }
@@ -100,8 +124,12 @@ function Ending() {
     <div className="overlay">
       <div className="overlay-card">
         <div className="big-emoji">{'⭐'.repeat(Math.min(3, Math.max(1, Math.ceil(visited.length / 2))))}</div>
-        <h1>Great exploring!</h1>
-        <p>You looked at {visited.length} of {TOUR.length} body parts.{left.length ? ' Want to see more?' : ' You saw them all!'}</p>
+        <h1>{visited.length >= TOUR.length ? 'You saw everything!' : 'Nice job exploring!'}</h1>
+        <p>
+          {visited.length >= TOUR.length
+            ? 'You peeked at all six body parts. Milo is proud of you!'
+            : `You looked at ${visited.length} special ${visited.length === 1 ? 'place' : 'places'}.${left.length ? ' Want one more before you go?' : ''}`}
+        </p>
         {left.length > 0 && <p className="overlay-sub">Still to try:</p>}
         <div className="picker">
           {left.map((p) => (
@@ -119,16 +147,18 @@ function Ending() {
   )
 }
 
-function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, visited: Part[]): string | null {
+function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, visited: Part[], next: Part | null): string | null {
   if (part === 'body') {
     if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
     if (excite && inside) return 'Tap the Heart to see it race! ❤️'
     if (!inside && visited.length === 0) return 'Press Look inside to peek under my skin!'
-    if (inside && visited.length === 0) return 'Tap a glowing button, or try Jump! 🏃'
+    if (inside && visited.length === 0) return 'Try the Heart first — tap the dot or the chip below! ❤️'
+    if (inside && next && visited.length > 0) return `Tap a dot, or open ${PARTS[next].title} with the buttons below!`
+    if (!inside && next && visited.length >= 1) return `Ready for ${PARTS[next].title}? Look inside and tap the dot! ${PARTS[next].emoji}`
     return null
   }
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : 'Everything works harder when you run!'
-  if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more, or try Jump!`
+  if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
   return null
 }
 
@@ -160,15 +190,27 @@ export function UI() {
   const welcome = useStore((s) => s.welcome)
   const ending = useStore((s) => s.ending)
   const visited = useStore((s) => s.visited)
+  const handoff = useStore((s) => s.handoff)
   const next = st.nextPart()
-  const hintRaw = hintFor(part, sub, inside, excite, visited)
+  const hintRaw = hintFor(part, sub, inside, excite, visited, next)
   const [hintGone, setHintGone] = useState(false)
+  const [handoffGone, setHandoffGone] = useState(false)
   useEffect(() => {
     setHintGone(false)
     const t = setTimeout(() => setHintGone(true), 6000)
     return () => clearTimeout(t)
   }, [hintRaw])
+  useEffect(() => {
+    setHandoffGone(false)
+    if (!handoff) return
+    const t = setTimeout(() => {
+      setHandoffGone(true)
+      useStore.setState({ handoff: null })
+    }, 4500)
+    return () => clearTimeout(t)
+  }, [handoff])
   const hint = hintGone ? null : hintRaw
+  const handoffShow = handoff && !handoffGone && !welcome && !ending
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0
 
   return (
@@ -207,6 +249,7 @@ export function UI() {
           <div className="hud-item"><span id="hud-heart">❤️</span><b id="hud-bpm">75</b><small>beats/min</small></div>
           <div className="hud-item"><span id="hud-lung">🫁</span><b id="hud-br">15</b><small>breaths/min</small></div>
         </div>
+        <TourProgress />
         <div className="crumbs">
           {focused && (
             <>
@@ -225,7 +268,8 @@ export function UI() {
       </div>
 
       <div className="bottom">
-        {hint && <div className="hint">{hint}</div>}
+        {handoffShow && <HandoffBanner text={handoff} />}
+        {hint && !handoffShow && <div className="hint">{hint}</div>}
         <div className={'card' + (focused ? '' : ' bodycard')} style={{ ['--accent' as any]: info.color }}>
           <div className="card-head">
             <span className="card-emoji">{subInfo ? subInfo.emoji : info.emoji}</span>
@@ -257,6 +301,12 @@ export function UI() {
           )}
         </div>
         <div className="actions">
+          {focused && next && (
+            <button className="btn big next" onClick={() => st.focusPart(next)}>
+              {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
+            </button>
+          )}
+          <div className="actions-row">
           {part === 'eye' && (
             <button className={'btn big' + (flash ? ' on' : '')} onClick={st.toggleFlash}>
               🔦 <b>{flash ? 'Lights off' : 'Flashlight'}</b>
@@ -268,17 +318,13 @@ export function UI() {
           <button className={'btn big jump' + (excite ? ' on' : '')} onClick={st.toggleExcite}>
             🏃 <b>{excite ? 'Rest' : 'Jump!'}</b>
           </button>
-          {focused && next && (
-            <button className="btn big next" onClick={() => st.focusPart(next)}>
-              {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
-            </button>
-          )}
           {!focused && visited.length > 0 && (
-            <button className="btn big" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
+            <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
           )}
           <button className={'btn big inside' + (nudgeInside ? ' nudge' : '') + (inside || focused ? ' on' : '')} onClick={() => (focused ? st.focusPart('body') : st.toggleInside())}>
             {focused ? '🧒' : inside ? '🙈' : '🔍'} <b>{focused ? 'Whole body' : inside ? 'Cover up' : 'Look inside'}</b>
           </button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { PARTS } from './data'
 import { world } from './materials'
 
 export type Part = 'body' | 'arm' | 'eye' | 'heart' | 'lungs' | 'brain' | 'tummy'
@@ -8,6 +9,8 @@ export const TOUR: Part[] = ['heart', 'lungs', 'brain', 'eye', 'arm', 'tummy']
 interface State {
   welcome: boolean
   startPlay: () => void
+  handoff: string | null
+  peeked: boolean
   visited: Part[]
   ending: boolean
   setEnding: (e: boolean) => void
@@ -38,10 +41,12 @@ const skipWelcome = navigator.webdriver && !location.search.includes('welcome=1'
 export const useStore = create<State>((set, get) => ({
   welcome: !skipWelcome,
   startPlay: () => set({ welcome: false }),
+  handoff: null,
+  peeked: false,
   visited: [],
   ending: false,
   setEnding: (ending) => set({ ending }),
-  rest: () => { world.peel = 0; set({ ending: false, excite: false, part: 'body', sub: null, inside: false, peelTarget: 0 }) },
+  rest: () => { world.peel = 0; set({ ending: false, excite: false, part: 'body', sub: null, inside: false, peelTarget: 0, handoff: null }) },
   nextPart: () => {
     const { visited, part } = get()
     const todo = TOUR.filter((p) => p !== part && !visited.includes(p))
@@ -53,7 +58,11 @@ export const useStore = create<State>((set, get) => ({
   sub: null,
   inside: false,
   peelTarget: 0,
-  setPeel: (v) => set({ peelTarget: v, inside: v > 0.5 }),
+  setPeel: (v) => {
+    const peeked = get().peeked || v > 0.45
+    const handoff = !get().peeked && v > 0.45 ? 'Nice! Tap a glowing dot on my body.' : get().handoff
+    set({ peelTarget: v, inside: v > 0.5, peeked, handoff })
+  },
   side: 1,
   excite: false,
   flash: false,
@@ -66,9 +75,30 @@ export const useStore = create<State>((set, get) => ({
     if (part === 'body') {
       const done = visited.length >= 3 && !(window as any).__endingShown
       if (done) (window as any).__endingShown = true
-      set({ part, sub: null, side: side ?? get().side, ending: done ? true : ending })
+      const next = get().nextPart()
+      const handoff =
+        done || ending
+          ? null
+          : next && visited.length > 0
+            ? `Back on the outside — try ${next} next, or tap Next inside a part!`
+            : null
+      set({ part, sub: null, side: side ?? get().side, ending: done ? true : ending, handoff })
     } else {
-      set({ part, sub: null, side: side ?? get().side, inside: true, peelTarget: 1, visited: visited.includes(part) ? visited : [...visited, part] })
+      const first = !visited.includes(part)
+      const tourIdx = TOUR.indexOf(part)
+      const handoff = first
+        ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Let's explore your ${part === 'eye' ? 'eyes' : part}! ${PARTS[part].emoji}`
+        : null
+      set({
+        part,
+        sub: null,
+        side: side ?? get().side,
+        inside: true,
+        peelTarget: 1,
+        visited: visited.includes(part) ? visited : [...visited, part],
+        handoff,
+        peeked: true,
+      })
     }
   },
   setSub: (sub) => set({ sub }),
@@ -77,7 +107,16 @@ export const useStore = create<State>((set, get) => ({
     if (sub) set({ sub: null })
     else if (part !== 'body') get().focusPart('body')
   },
-  toggleInside: () => set((s) => ({ inside: s.peelTarget < 0.5, peelTarget: s.peelTarget < 0.5 ? 1 : 0 })),
+  toggleInside: () =>
+    set((s) => {
+      const open = s.peelTarget < 0.5
+      return {
+        inside: open,
+        peelTarget: open ? 1 : 0,
+        peeked: s.peeked || open,
+        handoff: !s.peeked && open ? 'Nice! Tap a glowing dot on my body.' : s.handoff,
+      }
+    }),
   toggleExcite: () => set((s) => ({ excite: !s.excite })),
   setReading: (reading) => set({ reading }),
 }))
