@@ -422,7 +422,7 @@ export function armNextSub(sub: string | null): string | null {
 
 /** Core explore ladders — one click = one layer (no N+2 flood). */
 export const TUMMY_ZOOM_LADDER = ['stomach', 'gut', 'bile', 'pancreas', 'liver'] as const
-export const LUNGS_ZOOM_LADDER = ['airways', 'sacs', 'diaphragm', 'smell', 'nares', 'turbinates', 'sinuses'] as const
+export const LUNGS_ZOOM_LADDER = ['smell', 'nares', 'turbinates', 'sinuses', 'airways', 'bronchioles', 'alveolarduct', 'sacs', 'diaphragm', 'larynx', 'vocalfolds'] as const
 export const HEART_ZOOM_LADDER = ['ventricles', 'atria', 'valves', 'pacemaker', 'circulation', 'vessels'] as const
 export const KIDNEY_ZOOM_LADDER = ['filter', 'nephron', 'adh', 'bladder', 'out'] as const
 
@@ -448,10 +448,10 @@ const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
 
 /** Outside → inside order per head tour (each step zooms deeper). */
 export const HEAD_SUB_LADDER: Partial<Record<Part, readonly string[]>> = {
-  eye: ['cornea', 'conjunctiva', 'limbus', 'sclera', 'pupil', 'iris', 'lens', 'zonules', 'ciliary', 'aqueous', 'schlemm', 'vitreous', 'choroid', 'retina', 'rpe', 'macula', 'fovea', 'opticdisc', 'opticnerve', 'chiasm', 'tears', 'lacrimal', 'nasolacrimal', 'meibomian'],
-  ears: ['outer', 'pinna', 'tragus', 'cerumen', 'mastoid', 'drum', 'tympanic', 'tympaniccavity', 'ossicles', 'malleus', 'incus', 'stapes', 'stapedius', 'tensortympani', 'ovalwindow', 'roundwindow', 'cochlea', 'haircells', 'organofcorti', 'stria', 'endolymph', 'perilymph', 'vestibule', 'utricle', 'saccule', 'otoliths', 'canalloops', 'cupula', 'eustachian', 'balance', 'brain'],
-  mouth: ['teeth', 'enamel', 'gingiva', 'tongue', 'taste', 'palate', 'uvula', 'chew', 'masseter', 'buccinator', 'temporalis', 'chorda', 'scm', 'swallow', 'epiglottis', 'saliva', 'glands', 'parotid', 'submandibular', 'sublingual', 'tonsils', 'adenoids'],
-  brain: ['sensory', 'olfactorytract', 'olfactorybulb', 'brainstem', 'meninges', 'csf', 'thalamus', 'hypothalamus', 'hemispheres', 'corpus', 'zaps', 'memory', 'pineal', 'cerebellum', 'balance'],
+  eye: ['cornea', 'conjunctiva', 'limbus', 'sclera', 'pupil', 'iris', 'lens', 'zonules', 'ciliary', 'aqueous', 'schlemm', 'vitreous', 'choroid', 'retina', 'rpe', 'macula', 'fovea', 'opticdisc', 'opticnerve', 'chiasm', 'tears', 'caruncle', 'lacrimal', 'nasolacrimal', 'meibomian'],
+  ears: ['outer', 'pinna', 'tragus', 'cerumen', 'mastoid', 'drum', 'tympanic', 'tympaniccavity', 'ossicles', 'malleus', 'incus', 'stapes', 'stapedius', 'tensortympani', 'ovalwindow', 'roundwindow', 'cochlea', 'basilar', 'haircells', 'organofcorti', 'tectorial', 'stria', 'endolymph', 'perilymph', 'vestibule', 'utricle', 'saccule', 'otoliths', 'canalloops', 'ampulla', 'crista', 'cupula', 'eustachian', 'balance', 'brain'],
+  mouth: ['teeth', 'enamel', 'dentin', 'pulp', 'gingiva', 'periodontal', 'tongue', 'taste', 'palate', 'uvula', 'chew', 'masseter', 'buccinator', 'temporalis', 'chorda', 'scm', 'swallow', 'epiglottis', 'saliva', 'glands', 'parotid', 'submandibular', 'sublingual', 'tonsils', 'adenoids'],
+  brain: ['sensory', 'olfactorytract', 'olfactorybulb', 'brainstem', 'meninges', 'dura', 'arachnoid', 'pia', 'choroidplexus', 'csf', 'thalamus', 'hypothalamus', 'hemispheres', 'corpus', 'zaps', 'memory', 'pineal', 'cerebellum', 'balance'],
 }
 
 export function headSubTier(part: Part, sub: string | null) {
