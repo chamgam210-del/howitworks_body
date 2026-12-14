@@ -58,9 +58,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - **Easy to control.** Big buttons: previous step, pause/play, replay, next step, and a big home button. Step dots are tappable too.
 - **Easy to find.** Pick a layer (**Me**, **Inside**, **Bones**, **Muscles**), then tap a big picture in the part strip, or tap a sparkle on the 3D body. Visible turn buttons rotate the body, and dragging and pinching still work.
 - **Grown-ups only settings.** The gear opens a times-table question first; behind it are the language picker, read-aloud and sound switches and the voice installer. Research notes: [`docs/kids-ux-research.md`](docs/kids-ux-research.md).
-- **Playful voice.** A different pitch and speed per body part, a spoken cheer before each explanation, and small synthesised sound effects (no audio files). Better voice options with costs: [`docs/voice-options.md`](docs/voice-options.md).
+- **Cartoon narrator voice.** Every caption, fact and cheer has a warm, friendly narrator clip in all 12 languages, pre-generated offline with free open models (Kokoro for English, Chatterbox Multilingual for the rest) and bundled as small Ogg Opus files, so the app still needs no network. The phone's own voice, with a different pitch and speed per body part, is only the fallback for a line without a clip. Small synthesised sound effects play too. See [`docs/narrator-voice.md`](docs/narrator-voice.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and, for paid upgrades, [`docs/voice-options.md`](docs/voice-options.md).
 - **12 languages**: English, Spanish, French, German, Portuguese, Italian, Arabic (right-to-left), Hindi, Mandarin Chinese (Simplified), Japanese, Korean and Russian. See below.
-- **Read aloud** is on by default (speaker button): captions are spoken by the phone's offline text-to-speech engine in the app language.
+- **Read aloud** is on by default (speaker button): the narrator clips play in the app language.
 - Skin-tone button (6 tones), portrait and landscape.
 - No ads, no accounts, no network, no data collection.
 
@@ -75,6 +75,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 > **Translations should be reviewed by native speakers.** They were written to be simple and child-friendly, but they were not checked by native-speaker reviewers or by child-development or medical experts yet. Please review each language before publishing. Mandarin currently uses Simplified Chinese for all Chinese devices, and Japanese is written mostly in hiragana so young children can read it.
 
 ### Read-aloud
+
+The bundled narrator clips play first (no voice to install). Everything below describes the fallback to the phone's own engine, used only for a line that has no clip:
 
 - Uses Android `TextToSpeech` **in the selected language**, and **only on-device voices**: voices that need the internet are never chosen, and each request asks the engine not to use network synthesis. The app itself has no `INTERNET` permission.
 - If the phone has **no offline voice for the language**, the app does not read with a wrong-language voice. The speaker button then asks a grown-up (through the gate) and a friendly dialog explains that a voice is needed and offers **Get the voice** (opens the phone's text-to-speech data install screen, or its text-to-speech settings) or **Not now**. Everything else keeps working without sound.
@@ -101,12 +103,12 @@ Kotlin, Jetpack Compose and Material 3. Everything is original and procedural.
 - `content/PartCatalog.kt`: string resources, colours and animation for each part.
 - `scenes/`: the 18 explanation animations (`SenseScenes`, `HeartLungScenes`, `DigestScenes`, `BoneScenes`, `MuscleScenes`) built from shared cartoon pieces in `SceneToolkit`, drawn on a 100 x 100 virtual canvas and driven by a looping clock split into three steps. They contain no text, so they work in every language.
 - `i18n/AppLanguage.kt`: supported languages and the locale override used by the in-app picker.
-- `speech/`: offline-only text-to-speech wrapper with missing-voice handling (`Speaker`), per-part voices (`VoiceProfiles`) and synthesised sound effects (`SoundFx`).
+- `speech/`: the narrator clip player (`NarrationClips`), the offline text-to-speech fallback with missing-voice handling (`Speaker`), per-part fallback voices (`VoiceProfiles`) and synthesised sound effects (`SoundFx`). `tools/narration/`: the scripts that generate the clips.
 - `ui/`: home screen, 3D viewer, explanation screen with step controls, parent gate, settings, language picker, and code-drawn icons.
 
 ## Licensing and privacy
 
-- **No third-party models, images, fonts or audio.** All geometry and animations are code-generated for this project. Emoji and flags on buttons come from the device's system font. Compose, Material 3 and AndroidX are Apache 2.0.
+- **No third-party code, models, images or fonts ship in the app.** All geometry and animations are code-generated for this project. The narration clips are audio generated with Kokoro (Apache-2.0) and Chatterbox (MIT); see `THIRD_PARTY_NOTICES.md`. Emoji and flags on buttons come from the device's system font. Compose, Material 3 and AndroidX are Apache 2.0.
 - No `INTERNET` permission, backups disabled. Only three preferences (skin tone, read-aloud, sounds, language) are stored locally. Speech uses the device's own engine.
 
 ## Known limitations and open decisions

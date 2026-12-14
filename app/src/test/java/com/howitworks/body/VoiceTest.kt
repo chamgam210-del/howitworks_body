@@ -16,6 +16,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNotNull
+import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +37,10 @@ class VoiceTest {
     val rule = createEmptyComposeRule()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+
+    // These tests are about the phone's own voice, which is the fallback when a line has no recorded clip.
+    @Before fun withoutRecordedNarration() { com.howitworks.body.speech.NarrationClips.enabled = false }
+    @After fun withRecordedNarration() { com.howitworks.body.speech.NarrationClips.enabled = true }
 
     private fun voice(locale: Locale, network: Boolean) =
         Voice("${locale.toLanguageTag()}-${if (network) "net" else "local"}", locale, Voice.QUALITY_HIGH, Voice.LATENCY_LOW, network, emptySet())

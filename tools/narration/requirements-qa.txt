@@ -1,0 +1,4 @@
+# Quality check (qa.py). ffmpeg with libopus must be on the PATH for qa.py and encode.py.
+faster-whisper==1.2.1
+numpy
+pykakasi==2.3.0  # only used to compare Japanese in kana, never shipped

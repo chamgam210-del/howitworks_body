@@ -30,7 +30,8 @@ enum class VoiceState {
 class VoiceProfile(val pitch: Float, val rate: Float)
 
 /**
- * Read-aloud using the device's own text-to-speech engine, in the language of the app.
+ * Read-aloud in the language of the app. The cartoon narrator's pre-recorded clips ([NarrationClips]) come first;
+ * for any line without a clip, and for languages without clips, the device's own text-to-speech engine reads it.
  *
  * Only on-device voices are used: voices that need the network are never selected, and every request also
  * asks the engine not to use network synthesis. When there is no offline voice for [locale] the state becomes
@@ -44,8 +45,13 @@ class Speaker(private val appContext: Context, val locale: Locale) {
         putBoolean(TextToSpeech.Engine.KEY_FEATURE_NETWORK_SYNTHESIS, false)
     }
 
-    var state by mutableStateOf(VoiceState.Loading)
-        private set
+    private val clips = NarrationClips.load(appContext, locale)
+    private val clipPlayer = ClipPlayer(appContext.assets) { speaking = it }
+
+    private var ttsState by mutableStateOf(VoiceState.Loading)
+
+    /** With bundled narration for this language nothing needs installing, so reading aloud is always ready. */
+    val state: VoiceState get() = if (clips.isAvailable) VoiceState.Ready else ttsState
     var speaking by mutableStateOf(false)
         private set
 
@@ -65,11 +71,11 @@ class Speaker(private val appContext: Context, val locale: Locale) {
 
     private fun finishInit(engine: TextToSpeech) {
         if (initStatus != TextToSpeech.SUCCESS) {
-            state = VoiceState.Unavailable
+            ttsState = VoiceState.Unavailable
             return
         }
-        state = if (selectOfflineVoice(engine)) VoiceState.Ready else VoiceState.MissingVoice
-        if (state == VoiceState.Ready) {
+        ttsState = if (selectOfflineVoice(engine)) VoiceState.Ready else VoiceState.MissingVoice
+        if (ttsState == VoiceState.Ready) {
             engine.setSpeechRate(0.92f)
             engine.setPitch(1.1f)
             engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -104,8 +110,15 @@ class Speaker(private val appContext: Context, val locale: Locale) {
     }
 
     fun speak(text: String, profile: VoiceProfile = DEFAULT_PROFILE, cheer: String? = null) {
+        clips.pathFor(text)?.let { clip ->
+            val played = clipPlayer.play(listOfNotNull(cheer?.let(clips::pathFor), clip))
+            if (played) {
+                tts?.stop()
+                return
+            }
+        }
         val engine = tts ?: return
-        if (!ready) return
+        if (ttsState != VoiceState.Ready) return
         var queue = TextToSpeech.QUEUE_FLUSH
         if (cheer != null) {
             // a short, higher and faster exclamation first, then the caption in the character's own voice
@@ -124,15 +137,17 @@ class Speaker(private val appContext: Context, val locale: Locale) {
     }
 
     fun stop() {
+        clipPlayer.stop()
         tts?.stop()
         speaking = false
     }
 
     fun shutdown() {
+        clipPlayer.stop()
         tts?.stop()
         tts?.shutdown()
         tts = null
-        state = VoiceState.Unavailable
+        ttsState = VoiceState.Unavailable
     }
 
     /** Opens the system screen where the voice data for this language can be downloaded. Returns false if there is none. */

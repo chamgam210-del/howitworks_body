@@ -8,6 +8,10 @@ android {
     namespace = "com.howitworks.body"
     compileSdk = 35
 
+    androidResources {
+        noCompress += "ogg"
+    }
+
     defaultConfig {
         applicationId = "com.howitworks.body"
         minSdk = 29

@@ -1,5 +1,7 @@
 # Making the voice more cartoony: now and next
 
+> **Update:** option B/D below was done with free open models. The app now bundles a pre-generated narrator in all 12 languages (Kokoro for English, Chatterbox Multilingual for the rest, both commercial-use licences). See [`narrator-voice.md`](narrator-voice.md). The paid options here remain the route to an even more characterful voice.
+
 ## What the app does now (on-device, free, no network)
 
 The app still uses only the phone's own offline text-to-speech engine, because the app has no internet permission and no data leaves the device. On top of it:
