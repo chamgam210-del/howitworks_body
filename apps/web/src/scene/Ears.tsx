@@ -576,7 +576,7 @@ export function Ears() {
       fluidIM.current.instanceMatrix.needsUpdate = true
     }
     const soundOn = st.sound
-    const drumTeach = st.part === 'ears' && st.sub === 'drum'
+    const drumTeach = st.part === 'ears' && (st.sub === 'drum' || st.sub === 'ossicles')
     const valvePrev = st.part === 'heart' && st.sub === 'valves'
     const pacePrev = st.part === 'heart' && st.sub === 'pacemaker'
     const listen = soundOn || drumTeach || valvePrev || pacePrev

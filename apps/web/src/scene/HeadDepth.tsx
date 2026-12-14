@@ -58,20 +58,59 @@ function SensoryEyeEarWeaveLink() {
   )
 }
 
+function OssicleDrumCochleaLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const oss = part === 'ears' && sub === 'ossicles'
+  const drum = part === 'ears' && sub === 'drum'
+  const coch = part === 'ears' && sub === 'cochlea'
+  if (!oss && !drum && !coch) return null
+  const amp = [V(-0.38, 2.8, -0.02), V(-0.36, 2.81, -0.04), V(-0.33, 2.83, -0.06), V(-0.33, 2.84, -0.05)]
+  const ripple = life.soundRipple * (drum || oss ? 1.4 : 1)
+  const spd = 0.35 + ripple * 0.55 + (oss ? 0.12 : 0)
+  return (
+    <>
+      <Pulses poly={amp} count={oss || drum ? 6 : 4} speed={spd} size={0.011} color="#ffe8cc" sys="ears" phase={0.1} />
+      <Pulses poly={amp} count={coch || oss ? 5 : 3} speed={spd * 0.9} size={0.01} color="#fff36b" sys="nerves" phase={0.4} />
+    </>
+  )
+}
+
+function ChiasmHemisphereLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chiasm = part === 'eye' && sub === 'chiasm'
+  const retina = part === 'eye' && sub === 'retina'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  const sensory = part === 'brain' && sub === 'sensory'
+  if (!chiasm && !retina && !hemi && !sensory) return null
+  const splitL = [V(0, 2.88, 0.1), V(-0.08, 2.92, 0.06), V(-0.12, 2.96, 0.04)]
+  const splitR = [V(0, 2.88, 0.1), V(0.08, 2.92, 0.06), V(0.12, 2.96, 0.04)]
+  return (
+    <>
+      <Pulses poly={splitL} count={chiasm || hemi ? 5 : 4} speed={0.36} size={0.012} color="#ff9ecf" sys="brain" />
+      <Pulses poly={splitR} count={chiasm || hemi ? 5 : 4} speed={0.36} size={0.012} color="#9ecbff" sys="brain" phase={0.2} />
+    </>
+  )
+}
+
 function HeadPortals() {
   const mat = useMemo(() => portalMat(), [])
   const refs = useRef<THREE.Mesh[]>([])
-  const show = useStore((s) => s.part === 'brain' && s.sub === 'sensory')
+  const headFocus = useStore((s) => {
+    if (s.part === 'brain' && s.sub === 'sensory') return true
+    return s.part === 'eye' || s.part === 'ears' || (s.part === 'lungs' && s.sub === 'smell')
+  })
 
   useFrame(() => {
     const peel = world.peel
     const on = peel > 0.45
-    const pulse = show ? 0.55 + 0.25 * Math.sin(life.t * 3.5) : 0.25 + 0.1 * Math.sin(life.t * 2)
+    const pulse = headFocus ? 0.55 + 0.25 * Math.sin(life.t * 3.5) : 0.25 + 0.1 * Math.sin(life.t * 2)
     for (const m of refs.current) {
       if (!m) continue
       m.visible = on
       const matObj = m.material as THREE.MeshStandardMaterial
-      matObj.opacity = show ? 0.42 : 0.22
+      matObj.opacity = headFocus ? 0.42 : 0.22
       matObj.emissiveIntensity = pulse
     }
   })
@@ -81,6 +120,9 @@ function HeadPortals() {
     { pos: [0.13, 2.83, 0.4], scale: 0.065, part: 'eye', sub: 'cornea' },
     { pos: [-0.4, 2.8, 0.02], scale: 0.07, part: 'ears', sub: 'outer', side: -1 },
     { pos: [0.4, 2.8, 0.02], scale: 0.07, part: 'ears', sub: 'outer', side: 1 },
+    { pos: [-0.35, 2.81, -0.03], scale: 0.045, part: 'ears', sub: 'ossicles', side: -1 },
+    { pos: [0.35, 2.81, -0.03], scale: 0.045, part: 'ears', sub: 'ossicles', side: 1 },
+    { pos: [0, 2.88, 0.11], scale: 0.05, part: 'eye', sub: 'chiasm' },
     { pos: [0, 2.72, 0.38], scale: 0.055, part: 'lungs', sub: 'smell' },
   ]
 
@@ -138,11 +180,85 @@ function NoseOlfactory() {
   )
 }
 
+function MiddleEarBones() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffc9a0', { emissiveIntensity: 0.4 }), [])
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'ossicles' || sub === 'drum' || sub === 'cochlea')
+  const ossTap = insideTap('ears', 'ears', undefined, 'ossicles')
+  const positions: [number, number, number][] = [
+    [-0.37, 2.805, -0.025],
+    [-0.35, 2.812, -0.038],
+    [-0.332, 2.824, -0.048],
+  ]
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const wiggle = on ? 0.08 + life.soundRipple * 0.14 : 0.02
+    mat.emissiveIntensity = on ? 0.45 + wiggle * Math.sin(life.t * 12) : 0.15
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).flatMap((side) =>
+        positions.map((pos, i) => (
+          <mesh
+            key={`${side}-${i}`}
+            position={[side * Math.abs(pos[0]), pos[1], pos[2]]}
+            scale={0.012 - i * 0.0015}
+            material={mat}
+            onClick={ossTap}
+            onPointerOver={hover}
+            onPointerOut={unhover}
+          >
+            <sphereGeometry args={[1, 10, 8]} />
+          </mesh>
+        )),
+      )}
+      <OssicleDrumCochleaLink />
+    </group>
+  )
+}
+
+function OpticChiasmHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#fff36b', { emissiveIntensity: 0.5 }), [])
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on =
+    (part === 'eye' && (sub === 'chiasm' || sub === 'retina')) ||
+    (part === 'brain' && (sub === 'hemispheres' || sub === 'sensory'))
+  const chiasmTap = insideTap('nerves', 'eye', undefined, 'chiasm')
+  const hemiTap = insideTap('brain', 'brain', undefined, 'hemispheres')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.6 + 0.2 * Math.sin(life.t * 3.5) : 0.2
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.88, 0.1]}>
+      <mesh scale={0.032} material={mat} onClick={chiasmTap} onPointerOver={hover} onPointerOut={unhover}>
+        <octahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[0.06, 0.04, -0.06]} scale={0.022} material={mat} onClick={hemiTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <ChiasmHemisphereLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
-  <group>
+    <group>
       <HeadPortals />
       <NoseOlfactory />
+      <MiddleEarBones />
+      <OpticChiasmHub />
     </group>
   )
 }
