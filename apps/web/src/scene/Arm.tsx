@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { sysMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
-import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
+import { Pulses, V, hover, unhover, insideTap, outsideTap, armExteriorShell } from './common'
 
 function muscleGeo(c1: string, c2: string) {
   const pts: THREE.Vector2[] = []
@@ -46,7 +46,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const upperSkinShell = useRef<THREE.Group>(null!)
   const elbowSkinShell = useRef<THREE.Group>(null!)
   const hand = useRef<THREE.Group>(null!)
-  const outsideHand = useRef<THREE.Mesh>(null!)
+  const outsideHand = useRef<THREE.Group>(null!)
 
   const m = useMemo(
     () => ({
@@ -104,19 +104,15 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     for (const im of bloodRefs.current) {
       if (im) im.visible = peeled || st.part === 'arm'
     }
-    const outside = world.peel <= 0.22 && st.part !== 'arm'
-    if (upper.current) upper.current.visible = !outside
-    if (outsideHand.current) outsideHand.current.visible = outside
-    if (upperSkinShell.current) upperSkinShell.current.visible = !outside
-    if (elbowSkinShell.current) elbowSkinShell.current.visible = !outside
+    const shell = armExteriorShell(side)
+    if (upper.current) upper.current.visible = !shell
+    if (outsideHand.current) outsideHand.current.visible = shell
+    if (upperSkinShell.current) upperSkinShell.current.visible = !shell
+    if (elbowSkinShell.current) elbowSkinShell.current.visible = !shell
     if (skinSleeve.current) {
-      skinSleeve.current.visible = outside
-      skinSleeve.current.scale.set(
-        outside ? 0.92 : 0.88,
-        outside ? 2.55 : 1.65,
-        outside ? 0.9 : 0.86,
-      )
-      skinSleeve.current.position.y = outside ? -0.52 : -0.36
+      skinSleeve.current.visible = shell
+      skinSleeve.current.scale.set(0.94, 2.72, 0.92)
+      skinSleeve.current.position.y = -0.58
     }
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15
@@ -131,7 +127,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     m.nerve.emissiveIntensity = reflexJump ? 0.55 + 0.35 * Math.sin(life.t * 9) : flexing && st.sub === 'nerves' ? 0.45 : 0.3
     const hang = (0.1 + 0.025 * life.breath) * side
     const t = life.t
-    if (skinSleeve.current && outside) skinSleeve.current.rotation.z = side * 0.02 * Math.sin(t * 1.1 + side)
+    if (skinSleeve.current && shell) skinSleeve.current.rotation.z = side * 0.02 * Math.sin(t * 1.1 + side)
     let f = 0.12 + 0.03 * Math.sin(t * 1.3)
     if (flexPing === 'biceps' && flexing) f = Math.max(f, 0.72 + 0.12 * Math.sin(t * 7))
     else if (flexPing === 'triceps' && flexing) f = Math.min(f, 0.18)
@@ -154,9 +150,9 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     tricep.current.scale.set(0.075 * (1 - f * 0.25), 0.2 * (1 + f * 0.1), 0.075 * (1 - f * 0.25))
     fore.current.scale.set(0.065 * (1 + f * 0.12), 0.2, 0.065 * (1 + f * 0.12))
     if (hand.current) {
-      const outsideHand = world.peel <= 0.22 && st.part !== 'arm'
-      hand.current.rotation.x = outsideHand ? 0.08 + 0.04 * Math.sin(t * 1.2 + side) : f * 0.35
-      hand.current.rotation.z = side * (outsideHand ? 0.06 : -0.04 * f)
+      const outHand = armExteriorShell(side)
+      hand.current.rotation.x = outHand ? 0.08 + 0.04 * Math.sin(t * 1.2 + side) : f * 0.35
+      hand.current.rotation.z = side * (outHand ? 0.06 : -0.04 * f)
     }
 
     const bloodTeach = flexing && st.sub === 'blood'
@@ -192,19 +188,25 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.36, 0, 0.02]} rotation={[0, -side * 0.05, -side * 0.04]}>
-      <mesh scale={[0.98, 0.48, 0.82]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.094, 24, 18]} />
+    <group position={[side * 0.38, -0.02, 0.02]} rotation={[0, -side * 0.05, -side * 0.045]}>
+      <mesh scale={[0.96, 0.44, 0.78]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.09, 22, 16]} />
         <primitive object={shirt} attach="material" />
       </mesh>
-      <mesh ref={skinSleeve} position={[0, -0.38, 0.016]} scale={[0.96, 1.78, 0.92]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-        <capsuleGeometry args={[0.076, 0.86, 16, 32]} />
+      <mesh ref={skinSleeve} position={[0, -0.44, 0.016]} scale={[0.96, 2.72, 0.92]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+        <capsuleGeometry args={[0.082, 0.94, 18, 36]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh ref={outsideHand} position={[0, -1.24, 0.03]} scale={[0.78, 0.56, 0.72]} visible={false} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-        <sphereGeometry args={[0.078, 16, 12]} />
-        <primitive object={skin} attach="material" />
-      </mesh>
+      <group ref={outsideHand} position={[0, -1.38, 0.04]} visible={false}>
+        <mesh scale={[0.92, 0.62, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[0.082, 18, 14]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0.02]}>
+          <circleGeometry args={[0.07, 16]} />
+          <meshBasicMaterial color="#2a1848" transparent opacity={0.18} depthWrite={false} />
+        </mesh>
+      </group>
       <group ref={upper}>
         <group ref={upperSkinShell}>
           <mesh position={[0, -0.14, 0]} scale={[1.04, 0.55, 0.92]} raycast={skinRaycast}>

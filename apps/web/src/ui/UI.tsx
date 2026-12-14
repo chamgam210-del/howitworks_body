@@ -4118,9 +4118,11 @@ export function UI() {
   const text =
     !focused && part === 'body' && chestBoth
       ? 'Tap icons on Milo. Jump! makes heart and lungs work harder.'
-      : subInfo
-        ? subInfo.text
-        : info.text
+      : !focused && part === 'body' && visited.length === 0
+        ? 'Tap an icon on Milo to start — slide 🔍 anytime to peel inside.'
+        : subInfo
+          ? subInfo.text
+          : info.text
   const next = st.nextPart()
   const armNextRung = part === 'arm' ? armNextSub(sub) : null
   const armNextRungInfo = armNextRung ? info.subs.find((s) => s.id === armNextRung) : null

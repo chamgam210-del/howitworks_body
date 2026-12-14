@@ -8,6 +8,19 @@ import { headPeelDepth, HEAD_SUB_LADDER } from '../data'
 
 const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
+/** Outside + mid-peel: one limb shell each (ideation R4 / vision v58 silhouette). */
+export const EXTERIOR_SHELL_PEEL = 0.55
+
+export function legExteriorShell() {
+  return world.peel <= EXTERIOR_SHELL_PEEL
+}
+
+export function armExteriorShell(side: 1 | -1) {
+  const st = useStore.getState()
+  if (st.part === 'arm' && st.side === side) return false
+  return world.peel <= EXTERIOR_SHELL_PEEL
+}
+
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 
 export function hover(e: any) {
