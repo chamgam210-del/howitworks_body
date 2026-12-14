@@ -10,11 +10,12 @@ function ThyroidMouthLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const thy = part === 'hormones' && sub === 'thyroid'
-  const mouth = part === 'mouth' && (sub === 'teeth' || sub === 'chew')
+  const teeth = part === 'mouth' && sub === 'teeth'
+  const mouth = teeth || (part === 'mouth' && sub === 'chew')
   if (!thy && !mouth) return null
   const path = [V(0, 2.48, 0.02), V(0.03, 2.56, 0.18), V(0.06, 2.64, 0.34)]
   return (
-    <Pulses poly={path} count={thy ? 3 : 2} speed={thy ? 0.14 : 0.09} size={0.012} color="#ff9de2" sys="hormones" />
+    <Pulses poly={path} count={thy && mouth ? 4 : teeth || thy ? 3 : 2} speed={thy ? 0.16 : teeth ? 0.13 : 0.09} size={0.012} color="#ff9de2" sys="hormones" />
   )
 }
 
@@ -97,8 +98,9 @@ export function Hormones() {
     if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
     if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s * ad)
     const mouthLink = st.part === 'mouth' && (st.sub === 'teeth' || st.sub === 'chew')
+    const teethLink = st.part === 'mouth' && st.sub === 'teeth'
     const thyOn = st.part === 'hormones' && st.sub === 'thyroid'
-    thyMat.emissiveIntensity = thyOn || mouthLink ? 0.32 + 0.22 * Math.sin(life.t * 2.5) : 0.3
+    thyMat.emissiveIntensity = thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
     thyMat.userData.mult = thyOn || mouthLink ? 1 : 0.75
   })
 

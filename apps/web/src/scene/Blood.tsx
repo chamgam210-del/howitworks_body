@@ -91,6 +91,7 @@ function CircuitView({ c }: { c: Circuit }) {
     im.current.visible = true
     const st = useStore.getState()
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
+    const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const artFocus = st.part === 'blood' && st.sub === 'arteries'
     const heartVess = st.part === 'heart' && st.sub === 'vessels'
     const veinFocus = st.part === 'blood' && st.sub === 'veins'
@@ -100,7 +101,9 @@ function CircuitView({ c }: { c: Circuit }) {
     const cellsFocus = st.part === 'blood' && st.sub === 'cells'
     const circTeach = st.part === 'heart' && st.sub === 'circulation'
     const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
-    const pulmMult = c.pulm ? (pulmFocus ? 1 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1) : circTeach ? 0.82 : sacsPrev ? 0.78 : 1
+    const pulmMult = c.pulm
+      ? (pulmFocus ? 1 : atriaPrev ? 0.74 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1)
+      : circTeach ? 0.82 : sacsPrev ? 0.78 : 1
     const artMult = !c.pulm && (artFocus || heartVess) ? (artFocus ? 1 : 0.78) : 1
     m.a.userData.mult = pulmMult * artMult
     if (!c.pulm && (artFocus || heartVess)) {

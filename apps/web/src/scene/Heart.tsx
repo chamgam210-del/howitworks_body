@@ -18,8 +18,8 @@ function PacemakerPulses({ path }: { path: THREE.Vector3[] }) {
   return (
     <Pulses
       poly={path}
-      count={link ? 8 : paceOn ? 6 : 4}
-      speed={link ? 0.7 : 0.55}
+      count={sigPrev && paceOn ? 8 : sigPrev ? 7 : paceOn ? 6 : 4}
+      speed={sigPrev ? 0.62 : link ? 0.7 : 0.55}
       size={link ? 0.022 : 0.02}
       color="#ffe066"
       sys="nerves"
@@ -106,8 +106,9 @@ export function Heart() {
       m.aorta.emissiveIntensity = 0.15
       m.pulm.emissiveIntensity = 0.12
     }
-    const atriaGlow = atriaTeach || pulmPrev
-    m.atrium.emissiveIntensity = atriaGlow ? 0.22 + 0.35 * life.atria : 0.08
+    const atriaChip = st.part === 'heart' && st.sub === 'atria'
+    const atriaGlow = atriaTeach || pulmPrev || (atriaChip && life.breath > 0.45)
+    m.atrium.emissiveIntensity = atriaGlow ? 0.22 + 0.35 * life.atria + 0.12 * life.breath : 0.08
     const a = 1 - (atriaGlow ? 0.28 : 0.22) * life.atria
     ra.current.scale.setScalar(0.085 * a)
     la.current.scale.setScalar(0.075 * a)
@@ -143,7 +144,9 @@ export function Heart() {
       const rush = (1 + life.excite * 1.2 + life.vent * 0.35) * (stressPace ? 1.55 + life.excite * 0.4 : 1)
       const flash = Math.exp(-((p - 0.05) ** 2) * (72 * rush)) * rush
       saNode.current.scale.setScalar(0.045 + flash * 0.025)
-      saMat.emissiveIntensity = paceOn ? 0.45 + flash * 0.55 : 0.1
+      saMat.emissiveIntensity = paceOn
+        ? 0.45 + flash * 0.55
+        : sigPrev ? 0.28 + 0.2 * Math.sin(life.t * 3) : 0.1
     }
   })
 

@@ -7,9 +7,10 @@ import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function BolusToStomach() {
-  const chew = useStore((s) => s.part === 'mouth' && s.sub === 'chew')
+  const chew = useStore((s) => s.part === 'mouth' && (s.sub === 'chew' || s.sub === 'teeth'))
   const stomach = useStore((s) => s.part === 'tummy' && s.sub === 'stomach')
-  const on = chew || stomach
+  const gut = useStore((s) => s.part === 'tummy' && s.sub === 'gut')
+  const on = chew || stomach || gut
   const path = useMemo(
     () => [V(0.06, 2.64, 0.4), V(0.1, 2.25, 0.32), V(0.12, 1.9, 0.22), V(0.12, 1.64, 0.12)],
     [],
@@ -18,9 +19,9 @@ function BolusToStomach() {
   return (
     <Pulses
       poly={path}
-      count={stomach ? 6 : 3}
-      speed={stomach ? 0.2 + life.chew * 0.12 : 0.1 + life.chew * 0.08}
-      size={stomach ? 0.024 : 0.018}
+      count={gut ? 7 : stomach ? 6 : 3}
+      speed={gut ? 0.16 + life.chew * 0.14 : stomach ? 0.2 + life.chew * 0.12 : 0.1 + life.chew * 0.08}
+      size={gut ? 0.022 : stomach ? 0.024 : 0.018}
       color="#ffa94d"
       sys="gut"
     />
@@ -49,6 +50,7 @@ export function Mouth() {
 
   useFrame(() => {
     const st = useStore.getState()
+    const thyPrev = st.part === 'hormones' && st.sub === 'thyroid'
     const chewOn = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'teeth')
     const c = chewOn ? life.chew : 0.15 * life.chew
     const open = 0.04 + c * 0.08
@@ -68,7 +70,9 @@ export function Mouth() {
     }
     spitIM.current.instanceMatrix.needsUpdate = true
     const thyLink = st.part === 'hormones' && st.sub === 'thyroid'
-    toothMat.emissiveIntensity = thyLink ? 0.14 + 0.1 * Math.sin(life.t * 2) : 0.08
+    const teethOn = st.part === 'mouth' && st.sub === 'teeth'
+    toothMat.emissiveIntensity = thyLink || (teethOn && thyPrev) ? 0.14 + 0.12 * Math.sin(life.t * 2.5) : teethOn ? 0.12 : 0.08
+    enamelMat.userData.mult = thyLink || thyPrev ? 1 : teethOn ? 0.85 : 0.55
     const enamelOn = st.part === 'mouth' && st.sub === 'enamel'
     enamelMat.userData.mult = enamelOn ? 1 : 0
     enamelMat.emissiveIntensity = enamelOn ? 0.25 + 0.2 * Math.sin(life.t * 2) : 0

@@ -760,11 +760,46 @@ function AlveolarPulmonaryLink() {
 function AtriaPulmonaryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = (part === 'heart' && sub === 'atria') || (part === 'blood' && sub === 'pulmonary')
-  if (!on) return null
+  const atria = part === 'heart' && sub === 'atria'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!atria && !pulm) return null
   const path = [V(-0.22, 1.9, 0.0), V(-0.1, 2.08, 0.05), V(0.0, 2.08, 0.1), V(0.06, 1.95, 0.14)]
+  const inhale = 0.28 + life.breath * 0.22 + life.atria * 0.18
   return (
-    <Pulses poly={path} count={on && sub === 'pulmonary' ? 4 : 3} speed={0.32} size={0.013} color="#ff9ab8" sys="heart" />
+    <Pulses poly={path} count={atria || pulm ? 4 : 3} speed={inhale} size={0.013} color="#ff9ab8" sys="heart" />
+  )
+}
+
+function SignalsPacemakerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const signals = part === 'nerves' && sub === 'signals'
+  const pace = part === 'heart' && sub === 'pacemaker'
+  if (!signals && !pace) return null
+  const path = [V(0, 2.35, -0.06), V(-0.06, 2.2, 0.04), V(-0.1, 2.08, 0.1), V(-0.11, 2.02, 0.12)]
+  return (
+    <Pulses poly={path} count={signals ? 6 : 4} speed={signals ? 0.58 : pace ? 0.48 : 0.35} size={0.014} color="#fff36b" sys="nerves" />
+  )
+}
+
+function ChewGutPeristalsisLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chew = part === 'mouth' && (sub === 'chew' || sub === 'teeth')
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  if (!chew && !gut) return null
+  const path = [
+    V(0.06, 2.64, 0.38), V(0.12, 1.64, 0.12), V(0.08, 1.58, 0.08), V(0.02, 1.52, 0.06), V(-0.06, 1.48, 0.07),
+  ]
+  return (
+    <Pulses
+      poly={path}
+      count={gut ? 5 : chew ? 4 : 3}
+      speed={gut ? 0.14 + life.chew * 0.1 : 0.09 + life.chew * 0.06}
+      size={0.016}
+      color="#7bd34a"
+      sys="gut"
+    />
   )
 }
 
@@ -888,7 +923,7 @@ function Gut() {
     }
     const gutFull = st.part === 'tummy' && st.sub === 'gut'
     const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
-    const bolusPrev = st.part === 'mouth' && st.sub === 'chew'
+    const bolusPrev = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'teeth')
     const salivaPrev = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew')
     const tummy = st.part === 'tummy'
     mat.emissiveIntensity =
@@ -897,8 +932,12 @@ function Gut() {
       : salivaPrev ? 0.16 + 0.08 * Math.sin(life.t * 2)
       : 0.08
     const waveSpd = gutFull ? 4.65 : stomachPrev ? 3.95 : tummy ? 3.25 : 3.2
-    linkMat.emissiveIntensity = gutFull ? 0.45 + 0.18 * Math.sin(life.t * 2) : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) : tummy ? 0.3 : 0.2
-    linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : tummy ? 0.45 : 0.35
+    const chewGut = bolusPrev && (gutFull || stomachPrev)
+    linkMat.emissiveIntensity = gutFull
+      ? 0.45 + 0.18 * Math.sin(life.t * 2) + (chewGut ? 0.1 * life.chew : 0)
+      : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) + (bolusPrev ? 0.08 * life.chew : 0)
+      : tummy ? 0.3 : 0.2
+    linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : bolusPrev ? 0.55 : tummy ? 0.45 : 0.35
     const sqDepth = stomachPrev ? 0.52 : gutFull ? 0.5 : 0.45
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
@@ -992,6 +1031,8 @@ export function Organs() {
       <SalivaStomachLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
+      <SignalsPacemakerLink />
+      <ChewGutPeristalsisLink />
       <CardiacMuscleBridge />
       <MotorMemoryLink />
       <Gut />
