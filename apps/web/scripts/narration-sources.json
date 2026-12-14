@@ -343,7 +343,17 @@
       [
         "fibassemble",
         "Fiber assemble",
-        "Fiber assemble is the lattice weave of new collagen — strands crosslink into a load-bearing basement sheet. Peel the purple **lattice weave** on **Collagen synth** **fiber loom** — mesh nest."
+        "Fiber assemble is the lattice weave of new collagen — strands crosslink into a load-bearing basement sheet. Peel **lattice weave**, then tap **crosslink** **pin lattice** that locks strands — weave → pins, one nest."
+      ],
+      [
+        "crosslink",
+        "Crosslink",
+        "Crosslink is the pin lattice that locks assembled collagen — covalent pins stiffen the new basement. Peel **pin lattice**, then tap **basement sheet** **sheet weave** that finishes the layer — pins → sheet, one nest."
+      ],
+      [
+        "basesheet",
+        "Basement sheet",
+        "Basement sheet is the finished sheet weave of crosslinked collagen — the load-bearing plane under epithelium. Peel the soft-purple **sheet weave** on **Crosslink** **pin lattice** — mesh nest."
       ],
       [
         "macrophage",
@@ -765,7 +775,17 @@
       [
         "plastictune",
         "Plastic tune",
-        "Plastic tune is the gain knob set by extrasynaptic Ca²⁺ — it adjusts how strongly later spikes land. Peel the soft-indigo **gain knob** on **Extra Ca²⁺** **spark mist** — mesh nest."
+        "Plastic tune is the gain knob set by extrasynaptic Ca²⁺ — it adjusts how strongly later spikes land. Peel **gain knob**, then tap **gain set** **dial bead** that locks the new level — knob → dial, one nest."
+      ],
+      [
+        "gainset",
+        "Gain set",
+        "Gain set is the dial bead after plastic tune — a settled gain for later endbulb spikes. Peel **dial bead**, then tap **endbulb gain** **gain meter** that shows the live level — dial → meter, one nest."
+      ],
+      [
+        "endgain",
+        "Endbulb gain",
+        "Endbulb gain is the gain meter at the calyx — how loud each spike looks after plastic tuning. Peel the pale **gain meter** bars on **Gain set** **dial bead** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1056,7 +1076,17 @@
       [
         "fluorarmor",
         "Fluor armor",
-        "Fluor armor is the armor coat of fluoride on acid-resist shells — a thin F-rich finish that hardens healed enamel further. Peel the teal **armor coat** on **Acid resist** **resist shell** — mesh nest."
+        "Fluor armor is the armor coat of fluoride on acid-resist shells — a thin F-rich finish that hardens healed enamel further. Peel **armor coat**, then tap **plaque block** **barrier slab** that keeps biofilm off — armor → block, one nest."
+      ],
+      [
+        "plaqueblock",
+        "Plaque block",
+        "Plaque block is the barrier slab that slows biofilm settling on fluor-armored enamel. Peel **barrier slab**, then tap **sugar guard** **guard film** that blunts sugar acid — block → guard, one nest."
+      ],
+      [
+        "sugarguard",
+        "Sugar guard",
+        "Sugar guard is the guard film over plaque block — it softens sugar-driven acid before it reaches healed enamel. Peel the green **guard film** on **Plaque block** **barrier slab** — mesh nest."
       ],
       [
         "tongue",
@@ -1489,7 +1519,17 @@
       [
         "hemifield",
         "Hemifield",
-        "Hemifield is the side panel split of the location map — left vs right halves of auditory space. Peel the deep-indigo **side panel** slabs on **Location map** **map grid** — mesh nest."
+        "Hemifield is the side panel split of the location map — left vs right halves of auditory space. Peel **side panels**, then tap **laterality** **chooser bars** that pick a winning side — panels → chooser, one nest."
+      ],
+      [
+        "laterality",
+        "Laterality",
+        "Laterality is the chooser that picks left vs right from hemifields — a binary ownership of the sound. Peel **chooser bars**, then tap **side select** **select arrow** that commits the choice — chooser → select, one nest."
+      ],
+      [
+        "sideselect",
+        "Side select",
+        "Side select is the select arrow that commits laterality — the final left/right tag sent upstream. Peel the deep **select arrow** on **Laterality** **chooser bars** — mesh nest."
       ],
       [
         "nigra",
