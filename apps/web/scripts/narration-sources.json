@@ -413,7 +413,12 @@
       [
         "exchangefix",
         "Exchange fix",
-        "Exchange fix is the steady bead after barrier OK — gas flow held steady across the seal. Peel the pale **steady bead** on **Barrier OK** **seal pass** — mesh nest."
+        "Exchange fix is the steady bead after barrier OK — gas flow held steady across the seal. Peel **steady bead**, then tap **air–blood fix** **barrier seal** that locks the plane — steady → seal, one nest."
+      ],
+      [
+        "airbloodfix",
+        "Air–blood fix",
+        "Air–blood fix is the barrier seal after exchange fix — the air–blood plane locked for life. Peel the pale **barrier seal** on **Exchange fix** **steady bead** — mesh nest."
       ],
       [
         "macrophage",
@@ -905,7 +910,12 @@
       [
         "timingok",
         "Timing OK",
-        "Timing OK is the beat clear after beat safe — the window cleared for the next coincidence. Peel the bright **beat clear** on **Beat safe** **timing guard** — mesh nest."
+        "Timing OK is the beat clear after beat safe — the window cleared for the next coincidence. Peel **beat clear**, then tap **coinc OK** **window pass** that passes the window — clear → pass, one nest."
+      ],
+      [
+        "coincok",
+        "Coinc OK",
+        "Coinc OK is the window pass after timing OK — coincidence cleared to fire. Peel the bright **window pass** on **Timing OK** **beat clear** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1266,7 +1276,12 @@
       [
         "biteok",
         "Bite OK",
-        "Bite OK is the chew ready after enamel OK — the bite armed for the next chew cycle. Peel the green **chew ready** on **Enamel OK** **surface ready** — mesh nest."
+        "Bite OK is the chew ready after enamel OK — the bite armed for the next chew cycle. Peel **chew ready**, then tap **chew OK** **cycle go** that starts the cycle — ready → go, one nest."
+      ],
+      [
+        "chewok",
+        "Chew OK",
+        "Chew OK is the cycle go after bite OK — the chew cycle greenlit. Peel the green **cycle go** on **Bite OK** **chew ready** — mesh nest."
       ],
       [
         "tongue",
@@ -1769,7 +1784,12 @@
       [
         "sideok",
         "Side OK",
-        "Side OK is the laterality clear after where tag — left/right cleared for upstream use. Peel the deep **laterality clear** on **Where tag** **side mark** — mesh nest."
+        "Side OK is the laterality clear after where tag — left/right cleared for upstream use. Peel **laterality clear**, then tap **where OK** **space clear** that clears the where — clear → space, one nest."
+      ],
+      [
+        "whereok",
+        "Where OK",
+        "Where OK is the space clear after side OK — the where cleared for maps upstream. Peel the deep **space clear** on **Side OK** **laterality clear** — mesh nest."
       ],
       [
         "nigra",
