@@ -11,12 +11,12 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Ventricles** shows pink **fill wave** zips — puff **fill wave** / **fill ventricles**. **Lung loop** return + **Airways** inhale bridges unchanged."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Ventricles** shows pink **fill wave** zips — puff **fill wave** / **fill ventricles**. **Valves** returns cream **back-pressure** zips on dub. Lungs → **Diaphragm** pairs **inhale fill** with breath — puff **inhale fill** on deep inhale."
       ],
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. **Atria** fills with **fill wave** preview. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop. **Lung loop** inhale surge + **Arteries** squeeze unchanged."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. **Atria** fills with **fill wave** preview. Hormones → **Thyroid** sends pink **metabolic squeeze** zips — puff **metabolic squeeze** when ventricles squeeze. Nerves → **Action potentials** sends gold **SA squeeze** zips. Hormones → **Stress** Jump! adds **vent surge** toward pulmonary loop. **Lung loop** inhale surge + **Arteries** squeeze unchanged."
       ],
       [
         "vessels",
@@ -26,7 +26,7 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Atria** shows cream **back-pressure** zips climbing back on dub — puff **back-pressure** / **dub · fill**. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
       ],
       [
         "pacemaker",
@@ -72,7 +72,7 @@
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Tummy → **Stomach** pairs orange+pink **stomach mesh** — HUD puff **stomach mesh**. **Arteries** **mesh leg**. Gut **waste return**. **Nephron** glomerulus + Jump! green zips."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Bones → **Marrow** sends gold **factory mesh** zips leg→mesh — puff **factory mesh** on Jump!. Tummy → **Stomach** pairs orange+pink **stomach mesh** — HUD puff **stomach mesh**. **Arteries** **mesh leg**. Gut **waste return**. **Nephron** glomerulus + Jump! green zips."
       ],
       [
         "lymph",
@@ -98,7 +98,7 @@
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Heart → **Atria** shares cyan **inhale fill** zips on deep breath — puff **inhale fill** (also on Atria chip). Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
       ]
     ]
   },
@@ -181,12 +181,12 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** links cyan **wet gate** zips at the tonsils — puff **wet gate**. Orange bolus still slides toward stomach. **Lymph** tonsil gate on saliva chip. Cyan **airway** bubbles reach lungs while you chew."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Mouth → **Saliva** links cyan **wet gate** zips at the tonsils — puff **wet gate**. Skin → **Immune patrol** / Blood → **Platelets** adds green **chew shield** on Jump! — puff **chew shield**. Orange bolus still slides toward stomach. **Lymph** tonsil gate on saliva chip. Cyan **airway** bubbles reach lungs while you chew."
       ],
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Blood → **Lymph** loops steady **tonsil gate** green arcs — puff **tonsil gate**. Kidneys → **ADH** still pairs **dry · conserve** on Jump!."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Mouth → **Mastication** shares **wet gate** cyan zips — puff **wet gate** on chew. **Lymph** **tonsil gate**. **ADH** **dry · conserve** on Jump!."
       ]
     ]
   },
@@ -249,12 +249,12 @@
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync. Bones → **Skull** helmets the sparks with yellow crest zips — open either chip for the matched sparkle train."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Nerves → **Reflex arc** shares gold **fast arc** zips spine↔cortex on Jump! — puff **fast arc** on reflex chip. Brain → **Memory** sends gold **motor recall** down toward the arm on Jump! — puff **motor recall** / **zap train**. **Two halves** L/R mirror. **Skull** crest zips."
       ],
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Two halves** sends pink/blue **L/R recall** arcs across the spark — louder with **Sounds** on. Ears → **Cochlea** **ear recall** zips. Eye → **Retina** / **Flashlight** glare paths unchanged."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Neurons** links **motor recall** zips toward the arm on Jump!. **Two halves** **L/R recall**. Ears → **Cochlea** **ear recall**. Eye glare paths unchanged."
       ],
       [
         "balance",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Eye → **Pupil** shares a gold blink arc — lid snaps faster here; puff **blink arc** / **reflex zip** on Jump!. Brain → **Cerebellum** wobbles faster — motor timing coach without full consciousness."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Brain → **Neurons** extends a **fast arc** zip toward cortex on Jump! — puff **fast arc**. Eye → **Pupil** shares a gold blink arc — lid snaps faster here; puff **blink arc**. Brain → **Cerebellum** wobbles faster — motor timing coach without full consciousness."
       ]
     ]
   },
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Heart → **Ventricles** pairs pink **metabolic squeeze** zips on each beat — HUD puff **metabolic squeeze**. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
       ],
       [
         "adrenal",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil** shows the same adrenaline dilation — HUD puff **dilate · sprint** when you open either chip during Jump!. Press Rest (no Jump!) and watch doubled green calm arcs with **Pituitary** — HUD puff **calm · feedback**."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Heart → **Ventricles** / Blood → **Lung loop** add **vent surge** toward pulmonary on Jump! — puff **vent surge** on ventricles chip. Eye → **Pupil** **dilate · sprint**. **Pituitary** calm **feedback** when resting."
       ]
     ]
   },
@@ -337,7 +337,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Blood → **Veins** sends cyan **slow return** zips toward the vena cava — puff **slow return**. Bolus from Mouth chew still streams in. **Bile** yellow drips beside the duodenum. Jump! burp bubble unchanged."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Blood → **Capillaries** shows **stomach mesh** absorb zips — puff **slow · mesh**. **Veins** cyan **slow return**. Bolus from chew. **Bile** drips. Jump! burp bubble."
       ],
       [
         "gut",
