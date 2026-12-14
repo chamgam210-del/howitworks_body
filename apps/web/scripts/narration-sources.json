@@ -278,7 +278,12 @@
       [
         "heparan",
         "Heparan sulfate",
-        "Heparan sulfate chains are the sugar threads on perlecan — long anionic brushes that sieve ions and park growth factors in the basement. Peel the ivory **sugar chains** on **Perlecan** **sugar brush** — mesh nest."
+        "Heparan sulfate chains are the sugar threads on perlecan — long anionic brushes that sieve ions and park growth factors in the basement. Peel **sugar chains**, then tap **Sulfation** **charge beads** that give the chains their negative punch — chains → beads, one nest."
+      ],
+      [
+        "sulfation",
+        "Sulfation",
+        "Sulfation marks are charge beads on heparan chains — sulfate groups that make the brush anionic so it traps cations and growth factors. Peel the pale-gold **charge beads** on **Heparan sulfate** **sugar chains** — mesh nest."
       ],
       [
         "macrophage",
@@ -635,7 +640,12 @@
       [
         "snare",
         "SNARE",
-        "SNARE proteins are fusion twists at active zones — v- and t-SNAREs zipper so vesicles dump glutamate onto the bushy cell in a flash. Peel the pale **fusion twists** on **Active zones** **release pads** — mesh nest."
+        "SNARE proteins are fusion twists at active zones — v- and t-SNAREs zipper so vesicles dump glutamate onto the bushy cell in a flash. Peel **fusion twists**, then tap **Synaptotagmin** **Ca sensor** that times the zipper to calcium — twists → sensor, one nest."
+      ],
+      [
+        "syt",
+        "Synaptotagmin",
+        "Synaptotagmin is the Ca sensor on vesicles — it feels calcium and triggers SNARE fusion so glutamate dumps only when a spike arrives. Peel the lilac **Ca sensor** beads on **SNARE** **fusion twists** — mesh nest."
       ],
       [
         "organofcorti",
@@ -861,7 +871,12 @@
       [
         "phosphate",
         "Phosphate",
-        "Phosphate ions are the P pairs beside calcium in pore fluid — together they can re-seed hydroxyapatite when pH rises. Peel the ice-blue **P pairs** on **Calcium ions** **Ca sparks** — mesh nest."
+        "Phosphate ions are the P pairs beside calcium in pore fluid — together they can re-seed hydroxyapatite when pH rises. Peel **P pairs**, then tap **Apatite seed** **crystal seed** where Ca and phosphate nucleate new mineral — pairs → seed, one nest."
+      ],
+      [
+        "apatite",
+        "Apatite seed",
+        "An apatite seed is the first crystal seed when calcium and phosphate rejoin in a pore — the start of remineralizing chalk enamel. Peel the white **crystal seed** on **Phosphate** **P pairs** — mesh nest."
       ],
       [
         "tongue",
@@ -1229,7 +1244,12 @@
       [
         "glyrec",
         "Glycine receptors",
-        "Glycine receptors are Cl⁻ gates on LSO neurons — glycine opens them so chloride rushes in and the cell briefly hushes. Peel the pale-cyan **Cl⁻ gates** rings on **Glycine** **inhibit spray** — mesh nest."
+        "Glycine receptors are Cl⁻ gates on LSO neurons — glycine opens them so chloride rushes in and the cell briefly hushes. Peel **Cl⁻ gates**, then tap **Gephyrin** **scaffold lattice** that pins the receptors at the synapse — gates → lattice, one nest."
+      ],
+      [
+        "gephyrin",
+        "Gephyrin",
+        "Gephyrin is the scaffold lattice under glycine receptors — it clusters Cl⁻ gates at MNTB→LSO synapses so inhibition stays sharp and local. Peel the mist **scaffold lattice** pads on **Glycine receptors** **Cl⁻ gates** — mesh nest."
       ],
       [
         "nigra",
