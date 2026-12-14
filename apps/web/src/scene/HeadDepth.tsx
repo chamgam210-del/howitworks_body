@@ -156,10 +156,11 @@ function HeadPortals() {
           s.sub === 'type1' ||
           s.sub === 'macrophage' ||
           s.sub === 'lamellar' ||
-          s.sub === 'bloodair')) ||
+          s.sub === 'bloodair' ||
+          s.sub === 'endothelium')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj' || s.sub === 'sella')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
-      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'nigra' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
+      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'nigra' || s.sub === 'rednucleus' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
     )
   })
@@ -344,6 +345,10 @@ function HeadPortals() {
     { pos: [-0.325, 2.838, -0.04], scale: 0.018, part: 'ears', sub: 'outerhc', side: -1 },
     { pos: [0.025, 2.895, -0.045], scale: 0.024, part: 'brain', sub: 'luschka' },
     { pos: [0.015, 2.918, -0.015], scale: 0.026, part: 'brain', sub: 'nigra' },
+    { pos: [0.438, 1.748, 0.218], scale: 0.024, part: 'lungs', sub: 'endothelium' },
+    { pos: [-0.326, 2.839, -0.039], scale: 0.016, part: 'ears', sub: 'stereocilia', side: -1 },
+    { pos: [0.048, 2.676, 0.422], scale: 0.02, part: 'mouth', sub: 'odontoblast' },
+    { pos: [-0.012, 2.916, -0.012], scale: 0.024, part: 'brain', sub: 'rednucleus' },
   ]
 
   return (
@@ -1237,7 +1242,7 @@ function EnamelTonsilNest() {
   const sub = useStore((s) => s.sub)
   const gingTap = insideTap('mouth', 'mouth', undefined, 'gingiva')
   const gingMat = useMemo(() => sysMat('mouth', '#ff8fab', { emissiveIntensity: 0.42 }), [])
-  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'pulp')
+  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'pulp' || sub === 'odontoblast')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -5066,7 +5071,7 @@ function PulpNerveGlow() {
   const dentTap = insideTap('mouth', 'mouth', undefined, 'dentin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'pulp' || sub === 'dentin' || sub === 'enamel' || sub === 'teeth')
+  const on = part === 'mouth' && (sub === 'pulp' || sub === 'odontoblast' || sub === 'dentin' || sub === 'enamel' || sub === 'teeth')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -5504,7 +5509,7 @@ function MidbrainTopStem() {
   const ponsTap = insideTap('brain', 'brain', undefined, 'pons')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'midbrain' || sub === 'nigra' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
+  const on = part === 'brain' && (sub === 'midbrain' || sub === 'nigra' || sub === 'rednucleus' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -5975,7 +5980,7 @@ function InnerHairSignalRow() {
   const hairTap = insideTap('ears', 'ears', undefined, 'haircells')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
+  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'stereocilia' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6092,7 +6097,7 @@ function BloodAirThinCross() {
   const t1Tap = insideTap('lungs', 'lungs', undefined, 'type1')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
+  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'endothelium' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6127,7 +6132,7 @@ function OuterHairAmpRow() {
   const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'outerhc' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
+  const on = part === 'ears' && (sub === 'outerhc' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6195,7 +6200,7 @@ function NigraDopamineBand() {
   const midTap = insideTap('brain', 'brain', undefined, 'midbrain')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'nigra' || sub === 'midbrain' || sub === 'pons' || sub === 'brainstem')
+  const on = part === 'brain' && (sub === 'nigra' || sub === 'rednucleus' || sub === 'midbrain' || sub === 'pons' || sub === 'brainstem')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6210,6 +6215,135 @@ function NigraDopamineBand() {
       </mesh>
       <mesh position={[-0.01, 0.008, 0]} scale={0.01} material={mat} onClick={midTap} onPointerOver={hover} onPointerOut={unhover}>
         <sphereGeometry args={[1, 8, 6]} />
+      </mesh>
+    </group>
+  )
+}
+
+function EndotheliumVesselSkin() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#fa5252', { emissiveIntensity: 0.44 }), [])
+  const endTap = insideTap('vessels', 'lungs', undefined, 'endothelium')
+  const baTap = insideTap('vessels', 'lungs', undefined, 'bloodair')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'endothelium' || sub === 'bloodair' || sub === 'type1' || sub === 'sacs')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.32
+    mat.emissiveIntensity = on ? 0.52 + life.breath * 0.1 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.438, 1.748, 0.218]}>
+      {[0, 1, 2, 3].map((i) => (
+        <mesh
+          key={i}
+          position={[Math.sin(i * 1.9) * 0.012, (i % 2) * 0.008, Math.cos(i * 1.6) * 0.01]}
+          scale={0.006}
+          material={mat}
+          onClick={i < 2 ? endTap : baTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function StereociliaTipHairs() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffa8a8', { emissiveIntensity: 0.48 }), [])
+  const sterTap = insideTap('ears', 'ears', undefined, 'stereocilia')
+  const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'stereocilia' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'tectorial')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.56 + life.soundRipple * 0.32 : 0.14
+    mat.userData.mult = on ? 1 : 0.38
+  })
+
+  return (
+    <group ref={root} position={[-0.326, 2.839, -0.039]}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh
+          key={i}
+          position={[i * 0.0028 - 0.005, 0.006 + i * 0.001, i * 0.0004]}
+          scale={[0.002, 0.008 + i * 0.0008, 0.002]}
+          material={mat}
+          onClick={i < 3 ? sterTap : ihcTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function OdontoblastDentinMakers() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('mouth', '#ffc9c9', { emissiveIntensity: 0.44 }), [])
+  const odTap = insideTap('mouth', 'mouth', undefined, 'odontoblast')
+  const pulpTap = insideTap('mouth', 'mouth', undefined, 'pulp')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'odontoblast' || sub === 'pulp' || sub === 'dentin' || sub === 'teeth')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.52 + life.chew * 0.12 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.048, 2.676, 0.422]}>
+      {[0, 1, 2, 3].map((i) => (
+        <mesh
+          key={i}
+          position={[Math.sin(i * 1.5) * 0.008, Math.cos(i) * 0.005, i * 0.002]}
+          scale={0.005}
+          material={mat}
+          onClick={i < 2 ? odTap : pulpTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function RedNucleusCrawlHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#fa5252', { emissiveIntensity: 0.44 }), [])
+  const redTap = insideTap('brain', 'brain', undefined, 'rednucleus')
+  const nigTap = insideTap('brain', 'brain', undefined, 'nigra')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'rednucleus' || sub === 'nigra' || sub === 'midbrain' || sub === 'pons' || sub === 'brainstem')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.42
+    mat.emissiveIntensity = on ? 0.52 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[-0.012, 2.916, -0.012]}>
+      <mesh scale={0.012} material={mat} onClick={redTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <mesh position={[0.014, -0.004, 0]} scale={[0.016, 0.005, 0.01]} material={mat} onClick={nigTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
       </mesh>
     </group>
   )
@@ -6385,6 +6519,7 @@ export function HeadDepth() {
       <SurfactantSoapFilm />
       <Type1GasWallSheets />
       <BloodAirThinCross />
+      <EndotheliumVesselSkin />
       <MacrophageDustEaters />
       <Type2SoapMakers />
       <LamellarSoapVaults />
@@ -6397,6 +6532,7 @@ export function HeadDepth() {
       <ModiolusBonyCore />
       <InnerHairSignalRow />
       <OuterHairAmpRow />
+      <StereociliaTipHairs />
       <PeriodontalRootHammock />
       <ChoroidPlexusFountain />
       <LensCapsuleClearBag />
@@ -6406,9 +6542,11 @@ export function HeadDepth() {
       <ArachnoidGranDrainBuds />
       <MidbrainTopStem />
       <NigraDopamineBand />
+      <RedNucleusCrawlHub />
       <MagendieMidExit />
       <LuschkaSideExit />
       <CisternaMagnaHindPool />
+      <OdontoblastDentinMakers />
       <OpticNerveCablePair />
       <OpticChiasmHub />
     </group>

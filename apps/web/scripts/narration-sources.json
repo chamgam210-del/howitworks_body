@@ -198,7 +198,12 @@
       [
         "bloodair",
         "Blood–air barrier",
-        "The blood–air barrier is the ultra-thin cross where alveolar air meets capillary blood — type I cell, basement membrane, and endothelium stacked. Peel the pale **thin cross** sheets on **Type I** **gas wall**; O₂ slips through here — mesh nest."
+        "The blood–air barrier is the ultra-thin cross where alveolar air meets capillary blood — type I cell, basement membrane, and endothelium stacked. Peel **thin cross**, then tap **Capillary endothelium** **vessel skin** for the blood-side sheet — cross → vessel skin, one nest."
+      ],
+      [
+        "endothelium",
+        "Capillary endothelium",
+        "Capillary endothelium is the vessel skin lining pulmonary capillaries — the blood half of the gas swap. Peel the crimson **vessel skin** under **Blood–air barrier** **thin cross**; O₂ steps into red cells here — mesh nest."
       ],
       [
         "macrophage",
@@ -470,12 +475,17 @@
       [
         "innerhc",
         "Inner hair cells",
-        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel **signal row**, then tap **Outer hair cells** **amp row** that boost quiet sounds — signal → amp, one nest."
+        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel **signal row**, then nest **Outer hair cells** **amp row** or **Stereocilia** **tip hairs** — signal → amp / tips."
       ],
       [
         "outerhc",
         "Outer hair cells",
-        "Outer hair cells are the amp row — they dance to quiet sounds and sharpen pitch before the signal row fires. Peel the coral **amp row** beside **Inner hair cells** **signal row**; **Tectorial** still shears the tips — mesh nest."
+        "Outer hair cells are the amp row — they dance to quiet sounds and sharpen pitch before the signal row fires. Peel the coral **amp row** beside **Inner hair cells** **signal row**; **Stereocilia** **tip hairs** still shear under **Tectorial** — mesh nest."
+      ],
+      [
+        "stereocilia",
+        "Stereocilia",
+        "Stereocilia are the tip hairs on hair cells — graded bristles that open ion gates when the tectorial gel shears them. Peel the pink **tip hairs** tufts on **Inner** / **Outer** rows; tip links stitch them like zippers — mesh nest."
       ],
       [
         "organofcorti",
@@ -621,7 +631,12 @@
       [
         "pulp",
         "Tooth pulp",
-        "Pulp is the soft living core of a tooth — nerves and vessels that feel cold and fuel dentin. Peel the rose **nerve glow** bead inside **Dentin** **ivory core**; root canals remove this when infection wins — nest by mesh, one layer."
+        "Pulp is the soft living core of a tooth — nerves and vessels that feel cold and fuel dentin. Peel **nerve glow**, then tap **Odontoblasts** **dentin makers** lining the chamber wall — glow → makers, one nest."
+      ],
+      [
+        "odontoblast",
+        "Odontoblasts",
+        "Odontoblasts are the dentin makers — a cell layer lining pulp that extends processes into dentin tubes. Peel the peach **dentin makers** rim inside **Pulp** **nerve glow**; cold zips along their tubes — mesh nest."
       ],
       [
         "tongue",
@@ -919,7 +934,12 @@
       [
         "nigra",
         "Substantia nigra",
-        "The substantia nigra is a dark dopamine band in the midbrain — it helps start and smooth voluntary moves. Peel the charcoal **dopamine band** under **Midbrain** **top stem**; loss here stiffens motion — mesh nest."
+        "The substantia nigra is a dark dopamine band in the midbrain — it helps start and smooth voluntary moves. Peel the charcoal **dopamine band** under **Midbrain** **top stem**; **Red nucleus** **crawl hub** neighbors it — mesh nest."
+      ],
+      [
+        "rednucleus",
+        "Red nucleus",
+        "The red nucleus is a midbrain crawl hub — it helps coordinate flexor tone and early crawling/reaching paths. Peel the crimson **crawl hub** beside **Substantia nigra** **dopamine band**; **Pons** still bridges below — mesh nest."
       ],
       [
         "pons",
