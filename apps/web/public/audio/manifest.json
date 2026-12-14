@@ -77,7 +77,14 @@
       "skin__sweat": "kokoro/skin__sweat.wav",
       "skin__melanin": "kokoro/skin__melanin.wav",
       "skin__touch": "kokoro/skin__touch.wav",
-      "skin__defense": "kokoro/skin__defense.wav"
+      "skin__defense": "kokoro/skin__defense.wav",
+      "hormones": "kokoro/hormones.wav",
+      "hormones__pituitary": "kokoro/hormones__pituitary.wav",
+      "hormones__thyroid": "kokoro/hormones__thyroid.wav",
+      "hormones__adrenal": "kokoro/hormones__adrenal.wav",
+      "hormones__messengers": "kokoro/hormones__messengers.wav",
+      "hormones__stress": "kokoro/hormones__stress.wav",
+      "bones__marrow": "kokoro/bones__marrow.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -145,7 +152,14 @@
       "skin__sweat": "warm/skin__sweat.wav",
       "skin__melanin": "warm/skin__melanin.wav",
       "skin__touch": "warm/skin__touch.wav",
-      "skin__defense": "warm/skin__defense.wav"
+      "skin__defense": "warm/skin__defense.wav",
+      "hormones": "warm/hormones.wav",
+      "hormones__pituitary": "warm/hormones__pituitary.wav",
+      "hormones__thyroid": "warm/hormones__thyroid.wav",
+      "hormones__adrenal": "warm/hormones__adrenal.wav",
+      "hormones__messengers": "warm/hormones__messengers.wav",
+      "hormones__stress": "warm/hormones__stress.wav",
+      "bones__marrow": "warm/bones__marrow.wav"
     }
   }
 }

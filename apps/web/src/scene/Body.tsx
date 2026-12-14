@@ -113,6 +113,10 @@ export function Body() {
           <sphereGeometry args={[0.36, 24, 18]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
+        <mesh position={[0, 0.48, 0.02]} rotation={[0.22, 0, 0]} scale={[0.34, 0.14, 0.3]} raycast={skinRaycast}>
+          <torusGeometry args={[0.22, 0.045, 12, 28]} />
+          <primitive object={m.shirt} attach="material" />
+        </mesh>
         <mesh position={[0, -0.02, 0]} scale={[0.36, 0.38, 0.24]} raycast={skinRaycast}>
           <sphereGeometry args={[1, 28, 22]} />
           <primitive object={m.shirt} attach="material" />
@@ -135,8 +139,12 @@ export function Body() {
       <Leg side={1} skin={m.skin} shorts={m.shorts} shoes={m.shoes} sock={m.sock} />
       <Leg side={-1} skin={m.skin} shorts={m.shorts} shoes={m.shoes} sock={m.sock} />
 
-      <mesh position={[0, 2.3, 0.01]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.075, 0.1, 10, 22]} />
+      <mesh position={[0, 2.28, 0.015]} scale={[1.05, 1, 0.92]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.1, 20, 16]} />
+        <primitive object={m.skin} attach="material" />
+      </mesh>
+      <mesh position={[0, 2.34, 0.01]} scale={[0.95, 0.55, 0.88]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.072, 0.06, 12, 24]} />
         <primitive object={m.skin} attach="material" />
       </mesh>
 

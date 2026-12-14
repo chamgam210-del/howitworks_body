@@ -52,7 +52,31 @@ def spoken(part: str, sub: str | None, parts: dict[str, dict]) -> str:
     return f"{title}. {text}"
 
 
+def clip_matches(cid: str, only: list[str] | None) -> bool:
+    if not only:
+        return True
+    return any(cid == pat or cid.startswith(pat) for pat in only)
+
+
+def tasks_for_parts(parts: dict[str, dict], only: list[str] | None) -> list[tuple[str, str | None]]:
+    out: list[tuple[str, str | None]] = []
+    for part, info in parts.items():
+        cid = clip_id(part, None)
+        if clip_matches(cid, only):
+            out.append((part, None))
+        for sid, _title, _text in info["subs"]:
+            cid = clip_id(part, sid)
+            if clip_matches(cid, only):
+                out.append((part, sid))
+    return out
+
+
 def main() -> int:
+    only: list[str] | None = None
+    if len(sys.argv) > 1:
+        only = sys.argv[1:]
+        print("Partial regen:", ", ".join(only))
+
     if not MODEL.is_file():
         print("Missing model; download to tools/kokoro-models/", file=sys.stderr)
         return 1
@@ -63,37 +87,57 @@ def main() -> int:
         return 1
     parts = load_parts()
     kokoro = Kokoro(str(MODEL), str(VOICES_BIN))
-    manifest: dict = {"version": 1, "voices": {}, "clips": {}}
+    manifest_path = OUT / "manifest.json"
+    if only and manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    else:
+        manifest = {"version": 1, "voices": {}, "clips": {}}
+
+    part_tasks = tasks_for_parts(parts, only)
 
     for profile_id, cfg in VOICE_PROFILES.items():
         dest = OUT / profile_id
         dest.mkdir(parents=True, exist_ok=True)
         manifest["voices"][profile_id] = {"label": cfg["label"], "kokoroVoice": cfg["voice"]}
-        clips: dict[str, str] = {}
+        clips: dict[str, str] = dict(manifest.get("clips", {}).get(profile_id, {}))
 
-        for key, text in [("welcome", WELCOME), ("sample", SAMPLES["sample"])]:
-            path = dest / f"{key}.wav"
-            audio, sr = kokoro.create(text, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
-            sf.write(path, audio, sr)
-            clips[key] = f"{profile_id}/{key}.wav"
+        if not only:
+            for key, text in [("welcome", WELCOME), ("sample", SAMPLES["sample"])]:
+                path = dest / f"{key}.wav"
+                audio, sr = kokoro.create(text, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+                sf.write(path, audio, sr)
+                clips[key] = f"{profile_id}/{key}.wav"
 
-        for part, info in parts.items():
-            cid = clip_id(part, None)
+        for part, sub in part_tasks if only else []:
+            cid = clip_id(part, sub)
             path = dest / f"{cid}.wav"
-            audio, sr = kokoro.create(spoken(part, None, parts), voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+            audio, sr = kokoro.create(
+                spoken(part, sub, parts), voice=cfg["voice"], speed=cfg["speed"], lang="en-us"
+            )
             sf.write(path, audio, sr)
             clips[cid] = f"{profile_id}/{cid}.wav"
-            for sid, _title, _text in info["subs"]:
-                cid = clip_id(part, sid)
+
+        if not only:
+            for part, info in parts.items():
+                cid = clip_id(part, None)
                 path = dest / f"{cid}.wav"
-                audio, sr = kokoro.create(spoken(part, sid, parts), voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+                audio, sr = kokoro.create(spoken(part, None, parts), voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
                 sf.write(path, audio, sr)
                 clips[cid] = f"{profile_id}/{cid}.wav"
+                for sid, _title, _text in info["subs"]:
+                    cid = clip_id(part, sid)
+                    path = dest / f"{cid}.wav"
+                    audio, sr = kokoro.create(
+                        spoken(part, sid, parts), voice=cfg["voice"], speed=cfg["speed"], lang="en-us"
+                    )
+                    sf.write(path, audio, sr)
+                    clips[cid] = f"{profile_id}/{cid}.wav"
 
         manifest["clips"][profile_id] = clips
-        print(f"Wrote {len(clips)} clips -> {dest}")
+        added = len(part_tasks) if only else len(clips)
+        print(f"Wrote {added} clip(s) -> {dest}")
 
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print("manifest.json")
     return 0
 
