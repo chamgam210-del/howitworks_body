@@ -142,7 +142,8 @@ function HeadPortals() {
           s.sub === 'turbinates' ||
           s.sub === 'septum' ||
           s.sub === 'cribriform' ||
-          s.sub === 'ethmoid')) ||
+          s.sub === 'ethmoid' ||
+          s.sub === 'frontal')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic')) ||
       (s.part === 'brain' && s.sub === 'olfactorytract') ||
       (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
@@ -249,6 +250,10 @@ function HeadPortals() {
     { pos: [-0.44, 2.76, 0.14], scale: 0.036, part: 'mouth', sub: 'parotid', side: -1 },
     { pos: [-0.37, 2.805, -0.025], scale: 0.03, part: 'ears', sub: 'malleus', side: -1 },
     { pos: [-0.332, 2.824, -0.048], scale: 0.026, part: 'ears', sub: 'stapes', side: -1 },
+    { pos: [-0.35, 2.812, -0.038], scale: 0.028, part: 'ears', sub: 'incus', side: -1 },
+    { pos: [0.08, 2.6, 0.34], scale: 0.034, part: 'mouth', sub: 'submandibular' },
+    { pos: [0.06, 2.85, 0.24], scale: 0.036, part: 'lungs', sub: 'frontal' },
+    { pos: [0.12, 2.852, 0.37], scale: 0.03, part: 'eye', sub: 'aqueous' },
   ]
 
   return (
@@ -2905,6 +2910,188 @@ function StapesStirrupTap() {
   )
 }
 
+function IncusAnvilChainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const inc = part === 'ears' && sub === 'incus'
+  const mal = part === 'ears' && sub === 'malleus'
+  const oss = part === 'ears' && sub === 'ossicles'
+  if (!inc && !mal && !oss) return null
+  const chain = [V(-0.37, 2.805, -0.025), V(-0.35, 2.812, -0.038), V(-0.332, 2.824, -0.048)]
+  return <Pulses poly={chain} count={inc || oss ? 5 : 3} speed={0.35 + life.soundRipple * 0.4} size={0.01} color="#e5995c" sys="ears" phase={0.11} />
+}
+
+function IncusAnvilLinkBead() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#e5995c', { emissiveIntensity: 0.44 }), [])
+  const incTap = insideTap('ears', 'ears', undefined, 'incus')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'incus' || sub === 'ossicles' || sub === 'malleus')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const wiggle = on ? 0.08 + life.soundRipple * 0.18 : 0.02
+    mat.emissiveIntensity = on ? 0.52 + wiggle * Math.sin(life.t * 13) : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.35, 2.812, -0.038]}
+          scale={0.014}
+          material={mat}
+          onClick={incTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 10, 8]} />
+        </mesh>
+      ))}
+      <IncusAnvilChainLink />
+    </group>
+  )
+}
+
+function SubmandibularJawDripLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const subm = part === 'mouth' && sub === 'submandibular'
+  const saliva = part === 'mouth' && sub === 'saliva'
+  const par = part === 'mouth' && sub === 'parotid'
+  if (!subm && !saliva && !par) return null
+  const drip = [V(0.08, 2.6, 0.34), V(0.06, 2.62, 0.4), V(0.04, 2.64, 0.42)]
+  return <Pulses poly={drip} count={subm || saliva ? 5 : 3} speed={0.26 + life.chew * 0.22} size={0.011} color="#63e6be" sys="mouth" phase={0.1} />
+}
+
+function SubmandibularJawDripNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('mouth', '#63e6be', { emissiveIntensity: 0.4 }), [])
+  const submTap = insideTap('mouth', 'mouth', undefined, 'submandibular')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'submandibular' || sub === 'saliva' || sub === 'glands')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.52 + life.chew * 0.15 : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.08, 2.6, 0.34]}
+          scale={0.018}
+          material={mat}
+          onClick={submTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 10, 8]} />
+        </mesh>
+      ))}
+      <SubmandibularJawDripLink />
+    </group>
+  )
+}
+
+function FrontalBrowHazeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const front = part === 'lungs' && sub === 'frontal'
+  const sin = part === 'lungs' && sub === 'sinuses'
+  const eth = part === 'lungs' && sub === 'ethmoid'
+  if (!front && !sin && !eth) return null
+  const haze = [V(0.06, 2.85, 0.24), V(0.04, 2.82, 0.3), V(0.02, 2.78, 0.32)]
+  return <Pulses poly={haze} count={front || sin ? 4 : 3} speed={0.16 + life.breath * 0.2} size={0.011} color="#a5d8ff" sys="air" phase={0.12} />
+}
+
+function FrontalSinusBrowVault() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('air', '#a5d8ff', { opacity: 0.35, transparent: true, depthWrite: false, emissiveIntensity: 0.35 }), [])
+  const frontTap = insideTap('air', 'lungs', undefined, 'frontal')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'frontal' || sub === 'sinuses' || sub === 'ethmoid')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.opacity = on ? 0.42 : 0.2
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.06, 2.85, 0.24]}
+          scale={[0.04, 0.02, 0.03]}
+          material={mat}
+          onClick={frontTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+      <FrontalBrowHazeLink />
+    </group>
+  )
+}
+
+function AqueousChamberDripLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const aq = part === 'eye' && sub === 'aqueous'
+  const cil = part === 'eye' && sub === 'ciliary'
+  const lens = part === 'eye' && sub === 'lens'
+  if (!aq && !cil && !lens) return null
+  const drip = [V(0.12, 2.852, 0.37), V(0.14, 2.85, 0.39)]
+  return <Pulses poly={drip} count={aq || cil ? 4 : 3} speed={0.22} size={0.009} color="#66d9e8" sys="eyeIn" phase={0.15} />
+}
+
+function AqueousChamberDrip() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeIn', '#66d9e8', {
+        opacity: 0.2,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.32,
+      }),
+    [],
+  )
+  const aqTap = insideTap('eyeIn', 'eye', undefined, 'aqueous')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'aqueous' || sub === 'ciliary' || sub === 'cornea')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.opacity = on ? 0.28 : 0.12
+    mat.emissiveIntensity = on ? 0.42 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.12, 2.85, 0.36]}>
+      <mesh scale={[0.035, 0.025, 0.04]} material={mat} onClick={aqTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <AqueousChamberDripLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
@@ -2912,6 +3099,7 @@ export function HeadDepth() {
       <NoseOlfactory />
       <CribriformScentSieve />
       <EthmoidHoneycombNest />
+      <FrontalSinusBrowVault />
       <NasalSeptumPlate />
       <NasalTurbinateScrolls />
       <SinusPockets />
@@ -2919,6 +3107,7 @@ export function HeadDepth() {
       <AdenoidNasalGuardNest />
       <MiddleEarBones />
       <MalleusHammerBead />
+      <IncusAnvilLinkBead />
       <StapesStirrupTap />
       <RoundWindowVentMembrane />
       <OvalWindowStapesTap />
@@ -2938,8 +3127,10 @@ export function HeadDepth() {
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
       <ParotidCheekSquirtNest />
+      <SubmandibularJawDripNest />
       <ScleraWhiteRing />
       <CiliaryAqueousCrown />
+      <AqueousChamberDrip />
       <IrisRingDonut />
       <VitreousGelGlobe />
       <FoveaRetinaPin />
