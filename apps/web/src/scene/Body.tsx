@@ -37,7 +37,7 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
     root.current.rotation.x = w
   })
   return (
-    <group ref={root} position={[side * 0.2, 0.72, side * 0.02]} rotation={[0, -side * 0.03, side * 0.01]}>
+    <group ref={root} position={[side * 0.19, 0.72, side * 0.02]} rotation={[0, -side * 0.03, side * 0.035]}>
       <mesh position={[0, 0.34, -0.01]} scale={[1.1, 0.58, 1]} raycast={skinRaycast}>
         <sphereGeometry args={[0.088, 22, 18]} />
         <primitive object={skin} attach="material" />
@@ -117,8 +117,12 @@ export function Body() {
           <sphereGeometry args={[0.33, 28, 24]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh position={[0, 0.42, 0.03]} rotation={[0.2, 0, 0]} scale={[0.31, 0.1, 0.27]} raycast={skinRaycast}>
-          <torusGeometry args={[0.2, 0.034, 10, 26]} />
+        <mesh position={[0, 0.4, 0.025]} rotation={[0.2, 0, 0]} scale={[0.28, 0.07, 0.24]} raycast={skinRaycast}>
+          <torusGeometry args={[0.19, 0.028, 10, 26]} />
+          <primitive object={m.shirt} attach="material" />
+        </mesh>
+        <mesh position={[0, 0.1, -0.06]} scale={[0.32, 0.38, 0.22]} raycast={skinRaycast}>
+          <sphereGeometry args={[1, 20, 16]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
         <mesh position={[0, -0.26, 0.02]} scale={[0.4, 0.16, 0.34]} raycast={skinRaycast}>
@@ -166,7 +170,7 @@ export function Body() {
         <primitive object={m.skin} attach="material" />
       </mesh>
 
-      <group ref={head} position={[0, 2.78, 0]} scale={1.06}>
+      <group ref={head} position={[0, 2.78, 0]} scale={1.08}>
         <mesh geometry={headGeo} raycast={skinRaycast} onClick={outsideTap('brain')} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.skin} attach="material" />
         </mesh>

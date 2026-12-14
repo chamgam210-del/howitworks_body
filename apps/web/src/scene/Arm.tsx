@@ -208,8 +208,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
             <sphereGeometry args={[0.076, 20, 14]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.66, 0.022]} scale={[1.05, 0.62, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.074, 18, 14]} />
+          <mesh position={[0, -0.66, 0.024]} scale={[1.18, 0.58, 0.92]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.076, 18, 14]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
+          <mesh position={[side * 0.045, -0.64, 0.03]} scale={[0.35, 0.42, 0.38]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.04, 12, 10]} />
             <primitive object={skin} attach="material" />
           </mesh>
 
