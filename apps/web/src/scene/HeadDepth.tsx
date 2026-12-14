@@ -274,6 +274,10 @@ function HeadPortals() {
     { pos: [0.17, 2.848, 0.4], scale: 0.028, part: 'eye', sub: 'schlemm' },
     { pos: [0.14, 2.85, 0.35], scale: 0.034, part: 'eye', sub: 'macula' },
     { pos: [-0.33, 2.84, -0.045], scale: 0.032, part: 'ears', sub: 'endolymph', side: -1 },
+    { pos: [0.17, 2.842, 0.41], scale: 0.028, part: 'eye', sub: 'limbus' },
+    { pos: [0.15, 2.845, 0.33], scale: 0.03, part: 'eye', sub: 'rpe' },
+    { pos: [-0.335, 2.835, -0.05], scale: 0.03, part: 'ears', sub: 'perilymph', side: -1 },
+    { pos: [-0.36, 2.81, -0.01], scale: 0.038, part: 'ears', sub: 'tympaniccavity', side: -1 },
   ]
 
   return (
@@ -3857,6 +3861,194 @@ function EndolymphSpiralBath() {
   )
 }
 
+function PerilymphEndoBathLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const peri = part === 'ears' && sub === 'perilymph'
+  const endo = part === 'ears' && sub === 'endolymph'
+  const coch = part === 'ears' && sub === 'cochlea'
+  if (!peri && !endo && !coch) return null
+  const bath = [V(-0.335, 2.835, -0.05), V(-0.33, 2.84, -0.045)]
+  return <Pulses poly={bath} count={peri || endo ? 4 : 3} speed={0.28 + life.soundRipple * 0.3} size={0.01} color="#66d9e8" sys="ears" phase={0.11} />
+}
+
+function PerilymphBonyBath() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('ears', '#66d9e8', {
+        opacity: 0.22,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.36,
+      }),
+    [],
+  )
+  const periTap = insideTap('ears', 'ears', undefined, 'perilymph')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'perilymph' || sub === 'endolymph' || sub === 'cochlea')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.opacity = on ? 0.3 : 0.12
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[-0.335, 2.835, -0.06]}>
+      <mesh scale={0.05} material={mat} onClick={periTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <PerilymphEndoBathLink />
+    </group>
+  )
+}
+
+function TympanicCavityAirBoxLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cav = part === 'ears' && sub === 'tympaniccavity'
+  const eust = part === 'ears' && sub === 'eustachian'
+  const oss = part === 'ears' && sub === 'ossicles'
+  if (!cav && !eust && !oss) return null
+  const box = [V(-0.36, 2.81, -0.01), V(-0.32, 2.78, 0.08)]
+  return <Pulses poly={box} count={cav || eust ? 5 : 3} speed={0.26 + life.chew * 0.15} size={0.011} color="#a5d8ff" sys="air" phase={0.1} />
+}
+
+function TympanicCavityAirBox() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('air', '#a5d8ff', {
+        opacity: 0.18,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.32,
+      }),
+    [],
+  )
+  const cavTap = insideTap('air', 'ears', undefined, 'tympaniccavity')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'tympaniccavity' || sub === 'ossicles' || sub === 'eustachian' || sub === 'drum')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.opacity = on ? 0.26 : 0.1
+    mat.emissiveIntensity = on ? 0.42 : 0.12
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.36, 2.81, -0.01]}
+          scale={[0.04, 0.03, 0.025]}
+          material={mat}
+          onClick={cavTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      ))}
+      <TympanicCavityAirBoxLink />
+    </group>
+  )
+}
+
+function LimbusSchlemmRimLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lim = part === 'eye' && sub === 'limbus'
+  const sch = part === 'eye' && sub === 'schlemm'
+  const cor = part === 'eye' && sub === 'cornea'
+  if (!lim && !sch && !cor) return null
+  const rim = [V(0.17, 2.842, 0.41), V(0.16, 2.84, 0.4)]
+  return <Pulses poly={rim} count={lim || sch ? 4 : 3} speed={0.22} size={0.009} color="#e9ecef" sys="eyeOut" phase={0.14} />
+}
+
+function LimbusCorneaRimSeam() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeOut', '#e9ecef', {
+        opacity: 0.6,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.38,
+      }),
+    [],
+  )
+  const limTap = insideTap('eyeOut', 'eye', undefined, 'limbus')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'limbus' || sub === 'cornea' || sub === 'sclera' || sub === 'schlemm')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.16, 2.841, 0.39]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} scale={0.045} material={mat} onClick={limTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.06, 8, 20]} />
+      </mesh>
+      <LimbusSchlemmRimLink />
+    </group>
+  )
+}
+
+function RpeMaculaShieldLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const rpe = part === 'eye' && sub === 'rpe'
+  const mac = part === 'eye' && sub === 'macula'
+  const ret = part === 'eye' && sub === 'retina'
+  if (!rpe && !mac && !ret) return null
+  const shield = [V(0.15, 2.845, 0.33), V(0.14, 2.85, 0.35)]
+  return <Pulses poly={shield} count={rpe || mac ? 4 : 3} speed={0.2} size={0.009} color="#495057" sys="eyeIn" phase={0.12} />
+}
+
+function RpePigmentShieldLayer() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('eyeIn', '#495057', {
+        opacity: 0.45,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.32,
+      }),
+    [],
+  )
+  const rpeTap = insideTap('eyeIn', 'eye', undefined, 'rpe')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'rpe' || sub === 'macula' || sub === 'retina' || sub === 'choroid')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.45 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.15, 2.844, 0.31]}>
+      <mesh scale={0.044} material={mat} onClick={rpeTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <RpeMaculaShieldLink />
+    </group>
+  )
+}
+
 export function HeadDepth() {
   return (
     <group>
@@ -3874,6 +4066,7 @@ export function HeadDepth() {
       <UvulaBellMesh />
       <AdenoidNasalGuardNest />
       <MiddleEarBones />
+      <TympanicCavityAirBox />
       <MalleusHammerBead />
       <IncusAnvilLinkBead />
       <StapesStirrupTap />
@@ -3885,6 +4078,7 @@ export function HeadDepth() {
       <ChordaTympaniTasteString />
       <CochleaSpiralNest />
       <EndolymphSpiralBath />
+      <PerilymphBonyBath />
       <CochleaAudioZapLink />
       <EarCanalTubes />
       <PinnaAuricleCurlNest />
@@ -3908,10 +4102,12 @@ export function HeadDepth() {
       <CiliaryAqueousCrown />
       <AqueousChamberDrip />
       <SchlemmDrainRing />
+      <LimbusCorneaRimSeam />
       <IrisRingDonut />
       <VitreousGelGlobe />
       <ChoroidVeinCoatLayer />
       <MaculaRetinaDisc />
+      <RpePigmentShieldLayer />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
       <BuccinatorCheekBand />
