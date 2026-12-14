@@ -7,7 +7,7 @@ import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { hover, unhover, outsideTap } from './common'
 
-const SKIN = '#f8e5df'
+const SKIN = '#f9e6e0'
 const SHIRT = '#539bf7'
 const SHORTS = '#416fcd'
 const SHOES = '#ea5c74'
@@ -52,7 +52,7 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
         <primitive object={skin} attach="material" />
       </mesh>
       <mesh position={[0, 0.16, 0]} scale={[1.03, 1.08, 0.95]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.083, 0.52, 22, 44]} />
+        <capsuleGeometry args={[0.083, 0.52, 24, 48]} />
         <primitive object={skin} attach="material" />
       </mesh>
       <mesh position={[0, -0.1, 0.01]} scale={[0.98, 0.52, 0.92]} raycast={skinRaycast}>
@@ -71,8 +71,8 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
         <capsuleGeometry args={[0.07, 0.025, 10, 18]} />
         <primitive object={sock} attach="material" />
       </mesh>
-      <mesh position={[0, -0.56, 0.045]} scale={[1.14, 0.42, 1.28]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.086, 0.08, 14, 26]} />
+      <mesh position={[0, -0.56, 0.045]} scale={[1.12, 0.4, 1.26]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.086, 0.08, 16, 28]} />
         <primitive object={shoes} attach="material" />
       </mesh>
     </group>
@@ -96,9 +96,9 @@ export function Body() {
       cheek: shellMat('#f2b4a8', { opacity: 0.52, roughness: 0.9, sheen: 0.12, transparent: true }),
       nose: shellMat('#e7b28e', { roughness: 0.56, clearcoat: 0.08 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
-      brow: shellMat('#342018'),
-      lips: shellMat('#d96b80', { roughness: 0.28, sheen: 0.24 }),
-      sock: shellMat('#fafafa', { roughness: 0.94, sheen: 0 }),
+      brow: shellMat('#3a2419'),
+      lips: shellMat('#da6c82', { roughness: 0.26, sheen: 0.26 }),
+      sock: shellMat('#f6f6f6', { roughness: 0.92, sheen: 0.06 }),
     }),
     []
   )

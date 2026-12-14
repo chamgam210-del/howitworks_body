@@ -3750,7 +3750,7 @@ export function UI() {
               </button>
             )}
           </div>
-          <p>{text}</p>
+          <p>{richHint(text)}</p>
           {part === 'tummy' && sub === 'pancreas' && excite ? (
             <p className="hud-glucose" aria-live="polite">🍬 Blood sugar ↑ (cartoon)</p>
           ) : null}
@@ -3761,7 +3761,11 @@ export function UI() {
             <p className="hud-water" aria-live="polite">💧 Water budget: ADH reclaim ↔ sweat out</p>
           ) : null}
           <SubCrossLinks part={part} sub={sub} />
-          {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
+          {subInfo?.deep && (
+            <p className="deep-fact">
+              <span className="deep-label">Deeper dive</span> {richHint(subInfo.deep)}
+            </p>
+          )}
           {!focused && (
             <BodyPartExplorer visited={visited} next={next} onPick={(p) => st.focusPart(p)} />
           )}

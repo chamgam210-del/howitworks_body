@@ -201,7 +201,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .chip { white-space: nowrap; max-width: 100%; }
 @media (max-width: 640px) {
   .card .chips { gap: 6px; }
-  .chip { font-size: 14px; padding: 6px 10px; }
+  .chip { font-size: 14px; padding: 8px 12px; min-height: 48px; }
   .actions-row .btn.big { flex: 1 1 42%; justify-content: center; min-width: 0; }
   .actions-row .btn.big.inside, .actions-row .btn.big.jump { flex: 1 1 48%; }
   .focus-nav { gap: 8px; margin-bottom: 4px; }

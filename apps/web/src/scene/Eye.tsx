@@ -284,11 +284,11 @@ export function Eye({ x }: { x: number }) {
   const m = useMemo(() => {
     const clip = { clippingPlanes: [clipPlane] }
     return {
-      sclera: sysMat('eyeOut', '#ffffff', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.25 }),
-      iris: sysMat('eyeOut', '#2fa3ff', { ...clip, flatShading: false, emissiveIntensity: 0.08, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      sclera: sysMat('eyeOut', '#fffaf8', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.23 }),
+      iris: sysMat('eyeOut', '#32a8ff', { ...clip, flatShading: false, emissiveIntensity: 0.1, roughness: 0.28, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
-      lid: shellMat(SKIN_LID, { roughness: 0.66, clearcoat: 0.14, sheen: 0.3 }),
-      outer: shellMat('#fffaf6', { sheen: 0.2, roughness: 0.35 }),
+      lid: shellMat(SKIN_LID, { roughness: 0.64, clearcoat: 0.15, sheen: 0.32 }),
+      outer: shellMat('#fffaf6', { sheen: 0.22, roughness: 0.33, clearcoat: 0.06 }),
       lens: sysMat('eyeIn', '#42c8ff', { opacity: 0.85, roughness: 0.1, emissiveIntensity: 0.3 }),
       cornea: sysMat('eyeOut', '#d8f8ff', { opacity: 0.4, emissiveIntensity: 0.25, roughness: 0.08 }),
       ray: sysMat('eyeIn', '#ffe14a', { opacity: 0.55, emissiveIntensity: 0.9 }),
