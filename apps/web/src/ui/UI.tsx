@@ -37,6 +37,7 @@ function PinLayer() {
         { id: 'bones', emoji: '🦴', label: 'Bones', pos: [0.0, 1.05, 0.25], inOnly: true, onTap: go('bones') },
         { id: 'kidneys', emoji: '💧', label: 'Kidneys', pos: [-0.35, 1.48, -0.15], inOnly: true, onTap: go('kidneys') },
         { id: 'skin', emoji: '🧴', label: 'Skin', pos: [0.55, 1.85, 0.38], inOnly: true, onTap: go('skin') },
+        { id: 'hormones', emoji: '🧪', label: 'Hormones', pos: [0.0, 2.45, 0.25], inOnly: true, onTap: go('hormones') },
       ]
     }
     const subPos: Record<string, [number, number, number]> = {
@@ -51,7 +52,8 @@ function PinLayer() {
       bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25],
-      skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15],
+      skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
+      pituitary: [0.05, 2.92, 0.15], thyroid: [0, 2.52, 0.3], adrenal: [-0.2, 1.55, 0.1], messengers: [0.15, 2.0, 0.35], stress: [0.2, 1.9, 0.3],
       nephron: [-0.24, 1.56, -0.08], filter: [-0.28, 1.55, -0.05], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
     }
     const extra: PinDef[] =
@@ -213,7 +215,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
     if (!inside && next && visited.length >= 1) return `Ready for ${PARTS[next].title}? Look inside and tap the dot! ${PARTS[next].emoji}`
     return null
   }
-  if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : 'Everything works harder when you run!'
+  if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
   return null
 }

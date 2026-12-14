@@ -228,6 +228,37 @@
       ]
     ]
   },
+  "hormones": {
+    "title": "Hormones",
+    "text": "The endocrine system sends chemical messages in your bloodstream — slower than nerves but longer-lasting. Glands release hormones that dial metabolism, growth, stress response, and more.",
+    "subs": [
+      [
+        "pituitary",
+        "Pituitary",
+        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders."
+      ],
+      [
+        "thyroid",
+        "Thyroid",
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish."
+      ],
+      [
+        "adrenal",
+        "Adrenals",
+        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry."
+      ],
+      [
+        "messengers",
+        "Chemical signals",
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network."
+      ],
+      [
+        "stress",
+        "Stress & Jump!",
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. When you rest, feedback loops bring levels back down."
+      ]
+    ]
+  },
   "tummy": {
     "title": "Tummy",
     "text": "Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.",
@@ -272,6 +303,11 @@
         "legs",
         "Lower limb",
         "Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension."
+      ],
+      [
+        "marrow",
+        "Marrow",
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells."
       ]
     ]
   },

@@ -135,6 +135,20 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'reflex', title: 'Reflex arc', emoji: '🦵', text: 'A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc flash on the arm path.', hl: ['nerves', 'spine', 'muscles'] },
     ],
   },
+  hormones: {
+    id: 'hormones',
+    title: 'Hormones',
+    emoji: '🧪',
+    color: '#da77f2',
+    text: 'The endocrine system sends chemical messages in your bloodstream — slower than nerves but longer-lasting. Glands release hormones that dial metabolism, growth, stress response, and more.',
+    subs: [
+      { id: 'pituitary', title: 'Pituitary', emoji: '🎛️', text: 'The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders.', hl: ['hormones', 'brain'] },
+      { id: 'thyroid', title: 'Thyroid', emoji: '🦋', text: 'The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish.', hl: ['hormones'] },
+      { id: 'adrenal', title: 'Adrenals', emoji: '🔥', text: 'Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry.', hl: ['hormones', 'kidneys'] },
+      { id: 'messengers', title: 'Chemical signals', emoji: '💌', text: 'Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network.', hl: ['hormones', 'vessels'] },
+      { id: 'stress', title: 'Stress & Jump!', emoji: '🏃', text: 'Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar. When you rest, feedback loops bring levels back down.', hl: ['hormones', 'heart', 'vessels'] },
+    ],
+  },
   tummy: {
     id: 'tummy',
     title: 'Tummy',
@@ -158,6 +172,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'spine', title: 'Spine', emoji: '🪜', text: 'Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body.', hl: ['spine'] },
       { id: 'ribs', title: 'Rib cage', emoji: '🛡️', text: 'Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale!', hl: ['ribs'] },
       { id: 'legs', title: 'Lower limb', emoji: '🦵', text: 'Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension.', hl: ['limbBones'] },
+      { id: 'marrow', title: 'Marrow', emoji: '🩸', text: 'Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells.', hl: ['limbBones', 'vessels'] },
     ],
   },
   kidneys: {
@@ -194,7 +209,7 @@ export type Vis = Partial<Record<Sys, number>>
 const base: Record<Sys, number> = {
   skin: 0.055, skull: 0.22, trunk: 1, spine: 1, ribs: 0.55, limbBones: 1, muscles: 0.85, vessels: 1,
   nerves: 0.9, heart: 1, lungs: 0.9, brain: 1, gut: 1, kidneys: 0.75, ears: 0.55, mouth: 0.45,
-  dermis: 0.4, sweat: 0.35, immune: 0.3, eyeIn: 0.35, eyeOut: 0.3, air: 0.8,
+  dermis: 0.4, sweat: 0.35, immune: 0.3, hormones: 0.45, eyeIn: 0.35, eyeOut: 0.3, air: 0.8,
 }
 
 export function visFor(part: Part, sub: string | null): Record<Sys, number> {
@@ -203,6 +218,7 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   if (part === 'heart') set({ eyeIn: 0.02, eyeOut: 0.15, trunk: 0.95, ribs: 0.06, lungs: 0.05, spine: 0.08, limbBones: 0.06, muscles: 0.04, nerves: 0.04, brain: 0.05, gut: 0.05, skull: 0.03, air: 0.05, skin: 0.03 })
   if (part === 'blood') set({ eyeIn: 0.04, eyeOut: 0.2, trunk: 0.2, ribs: 0.12, heart: 0.65, lungs: 0.45, limbBones: 0.15, muscles: 0.12, brain: 0.1, gut: 0.08, skull: 0.06, kidneys: 0.1, ears: 0.06, mouth: 0.05, air: 0.05, skin: 0.05, vessels: 1, nerves: 0.15 })
   if (part === 'nerves') set({ eyeIn: 0.05, eyeOut: 0.22, trunk: 0.12, ribs: 0.1, heart: 0.12, lungs: 0.1, limbBones: 0.14, muscles: 0.35, brain: 0.55, gut: 0.08, skull: 0.08, kidneys: 0.06, vessels: 0.2, skin: 0.06, nerves: 1, spine: 0.85 })
+  if (part === 'hormones') set({ eyeIn: 0.06, eyeOut: 0.28, trunk: 0.12, ribs: 0.1, heart: 0.35, lungs: 0.25, limbBones: 0.12, muscles: 0.15, brain: 0.45, gut: 0.1, skull: 0.08, nerves: 0.2, skin: 0.06, kidneys: 0.4, vessels: 0.55, hormones: 1 })
   if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.05 })
   if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, ears: 0.08, mouth: 0.06, air: 0.05, skin: 0.05 })
   if (part === 'ears') set({ eyeIn: 0.08, eyeOut: 0.35, trunk: 0.06, ribs: 0.06, heart: 0.08, lungs: 0.06, limbBones: 0.06, muscles: 0.05, vessels: 0.08, gut: 0.05, skull: 0.08, kidneys: 0.04, mouth: 0.05, air: 0.04, skin: 0.05, ears: 1, brain: 0.45, nerves: 0.85 })
@@ -238,6 +254,7 @@ export function focusFor(part: Part, side: 1 | -1): FocusCfg {
     case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
     case 'blood': return { target: [0.05, 1.85, 0.15], dist: 2.3, dir: [0.12, 0.08, 1], cutOff: 0 }
     case 'nerves': return { target: [0, 2.15, 0], dist: 2.0, dir: [0.2, 0.12, 0.95], cutOff: 0 }
+    case 'hormones': return { target: [0, 2.1, 0.05], dist: 2.1, dir: [0.1, 0.1, 0.98], cutOff: 0 }
     case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
     case 'eye': return { target: [0.16, 2.83, 0.4], dist: 0.8, dir: [0.4, 0.08, 0.92], cutOff: 0, cut: [0.17, 2.83, 0.37] }
     case 'ears': return { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }

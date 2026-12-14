@@ -1,0 +1,79 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat } from '../materials'
+import { life } from '../life'
+import { useStore } from '../store'
+import { Pulses, V, hover, unhover, insideTap } from './common'
+
+export function Hormones() {
+  const adrenalL = useRef<THREE.Mesh>(null!)
+  const adrenalR = useRef<THREE.Mesh>(null!)
+  const mat = useMemo(() => sysMat('hormones', '#c77dff', { opacity: 0.9, emissiveIntensity: 0.25 }), [])
+  const thyMat = useMemo(() => sysMat('hormones', '#ff9de2', { emissiveIntensity: 0.3 }), [])
+  const dropMat = useMemo(() => sysMat('hormones', '#ffe066', { emissiveIntensity: 0.55, opacity: 0.85 }), [])
+  const drops = useRef<THREE.InstancedMesh>(null!)
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const N = 14
+  const off = useRef(0)
+
+  const pitTap = insideTap('hormones', 'hormones', undefined, 'pituitary')
+  const thyTap = insideTap('hormones', 'hormones', undefined, 'thyroid')
+  const adrTap = insideTap('hormones', 'hormones', undefined, 'adrenal')
+  const msgTap = insideTap('hormones', 'hormones', undefined, 'messengers')
+  const stressTap = insideTap('hormones', 'hormones', undefined, 'stress')
+
+  const paths = useMemo(
+    () => [
+      [V(0, 2.82, -0.04), V(0.15, 2.5, 0.1), V(0.4, 2.0, 0.15), V(0.2, 1.5, 0.1)],
+      [V(0, 2.82, -0.04), V(-0.2, 2.2, 0.05), V(-0.35, 1.7, 0.0)],
+      [V(-0.22, 1.52, -0.1), V(-0.1, 1.85, 0.05), V(0, 2.4, 0.0)],
+    ],
+    [],
+  )
+
+  useFrame((_, dt) => {
+    const st = useStore.getState()
+    const rush = st.excite && st.part === 'hormones' ? 2.2 : 1
+    const teach = st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'stress')
+    off.current += dt * (teach ? 0.45 : 0.18) * rush
+    for (let i = 0; i < N; i++) {
+      const path = paths[i % paths.length]
+      const u = (off.current + i / N) % 1
+      const seg = Math.min(Math.floor(u * (path.length - 1)), path.length - 2)
+      const t = (u * (path.length - 1)) % 1
+      dummy.position.lerpVectors(path[seg], path[seg + 1], t)
+      dummy.scale.setScalar((teach ? 0.014 : 0.009) * (1 + 0.3 * Math.sin(i + life.t * 3)))
+      dummy.updateMatrix()
+      drops.current.setMatrixAt(i, dummy.matrix)
+    }
+    drops.current.instanceMatrix.needsUpdate = true
+    const s = 1 + (st.excite ? 0.25 * life.bounce : 0.05 * Math.sin(life.t * 2))
+    if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s)
+    if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s)
+  })
+
+  return (
+    <group>
+      <mesh position={[0, 2.84, -0.06]} scale={0.035} material={mat} onClick={pitTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh position={[0, 2.48, 0.02]} scale={[0.09, 0.05, 0.06]} material={thyMat} onClick={thyTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.35, 6, 16]} />
+      </mesh>
+      <mesh ref={adrenalL} position={[-0.21, 1.54, -0.08]} material={mat} onClick={adrTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh ref={adrenalR} position={[0.19, 1.5, -0.09]} material={mat} onClick={adrTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <instancedMesh ref={drops} args={[undefined, undefined, N]} material={dropMat} frustumCulled={false} onClick={msgTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </instancedMesh>
+      <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
+      <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+    </group>
+  )
+}
