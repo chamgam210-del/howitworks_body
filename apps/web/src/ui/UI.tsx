@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
-import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub } from '../data'
+import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub, layerVisibleSubs, layerNextSub, layerBrief, zoomLadderFor } from '../data'
 
 const ARM_RUNG_META: Record<(typeof ARM_ZOOM_LADDER)[number], string> = {
   muscles: '💪',
@@ -4116,7 +4116,7 @@ export function UI() {
   const headCoach = useStore((s) => s.headCoach)
   const chestCoach = useStore((s) => s.chestCoach)
   const chestBoth = visited.includes('heart') && visited.includes('lungs')
-  const text =
+  const rawText =
     !focused && part === 'body' && chestBoth
       ? 'Tap icons on Milo. Jump! makes heart and lungs work harder.'
       : !focused && part === 'body' && visited.length === 0
@@ -4124,16 +4124,21 @@ export function UI() {
         : subInfo
           ? subInfo.text
           : info.text
+  // Light copy per layer when a zoom ladder is active (avoid info dump).
+  const text = focused && zoomLadderFor(part) ? layerBrief(rawText) : rawText
   const next = st.nextPart()
-  const armNextRung = part === 'arm' ? armNextSub(sub) : null
-  const armNextRungInfo = armNextRung ? info.subs.find((s) => s.id === armNextRung) : null
-  const headDeeper = headNextSub(part, sub)
-  const headDeeperInfo = headDeeper ? info.subs.find((s) => s.id === headDeeper) : null
+  const deeperId = layerNextSub(part, sub) ?? (part === 'arm' ? armNextSub(sub) : headNextSub(part, sub))
+  const deeperInfo = deeperId ? info.subs.find((s) => s.id === deeperId) : null
+  const layerIds = focused ? layerVisibleSubs(part, sub) : null
+  const [layerMore, setLayerMore] = useState(false)
   const hintRaw = hintFor(part, sub, inside, excite, sound, flash, visited, next, headCoach, chestCoach)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
+  useEffect(() => {
+    setLayerMore(false)
+  }, [part, sub])
   useEffect(() => {
     const headPart = part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain'
     setCardOpen(part === 'arm' || headPart ? !!sub : false)
@@ -4267,10 +4272,12 @@ export function UI() {
           )}
           {info.subs.length > 0 && (
             <>
-              {part === 'kidneys' && !sub ? (
+              {layerIds && !layerMore ? (
+                <p className="chip-cluster-label">One layer at a time — tap deeper when ready</p>
+              ) : part === 'kidneys' && !sub ? (
                 <p className="chip-cluster-label">Filter, nephron, pee path — or ADH &amp; water for conservation</p>
               ) : null}
-              {(part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain') ? (
+              {(part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain') && (!layerIds || layerMore) ? (
                 <p className="chip-cluster-label">Each chip zooms deeper inside</p>
               ) : null}
               {part === 'arm' ? (
@@ -4290,9 +4297,13 @@ export function UI() {
               ) : null}
               <div className="chips">
                 {[...info.subs]
-                  .filter((s) => part !== 'arm' || !ARM_ZOOM_LADDER.includes(s.id as (typeof ARM_ZOOM_LADDER)[number]))
+                  .filter((s) => {
+                    if (part === 'arm' && ARM_ZOOM_LADDER.includes(s.id as (typeof ARM_ZOOM_LADDER)[number])) return false
+                    if (layerIds && !layerMore) return layerIds.includes(s.id)
+                    return true
+                  })
                   .sort((a, b) => {
-                    const ladder = HEAD_SUB_LADDER[part]
+                    const ladder = zoomLadderFor(part) ?? HEAD_SUB_LADDER[part]
                     if (!ladder) return 0
                     return (ladder.indexOf(a.id) === -1 ? 99 : ladder.indexOf(a.id)) - (ladder.indexOf(b.id) === -1 ? 99 : ladder.indexOf(b.id))
                   })
@@ -4301,6 +4312,18 @@ export function UI() {
                     <span>{s.emoji}</span> {s.title}
                   </button>
                 ))}
+                {layerIds && !layerMore && info.subs.length > layerIds.length ? (
+                  <button
+                    type="button"
+                    className="chip chip-more"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setLayerMore(true)
+                    }}
+                  >
+                    <span>⋯</span> More
+                  </button>
+                ) : null}
               </div>
             </>
           )}
@@ -4308,23 +4331,14 @@ export function UI() {
         <div className="actions">
           {focused && (
             <div className="actions-row focus-nav">
-              {part === 'arm' && armNextRungInfo ? (
+              {deeperInfo ? (
                 <button
                   className="btn big next"
                   onClick={() => {
-                    st.setSub(armNextRung!)
+                    st.setSub(deeperId!)
                   }}
                 >
-                  {armNextRungInfo.emoji} <b>Deeper: {armNextRungInfo.title}</b> ➜
-                </button>
-              ) : headDeeperInfo ? (
-                <button
-                  className="btn big next"
-                  onClick={() => {
-                    st.setSub(headDeeper!)
-                  }}
-                >
-                  {headDeeperInfo.emoji} <b>Deeper: {headDeeperInfo.title}</b> ➜
+                  {deeperInfo.emoji} <b>Deeper: {deeperInfo.title}</b> ➜
                 </button>
               ) : next ? (
                 <button className="btn big next" onClick={() => st.focusPart(next)}>

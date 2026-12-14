@@ -76,16 +76,17 @@ export const useStore = create<State>((set, get) => ({
     }, 2200)
   },
   startFeed: () => {
-    const st = get()
     set({
       swallowTrail: 0.02,
       part: 'body',
       sub: null,
       inside: false,
-      peelTarget: 0.12,
+      peelTarget: 0.18,
       excite: false,
-      handoff: null,
+      handoff: '🍎 Watch the trip — bite → tummy → out!',
       headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
     })
     life.chewT = 0
   },

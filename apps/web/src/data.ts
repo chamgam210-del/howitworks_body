@@ -404,6 +404,12 @@ export function armNextSub(sub: string | null): string | null {
   return ladder[i + 1] ?? null
 }
 
+/** Core explore ladders — one click = one layer (no N+2 flood). */
+export const TUMMY_ZOOM_LADDER = ['stomach', 'gut', 'bile', 'pancreas', 'liver'] as const
+export const LUNGS_ZOOM_LADDER = ['airways', 'sacs', 'diaphragm', 'smell', 'nares', 'turbinates', 'sinuses'] as const
+export const HEART_ZOOM_LADDER = ['ventricles', 'atria', 'valves', 'pacemaker', 'circulation', 'vessels'] as const
+export const KIDNEY_ZOOM_LADDER = ['filter', 'nephron', 'adh', 'bladder', 'out'] as const
+
 const HEAD_SENSE_PARTS: Part[] = ['eye', 'ears', 'mouth']
 
 export function exploredHead(visited: readonly Part[]) {
@@ -448,6 +454,46 @@ export function headNextSub(part: Part, sub: string | null): string | null {
   const i = ladder.indexOf(sub)
   if (i < 0 || i >= ladder.length - 1) return null
   return ladder[i + 1] ?? null
+}
+
+export function zoomLadderFor(part: Part): readonly string[] | null {
+  if (part === 'arm') return ARM_ZOOM_LADDER
+  if (part === 'tummy') return TUMMY_ZOOM_LADDER
+  if (part === 'lungs') return LUNGS_ZOOM_LADDER
+  if (part === 'heart') return HEART_ZOOM_LADDER
+  if (part === 'kidneys') return KIDNEY_ZOOM_LADDER
+  return HEAD_SUB_LADDER[part] ?? null
+}
+
+/**
+ * Chips shown at the current zoom layer.
+ * First open → top rungs only; with a sub → that rung + one deeper invite.
+ */
+export function layerVisibleSubs(part: Part, sub: string | null): string[] | null {
+  const ladder = zoomLadderFor(part)
+  if (!ladder?.length) return null
+  if (!sub) return [...ladder.slice(0, Math.min(3, ladder.length))]
+  const i = ladder.indexOf(sub)
+  if (i < 0) return [sub, ladder[0]!]
+  const out = [ladder[i]!]
+  if (i + 1 < ladder.length) out.push(ladder[i + 1]!)
+  return out
+}
+
+export function layerNextSub(part: Part, sub: string | null): string | null {
+  const ladder = zoomLadderFor(part)
+  if (!ladder?.length) return headNextSub(part, sub) ?? armNextSub(sub)
+  if (!sub) return ladder[0] ?? null
+  const i = ladder.indexOf(sub)
+  if (i < 0 || i >= ladder.length - 1) return null
+  return ladder[i + 1] ?? null
+}
+
+/** First sentence only — light copy per layer. */
+export function layerBrief(text: string) {
+  const m = text.match(/^[^.!?]+[.!?]/)
+  if (m) return m[0].trim()
+  return text.length > 140 ? `${text.slice(0, 137).trim()}…` : text
 }
 
 /** Peel 0.48 → 1.0 as you open deeper head chips. */
