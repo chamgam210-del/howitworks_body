@@ -21,7 +21,7 @@
       [
         "vessels",
         "Vessels",
-        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Atria** shows blue **return wave** zips climbing the atria — puff **return wave**. Open Blood → **Arteries** to see the whole-body red loops pulse harder with each beat."
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Blood → **Veins** echoes blue **wave echo** zips on deep inhale — puff **wave echo**. **Atria** still **return wave**. **Arteries** pulse harder each beat."
       ],
       [
         "valves",
@@ -52,7 +52,7 @@
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Heart → **Atria** shares **return echo** zips on deep inhale — puff **return echo**; **return root** when fill is high; else **post-meal return** from gut. **Two loops** **return root** preview. Kidneys reclaim zips. Peristalsis + **Smooth** after dinner."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Heart → **Vessels** shares **wave echo** on inhale — puff **wave echo**; **Atria** **return echo**; **return root** when fill is high. Gut **post-meal return**. Kidneys reclaim. **Smooth** after dinner."
       ],
       [
         "pulmonary",
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. **Jump!** dilates wide; Hormones → **Stress** pairs HUD puff **dilate · sprint**. Nerves → **Reflex arc** shares a gold blink arc toward the eye — watch the lid snap on **blink arc**. Hormones → **Adrenals** still sends purple dilate zips without Jump!."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Nerves → **Reflex arc** shares **stem blink** zips from the spinal canal — puff **stem blink** on lid snap. **Jump!** dilates wide; **Stress** **dilate · sprint**. **Blink arc** on reflex chip. **Adrenals** dilate preview."
       ],
       [
         "lens",
@@ -145,12 +145,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Heart → **Pacemaker** shares phased **ripple phase** zips SA→spiral — puff **ripple phase** on lub beat. Ears → **Eardrum** still **ripple lub** when Sounds off. **Semicircular canals** Jump! **spin weave**. Brain → **Memory** **ear recall**. **Sounds** on = **live map**; off = **pitch map**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** shares **ripple spin** heartbeat+violet weave — puff **ripple spin** ( **spin weave** on Jump!). **Pacemaker** **ripple phase**. **Eardrum** **ripple lub**. **Sounds** **live map** / **pitch map**."
       ],
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. **Cochlea** ↔ canals on Jump! share **spin weave** HUD + violet/cyan weave zips between loops and the spiral. Brain → **Cerebellum** still sends **spin coach** purple zips. **Cochlea** previews the yellow hearing stem."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Ears → **Cochlea** shares **ripple spin** zips between spiral and loops — puff **ripple spin**. Jump! **spin weave**. **Cerebellum** **spin coach**. Yellow hearing stem preview."
       ],
       [
         "brain",
@@ -166,7 +166,7 @@
       [
         "teeth",
         "Teeth",
-        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Hormones → **Thyroid** sends a steady pink iodine trail to the butterfly gland; enamel shells brighten on **Thyroid** too. Tummy → **Intestines** catches green peristalsis waves after you chew."
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Mouth → **Tongue** shares pearly **grind gate** zips at the pad — puff **grind gate** while chewing. **Thyroid** iodine trail. Gut peristalsis after chew."
       ],
       [
         "enamel",
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Skull** shares gold **helmet recall** zips across the cranium — puff **helmet recall** when resting. **Spinal cord** **recall coach** on Jump!. **Neurons** **motor recall**. **Two halves** **L/R recall**. Ears **ear recall** with Sounds off."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Bones → **Spine** sends gold **canal recall** zips down the stack — puff **canal recall** on spine chip. **Skull** **helmet recall**. **Spinal cord** **recall coach** on Jump!. **Neurons** **motor recall**."
       ],
       [
         "balance",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Nerves → **Action potentials** extends **stem arc** toward the arm — puff **stem arc** when ready. **Spinal cord** / **Myelin** **blink coach**. Brain → **Neurons** **fast arc** on Jump!. **Pupil** **blink arc**. **Cerebellum** timing coach."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Eye → **Pupil & iris** shares gold **stem blink** zips canal→eye — puff **stem blink** when the lid is ready. **Action potentials** **stem arc**. **Blink coach**. **Neurons** **fast arc** on Jump!."
       ]
     ]
   },
@@ -373,7 +373,7 @@
       [
         "spine",
         "Spine",
-        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Nerves → **Spinal cord** (or Myelin) previews yellow cord pulses inside the stack without leaving the nerves tour."
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Brain → **Memory** shares gold **canal recall** zips along the canal — puff **canal recall**. Nerves → **Spinal cord** / **Myelin** yellow cord pulses inside the stack."
       ],
       [
         "ribs",
@@ -409,12 +409,12 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **Nephron** shares **pressure coil** when the heart beat is strong — puff **pressure coil**; else **coach ring** with **ADH & water**. Blood → **Arteries** **pressure pulse**. **Lymph** / **Platelets**. **Veins** reclaim."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Kidneys → **ADH & water** pairs **coil ring** when the bladder is full — puff **coil ring**; **pressure coil** on strong beat; else **coach ring**. **Nephron** pressure paths. **Arteries** **pressure pulse**."
       ],
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Filtration** shares **coach ring** zips — puff **coach ring** on filter chip; **reclaim coach** on **Nephron**. Skin → **Touch** **dry skin zip** — puff **dry skin**. Mouth → **Saliva** **dry · conserve** on Jump!. **Bladder** preview dims while saving water."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Kidneys → **Filtration** shares **coil ring** zips when saving water — puff **coil ring** on a swollen bladder; else **dry skin zip**. **Nephron** **reclaim coach**. Mouth → **Saliva** **dry · conserve** on Jump!."
       ],
       [
         "bladder",

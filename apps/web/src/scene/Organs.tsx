@@ -796,6 +796,23 @@ function JointsSmoothLink() {
   )
 }
 
+function SpineMemoryCanalRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const spine = part === 'bones' && sub === 'spine'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!spine && !mem) return null
+  const canal = [V(0, 2.35, -0.04), V(0, 2.1, -0.06), V(0, 1.75, -0.08), V(0, 1.5, -0.06)]
+  const jump = excite && mem
+  return (
+    <>
+      <Pulses poly={canal} count={spine && mem ? 6 : 5} speed={jump ? 0.48 : mem ? 0.22 : 0.16} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={canal} count={4} speed={0.14} size={0.011} color="#ffe066" sys="spine" phase={0.35} />
+    </>
+  )
+}
+
 function SpineSpinalLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1000,6 +1017,22 @@ function FilterNephronPressureCoilLink() {
     <>
       <Pulses poly={coil} count={filt && neph ? 6 : 5} speed={spd} size={0.013} color="#c678dd" sys="kidneys" />
       <Pulses poly={coil} count={4} speed={spd * 1.05} size={0.012} color="#ff6b6b" sys="vessels" phase={0.28} />
+    </>
+  )
+}
+
+function AdhFilterCoilRingLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && sub === 'filter'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!filt && !adh) return null
+  const ring = [V(-0.2, 1.56, -0.08), V(-0.17, 1.64, 0.0), V(-0.13, 1.7, 0.08), V(-0.1, 1.74, 0.12)]
+  const spd = 0.14 + life.vent * 0.16 + life.bladder * 0.1
+  return (
+    <>
+      <Pulses poly={ring} count={filt && adh ? 6 : 5} speed={spd} size={0.013} color="#c678dd" sys="kidneys" />
+      <Pulses poly={ring} count={4} speed={spd * 0.9} size={0.011} color="#74c0fc" sys="kidneys" phase={0.5} />
     </>
   )
 }
@@ -1950,7 +1983,9 @@ export function Organs() {
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <SpineMemoryCanalRecallLink />
       <FilterNephronPressureCoilLink />
+      <AdhFilterCoilRingLink />
       <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
       <HemispheresSpinalLRHighwayLink />
