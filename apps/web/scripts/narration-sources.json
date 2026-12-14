@@ -21,7 +21,7 @@
       [
         "vessels",
         "Vessels",
-        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker."
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Open Blood → **Arteries** to see the whole-body red loops pulse harder with each beat."
       ],
       [
         "valves",
@@ -47,7 +47,7 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Vessels** lights the aortic root pulses — same red highway leaving the ventricles."
       ],
       [
         "veins",
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight! The clear cornea dome glows in the background — same team as **Cornea**."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight! The clear cornea dome glows in the background — same team as **Cornea**. Hormones → **Stress** or **Adrenals** with Jump! dilates both eyes — adrenaline widens the pupil in real life."
       ],
       [
         "lens",
@@ -166,7 +166,7 @@
       [
         "teeth",
         "Teeth",
-        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it!"
+        "Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it! Hormones → **Thyroid** glows when you read about teeth — iodine in toothpaste and diet feeds that neck gland."
       ],
       [
         "enamel",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
       ]
     ]
   },
@@ -352,7 +352,7 @@
       [
         "bile",
         "Bile & gallbladder",
-        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open."
+        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Liver** previews the gall bladder and slower yellow trickle from the same factory."
       ],
       [
         "pancreas",
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale!"
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale! Lungs → **Diaphragm** previews the same chest lift with cream pulses down the sternum."
       ],
       [
         "legs",

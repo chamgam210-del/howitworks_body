@@ -93,6 +93,15 @@ export function Heart() {
     lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
     const atriaTeach = st.part === 'heart' && st.sub === 'atria'
     const pulmPrev = st.part === 'blood' && st.sub === 'pulmonary'
+    const artPrev = st.part === 'blood' && st.sub === 'arteries'
+    const vessOn = st.part === 'heart' && st.sub === 'vessels'
+    if (artPrev || vessOn) {
+      m.aorta.emissiveIntensity = 0.32 + 0.28 * life.vent
+      m.pulm.emissiveIntensity = vessOn ? 0.28 + 0.22 * life.vent : 0.15
+    } else {
+      m.aorta.emissiveIntensity = 0.15
+      m.pulm.emissiveIntensity = 0.12
+    }
     const atriaGlow = atriaTeach || pulmPrev
     m.atrium.emissiveIntensity = atriaGlow ? 0.22 + 0.35 * life.atria : 0.08
     const a = 1 - (atriaGlow ? 0.28 : 0.22) * life.atria

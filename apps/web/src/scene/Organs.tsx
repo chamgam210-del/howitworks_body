@@ -29,8 +29,14 @@ function Ribcage() {
   )
   const gap = 0.32
   useFrame(() => {
-    const b = life.breath
-    g.current.scale.set(1 + 0.06 * b, 1 + 0.02 * b, 1 + 0.1 * b)
+    const st = useStore.getState()
+    const ribsOn = st.part === 'bones' && st.sub === 'ribs'
+    const diaphPrev = st.part === 'lungs' && st.sub === 'diaphragm'
+    const teach = ribsOn || diaphPrev
+    const b = life.breath * (teach ? 1.45 : 1)
+    const lift = teach ? 0.05 * b : 0
+    g.current.scale.set(1 + 0.06 * b + lift, 1 + 0.02 * b + lift * 0.4, 1 + 0.1 * b + lift * 0.8)
+    mat.userData.mult = teach ? 1 : 0.92
   })
   const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (
@@ -418,6 +424,49 @@ function GlomerulusCapillaryLink() {
   )
 }
 
+function RibDiaphragmLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const diaph = part === 'lungs' && sub === 'diaphragm'
+  if (!ribs && !diaph) return null
+  const path = [V(0, 2.12, 0.18), V(0, 1.95, 0.12), V(0, 1.68, 0.06)]
+  return (
+    <Pulses
+      poly={path}
+      count={ribs ? 4 : 3}
+      speed={0.14 + life.breath * 0.18}
+      size={0.013}
+      color="#fff0c0"
+      sys="ribs"
+    />
+  )
+}
+
+function BileLiverLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bile = part === 'tummy' && sub === 'bile'
+  const liver = part === 'tummy' && sub === 'liver'
+  if (!bile && !liver) return null
+  const path = [V(-0.18, 1.68, 0.12), V(-0.14, 1.7, 0.08), V(-0.08, 1.72, 0.02)]
+  return (
+    <Pulses poly={path} count={bile ? 4 : 2} speed={bile ? 0.16 : 0.09} size={0.013} color="#ffe066" sys="gut" />
+  )
+}
+
+function ArteryHeartLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const art = part === 'blood' && sub === 'arteries'
+  const vess = part === 'heart' && sub === 'vessels'
+  if (!art && !vess) return null
+  const path = [V(0.14, 2.12, 0.06), V(0.16, 2.05, 0.04), V(0.14, 1.98, 0.02)]
+  return (
+    <Pulses poly={path} count={art ? 5 : 3} speed={0.28 + life.vent * 0.15} size={0.014} color="#ff4a4a" sys="vessels" />
+  )
+}
+
 function DiaphragmSmoothLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -576,17 +625,23 @@ function Gut() {
         0.07 + 0.01 * life.excite,
       )
     }
-    const bileOn = useStore.getState().part === 'tummy' && useStore.getState().sub === 'bile'
-    bileMat.userData.mult = bileOn ? 1 : 0.1
-    gallMat.userData.mult = bileOn ? 1 : 0.35
-    if (gall.current) gall.current.scale.set(0.06 + 0.008 * Math.sin(life.t * 1.4), 0.09, 0.05)
-    if (bileIM.current && bileOn) {
-      bileOff.current = (bileOff.current + dt * 0.15) % 1
+    const bileOn = st.part === 'tummy' && st.sub === 'bile'
+    const liverOn = st.part === 'tummy' && st.sub === 'liver'
+    bileMat.userData.mult = bileOn ? 1 : liverOn ? 0.5 : 0.1
+    gallMat.userData.mult = bileOn ? 1 : liverOn ? 0.7 : 0.35
+    liverMat.emissiveIntensity = liverOn ? 0.18 + 0.15 * Math.sin(life.t * 2) : bileOn ? 0.14 + 0.1 * Math.sin(life.t * 1.8) : 0
+    if (gall.current) {
+      const gs = bileOn ? 1 + 0.06 * Math.sin(life.t * 2) : liverOn ? 1 + 0.03 * Math.sin(life.t * 1.5) : 1
+      gall.current.scale.set(0.06 * gs + 0.008 * Math.sin(life.t * 1.4), 0.09 * gs, 0.05 * gs)
+    }
+    if (bileIM.current && (bileOn || liverOn)) {
+      const spd = bileOn ? 0.15 : 0.08
+      bileOff.current = (bileOff.current + dt * spd) % 1
       for (let i = 0; i < 8; i++) {
         const u = ((bileOff.current + i * 0.11) % 0.35) / 0.35
         curve.getPointAt(u * 0.35 + 0.05, pt)
         dummy.position.copy(pt)
-        dummy.scale.setScalar(0.022 + 0.01 * Math.sin(i + life.t * 4))
+        dummy.scale.setScalar((bileOn ? 0.022 : 0.016) + 0.01 * Math.sin(i + life.t * 4))
         dummy.updateMatrix()
         bileIM.current.setMatrixAt(i, dummy.matrix)
       }
@@ -675,7 +730,10 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <RibDiaphragmLink />
       <DiaphragmSmoothLink />
+      <ArteryHeartLink />
+      <BileLiverLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
       <CardiacMuscleBridge />

@@ -91,17 +91,27 @@ function CircuitView({ c }: { c: Circuit }) {
     im.current.visible = true
     const st = useStore.getState()
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
+    const artFocus = st.part === 'blood' && st.sub === 'arteries'
+    const heartVess = st.part === 'heart' && st.sub === 'vessels'
     const sacsJump = st.excite && (pulmFocus || (st.part === 'lungs' && st.sub === 'sacs'))
     const marrowLink = st.part === 'bones' && st.sub === 'marrow'
     const cellsFocus = st.part === 'blood' && st.sub === 'cells'
     const circTeach = st.part === 'heart' && st.sub === 'circulation'
     const pulmMult = c.pulm ? (pulmFocus ? 1 : circTeach ? 0.72 : 1) : circTeach ? 0.82 : 1
-    m.a.userData.mult = pulmMult
+    const artMult = !c.pulm && (artFocus || heartVess) ? (artFocus ? 1 : 0.78) : 1
+    m.a.userData.mult = pulmMult * artMult
     m.b.userData.mult = pulmMult
+    if (!c.pulm && (artFocus || heartVess)) {
+      m.a.emissiveIntensity = 0.26 + 0.32 * life.vent
+    } else if (!c.pulm) {
+      m.a.emissiveIntensity = 0.26
+    }
     m.cell.userData.mult = c.pulm && circTeach && !pulmFocus ? 0.85 : 1
     const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0)
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowLink && cellsFocus ? 0.75 : marrowLink || cellsFocus ? 0.65 : 0.55
+    } else if (!c.pulm && (artFocus || heartVess)) {
+      m.cell.emissiveIntensity = artFocus ? 0.62 : 0.55
     } else {
       m.cell.emissiveIntensity = 0.55
     }

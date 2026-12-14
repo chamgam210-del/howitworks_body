@@ -56,7 +56,15 @@ export function Eye({ x }: { x: number }) {
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
     const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
     const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
-    const target = st.flash ? 0.32 : pupilTeach ? 0.68 : corneaTeach ? 0.88 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
+    const hormStress = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
+    const stressDilate = hormStress && st.excite
+    const stressPrev = hormStress && !st.excite
+  let target =
+      st.flash ? 0.32
+      : stressDilate ? 0.5 + 0.12 * life.bounce
+      : pupilTeach ? stressPrev ? 0.74 : 0.68
+      : stressPrev ? 0.82
+      : corneaTeach ? 0.88 : 0.95 + 0.05 * Math.sin(life.t * 1.2)
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
@@ -65,7 +73,9 @@ export function Eye({ x }: { x: number }) {
     m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : pupilTeach ? 0.42 : 0.85) : 0.15
     m.cornea.userData.mult = corneaTeach ? 1 : pupilTeach ? 0.78 : 0.55
     m.cornea.emissiveIntensity = st.flash ? 0.45 : corneaTeach ? 0.38 : pupilTeach ? 0.3 : 0.2
-    m.iris.emissiveIntensity = pupilTeach ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
+    m.iris.emissiveIntensity =
+      stressDilate ? 0.28 + 0.2 * Math.sin(life.t * 6)
+      : pupilTeach || stressPrev ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
     lensRef.current.scale.z = 0.45 + (st.sub === 'lens' ? 0.12 * Math.sin(life.t * 1.5) : 0)
   })
 
