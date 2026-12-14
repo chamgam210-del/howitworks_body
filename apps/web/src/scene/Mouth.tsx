@@ -309,6 +309,23 @@ function ChewEnamelWetGrindLink() {
   )
 }
 
+function ChewTongueGateFoamLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const chew = part === 'mouth' && sub === 'chew'
+  const tongue = part === 'mouth' && sub === 'tongue'
+  if (!chew && !tongue) return null
+  const gate = [V(0.06, 2.58, 0.34), V(0.06, 2.54, 0.33), V(0.05, 2.5, 0.32), V(0.06, 2.56, 0.33)]
+  const c = life.chew
+  const spd = 0.11 + c * 0.12
+  return (
+    <>
+      <Pulses poly={gate} count={chew && tongue ? 6 : 5} speed={spd} size={0.012} color="#ffb8d0" sys="mouth" />
+      <Pulses poly={gate} count={4} speed={spd * 1.04} size={0.011} color="#b8f0ff" sys="mouth" phase={0.4} />
+    </>
+  )
+}
+
 function TongueEnamelTasteRinseLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -462,6 +479,7 @@ export function Mouth() {
     <SalivaChewWetFoamLink />
     <ChewTeethBubbleFoamLink />
     <ChewEnamelWetGrindLink />
+    <ChewTongueGateFoamLink />
     <ChewSalivaBubbleGateLink />
     <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>

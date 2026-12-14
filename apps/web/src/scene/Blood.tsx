@@ -416,6 +416,23 @@ function VeinCirculationReturnRootLink() {
   )
 }
 
+function VeinsCirculationRootSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const veins = part === 'blood' && sub === 'veins'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!veins && !circ) return null
+  const surge = [V(-0.24, 1.88, 0.02), V(-0.16, 1.96, 0.05), V(-0.1, 2.02, 0.08), V(-0.04, 2.06, 0.1), V(0.04, 2.08, 0.1)]
+  const hit = life.breath > 0.58 && life.atria > 0.45 && life.vent > 0.42
+  const spd = 0.15 + life.atria * 0.32 + life.breath * 0.2 + (hit ? 0.06 : 0)
+  return (
+    <>
+      <Pulses poly={surge} count={veins && circ ? 7 : 6} speed={spd} size={0.014} color="#4d8dff" sys="vessels" phase={0.08} />
+      <Pulses poly={surge} count={5} speed={spd * 1.04} size={0.013} color="#6eb5ff" sys="heart" phase={0.38} />
+    </>
+  )
+}
+
 function ArteryCirculationAorticRootLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -918,6 +935,7 @@ export function Blood() {
       <VeinAtriaEchoSurgeLink />
       <CirculationVeinsRootEchoLink />
       <VeinCirculationReturnRootLink />
+      <VeinsCirculationRootSurgeLink />
       <ArteryCirculationAorticRootLink />
       <ArteryCapillaryMeshLink />
       <FilterArteryPressureLink />
