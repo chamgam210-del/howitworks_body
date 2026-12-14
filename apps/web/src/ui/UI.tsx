@@ -53,6 +53,12 @@ function PinLayer() {
   const peelTarget = useStore((s) => s.peelTarget)
   const side = useStore((s) => s.side)
   const unlockInsidePins = peeked || peelTarget > 0.45
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 640)
+  useEffect(() => {
+    const on = () => setNarrow(window.innerWidth <= 640)
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
 
   const pins: PinDef[] = useMemo(() => {
     const st = useStore.getState
@@ -97,6 +103,7 @@ function PinLayer() {
       skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
       pituitary: [0.05, 2.92, 0.15], thyroid: [0, 2.52, 0.3], adrenal: [-0.2, 1.55, 0.1], messengers: [0.15, 2.0, 0.35], stress: [0.2, 1.9, 0.3],
       nephron: [-0.24, 1.56, -0.08], filter: [-0.28, 1.55, -0.05], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
+      joints: [0.2, 0.68, 0.14],
     }
     const extra: PinDef[] =
       part === 'arm' && st().sub === 'muscles'
@@ -129,12 +136,14 @@ function PinLayer() {
       if (part === 'arm' && id === 'muscles') return 'armMuscles'
       return id
     }
-    return [...extra, ...PARTS[part].subs.filter((s) => !(extra.length && s.id === 'muscles')).map((s) => ({
+    let subs = PARTS[part].subs.filter((s) => !(extra.length && s.id === 'muscles'))
+    if (part === 'bones' && sub === 'joints' && narrow) subs = subs.filter((s) => s.id === 'joints' || s.id === 'legs')
+    return [...extra, ...subs.map((s) => ({
       id: s.id, emoji: s.emoji, label: s.title,
       pos: subPos[subKey(s.id)] ?? [0, 2, 0.3],
       onTap: () => st().setSub(s.id === st().sub ? null : s.id),
     }))]
-  }, [part, side, sub, inside, unlockInsidePins])
+  }, [part, side, sub, inside, unlockInsidePins, narrow])
 
   useEffect(() => () => pinReg.clear(), [])
   return (
@@ -266,6 +275,62 @@ function Ending() {
           <button className="btn big go" onClick={() => st.rest()}>😴 <b>All done for now</b></button>
         </div>
       </div>
+    </div>
+  )
+}
+
+function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
+  if (!sub) return null
+  const st = useStore.getState
+  const links: { key: string; label: string; onClick: () => void }[] = []
+  if (part === 'lungs' && sub === 'diaphragm') {
+    links.push({
+      key: 'smooth',
+      label: '↗ Also in Muscles → Smooth',
+      onClick: () => {
+        st().focusPart('muscles')
+        st().setSub('smooth')
+      },
+    })
+  }
+  if (part === 'muscles' && sub === 'smooth') {
+    links.push({
+      key: 'diaphragm',
+      label: '↗ Pairs with Lungs → Diaphragm',
+      onClick: () => {
+        st().focusPart('lungs')
+        st().setSub('diaphragm')
+      },
+    })
+  }
+  if (part === 'mouth' && (sub === 'chew' || sub === 'teeth')) {
+    links.push({
+      key: 'stomach',
+      label: '↗ Follow bolus to Tummy → Stomach',
+      onClick: () => {
+        st().focusPart('tummy')
+        st().setSub('stomach')
+      },
+    })
+  }
+  if (part === 'bones' && sub === 'joints') {
+    links.push({
+      key: 'elbow',
+      label: '↗ Compare Arm → Bones (elbow hinge)',
+      onClick: () => {
+        st().focusPart('arm', 1)
+        st().setSub('bones')
+      },
+    })
+  }
+  if (!links.length) return null
+  return (
+    <div className="cross-links">
+      {links.map((l) => (
+        <button key={l.key} type="button" className="chip cross-link" onClick={(e) => { e.stopPropagation(); l.onClick() }}>
+          {l.label}
+        </button>
+      ))}
     </div>
   )
 }
@@ -426,6 +491,7 @@ export function UI() {
             )}
           </div>
           <p>{text}</p>
+          <SubCrossLinks part={part} sub={sub} />
           {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
           {!focused && (
             <BodyPartExplorer visited={visited} next={next} onPick={(p) => st.focusPart(p)} />

@@ -120,6 +120,10 @@ export const useStore = create<State>((set, get) => ({
       },
       arm: { bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.' },
       heart: { pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.' },
+      lungs: { diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.' },
+      muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
+      mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
+      bones: { joints: '🫧 Teal beads = synovial fluid at the knees — compare the Arm elbow hinge too.' },
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])

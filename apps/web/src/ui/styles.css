@@ -202,6 +202,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 }
 
 .overlay-sub { font-weight: 700; color: #5b4a86; margin: 0 0 6px !important; font-size: 15px; }
+.cross-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.cross-link { font-size: 14px; padding: 6px 12px; background: #eef4ff; border-color: #8ab4f8; }
 .part-explorer { margin-top: 8px; text-align: left; }
 .try-next-label { margin: 0 0 4px !important; font-size: 13px !important; }
 .chips.try-next { margin-bottom: 8px; }
