@@ -55,7 +55,7 @@ export const PARTS: Record<Part, PartInfo> = {
     text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run.',
     subs: [
       { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze.', hl: ['air'] },
-      { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. They puff up on inhale and shrink on exhale here.', hl: ['lungs'] },
+      { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall.', hl: ['lungs', 'vessels'] },
       { id: 'diaphragm', title: 'Diaphragm', emoji: '⬇️', text: 'The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes.', hl: ['ribs', 'lungs', 'muscles'] },
     ],
   },

@@ -150,12 +150,31 @@ function Lungs() {
   )
   const curves = useMemo(() => bronchi.map((b) => new THREE.CatmullRomCurve3([tracheaPts[0], tracheaPts[1], ...b])), [bronchi, tracheaPts])
   const airIM = useRef<THREE.InstancedMesh>(null!)
+  const o2IM = useRef<THREE.InstancedMesh>(null!)
+  const co2IM = useRef<THREE.InstancedMesh>(null!)
   const off = useRef(0)
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
   const N = 12
+  const capMat = useMemo(() => sysMat('vessels', '#74c0fc', { emissiveIntensity: 0.35, opacity: 0.85 }), [])
+  const o2Mat = useMemo(() => sysMat('air', '#74ffda', { emissiveIntensity: 0.55 }), [])
+  const co2Mat = useMemo(() => sysMat('air', '#ffc078', { emissiveIntensity: 0.45 }), [])
+  const capSites = useMemo(
+    () =>
+      [-1, 1].flatMap((s) => [
+        [s * 0.28, 1.76, 0.06] as [number, number, number],
+        [s * 0.3, 1.88, -0.02] as [number, number, number],
+      ]),
+    []
+  )
 
   useFrame((_, dt) => {
+    const st = useStore.getState()
+    const exchange = st.part === 'lungs' && st.sub === 'sacs'
+    const capVis = exchange ? 1 : 0.18
+    capMat.userData.mult = capVis
+    o2Mat.userData.mult = exchange ? 1 : 0
+    co2Mat.userData.mult = exchange ? 1 : 0
     const b = life.breath
     l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
     r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
@@ -178,6 +197,24 @@ function Lungs() {
     if (diaphragm.current) {
       diaphragm.current.position.y = 1.68 - 0.08 * b
       diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
+    }
+    if (o2IM.current && co2IM.current) {
+      const t = life.t
+      for (let i = 0; i < 4; i++) {
+        const [cx, cy, cz] = capSites[i % capSites.length]
+        const phase = t * 1.8 + i * 1.1
+        const slide = 0.03 + 0.04 * (0.5 + 0.5 * Math.sin(phase))
+        dummy.position.set(cx + Math.sin(phase) * 0.012, cy + Math.cos(phase * 0.7) * 0.01, cz + slide * (1 - b * 0.3))
+        dummy.scale.setScalar(0.85 + 0.2 * b)
+        dummy.updateMatrix()
+        o2IM.current.setMatrixAt(i, dummy.matrix)
+        dummy.position.set(cx - Math.sin(phase) * 0.01, cy, cz - slide * (0.6 + b * 0.4))
+        dummy.scale.setScalar(0.75 + 0.15 * Math.sin(phase))
+        dummy.updateMatrix()
+        co2IM.current.setMatrixAt(i, dummy.matrix)
+      }
+      o2IM.current.instanceMatrix.needsUpdate = true
+      co2IM.current.instanceMatrix.needsUpdate = true
     }
   })
 
@@ -213,6 +250,17 @@ function Lungs() {
       ))}
       <instancedMesh ref={airIM} args={[undefined, undefined, N * 2]} frustumCulled={false} material={sacMat}>
         <icosahedronGeometry args={[0.014, 0]} />
+      </instancedMesh>
+      {capSites.map((p, i) => (
+        <mesh key={`cap-${i}`} position={p} rotation={[Math.PI / 2, 0, i * 0.4]} material={capMat} scale={[0.055, 0.055, 1]} onClick={sacTap} onPointerOver={hover} onPointerOut={unhover}>
+          <torusGeometry args={[1, 0.12, 5, 10]} />
+        </mesh>
+      ))}
+      <instancedMesh ref={o2IM} args={[undefined, undefined, 4]} frustumCulled={false} material={o2Mat}>
+        <sphereGeometry args={[0.012, 5, 5]} />
+      </instancedMesh>
+      <instancedMesh ref={co2IM} args={[undefined, undefined, 4]} frustumCulled={false} material={co2Mat}>
+        <sphereGeometry args={[0.011, 5, 5]} />
       </instancedMesh>
       <mesh ref={diaphragm} rotation={[-Math.PI / 2, 0, 0]} position={[0, 1.68, 0.05]} material={diaphragmMat} onClick={diaphragmTap} onPointerOver={hover} onPointerOut={unhover}>
         <circleGeometry args={[1, 24]} />
