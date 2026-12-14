@@ -92,6 +92,7 @@ function PinLayer() {
       skeletal: [0.35, 1.85, 0.35], cardiac: [0.15, 1.98, 0.28], smooth: [0, 1.58, 0.32], fiber: [0.2, 1.75, 0.38],
       bones: [side * 0.95, 2.05, 0.1], armMuscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
+      hemispheres: [-0.08, 3.04, 0.22], cerebellum: [0.06, 2.72, -0.18],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25], bile: [-0.18, 1.68, 0.14], pancreas: [-0.1, 1.62, 0.22],
       skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
       pituitary: [0.05, 2.92, 0.15], thyroid: [0, 2.52, 0.3], adrenal: [-0.2, 1.55, 0.1], messengers: [0.15, 2.0, 0.35], stress: [0.2, 1.9, 0.3],

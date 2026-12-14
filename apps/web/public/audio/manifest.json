@@ -96,7 +96,9 @@
       "tummy__bile": "kokoro/tummy__bile.wav",
       "blood__platelets": "kokoro/blood__platelets.wav",
       "mouth__enamel": "kokoro/mouth__enamel.wav",
-      "eye__cornea": "kokoro/eye__cornea.wav"
+      "eye__cornea": "kokoro/eye__cornea.wav",
+      "brain__hemispheres": "kokoro/brain__hemispheres.wav",
+      "brain__cerebellum": "kokoro/brain__cerebellum.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -183,7 +185,9 @@
       "tummy__bile": "warm/tummy__bile.wav",
       "blood__platelets": "warm/blood__platelets.wav",
       "mouth__enamel": "warm/mouth__enamel.wav",
-      "eye__cornea": "warm/eye__cornea.wav"
+      "eye__cornea": "warm/eye__cornea.wav",
+      "brain__hemispheres": "warm/brain__hemispheres.wav",
+      "brain__cerebellum": "warm/brain__cerebellum.wav"
     }
   }
 }

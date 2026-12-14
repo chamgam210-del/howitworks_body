@@ -135,7 +135,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.48, 2.14, 0.02]}>
+    <group position={[side * 0.44, 2.12, 0.03]}>
       <mesh scale={[1.1, 0.52, 0.84]} raycast={skinRaycast}>
         <sphereGeometry args={[0.102, 28, 22]} />
         <primitive object={shirt} attach="material" />
@@ -144,9 +144,13 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <sphereGeometry args={[0.1, 24, 18]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, -0.07, 0.01]} scale={[0.92, 0.48, 0.8]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.09, 0.04, 12, 24]} />
+      <mesh position={[0, -0.08, 0.015]} scale={[0.95, 0.52, 0.85]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.092, 0.06, 12, 24]} />
         <primitive object={shirt} attach="material" />
+      </mesh>
+      <mesh position={[0, -0.1, 0.02]} scale={[0.9, 0.38, 0.78]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.095, 22, 16]} />
+        <primitive object={skin} attach="material" />
       </mesh>
       <group ref={upper}>
         <mesh position={[0, -0.14, 0]} scale={[1.04, 0.55, 0.92]} raycast={skinRaycast}>

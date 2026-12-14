@@ -106,6 +106,9 @@ export const useStore = create<State>((set, get) => ({
       cornea: '💎 The cornea bends light first — tap Flashlight and watch the yellow rays sharpen!',
       lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
+      hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
+      cerebellum: '🎳 The cerebellum coaches smooth moves — press Jump! and watch the back wobble with balance.',
+      melanin: '☀️ Melanin granules pulse when this chip is open — they soak UV like tiny sun shields.',
     }
     set((s) => ({ sub, handoff: sub && teach[sub] ? teach[sub] : s.handoff }))
   },
