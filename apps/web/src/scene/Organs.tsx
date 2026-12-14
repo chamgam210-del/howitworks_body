@@ -222,11 +222,17 @@ function Lungs() {
       }
     }
     airIM.current.instanceMatrix.needsUpdate = true
-    const diaphTeach = st.part === 'lungs' && st.sub === 'diaphragm' || (st.part === 'muscles' && st.sub === 'smooth')
-    diaphragmMat.emissiveIntensity = diaphTeach ? 0.35 + 0.35 * b : 0.15
+    const diaphTeach =
+      (st.part === 'lungs' && st.sub === 'diaphragm') || (st.part === 'muscles' && st.sub === 'smooth')
+    const diaphJump = st.excite && diaphTeach
+    diaphragmMat.emissiveIntensity = diaphTeach
+      ? 0.35 + 0.35 * b + (diaphJump ? 0.22 * life.excite : 0)
+      : 0.15
     if (diaphragm.current) {
-      diaphragm.current.position.y = 1.68 - 0.08 * b
-      diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
+      const drop = 0.08 * b + (diaphJump ? 0.05 * life.excite * Math.sin(life.t * 6) : 0)
+      const spread = 1 + (diaphJump ? 0.1 * life.excite : 0)
+      diaphragm.current.position.y = 1.68 - drop
+      diaphragm.current.scale.set((0.52 + 0.12 * b) * spread, 1, (0.38 + 0.1 * b) * spread)
     }
     if (o2IM.current && co2IM.current && (exchange || preview || pulmLink)) {
       const t = life.t
@@ -409,6 +415,27 @@ function GlomerulusCapillaryLink() {
   const path = [V(-0.2, 1.58, -0.08), V(-0.05, 1.65, 0.05), V(0.15, 1.72, 0.1), V(0.28, 1.74, 0.12)]
   return (
     <Pulses poly={path} count={filterOn ? 4 : 2} speed={filterOn ? 0.2 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+  )
+}
+
+function DiaphragmSmoothLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const lung = part === 'lungs' && sub === 'diaphragm'
+  const smooth = part === 'muscles' && sub === 'smooth'
+  if (!lung && !smooth) return null
+  const path = [V(0, 1.56, 0.18), V(0, 1.62, 0.12), V(0, 1.68, 0.06)]
+  const jump = excite && (lung || smooth)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 5 : 3}
+      speed={jump ? 0.32 + life.breath * 0.22 : 0.16}
+      size={jump ? 0.016 : 0.013}
+      color="#ff8787"
+      sys="muscles"
+    />
   )
 }
 
@@ -648,6 +675,7 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <DiaphragmSmoothLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
       <CardiacMuscleBridge />

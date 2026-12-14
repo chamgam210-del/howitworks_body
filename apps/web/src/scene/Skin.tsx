@@ -26,6 +26,8 @@ export function Skin() {
   const defTap = insideTap('immune', 'skin', undefined, 'defense')
   const touchTap = insideTap('nerves', 'skin', undefined, 'touch')
   const defenseOn = useStore((s) => s.part === 'skin' && s.sub === 'defense')
+  const plateLink = useStore((s) => s.part === 'blood' && s.sub === 'platelets')
+  const patrolJump = useStore((s) => s.excite && ((s.part === 'skin' && s.sub === 'defense') || (s.part === 'blood' && s.sub === 'platelets')))
 
   useFrame((_, dt) => {
     const st = useStore.getState()
@@ -53,8 +55,11 @@ export function Skin() {
         c.scale.setScalar(patrol ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
       })
     }
-    immuneMat.emissiveIntensity =
-      st.part === 'skin' && st.sub === 'defense' ? 0.45 + 0.2 * Math.sin(life.t * 2) : 0.35
+    const patrolHot =
+      (st.part === 'skin' && st.sub === 'defense') || (st.part === 'blood' && st.sub === 'platelets')
+    immuneMat.emissiveIntensity = patrolHot
+      ? 0.45 + 0.2 * Math.sin(life.t * 2) + (st.excite && patrolHot ? 0.15 * life.excite : 0)
+      : 0.35
     const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35)
     melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
     melaninMat.userData.mult = sun ? 1 : 0.85
@@ -108,12 +113,22 @@ export function Skin() {
       </group>
       <Pulses
         poly={[V(-0.15, 1.85, 0.25), V(0, 1.9, 0.3), V(0.15, 1.95, 0.28)]}
-        count={defenseOn ? 5 : 4}
-        speed={defenseOn ? 0.32 : 0.25}
-        size={defenseOn ? 0.015 : 0.014}
+        count={patrolJump ? 6 : defenseOn || plateLink ? 5 : 4}
+        speed={patrolJump ? 0.42 : defenseOn || plateLink ? 0.32 : 0.25}
+        size={patrolJump ? 0.017 : 0.015}
         color="#b8ff9e"
         sys="immune"
       />
+      {plateLink || defenseOn ? (
+        <Pulses
+          poly={[V(0.12, 1.92, 0.26), V(0.14, 1.88, 0.2), V(0.12, 1.82, 0.14)]}
+          count={patrolJump ? 4 : 2}
+          speed={patrolJump ? 0.28 : 0.14}
+          size={0.012}
+          color="#ffd43b"
+          sys="vessels"
+        />
+      ) : null}
     </group>
   )
 }
