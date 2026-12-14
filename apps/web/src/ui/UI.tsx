@@ -19,6 +19,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🩸 Filter + mesh', part: 'kidneys', sub: 'filter', handoff: '🕸️ Glomerulus bridge — open Blood → Capillaries for the mesh.' },
   { label: '💛 SA node + cord', part: 'heart', sub: 'pacemaker', handoff: '💛 Gold highway syncs with Nerves → Action potentials.' },
   { label: '🍊 Bolus path', part: 'mouth', sub: 'chew', handoff: '🍊 Follow orange dots to Tummy → Stomach (thicker stream).' },
+  { label: '🫧 Gas exchange', part: 'lungs', sub: 'sacs', handoff: '🫧 Jump! races O₂/CO₂ — try Blood → Lung loop too.' },
+  { label: '🔔 Lub-dub feel', part: 'heart', sub: 'valves', handoff: '🔔 Eardrums wiggle too — open Ears → Eardrum.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -530,14 +532,96 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'heart' && sub === 'valves') {
+    links.push(
+      {
+        key: 'drum-preview',
+        label: '↗ Feel it: Ears → Eardrum',
+        onClick: () => {
+          st().focusPart('ears')
+          st().setSub('drum')
+        },
+      },
+      {
+        key: 'sounds-lub',
+        label: useStore.getState().sound ? '↗ Sounds on — lub-dub sync' : '↗ Turn Sounds on for lub-dub',
+        onClick: () =>
+          useStore.setState({
+            sound: true,
+            handoff: '🔔 Gold valve flaps flash with each lub and dub.',
+          }),
+      },
+    )
+  }
+  if (part === 'ears' && sub === 'drum') {
+    links.push(
+      {
+        key: 'valves-lub',
+        label: '↗ Same beat: Heart → Valves',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('valves')
+        },
+      },
+      {
+        key: 'sounds-ears',
+        label: useStore.getState().sound ? '↗ Sounds on — drums syncing' : '↗ Turn Sounds on — feel the drums',
+        onClick: () =>
+          useStore.setState({
+            sound: true,
+            handoff: '🥁 Eardrums and cyan waves pulse with lub-dub ripples.',
+          }),
+      },
+    )
+  }
+  if (part === 'lungs' && sub === 'sacs') {
+    links.push(
+      {
+        key: 'pulmonary-gas',
+        label: '↗ Vessel side: Blood → Lung loop',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('pulmonary')
+        },
+      },
+      {
+        key: 'gas-jump',
+        label: '↗ Press Jump! — faster O₂/CO₂',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🫧 Cyan and amber motes race across the sac wall.',
+          }),
+      },
+    )
+  }
+  if (part === 'blood' && sub === 'pulmonary') {
     links.push({
-      key: 'sounds-lub',
-      label: useStore.getState().sound ? '↗ Sounds on — lub-dub sync' : '↗ Turn Sounds on for lub-dub',
-      onClick: () =>
-        useStore.setState({
-          sound: true,
-          handoff: '🔔 Gold valve flaps flash with each lub and dub.',
-        }),
+      key: 'alveoli-gas',
+      label: '↗ Air side: Lungs → Alveoli',
+      onClick: () => {
+        st().focusPart('lungs')
+        st().setSub('sacs')
+      },
+    })
+  }
+  if (part === 'bones' && sub === 'marrow') {
+    links.push({
+      key: 'blood-cells-born',
+      label: '↗ Into vessels: Blood → Cells',
+      onClick: () => {
+        st().focusPart('blood')
+        st().setSub('cells')
+      },
+    })
+  }
+  if (part === 'blood' && sub === 'cells') {
+    links.push({
+      key: 'marrow-factory',
+      label: '↗ Born in: Bones → Marrow',
+      onClick: () => {
+        st().focusPart('bones')
+        st().setSub('marrow')
+      },
     })
   }
   if (part === 'kidneys' && sub === 'adh') {
@@ -649,17 +733,6 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         st().focusPart('muscles')
         st().setSub('skeletal')
       },
-    })
-  }
-  if (part === 'ears' && sub === 'drum') {
-    links.push({
-      key: 'sounds-ears',
-      label: useStore.getState().sound ? '↗ Sounds on — drums syncing' : '↗ Turn Sounds on — feel the drums',
-      onClick: () =>
-        useStore.setState({
-          sound: true,
-          handoff: '🥁 Eardrums and cyan waves pulse with lub-dub ripples.',
-        }),
     })
   }
   if (part === 'eye' && sub === 'cornea') {
@@ -815,17 +888,21 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Press Jump! — blood surge + spinal arc (see Nerves → Action potentials). 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
-  if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
+  if (part === 'heart' && sub === 'valves' && !soundOn) return 'Gold flaps + eardrum wiggle — Sounds optional; try Ears → Eardrum. 🔔'
   if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
   if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
   if (part === 'lungs' && sub === 'airways') return 'Tap the bronchi fork (wide hit zone) — cyan one-way breeze. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
-  if (part === 'blood' && sub === 'pulmonary') return 'Atria glow + pink return motes — cross-link Heart → Atria. 🫁'
+  if (part === 'blood' && sub === 'pulmonary' && !excite) return 'Gas motes link Alveoli — Jump! to race O₂ and CO₂. 🫧'
+  if (part === 'blood' && sub === 'pulmonary' && excite) return 'Gas exchange rushing — open Lungs → Alveoli for the sac view. 🫁'
   if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'
   if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
   if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
-  if (part === 'ears' && sub === 'drum' && !soundOn) return 'Tap Sounds — drums and waves sync with heartbeat ripples. 🔔'
+  if (part === 'ears' && sub === 'drum' && !soundOn) return 'Drums wiggle with Heart → Valves — Sounds boosts lub-dub. 🔔'
+  if (part === 'lungs' && sub === 'sacs' && !excite) return 'Cyan O₂ in, amber CO₂ out — Jump! or open Blood → Lung loop. 🫧'
+  if (part === 'bones' && sub === 'marrow') return 'Red marrow pulse — motes climb into Blood → Cells. 🩸'
+  if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
   if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; pupil pins on Pupil & iris. 🔦'
   if (part === 'heart' && sub === 'ventricles') return 'Cardiac muscle wall — use the Muscles → Cardiac cross-link. ❤️'
   if (part === 'muscles' && sub === 'cardiac') return 'Pink pulses bridge to Heart → Ventricles in sync with the beat. 💓'

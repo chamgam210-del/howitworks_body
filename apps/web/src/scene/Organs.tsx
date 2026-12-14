@@ -79,7 +79,10 @@ function Skeleton() {
     if (kneeL.current) kneeL.current.rotation.x = swing
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
     const marrow = st.part === 'bones' && st.sub === 'marrow'
-    marrowMat.emissiveIntensity = marrow ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
+    const cellsLink = st.part === 'blood' && st.sub === 'cells'
+    marrowMat.emissiveIntensity =
+      marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
+    marrowMat.userData.mult = marrow || cellsLink ? 1 : 0.28
     const joints = st.part === 'bones' && st.sub === 'joints'
     synovMat.userData.mult = joints ? 1 : 0.12
   })
@@ -186,16 +189,20 @@ function Lungs() {
   useFrame((_, dt) => {
     const st = useStore.getState()
     const exchange = st.part === 'lungs' && st.sub === 'sacs'
+    const pulmLink = st.part === 'blood' && st.sub === 'pulmonary'
+    const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && st.sub === 'airways'
     const airPrev =
       (st.part === 'lungs' && st.sub !== 'airways') || (st.part === 'heart' && st.sub === 'circulation')
     airMat.userData.mult = airFull ? 1 : airPrev ? 0.62 : 0.28
     airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? 0.34 : 0.15
-    const capVis = exchange ? 1 : preview ? 0.38 : 0.18
+    const capVis = exchange ? 1 : pulmLink ? 0.55 : preview ? 0.38 : 0.18
     capMat.userData.mult = capVis
-    o2Mat.userData.mult = exchange ? 1 : preview ? 0.3 : 0
-    co2Mat.userData.mult = exchange ? 1 : preview ? 0.28 : 0
+    o2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.42 : preview ? 0.3 : 0
+    co2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.38 : preview ? 0.28 : 0
+    o2Mat.emissiveIntensity = gasJump ? 0.72 + 0.2 * Math.sin(life.t * 6) : 0.55
+    co2Mat.emissiveIntensity = gasJump ? 0.58 + 0.18 * Math.sin(life.t * 5.5) : 0.45
     const b = life.breath
     l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
     r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
@@ -221,18 +228,19 @@ function Lungs() {
       diaphragm.current.position.y = 1.68 - 0.08 * b
       diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
     }
-    if (o2IM.current && co2IM.current && (exchange || preview)) {
+    if (o2IM.current && co2IM.current && (exchange || preview || pulmLink)) {
       const t = life.t
+      const spd = gasJump ? 3.2 : 1
       for (let i = 0; i < 4; i++) {
         const [cx, cy, cz] = capSites[i % capSites.length]
-        const phase = t * 1.8 + i * 1.1
-        const slide = 0.03 + 0.04 * (0.5 + 0.5 * Math.sin(phase))
+        const phase = t * 1.8 * spd + i * 1.1
+        const slide = (0.03 + 0.04 * (0.5 + 0.5 * Math.sin(phase))) * (gasJump ? 1.35 : 1)
         dummy.position.set(cx + Math.sin(phase) * 0.012, cy + Math.cos(phase * 0.7) * 0.01, cz + slide * (1 - b * 0.3))
-        dummy.scale.setScalar(0.85 + 0.2 * b)
+        dummy.scale.setScalar((0.85 + 0.2 * b) * (gasJump ? 1.2 : 1))
         dummy.updateMatrix()
         o2IM.current.setMatrixAt(i, dummy.matrix)
         dummy.position.set(cx - Math.sin(phase) * 0.01, cy, cz - slide * (0.6 + b * 0.4))
-        dummy.scale.setScalar(0.75 + 0.15 * Math.sin(phase))
+        dummy.scale.setScalar((0.75 + 0.15 * Math.sin(phase)) * (gasJump ? 1.15 : 1))
         dummy.updateMatrix()
         co2IM.current.setMatrixAt(i, dummy.matrix)
       }
@@ -401,6 +409,37 @@ function GlomerulusCapillaryLink() {
   const path = [V(-0.2, 1.58, -0.08), V(-0.05, 1.65, 0.05), V(0.15, 1.72, 0.1), V(0.28, 1.74, 0.12)]
   return (
     <Pulses poly={path} count={filterOn ? 4 : 2} speed={filterOn ? 0.2 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+  )
+}
+
+function AlveolarPulmonaryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const sacs = part === 'lungs' && sub === 'sacs'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!sacs && !pulm) return null
+  const lungSide = [V(0.28, 1.76, 0.06), V(0.08, 1.85, 0.05), V(-0.08, 1.92, 0.06)]
+  const jump = excite && (sacs || pulm)
+  return (
+    <>
+      <Pulses
+        poly={lungSide}
+        count={jump ? 6 : sacs ? 4 : 2}
+        speed={jump ? 0.42 : 0.14}
+        size={jump ? 0.015 : 0.012}
+        color="#74ffda"
+        sys="air"
+      />
+      <Pulses
+        poly={[V(-0.08, 1.92, 0.06), V(0.05, 1.88, 0.04), V(0.28, 1.76, 0.06)]}
+        count={jump ? 5 : 2}
+        speed={jump ? 0.38 : 0.11}
+        size={0.012}
+        color="#ffc078"
+        sys="air"
+      />
+    </>
   )
 }
 
@@ -609,6 +648,7 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
       <CardiacMuscleBridge />
       <MotorMemoryLink />

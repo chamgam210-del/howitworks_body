@@ -147,26 +147,26 @@ export const useStore = create<State>((set, get) => ({
         muscles: '💪 Flex or Jump! — biceps bunch and gold motes streak toward Brain → Memory.',
       },
       heart: {
-        pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.',
-        valves: '🚪 Turn Sounds on — valve flaps pulse with lub-dub even outside the Valves chip.',
+        pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
+        valves: '🚪 Lub-dub flaps sync with Ears → Eardrum wiggle even before Sounds on.',
         circulation: '🔁 Blue blood loop + cyan airway bubbles preview — open Lungs → Airways for the full wind path.',
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
         atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
-        pacemaker: '💛 SA node gold sparks match Nerves → Action potentials on the spinal highway.',
       },
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
         platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
-        cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
-        pulmonary: '🫁 Lung loop return tops up the atria — pink motes + atria glow when this chip is open.',
+        cells: '🔴 Red motes from Bones → Marrow climb into vessels when this chip is open.',
+        pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
       },
       ears: {
-        drum: '🥁 Turn Sounds on — drums and cyan waves pulse with heartbeat ripples in the mix.',
+        drum: '🥁 Drums wiggle with Heart → Valves lub-dub — Sounds on makes it louder.',
         cochlea: '🐚 Sounds on lights the yellow stem to the brain — same nerve highway as Nerves.',
       },
       lungs: {
         airways: '🌬️ Tap the wide fork where bronchi split — cyan bubbles ride the one-way breeze.',
+        sacs: '🫧 O₂/CO₂ motes swap at sacs — pair Blood → Lung loop; Jump! speeds the exchange.',
         diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.',
       },
       kidneys: {
@@ -180,7 +180,10 @@ export const useStore = create<State>((set, get) => ({
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
       mouth: { chew: '🍊 Orange bolus dots race down — open Tummy → Stomach for the boosted stream.' },
-      bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
+      bones: {
+        joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
+        marrow: '🩸 Marrow factory — red motes bridge to Blood → Cells & plasma.',
+      },
       skin: {
         defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.',
         sweat: '💦 Sweat dumps water out; when Kidneys → ADH reclaims, beads here move slower.',

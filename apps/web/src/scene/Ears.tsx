@@ -75,9 +75,10 @@ export function Ears() {
     }
     const soundOn = st.sound
     const drumTeach = st.part === 'ears' && st.sub === 'drum'
-    const listen = soundOn || drumTeach
+    const valvePrev = st.part === 'heart' && st.sub === 'valves'
+    const listen = soundOn || drumTeach || valvePrev
     const ripple = life.soundRipple * (listen ? 1.65 : 1)
-    const drum = 0.85 + 0.2 * ripple + (soundOn ? 0.06 * life.vent : 0)
+    const drum = 0.85 + 0.2 * ripple + (soundOn || valvePrev ? 0.06 * life.vent + 0.05 * life.atria : 0)
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
@@ -85,7 +86,9 @@ export function Ears() {
     const cochleaOn = st.part === 'ears' && st.sub === 'cochlea'
     nerveMat.emissiveIntensity = soundOn || cochleaOn ? 0.55 + 0.3 * ripple : 0.45
   })
-  const soundWaves = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'drum'))
+  const soundWaves = useStore(
+    (s) => s.sound || (s.part === 'ears' && s.sub === 'drum') || (s.part === 'heart' && s.sub === 'valves'),
+  )
   const cochleaGlow = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'cochlea'))
 
   return (

@@ -91,12 +91,20 @@ function CircuitView({ c }: { c: Circuit }) {
     im.current.visible = true
     const st = useStore.getState()
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
+    const sacsJump = st.excite && (pulmFocus || (st.part === 'lungs' && st.sub === 'sacs'))
+    const marrowLink = st.part === 'bones' && st.sub === 'marrow'
+    const cellsFocus = st.part === 'blood' && st.sub === 'cells'
     const circTeach = st.part === 'heart' && st.sub === 'circulation'
     const pulmMult = c.pulm ? (pulmFocus ? 1 : circTeach ? 0.72 : 1) : circTeach ? 0.82 : 1
     m.a.userData.mult = pulmMult
     m.b.userData.mult = pulmMult
     m.cell.userData.mult = c.pulm && circTeach && !pulmFocus ? 0.85 : 1
-    const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6
+    const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0)
+    if (cellsFocus || marrowLink) {
+      m.cell.emissiveIntensity = marrowLink && cellsFocus ? 0.75 : marrowLink || cellsFocus ? 0.65 : 0.55
+    } else {
+      m.cell.emissiveIntensity = 0.55
+    }
     phase.current += Math.min(dt, 0.05) * 0.21 * rush
     for (let i = 0; i < N; i++) {
       const u = (phase.current + i / N) % 1
@@ -226,6 +234,25 @@ function LymphFlow() {
         <Pulses key={i} poly={poly} count={count} speed={speed + i * 0.02} size={size} color="#b8ff7a" sys="immune" />
       ))}
     </group>
+  )
+}
+
+function MarrowBloodLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const marrow = part === 'bones' && sub === 'marrow'
+  const cells = part === 'blood' && sub === 'cells'
+  if (!marrow && !cells) return null
+  const path = [V(0.2, 0.95, 0.02), V(0.16, 1.38, 0.04), V(0.11, 1.72, 0.08), V(0.08, 1.95, 0.12)]
+  return (
+    <Pulses
+      poly={path}
+      count={marrow ? 5 : 2}
+      speed={marrow ? 0.2 : 0.11}
+      size={0.014}
+      color="#ff6b6b"
+      sys="vessels"
+    />
   )
 }
 
@@ -369,6 +396,7 @@ export function Blood() {
       <HormonePlasmaPreview />
       <CortisolSurge />
       <AdrenalStressNerveLink />
+      <MarrowBloodLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>
