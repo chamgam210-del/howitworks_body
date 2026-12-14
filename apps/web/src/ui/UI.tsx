@@ -202,10 +202,14 @@ export function UI() {
     setCardOpen(!focused)
   }, [focused, part, sub])
   useEffect(() => {
+    if (welcome) {
+      setHintGone(true)
+      return
+    }
     setHintGone(false)
     const t = setTimeout(() => setHintGone(true), 6000)
     return () => clearTimeout(t)
-  }, [hintRaw])
+  }, [hintRaw, welcome])
   useEffect(() => {
     setHandoffGone(false)
     if (!handoff) return
@@ -215,7 +219,7 @@ export function UI() {
     }, 4500)
     return () => clearTimeout(t)
   }, [handoff])
-  const hint = hintGone ? null : hintRaw
+  const hint = welcome || hintGone ? null : hintRaw
   const handoffShow = handoff && !handoffGone && !welcome && !ending
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0
 
