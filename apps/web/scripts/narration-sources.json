@@ -188,7 +188,12 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Peel the sac nest, then tap **Surfactant** **soap film** for the slick lining that keeps sacs from sticking shut — ducts → sacs → soap, one click each."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Peel the sac nest, then tap **Type I cells** **gas wall** for the thin lining that does the swap — or **Surfactant** **soap film** next — ducts → sacs → wall / soap."
+      ],
+      [
+        "type1",
+        "Type I cells",
+        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel the pale **gas wall** sheets on the sac nest; **Type II** **soap makers** sit between them — mesh nest, not a HUD dump."
       ],
       [
         "surfactant",
@@ -198,7 +203,7 @@
       [
         "type2",
         "Type II cells",
-        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel the gold **soap makers** beads on the **Surfactant** sheen; **Alveoli** still host the gas swap — mesh nest, not a HUD dump."
+        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel the gold **soap makers** beads on the **Surfactant** sheen; **Type I** **gas wall** still does the thin swap — mesh nest."
       ],
       [
         "diaphragm",
@@ -450,7 +455,12 @@
       [
         "organofcorti",
         "Organ of Corti",
-        "The organ of Corti rides the **Basilar** **wave floor** — outer and inner hair cells laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Tectorial** **gel roof** over the tips."
+        "The organ of Corti rides the **Basilar** **wave floor** — outer and inner hair cells laid out like piano keys by pitch. Peel the rose **piano strip**, then tap **Spiral ganglion** **nerve hub** for the cell bodies that ship sound zaps — or **Tectorial** **gel roof** over the tips."
+      ],
+      [
+        "spiralganglion",
+        "Spiral ganglion",
+        "The spiral ganglion is the coiled nerve hub inside the cochlea’s bony core — cell bodies that carry hair-cell zaps toward the brain. Peel the amber **nerve hub** beads under **Organ of Corti**; CN VIII still carries the rest of the way — mesh nest."
       ],
       [
         "tectorial",
@@ -794,7 +804,12 @@
       [
         "falx",
         "Falx cerebri",
-        "The falx cerebri is a sickle-shaped dura fold between the two hemispheres — a midline sail that keeps the halves from flopping. Peel the ivory **mid sail** under **Dura**; **Corpus callosum** still bridges beneath — mesh nest, not a text flood."
+        "The falx cerebri is a sickle-shaped dura fold between the two hemispheres — a midline sail that keeps the halves from flopping. Peel **mid sail**, then tap **Superior sagittal sinus** **mid vein** along the top edge — sail → vein, one nest."
+      ],
+      [
+        "sagittalsinus",
+        "Superior sagittal sinus",
+        "The superior sagittal sinus is a big vein channel along the falx top — it drains brain blood and CSF into the venous system. Peel the crimson **mid vein** ridge on the **mid sail**; **CSF** still floats nearby — mesh nest, not a HUD essay."
       ],
       [
         "arachnoid",
@@ -819,7 +834,12 @@
       [
         "aqueduct",
         "Cerebral aqueduct",
-        "The cerebral aqueduct is a thin midbrain pipe that drains CSF from the third ventricle to the fourth. Peel the cyan **mid pipe** under **Choroid plexus** / **CSF**; blockage here backs fluid up — mesh nest for the drain story."
+        "The cerebral aqueduct is a thin midbrain pipe that drains CSF from the third ventricle to the fourth. Peel **mid pipe**, then tap **Fourth ventricle** **hind bath** where the pipe empties — pipe → hind bath, one nest."
+      ],
+      [
+        "fourthventricle",
+        "Fourth ventricle",
+        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel the teal **hind bath** under **Aqueduct** **mid pipe**; **Medulla** still sits below — mesh nest."
       ],
       [
         "hypothalamus",

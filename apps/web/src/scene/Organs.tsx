@@ -246,9 +246,9 @@ function Lungs() {
 
   useFrame((_, dt) => {
     const st = useStore.getState()
-    const exchange = st.part === 'lungs' && (st.sub === 'sacs' || st.sub === 'surfactant' || st.sub === 'type2')
+    const exchange = st.part === 'lungs' && (st.sub === 'sacs' || st.sub === 'surfactant' || st.sub === 'type2' || st.sub === 'type1')
     const pulmLink = st.part === 'blood' && st.sub === 'pulmonary'
-    const sacsPrev = st.part === 'lungs' && (st.sub === 'sacs' || st.sub === 'surfactant' || st.sub === 'type2')
+    const sacsPrev = st.part === 'lungs' && (st.sub === 'sacs' || st.sub === 'surfactant' || st.sub === 'type2' || st.sub === 'type1')
     const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && (st.sub === 'airways' || st.sub === 'bronchioles' || st.sub === 'alveolarduct')
