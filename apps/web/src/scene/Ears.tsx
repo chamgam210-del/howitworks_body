@@ -64,6 +64,23 @@ function CochleaHemispheresLink() {
   )
 }
 
+function CochleaSoundMapLink() {
+  const sound = useStore((s) => s.sound)
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!sound && !cochlea && !drum) return null
+  const spiral = [V(-0.33, 2.84, -0.05), V(-0.32, 2.855, -0.07), V(-0.31, 2.87, -0.09), V(-0.3, 2.88, -0.06), V(-0.31, 2.86, -0.04)]
+  const mapSpd = sound ? 0.72 : cochlea ? 0.38 : drum ? 0.3 : 0.24
+  return (
+    <>
+      <Pulses poly={spiral} count={sound ? 8 : cochlea ? 7 : 5} speed={mapSpd} size={sound ? 0.013 : 0.011} color="#fff36b" sys="ears" />
+      <Pulses poly={cochleaStemPath} count={cochlea && !sound ? 6 : sound ? 5 : 4} speed={sound ? 0.68 : 0.36} size={0.012} color="#ffe066" sys="nerves" phase={0.22} />
+    </>
+  )
+}
+
 function useAuditoryCross() {
   const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
@@ -208,7 +225,9 @@ export function Ears() {
       st.part === 'brain' && (st.sub === 'memory' || st.sub === 'zaps' || st.sub === 'hemispheres' || !st.sub)
     nerveMat.emissiveIntensity = soundOn || cochleaOn || earBrain
       ? 0.55 + 0.3 * ripple
-      : brainAud ? 0.38 + 0.15 * Math.sin(life.t * 2.5) : 0.45
+      : cochleaOn && !soundOn
+        ? 0.5 + 0.18 * Math.sin(life.t * 3.2)
+        : brainAud ? 0.38 + 0.15 * Math.sin(life.t * 2.5) : 0.45
   })
   const soundWaves = useStore(
     (s) =>
@@ -262,6 +281,7 @@ export function Ears() {
       <ValveDrumLink />
       <DrumPacemakerLink />
       <CochleaBrainLink />
+      <CochleaSoundMapLink />
       <CochleaHemispheresLink />
       <CochleaBalanceLink />
       <CochleaAuditoryStem />

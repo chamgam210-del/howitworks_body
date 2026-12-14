@@ -40,7 +40,10 @@ function Ribcage() {
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set((1 + 0.06 * b + lift) * pump, (1 + 0.02 * b + lift * 0.4) * pump, (1 + 0.1 * b + lift * 0.8) * pump)
     mat.userData.mult = teach ? 1 : 0.92
-    mat.emissiveIntensity = circPrev ? 0.12 + 0.18 * life.vent + 0.06 * life.breath : 0
+    const cageInhale = ribsOn || diaphPrev
+    mat.emissiveIntensity = circPrev
+      ? 0.12 + 0.18 * life.vent + 0.06 * life.breath
+      : cageInhale ? 0.08 + 0.14 * life.breath : 0
   })
   const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (
@@ -1222,6 +1225,23 @@ function AlveolarPulmonaryLink() {
   )
 }
 
+function AtriaAirwayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const air = part === 'lungs' && sub === 'airways'
+  if (!atria && !air) return null
+  const windToHeart = [V(0, 2.58, -0.02), V(0, 2.38, 0.06), V(0.02, 2.15, 0.1), V(-0.05, 2.04, 0.08)]
+  const returnInhale = [V(-0.05, 2.04, 0.08), V(-0.1, 2.0, 0.06), V(-0.12, 1.96, 0.04)]
+  const spd = 0.15 + life.breath * 0.26 + life.atria * 0.12
+  return (
+    <>
+      <Pulses poly={windToHeart} count={atria && air ? 6 : 5} speed={spd} size={0.013} color="#b9ecff" sys="air" />
+      <Pulses poly={returnInhale} count={4} speed={spd * (life.breath > 0.55 ? 1.05 : 0.88)} size={0.012} color="#ff9ab8" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
 function AtriaPulmonaryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1553,6 +1573,7 @@ export function Organs() {
       <SalivaStomachLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
+      <AtriaAirwayLink />
       <SignalsPacemakerLink />
       <ChewGutPeristalsisLink />
       <PeristalsisVeinLink />

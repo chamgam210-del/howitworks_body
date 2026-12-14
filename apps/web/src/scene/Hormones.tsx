@@ -71,14 +71,44 @@ function PituitaryAdhLink() {
   )
 }
 
-function StressFeedback() {
-  const calm = useStore((s) => s.part === 'hormones' && s.sub === 'stress' && !s.excite)
-  const path = useMemo(
+function PituitaryStressLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const up = useMemo(
     () => [V(-0.21, 1.54, -0.08), V(-0.12, 1.95, 0.02), V(-0.05, 2.45, -0.02), V(0, 2.84, -0.06)],
     [],
   )
-  if (!calm) return null
-  return <Pulses poly={path} count={3} speed={0.12} size={0.013} color="#69db7c" sys="hormones" phase={0.5} />
+  const down = useMemo(
+    () => [V(0, 2.84, -0.06), V(-0.04, 2.35, -0.02), V(-0.14, 1.88, -0.04), V(-0.21, 1.54, -0.08)],
+    [],
+  )
+  const stress = part === 'hormones' && sub === 'stress'
+  const pit = part === 'hormones' && sub === 'pituitary'
+  if (!stress && !pit) return null
+  if (excite) return null
+  const dual = pit && stress
+  return (
+    <>
+      <Pulses poly={up} count={dual ? 6 : 4} speed={0.14} size={0.013} color="#69db7c" sys="hormones" phase={0.5} />
+      <Pulses poly={down} count={dual ? 5 : 3} speed={0.11} size={0.012} color="#8ce99a" sys="hormones" phase={0.72} />
+    </>
+  )
+}
+
+function MessengersThyroidLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const msg = part === 'hormones' && sub === 'messengers'
+  const thy = part === 'hormones' && sub === 'thyroid'
+  if (!msg && !thy) return null
+  const broadcast = [V(0, 2.84, -0.06), V(0.04, 2.66, 0.01), V(0.02, 2.54, 0.02), V(0, 2.48, 0.02)]
+  return (
+    <>
+      <Pulses poly={broadcast} count={msg && thy ? 6 : 5} speed={msg ? 0.22 : 0.16} size={0.013} color="#ffe066" sys="hormones" />
+      <Pulses poly={broadcast} count={4} speed={0.18} size={0.012} color="#ff9de2" sys="hormones" phase={0.38} />
+    </>
+  )
 }
 
 export function Hormones() {
@@ -113,7 +143,9 @@ export function Hormones() {
     const cellsLink = st.part === 'blood' && st.sub === 'cells'
     const teach =
       (st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'stress')) || pancLink || cellsLink
-    const calm = st.part === 'hormones' && st.sub === 'stress' && !st.excite
+    const stressCalm = st.part === 'hormones' && st.sub === 'stress' && !st.excite
+    const pitCalm = st.part === 'hormones' && st.sub === 'pituitary' && !st.excite
+    const calm = stressCalm || pitCalm
     dropMat.userData.mult = teach || calm ? 1 : 0.6
     off.current += dt * (teach ? 0.45 : 0.18) * rush
     for (let i = 0; i < N; i++) {
@@ -132,8 +164,15 @@ export function Hormones() {
     const growthLink = st.part === 'bones' && st.sub === 'joints'
     const adrenalBurst =
       st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') && st.excite
-    mat.emissiveIntensity = adrenalBurst ? 0.45 + 0.35 * life.bounce
-      : adhLink || pitTeach ? 0.32 + 0.2 * Math.sin(life.t * 2.5) : growthLink ? 0.28 + 0.14 * Math.sin(life.t * 1.8) : 0.25
+    mat.emissiveIntensity = adrenalBurst
+      ? 0.45 + 0.35 * life.bounce
+      : pitCalm || (pitTeach && stressCalm)
+        ? 0.34 + 0.18 * Math.sin(life.t * 2.2)
+        : adhLink || pitTeach
+          ? 0.32 + 0.2 * Math.sin(life.t * 2.5)
+          : growthLink
+            ? 0.28 + 0.14 * Math.sin(life.t * 1.8)
+            : 0.25
     const s = 1 + (st.excite ? 0.25 * life.bounce : 0.05 * Math.sin(life.t * 2))
     const ad = adrenalBurst ? 1.35 : 1
     if (adrenalL.current) adrenalL.current.scale.setScalar(0.04 * s * ad)
@@ -145,10 +184,14 @@ export function Hormones() {
     const circPrev = st.part === 'heart' && st.sub === 'circulation'
     const cellsPrev = st.part === 'blood' && st.sub === 'cells'
     const metaCross = thyOn || circPrev || cellsPrev
+    const msgOn = st.part === 'hormones' && st.sub === 'messengers'
     thyMat.emissiveIntensity = metaCross && thyOn
       ? 0.38 + 0.26 * Math.sin(life.t * 2.8) + (circPrev || cellsPrev ? 0.08 * life.vent : 0)
       : thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : melaninLink ? 0.32 + 0.18 * Math.sin(life.t * 2.2) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
-    thyMat.userData.mult = thyOn || mouthLink || melaninLink || circPrev || cellsPrev ? 1 : 0.75
+    thyMat.userData.mult = thyOn || mouthLink || melaninLink || circPrev || cellsPrev || msgOn ? 1 : 0.75
+    if (msgOn && thyOn) thyMat.emissiveIntensity = Math.max(thyMat.emissiveIntensity, 0.4 + 0.2 * Math.sin(life.t * 3))
+    else if (msgOn && !thyOn) thyMat.emissiveIntensity = 0.32 + 0.14 * Math.sin(life.t * 2.4)
+    if (msgOn) dropMat.emissiveIntensity = thyOn ? 0.65 + 0.15 * Math.sin(life.t * 2.5) : 0.58 + 0.12 * Math.sin(life.t * 2.2)
   })
 
   return (
@@ -169,7 +212,8 @@ export function Hormones() {
         <icosahedronGeometry args={[1, 0]} />
       </instancedMesh>
       <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
-      <StressFeedback />
+      <PituitaryStressLink />
+      <MessengersThyroidLink />
       <ThyroidMouthLink />
       <MelaninVitaminLink />
       <PituitaryAdhLink />

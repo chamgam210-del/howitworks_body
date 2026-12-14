@@ -29,6 +29,47 @@ function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   )
 }
 
+function ReflexPupilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!reflex && !pupil) return null
+  const arc = [V(0.42, 2.05, 0.14), V(0.15, 2.42, 0.16), V(-0.38, 2.78, 0.2)]
+  const jump = excite && reflex
+  return (
+    <Pulses
+      poly={arc}
+      count={jump ? 6 : reflex || pupil ? 5 : 3}
+      speed={jump ? 1.4 : reflex ? 0.75 : 0.5}
+      size={jump ? 0.014 : 0.011}
+      color="#fff36b"
+      sys="nerves"
+      phase={0.1}
+    />
+  )
+}
+
+function FlashRetinaMemoryLink() {
+  const flash = useStore((s) => s.flash)
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const retina = part === 'eye' && sub === 'retina'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!flash && !retina && !mem) return null
+  const glare = [V(-0.38, 2.78, 0.34), V(-0.38, 2.78, 0.2), V(-0.28, 2.84, 0.12), V(-0.22, 2.88, 0.1)]
+  const memory = [V(-0.22, 2.88, 0.1), V(-0.14, 2.94, 0.06), V(-0.1, 2.99, 0.04)]
+  return (
+    <>
+      <Pulses poly={glare} count={flash ? 7 : retina ? 5 : 3} speed={flash ? 0.88 : 0.42} size={flash ? 0.014 : 0.011} color="#fff9db" sys="eyeIn" />
+      {mem || flash || retina ? (
+        <Pulses poly={memory} count={flash ? 6 : 4} speed={flash ? 0.72 : 0.36} size={0.012} color="#fff3bf" sys="brain" phase={0.2} />
+      ) : null}
+    </>
+  )
+}
+
 function FlashPupilCorneaLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -167,7 +208,10 @@ export function Eye({ x }: { x: number }) {
     const st = useStore.getState()
     const g = life.gaze
     ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
-    lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
+    const reflexPrev = st.part === 'nerves' && st.sub === 'reflex'
+    const reflexJump = reflexPrev && st.excite
+    const blinkBoost = reflexPrev ? 1.25 + (reflexJump ? 0.35 * life.excite : 0) : 1
+    lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink * blinkBoost
     const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
     const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
     const hormStress = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
@@ -218,11 +262,22 @@ export function Eye({ x }: { x: number }) {
     const retinaOn = st.part === 'eye' && st.sub === 'retina'
     const hemiPrev = st.part === 'brain' && st.sub === 'hemispheres'
     const memPrev = st.part === 'brain' && st.sub === 'memory'
+    const flashMem = st.flash && (retinaOn || memPrev)
     const retinaJump = st.excite && (retinaOn || memPrev || hemiPrev)
-    m.retina.emissiveIntensity = retinaJump ? 0.42 + 0.25 * life.excite
-      : retinaOn || memPrev || hemiPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
-    nerveMat.emissiveIntensity = retinaJump ? 0.55 + 0.3 * Math.sin(life.t * 6)
-      : retinaOn || memPrev || hemiPrev ? 0.48 + 0.12 * Math.sin(life.t * 2.5) : 0.3
+    m.retina.emissiveIntensity = flashMem
+      ? 0.55 + 0.25 * Math.sin(life.t * 8)
+      : retinaJump
+        ? 0.42 + 0.25 * life.excite
+        : retinaOn || memPrev || hemiPrev
+          ? 0.28 + 0.12 * Math.sin(life.t * 2)
+          : 0.2
+    nerveMat.emissiveIntensity = flashMem
+      ? 0.68 + 0.2 * Math.sin(life.t * 7)
+      : retinaJump
+        ? 0.55 + 0.3 * Math.sin(life.t * 6)
+        : retinaOn || memPrev || hemiPrev
+          ? 0.48 + 0.12 * Math.sin(life.t * 2.5)
+          : 0.3
     if (st.flash && (pupilTeach || corneaTeach)) {
       m.iris.emissiveIntensity = Math.max(m.iris.emissiveIntensity, 0.35 + 0.2 * Math.sin(life.t * 8))
     }
@@ -262,6 +317,8 @@ export function Eye({ x }: { x: number }) {
         </mesh>
         <CorneaLensLink />
         <AdrenalPupilLink />
+        <ReflexPupilLink />
+        <FlashRetinaMemoryLink />
         <FlashPupilCorneaLink />
         <EyeRays />
       </group>

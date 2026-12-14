@@ -6,6 +6,28 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function EnamelPlateletLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const enamel = part === 'mouth' && sub === 'enamel'
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!enamel && !plate) return null
+  const shield = [V(0.08, 2.66, 0.36), V(0.1, 2.35, 0.3), V(0.11, 2.05, 0.22), V(0.1, 1.94, 0.16)]
+  const jump = excite && plate
+  return (
+    <Pulses
+      poly={shield}
+      count={jump ? 6 : enamel || plate ? 5 : 3}
+      speed={jump ? 0.32 : enamel ? 0.14 : 0.11}
+      size={0.012}
+      color="#d8f8ff"
+      sys="immune"
+      phase={0.15}
+    />
+  )
+}
+
 function BolusToStomach() {
   const chew = useStore((s) => s.part === 'mouth' && (s.sub === 'chew' || s.sub === 'teeth'))
   const stomach = useStore((s) => s.part === 'tummy' && s.sub === 'stomach')
@@ -71,11 +93,13 @@ export function Mouth() {
     spitIM.current.instanceMatrix.needsUpdate = true
     const thyLink = st.part === 'hormones' && st.sub === 'thyroid'
     const teethOn = st.part === 'mouth' && st.sub === 'teeth'
+    const platePrev = st.part === 'blood' && st.sub === 'platelets'
     toothMat.emissiveIntensity = thyLink || (teethOn && thyPrev) ? 0.14 + 0.12 * Math.sin(life.t * 2.5) : teethOn ? 0.12 : 0.08
-    enamelMat.userData.mult = thyLink || thyPrev ? 1 : teethOn ? 0.85 : 0.55
     const enamelOn = st.part === 'mouth' && st.sub === 'enamel'
-    enamelMat.userData.mult = enamelOn ? 1 : 0
-    enamelMat.emissiveIntensity = enamelOn ? 0.25 + 0.2 * Math.sin(life.t * 2) : 0
+    enamelMat.userData.mult = enamelOn ? 1 : platePrev ? 0.72 : thyLink || thyPrev ? 1 : teethOn ? 0.85 : 0.55
+    enamelMat.emissiveIntensity = enamelOn
+      ? 0.25 + 0.2 * Math.sin(life.t * 2) + (platePrev ? 0.08 : 0)
+      : platePrev ? 0.18 + 0.14 * Math.sin(life.t * 2.5) : 0
   })
 
   const row = (n: number, y: number, s: number) =>
@@ -86,6 +110,7 @@ export function Mouth() {
 
   return (
     <>
+    <EnamelPlateletLink />
     <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
       <mesh scale={[0.2, 0.12, 0.1]} material={gumMat} onClick={chewTap}>
