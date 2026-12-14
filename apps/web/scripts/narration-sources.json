@@ -258,7 +258,12 @@
       [
         "collagen",
         "Collagen",
-        "Basement collagen is the basement mesh of type IV fibers that integrins clasp — the outdoor side of the endothelial glue sheet. Peel the pearl **basement mesh** weave under **Integrin** **membrane clasp** — mesh nest."
+        "Basement collagen is the basement mesh of type IV fibers that integrins clasp — the outdoor side of the endothelial glue sheet. Peel **basement mesh**, then tap **Laminin** **adhesive sheet** that coats collagen for integrin grip — mesh → sheet, one nest."
+      ],
+      [
+        "laminin",
+        "Laminin",
+        "Laminin is an adhesive sheet of basement proteins that coats collagen — integrins prefer this sticky face when they clasp the glue layer. Peel the butter **adhesive sheet** on **Collagen** **basement mesh** — mesh nest."
       ],
       [
         "macrophage",
@@ -595,7 +600,12 @@
       [
         "cochnuc",
         "Cochlear nucleus",
-        "The cochlear nucleus is the first brainstem relay nest for auditory-nerve spikes — bushy and stellate cells start the maps that feed the olive complex. Peel the violet **relay nest** beads on **Auditory nerve spike** **spike arc** — mesh nest."
+        "The cochlear nucleus is the first brainstem relay nest for auditory-nerve spikes — bushy and stellate cells start the maps that feed the olive complex. Peel **relay nest**, then tap **Bushy cells** **timing pods** that lock spike timing for the olive — nest → pods, one nest."
+      ],
+      [
+        "bushycell",
+        "Bushy cells",
+        "Bushy cells are timing pods in the cochlear nucleus — round soma with a bushy dendrite that preserves auditory-nerve spike timing for the SOC. Peel the purple **timing pods** on **Cochlear nucleus** **relay nest** — mesh nest."
       ],
       [
         "organofcorti",
@@ -801,7 +811,12 @@
       [
         "whitespot",
         "White-spot lesion",
-        "A white-spot lesion is a chalk patch of early demineralized enamel — still intact on the surface, softer underneath from acid etch. Peel the pale **chalk patch** on **Plaque acid** **etch mist** — mesh nest."
+        "A white-spot lesion is a chalk patch of early demineralized enamel — still intact on the surface, softer underneath from acid etch. Peel **chalk patch**, then tap **Enamel pores** **nano gaps** where acid opened the crystal lattice — patch → gaps, one nest."
+      ],
+      [
+        "enamelpore",
+        "Enamel pores",
+        "Enamel pores are nano gaps in demineralized crystal lattice — acid opens them so minerals leach and light scatters as chalk white. Peel the gray **nano gaps** beads on **White-spot lesion** **chalk patch** — mesh nest."
       ],
       [
         "tongue",
@@ -1149,7 +1164,12 @@
       [
         "soc",
         "SOC",
-        "The superior olivary complex (SOC) is the olive complex that packs MSO timing and LSO level maps — the brainstem HQ for “where is that sound?” Peel the teal **olive complex** hub around **LSO** **level map** — mesh nest."
+        "The superior olivary complex (SOC) is the olive complex that packs MSO timing and LSO level maps — the brainstem HQ for “where is that sound?” Peel **olive complex**, then tap **Trapezoid body** **cross path** that carries bushy-cell axons across midline — complex → path, one nest."
+      ],
+      [
+        "trapz",
+        "Trapezoid body",
+        "The trapezoid body is a cross path of axons under the olive — bushy-cell fibers cross midline so both ears can meet in MSO/LSO. Peel the cyan **cross path** band under **SOC** **olive complex** — mesh nest."
       ],
       [
         "nigra",
