@@ -464,6 +464,10 @@ export function Eye({ x }: { x: number }) {
         <sphereGeometry args={[0.014, 10, 8]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />
       </mesh>
+      <mesh position={[-0.032, -0.01, R * 1.02]}>
+        <sphereGeometry args={[0.008, 8, 6]} />
+        <meshBasicMaterial color="#ffffff" toneMapped={false} opacity={0.85} transparent />
+      </mesh>
       <mesh ref={lid} position={[0, 0.0, 0]} rotation={[-1.1, 0, 0]}>
         <sphereGeometry args={[R * 1.1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <primitive object={m.lid} attach="material" />

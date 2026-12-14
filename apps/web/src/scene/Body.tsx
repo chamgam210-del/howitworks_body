@@ -254,6 +254,10 @@ export function Body() {
           <sphereGeometry args={[0.032, 12, 8]} />
           <primitive object={m.lips} attach="material" />
         </mesh>
+        <mesh position={[0, -0.155, 0.372]} scale={[1.08, 0.22, 0.36]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.028, 10, 6]} />
+          <primitive object={m.lips} attach="material" />
+        </mesh>
         <group position={[0, -0.09, 0.025]}>
           <Eye x={-0.13} />
           <Eye x={0.13} />
