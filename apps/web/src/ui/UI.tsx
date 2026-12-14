@@ -31,7 +31,7 @@ function PinLayer() {
       ]
     }
     const subPos: Record<string, [number, number, number]> = {
-      atria: [0.0, 2.2, 0.3], ventricles: [0.28, 1.84, 0.3], 'heart:vessels': [-0.2, 2.3, 0.2],
+      atria: [-0.05, 2.22, 0.35], ventricles: [0.35, 1.78, 0.35], 'heart:vessels': [-0.35, 2.35, 0.15],
       airways: [0, 2.35, 0.2], sacs: [0.45, 1.75, 0.2],
       pupil: [0.19, 2.85, 0.5], lens: [0.35, 2.7, 0.4], retina: [0.17, 2.97, 0.3],
       bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], blood: [side * 0.95, 1.65, 0.1], nerves: [side * 0.95, 1.45, 0.1],

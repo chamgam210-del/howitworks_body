@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { world } from './materials'
 
 export type Part = 'body' | 'arm' | 'eye' | 'heart' | 'lungs' | 'brain' | 'tummy'
 
@@ -40,7 +41,7 @@ export const useStore = create<State>((set, get) => ({
   visited: [],
   ending: false,
   setEnding: (ending) => set({ ending }),
-  rest: () => set({ ending: false, excite: false, part: 'body', sub: null, inside: false, peelTarget: 0 }),
+  rest: () => { world.peel = 0; set({ ending: false, excite: false, part: 'body', sub: null, inside: false, peelTarget: 0 }) },
   nextPart: () => {
     const { visited, part } = get()
     const todo = TOUR.filter((p) => p !== part && !visited.includes(p))

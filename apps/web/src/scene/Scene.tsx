@@ -55,7 +55,8 @@ function Driver() {
     for (const key of Object.keys(vis)) cur[key] += (vis[key as Sys] - cur[key]) * k
 
     const want = st.part !== 'body' ? 1 : st.peelTarget
-    world.peel += (want - world.peel) * (1 - Math.exp(-dt * 2.6))
+    const peelK = want < world.peel ? 4.5 : 2.6
+    world.peel += (want - world.peel) * (1 - Math.exp(-dt * peelK))
     if (Math.abs(want - world.peel) < 0.002) world.peel = want
     const p = world.peel
     const pe = ease(THREE.MathUtils.clamp((p - 0.12) / 0.75, 0, 1))

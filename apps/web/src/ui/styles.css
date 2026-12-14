@@ -128,3 +128,12 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   .card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .overlay .row { flex-direction: column; align-items: stretch; }
 }
+
+.chips { flex-wrap: wrap; }
+.chip { white-space: nowrap; max-width: 100%; }
+@media (max-width: 640px) {
+  .card .chips { gap: 6px; }
+  .chip { font-size: 14px; padding: 6px 10px; }
+  .actions .btn.big { flex: 1 1 42%; justify-content: center; }
+  .actions .btn.big.next { flex: 1 1 100%; }
+}
