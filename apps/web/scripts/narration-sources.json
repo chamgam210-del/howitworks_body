@@ -208,7 +208,12 @@
       [
         "type2",
         "Type II cells",
-        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel the gold **soap makers** beads on the **Surfactant** sheen; **Type I** **gas wall** still does the thin swap — mesh nest."
+        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel **soap makers**, then tap **Lamellar bodies** **soap vaults** that store the film inside — makers → vaults, one nest."
+      ],
+      [
+        "lamellar",
+        "Lamellar bodies",
+        "Lamellar bodies are stacked soap vaults inside type II cells — they package surfactant and spit it onto the sac wall. Peel the amber **soap vaults** beads on **Type II** **soap makers**; **Surfactant** still coats the surface — mesh nest."
       ],
       [
         "diaphragm",
@@ -455,7 +460,12 @@
       [
         "haircells",
         "Cochlear hair cells",
-        "Hair cells are the cochlea’s microphone bristles — bending them opens ion channels and fires auditory nerve spikes. Peel the pink **hair comb** along the spiral base; **Organ of Corti** **piano strip** is the full sound keyboard — puff **hair comb** / **audio zaps** when Sounds ripple."
+        "Hair cells are the cochlea’s microphone bristles — bending them opens ion channels and fires auditory nerve spikes. Peel **hair comb**, then tap **Inner hair cells** **signal row** for the main hearing sensors — comb → signal row, one nest."
+      ],
+      [
+        "innerhc",
+        "Inner hair cells",
+        "Inner hair cells are the signal row — about one row of sensors that send most hearing info to the brain. Peel the rose **signal row** beads under **Hair cells** **hair comb**; outer hair cells amplify nearby — mesh nest."
       ],
       [
         "organofcorti",
@@ -809,12 +819,17 @@
       [
         "dura",
         "Dura mater",
-        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel **tough wrap**, then tap **Falx cerebri** **mid sail** for the midline fold, or **Arachnoid** **web veil** next — one nest each."
+        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel **tough wrap**, then nest **Falx** **mid sail** or **Tentorium** **shelf tent** — dura folds first, then arachnoid deeper."
       ],
       [
         "falx",
         "Falx cerebri",
         "The falx cerebri is a sickle-shaped dura fold between the two hemispheres — a midline sail that keeps the halves from flopping. Peel **mid sail**, then tap **Superior sagittal sinus** **mid vein** along the top edge — sail → vein, one nest."
+      ],
+      [
+        "tentorium",
+        "Tentorium cerebelli",
+        "The tentorium cerebelli is a dura shelf tent between cerebrum and cerebellum — it keeps the big brain from crushing the little brain. Peel the ivory **shelf tent** under **Dura**; **Cerebellum** sits beneath — mesh nest, not a HUD essay."
       ],
       [
         "sagittalsinus",
@@ -859,7 +874,12 @@
       [
         "magendie",
         "Foramen of Magendie",
-        "The foramen of Magendie is the midline CSF exit from the fourth ventricle into the cisterna magna — the bath’s main drain. Peel the cyan **mid exit** under **Fourth ventricle** **hind bath**; side Luschka doors sit nearby in real anatomy — mesh nest."
+        "The foramen of Magendie is the midline CSF exit from the fourth ventricle into the cisterna magna — the bath’s main drain. Peel **mid exit**, then tap **Cisterna magna** **hind cistern** where CSF pools — exit → cistern, one nest."
+      ],
+      [
+        "cisternamagna",
+        "Cisterna magna",
+        "The cisterna magna is a CSF pool behind the medulla under the cerebellum — Magendie’s outflow lands here first. Peel the teal **hind cistern** under **Magendie** **mid exit**; **CSF** still floats outward — mesh nest."
       ],
       [
         "hypothalamus",
