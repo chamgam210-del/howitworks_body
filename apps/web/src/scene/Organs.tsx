@@ -40,10 +40,10 @@ function Ribcage() {
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set((1 + 0.06 * b + lift) * pump, (1 + 0.02 * b + lift * 0.4) * pump, (1 + 0.1 * b + lift * 0.8) * pump)
     mat.userData.mult = teach ? 1 : 0.92
-    const cageInhale = ribsOn || diaphPrev
+    const cageInhale = ribsOn || diaphPrev || airPrev
     mat.emissiveIntensity = circPrev
       ? 0.12 + 0.18 * life.vent + 0.06 * life.breath
-      : cageInhale ? 0.08 + 0.14 * life.breath : 0
+      : cageInhale ? 0.08 + 0.14 * life.breath + (airPrev && !ribsOn ? 0.04 : 0) : 0
   })
   const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (
@@ -627,15 +627,13 @@ function RibAirwayLink() {
   const air = part === 'lungs' && sub === 'airways'
   if (!ribs && !air) return null
   const path = [V(0, 2.02, 0.19), V(0, 2.22, 0.08), V(0, 2.42, -0.01), V(0, 2.52, -0.01)]
+  const cage = [V(-0.22, 2.12, 0.14), V(-0.08, 2.28, 0.1), V(0, 2.38, 0.02), V(0.08, 2.28, 0.1), V(0.22, 2.12, 0.14)]
+  const spd = 0.12 + life.breath * 0.22
   return (
-    <Pulses
-      poly={path}
-      count={ribs ? 5 : 3}
-      speed={0.12 + life.breath * 0.2}
-      size={0.013}
-      color="#b9ecff"
-      sys="air"
-    />
+    <>
+      <Pulses poly={path} count={ribs || air ? 6 : 4} speed={spd} size={0.013} color="#b9ecff" sys="air" />
+      <Pulses poly={cage} count={ribs || air ? 5 : 3} speed={spd * (life.breath > 0.55 ? 1.05 : 0.92)} size={0.012} color="#e3f9ff" sys="ribs" phase={0.25} />
+    </>
   )
 }
 
@@ -646,10 +644,13 @@ function BilePancreasLink() {
   const panc = part === 'tummy' && sub === 'pancreas'
   if (!bile && !panc) return null
   const path = [V(-0.18, 1.68, 0.12), V(-0.14, 1.64, 0.14), V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15)]
+  const duo = [V(0.02, 1.58, 0.15), V(0.04, 1.56, 0.1), V(0.06, 1.54, 0.08)]
+  const team = bile || panc
   return (
     <>
-      <Pulses poly={path} count={bile && panc ? 5 : 4} speed={bile ? 0.16 : 0.11} size={0.013} color="#ffe066" sys="gut" />
-      <Pulses poly={[V(-0.1, 1.62, 0.2), V(-0.02, 1.58, 0.12), V(0.04, 1.56, 0.06)]} count={3} speed={0.14} size={0.012} color="#ffd43b" sys="hormones" phase={0.25} />
+      <Pulses poly={path} count={team ? 6 : 4} speed={bile ? 0.17 : panc ? 0.14 : 0.11} size={0.013} color="#ffe066" sys="gut" />
+      <Pulses poly={duo} count={team ? 5 : 3} speed={0.15} size={0.012} color="#ffd43b" sys="hormones" phase={0.25} />
+      {team ? <Pulses poly={pancreasPts} count={4} speed={0.12} size={0.011} color="#fff3bf" sys="gut" phase={0.5} /> : null}
     </>
   )
 }
@@ -1429,14 +1430,15 @@ function Gut() {
       const gs = bileOn ? 1 + 0.06 * Math.sin(life.t * 2) : liverOn ? 1 + 0.03 * Math.sin(life.t * 1.5) : 1
       gall.current.scale.set(0.06 * gs + 0.008 * Math.sin(life.t * 1.4), 0.09 * gs, 0.05 * gs)
     }
-    if (bileIM.current && (bileOn || liverOn || stomachBile)) {
-      const spd = bileOn ? 0.15 : stomachBile ? 0.1 : 0.08
+    if (bileIM.current && (bileOn || liverOn || stomachBile || pancBile)) {
+      const spd = bileOn ? 0.15 : pancBile ? 0.12 : stomachBile ? 0.1 : 0.08
       bileOff.current = (bileOff.current + dt * spd) % 1
       for (let i = 0; i < 8; i++) {
         const u = ((bileOff.current + i * 0.11) % 0.35) / 0.35
         curve.getPointAt(u * 0.35 + 0.05, pt)
         dummy.position.copy(pt)
-        dummy.scale.setScalar((bileOn ? 0.022 : stomachBile ? 0.018 : 0.016) + 0.01 * Math.sin(i + life.t * 4))
+        const bead = bileOn ? 0.022 : pancBile ? 0.02 : stomachBile ? 0.018 : 0.016
+        dummy.scale.setScalar(bead + 0.01 * Math.sin(i + life.t * 4))
         dummy.updateMatrix()
         bileIM.current.setMatrixAt(i, dummy.matrix)
       }

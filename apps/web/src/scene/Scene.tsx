@@ -102,6 +102,8 @@ function Driver() {
       (st.part === 'bones' && st.sub === 'ribs') || (st.part === 'lungs' && st.sub === 'diaphragm')
     const atriaAirHUD =
       (st.part === 'heart' && st.sub === 'atria') || (st.part === 'lungs' && st.sub === 'airways')
+    const ribAirHUD =
+      (st.part === 'bones' && st.sub === 'ribs') || (st.part === 'lungs' && st.sub === 'airways')
     let heartFilter = ''
     let lungFilter = ''
     if (stressHUD) {
@@ -121,6 +123,8 @@ function Driver() {
     } else if (atriaAirHUD) {
       heartFilter = `brightness(${0.98 + 0.1 * life.atria + 0.06 * life.breath})`
       lungFilter = `hue-rotate(-4deg) brightness(${0.97 + 0.1 * life.breath})`
+    } else if (ribAirHUD && st.part === 'bones' && st.sub === 'ribs') {
+      lungFilter = `brightness(${0.96 + 0.11 * life.breath})`
     } else if (adhHUD) {
       lungFilter = `brightness(${0.92 + 0.08 * Math.sin(life.t * 2)})`
     }
@@ -157,8 +161,25 @@ function Driver() {
       else if (st.part === 'mouth' && st.sub === 'saliva') puff.textContent = '💧 dry · conserve'
       else if (st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'pituitary') && !st.excite)
         puff.textContent = '🌿 calm · feedback'
+      else if (st.part === 'bones' && st.sub === 'ribs')
+        puff.textContent = life.breath > 0.58 ? '↑ rib wind' : life.breath < 0.42 ? 'cage settle' : '🛡️ cage breeze'
       else if (atriaAirHUD)
-        puff.textContent = life.breath > 0.58 ? '↑ inhale return' : life.breath < 0.42 ? 'wind out' : '🫁 air meets heart'
+        puff.textContent =
+          st.part === 'lungs' && st.sub === 'airways' && life.breath > 0.58
+            ? '↑ cage breeze · inhale'
+            : life.breath > 0.58
+              ? '↑ inhale return'
+              : life.breath < 0.42
+                ? 'wind out'
+                : '🫁 air meets heart'
+      else if (st.part === 'eye' && (st.sub === 'cornea' || st.sub === 'lens'))
+        puff.textContent = st.flash ? '✨ glare focus' : st.sub === 'lens' ? '🔍 focus fovea' : '💎 bend light'
+      else if (st.part === 'blood' && st.sub === 'platelets') puff.textContent = st.excite ? '🛡️ chase germ' : '🛡️ steady patrol'
+      else if (st.part === 'blood' && st.sub === 'lymph' && !st.excite) puff.textContent = '🛡️ node loop'
+      else if (st.part === 'skin' && st.sub === 'defense') puff.textContent = st.excite ? '🛡️ rush nodes' : '🛡️ steady patrol'
+      else if (st.part === 'tummy' && st.sub === 'bile') puff.textContent = '🍋 emulsify team'
+      else if (st.part === 'tummy' && st.sub === 'pancreas') puff.textContent = '⚗️ enzyme meet'
+      else if (st.part === 'skin' && st.sub === 'melanin') puff.textContent = st.excite ? '☀️ UV shield' : '☀️ vitamin trail'
       else if (st.part === 'nerves' && st.sub === 'reflex')
         puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ reflex zip' : '⚡ reflex ready'
       else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ mesh delivery'

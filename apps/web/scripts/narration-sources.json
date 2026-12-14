@@ -67,7 +67,7 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Mouth → **Enamel** previews mineral shield zips from teeth into the loop. Bones → **Marrow** previews the amber factory line — Jump! races both. Kidneys → **Filtration** still shows clot-at-glomerulus pedagogy."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Blood → **Lymph** and Skin → **Immune patrol** add a **steady** green node loop without Jump! — HUD puff **steady patrol**. Mouth → **Enamel** still previews shield zips. Bones → **Marrow** previews the factory line."
       ],
       [
         "capillaries",
@@ -77,7 +77,7 @@
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Saliva** or **Chew** adds sky+green tonsil cartoon — HUD puff **tonsil patrol**. Kidneys → **Filtration** still sends immune green zips to the glomerulus."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Blood → **Platelets** and Skin → **Immune patrol** loop steady green arcs — puff **node loop**. Mouth → **Saliva** adds tonsil patrol. Kidneys → **Filtration** still zips green to the glomerulus."
       ]
     ]
   },
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Heart → **Atria** pairs wind-to-chamber zips with inhale-timed return — same HUD puff **inhale return** as the atria chip. Heart → **Two loops** still bridges the blue pulmonary leg. Bones → **Rib cage** expands with breath."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Bones → **Rib cage** sends cage arcs up the sternum — puff **cage breeze · inhale** on deep breath. Heart → **Atria** still pairs inhale return zips. Heart → **Two loops** bridges the pulmonary leg."
       ],
       [
         "sacs",
@@ -109,7 +109,7 @@
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** still adds the yellow cornea–lens bridge without Flashlight."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!."
       ],
       [
         "pupil",
@@ -119,7 +119,7 @@
       [
         "lens",
         "Lens",
-        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** previews extra yellow arcs into the lens steady — same refraction highway. Flashlight still flattens the lens for a glare demo."
+        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point. **Cornea** shares the extended refraction highway to the fovea — center ray + **focus fovea** puff. Eye → **Retina** still glows when either chip is open. Flashlight flattens the lens for **glare focus**."
       ],
       [
         "retina",
@@ -352,12 +352,12 @@
       [
         "bile",
         "Bile & gallbladder",
-        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Pancreas** catches gold enzyme pulses meeting bile at the duodenum — emulsify then digest."
+        "Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open. Tummy → **Pancreas** teams gold enzyme zips with bile at the duodenum — HUD puff **emulsify team** / **enzyme meet**; pancreas mesh glows on this chip without Jump!."
       ],
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — Hormones → **Chemical signals** shows the same steady golden bridge to mission control without Jump!. Tummy → **Bile & gallbladder** links yellow bile drips into the enzyme duct — fat plus chemistry team."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — Hormones → **Chemical signals** shows the steady golden bridge to mission control. Tummy → **Bile & gallbladder** extends duodenum drips + duct pulses — puff **enzyme meet**; yellow bile motes preview while you read enzymes."
       ]
     ]
   },
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **cage lift** on this chip or Lungs → **Diaphragm**. Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea. Heart → **Two loops** sends red heartbeat zips along the sternum toward the aortic root."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **rib wind** / **cage breeze** here; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea. Heart → **Two loops** sends red zips along the sternum."
       ],
       [
         "legs",
@@ -445,7 +445,7 @@
       [
         "melanin",
         "Melanin",
-        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Hormones → **Thyroid** sends a slow golden vitamin trail toward the neck — sun helps your body activate vitamin D (simplified cartoon). Real sunscreen still matters!"
+        "Melanocytes make melanin pigment that soaks up UV before it damages DNA. Open this chip or press Jump! — the brown granules swell as your cartoon skin “warms up” in the sun. Hormones → **Thyroid** sends a dual golden vitamin trail skin↔neck — HUD puff **vitamin trail**; thyroid butterfly brightens while this chip is open. Real sunscreen still matters!"
       ],
       [
         "touch",
@@ -455,7 +455,7 @@
       [
         "defense",
         "Immune patrol",
-        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Either blood chip lights a **steady** green arc into these nodes; Jump! on Platelets still runs the germ chase."
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Steady **node loop** arcs link all three chips without Jump! — puff **steady patrol** / **rush nodes** on Jump!. Blood → **Platelets** still runs the germ chase animation."
       ]
     ]
   }

@@ -222,7 +222,21 @@ function ImmuneTraffic() {
     const dim = skinDef && !plate && !st.excite && !marrowPrev && !lymphPrev
     const chase = st.excite && (plate || skinDef) && life.excite > 0.25
     wMat.userData.mult = on ? (dim ? 0.55 : lymphPrev && !plate && !skinDef ? 0.45 : 1) : 0
-    pMat.userData.mult = plate ? 1 : enamelPrev ? 0.65 : marrowPrev ? 0.5 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
+    pMat.userData.mult = plate
+      ? 1
+      : lymphPrev && (skinDef || st.excite)
+        ? 0.42
+        : lymphPrev
+          ? 0.38
+          : enamelPrev
+            ? 0.65
+            : marrowPrev
+              ? 0.5
+              : skinDef && st.excite
+                ? 0.75
+                : skinDef
+                  ? 0.35
+                  : 0
     if (enamelPrev || plate) pMat.emissiveIntensity = plate ? 0.4 + (st.excite ? 0.2 : 0) : 0.32 + 0.12 * Math.sin(life.t * 2.5)
     germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
@@ -324,16 +338,23 @@ function PatrolLymphSteadyLink() {
   const def = part === 'skin' && sub === 'defense'
   if (!plate && !lymph && !def) return null
   const path = [V(0.08, 1.95, 0.12), V(0.1, 1.9, 0.18), V(0.12, 1.88, 0.24), V(-0.15, 1.85, 0.25)]
+  const nodeLoop = [V(-0.15, 1.85, 0.25), V(-0.08, 1.92, 0.22), V(0.06, 1.9, 0.14), V(0.08, 1.95, 0.12)]
+  const hot = (plate && lymph) || (lymph && def) || (plate && def)
   return (
-    <Pulses
-      poly={path}
-      count={plate && (lymph || def) ? 5 : 4}
-      speed={0.11 + (lymph ? 0.03 : 0)}
-      size={0.012}
-      color="#69db7c"
-      sys="immune"
-      phase={0.3}
-    />
+    <>
+      <Pulses
+        poly={path}
+        count={hot ? 6 : 5}
+        speed={0.11 + (lymph ? 0.05 : 0) + (hot ? 0.04 : 0)}
+        size={0.012}
+        color="#69db7c"
+        sys="immune"
+        phase={0.3}
+      />
+      {lymph || plate || def ? (
+        <Pulses poly={nodeLoop} count={hot ? 5 : 4} speed={0.1 + (lymph && plate ? 0.05 : 0)} size={0.011} color="#b8ff7a" sys="immune" phase={0.55} />
+      ) : null}
+    </>
   )
 }
 
