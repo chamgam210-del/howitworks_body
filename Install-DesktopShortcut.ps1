@@ -12,10 +12,11 @@ if (-not (Test-Path $Main)) {
 }
 
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Main -InstallShortcut
-if ($LASTEXITCODE -ne 0) {
+$code = $LASTEXITCODE
+if ($code -ne 0) {
   Write-Host 'Press Enter to close...'
   Read-Host | Out-Null
-  exit $LASTEXITCODE
+  exit $code
 }
 
 Write-Host ''

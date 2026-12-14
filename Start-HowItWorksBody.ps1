@@ -1,25 +1,17 @@
-﻿﻿#Requires -Version 5.1
-<#
-.SYNOPSIS
-  Fetch latest web app, build, and open in browser (Windows desktop launcher).
-
-.PARAMETER InstallShortcut
-  Create or refresh a Desktop shortcut that runs this launcher, then exit.
-
-.DESKTOP SHORTCUT
-  1) Double-click Install-DesktopShortcut.cmd once (creates Desktop icon), or
-     Start-HowItWorksBody.cmd -InstallShortcut
-  2) Or point a shortcut Target at:
-       C:\path\to\howitworks_body\Start-HowItWorksBody.cmd
-     Start in: C:\path\to\howitworks_body
-#>
-[CmdletBinding()]
-param(
-  [switch]$InstallShortcut
-)
+#Requires -Version 5.1
+# Fetch latest web app, build, and open in browser (Windows desktop launcher).
+# Use Install-DesktopShortcut.cmd for the Desktop icon.
+# ASCII-only file for Windows PowerShell 5.1.
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+$InstallShortcut = $false
+foreach ($arg in $args) {
+  if ("$arg" -eq '-InstallShortcut' -or "$arg" -eq '--InstallShortcut') {
+    $InstallShortcut = $true
+  }
+}
 
 $RepoRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $LauncherCmd = Join-Path $RepoRoot 'Start-HowItWorksBody.cmd'
@@ -136,7 +128,6 @@ function Select-NewestWebBranch {
   $haveExterior = Test-RefExists "refs/remotes/origin/$ExteriorBranch"
   $haveLiving = Test-RefExists "refs/remotes/origin/$LivingBranch"
 
-  # Desktop always prefers PR #7 exterior when present: voice/UX + merged living-body.
   if ($haveExterior) {
     if ($haveLiving -and -not (Test-IsAncestor $LivingBranch $ExteriorBranch)) {
       Write-Host "  Note: living-body tip is ahead of exterior; still using $ExteriorBranch for full UX. Merge living into PR #7 later if needed." -ForegroundColor DarkYellow
