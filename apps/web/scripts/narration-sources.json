@@ -192,9 +192,14 @@
         "The limbus is the border ring where clear cornea meets sclera — stem cells live here to heal surface scrapes. Peel the pale **rim seam** girdle; **Schlemm canal** **drain ring** sits nearby — puff **rim seam** / **drain ring**."
       ],
       [
+        "conjunctiva",
+        "Conjunctiva",
+        "The conjunctiva is a thin clear membrane lining the inside of lids and covering the sclera — it makes mucus that helps tears glide. Peel the glassy **clear veil** over the white; **Tear film** **blink wash** still sweeps the cornea — puff **clear veil** / **blink wash**."
+      ],
+      [
         "sclera",
         "Sclera",
-        "The sclera is the tough white outer coat of the eye — muscle tendons clip here to swivel the globe. Peel the matte **white ring** around the iris when skin is off; **Optic nerve** cable exits at the back — puff **white guard** / **nerve cable**."
+        "The sclera is the tough white outer coat of the eye — muscle tendons clip here to swivel the globe. Peel the matte **white ring** around the iris when skin is off; **Conjunctiva** **clear veil** wraps the surface — puff **white guard** / **nerve cable** at the **Optic disc**."
       ],
       [
         "ciliary",
@@ -252,9 +257,14 @@
         "The choroid is the blood-rich middle coat behind the retina — it feeds oxygen to photoreceptors. Peel the burgundy **vein coat** inside the sclera; **Retina** **fovea pin** sits just inside — puff **vein coat** / **nerve cable**."
       ],
       [
+        "opticdisc",
+        "Optic disc",
+        "The optic disc is where ganglion axons leave the retina — there are no photoreceptors here, so you get a natural blind spot your brain fills in. Peel the charcoal **blind dot** on the retina hub; **Optic nerve** **nerve cable** continues backward — puff **blind dot** / **chiasm trace**."
+      ],
+      [
         "opticnerve",
         "Optic nerve",
-        "Cranial nerve II bundles ganglion cell axons from the retina — not a brain tract, but a cable out the back of each eye. Peel the gold **nerve cable** behind the globe; **Optic chiasm** **L/R split** continues the highway — puff **nerve cable** toward **Thalamus** **relay flash**."
+        "Cranial nerve II bundles ganglion cell axons from the retina — not a brain tract, but a cable out the back of each eye. Peel the gold **nerve cable** behind the globe; **Optic disc** **blind dot** is the exit hole — puff **nerve cable** toward **Thalamus** **relay flash**."
       ],
       [
         "chiasm",
@@ -383,9 +393,14 @@
         "Hair cells are the cochlea’s microphone bristles — bending them opens ion channels and fires auditory nerve spikes. Peel the pink **hair comb** along the spiral base; **Endolymph** **spiral bath** bathes the bristles — puff **hair comb** / **audio zaps** when Sounds ripple."
       ],
       [
+        "stria",
+        "Stria vascularis",
+        "The stria vascularis is a blood-rich strip in the cochlear wall — it pumps ions to keep endolymph charged so hair cells can fire. Peel the crimson **ion rail** along the spiral; **Endolymph** **spiral bath** depends on this feed — puff **ion rail** / **hair comb**."
+      ],
+      [
         "endolymph",
         "Endolymph",
-        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Perilymph** **bony bath** fills the surrounding space — puff **spiral bath** / **cochlea leap**."
+        "Endolymph is the potassium-rich fluid bathing cochlear and balance hair cells — it is the “inner sea” of the inner ear. Peel the violet **spiral bath** inside the cochlea shell; **Stria vascularis** **ion rail** feeds its charge — puff **spiral bath** / **cochlea leap**."
       ],
       [
         "perilymph",
@@ -425,7 +440,12 @@
       [
         "canalloops",
         "Semicircular loops",
-        "Each semicircular canal is a partial circle filled with fluid — head rotation pushes the fluid and bends the cupula hair tuft at the base. Peel the violet **loop swirl** arcs beside the cochlea; **Semicircular canals** chip links **spin weave** on Jump! — puff **loop swirl** / **canal coach**."
+        "Each semicircular canal is a partial circle filled with fluid — head rotation pushes the fluid and bends the cupula hair tuft at the base. Peel the violet **loop swirl** arcs beside the cochlea; **Cupula** **flag tuft** is the hair sail each loop bends — puff **loop swirl** / **canal coach**."
+      ],
+      [
+        "cupula",
+        "Cupula",
+        "The cupula is a jelly cap over hair cells at each canal ampulla — spinning sloshes endolymph and bends it like a windsock. Peel the pink **flag tuft** where loops meet; **Semicircular loops** **loop swirl** and **Vestibule** **vest sway** share stem zips — puff **flag tuft** / **spin weave** on Jump!."
       ],
       [
         "brain",
