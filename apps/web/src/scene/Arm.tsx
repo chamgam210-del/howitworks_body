@@ -96,6 +96,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15
     m.joint.emissiveIntensity = hinge ? 0.35 + 0.25 * Math.sin(life.t * 3) : 0.1
+    const skPrev =
+      (flexing && st.sub === 'bones') || (st.part === 'muscles' && st.sub === 'skeletal' && peeled)
+    const skGlow = skPrev ? 0.25 + 0.35 * life.flex + (st.excite ? 0.2 * life.bounce : 0) : 0
+    m.bicep.emissiveIntensity = skGlow
+    m.tricep.emissiveIntensity = skGlow * 0.85
+    m.forem.emissiveIntensity = skPrev && st.sub === 'bones' ? skGlow * 0.7 : 0
     const reflexJump = flexing && st.excite && (st.sub === 'nerves' || st.sub === 'muscles')
     m.nerve.emissiveIntensity = reflexJump ? 0.55 + 0.35 * Math.sin(life.t * 9) : flexing && st.sub === 'nerves' ? 0.45 : 0.3
     const hang = (0.1 + 0.025 * life.breath) * side

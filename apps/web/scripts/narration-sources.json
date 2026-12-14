@@ -11,7 +11,7 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Open Blood → Lung loop to see pulmonary **return** pink motes topping up the left atrium."
       ],
       [
         "ventricles",
@@ -57,7 +57,7 @@
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! You get a preview of this loop on Heart → Two loops."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! You get a preview of this loop on Heart → Two loops, and the **atria** glow when this chip is open."
       ],
       [
         "cells",
@@ -197,7 +197,7 @@
       [
         "skeletal",
         "Skeletal",
-        "Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter."
+        "Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter. Open Arm → Bones to see biceps/triceps glow as the lever moves."
       ],
       [
         "cardiac",
@@ -223,7 +223,7 @@
       [
         "bones",
         "Bones",
-        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door."
+        "Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door. Skeletal muscle on the arm lights up too — same tissue as Muscles → Skeletal."
       ],
       [
         "muscles",
