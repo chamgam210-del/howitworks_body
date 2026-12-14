@@ -101,12 +101,12 @@ const base: Record<Sys, number> = {
 export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   const v = { ...base }
   const set = (o: Vis) => Object.assign(v, o)
-  if (part === 'heart') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.9, ribs: 0.12, lungs: 0.3, spine: 0.12, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, air: 0.1, skin: 0.1 })
-  if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.1 })
+  if (part === 'heart') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.9, ribs: 0.12, lungs: 0.3, spine: 0.12, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, air: 0.1, skin: 0.05 })
+  if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.05 })
   if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, air: 0.05, skin: 0.05 })
   if (part === 'arm') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.05, ribs: 0.1, heart: 0.1, lungs: 0.08, spine: 0.15, brain: 0.12, gut: 0.05, skull: 0.05, air: 0.05, skin: 0.04 })
-  if (part === 'brain') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.15, ribs: 0.12, heart: 0.12, lungs: 0.1, limbBones: 0.12, muscles: 0.1, vessels: 0.15, gut: 0.05, skull: 0.12, air: 0.05, spine: 0.5, skin: 0.1 })
-  if (part === 'tummy') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.08, ribs: 0.2, heart: 0.2, lungs: 0.2, limbBones: 0.15, muscles: 0.1, vessels: 0.15, nerves: 0.1, brain: 0.1, skull: 0.05, air: 0.05, spine: 0.3, gut: 1, skin: 0.1 })
+  if (part === 'brain') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.15, ribs: 0.12, heart: 0.12, lungs: 0.1, limbBones: 0.12, muscles: 0.1, vessels: 0.15, gut: 0.05, skull: 0.12, air: 0.05, spine: 0.5, skin: 0.05 })
+  if (part === 'tummy') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.08, ribs: 0.2, heart: 0.2, lungs: 0.2, limbBones: 0.15, muscles: 0.1, vessels: 0.15, nerves: 0.1, brain: 0.1, skull: 0.05, air: 0.05, spine: 0.3, gut: 1, skin: 0.05 })
   if (sub) {
     const hl = PARTS[part].subs.find((s) => s.id === sub)?.hl
     if (hl) {

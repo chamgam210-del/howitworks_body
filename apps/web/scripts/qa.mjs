@@ -13,7 +13,7 @@ p.on('pageerror', (e) => problems.push('pageerror: ' + e.message))
 p.on('console', (c) => { if (c.type() === 'error') problems.push('console: ' + c.text()) })
 const base = process.env.URL || 'http://localhost:4173/?fx=0&welcome=1'
 let n = 0
-const shot = async (name) => p.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` })
+const shot = async (name) => p.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png`, timeout: 120000 })
 const expect = async (label, fn) => { try { if (!(await fn())) problems.push('expect failed: ' + label) } catch (e) { problems.push('expect threw: ' + label + ' ' + e.message) } }
 const click = async (sel, label) => { try { await p.locator(sel).first().click({ timeout: 4000, force: true }) } catch (e) { problems.push('click failed: ' + (label || sel)) } }
 const wait = (ms) => p.waitForTimeout(ms)
@@ -40,6 +40,7 @@ await expect('jump hint', async () => /faster|race/i.test(await p.locator('.hint
 await shot('jump-outside')
 await click('.btn.jump', 'jump off')
 
+let seenEnding = false
 const parts = ['Heart', 'Lungs', 'Brain', 'Eyes', 'Arm', 'Tummy']
 for (const name of parts) {
   await click(`.chips.picker .chip:has-text("${name}")`, 'picker ' + name)
@@ -63,9 +64,16 @@ for (const name of parts) {
   await click('.back', 'back2 from ' + name)
   await wait(800)
   await expect('back to body from ' + name, async () => (await part()) === 'body')
+  if (await p.locator('.overlay-card:has-text("Great exploring")').count()) {
+    if (!seenEnding) { await shot('ending-auto'); seenEnding = true }
+    await click('.overlay .btn:has-text("Keep playing")', 'keep playing')
+    await wait(500)
+  }
 }
 
-await expect('ending overlay shown after 3+ parts', () => p.locator('.overlay-card:has-text("Great exploring")').isVisible())
+await expect('ending auto-shown after 3+ parts', async () => seenEnding)
+await click('.btn:has-text("I\'m done")', 'im done')
+await wait(800)
 await shot('ending')
 await click('.overlay .go', 'all done')
 await wait(1500)
