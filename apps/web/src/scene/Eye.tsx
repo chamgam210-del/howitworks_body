@@ -6,7 +6,7 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
-const R = 0.064
+const R = 0.054
 const SKIN_LID = '#fad8d3'
 
 function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
@@ -322,7 +322,7 @@ export function Eye({ x }: { x: number }) {
     const clip = { clippingPlanes: [clipPlane] }
     return {
       sclera: sysMat('eyeOut', '#fffaf8', { ...clip, flatShading: false, emissiveIntensity: 0.05, roughness: 0.23 }),
-      iris: sysMat('eyeOut', '#32a8ff', { ...clip, flatShading: false, emissiveIntensity: 0.1, roughness: 0.28, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      iris: sysMat('eyeOut', '#3d8fd4', { ...clip, flatShading: false, emissiveIntensity: 0.06, roughness: 0.32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       pupil: sysMat('eyeOut', '#10121c', { ...clip, flatShading: false, emissiveIntensity: 0, roughness: 0.2, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
       lid: shellMat(SKIN_LID, { roughness: 0.64, clearcoat: 0.15, sheen: 0.32 }),
       outer: shellMat('#fffaf6', { sheen: 0.22, roughness: 0.33, clearcoat: 0.06 }),
@@ -435,7 +435,7 @@ export function Eye({ x }: { x: number }) {
   })
 
   return (
-    <group position={[x, 0, 0.37]}>
+    <group position={[x, 0.008, 0.31]} scale={[1.08, 0.94, 0.82]}>
       <group ref={ball}>
         <mesh onClick={outsideTap('eye')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R, 28, 20]} />

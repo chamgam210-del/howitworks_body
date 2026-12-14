@@ -46,6 +46,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const upperSkinShell = useRef<THREE.Group>(null!)
   const elbowSkinShell = useRef<THREE.Group>(null!)
   const hand = useRef<THREE.Group>(null!)
+  const outsideHand = useRef<THREE.Mesh>(null!)
 
   const m = useMemo(
     () => ({
@@ -103,6 +104,8 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
       if (im) im.visible = peeled || st.part === 'arm'
     }
     const outside = world.peel <= 0.22 && st.part !== 'arm'
+    if (upper.current) upper.current.visible = !outside
+    if (outsideHand.current) outsideHand.current.visible = outside
     if (upperSkinShell.current) upperSkinShell.current.visible = !outside
     if (elbowSkinShell.current) elbowSkinShell.current.visible = !outside
     if (skinSleeve.current) {
@@ -188,6 +191,10 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
       </mesh>
       <mesh ref={skinSleeve} position={[0, -0.36, 0.016]} scale={[0.88, 1.65, 0.86]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
         <capsuleGeometry args={[0.068, 0.82, 16, 32]} />
+        <primitive object={skin} attach="material" />
+      </mesh>
+      <mesh ref={outsideHand} position={[0, -1.22, 0.03]} scale={[0.72, 0.5, 0.68]} visible={false} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[0.072, 16, 12]} />
         <primitive object={skin} attach="material" />
       </mesh>
       <group ref={upper}>

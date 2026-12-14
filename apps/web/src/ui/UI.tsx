@@ -341,9 +341,10 @@ function PinLayer() {
       return [
         { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.78, 1.75, 0.2], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.62, 2.9, 0.42], onTap: go('eye') },
-        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.55, 2.86, 0.05], inOnly: true, onTap: go('ears') },
-        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.68, 0.45], inOnly: true, onTap: go('mouth') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.52, 2.82, 0.36], onTap: go('eye') },
+        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.48, 2.78, 0.02], onTap: go('ears') },
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.02, 2.76, 0.4], onTap: go('mouth') },
+        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.64, 0.42], onTap: go('mouth') },
         { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.98, 0.42], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
         { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },
@@ -420,7 +421,8 @@ function PinLayer() {
   return (
     <div className="pins">
       {pins.map((p) => {
-        if (p.inOnly && (!inside || !unlockInsidePins)) return null
+        const headZoom = part === 'body' && peelTarget > 0.4
+        if (p.inOnly && !(headZoom && p.id === 'brain') && (!inside || !unlockInsidePins)) return null
         return (
           <button
             key={part + p.id}
@@ -3826,16 +3828,18 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
     return null
   }
   if (part === 'body') {
-    if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
-    if (excite && inside) return 'Tap the Heart to see it race! ❤️'
-    if (!inside && visited.length === 0) return 'Press Look inside to peek under my skin!'
-    if (inside && visited.length === 0) return 'Try the Heart first — tap the dot or the chip below! ❤️'
+    if (excite && !inside) return 'Whoa, faster! Slide inside to see why.'
+    if (excite && inside) return 'Tap the heart icon or chest.'
+    if (!inside && visited.length === 0) return 'Tap my face or a body icon — slide inside to zoom deeper.'
+    if (inside && visited.length === 0) return 'Tap 👁 👂 👃 on my face, or ❤️ on the chest.'
     if (inside && next && visited.length > 0) return `Tap a dot, or open ${PARTS[next].title} with the buttons below!`
     if (!inside && next && visited.length >= 1) return `Ready for ${PARTS[next].title}? Look inside and tap the dot! ${PARTS[next].emoji}`
     return null
   }
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
-  if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
+  if (!sub && (part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain'))
+    return 'Open a chip to zoom deeper.'
+  if (!sub) return `Tap a chip to zoom in, or press Next.`
   if (part === 'blood' && sub === 'platelets' && !excite) return 'HUD **steady patrol** — Lymph node loop + Skin → Immune. 🛡️'
   if (part === 'blood' && sub === 'lymph' && !excite) return 'HUD **tonsil gate** — Mouth → Saliva / Chew green loop. 🛡️'
   if (part === 'skin' && sub === 'defense' && !excite) return 'Same green node loop as Blood → Lymph / Platelets. 🛡️'

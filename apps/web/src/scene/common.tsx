@@ -29,12 +29,24 @@ export function insideTap(sys: Sys, part: Part, extra?: () => void, sub?: string
   }
 }
 
+import { headPeelDepth } from '../data'
+
 export function outsideTap(part: Part, side?: 1 | -1) {
   return (e: any) => {
-    if (tap.moved || world.peel > 0.3) return
+    if (tap.moved) return
+    const st = useStore.getState()
+    if (world.peel > 0.62 && st.part === 'body') return
     e.stopPropagation()
-    useStore.getState().focusPart(part, side)
-    useStore.setState({ inside: true })
+    st.focusPart(part, side)
+    useStore.setState({ inside: true, peelTarget: headPeelDepth(part, null) })
+  }
+}
+
+export function peekHeadTap() {
+  return (e: any) => {
+    if (tap.moved) return
+    e.stopPropagation()
+    useStore.getState().peekHead()
   }
 }
 

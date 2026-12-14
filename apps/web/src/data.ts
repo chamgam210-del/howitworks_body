@@ -276,6 +276,16 @@ export interface FocusCfg {
   cut?: [number, number, number]
 }
 
+const HEAD_PARTS: Part[] = ['eye', 'ears', 'mouth', 'brain']
+
+/** Deeper peel when a subsystem chip is open — live explore zoom. */
+export function headPeelDepth(part: Part, sub: string | null) {
+  if (!HEAD_PARTS.includes(part)) return 1
+  if (sub) return 1
+  if (part === 'brain') return 0.62
+  return 0.5
+}
+
 export function focusFor(part: Part, side: 1 | -1): FocusCfg {
   switch (part) {
     case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
@@ -283,7 +293,7 @@ export function focusFor(part: Part, side: 1 | -1): FocusCfg {
     case 'nerves': return { target: [0, 2.15, 0], dist: 2.0, dir: [0.2, 0.12, 0.95], cutOff: 0 }
     case 'hormones': return { target: [0, 2.1, 0.05], dist: 2.1, dir: [0.1, 0.1, 0.98], cutOff: 0 }
     case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
-    case 'eye': return { target: [0.16, 2.83, 0.4], dist: 0.8, dir: [0.4, 0.08, 0.92], cutOff: 0, cut: [0.17, 2.83, 0.37] }
+    case 'eye': return { target: [0.14, 2.8, 0.34], dist: 0.72, dir: [0.38, 0.08, 0.92], cutOff: 0, cut: [0.15, 2.8, 0.31] }
     case 'ears': return { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }
     case 'mouth': return { target: [0, 2.72, 0.38], dist: 0.72, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.7, 0.4] }
     case 'brain': return { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }

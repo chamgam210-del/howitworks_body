@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { PARTS } from './data'
+import { PARTS, headPeelDepth } from './data'
 import { world } from './materials'
 
 export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'skin' | 'heart' | 'blood' | 'lungs' | 'brain' | 'nerves' | 'hormones' | 'muscles' | 'tummy' | 'bones' | 'kidneys'
@@ -29,6 +29,7 @@ interface State {
   toggleFlash: () => void
   reading: boolean
   focusPart: (p: Part, side?: 1 | -1) => void
+  peekHead: () => void
   setSub: (s: string | null) => void
   back: () => void
   toggleInside: () => void
@@ -79,6 +80,15 @@ export const useStore = create<State>((set, get) => ({
     }),
   toggleFlash: () => set((s) => ({ flash: !s.flash })),
   reading: false,
+  peekHead: () =>
+    set({
+      part: 'body',
+      sub: null,
+      inside: true,
+      peelTarget: 0.46,
+      peeked: true,
+      handoff: 'Tap 👁 eyes, 👂 ears, or 👃 nose. Slide inside to zoom deeper.',
+    }),
   focusPart: (part, side) => {
     const { visited, ending } = get()
     if (part === 'body') {
@@ -95,26 +105,36 @@ export const useStore = create<State>((set, get) => ({
     } else {
       const first = !visited.includes(part)
       const tourIdx = TOUR.indexOf(part)
-      const handoff = first
-        ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Let's explore your ${part === 'eye' ? 'eyes' : part === 'ears' ? 'ears' : part}! ${PARTS[part].emoji}`
-        : null
+      const handoff =
+        part === 'eye' && first
+          ? '👁 Tap a chip to zoom into cornea, lens, and more.'
+          : part === 'ears' && first
+            ? '👂 Open a chip — peel goes deeper for inner ear detail.'
+            : part === 'mouth' && first
+              ? '👄 Pick teeth, tongue, or chewing — zoom follows.'
+              : first
+                ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Explore ${PARTS[part].title}. ${PARTS[part].emoji}`
+                : null
       set({
         part,
         sub: part === 'arm' && first ? 'muscles' : null,
         side: side ?? (part === 'arm' ? 1 : get().side),
         inside: true,
-        peelTarget: 1,
+        peelTarget: headPeelDepth(part, part === 'arm' && first ? 'muscles' : null),
         visited: visited.includes(part) ? visited : [...visited, part],
-        handoff: part === 'arm' && first ? 'Slide **inside** or open Muscles → Blood → Nerves. One arm, peel to zoom.' : handoff,
+        handoff:
+          part === 'arm' && first
+            ? 'Muscles → Blood → Nerves. Peel slider zooms under the skin.'
+            : handoff,
         peeked: true,
       })
     }
   },
   setSub: (sub) => {
     const common: Record<string, string> = {
-      cornea: '💎 HUD **bend light** — Lens yellow arc to fovea focus point.',
-      pupil: '⚫ Reflex blink arc from Nerves → Reflex — Flashlight + retina memory too.',
-      lens: '🔍 HUD **focus fovea** — Flashlight puff **glare focus** wins.',
+      cornea: 'Light bends here — open Lens next.',
+      pupil: 'Iris opens and closes — try Flashlight.',
+      lens: 'Focuses the picture — Flashlight flattens it.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
@@ -173,10 +193,10 @@ export const useStore = create<State>((set, get) => ({
         pulmonary: '🫁 Pink return + HUD **two loops** puff with Heart → Two loops.',
       },
       ears: {
-        drum: '🥁 SA gold traces lub-dub — Heart → Pacemaker or Valves, Sounds off.',
-        cochlea: '🎹 HUD **pitch map** — turn Sounds on for **live map** spiral.',
-        balance: '🤸 HUD **balance coach** — Jump! **spin coach** to Cerebellum.',
-        brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
+        drum: 'Eardrum wiggles with your heartbeat.',
+        cochlea: 'Spiral for hearing — Sounds on for live map.',
+        balance: 'Fluid loops sense spinning.',
+        brain: 'Nerve pathway toward the brain stem.',
       },
       lungs: {
         airways: '↑ Inhale puff **cage breeze** with Bones → Rib cage.',
@@ -216,7 +236,8 @@ export const useStore = create<State>((set, get) => ({
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])
-      return { sub, handoff: tip ?? s.handoff }
+      const peelTarget = headPeelDepth(s.part, sub)
+      return { sub, peelTarget, handoff: tip ?? s.handoff }
     })
   },
   back: () => {
@@ -231,7 +252,7 @@ export const useStore = create<State>((set, get) => ({
         inside: open,
         peelTarget: open ? 1 : 0,
         peeked: s.peeked || open,
-        handoff: !s.peeked && open ? 'Nice! Tap a glowing dot on my body.' : s.handoff,
+        handoff: !s.peeked && open ? 'Tap face icons or body dots — chips zoom deeper.' : s.handoff,
       }
     }),
   toggleExcite: () => set((s) => ({ excite: !s.excite })),
