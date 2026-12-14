@@ -73,8 +73,11 @@ export function Kidneys() {
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
     nephronMat.userData.mult = nephOn ? 1 : 0.08
-    glomMat.userData.mult = nephOn ? 1 : 0.12
-    glomMat.emissiveIntensity = nephOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : 0.15
+    const capLink = part === 'blood' && sub === 'capillaries'
+    const filtOn = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+    glomMat.emissiveIntensity =
+      nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
+    glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
     kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : 0
     filterOff.current += dt * spd

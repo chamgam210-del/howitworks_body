@@ -27,10 +27,15 @@ export function Nerves() {
     (s) => s.part === 'arm' && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
   )
   const soundStem = useStore((s) => s.sound)
+  const brainZaps = useStore((s) => s.part === 'brain' && s.sub === 'zaps')
+  const signals = useStore((s) => s.part === 'nerves' && s.sub === 'signals')
+  const neuralLink = brainZaps || signals
 
   useFrame(() => {
     const st = useStore.getState()
-    const flash = st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5) : 0.15
+    const flash =
+      st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5)
+      : st.part === 'brain' && st.sub === 'zaps' ? 0.28 + 0.2 * Math.sin(life.t * 4.5) : 0.15
     mat.emissiveIntensity = flash
     const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
     myelinMat.userData.mult = myelinOn ? 1 : 0.12
@@ -56,7 +61,17 @@ export function Nerves() {
       <mesh ref={cord} position={[0, 2.05, -0.08]} scale={[0.045, 0.35, 0.045]} material={nodeMat} onClick={spineTap}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <Pulses poly={[V(0, 2.92, -0.1), V(0, 2.4, -0.09), V(0, 1.8, -0.08), V(0, 1.2, -0.07)]} count={4} speed={0.55} size={0.018} color="#fff36b" sys="nerves" />
+      <Pulses
+        poly={[V(0, 2.92, -0.1), V(0, 2.4, -0.09), V(0, 1.8, -0.08), V(0, 1.2, -0.07)]}
+        count={neuralLink ? 6 : 4}
+        speed={neuralLink ? 0.72 : 0.55}
+        size={neuralLink ? 0.02 : 0.018}
+        color="#fff36b"
+        sys="nerves"
+      />
+      {neuralLink ? (
+        <Pulses poly={[V(0.08, 2.9, -0.06), V(0.1, 2.88, -0.05), V(0.12, 2.5, -0.07)]} count={3} speed={0.85} size={0.014} color="#fff36b" sys="brain" />
+      ) : null}
       <Pulses poly={[V(0.55, 2.1, 0.05), V(0.2, 2.15, 0), V(-0.55, 2.1, 0.05)]} count={3} speed={0.7} size={0.014} color="#ffd43b" sys="nerves" phase={0.2} />
       {soundStem ? (
         <Pulses poly={[V(-0.33, 2.84, -0.05), V(-0.12, 2.92, -0.08), V(0, 2.94, -0.06)]} count={2} speed={0.35} size={0.012} color="#ffe066" sys="nerves" />

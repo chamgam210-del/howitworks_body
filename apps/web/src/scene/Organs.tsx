@@ -333,14 +333,21 @@ function Brain() {
       cere.current.rotation.z = cereOn ? Math.sin(life.t * 4) * 0.08 * (1 + life.excite) : 0
       cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) : 1))
     }
+    const neuralFlash =
+      (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
+    mat.emissiveIntensity = neuralFlash ? 0.22 + 0.12 * Math.sin(life.t * 4) : 0.12
   })
   const tap = insideTap('brain', 'brain')
   const memTap = insideTap('brain', 'brain', undefined, 'memory')
   const balTap = insideTap('brain', 'brain', undefined, 'balance')
   const hemiTap = insideTap('brain', 'brain', undefined, 'hemispheres')
   const cereTap = insideTap('brain', 'brain', undefined, 'cerebellum')
+  const zapTap = insideTap('brain', 'brain', undefined, 'zaps')
   const sparkMat = useMemo(() => sysMat('brain', '#fff3bf', { emissiveIntensity: 0.65 }), [])
   const zaps = useMemo(() => [[-0.18, 0.1, 0.1, 0.1, 0.3, 0.0], [0.2, 0.0, 0.1, -0.1, 0.3, -0.1]], [])
+  const zapOn = useStore((s) => s.part === 'brain' && s.sub === 'zaps')
+  const sigPrev = useStore((s) => s.part === 'nerves' && s.sub === 'signals')
+  const neuralFlash = zapOn || sigPrev
   return (
     <group position={[0, 2.92, -0.1]}>
       <mesh ref={ref} geometry={geo} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover} />
@@ -357,7 +364,17 @@ function Brain() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       {zaps.map((z, i) => (
-        <Pulses key={i} poly={[V(z[0], z[1], z[2]), V(z[3], z[4], z[5]), V(-z[0], z[1] - 0.1, -z[2])]} count={2} speed={0.8} size={0.02} color="#fff36b" sys="brain" phase={i * 0.3} />
+        <group key={i} onClick={zapTap} onPointerOver={hover} onPointerOut={unhover}>
+          <Pulses
+            poly={[V(z[0], z[1], z[2]), V(z[3], z[4], z[5]), V(-z[0], z[1] - 0.1, -z[2])]}
+            count={neuralFlash ? 4 : 2}
+            speed={neuralFlash ? 1.05 : 0.8}
+            size={neuralFlash ? 0.022 : 0.02}
+            color="#fff36b"
+            sys="brain"
+            phase={i * 0.3}
+          />
+        </group>
       ))}
     </group>
   )
@@ -370,6 +387,18 @@ const insulinBridge = [
   V(0.22, 2.15, 0.08),
   V(0, 2.84, -0.06),
 ]
+
+function GlomerulusCapillaryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filterOn = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  const capOn = part === 'blood' && sub === 'capillaries'
+  if (!filterOn && !capOn) return null
+  const path = [V(-0.2, 1.58, -0.08), V(-0.05, 1.65, 0.05), V(0.15, 1.72, 0.1), V(0.28, 1.74, 0.12)]
+  return (
+    <Pulses poly={path} count={filterOn ? 4 : 2} speed={filterOn ? 0.2 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+  )
+}
 
 function AtriaPulmonaryLink() {
   const part = useStore((s) => s.part)
@@ -572,6 +601,7 @@ export function Organs() {
       <Blood />
       <Brain />
       <PancreasInsulinLink />
+      <GlomerulusCapillaryLink />
       <AtriaPulmonaryLink />
       <CardiacMuscleBridge />
       <MotorMemoryLink />
