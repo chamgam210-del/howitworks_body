@@ -61,6 +61,10 @@ export function Kidneys() {
   )
   const adhOn = useStore((s) => s.part === 'kidneys' && s.sub === 'adh')
   const sweatLink = useStore((s) => s.part === 'skin' && s.sub === 'sweat')
+  const skinAdhBridge = useMemo(
+    () => [V(-0.06, 1.72, 0.18), V(-0.02, 1.78, 0.28), V(0.05, 1.82, 0.34)],
+    [],
+  )
 
   useFrame((_, dt) => {
     const fill = life.bladder
@@ -119,15 +123,25 @@ export function Kidneys() {
       </mesh>
       {adhOn || sweatLink ? (
         <group onClick={adhTap} onPointerOver={hover} onPointerOut={unhover}>
-          {adhOn ? <Pulses poly={adhSignal} count={3} speed={0.14} size={0.012} color="#69db7c" sys="hormones" /> : null}
+          {adhOn ? <Pulses poly={adhSignal} count={4} speed={0.16} size={0.012} color="#69db7c" sys="hormones" /> : null}
           <Pulses
             poly={reclaimPath}
-            count={adhOn ? 5 : 2}
-            speed={adhOn ? 0.22 : 0.09}
+            count={adhOn ? 6 : sweatLink ? 4 : 2}
+            speed={adhOn ? 0.26 : sweatLink ? 0.16 : 0.09}
             size={0.013}
             color="#74c0fc"
             sys="sweat"
           />
+          {adhOn || sweatLink ? (
+            <Pulses
+              poly={skinAdhBridge}
+              count={adhOn && sweatLink ? 4 : adhOn ? 3 : 2}
+              speed={0.12}
+              size={0.011}
+              color="#9be7ff"
+              sys="sweat"
+            />
+          ) : null}
         </group>
       ) : null}
     </group>

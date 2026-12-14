@@ -107,7 +107,10 @@ function CircuitView({ c }: { c: Circuit }) {
       m.a.emissiveIntensity = 0.26
     }
     m.cell.userData.mult = c.pulm && circTeach && !pulmFocus ? 0.85 : 1
-    const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0)
+    const armRush =
+      st.excite && ((st.part === 'arm' && st.sub === 'blood') || st.part === 'blood' && st.sub === 'arteries')
+    const rush =
+      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0)
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowLink && cellsFocus ? 0.75 : marrowLink || cellsFocus ? 0.65 : 0.55
     } else if (!c.pulm && (artFocus || heartVess)) {
@@ -244,6 +247,27 @@ function LymphFlow() {
         <Pulses key={i} poly={poly} count={count} speed={speed + i * 0.02} size={size} color="#b8ff7a" sys="immune" />
       ))}
     </group>
+  )
+}
+
+function ArmBloodArteryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const arm = part === 'arm' && sub === 'blood'
+  const art = part === 'blood' && sub === 'arteries'
+  if (!arm && !art) return null
+  const path = [V(0.12, 1.98, 0.1), V(0.28, 2.08, 0.07), V(0.42, 2.12, 0.05), V(0.5, 2.14, 0.04)]
+  const jump = excite && (arm || art)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 6 : arm ? 4 : 2}
+      speed={jump ? 0.45 + life.vent * 0.2 : 0.18}
+      size={0.014}
+      color="#ff4a4a"
+      sys="vessels"
+    />
   )
 }
 
@@ -429,6 +453,7 @@ export function Blood() {
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
       <DefensePatrolLink />
+      <ArmBloodArteryLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>
