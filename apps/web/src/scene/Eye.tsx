@@ -6,7 +6,7 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
-const R = 0.118
+const R = 0.1
 
 function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
   const geo = useMemo(() => {
