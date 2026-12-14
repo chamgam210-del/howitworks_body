@@ -163,7 +163,12 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. **Larynx** voice box sits above the trachea — puff **voice box** / **hum breeze**. Lungs → **Nose & smell** **sniff breeze**; Bones → **Rib cage** **cage breeze · inhale**."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Peel the breeze path, then tap **Bronchioles** **twig breeze** for the thin twigs before **Alveoli** — one click per branch layer. **Larynx** **fold hum** sits above."
+      ],
+      [
+        "bronchioles",
+        "Bronchioles",
+        "Bronchioles are the skinny last airways before alveoli — no cartilage rings, just soft muscle that can widen or squeeze. Peel the mint **twig breeze** beads along the chest tree; **Alveoli** **sacs** open next for gas swap — airways → twigs → sacs."
       ],
       [
         "larynx",
@@ -178,7 +183,7 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings, steady O₂ motes on the wall, and cyan/amber crossing pulses. Blood → **Lung loop** previews the same gas swap with a matching ring — **Jump!** races both."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out. Open from **Bronchioles** **twig breeze**, then peel the sac nest for gas swap — twigs → sacs, one layer. Blood → **Lung loop** still previews the same ring."
       ],
       [
         "diaphragm",
@@ -475,12 +480,17 @@
       [
         "ampulla",
         "Canal ampulla",
-        "Each semicircular canal swells into an ampulla at the base — the bulge where hair cells sense fluid push. Peel the lavender **swell bulb** at a loop base; **Cupula** **flag tuft** sits atop those hairs — puff **swell bulb** / **loop swirl**."
+        "Each semicircular canal swells into an ampulla at the base — the bulge where hair cells sense fluid push. Peel the lavender **swell bulb**, then tap **Crista** **crest comb** for the hair ridge under **Cupula** — ampulla → crest → flag, one nest each."
+      ],
+      [
+        "crista",
+        "Crista ampullaris",
+        "The crista is the ridge of hair cells inside each ampulla — the real sensors under the cupula jelly. Peel the violet **crest comb** on the **swell bulb**; **Cupula** **flag tuft** caps the hairs — mesh nest, not a text flood."
       ],
       [
         "cupula",
         "Cupula",
-        "The cupula is a jelly cap over hair cells at each canal ampulla — spinning sloshes endolymph and bends it like a windsock. Peel the pink **flag tuft** on the **Canal ampulla** **swell bulb**; **Semicircular loops** still arc above — puff **flag tuft** / **spin weave** on Jump!."
+        "The cupula is a jelly cap over the **Crista** **crest comb** — spinning sloshes endolymph and bends that hair ridge like a windsock. Peel the pink **flag tuft**; **Semicircular loops** still arc above."
       ],
       [
         "brain",
@@ -516,7 +526,12 @@
       [
         "dentin",
         "Dentin",
-        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel the peach **ivory core** under each **Enamel** shield; **Gingiva** **gum cuff** still hugs the neck — go deeper by mesh, not HUD dump."
+        "Dentin is the living ivory under enamel — tiny tubes run toward the pulp so cold and sweet can sting. Peel the peach **ivory core**, then tap **Pulp** **nerve glow** at the tooth center — enamel → dentin → pulp."
+      ],
+      [
+        "pulp",
+        "Tooth pulp",
+        "Pulp is the soft living core of a tooth — nerves and vessels that feel cold and fuel dentin. Peel the rose **nerve glow** bead inside **Dentin** **ivory core**; root canals remove this when infection wins — nest by mesh, one layer."
       ],
       [
         "tongue",
@@ -729,12 +744,17 @@
       [
         "arachnoid",
         "Arachnoid mater",
-        "The arachnoid is the middle meningeal layer — a wispy spider-web coat under the dura. Peel the silver **web veil** shell; **CSF** **csf float** pools in the space beneath — dura → arachnoid → fluid, one nest at a time."
+        "The arachnoid is the middle meningeal layer — a wispy spider-web coat under the dura. Peel the silver **web veil**, then tap **Pia** **cling film** hugging the cortex — dura → web → cling → CSF."
+      ],
+      [
+        "pia",
+        "Pia mater",
+        "The pia is the innermost meningeal film — a cling-wrap that follows every brain fold. Peel the rose **cling film** under **Arachnoid** **web veil**; **CSF** still baths outside this coat — one click, one wrap."
       ],
       [
         "csf",
         "Cerebrospinal fluid",
-        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads under the **Arachnoid** **web veil**; **Dura** is the outer leather — puff **csf float** / **stem split** down the canal."
+        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads outside **Pia** **cling film**; **Arachnoid** **web veil** is the roof of that bath."
       ],
       [
         "hypothalamus",
