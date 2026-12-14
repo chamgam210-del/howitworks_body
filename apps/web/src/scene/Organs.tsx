@@ -317,9 +317,12 @@ function Brain() {
 function Gut() {
   const stomach = useRef<THREE.Mesh>(null!)
   const liver = useRef<THREE.Mesh>(null!)
+  const pancreas = useRef<THREE.Mesh>(null!)
   const links = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('gut', '#ffa94d'), [])
   const liverMat = useMemo(() => sysMat('gut', '#c97b4a', { opacity: 0.88 }), [])
+  const pancreasMat = useMemo(() => sysMat('gut', '#ffe066', { opacity: 0.9, emissiveIntensity: 0.2 }), [])
+  const hormoneMat = useMemo(() => sysMat('hormones', '#ffd43b', { emissiveIntensity: 0.45 }), [])
   const linkMat = useMemo(() => sysMat('gut', '#ffffff', { emissive: new THREE.Color('#aa6a20') }), [])
   const pts = useMemo(() => {
     const p: THREE.Vector3[] = []
@@ -342,6 +345,10 @@ function Gut() {
     const s = 1 + 0.08 * Math.sin(life.t * 1.6)
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
     if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
+    if (pancreas.current) pancreas.current.scale.set(0.09 + 0.01 * Math.sin(life.t * 1.8), 0.05, 0.07)
+    const pancSub = useStore.getState().part === 'tummy' && useStore.getState().sub === 'pancreas'
+    pancreasMat.emissiveIntensity = pancSub ? 0.35 + 0.2 * Math.sin(life.t * 3) : 0.12
+    hormoneMat.userData.mult = pancSub ? 1 : 0.15
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
       curve.getPointAt(u, pt)
@@ -361,6 +368,8 @@ function Gut() {
   })
   const tap = insideTap('gut', 'tummy')
   const liverTap = insideTap('gut', 'tummy', undefined, 'liver')
+  const pancreasTap = insideTap('gut', 'tummy', undefined, 'pancreas')
+  const pancreasPts = useMemo(() => [V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15), V(-0.14, 1.66, 0.18)], [])
   return (
     <group>
       <mesh ref={liver} position={[-0.08, 1.72, 0.02]} rotation={[0, 0.2, 0.15]} material={liverMat} onClick={liverTap} onPointerOver={hover} onPointerOut={unhover}>
@@ -369,6 +378,10 @@ function Gut() {
       <mesh ref={stomach} position={[0.12, 1.64, 0.08]} rotation={[0, 0, 0.5]} material={mat} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
+      <mesh ref={pancreas} position={[-0.1, 1.62, 0.2]} rotation={[0.2, -0.3, 0.4]} material={pancreasMat} onClick={pancreasTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <Pulses poly={pancreasPts} count={3} speed={0.35} size={0.018} color="#ffd43b" sys="hormones" />
       <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </instancedMesh>

@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { sysMat, world } from '../materials'
 import { life } from '../life'
+import { useStore } from '../store'
 import { V, hover, unhover, insideTap } from './common'
 
 const LV = V(0.17, 1.98, 0.09)
@@ -119,6 +120,41 @@ function CircuitView({ c }: { c: Circuit }) {
   )
 }
 
+function CapillaryMesh() {
+  const im = useRef<THREE.InstancedMesh>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#ffa8a8', { opacity: 0.35, emissiveIntensity: 0.25 }), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const sites = useMemo(
+    () => [
+      [0.28, 1.74, 0.12], [-0.26, 1.7, 0.1], [0.22, 2.35, 0.05], [-0.18, 1.42, 0.08],
+      [0.45, 1.55, 0.05], [-0.38, 2.0, 0.06], [0.12, 2.88, -0.02], [0.5, 1.68, 0.15],
+    ] as [number, number, number][],
+    []
+  )
+  const tap = insideTap('vessels', 'blood', undefined, 'capillaries')
+  useFrame(() => {
+    const on = useStore.getState().part === 'blood' && useStore.getState().sub === 'capillaries'
+    mat.userData.mult = on ? 1 : 0.12
+    if (!im.current) return
+    const t = life.t
+    for (let i = 0; i < sites.length; i++) {
+      const [x, y, z] = sites[i]
+      const wobble = 0.018 + 0.012 * Math.sin(t * 2.4 + i)
+      dummy.position.set(x + Math.sin(t + i) * wobble, y, z + Math.cos(t * 1.3 + i) * wobble)
+      dummy.scale.set(wobble * 2.2, wobble * 0.6, wobble * 2.2)
+      dummy.rotation.y = t * 0.5 + i
+      dummy.updateMatrix()
+      im.current.setMatrixAt(i, dummy.matrix)
+    }
+    im.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={im} args={[undefined, undefined, sites.length]} material={mat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+      <torusGeometry args={[1, 0.22, 4, 8]} />
+    </instancedMesh>
+  )
+}
+
 export function Blood() {
   const root = useRef<THREE.Group>(null!)
   useFrame(() => {
@@ -129,6 +165,7 @@ export function Blood() {
       {circuits.map((c, i) => (
         <CircuitView key={i} c={c} />
       ))}
+      <CapillaryMesh />
     </group>
   )
 }

@@ -45,6 +45,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'veins', title: 'Veins', emoji: '⬅️', text: 'Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs.', hl: ['vessels'] },
       { id: 'pulmonary', title: 'Lung loop', emoji: '🫁', text: 'Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood!', hl: ['vessels', 'lungs', 'heart'] },
       { id: 'cells', title: 'Cells & plasma', emoji: '🔴', text: 'Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river.', hl: ['vessels'] },
+      { id: 'capillaries', title: 'Capillaries', emoji: '🕸️', text: 'Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up.', hl: ['vessels'] },
     ],
   },
   lungs: {
@@ -172,6 +173,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'stomach', title: 'Stomach', emoji: '🥣', text: 'Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer.', hl: ['gut'] },
       { id: 'gut', title: 'Intestines', emoji: '🌀', text: 'Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave. Large intestine pulls out water and hosts helpful bacteria.', hl: ['gut'] },
       { id: 'liver', title: 'Liver', emoji: '🟤', text: 'The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach.', hl: ['gut'] },
+      { id: 'pancreas', title: 'Pancreas', emoji: '🍬', text: 'The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — same idea as the Hormones stop.', hl: ['gut', 'hormones'] },
     ],
   },
   bones: {
