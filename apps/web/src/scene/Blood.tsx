@@ -214,6 +214,7 @@ function ImmuneTraffic() {
   useFrame((_, dt) => {
     const st = useStore.getState()
     const plate = st.part === 'blood' && st.sub === 'platelets'
+    const enamelPrev = st.part === 'mouth' && st.sub === 'enamel'
     const marrowPrev = st.part === 'bones' && st.sub === 'marrow'
     const lymphPrev = st.part === 'blood' && st.sub === 'lymph'
     const skinDef = st.part === 'skin' && st.sub === 'defense'
@@ -221,7 +222,8 @@ function ImmuneTraffic() {
     const dim = skinDef && !plate && !st.excite && !marrowPrev && !lymphPrev
     const chase = st.excite && (plate || skinDef) && life.excite > 0.25
     wMat.userData.mult = on ? (dim ? 0.55 : lymphPrev && !plate && !skinDef ? 0.45 : 1) : 0
-    pMat.userData.mult = plate ? 1 : marrowPrev ? 0.5 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
+    pMat.userData.mult = plate ? 1 : enamelPrev ? 0.65 : marrowPrev ? 0.5 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
+    if (enamelPrev || plate) pMat.emissiveIntensity = plate ? 0.4 + (st.excite ? 0.2 : 0) : 0.32 + 0.12 * Math.sin(life.t * 2.5)
     germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
     const rush = 1 + life.excite * (chase ? 4.5 : 2.2) + life.vent * 0.5

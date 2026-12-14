@@ -40,7 +40,10 @@ function Ribcage() {
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set((1 + 0.06 * b + lift) * pump, (1 + 0.02 * b + lift * 0.4) * pump, (1 + 0.1 * b + lift * 0.8) * pump)
     mat.userData.mult = teach ? 1 : 0.92
-    mat.emissiveIntensity = circPrev ? 0.12 + 0.18 * life.vent + 0.06 * life.breath : 0
+    const cageInhale = ribsOn || diaphPrev
+    mat.emissiveIntensity = circPrev
+      ? 0.12 + 0.18 * life.vent + 0.06 * life.breath
+      : cageInhale ? 0.08 + 0.14 * life.breath : 0
   })
   const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (

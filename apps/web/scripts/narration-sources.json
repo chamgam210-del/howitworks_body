@@ -67,7 +67,7 @@
       [
         "platelets",
         "Platelets & WBC",
-        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Bones → **Marrow** previews the amber factory line into this loop — Jump! races both. Kidneys → **Filtration** still shows clot-at-glomerulus pedagogy."
+        "Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! and watch the lead green cell chase the red “germ” ahead on the loop. Mouth → **Enamel** previews mineral shield zips from teeth into the loop. Bones → **Marrow** previews the amber factory line — Jump! races both. Kidneys → **Filtration** still shows clot-at-glomerulus pedagogy."
       ],
       [
         "capillaries",
@@ -98,7 +98,7 @@
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Muscles → **Smooth** ripples the belly band in sync with breath — pink pulses link dome and abs without Jump!. **Jump!** still flares both faster. Bones → **Rib cage** expands on inhale."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
       ]
     ]
   },
@@ -124,7 +124,7 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Brain → **Memory** keeps a steady gold arc along the optic nerve without Jump! — press **Jump!** on either chip to binge the faster sight-to-memory zips. Brain → **Two halves** splits sight into pink-left and blue-right recall arcs."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Flashlight** on this chip (or Brain → **Memory**) sends glare zips along the optic nerve — a cartoon afterimage into memory. Brain → **Memory** and **Two halves** still feed steady gold recall arcs."
       ]
     ]
   },
@@ -171,7 +171,7 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Blood → **Platelets** adds icy shield zips toward vessel plugs — clot pedagogy beside the kidney filter cartoon."
       ],
       [
         "tongue",
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Two halves** fans gold recall zips into pink left and blue right hemispheres — open either chip to see L/R copy. Eye → **Retina** still feeds the steady highway in."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Eye → **Retina** with **Flashlight** sends a white glare zip into memory — afterimage pedagogy. Brain → **Two halves** fans gold recall zips into pink left and blue right hemispheres."
       ],
       [
         "balance",
@@ -306,7 +306,7 @@
       [
         "pituitary",
         "Pituitary",
-        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated. Bones → **Joints & fluid** catches slow sky-blue growth pulses to the knees — cartilage lengthening cartoon, no Jump!."
+        "The pea-sized pituitary under the brain is the master gland — it tells other glands when to release their hormones. Think of it as mission control with lots of downstream orders. Hormones → **Stress** (Rest) sends green calm feedback loops here — HUD puff **calm · feedback**. Kidneys → **ADH & water** shows blue reclaim motes fired from here when you are dehydrated. Bones → **Joints & fluid** catches slow sky-blue growth pulses to the knees."
       ],
       [
         "thyroid",
@@ -321,12 +321,12 @@
       [
         "messengers",
         "Chemical signals",
-        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — Tummy → **Pancreas** keeps the yellow organ glowing and insulin pulses crossing even without Jump!. Jump! still speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — Tummy → **Pancreas** keeps the yellow organ glowing and insulin pulses crossing even without Jump!. Hormones → **Thyroid** tints the butterfly gland pink and adds HUD puff **broadcast** / **throttle**. Jump! still speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
       ],
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil** shows the same adrenaline dilation — HUD puff **dilate · sprint** when you open either chip during Jump!. Press Rest and watch green motes cruise back to the pituitary."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil** shows the same adrenaline dilation — HUD puff **dilate · sprint** when you open either chip during Jump!. Press Rest (no Jump!) and watch doubled green calm arcs with **Pituitary** — HUD puff **calm · feedback**."
       ]
     ]
   },
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale! Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea — how tight cages pinch airflow in asthma cartoons. Heart → **Two loops** sends red heartbeat zips along the sternum toward the aortic root."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **cage lift** on this chip or Lungs → **Diaphragm**. Lungs → **Airways** previews cyan breeze motes up the sternum toward the trachea. Heart → **Two loops** sends red heartbeat zips along the sternum toward the aortic root."
       ],
       [
         "legs",
