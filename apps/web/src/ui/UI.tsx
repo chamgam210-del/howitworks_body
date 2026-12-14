@@ -25,6 +25,7 @@ function PinLayer() {
     if (part === 'body') {
       return [
         { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.78, 1.75, 0.2], onTap: go('arm', 1) },
+        { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
         { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.62, 2.9, 0.42], onTap: go('eye') },
         { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.55, 2.86, 0.05], inOnly: true, onTap: go('ears') },
         { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.68, 0.45], inOnly: true, onTap: go('mouth') },
@@ -49,7 +50,8 @@ function PinLayer() {
       layers: [0.12, 1.82, 0.42], sweat: [0.42, 1.72, 0.4], melanin: [0.02, 1.95, 0.38], touch: [0.28, 1.78, 0.36], defense: [-0.18, 1.88, 0.32],
       arteries: [0.2, 2.05, 0.35], veins: [-0.25, 2.2, 0.25], pulmonary: [-0.15, 1.95, 0.3], cells: [0.05, 1.9, 0.4],
       spinal: [0, 2.25, -0.02], signals: [0.15, 2.95, 0.05], reflex: [0.55, 1.7, 0.25],
-      bones: [side * 0.95, 2.05, 0.1], muscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
+      skeletal: [0.35, 1.85, 0.35], cardiac: [0.15, 1.98, 0.28], smooth: [0, 1.58, 0.32], fiber: [0.2, 1.75, 0.38],
+      bones: [side * 0.95, 2.05, 0.1], armMuscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25],
       skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
@@ -70,6 +72,7 @@ function PinLayer() {
       if (part === 'brain' && id === 'balance') return 'brainBalance'
       if (part === 'arm' && id === 'blood') return 'armBlood'
       if (part === 'arm' && id === 'nerves') return 'armNerves'
+      if (part === 'arm' && id === 'muscles') return 'armMuscles'
       return id
     }
     return [...extra, ...PARTS[part].subs.filter((s) => !(extra.length && s.id === 'muscles')).map((s) => ({

@@ -98,6 +98,19 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'saliva', title: 'Saliva', emoji: '💧', text: 'Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew.', hl: ['mouth'] },
     ],
   },
+  muscles: {
+    id: 'muscles',
+    title: 'Muscles',
+    emoji: '💪',
+    color: '#ff6b6b',
+    text: 'Muscle tissue comes in three flavors: skeletal (voluntary, striated), cardiac (your heart wall), and smooth (gut, vessels). All use actin–myosin filaments sliding past each other — the sarcomere — to shorten and pull.',
+    subs: [
+      { id: 'skeletal', title: 'Skeletal', emoji: '🏋️', text: 'Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter.', hl: ['muscles', 'limbBones'] },
+      { id: 'cardiac', title: 'Cardiac', emoji: '❤️', text: 'Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control.', hl: ['muscles', 'heart'] },
+      { id: 'smooth', title: 'Smooth', emoji: '🌊', text: 'Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — watch the belly band ripple even when you are resting.', hl: ['muscles', 'gut'] },
+      { id: 'fiber', title: 'Sarcomere', emoji: '〰️', text: 'A sarcomere is the contractile unit between Z-lines. Actin and myosin ratchet together using ATP — the sliding filament theory you learn in bio class. The wiggling stripes are that microscopic slide, blown up huge.', hl: ['muscles'] },
+    ],
+  },
   arm: {
     id: 'arm',
     title: 'Arm',
@@ -224,6 +237,7 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   if (part === 'ears') set({ eyeIn: 0.08, eyeOut: 0.35, trunk: 0.06, ribs: 0.06, heart: 0.08, lungs: 0.06, limbBones: 0.06, muscles: 0.05, vessels: 0.08, gut: 0.05, skull: 0.08, kidneys: 0.04, mouth: 0.05, air: 0.04, skin: 0.05, ears: 1, brain: 0.45, nerves: 0.85 })
   if (part === 'mouth') set({ eyeIn: 0.1, eyeOut: 0.4, trunk: 0.08, ribs: 0.08, heart: 0.1, lungs: 0.08, limbBones: 0.08, muscles: 0.06, vessels: 0.1, brain: 0.15, skull: 0.05, kidneys: 0.04, ears: 0.1, air: 0.04, skin: 0.06, mouth: 1, gut: 0.35 })
   if (part === 'arm') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.05, ribs: 0.1, heart: 0.1, lungs: 0.08, spine: 0.15, brain: 0.12, gut: 0.05, skull: 0.05, air: 0.05, skin: 0.04 })
+  if (part === 'muscles') set({ eyeIn: 0.05, eyeOut: 0.22, trunk: 0.15, ribs: 0.12, heart: 0.4, lungs: 0.2, limbBones: 0.25, brain: 0.12, gut: 0.35, vessels: 0.2, nerves: 0.15, skin: 0.05, muscles: 1 })
   if (part === 'brain') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.15, ribs: 0.12, heart: 0.12, lungs: 0.1, limbBones: 0.12, muscles: 0.1, vessels: 0.15, gut: 0.05, skull: 0.12, air: 0.05, spine: 0.5, skin: 0.05 })
   if (part === 'tummy') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.08, ribs: 0.2, heart: 0.2, lungs: 0.2, limbBones: 0.15, muscles: 0.1, vessels: 0.15, nerves: 0.1, brain: 0.1, skull: 0.05, air: 0.05, spine: 0.3, gut: 1, kidneys: 0.35, skin: 0.05 })
   if (part === 'bones') set({ eyeIn: 0.03, eyeOut: 0.2, trunk: 0.12, heart: 0.08, lungs: 0.08, brain: 0.1, gut: 0.06, vessels: 0.12, nerves: 0.15, muscles: 0.2, kidneys: 0.05, air: 0.04, skin: 0.04, skull: 1, spine: 1, ribs: 1, limbBones: 1 })
@@ -262,6 +276,7 @@ export function focusFor(part: Part, side: 1 | -1): FocusCfg {
     case 'brain': return { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }
     case 'tummy': return { target: [0, 1.55, 0.05], dist: 1.7, dir: [0, 0.1, 1], cutOff: 0 }
     case 'arm': return { target: [side * 0.7, 1.58, 0.05], dist: 2.0, dir: [side * 0.88, 0.08, 0.47], cutOff: 0 }
+    case 'muscles': return { target: [0, 1.75, 0.12], dist: 2.0, dir: [0.12, 0.08, 0.98], cutOff: 0 }
     case 'bones': return { target: [0, 1.85, 0], dist: 2.4, dir: [0.15, 0.1, 1], cutOff: 0 }
     case 'kidneys': return { target: [0, 1.45, -0.05], dist: 1.85, dir: [0, 0.12, 0.98], cutOff: 0 }
     case 'skin': return { target: [0.08, 1.78, 0.2], dist: 1.65, dir: [0.15, 0.08, 0.98], cutOff: 0 }

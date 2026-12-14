@@ -12,6 +12,7 @@ import { Mouth } from './Mouth'
 import { Skin } from './Skin'
 import { Nerves } from './Nerves'
 import { Hormones } from './Hormones'
+import { Muscles } from './Muscles'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function Tube({ pts, r, mat, seg = 16, rad = 5, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; seg?: number; rad?: number; onClick?: (e: any) => void }) {
@@ -345,6 +346,7 @@ export function Organs() {
       <Skin />
       <Nerves />
       <Hormones />
+      <Muscles />
     </group>
   )
 }
