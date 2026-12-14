@@ -360,11 +360,16 @@ function Brain() {
     const st = useStore.getState()
     const s = 1 + 0.012 * Math.sin(life.t * 2.1)
     const memChip = st.part === 'brain' && st.sub === 'memory'
+    const retinaPrev = st.part === 'eye' && st.sub === 'retina'
+    const retinaJump = st.excite && (retinaPrev || memChip)
     const motorLearn = st.part === 'arm' && st.sub === 'muscles' && (life.flex > 0.25 || st.excite)
-    const memPulse = memChip || motorLearn ? 1 + 0.12 * Math.sin(life.t * 4.5) : 1
+    const memHot = memChip || motorLearn || retinaPrev
+    const memPulse = memHot ? 1 + 0.12 * Math.sin(life.t * (retinaJump ? 7 : 4.5)) : 1
     ref.current.scale.set(0.31 * s * memPulse, 0.25 * s * memPulse, 0.29 * s * memPulse)
-    if (mem.current) mem.current.visible = memChip || motorLearn
-    sparkMat.emissiveIntensity = motorLearn ? 0.75 + 0.25 * life.flex : memChip ? 0.65 : 0.4
+    if (mem.current) mem.current.visible = memHot
+    sparkMat.emissiveIntensity = retinaJump ? 0.85 + 0.2 * life.excite
+      : motorLearn ? 0.75 + 0.25 * life.flex
+      : memChip || retinaPrev ? 0.65 : 0.4
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
     hemiLMat.userData.mult = hemiOn ? 1 : 0
     hemiRMat.userData.mult = hemiOn ? 1 : 0
@@ -480,12 +485,43 @@ function BileLiverLink() {
 function BalanceEarBrainLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const brain = part === 'brain' && sub === 'balance'
+  const cere = part === 'brain' && sub === 'cerebellum'
   const ear = part === 'ears' && sub === 'balance'
-  if (!brain && !ear) return null
+  if (!brain && !ear && !cere) return null
   const path = [V(0.08, 2.86, -0.24), V(-0.12, 2.87, -0.16), V(-0.3, 2.86, -0.08)]
+  const jump = excite && (brain || ear || cere)
   return (
-    <Pulses poly={path} count={brain ? 4 : 3} speed={0.2 + life.excite * 0.15} size={0.013} color="#b197fc" sys="brain" />
+    <Pulses
+      poly={path}
+      count={jump ? 6 : brain || cere ? 4 : 3}
+      speed={jump ? 0.34 + life.excite * 0.2 : 0.2 + life.excite * 0.1}
+      size={jump ? 0.015 : 0.013}
+      color="#b197fc"
+      sys="brain"
+    />
+  )
+}
+
+function RetinaMemoryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const retina = part === 'eye' && sub === 'retina'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!retina && !mem) return null
+  const path = [V(-0.38, 2.78, 0.18), V(-0.22, 2.88, 0.1), V(-0.12, 2.96, 0.05), V(-0.1, 2.99, 0.04)]
+  const jump = excite && (retina || mem)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 7 : retina ? 4 : 3}
+      speed={jump ? 0.62 + life.excite * 0.35 : 0.28}
+      size={jump ? 0.016 : 0.013}
+      color="#fff3bf"
+      sys="brain"
+    />
   )
 }
 
@@ -661,12 +697,13 @@ function PancreasInsulinLink() {
   const msg = part === 'hormones' && sub === 'messengers'
   const stressRun = part === 'hormones' && sub === 'stress' && excite
   if (!panc && !msg && !stressRun) return null
-  const spd = excite ? 0.52 : 0.34
-  const n = excite ? 5 : 3
+  const steady = (panc || msg) && !excite
+  const spd = excite ? 0.52 : steady ? 0.32 : 0.34
+  const n = excite ? 5 : steady ? 4 : 3
   return (
     <>
       <Pulses poly={pancreasPts} count={n} speed={spd} size={0.018} color="#ffd43b" sys="hormones" />
-      <Pulses poly={insulinBridge} count={excite ? 4 : 2} speed={spd * 0.88} size={0.014} color="#ffe066" sys="hormones" />
+      <Pulses poly={insulinBridge} count={excite ? 4 : panc || msg ? 3 : 2} speed={spd * 0.88} size={0.014} color="#ffe066" sys="hormones" />
     </>
   )
 }
@@ -833,6 +870,7 @@ export function Organs() {
       <ArteryHeartLink />
       <BileLiverLink />
       <BalanceEarBrainLink />
+      <RetinaMemoryLink />
       <TouchMyelinLink />
       <CirculationSacsLink />
       <BladderOutLink />

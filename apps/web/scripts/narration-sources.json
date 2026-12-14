@@ -77,7 +77,7 @@
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway — compare Skin → Immune patrol nodes."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway — open Skin → **Immune patrol** to see the same green nodes brighten and a shortcut pulse toward the skin (no Jump! needed)."
       ]
     ]
   },
@@ -124,7 +124,7 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Brain → **Memory** lights the gold spark and races yellow zips along the optic nerve — press **Jump!** on either chip to binge visual learning."
       ]
     ]
   },
@@ -150,7 +150,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Balance** shows the cerebellum coach on the same purple link."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Balance** or **Cerebellum** previews the same purple knob and canal loops steady — purple pulses bridge inner ear and brain."
       ],
       [
         "brain",
@@ -254,12 +254,12 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Practice on Arm → Muscles (bend or Jump!) and watch gold motes streak up — motor learning."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Practice on Arm → Muscles (bend or Jump!) and watch gold motes streak up — motor learning. Eye → **Retina** glows the orange film and optic nerve when this chip is open; Jump! on either races sight-to-memory zips."
       ],
       [
         "balance",
         "Balance",
-        "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team. Purple motes sync with Ears → **Semicircular canals** when either balance chip is open."
+        "Cerebellum + inner ear + vision together estimate where you are in space. Jump! and the brain commands dozens of muscles to catch you — like a tiny gyroscope team. Ears → **Semicircular canals** sways the purple cerebellum knob and inner-ear fluid in sync — open **Cerebellum** here to preview the same canal wobble without switching tours."
       ],
       [
         "hemispheres",
@@ -269,7 +269,7 @@
       [
         "cerebellum",
         "Cerebellum",
-        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip."
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip. Ears → **Semicircular canals** sway in sync when this chip is open — purple pulses link ear loops to this knob."
       ]
     ]
   },
@@ -321,7 +321,7 @@
       [
         "messengers",
         "Chemical signals",
-        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — follow the bridge from Tummy → Pancreas when insulin dumps after a meal. Jump! speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — Tummy → **Pancreas** keeps the yellow organ glowing and insulin pulses crossing even without Jump!. Jump! still speeds the fleet. Blood → **Cells & plasma** shares the same gold motes in the vessels."
       ],
       [
         "stress",
@@ -357,7 +357,7 @@
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — a golden bridge reaches Hormones mission control. Press Jump! to mimic a post-snack sugar rush."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — Hormones → **Chemical signals** shows the same steady golden bridge to mission control without Jump!. Press Jump! to mimic a post-snack sugar rush."
       ]
     ]
   },
@@ -455,7 +455,7 @@
       [
         "defense",
         "Immune patrol",
-        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Open **Platelets & WBC** for vessel chasers; Jump! on either chip runs the germ chase and amber patch motes."
+        "Lymph nodes and roaming white blood cells spot germs that breach the skin. Green glows are our cartoon of antibodies and macrophages rushing to a cut — the same story as Blood → Lymph and Platelets & WBC below the skin. Open **Lymph** for pale-green highway motes toward these nodes (steady preview). Jump! on Platelets still runs the germ chase and amber patch motes."
       ]
     ]
   }

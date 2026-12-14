@@ -60,8 +60,11 @@ export function Ears() {
   useFrame(() => {
     const st = useStore.getState()
     const brainBal = st.part === 'brain' && st.sub === 'balance'
+    const cerePrev = st.part === 'brain' && st.sub === 'cerebellum'
     const balanceTeach =
-      st.part === 'ears' && (st.sub === 'balance' || life.excite > 0.35) || brainBal
+      st.part === 'ears' && (st.sub === 'balance' || life.excite > 0.35) || brainBal || cerePrev
+    const canalMatBoost = brainBal || cerePrev || st.part === 'ears' && st.sub === 'balance'
+    mat.emissiveIntensity = canalMatBoost ? 0.22 + 0.12 * Math.sin(life.t * 2.5) : 0.15
     const wobble = balanceTeach ? (0.08 + life.excite * 0.12) * Math.sin(life.t * (3.5 + life.excite * 4)) : 0.02 * Math.sin(life.t * 1.4)
     if (canals.current) canals.current.rotation.z = wobble
     waveMat.userData.mult = balanceTeach ? 1 : 0.5

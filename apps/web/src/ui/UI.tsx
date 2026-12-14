@@ -6,7 +6,7 @@ import { PARTS } from '../data'
 
 const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; armSide?: 1 | -1 }[] = [
   { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
-  { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
+  { label: '🍬 Insulin bridge', part: 'tummy', sub: 'pancreas', handoff: '🍬 Steady gold pulses — Hormones → Chemical signals (no Jump! needed).' },
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
   { label: '🔁 Two loops + sacs', part: 'heart', sub: 'circulation', handoff: '🔁 Pulmonary cells + Lungs → Alveoli rings glow together.' },
@@ -35,6 +35,9 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '✋ Touch highway', part: 'skin', sub: 'touch', handoff: '✋ Sensory zips link Nerves → Myelin rings.' },
   { label: '🎈 Bladder plumbing', part: 'kidneys', sub: 'bladder', handoff: '🎈 Pink drain syncs Kidneys → Urethra.' },
   { label: '🔍 Lens + flash', part: 'eye', sub: 'lens', handoff: '🔦 Flashlight flattens lens — watch yellow rays.' },
+  { label: '🎞️ Sight → memory', part: 'eye', sub: 'retina', handoff: '🎞️ Optic zips to Brain → Memory — try Jump!' },
+  { label: '🌀 Canals + cerebellum', part: 'ears', sub: 'balance', handoff: '🎳 Purple bridge to Brain → Cerebellum coach.' },
+  { label: '💧 Lymph highway', part: 'blood', sub: 'lymph', handoff: '💧 Green motes toward Skin → Immune patrol.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -418,14 +421,24 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'blood' && sub === 'lymph') {
-    links.push({
-      key: 'skin-def',
-      label: '↗ Same patrol in Skin → Immune',
-      onClick: () => {
-        st().focusPart('skin')
-        st().setSub('defense')
+    links.push(
+      {
+        key: 'skin-def',
+        label: '↗ Node patrol: Skin → Immune',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('defense')
+        },
       },
-    })
+      {
+        key: 'lymph-steady',
+        label: '↗ Steady green shortcut (no Jump!)',
+        onClick: () =>
+          useStore.setState({
+            handoff: '💧 Pale-green motes link these nodes under the skin.',
+          }),
+      },
+    )
   }
   if (part === 'blood' && sub === 'capillaries') {
     links.push(
@@ -561,14 +574,25 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'tummy' && sub === 'pancreas') {
-    links.push({
-      key: 'hormones-next',
-      label: '↗ Try Hormones next',
-      onClick: () => {
-        st().focusPart('hormones')
-        st().setSub('messengers')
+    links.push(
+      {
+        key: 'hormones-messengers',
+        label: '↗ Mission control: Hormones → Chemical signals',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('messengers')
+        },
       },
-    })
+      {
+        key: 'pancreas-jump',
+        label: '↗ Press Jump! — post-snack rush',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🍬 Pancreas swells — insulin fleet speeds up.',
+          }),
+      },
+    )
   }
   if (part === 'hormones' && sub === 'messengers') {
     links.push(
@@ -699,24 +723,79 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'brain' && sub === 'balance') {
-    links.push({
-      key: 'ear-canals',
-      label: '↗ Inner ear: Ears → Semicircular canals',
-      onClick: () => {
-        st().focusPart('ears')
-        st().setSub('balance')
+    links.push(
+      {
+        key: 'ear-canals',
+        label: '↗ Inner ear: Ears → Semicircular canals',
+        onClick: () => {
+          st().focusPart('ears')
+          st().setSub('balance')
+        },
       },
-    })
+      {
+        key: 'cerebellum-knob',
+        label: '↗ Coach knob: Cerebellum',
+        onClick: () => st().setSub('cerebellum'),
+      },
+    )
+  }
+  if (part === 'brain' && sub === 'cerebellum') {
+    links.push(
+      {
+        key: 'ear-canals-cere',
+        label: '↗ Canal loops: Ears → Semicircular canals',
+        onClick: () => {
+          st().focusPart('ears')
+          st().setSub('balance')
+        },
+      },
+      {
+        key: 'balance-team',
+        label: '↗ Team chip: Balance',
+        onClick: () => st().setSub('balance'),
+      },
+    )
   }
   if (part === 'ears' && sub === 'balance') {
-    links.push({
-      key: 'brain-balance',
-      label: '↗ Coach: Brain → Balance',
-      onClick: () => {
-        st().focusPart('brain')
-        st().setSub('balance')
+    links.push(
+      {
+        key: 'brain-balance',
+        label: '↗ Coach: Brain → Balance',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('balance')
+        },
       },
-    })
+      {
+        key: 'brain-cerebellum',
+        label: '↗ Knob: Brain → Cerebellum',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('cerebellum')
+        },
+      },
+    )
+  }
+  if (part === 'eye' && sub === 'retina') {
+    links.push(
+      {
+        key: 'brain-memory',
+        label: '↗ Learning: Brain → Memory',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('memory')
+        },
+      },
+      {
+        key: 'retina-jump',
+        label: '↗ Press Jump! — optic binge',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🎞️ Yellow zips race sight toward memory sparkles.',
+          }),
+      },
+    )
   }
   if (part === 'mouth' && sub === 'saliva') {
     links.push({
@@ -1239,15 +1318,34 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'brain' && sub === 'memory') {
-    links.push({
-      key: 'arm-practice',
-      label: '↗ Practice: Arm → Muscles',
-      onClick: () => {
-        st().focusPart('arm', 1)
-        st().setSub('muscles')
-        useStore.setState({ handoff: '💪 Bend or Jump! — gold motes climb to memory sparkles.' })
+    links.push(
+      {
+        key: 'arm-practice',
+        label: '↗ Practice: Arm → Muscles',
+        onClick: () => {
+          st().focusPart('arm', 1)
+          st().setSub('muscles')
+          useStore.setState({ handoff: '💪 Bend or Jump! — gold motes climb to memory sparkles.' })
+        },
       },
-    })
+      {
+        key: 'eye-retina',
+        label: '↗ Sight in: Eye → Retina',
+        onClick: () => {
+          st().focusPart('eye')
+          st().setSub('retina')
+        },
+      },
+      {
+        key: 'memory-jump',
+        label: '↗ Press Jump! — sight zips',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🎞️ Optic nerve streaks faster from Eye → Retina.',
+          }),
+      },
+    )
   }
   if (part === 'ears' && (sub === 'cochlea' || sub === 'brain')) {
     links.push(
@@ -1307,11 +1405,10 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'Thicker orange bolus from chew — Jump! for burp or open Intestines. 🍊'
   if (part === 'mouth' && sub === 'chew') return 'Watch orange dots slide — stomach glows when you open Tummy → Stomach. 🍊'
   if (part === 'heart' && sub === 'pacemaker') return 'Gold SA sparks — same yellow highway as Nerves → Action potentials. 💛'
-  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
+  if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Gold bridge to Hormones → Chemical signals runs steady — Jump! for rush. 🍬'
   if (part === 'blood' && sub === 'cells' && excite) return 'Gold hormone motes racing — same fleet on Hormones → Chemical signals. 💌'
   if (part === 'blood' && sub === 'veins' && !excite) return 'Jump! with Bones → Legs — muscle pump pushes blue return flow. ⬅️'
   if (part === 'bones' && sub === 'legs' && !excite) return 'Knee sway + Jump! surges Blood → Veins — watch leg muscle bands. 🦵'
-  if (part === 'hormones' && sub === 'messengers' && !excite) return 'Jump! speeds gold fleet — paired motes on Blood → Cells & plasma. 💌'
   if (part === 'mouth' && sub === 'chew') return 'Orange bolus + cyan airway preview toward Lungs → Airways. 🌬️'
   if (part === 'lungs' && sub === 'airways') return 'Tap bronchi fork — faint breeze trail from Mouth → Chew. 🌬️'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
@@ -1325,7 +1422,11 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'arm' && sub === 'blood' && !excite) return 'Jump! — red link syncs Blood → Arteries on the body loop. 🔴'
   if (part === 'blood' && sub === 'arteries' && !excite) return 'Press Jump! — same surge reaches Arm → Blood supply. 🔴'
   if (part === 'brain' && sub === 'balance') return 'Purple motes sync Ears → Semicircular canals — try Jump! ⚖️'
-  if (part === 'ears' && sub === 'balance') return 'Canal slosh links Brain → Balance cerebellum coach. ⚖️'
+  if (part === 'ears' && sub === 'balance') return 'Purple bridge — open Brain → Cerebellum or Balance. 🌀'
+  if (part === 'brain' && sub === 'cerebellum') return 'Canal wobble from Ears → Semicircular canals in sync. 🎳'
+  if (part === 'eye' && sub === 'retina' && !excite) return 'Jump! races optic zips to Brain → Memory. 🎞️'
+  if (part === 'blood' && sub === 'lymph') return 'Green highway toward Skin → Immune patrol nodes. 💧'
+  if (part === 'hormones' && sub === 'messengers') return 'Steady insulin bridge from Tummy → Pancreas — Jump! optional. 🍬'
   if (part === 'mouth' && sub === 'saliva') return 'Cyan trail toward Tummy → Stomach — buffers acid. 💧'
   if (part === 'tummy' && sub === 'stomach') return 'Orange bolus + blue saliva motes from Mouth → Saliva. 🍊'
   if (part === 'heart' && sub === 'circulation') return 'Blue lung loop + Lungs → Alveoli rings glow steady — open sacs chip. 🔁'
@@ -1354,7 +1455,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'heart' && sub === 'ventricles') return 'Cardiac muscle wall — use the Muscles → Cardiac cross-link. ❤️'
   if (part === 'muscles' && sub === 'cardiac') return 'Pink pulses bridge to Heart → Ventricles in sync with the beat. 💓'
   if (part === 'arm' && sub === 'muscles' && !excite) return 'Flex or Jump! — sparkle trail runs toward Brain → Memory. ✨'
-  if (part === 'brain' && sub === 'memory') return 'Motor practice on Arm → Muscles sends gold motes here. 💪'
+  if (part === 'brain' && sub === 'memory') return 'Eye → Retina optic preview — Jump! or flex Arm → Muscles. 🧠'
   return null
 }
 

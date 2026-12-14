@@ -231,6 +231,18 @@ function ImmuneTraffic() {
   )
 }
 
+function LymphDefenseLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lymph = part === 'blood' && sub === 'lymph'
+  const def = part === 'skin' && sub === 'defense'
+  if (!lymph && !def) return null
+  const path = [V(0.12, 1.92, 0.26), V(0.14, 1.88, 0.22), V(0.12, 1.85, 0.25)]
+  return (
+    <Pulses poly={path} count={lymph ? 4 : 3} speed={lymph ? 0.14 : 0.11} size={0.012} color="#8ce99a" sys="immune" />
+  )
+}
+
 function LymphFlow() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -247,8 +259,8 @@ function LymphFlow() {
   const capPrev = part === 'blood' && sub === 'capillaries'
   const skinDef = part === 'skin' && sub === 'defense'
   if (!lymph && !skinDef && !capPrev) return null
-  const count = lymph ? 4 : capPrev ? 2 : skinDef ? 4 : 2
-  const speed = lymph ? 0.16 : capPrev ? 0.07 : skinDef ? 0.1 : 0.07
+  const count = lymph ? 5 : capPrev ? 2 : skinDef ? 5 : 2
+  const speed = lymph ? 0.18 : capPrev ? 0.07 : skinDef ? 0.13 : 0.07
   const size = capPrev ? 0.01 : 0.013
   return (
     <group onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
@@ -487,6 +499,7 @@ export function Blood() {
       <DefensePatrolLink />
       <ArmBloodArteryLink />
       <VeinLegPumpLink />
+      <LymphDefenseLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

@@ -115,24 +115,26 @@ export const useStore = create<State>((set, get) => ({
       lens: '🔍 Press **Flashlight** — lens flattens while yellow rays brighten (accommodation).',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
-      cerebellum: '🎳 The cerebellum coaches smooth moves — press Jump! and watch the back wobble with balance.',
+      cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
+      retina: '🎞️ Optic nerve zips to Brain → Memory — Jump! races visual learning.',
       melanin: '☀️ Melanin granules pulse when this chip is open — they soak UV like tiny sun shields.',
     }
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
         gut: '🌀 Peristalsis wave is strongest here — preview on Stomach too.',
         stomach: '🍊 Bolus + pale blue saliva motes from Mouth → Saliva.',
-        pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
+        pancreas: '🍬 Steady gold bridge to Hormones → Chemical signals — Jump! sugar rush optional.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
         bile: '🟡 Yellow bile from Liver — storage squirt on this chip.',
       },
       brain: {
-        balance: '⚖️ Purple link to Ears → Semicircular canals — Jump! wobbles the cerebellum coach.',
-        memory: '🧠 Sparkles = skill memory — flex Arm → Muscles or Jump! to send gold motes up.',
+        balance: '⚖️ Canal wobble + **Cerebellum** chip — purple bridge from Ears → Semicircular canals.',
+        memory: '🧠 Gold spark + Eye → Retina optic zips when either chip is open.',
+        cerebellum: '🎳 Ear canal sway in sync — open Ears → Semicircular canals.',
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
-        messengers: '💌 Jump! speeds gold fleet — same motes on Blood → Cells & plasma.',
+        messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
         stress: '🔥 Jump! — pupils dilate (Eye) + cortisol zips + nerve arc up the cord.',
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
@@ -157,7 +159,7 @@ export const useStore = create<State>((set, get) => ({
         atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
       },
       blood: {
-        lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
+        lymph: '💧 Green highway toward Skin → Immune patrol nodes — steady preview.',
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
@@ -168,7 +170,7 @@ export const useStore = create<State>((set, get) => ({
       ears: {
         drum: '🥁 Drums wiggle with Heart → Valves lub-dub — Sounds on makes it louder.',
         cochlea: '🐚 Sounds on lights the yellow stem to the brain — same nerve highway as Nerves.',
-        balance: '⚖️ Canal fluid slosh — purple sync to Brain → Balance.',
+        balance: '⚖️ Purple bridge to Brain → Balance or **Cerebellum** — canal loops sway steady.',
       },
       lungs: {
         airways: '🌬️ Bronchi fork + faint trail from Mouth → Chew at the throat.',
@@ -199,7 +201,7 @@ export const useStore = create<State>((set, get) => ({
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },
       skin: {
-        defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',
+        defense: '🛡️ Blood → Lymph green highway to nodes — Jump! syncs platelet chase.',
         sweat: '💦 Jump! heats beads — ADH reclaim on Kidneys slows the drip.',
         touch: '✋ Dermis hotspots — white streak toward Nerves → Myelin on the cord.',
       },
