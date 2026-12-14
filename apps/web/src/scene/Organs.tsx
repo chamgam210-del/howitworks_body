@@ -661,6 +661,23 @@ function RibSpineStackRecallLink() {
   )
 }
 
+function RibsMemoryCageRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!ribs && !mem) return null
+  const cage = [V(0, 2.02, 0.19), V(0, 2.35, -0.02), V(-0.06, 2.72, 0.02), V(-0.1, 2.96, 0.05)]
+  const mid = life.breath > 0.48 && life.breath < 0.58
+  const spd = 0.14 + life.breath * 0.2 + (mid ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={cage} count={ribs && mem ? 7 : 6} speed={spd} size={0.013} color="#e3f9ff" sys="ribs" />
+      <Pulses poly={cage} count={5} speed={spd * 0.94} size={0.012} color="#fff3bf" sys="brain" phase={0.32} />
+    </>
+  )
+}
+
 function RibAirwayLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1065,6 +1082,23 @@ function AdhFilterCoilRingLink() {
     <>
       <Pulses poly={ring} count={filt && adh ? 6 : 5} speed={spd} size={0.013} color="#c678dd" sys="kidneys" />
       <Pulses poly={ring} count={4} speed={spd * 0.9} size={0.011} color="#74c0fc" sys="kidneys" phase={0.5} />
+    </>
+  )
+}
+
+function AdhFilterReclaimCoilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && sub === 'filter'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!filt && !adh) return null
+  const coil = [V(-0.2, 1.56, -0.08), V(-0.18, 1.62, 0.02), V(-0.15, 1.66, 0.08), V(-0.12, 1.7, 0.12), V(-0.1, 1.74, 0.14)]
+  const reclaim = life.vent > 0.42 && life.bladder < 0.48
+  const spd = 0.13 + life.vent * 0.18 + (reclaim ? 0.06 : 0) + life.bladder * 0.06
+  return (
+    <>
+      <Pulses poly={coil} count={filt && adh ? 7 : 6} speed={spd} size={0.013} color="#74c0fc" sys="kidneys" />
+      <Pulses poly={coil} count={5} speed={spd * 0.92} size={0.012} color="#c678dd" sys="kidneys" phase={0.44} />
     </>
   )
 }
@@ -1567,6 +1601,23 @@ function CirculationAtriaReturnSurgeLink() {
     <>
       <Pulses poly={ret} count={circ && atria ? 7 : 6} speed={spd} size={0.014} color="#6eb5ff" sys="heart" />
       <Pulses poly={ret} count={5} speed={spd * 1.05} size={0.013} color="#ff9ab8" sys="heart" phase={0.28} />
+    </>
+  )
+}
+
+function AtriaCirculationEchoReturnLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const circ = part === 'heart' && sub === 'circulation'
+  const atria = part === 'heart' && sub === 'atria'
+  if (!circ && !atria) return null
+  const echo = [V(-0.22, 1.9, 0.02), V(-0.14, 1.96, 0.04), V(-0.08, 2.02, 0.07), V(-0.02, 2.06, 0.09), V(0.06, 2.08, 0.1)]
+  const mid = life.breath > 0.52 && life.breath < 0.58 && life.atria > 0.42 && life.vent < 0.48
+  const spd = 0.14 + life.atria * 0.32 + life.breath * 0.2 + (mid ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={echo} count={circ && atria ? 7 : 6} speed={spd} size={0.013} color="#ff9ab8" sys="heart" phase={0.08} />
+      <Pulses poly={echo} count={5} speed={spd * 1.04} size={0.012} color="#6eb5ff" sys="heart" phase={0.38} />
     </>
   )
 }
@@ -2537,6 +2588,7 @@ export function Organs() {
       <StomachBileLink />
       <BilePancreasLink />
       <RibSpineStackRecallLink />
+      <RibsMemoryCageRecallLink />
       <RibAirwayLink />
       <RibCirculationLink />
       <VentricleRibsCagePumpLink />
@@ -2544,6 +2596,7 @@ export function Organs() {
       <VesselsAtriaReturnWaveLink />
       <VesselsVentricleWaveSurgeLink />
       <AtriaCirculationFillEchoLink />
+      <AtriaCirculationEchoReturnLink />
       <CirculationAtriaReturnSurgeLink />
       <VentricleCirculationSurgeEchoLink />
       <VentricleCirculationVentReturnLink />
@@ -2558,6 +2611,7 @@ export function Organs() {
       <FilterBladderCoilDrainLink />
       <FilterOutPurpleDrainLink />
       <AdhFilterCoilRingLink />
+      <AdhFilterReclaimCoilLink />
       <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
       <HemispheresSpinalLRHighwayLink />

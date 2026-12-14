@@ -164,6 +164,25 @@ function StressPupilSprintBlinkLink() {
   )
 }
 
+function PupilStressArcBlinkLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!stress && !pupil) return null
+  const arc = [V(-0.38, 2.78, 0.18), V(-0.28, 2.55, 0.1), V(-0.21, 1.54, -0.08)]
+  const jump = excite && (stress || pupil)
+  const blink = life.blink > 0.32
+  const spd = jump && blink ? 0.72 + life.excite * 0.28 : jump ? 0.48 : blink ? 0.9 : 0.22
+  return (
+    <>
+      <Pulses poly={arc} count={jump && blink ? 7 : jump ? 6 : 5} speed={spd} size={0.013} color="#e599f7" sys="hormones" />
+      <Pulses poly={arc} count={4} speed={spd * 0.95} size={0.012} color="#fff36b" sys="eyeIn" phase={0.46} />
+    </>
+  )
+}
+
 function AdrenalPupilLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -450,6 +469,7 @@ export function Eye({ x }: { x: number }) {
         <CorneaLensLink />
         <RetinaCorneaRayLink />
         <StressPupilSprintBlinkLink />
+        <PupilStressArcBlinkLink />
         <PacemakerPupilLubBlinkLink />
         <AdrenalPupilLink />
         <ReflexPupilStemBlinkLink />
