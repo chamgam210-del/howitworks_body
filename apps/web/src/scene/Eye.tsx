@@ -468,6 +468,10 @@ export function Eye({ x }: { x: number }) {
         <sphereGeometry args={[R * 1.1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <primitive object={m.lid} attach="material" />
       </mesh>
+      <mesh position={[0, -0.028, R * 1.01]} rotation={[0.22, 0, 0]} scale={[1.05, 0.42, 0.88]}>
+        <sphereGeometry args={[R * 1.05, 16, 8, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.22]} />
+        <primitive object={m.lid} attach="material" />
+      </mesh>
       <group ref={lash} position={[0, 0.04, R * 1.02]}>
         {[-0.038, -0.02, 0.016, 0.038].map((lx, i) => (
           <mesh key={i} position={[lx, 0, 0]} rotation={[0.35, x * 0.04, lx * 2.2]} scale={[0.55, 0.9, 0.45]}>

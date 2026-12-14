@@ -121,6 +121,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     m.nerve.emissiveIntensity = reflexJump ? 0.55 + 0.35 * Math.sin(life.t * 9) : flexing && st.sub === 'nerves' ? 0.45 : 0.3
     const hang = (0.1 + 0.025 * life.breath) * side
     const t = life.t
+    if (skinSleeve.current && outside) skinSleeve.current.rotation.z = side * 0.02 * Math.sin(t * 1.1 + side)
     let f = 0.12 + 0.03 * Math.sin(t * 1.3)
     if (flexing || life.excite > 0.05) {
       const ph = flexing ? t : t + (side > 0 ? 0 : 1.3)
