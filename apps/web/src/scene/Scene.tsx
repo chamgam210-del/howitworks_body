@@ -307,6 +307,8 @@ function Driver() {
       else if (st.part === 'bones' && st.sub === 'jaw') puff.textContent = life.chew > 0.4 ? '🦴 hinge chew' : '🦴 jaw hinge'
       else if (st.part === 'nerves' && st.sub === 'trigeminal') puff.textContent = '〰️ V-fork zip'
       else if (st.part === 'mouth' && st.sub === 'chew' && life.chew > 0.35) puff.textContent = '🦴 hinge chew'
+      else if (st.part === 'eye' && st.sub === 'fovea') puff.textContent = st.flash ? '🎯 focus fovea' : '🎯 fovea pin'
+      else if (st.part === 'brain' && st.sub === 'cerebellum') puff.textContent = '🎳 canal coach'
       else if (st.part === 'ears' && st.sub === 'drum' && life.soundRipple > 0.3) puff.textContent = '🔗 bone amp'
       else if (st.part === 'brain' && st.sub === 'cerebellum') puff.textContent = '🤸 canal coach'
       else if (st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💦 water budget'
