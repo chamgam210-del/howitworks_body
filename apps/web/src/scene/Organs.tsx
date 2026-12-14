@@ -408,11 +408,17 @@ function Brain() {
       (st.part === 'nerves' && st.sub === 'signals')
     const skullPrev = st.part === 'bones' && st.sub === 'skull'
     const skullMem = skullPrev || memChip
-    hemiLMat.userData.mult = hemiOn || skullMem ? 1 : 0
-    hemiRMat.userData.mult = hemiOn || skullMem ? 1 : 0
+    const memHemiCross = memChip || hemiOn
+    hemiLMat.userData.mult = hemiOn || skullMem || memChip ? 1 : 0
+    hemiRMat.userData.mult = hemiOn || skullMem || memChip ? 1 : 0
     const hemiFlash = zapSym ? 0.32 + 0.18 * Math.sin(life.t * (st.part === 'brain' && st.sub === 'zaps' ? 5.5 : 4)) : 0
-    hemiLMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : zapSym ? hemiFlash : 0.2
-    hemiRMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2.2) : zapSym ? hemiFlash * 0.98 : 0.2
+    const memHemiGlow = memHemiCross ? 0.26 + 0.14 * Math.sin(life.t * (memChip ? 4 : 3)) : 0
+    hemiLMat.emissiveIntensity = skullPrev
+      ? 0.28 + 0.12 * Math.sin(life.t * 2)
+      : zapSym ? hemiFlash : memHemiCross ? memHemiGlow : 0.2
+    hemiRMat.emissiveIntensity = skullPrev
+      ? 0.28 + 0.12 * Math.sin(life.t * 2.2)
+      : zapSym ? hemiFlash * 0.98 : memHemiCross ? memHemiGlow * 0.95 : 0.2
     const earBal = st.part === 'ears' && st.sub === 'balance'
     const balChip = st.part === 'brain' && st.sub === 'balance'
     const reflexPrev = st.part === 'nerves' && st.sub === 'reflex'
@@ -707,6 +713,42 @@ function SpineSpinalLink() {
   const path = [V(0, 2.35, 0.0), V(0, 2.1, -0.06), V(0, 1.8, -0.08), V(0, 1.45, -0.07)]
   return (
     <Pulses poly={path} count={spinal ? 5 : 3} speed={spinal ? 0.22 : 0.12} size={0.012} color="#ffe066" sys="nerves" />
+  )
+}
+
+function ValveCirculationLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!valves && !circ) return null
+  const systemic = [V(0.04, 1.98, 0.1), V(0.1, 2.04, 0.07), V(0.16, 2.1, 0.05), V(0.14, 2.12, 0.04)]
+  const lub = 0.24 + life.vent * 0.36
+  return (
+    <>
+      <Pulses poly={systemic} count={valves && circ ? 6 : 5} speed={lub} size={0.014} color="#ff5d7a" sys="heart" />
+      <Pulses poly={[V(0.02, 1.99, 0.11), V(0.04, 1.98, 0.1)]} count={3} speed={lub * 1.06} size={0.013} color="#ffd8a8" sys="heart" phase={0.14} />
+    </>
+  )
+}
+
+function MemoryHemispheresLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const mem = part === 'brain' && sub === 'memory'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  if (!mem && !hemi) return null
+  const spark = [V(-0.12, 2.98, 0.1), V(-0.1, 2.94, 0.05)]
+  const left = [V(-0.12, 2.98, 0.1), V(-0.11, 2.96, 0.06), V(-0.1, 2.94, 0.05)]
+  const right = [V(-0.08, 2.98, 0.1), V(0.02, 2.96, 0.05), V(0.11, 2.94, 0.04)]
+  const jump = excite && (mem || hemi)
+  return (
+    <>
+      {mem ? <Pulses poly={spark} count={jump ? 4 : 3} speed={jump ? 0.55 : 0.32} size={0.012} color="#fff3bf" sys="brain" /> : null}
+      <Pulses poly={left} count={jump ? 5 : 4} speed={jump ? 0.48 : 0.28} size={0.012} color="#ff9ecf" sys="brain" phase={0.1} />
+      <Pulses poly={right} count={jump ? 5 : 4} speed={jump ? 0.48 : 0.28} size={0.012} color="#9ecbff" sys="brain" phase={0.52} />
+    </>
   )
 }
 
@@ -1399,6 +1441,8 @@ export function Organs() {
       <PacemakerStressLink />
       <PacemakerVentricleLink />
       <ValvePacemakerLink />
+      <ValveCirculationLink />
+      <MemoryHemispheresLink />
       <StressCardiacLink />
       <CirculationPulmonaryLink />
       <AirwaysCirculationLink />

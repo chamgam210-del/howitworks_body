@@ -118,7 +118,11 @@ function Driver() {
     const puff = document.getElementById('hud-breath-puff')
     if (puff) {
       const onBody = st.part === 'body' && world.peel < 0.2
-      if (twoLoopHUD) puff.textContent = '🔁 two loops'
+      const pupilChip = st.part === 'eye' && st.sub === 'pupil'
+      const stressHorm = st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
+      if (stressHUD && pupilChip) puff.textContent = st.excite ? '👁 dilate · sprint' : '👁 dilate preview'
+      else if (stressHUD && stressHorm && st.excite) puff.textContent = '👁 dilate · sprint'
+      else if (twoLoopHUD) puff.textContent = '🔁 two loops'
       else if (st.part === 'kidneys' && (st.sub === 'bladder' || st.sub === 'out'))
         puff.textContent = `🫧 ${Math.round(32 + 63 * life.bladder)}%`
       else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') {

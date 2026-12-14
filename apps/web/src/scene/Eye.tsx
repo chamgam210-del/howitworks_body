@@ -152,6 +152,7 @@ export function Eye({ x }: { x: number }) {
   let target =
       st.flash ? 0.32
       : stressDilate ? 0.5 + 0.12 * life.bounce
+      : pupilTeach && st.excite ? 0.48 + 0.08 * life.bounce
       : pupilTeach ? stressPrev ? 0.74 : 0.68
       : stressPrev ? 0.82
       : corneaTeach ? 0.88 : 0.95 + 0.05 * Math.sin(life.t * 1.2)

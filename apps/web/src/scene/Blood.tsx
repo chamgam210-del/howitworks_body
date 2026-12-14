@@ -409,12 +409,40 @@ function DefensePatrolLink() {
 function MarrowPlateletLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const marrow = part === 'bones' && sub === 'marrow'
   const plate = part === 'blood' && sub === 'platelets'
   if (!marrow && !plate) return null
   const path = [V(0.2, 0.95, 0.02), V(0.15, 1.28, 0.03), V(0.1, 1.62, 0.06), V(0.08, 1.9, 0.1)]
+  const jump = excite && (marrow || plate)
+  const factory = [V(0.2, 0.95, 0.02), V(0.18, 1.05, 0.02), V(0.16, 1.15, 0.025)]
   return (
-    <Pulses poly={path} count={plate ? 4 : 3} speed={plate ? 0.13 : 0.1} size={0.012} color="#ffd43b" sys="vessels" phase={0.2} />
+    <>
+      <Pulses
+        poly={path}
+        count={jump ? 7 : marrow && plate ? 6 : plate ? 5 : 4}
+        speed={jump ? 0.32 + life.excite * 0.22 : plate ? 0.15 : 0.11}
+        size={jump ? 0.015 : 0.012}
+        color="#ffd43b"
+        sys="vessels"
+        phase={0.2}
+      />
+      {marrow || jump ? (
+        <Pulses poly={factory} count={jump ? 4 : 3} speed={jump ? 0.28 : 0.14} size={0.011} color="#ff6b6b" sys="vessels" phase={0.45} />
+      ) : null}
+    </>
+  )
+}
+
+function LymphFilterLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lymph = part === 'blood' && sub === 'lymph'
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  if (!lymph && !filt) return null
+  const path = [V(-0.12, 1.88, 0.24), V(-0.16, 1.72, 0.08), V(-0.2, 1.58, -0.08)]
+  return (
+    <Pulses poly={path} count={lymph && filt ? 5 : 4} speed={lymph ? 0.13 : 0.1} size={0.012} color="#8ce99a" sys="immune" phase={0.18} />
   )
 }
 
@@ -593,6 +621,7 @@ export function Blood() {
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
       <MarrowPlateletLink />
+      <LymphFilterLink />
       <DefensePatrolLink />
       <ArmBloodArteryLink />
       <VeinLegPumpLink />
