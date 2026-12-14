@@ -81,7 +81,9 @@ export function Kidneys() {
     const pitLink = part === 'hormones' && sub === 'pituitary'
     const teach = part === 'kidneys' && (sub === 'filter' || sub === 'nephron' || sub === 'adh')
     const nephOn = part === 'kidneys' && sub === 'nephron'
-    nephronMat.userData.mult = nephOn ? 1 : 0.08
+    const adhNeph = adh || nephOn
+    nephronMat.userData.mult = nephOn ? 1 : adh ? 0.42 : 0.08
+    if (adh && !nephOn) nephronMat.emissiveIntensity = 0.22 + 0.12 * Math.sin(life.t * 2)
     const capLink = part === 'blood' && sub === 'capillaries'
     const filtOn = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
     const capJump = excite && (capLink || filtOn || nephOn)

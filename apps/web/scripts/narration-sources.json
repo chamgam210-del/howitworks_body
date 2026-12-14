@@ -11,12 +11,12 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Open Blood → **Lung loop** to see pulmonary **return** pink motes topping up the left atrium — pulse speed follows **inhale** (breath + atria squeeze) so gas return lines up with breathing."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Blood → **Lung loop** adds a second **return** pulse train into the left atrium — speed tracks **inhale** so oxygenated blood arrival matches breathing."
       ],
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. They are **cardiac muscle** — open Muscles → Cardiac to see the same wall tissue glow in sync. Blood → **Arteries** lights the systemic red highways and **Jump!** squeezes them harder in time with each ventricle beat."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. They are **cardiac muscle** — open Muscles → Cardiac to see the same wall tissue glow in sync. Heart → **Pacemaker** shows gold zips landing on the ventricles in time with lub-dub. Blood → **Arteries** lights the systemic red highways on each squeeze."
       ],
       [
         "vessels",
@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Nerves → **Action potentials** previews the same yellow highway into the SA node without Jump!. Hormones → **Stress** with Jump! still doubles tempo for fight-or-flight."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Ventricles** shares lub-dub valve flashes timed to the same spark reaching the thick walls. Nerves → **Action potentials** previews the yellow highway into the SA node."
       ],
       [
         "circulation",
@@ -57,7 +57,7 @@
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Atria** previews return motes timed to inhale — top-up brightens on breath in. Lungs → **Alveoli** lights the sac gas exchange — Jump! speeds both."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Atria** lights the pink return arc and brightens pulmonary pipes on inhale. Lungs → **Alveoli** adds the steady O₂ ring — **Jump!** to sprint both legs of the loop."
       ],
       [
         "cells",
@@ -202,7 +202,7 @@
       [
         "cardiac",
         "Cardiac",
-        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Pink pulses bridge to Heart → Ventricles when either chip is open."
+        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Pink pulses bridge to Heart → Ventricles when either chip is open. Blood → **Arteries** surges red on **Jump!** from here — same ventricle beat pushing blood out."
       ],
       [
         "smooth",
@@ -404,7 +404,7 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Blood → **Capillaries** lights the mesh; **Jump!** sends bright green waste/nutrient zips along the capillary↔glomerulus bridge."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Kidneys → **ADH & water** shows blue reclaim zips along the tubule and a soft **blue ring** on the heart HUD — water heading back to blood."
       ],
       [
         "filter",
@@ -414,7 +414,7 @@
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; Blood → **Veins** highlights the blue return loop with the same reclaim pulses — cartoon water back into circulation. Skin → **Sweat** still shows the other side of your water budget."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD breath puff reads **conserve** and breathing slows slightly. Skin → **Sweat** shows the spend side — puff flips to **budget** or **cool** on Jump!."
       ],
       [
         "bladder",
@@ -440,7 +440,7 @@
       [
         "sweat",
         "Sweat",
-        "Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action. When Kidneys → ADH & water is reclaiming fluid, sweat beads move slower — your body is conserving."
+        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** to heat up — watch the blue beads slide and the HUD puff read **cool**. Kidneys → **ADH & water** shows the other side of your water budget — breath icon dims and the puff says **conserve** while sweat says **budget**."
       ],
       [
         "melanin",

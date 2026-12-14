@@ -93,6 +93,7 @@ function CircuitView({ c }: { c: Circuit }) {
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
     const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const artFocus = st.part === 'blood' && st.sub === 'arteries'
+    const cardiacPrev = st.part === 'muscles' && st.sub === 'cardiac'
     const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
     const heartVess = st.part === 'heart' && st.sub === 'vessels'
     const veinFocus = st.part === 'blood' && st.sub === 'veins'
@@ -106,16 +107,20 @@ function CircuitView({ c }: { c: Circuit }) {
     const pulmMult = c.pulm
       ? (pulmFocus ? 1 : atriaPrev ? 0.74 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1)
       : circTeach ? 0.82 : sacsPrev ? 0.78 : 1
-    const artMult = !c.pulm && (artFocus || heartVess) ? (artFocus ? 1 : 0.78) : 1
+    const artMult = !c.pulm && (artFocus || heartVess || ventPrev || cardiacPrev)
+      ? (artFocus ? 1 : ventPrev || cardiacPrev ? 0.86 : 0.78)
+      : 1
     m.a.userData.mult = pulmMult * artMult
-    if (!c.pulm && (artFocus || heartVess)) {
-      m.a.emissiveIntensity = 0.26 + 0.32 * life.vent
+    const cardiacRush = st.excite && (cardiacPrev || artFocus)
+    if (!c.pulm && (artFocus || heartVess || ventPrev || cardiacPrev)) {
+      m.a.emissiveIntensity = 0.26 + 0.32 * life.vent + (cardiacRush ? 0.22 * life.excite : 0)
     } else if (!c.pulm) {
       m.a.emissiveIntensity = 0.26
     }
     m.cell.userData.mult = c.pulm && (circTeach || sacsPrev) && !pulmFocus && !sacsJump ? 0.85 : 1
     const armRush =
-      st.excite && ((st.part === 'arm' && st.sub === 'blood') || st.part === 'blood' && st.sub === 'arteries')
+      st.excite && ((st.part === 'arm' && st.sub === 'blood') || (st.part === 'blood' && st.sub === 'arteries'))
+    const cardiacRushCells = st.excite && (cardiacPrev || artFocus)
     const veinMult = !c.pulm && (veinFocus || adhVein || (st.part === 'bones' && st.sub === 'legs')) ? (veinFocus ? 1 : adhVein ? 0.78 : 0.72) : 1
     m.b.userData.mult = pulmMult * veinMult
     if (!c.pulm && (veinFocus || adhVein || st.part === 'bones' && st.sub === 'legs')) {
@@ -125,13 +130,16 @@ function CircuitView({ c }: { c: Circuit }) {
     }
     const marrowCellsJump = st.excite && (cellsFocus || marrowLink)
     const rush =
-      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (legsJump && !c.pulm ? 1.5 : 0) + (marrowCellsJump ? 2 : 0)
+      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (cardiacRushCells && !c.pulm ? 2.1 : 0) + (legsJump && !c.pulm ? 1.5 : 0) + (marrowCellsJump ? 2 : 0)
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowCellsJump ? 0.82 + 0.15 * life.excite
         : marrowLink && cellsFocus ? 0.75
         : marrowLink || cellsFocus ? 0.65 : 0.55
-    } else if (!c.pulm && (artFocus || heartVess)) {
-      m.cell.emissiveIntensity = artFocus || ventPrev ? 0.62 + (ventPrev ? 0.06 * life.vent : 0) : 0.55
+    } else if (!c.pulm && (artFocus || heartVess || ventPrev || cardiacPrev)) {
+      m.cell.emissiveIntensity =
+        cardiacRushCells ? 0.72 + 0.18 * life.excite
+        : artFocus || ventPrev || cardiacPrev ? 0.62 + (ventPrev || cardiacPrev ? 0.08 * life.vent : 0)
+        : 0.55
     } else {
       m.cell.emissiveIntensity = 0.55
     }

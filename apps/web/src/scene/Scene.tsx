@@ -94,6 +94,11 @@ function Driver() {
     if (hud.lung && stressHUD) hud.lung.style.filter = `brightness(${1 + 0.12 * life.excite})`
     else if (hud.lung) hud.lung.style.filter = ''
     const adhHUD = (st.part === 'kidneys' && st.sub === 'adh') || (st.part === 'skin' && st.sub === 'sweat')
+    const nephAdhHUD = st.part === 'kidneys' && (st.sub === 'adh' || st.sub === 'nephron')
+    if (nephAdhHUD && hud.heart && !stressHUD) {
+      const ring = 2 + 1.5 * (0.5 + 0.5 * Math.sin(life.t * 2.8))
+      hud.heart.style.boxShadow = `0 0 0 ${ring}px rgba(116,192,252,0.45)`
+    } else if (hud.heart && !stressHUD) hud.heart.style.boxShadow = ''
     if (adhHUD && hud.br && !st.excite) {
       hud.br.textContent = String(Math.round(12 * (st.part === 'kidneys' && st.sub === 'adh' ? 0.88 : 0.92)))
     } else if (adhHUD && hud.br && st.excite) {
@@ -104,7 +109,8 @@ function Driver() {
     const puff = document.getElementById('hud-breath-puff')
     if (puff) {
       const onBody = st.part === 'body' && world.peel < 0.2
-      if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '💧 conserve'
+      if (nephAdhHUD && st.sub === 'nephron') puff.textContent = '💧 tubule reclaim'
+      else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '💧 conserve'
       else if (adhHUD && st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💧 budget'
       else puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
     }
