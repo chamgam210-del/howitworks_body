@@ -43,7 +43,11 @@ function Driver() {
     const st = useStore.getState()
     const prevBeat = life.beatT % 1
     const prevBreath = life.breathT % 1
-    updateLife(dt, st.excite)
+    updateLife(dt, st.excite || st.feverWarm > 0.15)
+    if (st.feverWarm > 0) {
+      const nextWarm = Math.max(0, st.feverWarm - dt * 0.12)
+      if (nextWarm !== st.feverWarm) useStore.setState({ feverWarm: nextWarm })
+    }
     if (st.sound) {
       const nb = life.beatT % 1
       if (prevBeat > nb || (prevBeat < 0.1 && nb >= 0.1)) lubDub()
@@ -93,8 +97,11 @@ function Driver() {
       ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) ||
         st.part === 'heart' ||
         st.part === 'lungs')
-    if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1)))
+    const feverBump = st.feverWarm > 0 ? 0.12 + st.feverWarm * 0.22 : 0
+    if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1 + feverBump)))
     if (hud.br) hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.6)))
+    const root = document.querySelector('.ui') as HTMLElement | null
+    if (root) root.dataset.fever = st.feverWarm > 0.08 ? '1' : '0'
     const twoLoopHUD =
       (st.part === 'heart' && st.sub === 'circulation') || (st.part === 'blood' && st.sub === 'pulmonary')
     const adhHUD = (st.part === 'kidneys' && st.sub === 'adh') || (st.part === 'skin' && st.sub === 'sweat')

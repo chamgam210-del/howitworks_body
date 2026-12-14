@@ -91,19 +91,31 @@ export function FeedTrail() {
     }
     const next = Math.min(1, st.swallowTrail + dt * meta.speed)
     if (next >= 1) {
+      const q = st.playlist?.queue ?? null
+      const nextLeg = q?.[0]
       useStore.setState({
         swallowTrail: 0,
-        handoff: `${meta.emoji} Full trip — eat, digest, filter, out. Tap chips to explore.`,
+        handoff: nextLeg
+          ? `${meta.emoji} Eat trip done — Sip next!`
+          : `${meta.emoji} Full trip — eat, digest, filter, out. Tap chips to explore.`,
         peelTarget: tourPeelDepth('kidneys', 'out'),
         inside: true,
         excite: false,
+        playlist: nextLeg && st.playlist ? { queue: q!.slice(1) } : null,
       })
       st.focusPart('kidneys')
       st.setSub('out')
-      setHudPuff('🚽 done')
-      window.setTimeout(() => {
-        if (document.getElementById('hud-breath-puff')?.textContent === '🚽 done') setHudPuff('')
-      }, 2200)
+      setHudPuff(nextLeg ? '🥤 next' : '🚽 done')
+      if (nextLeg === 'sip') {
+        window.setTimeout(() => {
+          const cur = useStore.getState()
+          if (cur.playlist) cur.startSipTour({ keepPlaylist: true })
+        }, 700)
+      } else {
+        window.setTimeout(() => {
+          if (document.getElementById('hud-breath-puff')?.textContent === '🚽 done') setHudPuff('')
+        }, 2200)
+      }
       return
     }
     useStore.setState({ swallowTrail: next })

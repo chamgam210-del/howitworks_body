@@ -275,6 +275,7 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
   const compareReady = seenJump && seenRest
   if (!open) return null
   const cards: TourCard[] = [
+    { id: 'fullday', emoji: '🌅', name: 'Full day', ready: true, onPlay: () => useStore.getState().startFullDayTour() },
     { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: onFeedPick },
     { id: 'sip', emoji: '🥤', name: 'Sip', ready: true, onPlay: () => useStore.getState().startSipTour() },
     { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
@@ -302,7 +303,7 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
           <h3>🎮 Tours</h3>
           <button type="button" className="btn round" onClick={onClose} aria-label="Close tours">✕</button>
         </div>
-        <p className="sheet-sub">Pick a trip — watch the path.</p>
+        <p className="sheet-sub">Pick a trip — Full day plays Feed then Sip.</p>
         <div className="tour-grid">
           {cards.map((c) => (
             <button
@@ -860,7 +861,13 @@ function PinLayer() {
               if (pressTimer.current) window.clearTimeout(pressTimer.current)
               pressTimer.current = window.setTimeout(() => {
                 longPressed.current = true
-                useStore.getState().toggleFavoritePart(mapped)
+                const st = useStore.getState()
+                // R15: stamped / toured part → replay last tour that touched it; else favorite.
+                if (st.lastTourByPart[mapped] || st.visited.includes(mapped)) {
+                  if (!st.replayTourForPart(mapped)) st.toggleFavoritePart(mapped)
+                } else {
+                  st.toggleFavoritePart(mapped)
+                }
                 setLabelFlash(p.id)
               }, 520)
             }}
@@ -4504,6 +4511,8 @@ export function UI() {
   const tickleTrail = useStore((s) => s.tickleTrail)
   const lastTour = useStore((s) => s.lastTour)
   const favoritePart = useStore((s) => s.favoritePart)
+  const playlist = useStore((s) => s.playlist)
+  const feverWarm = useStore((s) => s.feverWarm)
   const tourBusy = useStore(
     (s) =>
       s.jumpTrail > 0 ||
@@ -4520,9 +4529,12 @@ export function UI() {
       s.sipTrail > 0 ||
       s.boobooTrail > 0,
   )
-  const showAgain = !!lastTour && !tourBusy && !welcome
+  const showAgain = !!lastTour && !tourBusy && !welcome && !playlist
+  const showStopPlaylist = !!playlist
   const showArmSide = part === 'arm' || jumpTrail > 0 || tickleTrail > 0
   const favOn = focused && favoritePart === part
+  const favPress = useRef<number | null>(null)
+  const favLong = useRef(false)
   useEffect(() => {
     setLayerMore(false)
   }, [part, sub])
@@ -4565,6 +4577,7 @@ export function UI() {
       data-coach={headCoach ? '1' : '0'}
       data-chest-coach={chestCoach ? '1' : '0'}
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
+      data-fever={feverWarm > 0.08 ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <ToursHub
@@ -4762,6 +4775,15 @@ export function UI() {
               🎮 <b>Tours</b>
             </button>
           )}
+          {showStopPlaylist && (
+            <button
+              className="btn big stop-playlist-btn"
+              onClick={() => useStore.getState().stopPlaylist()}
+              aria-label="Stop Full day playlist"
+            >
+              ⏹ <b>Stop</b>
+            </button>
+          )}
           {showAgain && (
             <button
               className="btn big again-btn"
@@ -4774,8 +4796,34 @@ export function UI() {
           {!focused && favoritePart && (
             <button
               className="btn big fav-btn"
-              onClick={() => useStore.getState().goFavorite()}
-              aria-label={`Go to favorite ${PARTS[favoritePart].title}`}
+              onClick={() => {
+                if (favLong.current) {
+                  favLong.current = false
+                  return
+                }
+                useStore.getState().goFavorite()
+              }}
+              onPointerDown={() => {
+                favLong.current = false
+                if (favPress.current) window.clearTimeout(favPress.current)
+                favPress.current = window.setTimeout(() => {
+                  favLong.current = true
+                  useStore.getState().replayTourForPart(favoritePart)
+                }, 520)
+              }}
+              onPointerUp={() => {
+                if (favPress.current) {
+                  window.clearTimeout(favPress.current)
+                  favPress.current = null
+                }
+              }}
+              onPointerLeave={() => {
+                if (favPress.current) {
+                  window.clearTimeout(favPress.current)
+                  favPress.current = null
+                }
+              }}
+              aria-label={`Go to favorite ${PARTS[favoritePart].title}. Long-press to replay last tour.`}
             >
               ⭐ <b>{PARTS[favoritePart].title}</b>
             </button>
@@ -4783,8 +4831,36 @@ export function UI() {
           {focused && (
             <button
               className={'btn big fav-btn' + (favOn ? ' on' : '')}
-              onClick={() => useStore.getState().toggleFavoritePart(part)}
-              aria-label={favOn ? 'Clear favorite' : 'Star this part'}
+              onClick={() => {
+                if (favLong.current) {
+                  favLong.current = false
+                  return
+                }
+                useStore.getState().toggleFavoritePart(part)
+              }}
+              onPointerDown={() => {
+                favLong.current = false
+                if (favPress.current) window.clearTimeout(favPress.current)
+                favPress.current = window.setTimeout(() => {
+                  favLong.current = true
+                  if (!useStore.getState().replayTourForPart(part)) {
+                    useStore.getState().toggleFavoritePart(part)
+                  }
+                }, 520)
+              }}
+              onPointerUp={() => {
+                if (favPress.current) {
+                  window.clearTimeout(favPress.current)
+                  favPress.current = null
+                }
+              }}
+              onPointerLeave={() => {
+                if (favPress.current) {
+                  window.clearTimeout(favPress.current)
+                  favPress.current = null
+                }
+              }}
+              aria-label={favOn ? 'Clear favorite. Long-press to replay tour.' : 'Star this part. Long-press to replay tour.'}
             >
               {favOn ? '⭐' : '☆'} <b>{favOn ? 'Favorite' : 'Star'}</b>
             </button>

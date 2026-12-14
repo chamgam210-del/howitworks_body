@@ -147,8 +147,25 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .paired-lessons summary, .all-parts summary { font-weight: 700; cursor: pointer; font-size: 15px; }
 .btn.big.feed { background: #fff3bf; border-color: #fab005; }
 .btn.big.again-btn { background: #e7f5ff; border-color: #74c0fc; }
+.btn.big.stop-playlist-btn { background: #fff0f6; border-color: #f783ac; }
 .btn.big.fav-btn { background: #fff9db; border-color: #ffd43b; }
 .btn.big.fav-btn.on { background: #ffe066; }
+.ui[data-fever="1"]::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 146, 43, 0.22), transparent 62%);
+  animation: feverPulse 1.4s ease-in-out infinite;
+}
+@keyframes feverPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.ui[data-fever="1"] .hud-item:first-child {
+  box-shadow: 0 3px 0 rgba(255, 146, 43, 0.35), 0 0 0 2px rgba(255, 146, 43, 0.35);
+}
 .pin.pin-fav { box-shadow: 0 0 0 3px #ffd43b, 0 4px 0 rgba(0,0,0,.18); }
 .pin.pin-fav::after {
   content: '⭐'; position: absolute; top: -6px; right: -4px; font-size: 14px; line-height: 1;

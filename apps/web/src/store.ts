@@ -66,6 +66,38 @@ function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
   }
 }
 
+function trailsActive(s: {
+  swallowTrail: number
+  jumpTrail: number
+  restTrail: number
+  compareTrail: number
+  breatheTrail: number
+  hearTrail: number
+  lightTrail: number
+  tickleTrail: number
+  smellTrail: number
+  sipTrail: number
+  boobooTrail: number
+  hotTrail: number
+  coldTrail: number
+}) {
+  return (
+    s.swallowTrail > 0 ||
+    s.jumpTrail > 0 ||
+    s.restTrail > 0 ||
+    s.compareTrail > 0 ||
+    s.breatheTrail > 0 ||
+    s.hearTrail > 0 ||
+    s.lightTrail > 0 ||
+    s.tickleTrail > 0 ||
+    s.smellTrail > 0 ||
+    s.sipTrail > 0 ||
+    s.boobooTrail > 0 ||
+    s.hotTrail > 0 ||
+    s.coldTrail > 0
+  )
+}
+
 const FAV_KEY = 'milo-favorite-part'
 const JUMP_SEEN_KEY = 'milo-seen-jump'
 const REST_SEEN_KEY = 'milo-seen-rest'
@@ -130,6 +162,17 @@ interface State {
   coldTrail: number
   feedFood: FeedFood
   lastTour: TourKind | null
+  /** Full-day playlist: non-null while Combo runs; queue holds upcoming legs. */
+  playlist: { queue: TourKind[] } | null
+  startFullDayTour: () => void
+  stopPlaylist: () => void
+  /** Mild cartoon warm after Booboo/Hot (decays in Scene). */
+  feverWarm: number
+  startFeverHelper: () => void
+  /** Last tour that focused each part — stamp long-press replay. */
+  lastTourByPart: Partial<Record<Part, TourKind>>
+  replayTourKind: (kind: TourKind) => void
+  replayTourForPart: (p: Part) => boolean
   favoritePart: Part | null
   setFavoritePart: (p: Part | null) => void
   toggleFavoritePart: (p: Part) => void
@@ -138,7 +181,7 @@ interface State {
   seenRest: boolean
   markJumpSeen: () => void
   markRestSeen: () => void
-  startFeed: (food?: FeedFood) => void
+  startFeed: (food?: FeedFood, opts?: { keepPlaylist?: boolean }) => void
   startJumpTour: () => void
   startRestTour: () => void
   startCompareTour: () => void
@@ -147,7 +190,7 @@ interface State {
   startLightTour: () => void
   startTickleTour: () => void
   startSmellTour: () => void
-  startSipTour: () => void
+  startSipTour: (opts?: { keepPlaylist?: boolean }) => void
   startBoobooTour: () => void
   startHotTour: () => void
   startColdTour: () => void
@@ -227,6 +270,9 @@ export const useStore = create<State>((set, get) => ({
   coldTrail: 0,
   feedFood: 'apple',
   lastTour: null,
+  playlist: null,
+  feverWarm: 0,
+  lastTourByPart: {},
   favoritePart: readFav(),
   setFavoritePart: (p) => {
     writeFav(p)
@@ -241,229 +287,49 @@ export const useStore = create<State>((set, get) => ({
     if (!p) return
     get().focusPart(p)
   },
-  seenJump: readFlag(JUMP_SEEN_KEY),
-  seenRest: readFlag(REST_SEEN_KEY),
-  markJumpSeen: () => {
-    writeFlag(JUMP_SEEN_KEY, true)
-    set({ seenJump: true })
-  },
-  markRestSeen: () => {
-    writeFlag(REST_SEEN_KEY, true)
-    set({ seenRest: true })
-  },
-  pingArmFlex: (which) => {
-    set({ armFlexPing: which })
-    window.setTimeout(() => {
-      if (useStore.getState().armFlexPing === which) set({ armFlexPing: null })
-    }, 2200)
-  },
-  startFeed: (food = 'apple') => {
-    const f = FEED_FOODS[food] ?? FEED_FOODS.apple
+  startFullDayTour: () => {
+    const f = FEED_FOODS.apple
     set({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
-      feedFood: food,
+      feedFood: 'apple',
+      playlist: { queue: ['sip'] },
       lastTour: 'feed',
       part: 'body',
       sub: null,
       inside: false,
       peelTarget: 0.18,
       excite: false,
-      handoff: `${f.emoji} ${f.name} — chew → digest → out!`,
+      handoff: `${f.emoji} Full day — Feed, then Sip. Stop anytime.`,
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
     })
     life.chewT = 0
   },
-  startJumpTour: () => {
+  stopPlaylist: () => {
     set({
-      ...clearOtherTrails({ jumpTrail: 0.02 }),
-      lastTour: 'jump',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.22,
-      excite: true,
-      handoff: '🏃 Legs → muscles → heart → lungs!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startRestTour: () => {
-    set({
-      ...clearOtherTrails({ restTrail: 0.02 }),
-      lastTour: 'rest',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.22,
+      ...clearOtherTrails({}),
+      playlist: null,
+      feverWarm: 0,
       excite: false,
-      handoff: '😴 Heart → lungs settle — calm vs Jump!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
+      handoff: '⏹ Tours stopped — pick another anytime.',
     })
   },
-  startCompareTour: () => {
+  startFeverHelper: () => {
+    get().focusPart('skin')
+    get().setSub('defense')
     set({
-      ...clearOtherTrails({ compareTrail: 0.02 }),
-      lastTour: 'compare',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.25,
-      excite: true,
-      handoff: '⚖️ Fast Jump beat → then calm Rest!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
+      feverWarm: 1,
+      inside: true,
+      peelTarget: Math.max(get().peelTarget, 0.88),
+      handoff: '🌡️ Soft warm glow + gentle heart tick — Skin defense helpers (cartoon, not scary).',
     })
   },
-  startBreatheTour: () => {
-    set({
-      ...clearOtherTrails({ breatheTrail: 0.02 }),
-      lastTour: 'breathe',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.2,
-      excite: false,
-      handoff: '🫁 Nose → airways → sacs ↔ heart!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startHearTour: () => {
-    set({
-      ...clearOtherTrails({ hearTrail: 0.02 }),
-      lastTour: 'hear',
-      sound: true,
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.2,
-      excite: false,
-      handoff: '👂 Drum → bones → cochlea → brain!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startLightTour: () => {
-    set({
-      ...clearOtherTrails({ lightTrail: 0.02 }),
-      lastTour: 'light',
-      flash: true,
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.2,
-      excite: false,
-      handoff: '🔦 Cornea → pupil → lens → retina!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startTickleTour: () => {
-    set({
-      ...clearOtherTrails({ tickleTrail: 0.02 }),
-      lastTour: 'tickle',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.25,
-      excite: false,
-      handoff: '🤭 Tickle → nerve zap → brain!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startSmellTour: () => {
-    set({
-      ...clearOtherTrails({ smellTrail: 0.02 }),
-      lastTour: 'smell',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.22,
-      excite: false,
-      handoff: '👃 Sniff → nose → bulb → memory!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startSipTour: () => {
-    set({
-      ...clearOtherTrails({ sipTrail: 0.02 }),
-      lastTour: 'sip',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.2,
-      excite: false,
-      handoff: '🥤 Sip → blood → kidneys → out!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startBoobooTour: () => {
-    set({
-      ...clearOtherTrails({ boobooTrail: 0.02 }),
-      lastTour: 'booboo',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.28,
-      excite: false,
-      handoff: '🩹 Booboo → platelets → scab seal!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startHotTour: () => {
-    set({
-      ...clearOtherTrails({ hotTrail: 0.02 }),
-      lastTour: 'hot',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.26,
-      excite: false,
-      handoff: '🔥 Hot flush → nerve → brain thermostat!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  startColdTour: () => {
-    set({
-      ...clearOtherTrails({ coldTrail: 0.02 }),
-      lastTour: 'cold',
-      part: 'body',
-      sub: null,
-      inside: false,
-      peelTarget: 0.26,
-      excite: false,
-      handoff: '❄️ Cold chill → nerve → brain thermostat!',
-      headCoach: false,
-      faceIntro: false,
-      chestCoach: false,
-    })
-  },
-  replayLastTour: () => {
-    const { lastTour, feedFood } = get()
-    if (!lastTour) return
+  replayTourKind: (kind) => {
     const st = get()
-    switch (lastTour) {
+    switch (kind) {
       case 'feed':
-        st.startFeed(feedFood)
+        st.startFeed(st.feedFood)
         break
       case 'jump':
         st.startJumpTour()
@@ -502,6 +368,249 @@ export const useStore = create<State>((set, get) => ({
         st.startColdTour()
         break
     }
+  },
+  replayTourForPart: (p) => {
+    const kind = get().lastTourByPart[p]
+    if (!kind) return false
+    get().replayTourKind(kind)
+    set({
+      handoff: `🔁 Replay — last tour that touched ${PARTS[p].title}.`,
+    })
+    return true
+  },
+  seenJump: readFlag(JUMP_SEEN_KEY),
+  seenRest: readFlag(REST_SEEN_KEY),
+  markJumpSeen: () => {
+    writeFlag(JUMP_SEEN_KEY, true)
+    set({ seenJump: true })
+  },
+  markRestSeen: () => {
+    writeFlag(REST_SEEN_KEY, true)
+    set({ seenRest: true })
+  },
+  pingArmFlex: (which) => {
+    set({ armFlexPing: which })
+    window.setTimeout(() => {
+      if (useStore.getState().armFlexPing === which) set({ armFlexPing: null })
+    }, 2200)
+  },
+  startFeed: (food = 'apple', opts) => {
+    const f = FEED_FOODS[food] ?? FEED_FOODS.apple
+    set({
+      ...clearOtherTrails({ swallowTrail: 0.02 }),
+      feedFood: food,
+      lastTour: 'feed',
+      playlist: opts?.keepPlaylist ? get().playlist : null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.18,
+      excite: false,
+      handoff: `${f.emoji} ${f.name} — chew → digest → out!`,
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+    life.chewT = 0
+  },
+  startJumpTour: () => {
+    set({
+      ...clearOtherTrails({ jumpTrail: 0.02 }),
+      lastTour: 'jump',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: true,
+      handoff: '🏃 Legs → muscles → heart → lungs!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startRestTour: () => {
+    set({
+      ...clearOtherTrails({ restTrail: 0.02 }),
+      lastTour: 'rest',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: false,
+      handoff: '😴 Heart → lungs settle — calm vs Jump!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startCompareTour: () => {
+    set({
+      ...clearOtherTrails({ compareTrail: 0.02 }),
+      lastTour: 'compare',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.25,
+      excite: true,
+      handoff: '⚖️ Fast Jump beat → then calm Rest!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startBreatheTour: () => {
+    set({
+      ...clearOtherTrails({ breatheTrail: 0.02 }),
+      lastTour: 'breathe',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🫁 Nose → airways → sacs ↔ heart!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startHearTour: () => {
+    set({
+      ...clearOtherTrails({ hearTrail: 0.02 }),
+      lastTour: 'hear',
+      playlist: null,
+      sound: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '👂 Drum → bones → cochlea → brain!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startLightTour: () => {
+    set({
+      ...clearOtherTrails({ lightTrail: 0.02 }),
+      lastTour: 'light',
+      playlist: null,
+      flash: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🔦 Cornea → pupil → lens → retina!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startTickleTour: () => {
+    set({
+      ...clearOtherTrails({ tickleTrail: 0.02 }),
+      lastTour: 'tickle',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.25,
+      excite: false,
+      handoff: '🤭 Tickle → nerve zap → brain!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startSmellTour: () => {
+    set({
+      ...clearOtherTrails({ smellTrail: 0.02 }),
+      lastTour: 'smell',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: false,
+      handoff: '👃 Sniff → nose → bulb → memory!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startSipTour: (opts) => {
+    set({
+      ...clearOtherTrails({ sipTrail: 0.02 }),
+      lastTour: 'sip',
+      playlist: opts?.keepPlaylist ? get().playlist : null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🥤 Sip → blood → kidneys → out!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startBoobooTour: () => {
+    set({
+      ...clearOtherTrails({ boobooTrail: 0.02 }),
+      lastTour: 'booboo',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.28,
+      excite: false,
+      handoff: '🩹 Booboo → platelets → scab seal!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startHotTour: () => {
+    set({
+      ...clearOtherTrails({ hotTrail: 0.02 }),
+      lastTour: 'hot',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.26,
+      excite: false,
+      handoff: '🔥 Hot flush → nerve → brain thermostat!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startColdTour: () => {
+    set({
+      ...clearOtherTrails({ coldTrail: 0.02 }),
+      lastTour: 'cold',
+      playlist: null,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.26,
+      excite: false,
+      handoff: '❄️ Cold chill → nerve → brain thermostat!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  replayLastTour: () => {
+    const { lastTour } = get()
+    if (!lastTour) return
+    get().replayTourKind(lastTour)
   },
   showLabels: false,
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
@@ -616,6 +725,11 @@ export const useStore = create<State>((set, get) => ({
       const peelSub =
         part === 'arm' && first ? 'muscles' : first && layeredFirst[part] ? layeredFirst[part]! : null
       const peelTarget = tourPeelDepth(part, peelSub)
+      const cur = get()
+      const tourStamp =
+        cur.lastTour && trailsActive(cur)
+          ? { lastTourByPart: { ...cur.lastTourByPart, [part]: cur.lastTour } }
+          : {}
       set({
         part,
         sub: peelSub,
@@ -637,6 +751,7 @@ export const useStore = create<State>((set, get) => ({
         faceIntro: openedHead || sniffHeadOpen ? false : get().faceIntro,
         headCoach: openedHead || sniffHeadOpen ? false : nextHeadCoach,
         chestCoach: openedChest ? false : chestCoach,
+        ...tourStamp,
       })
     }
   },
