@@ -38,15 +38,17 @@ export function Nerves() {
 
   useFrame(() => {
     const st = useStore.getState()
+    const spinePrev = st.part === 'bones' && st.sub === 'spine'
     const stressBurst =
       st.excite && st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')
     const flash = stressBurst ? 0.42 + 0.3 * Math.sin(life.t * 7)
       : st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5)
       : st.part === 'brain' && st.sub === 'zaps' ? 0.28 + 0.2 * Math.sin(life.t * 4.5) : 0.15
-    mat.emissiveIntensity = flash
+    mat.emissiveIntensity = spinePrev ? 0.22 + 0.15 * Math.sin(life.t * 2.5) : flash
     const touchLink = st.part === 'skin' && st.sub === 'touch'
     const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
-    myelinMat.userData.mult = myelinOn || touchLink ? 1 : 0.12
+    const cordTeach = myelinOn || spinePrev
+    myelinMat.userData.mult = cordTeach || touchLink ? 1 : 0.12
     myelinMat.emissiveIntensity = touchLink
       ? 0.2 + 0.15 * Math.sin(life.t * 3)
       : myelinOn ? 0.16 + 0.08 * Math.sin(life.t * 2) : 0.12

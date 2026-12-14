@@ -98,7 +98,11 @@ function Skeleton() {
       : marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
     marrowMat.userData.mult = marrow || cellsLink ? 1 : 0.28
     const joints = st.part === 'bones' && st.sub === 'joints'
-    synovMat.userData.mult = joints ? 1 : 0.12
+    const smoothPrev = st.part === 'muscles' && st.sub === 'smooth'
+    synovMat.userData.mult = joints || smoothPrev ? 1 : 0.12
+    synovMat.emissiveIntensity = smoothPrev ? 0.35 + 0.15 * Math.sin(life.t * 2.5) : joints ? 0.4 : 0.12
+    const spinalPrev = st.part === 'nerves' && (st.sub === 'spinal' || st.sub === 'myelin')
+    if (spinalPrev) mat.emissiveIntensity = Math.max(mat.emissiveIntensity ?? 0, 0.1 + 0.08 * Math.sin(life.t * 2))
   })
   const jointsTap = insideTap('limbBones', 'bones', undefined, 'joints')
   const skullTap = insideTap('skull', 'bones', undefined, 'skull')
@@ -213,11 +217,15 @@ function Lungs() {
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && st.sub === 'airways'
     const mouthBreath = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'saliva')
+    const adrenalAir =
+      st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') || st.part === 'lungs' && st.sub === 'airways'
     const airPrev =
       (st.part === 'lungs' && st.sub !== 'airways') ||
       (st.part === 'heart' && st.sub === 'circulation') ||
-      mouthBreath
-    airMat.userData.mult = airFull ? 1 : airPrev ? (mouthBreath ? 0.55 : 0.62) : 0.28
+      mouthBreath ||
+      adrenalAir
+    airMat.userData.mult = airFull ? 1 : airPrev ? (mouthBreath ? 0.55 : adrenalAir && !airFull ? 0.7 : 0.62) : 0.28
+    if (adrenalAir && st.excite) airMat.emissiveIntensity = 0.42 + 0.25 * life.excite
     airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? (mouthBreath ? 0.3 : 0.34) : 0.15
     const circSacs = st.part === 'heart' && st.sub === 'circulation'
     const capVis = exchange ? 1 : sacs && circSacs ? 0.65 : pulmLink ? 0.55 : circSacs ? 0.42 : preview ? 0.38 : 0.18
@@ -477,6 +485,58 @@ function SkullBrainLink() {
   const path = [V(0, 2.86, -0.06), V(0, 2.92, -0.08), V(0.02, 2.98, 0.02)]
   return (
     <Pulses poly={path} count={hemi || brainRoot ? 4 : 3} speed={hemi ? 0.16 : 0.11} size={0.012} color="#ff9ecf" sys="brain" />
+  )
+}
+
+function AdrenalAirwayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const adrenal = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const air = part === 'lungs' && sub === 'airways'
+  if (!adrenal && !air) return null
+  const path = [V(-0.21, 1.54, -0.08), V(0.05, 2.15, 0.02), V(0, 2.35, 0.08), V(0, 2.55, -0.01)]
+  const jump = excite && adrenal
+  return (
+    <Pulses poly={path} count={jump ? 6 : adrenal ? 4 : 3} speed={jump ? 0.38 + life.excite * 0.2 : 0.16} size={0.013} color="#e599f7" sys="air" />
+  )
+}
+
+function JointsSmoothLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const joints = part === 'bones' && sub === 'joints'
+  const smooth = part === 'muscles' && sub === 'smooth'
+  if (!joints && !smooth) return null
+  const path = [V(0.2, 1.22, 0.04), V(0.12, 1.38, 0.12), V(0.04, 1.52, 0.18), V(0, 1.58, 0.2)]
+  return (
+    <Pulses poly={path} count={joints ? 4 : 3} speed={joints ? 0.14 : 0.1} size={0.012} color="#74ffea" sys="muscles" />
+  )
+}
+
+function SpineSpinalLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const spine = part === 'bones' && sub === 'spine'
+  const spinal = part === 'nerves' && (sub === 'spinal' || sub === 'myelin')
+  if (!spine && !spinal) return null
+  const path = [V(0, 2.35, 0.0), V(0, 2.1, -0.06), V(0, 1.8, -0.08), V(0, 1.45, -0.07)]
+  return (
+    <Pulses poly={path} count={spinal ? 5 : 3} speed={spinal ? 0.22 : 0.12} size={0.012} color="#ffe066" sys="nerves" />
+  )
+}
+
+function PacemakerStressLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const jump = excite && (pace || stress)
+  if (!pace && !stress && !jump) return null
+  const path = [V(-0.11, 2.08, 0.12), V(-0.08, 2.35, 0.02), V(-0.04, 2.72, -0.04)]
+  return (
+    <Pulses poly={path} count={jump ? 7 : pace ? 4 : 2} speed={jump ? 0.55 + life.excite * 0.35 : 0.2} size={jump ? 0.016 : 0.013} color="#fff36b" sys="nerves" />
   )
 }
 
@@ -915,6 +975,10 @@ export function Organs() {
       <GlomerulusCapillaryLink />
       <SkullBrainLink />
       <StressHeartLungLink />
+      <AdrenalAirwayLink />
+      <JointsSmoothLink />
+      <SpineSpinalLink />
+      <PacemakerStressLink />
       <RibDiaphragmLink />
       <DiaphragmSmoothLink />
       <ArteryHeartLink />

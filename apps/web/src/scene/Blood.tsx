@@ -406,8 +406,9 @@ function CortisolSurge() {
     [],
   )
   const burst = part === 'hormones' && (sub === 'stress' || sub === 'adrenal') && excite
-  const preview = part === 'hormones' && sub === 'stress' && !excite
+  const preview = part === 'hormones' && (sub === 'stress' || sub === 'adrenal') && !excite
   if (!burst && !preview) return null
+  const airwayPath = [V(-0.21, 1.54, -0.08), V(0.02, 2.2, 0.04), V(0, 2.48, -0.02)]
   return (
     <>
       {paths.map((poly, i) => (
@@ -421,6 +422,9 @@ function CortisolSurge() {
           sys="hormones"
         />
       ))}
+      {burst ? (
+        <Pulses poly={airwayPath} count={5} speed={0.36 + life.excite * 0.15} size={0.012} color="#b9ecff" sys="air" />
+      ) : null}
     </>
   )
 }
