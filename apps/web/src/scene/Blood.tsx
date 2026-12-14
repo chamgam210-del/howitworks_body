@@ -123,8 +123,10 @@ function CircuitView({ c }: { c: Circuit }) {
 function ImmuneTraffic() {
   const wbc = useRef<THREE.InstancedMesh>(null!)
   const plt = useRef<THREE.InstancedMesh>(null!)
+  const germ = useRef<THREE.Mesh>(null!)
   const wMat = useMemo(() => sysMat('immune', '#69db7c', { emissiveIntensity: 0.5, opacity: 0.95 }), [])
   const pMat = useMemo(() => sysMat('vessels', '#ffd43b', { emissiveIntensity: 0.4, opacity: 0.9 }), [])
+  const germMat = useMemo(() => sysMat('vessels', '#ff4d6d', { emissiveIntensity: 0.65, opacity: 0.95 }), [])
   const curve = useMemo(() => new THREE.CatmullRomCurve3(circuits[0].out.concat(circuits[0].back), false, 'centripetal'), [])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
@@ -138,16 +140,26 @@ function ImmuneTraffic() {
     const skinDef = st.part === 'skin' && st.sub === 'defense'
     const on = plate || skinDef
     const dim = skinDef && !plate
+    const chase = plate && st.excite && life.excite > 0.25
     wMat.userData.mult = on ? (dim ? 0.55 : 1) : 0
     pMat.userData.mult = plate ? 1 : 0
+    germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
-    const rush = 1 + life.excite * 2.2 + life.vent * 0.5
+    const rush = 1 + life.excite * (chase ? 4.5 : 2.2) + life.vent * 0.5
     phase.current += dt * 0.18 * rush
+    if (chase && germ.current) {
+      const gu = (phase.current + 0.14) % 1
+      curve.getPointAt(gu, pt)
+      germ.current.position.copy(pt)
+      germ.current.scale.setScalar(0.022 + 0.008 * Math.sin(life.t * 8))
+    }
     for (let i = 0; i < NW; i++) {
-      const u = (phase.current + i / NW) % 1
+      const lag = chase && i === 0 ? 0 : i / NW
+      const u = (phase.current + lag) % 1
       curve.getPointAt(u, pt)
       dummy.position.copy(pt)
-      dummy.scale.setScalar(0.028 + 0.01 * Math.sin(life.t * 4 + i))
+      const lead = chase && i === 0
+      dummy.scale.setScalar((lead ? 0.038 : 0.028) + 0.01 * Math.sin(life.t * 4 + i))
       dummy.updateMatrix()
       wbc.current.setMatrixAt(i, dummy.matrix)
     }
@@ -165,6 +177,9 @@ function ImmuneTraffic() {
   })
   return (
     <>
+      <mesh ref={germ} material={germMat} frustumCulled={false} onClick={tap}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
       <instancedMesh ref={wbc} args={[undefined, undefined, NW]} material={wMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 0]} />
       </instancedMesh>
@@ -188,12 +203,16 @@ function LymphFlow() {
     [],
   )
   const lymph = part === 'blood' && sub === 'lymph'
+  const capPrev = part === 'blood' && sub === 'capillaries'
   const skinDef = part === 'skin' && sub === 'defense'
-  if (!lymph && !skinDef) return null
+  if (!lymph && !skinDef && !capPrev) return null
+  const count = lymph ? 4 : capPrev ? 2 : skinDef ? 4 : 2
+  const speed = lymph ? 0.16 : capPrev ? 0.07 : skinDef ? 0.1 : 0.07
+  const size = capPrev ? 0.01 : 0.013
   return (
     <group onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
       {paths.map((poly, i) => (
-        <Pulses key={i} poly={poly} count={4} speed={skinDef && !lymph ? 0.1 : 0.16 + i * 0.02} size={0.013} color="#b8ff7a" sys="immune" />
+        <Pulses key={i} poly={poly} count={count} speed={speed + i * 0.02} size={size} color="#b8ff7a" sys="immune" />
       ))}
     </group>
   )
