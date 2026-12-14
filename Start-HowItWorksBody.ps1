@@ -3,83 +3,169 @@
 .SYNOPSIS
   Fetch latest web app, build, and open in browser (Windows desktop launcher).
 
-.DESKTOP SHORTCUT
-  Point the shortcut Target to:
+.DESKTOP SHORTCUT (recommended)
+  Target — use the .cmd wrapper (works on double-click and avoids ExecutionPolicy issues):
+    C:\path\to\howitworks_body\Start-HowItWorksBody.cmd
+
+  Or PowerShell directly:
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\path\to\howitworks_body\Start-HowItWorksBody.ps1"
-  After git pull updates this script, re-save the shortcut only if you moved the repo folder.
+
+  Start in: C:\path\to\howitworks_body
+  (Optional; the script cd's to its own folder.)
 #>
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$RepoRoot = $PSScriptRoot
+$RepoRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not (Test-Path (Join-Path $RepoRoot '.git'))) {
   throw "Not a git repo: $RepoRoot"
 }
 
-Set-Location $RepoRoot
+$ExteriorBranch = 'cursor/exterior-v8-vision-ux-1901'
+$LivingBranch = 'cursor/web-living-body-c2b5'
+$WebBranches = @($ExteriorBranch, $LivingBranch)
+$PreviewPort = 5173
 
-# Web lane branches (prefer newest tip that touches apps/web)
-$WebBranches = @(
-  'cursor/exterior-v8-vision-ux-1901',  # PR #7 stacked on living-body (exterior + UX)
-  'cursor/web-living-body-c2b5'         # PR #6 depth base
-)
-
-function Get-RemoteCommitDate([string]$Branch) {
-  $line = git log -1 --format='%ct' "origin/$Branch" 2>$null
-  if (-not $line) { return 0 }
-  return [int64]$line
+function Write-LauncherError([string]$Message) {
+  Write-Host $Message -ForegroundColor Red
 }
 
-Write-Host "Fetching origin..." -ForegroundColor Cyan
-git fetch origin
-
-$best = $null
-$bestTs = -1
-foreach ($b in $WebBranches) {
-  git show-ref --verify --quiet "refs/remotes/origin/$b" 2>$null
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host "  (skip missing origin/$b)" -ForegroundColor DarkGray
-    continue
+function Invoke-Git {
+  param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $out = & git -C $RepoRoot @GitArgs 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) {
+    $text = ($out | Out-String).Trim()
+    throw "git $($GitArgs -join ' ') failed (exit $code): $text"
   }
-  $ts = Get-RemoteCommitDate $b
-  if ($ts -gt $bestTs) {
-    $bestTs = $ts
-    $best = $b
+  if ($out -is [System.Array]) { return ($out | ForEach-Object { "$_" }) -join "`n" }
+  return "$out"
+}
+
+function Test-RefExists([string]$Ref) {
+  & git -C $RepoRoot show-ref --verify --quiet $Ref 2>$null | Out-Null
+  return ($LASTEXITCODE -eq 0)
+}
+
+function Get-RemoteTipUnix([string]$Branch) {
+  if (-not (Test-RefExists "refs/remotes/origin/$Branch")) { return $null }
+  $ts = Invoke-Git log -1 --format='%ct' "origin/$Branch"
+  return [int64]$ts.Trim()
+}
+
+function Test-IsAncestor([string]$MaybeAncestor, [string]$Descendant) {
+  if (-not (Test-RefExists "refs/remotes/origin/$MaybeAncestor")) { return $false }
+  if (-not (Test-RefExists "refs/remotes/origin/$Descendant")) { return $false }
+  & git -C $RepoRoot merge-base --is-ancestor "origin/$MaybeAncestor" "origin/$Descendant" 2>$null | Out-Null
+  return ($LASTEXITCODE -eq 0)
+}
+
+function Select-NewestWebBranch {
+  Write-Host "Fetching origin ($($WebBranches -join ', '))..." -ForegroundColor Cyan
+  Invoke-Git fetch origin $ExteriorBranch $LivingBranch
+
+  $haveExterior = Test-RefExists "refs/remotes/origin/$ExteriorBranch"
+  $haveLiving = Test-RefExists "refs/remotes/origin/$LivingBranch"
+
+  if ($haveExterior -and $haveLiving) {
+    if (Test-IsAncestor $LivingBranch $ExteriorBranch) {
+      Write-Host "  Using $ExteriorBranch (includes newest living-body merge + PR #7 UX)." -ForegroundColor DarkGray
+      return $ExteriorBranch
+    }
+    if (Test-IsAncestor $ExteriorBranch $LivingBranch) {
+      Write-Host "  Using $LivingBranch (living-body tip ahead of exterior branch)." -ForegroundColor DarkGray
+      return $LivingBranch
+    }
+  }
+
+  $best = $null
+  $bestTs = [int64]-1
+  foreach ($b in $WebBranches) {
+    if (-not (Test-RefExists "refs/remotes/origin/$b")) {
+      Write-Host "  (skip missing origin/$b)" -ForegroundColor DarkGray
+      continue
+    }
+    $ts = Get-RemoteTipUnix $b
+    if ($null -ne $ts -and $ts -gt $bestTs) {
+      $bestTs = $ts
+      $best = $b
+    }
+  }
+  if (-not $best) {
+    throw "No known web branch on origin. Run git fetch manually. Expected: $($WebBranches -join ', ')"
+  }
+  return $best
+}
+
+function Stop-ListenerOnPort([int]$Port) {
+  try {
+    $listeners = @(Get-NetTCPConnection -LocalPort $Port -ErrorAction Stop |
+      Where-Object { $_.State -eq 'Listen' })
+    foreach ($c in $listeners) {
+      $procId = $c.OwningProcess
+      if ($procId -and $procId -ne $PID) {
+        Write-Host "Stopping process on port ${Port}: PID $procId" -ForegroundColor Yellow
+        Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
+      }
+    }
+    if ($listeners.Count -gt 0) { Start-Sleep -Milliseconds 500 }
+  } catch {
+    Write-Host "Could not inspect port $Port via Get-NetTCPConnection (continuing): $_" -ForegroundColor DarkYellow
   }
 }
 
-if (-not $best) {
-  throw "No known web branch on origin. Expected one of: $($WebBranches -join ', ')"
-}
+function Main {
+  Set-Location $RepoRoot
 
-Write-Host "Checking out newest web branch: $best" -ForegroundColor Green
-git checkout $best
-git pull origin $best
+  $best = Select-NewestWebBranch
+  $short = Invoke-Git rev-parse --short "origin/$best"
+  Write-Host "Checking out $best @ origin/$short" -ForegroundColor Green
 
-$WebDir = Join-Path $RepoRoot 'apps\web'
-Set-Location $WebDir
-
-Write-Host "npm install..." -ForegroundColor Cyan
-npm install
-
-Write-Host "npm run build..." -ForegroundColor Cyan
-npm run build
-
-$Port = 5173
-$listeners = Get-NetTCPConnection -LocalPort $Port -ErrorAction SilentlyContinue |
-  Where-Object { $_.State -eq 'Listen' }
-foreach ($c in $listeners) {
-  $pid = $c.OwningProcess
-  if ($pid -and $pid -ne $PID) {
-    Write-Host "Stopping process on port ${Port}: PID $pid" -ForegroundColor Yellow
-    Stop-Process -Id $pid -Force -ErrorAction SilentlyContinue
-    Start-Sleep -Milliseconds 400
+  $dirty = Invoke-Git status --porcelain
+  if ($dirty.Trim().Length -gt 0) {
+    Write-Host "Stashing local changes so checkout can proceed..." -ForegroundColor Yellow
+    Invoke-Git stash push -u -m "Start-HowItWorksBody auto-stash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
   }
+
+  Invoke-Git checkout $best
+  Invoke-Git pull --ff-only origin $best
+
+  $WebDir = Join-Path $RepoRoot 'apps\web'
+  if (-not (Test-Path $WebDir)) {
+    throw "Missing apps/web — is branch $best correct?"
+  }
+  Set-Location $WebDir
+
+  Write-Host "npm install..." -ForegroundColor Cyan
+  & npm install
+  if ($LASTEXITCODE -ne 0) { throw "npm install failed (exit $LASTEXITCODE)" }
+
+  Write-Host "npm run build..." -ForegroundColor Cyan
+  & npm run build
+  if ($LASTEXITCODE -ne 0) { throw "npm run build failed (exit $LASTEXITCODE)" }
+
+  Stop-ListenerOnPort -Port $PreviewPort
+
+  $url = "http://127.0.0.1:${PreviewPort}/"
+  Write-Host "Starting preview at $url (branch $best)" -ForegroundColor Green
+  Start-Process $url
+
+  & npx vite preview --host 127.0.0.1 --port $PreviewPort --strictPort --bypass-lock
+  if ($LASTEXITCODE -ne 0) { throw "vite preview failed (exit $LASTEXITCODE)" }
 }
 
-$url = "http://127.0.0.1:${Port}/"
-Write-Host "Starting preview at $url" -ForegroundColor Green
-Start-Process $url
-
-# Foreground preview (close window or Ctrl+C to stop)
-npx vite preview --host 127.0.0.1 --port $Port --bypass-lock
+try {
+  Main
+} catch {
+  Write-LauncherError $_.Exception.Message
+  if ($_.ScriptStackTrace) {
+    Write-Host $_.ScriptStackTrace -ForegroundColor DarkGray
+  }
+  Write-Host ""
+  Write-Host "Press Enter to close..." -ForegroundColor Yellow
+  Read-Host | Out-Null
+  exit 1
+}
