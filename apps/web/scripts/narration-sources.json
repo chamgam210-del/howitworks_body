@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Same yellow highway as Nerves → Action potentials — open that chip to preview the SA sparkles."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Hormones → **Stress** with Jump! doubles SA sparkle rate — fight-or-flight metronome. Same yellow highway as Nerves → Action potentials — open that chip to preview the SA sparkles."
       ],
       [
         "circulation",
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs). Tap the **fork** where bronchi split — easier hit target on this chip. Mouth → **Chew** sends a faint breeze trail from the throat."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs). Hormones → **Adrenals** or **Stress** with Jump! sends purple cortisol and cyan airway pulses together — bronchi widen in fight-or-flight. Mouth → **Chew** sends a faint breeze trail from the throat."
       ],
       [
         "sacs",
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple. Lungs → **Diaphragm** previews the pink pulses between belly and dome; Jump! boosts both."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple. Bones → **Joints & fluid** lights teal synovial beads when this chip is open. Lungs → **Diaphragm** previews the pink pulses between belly and dome; Jump! boosts both."
       ],
       [
         "fiber",
@@ -280,12 +280,12 @@
       [
         "spinal",
         "Spinal cord",
-        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter."
+        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Bones → **Spine** glows the vertebrae column and shares steady yellow zips along the canal."
       ],
       [
         "myelin",
         "Myelin",
-        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open. Skin → **Touch** glows the same dermis spots and shows sensory zips starting where your finger would press."
+        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open. Bones → **Spine** shares the vertebrae glow along the canal. Skin → **Touch** glows the same dermis spots and shows sensory zips starting where your finger would press."
       ],
       [
         "signals",
@@ -316,7 +316,7 @@
       [
         "adrenal",
         "Adrenals",
-        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials)."
+        "Adrenal glands sit atop the kidneys and squirt cortisol and adrenaline when you are stressed or need a burst — fight-or-flight chemistry. Press Jump! on the Stress chip and watch purple motes race through the blood loops, cyan **airway** streaks widen the bronchi, plus a **purple→yellow** arc up the spinal cord (same nerves highway as Action potentials). Lungs → **Airways** previews the bronchial breeze when this chip is open."
       ],
       [
         "messengers",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Watch the HUD: **beats/min** and **breaths/min** climb together; pink lung motes and heart pulses streak even if you hop to Heart or Lungs mid-sprint. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Watch the HUD: **beats/min** and **breaths/min** climb together; pink lung motes and heart pulses streak even if you hop to Heart or Lungs mid-sprint. Heart → **Pacemaker** SA gold doubles tempo on the same Jump. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
       ]
     ]
   },
@@ -373,7 +373,7 @@
       [
         "spine",
         "Spine",
-        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body."
+        "Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body. Nerves → **Spinal cord** (or Myelin) previews yellow cord pulses inside the stack without leaving the nerves tour."
       ],
       [
         "ribs",
@@ -388,7 +388,7 @@
       [
         "joints",
         "Joints & fluid",
-        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too."
+        "Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. Teal beads mark hips, knees, and shoulders in this view — compare the Arm stop’s elbow hinge too. Muscles → **Smooth** ripples the belly band and sends teal pulses up from the knees — organs squeeze with joint glide."
       ],
       [
         "marrow",

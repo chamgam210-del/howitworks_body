@@ -137,7 +137,10 @@ export function Heart() {
     const sigPrev = st.part === 'nerves' && st.sub === 'signals'
     saMat.userData.mult = paceOn || sigPrev ? 1 : 0.1
     if (saNode.current) {
-      const rush = 1 + life.excite * 1.2 + life.vent * 0.35
+      const stressPace =
+        life.excite > 0.3 &&
+        ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) || paceOn)
+      const rush = (1 + life.excite * 1.2 + life.vent * 0.35) * (stressPace ? 1.55 + life.excite * 0.4 : 1)
       const flash = Math.exp(-((p - 0.05) ** 2) * (72 * rush)) * rush
       saNode.current.scale.setScalar(0.045 + flash * 0.025)
       saMat.emissiveIntensity = paceOn ? 0.45 + flash * 0.55 : 0.1

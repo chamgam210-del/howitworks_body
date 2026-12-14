@@ -31,8 +31,9 @@ export function Muscles() {
       (st.part === 'muscles' && st.sub === 'cardiac') || (st.part === 'heart' && st.sub === 'ventricles')
     heartMat.emissiveIntensity = cardiacTeach ? 0.35 + 0.4 * life.vent : 0.2
     heartMat.userData.mult = cardiacTeach ? 1 : 0.88
+    const jointsPrev = st.part === 'bones' && st.sub === 'joints'
     const diaphLink =
-      (st.part === 'muscles' && st.sub === 'smooth') || (st.part === 'lungs' && st.sub === 'diaphragm')
+      (st.part === 'muscles' && st.sub === 'smooth') || (st.part === 'lungs' && st.sub === 'diaphragm') || jointsPrev
     const diaphJump = st.excite && diaphLink
     gutMat.emissiveIntensity = diaphLink
       ? 0.3 + 0.25 * life.breath + (diaphJump ? 0.2 * life.excite : 0)
