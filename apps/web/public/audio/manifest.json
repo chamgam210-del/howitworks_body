@@ -95,7 +95,8 @@
       "heart__pacemaker": "kokoro/heart__pacemaker.wav",
       "tummy__bile": "kokoro/tummy__bile.wav",
       "blood__platelets": "kokoro/blood__platelets.wav",
-      "mouth__enamel": "kokoro/mouth__enamel.wav"
+      "mouth__enamel": "kokoro/mouth__enamel.wav",
+      "eye__cornea": "kokoro/eye__cornea.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -181,7 +182,8 @@
       "heart__pacemaker": "warm/heart__pacemaker.wav",
       "tummy__bile": "warm/tummy__bile.wav",
       "blood__platelets": "warm/blood__platelets.wav",
-      "mouth__enamel": "warm/mouth__enamel.wav"
+      "mouth__enamel": "warm/mouth__enamel.wav",
+      "eye__cornea": "warm/eye__cornea.wav"
     }
   }
 }

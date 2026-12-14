@@ -101,7 +101,14 @@ export const useStore = create<State>((set, get) => ({
       })
     }
   },
-  setSub: (sub) => set({ sub }),
+  setSub: (sub) => {
+    const teach: Record<string, string> = {
+      cornea: '💎 The cornea bends light first — tap Flashlight and watch the yellow rays sharpen!',
+      lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
+      nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
+    }
+    set((s) => ({ sub, handoff: sub && teach[sub] ? teach[sub] : s.handoff }))
+  },
   back: () => {
     const { part, sub } = get()
     if (sub) set({ sub: null })
