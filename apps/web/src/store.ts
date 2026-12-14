@@ -134,7 +134,7 @@ export const useStore = create<State>((set, get) => ({
         memory: '🧠 Steady optic arc from Eye → Retina — Bones → Skull wraps same spark.',
         cerebellum: '🎳 Ear canal sway in sync — open Ears → Semicircular canals.',
         hemispheres: '🌓 Pink/blue split — Bones → Skull helmet pulses link inward.',
-        zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
+        zaps: '⚡ Stem highway down/up with Nerves → Action potentials when both open.',
       },
       hormones: {
         pituitary: '🎛️ ADH to kidneys + slow sky-blue growth zips to Bones → Joints.',
@@ -147,12 +147,12 @@ export const useStore = create<State>((set, get) => ({
         myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
         spinal: '🪜 Cord inside vertebrae — Bones → Spine steady preview.',
         reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
-        signals: '⚡ Gold SA sparkles preview on Heart → Pacemaker — steady without Jump!.',
+        signals: '⚡ Brain → Neurons adds stem zips down the cord — Heart → Pacemaker too.',
       },
       arm: {
         bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
         nerves: '⚡ Jump! — faster nerve zips + same reflex arc as Nerves → Reflex.',
-        muscles: '💪 Flex or Jump! — biceps bunch and gold motes streak toward Brain → Memory.',
+        muscles: '💪 Jump! — brighter gold arc to Brain → Memory in one practice beat.',
         blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
       heart: {
@@ -161,16 +161,16 @@ export const useStore = create<State>((set, get) => ({
         valves: '🚪 Lub-dub — cream pulses reach Ears → Eardrum with Sounds **off**.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
-        ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
+        ventricles: '💪 Squeeze lights Blood → Arteries — Jump! matches each pump.',
       },
       blood: {
         lymph: '💧 Steady patrol arc — Platelets chip lights same green node highway.',
         capillaries: '🕸️ Jump! — green waste zips race mesh → Kidneys → Nephron.',
-        arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
+        arteries: '🔴 Aortic root syncs Heart → Ventricles — Jump! squeezes harder.',
         platelets: '🩹 Steady green patrol to skin nodes — Jump! still runs germ chase.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue reclaim pulses from Kidneys → ADH & water — steady without Jump!.',
-        pulmonary: '🫁 Return motes timed to inhale — Heart → Atria tops up with breath.',
+        pulmonary: '🫁 O₂ ring on Lungs → Alveoli — steady swap; Jump! sprints gas.',
       },
       ears: {
         drum: '🥁 Wiggles with Heart → Valves — cream pulses work with Sounds **off**.',
@@ -180,11 +180,11 @@ export const useStore = create<State>((set, get) => ({
       },
       lungs: {
         airways: '🌬️ Cyan sternum breeze from Bones → Rib cage expand on breath.',
-        sacs: '🫧 Capillary rings sync Heart → Two loops pulmonary cells — Jump! races gas motes.',
+        sacs: '🫧 Steady O₂ wall motes + Blood → Lung loop ring — Jump! races both.',
         diaphragm: '⬇️ Pink belly+dome pulses lock to breath — Muscles → Smooth syncs without Jump!.',
       },
       kidneys: {
-        adh: '🏜️ Blue reclaim motes into Blood → Veins return loop — water budget cartoon.',
+        adh: '🏜️ HUD puff **conserve** — breath slows; pair Skin → Sweat **budget**.',
         nephron: '🔬 Jump! — bright green capillary↔glomerulus waste zips.',
         filter: '🔬 Jump! with Blood → Capillaries — green waste zips + open Nephron coil.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
@@ -210,7 +210,7 @@ export const useStore = create<State>((set, get) => ({
       },
       skin: {
         defense: '🛡️ Steady green arc from Blood → Lymph or Platelets — Jump! optional chase.',
-        sweat: '💦 Jump! heats beads — ADH reclaim on Kidneys slows the drip.',
+        sweat: '💦 HUD puff **budget** or **cool** on Jump! — other side Kidneys → ADH.',
         touch: '✋ Dermis hotspots — white streak toward Nerves → Myelin on the cord.',
       },
     }
