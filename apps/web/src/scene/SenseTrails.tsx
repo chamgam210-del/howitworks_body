@@ -1,0 +1,247 @@
+import * as THREE from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { sysMat, world } from '../materials'
+import { life } from '../life'
+import { useStore, type Part } from '../store'
+import { polyAt, V } from './common'
+
+type Stage = { u: number; part: Part; sub: string; peel: number; handoff: string; puff: string }
+
+function setHudPuff(text: string) {
+  const puff = document.getElementById('hud-breath-puff')
+  if (puff) puff.textContent = text
+}
+
+function SenseTrail({
+  active,
+  path,
+  stages,
+  color,
+  glowColor,
+  glowAt,
+  doneHandoff,
+  donePart,
+  doneSub,
+  speed = 0.3,
+  onClear,
+}: {
+  active: number
+  path: THREE.Vector3[]
+  stages: Stage[]
+  color: string
+  glowColor: string
+  glowAt: [number, number, number]
+  doneHandoff: string
+  donePart: Part
+  doneSub: string
+  speed?: number
+  onClear: (progress?: number) => void
+}) {
+  const spark = useRef<THREE.Mesh>(null!)
+  const glow = useRef<THREE.Mesh>(null!)
+  const crumbs = useRef<THREE.InstancedMesh>(null!)
+  const stageIdx = useRef(-1)
+  const crumbN = 14
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const mat = useMemo(() => sysMat('air', color, { emissiveIntensity: 0.85, transparent: true, opacity: 0.92 }), [color])
+  const glowMat = useMemo(
+    () => sysMat('air', glowColor, { emissiveIntensity: 0.5, transparent: true, opacity: 0.35, depthWrite: false }),
+    [glowColor],
+  )
+  const crumbMat = useMemo(
+    () => sysMat('air', color, { emissiveIntensity: 0.4, transparent: true, opacity: 0.5, depthWrite: false }),
+    [color],
+  )
+  const pos = useMemo(() => new THREE.Vector3(), [])
+
+  useFrame((_, dt) => {
+    if (active <= 0) {
+      stageIdx.current = -1
+      return
+    }
+    const slow = useStore.getState().reducedMotion ? 0.55 : 1
+    const next = Math.min(1, active + dt * speed * slow)
+    if (next >= 1) {
+      onClear()
+      const st = useStore.getState()
+      st.focusPart(donePart)
+      st.setSub(doneSub)
+      useStore.setState({ inside: true, peelTarget: 1, handoff: doneHandoff })
+      setHudPuff('✦ done')
+      window.setTimeout(() => {
+        if (document.getElementById('hud-breath-puff')?.textContent === '✦ done') setHudPuff('')
+      }, 1800)
+      return
+    }
+    onClear(next)
+
+    let idx = stageIdx.current
+    for (let i = stages.length - 1; i >= 0; i--) {
+      if (next >= stages[i].u) {
+        idx = i
+        break
+      }
+    }
+    if (idx !== stageIdx.current && idx >= 0) {
+      stageIdx.current = idx
+      const s = stages[idx]
+      const cur = useStore.getState()
+      if (cur.part !== s.part) cur.focusPart(s.part)
+      cur.setSub(s.sub)
+      useStore.setState({
+        inside: true,
+        peelTarget: s.peel,
+        handoff: s.handoff,
+        headCoach: false,
+        faceIntro: false,
+      })
+      setHudPuff(s.puff)
+    }
+
+    polyAt(path, next, pos)
+    spark.current.position.copy(pos)
+    spark.current.visible = true
+    spark.current.scale.setScalar(0.045 + 0.015 * Math.sin(life.t * 8))
+    mat.emissiveIntensity = 0.65 + 0.25 * life.breath
+
+    glow.current.position.set(...glowAt)
+    glow.current.visible = next > 0.45
+    const g = Math.max(0, (next - 0.45) / 0.55)
+    glow.current.scale.setScalar(0.3 + g * 0.55 + life.breath * 0.1)
+    glowMat.opacity = 0.18 + g * 0.4
+    glowMat.emissiveIntensity = 0.35 + g * 0.5
+
+    if (crumbs.current) {
+      for (let i = 0; i < crumbN; i++) {
+        const u = Math.max(0, next - (i + 1) * 0.04)
+        if (u <= 0.02) dummy.scale.setScalar(0)
+        else {
+          polyAt(path, u, pos)
+          dummy.position.copy(pos)
+          dummy.scale.setScalar(0.015 * (1 - i / crumbN))
+        }
+        dummy.updateMatrix()
+        crumbs.current.setMatrixAt(i, dummy.matrix)
+      }
+      crumbs.current.instanceMatrix.needsUpdate = true
+      crumbs.current.visible = next > 0.08
+    }
+    void world
+  })
+
+  if (active <= 0) return null
+  return (
+    <group>
+      <mesh ref={spark} material={mat}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <mesh ref={glow} material={glowMat}>
+        <sphereGeometry args={[1, 14, 12]} />
+      </mesh>
+      <instancedMesh ref={crumbs} args={[undefined, undefined, crumbN]} material={crumbMat} frustumCulled={false}>
+        <sphereGeometry args={[1, 8, 6]} />
+      </instancedMesh>
+    </group>
+  )
+}
+
+const BREATHE_PATH = [
+  V(0.02, 2.78, 0.42),
+  V(0.02, 2.62, 0.32),
+  V(0.04, 2.35, 0.28),
+  V(0.08, 2.05, 0.22),
+  V(0.14, 1.92, 0.18),
+  V(-0.06, 1.95, 0.16),
+  V(0.02, 1.88, 0.2),
+]
+
+const BREATHE_STAGES: Stage[] = [
+  { u: 0.05, part: 'lungs', sub: 'smell', peel: 0.55, handoff: '👃 Air in the nose…', puff: '👃 sniff' },
+  { u: 0.28, part: 'lungs', sub: 'airways', peel: 0.78, handoff: '🌬️ Down the airways!', puff: '🌬️ airways' },
+  { u: 0.55, part: 'lungs', sub: 'sacs', peel: 0.92, handoff: '🫧 Alveoli glow — O₂ swap!', puff: '🫧 sacs' },
+  { u: 0.78, part: 'heart', sub: 'circulation', peel: 1, handoff: '🔁 Heart two-loops with breath.', puff: '🔁 loops' },
+]
+
+const HEAR_PATH = [
+  V(-0.42, 2.82, 0.08),
+  V(-0.36, 2.8, 0.02),
+  V(-0.3, 2.84, -0.02),
+  V(-0.22, 2.88, 0.02),
+  V(-0.08, 2.92, 0.06),
+  V(0.02, 2.9, 0.08),
+]
+
+const HEAR_STAGES: Stage[] = [
+  { u: 0.05, part: 'ears', sub: 'drum', peel: 0.55, handoff: '🥁 Eardrum wiggles!', puff: '🥁 drum' },
+  { u: 0.3, part: 'ears', sub: 'ossicles', peel: 0.72, handoff: '🦴 Tiny bones tap…', puff: '🦴 bones' },
+  { u: 0.55, part: 'ears', sub: 'cochlea', peel: 0.88, handoff: '🐚 Cochlea spiral hears.', puff: '🐚 cochlea' },
+  { u: 0.8, part: 'brain', sub: 'zaps', peel: 1, handoff: '⚡ Sound zaps the brain!', puff: '⚡ brain' },
+]
+
+const LIGHT_PATH = [
+  V(0.22, 2.86, 0.55),
+  V(0.14, 2.84, 0.42),
+  V(0.1, 2.84, 0.36),
+  V(0.08, 2.84, 0.3),
+  V(0.06, 2.86, 0.22),
+  V(0.02, 2.9, 0.1),
+]
+
+const LIGHT_STAGES: Stage[] = [
+  { u: 0.05, part: 'eye', sub: 'cornea', peel: 0.52, handoff: '💎 Light bends at cornea.', puff: '💎 cornea' },
+  { u: 0.28, part: 'eye', sub: 'pupil', peel: 0.68, handoff: '👁 Through the pupil…', puff: '👁 pupil' },
+  { u: 0.5, part: 'eye', sub: 'lens', peel: 0.8, handoff: '🔍 Lens focuses!', puff: '🔍 lens' },
+  { u: 0.72, part: 'eye', sub: 'retina', peel: 0.92, handoff: '🎞️ Retina catches the picture.', puff: '🎞️ retina' },
+  { u: 0.9, part: 'brain', sub: 'memory', peel: 1, handoff: '🧠 Sight reaches memory!', puff: '🧠 memory' },
+]
+
+export function SenseTrails() {
+  const breathe = useStore((s) => s.breatheTrail)
+  const hear = useStore((s) => s.hearTrail)
+  const light = useStore((s) => s.lightTrail)
+
+  return (
+    <group>
+      <SenseTrail
+        active={breathe}
+        path={BREATHE_PATH}
+        stages={BREATHE_STAGES}
+        color="#74c0fc"
+        glowColor="#a5d8ff"
+        glowAt={[0.08, 1.95, 0.18]}
+        doneHandoff="🫁 Breath trip done — try Jump next!"
+        donePart="heart"
+        doneSub="circulation"
+        speed={0.26}
+        onClear={(v) => useStore.setState(v === undefined ? { breatheTrail: 0 } : { breatheTrail: v })}
+      />
+      <SenseTrail
+        active={hear}
+        path={HEAR_PATH}
+        stages={HEAR_STAGES}
+        color="#ffe066"
+        glowColor="#fff3bf"
+        glowAt={[0.02, 2.9, 0.08]}
+        doneHandoff="👂 Hear trip done — Sounds stays on!"
+        donePart="brain"
+        doneSub="zaps"
+        speed={0.28}
+        onClear={(v) => useStore.setState(v === undefined ? { hearTrail: 0 } : { hearTrail: v })}
+      />
+      <SenseTrail
+        active={light}
+        path={LIGHT_PATH}
+        stages={LIGHT_STAGES}
+        color="#fff9db"
+        glowColor="#ffe066"
+        glowAt={[0.08, 2.84, 0.28]}
+        doneHandoff="🔦 Light trip done — Flashlight stays on!"
+        donePart="brain"
+        doneSub="memory"
+        speed={0.3}
+        onClear={(v) => useStore.setState(v === undefined ? { lightTrail: 0 } : { lightTrail: v })}
+      />
+    </group>
+  )
+}

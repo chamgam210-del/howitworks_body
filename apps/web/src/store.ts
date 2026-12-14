@@ -20,8 +20,14 @@ interface State {
   armFlexPing: 'biceps' | 'triceps' | null
   swallowTrail: number
   jumpTrail: number
+  breatheTrail: number
+  hearTrail: number
+  lightTrail: number
   startFeed: () => void
   startJumpTour: () => void
+  startBreatheTour: () => void
+  startHearTour: () => void
+  startLightTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -77,6 +83,9 @@ export const useStore = create<State>((set, get) => ({
   armFlexPing: null,
   swallowTrail: 0,
   jumpTrail: 0,
+  breatheTrail: 0,
+  hearTrail: 0,
+  lightTrail: 0,
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
     window.setTimeout(() => {
@@ -87,6 +96,9 @@ export const useStore = create<State>((set, get) => ({
     set({
       swallowTrail: 0.02,
       jumpTrail: 0,
+      breatheTrail: 0,
+      hearTrail: 0,
+      lightTrail: 0,
       part: 'body',
       sub: null,
       inside: false,
@@ -103,12 +115,71 @@ export const useStore = create<State>((set, get) => ({
     set({
       jumpTrail: 0.02,
       swallowTrail: 0,
+      breatheTrail: 0,
+      hearTrail: 0,
+      lightTrail: 0,
       part: 'body',
       sub: null,
       inside: false,
       peelTarget: 0.22,
       excite: true,
       handoff: '🏃 Legs → muscles → heart → lungs!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startBreatheTour: () => {
+    set({
+      breatheTrail: 0.02,
+      swallowTrail: 0,
+      jumpTrail: 0,
+      hearTrail: 0,
+      lightTrail: 0,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🫁 Nose → airways → sacs ↔ heart!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startHearTour: () => {
+    set({
+      hearTrail: 0.02,
+      swallowTrail: 0,
+      jumpTrail: 0,
+      breatheTrail: 0,
+      lightTrail: 0,
+      sound: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '👂 Drum → bones → cochlea → brain!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startLightTour: () => {
+    set({
+      lightTrail: 0.02,
+      swallowTrail: 0,
+      jumpTrail: 0,
+      breatheTrail: 0,
+      hearTrail: 0,
+      flash: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.2,
+      excite: false,
+      handoff: '🔦 Cornea → pupil → lens → retina!',
       headCoach: false,
       faceIntro: false,
       chestCoach: false,

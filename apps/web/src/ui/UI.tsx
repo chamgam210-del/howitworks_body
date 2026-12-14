@@ -274,9 +274,9 @@ function ToursHub({ open, onClose }: { open: boolean; onClose: () => void }) {
   const cards: TourCard[] = [
     { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: () => useStore.getState().startFeed() },
     { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
-    { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: false },
-    { id: 'hear', emoji: '👂', name: 'Hear', ready: false },
-    { id: 'light', emoji: '🔦', name: 'Light', ready: false },
+    { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: true, onPlay: () => useStore.getState().startBreatheTour() },
+    { id: 'hear', emoji: '👂', name: 'Hear', ready: true, onPlay: () => useStore.getState().startHearTour() },
+    { id: 'light', emoji: '🔦', name: 'Light', ready: true, onPlay: () => useStore.getState().startLightTour() },
     { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: false },
   ]
   return (
