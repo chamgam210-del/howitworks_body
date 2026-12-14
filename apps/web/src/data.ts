@@ -57,6 +57,31 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'retina', title: 'Retina', emoji: '🎞️', text: 'The retina is a screen at the back of your eye. It sees the picture upside down and sends it along the optic nerve to your brain, which flips it right way up!', hl: ['eyeIn', 'nerves'] },
     ],
   },
+  ears: {
+    id: 'ears',
+    title: 'Ears',
+    emoji: '👂',
+    color: '#ffc9de',
+    text: 'Ears catch sounds and help you balance! Sound makes your eardrum wiggle. Deep inside, tiny loops feel when you spin or tip.',
+    subs: [
+      { id: 'outer', title: 'Outer ear', emoji: '👂', text: 'The floppy part on the side funnels sounds into a tube. Cup your hand behind your ear — hear how it gets louder!', hl: ['ears'] },
+      { id: 'drum', title: 'Eardrum', emoji: '🥁', text: 'At the end of the tube is a thin skin drum. When sound hits it, the drum shakes — faster for high notes, slower for deep booms.', hl: ['ears'] },
+      { id: 'balance', title: 'Balance loops', emoji: '🌀', text: 'Three tiny loops of fluid deep inside swish when you move your head. Your brain reads the swish so you know which way is up!', hl: ['ears', 'brain'] },
+      { id: 'brain', title: 'To the brain', emoji: '🧠', text: 'A special nerve carries both sound and balance messages to your brain. That is how you hear music and land a jump!', hl: ['nerves', 'brain', 'ears'] },
+    ],
+  },
+  mouth: {
+    id: 'mouth',
+    title: 'Mouth',
+    emoji: '👄',
+    color: '#ff8fab',
+    text: 'Your mouth starts digestion! Teeth crunch food, your tongue tastes and squishes, and spit makes it slippery so you can swallow safely.',
+    subs: [
+      { id: 'teeth', title: 'Teeth', emoji: '🦷', text: 'Hard white teeth break food into smaller bits. Molars in the back are super strong crunchers — brush them every day!', hl: ['mouth'] },
+      { id: 'tongue', title: 'Tongue', emoji: '👅', text: 'Your tongue is a strong muscle. It tastes sweet, sour, salty, and bitter, and pushes food to the back when you swallow.', hl: ['mouth'] },
+      { id: 'chew', title: 'Chewing', emoji: '😋', text: 'Your jaw lifts and drops like a hinge. Watch the teeth meet, then open — chewing mixes food with spit to start the tummy trip!', hl: ['mouth', 'gut'] },
+    ],
+  },
   arm: {
     id: 'arm',
     title: 'Arm',
@@ -125,7 +150,8 @@ export type Vis = Partial<Record<Sys, number>>
 
 const base: Record<Sys, number> = {
   skin: 0.055, skull: 0.22, trunk: 1, spine: 1, ribs: 0.55, limbBones: 1, muscles: 0.85, vessels: 1,
-  nerves: 0.9, heart: 1, lungs: 0.9, brain: 1, gut: 1, kidneys: 0.75, eyeIn: 0.35, eyeOut: 0.3, air: 0.8,
+  nerves: 0.9, heart: 1, lungs: 0.9, brain: 1, gut: 1, kidneys: 0.75, ears: 0.55, mouth: 0.45,
+  eyeIn: 0.35, eyeOut: 0.3, air: 0.8,
 }
 
 export function visFor(part: Part, sub: string | null): Record<Sys, number> {
@@ -133,7 +159,9 @@ export function visFor(part: Part, sub: string | null): Record<Sys, number> {
   const set = (o: Vis) => Object.assign(v, o)
   if (part === 'heart') set({ eyeIn: 0.02, eyeOut: 0.15, trunk: 0.95, ribs: 0.06, lungs: 0.05, spine: 0.08, limbBones: 0.06, muscles: 0.04, nerves: 0.04, brain: 0.05, gut: 0.05, skull: 0.03, air: 0.05, skin: 0.03 })
   if (part === 'lungs') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.25, ribs: 0.25, heart: 0.45, spine: 0.15, limbBones: 0.1, muscles: 0.08, nerves: 0.08, brain: 0.1, gut: 0.12, skull: 0.05, vessels: 0.25, lungs: 0.85, air: 1, skin: 0.05 })
-  if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, air: 0.05, skin: 0.05 })
+  if (part === 'eye') set({ eyeIn: 1, trunk: 0.05, eyeOut: 1, ribs: 0.05, heart: 0.1, lungs: 0.05, spine: 0.15, limbBones: 0.05, muscles: 0.05, vessels: 0.05, nerves: 0.7, gut: 0.05, skull: 0.0, brain: 0.22, ears: 0.08, mouth: 0.06, air: 0.05, skin: 0.05 })
+  if (part === 'ears') set({ eyeIn: 0.08, eyeOut: 0.35, trunk: 0.06, ribs: 0.06, heart: 0.08, lungs: 0.06, limbBones: 0.06, muscles: 0.05, vessels: 0.08, gut: 0.05, skull: 0.08, kidneys: 0.04, mouth: 0.05, air: 0.04, skin: 0.05, ears: 1, brain: 0.45, nerves: 0.85 })
+  if (part === 'mouth') set({ eyeIn: 0.1, eyeOut: 0.4, trunk: 0.08, ribs: 0.08, heart: 0.1, lungs: 0.08, limbBones: 0.08, muscles: 0.06, vessels: 0.1, brain: 0.15, skull: 0.05, kidneys: 0.04, ears: 0.1, air: 0.04, skin: 0.06, mouth: 1, gut: 0.35 })
   if (part === 'arm') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.05, ribs: 0.1, heart: 0.1, lungs: 0.08, spine: 0.15, brain: 0.12, gut: 0.05, skull: 0.05, air: 0.05, skin: 0.04 })
   if (part === 'brain') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.15, ribs: 0.12, heart: 0.12, lungs: 0.1, limbBones: 0.12, muscles: 0.1, vessels: 0.15, gut: 0.05, skull: 0.12, air: 0.05, spine: 0.5, skin: 0.05 })
   if (part === 'tummy') set({ eyeIn: 0.04, eyeOut: 0.25, trunk: 0.08, ribs: 0.2, heart: 0.2, lungs: 0.2, limbBones: 0.15, muscles: 0.1, vessels: 0.15, nerves: 0.1, brain: 0.1, skull: 0.05, air: 0.05, spine: 0.3, gut: 1, kidneys: 0.35, skin: 0.05 })
@@ -164,6 +192,8 @@ export function focusFor(part: Part, side: 1 | -1): FocusCfg {
     case 'heart': return { target: [0.1, 1.98, 0.1], dist: 1.5, dir: [0.1, 0.08, 1], cutOff: 0 }
     case 'lungs': return { target: [0, 1.98, 0.05], dist: 2.2, dir: [0, 0.1, 1], cutOff: 0 }
     case 'eye': return { target: [0.16, 2.83, 0.4], dist: 0.8, dir: [0.4, 0.08, 0.92], cutOff: 0, cut: [0.17, 2.83, 0.37] }
+    case 'ears': return { target: [0, 2.86, 0.05], dist: 1.05, dir: [0.5, 0.1, 0.85], cutOff: 0, cut: [0, 2.84, 0.08] }
+    case 'mouth': return { target: [0, 2.72, 0.38], dist: 0.72, dir: [0.2, 0.05, 0.98], cutOff: 0, cut: [0, 2.7, 0.4] }
     case 'brain': return { target: [0, 2.9, 0], dist: 1.9, dir: [0.7, 0.15, 0.7], cutOff: 0 }
     case 'tummy': return { target: [0, 1.55, 0.05], dist: 1.7, dir: [0, 0.1, 1], cutOff: 0 }
     case 'arm': return { target: [side * 0.7, 1.58, 0.05], dist: 2.0, dir: [side * 0.88, 0.08, 0.47], cutOff: 0 }

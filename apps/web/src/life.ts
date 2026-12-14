@@ -26,6 +26,9 @@ export const life = {
   flex: 0,
   bladder: 0,
   bladderT: 0,
+  chew: 0,
+  chewT: 0,
+  soundRipple: 0,
 }
 
 export function updateLife(dt: number, excited: boolean) {
@@ -81,4 +84,10 @@ export function updateLife(dt: number, excited: boolean) {
   life.bladderT += dt / bladderPeriod
   const bt = life.bladderT % 1
   life.bladder = bt < 0.55 ? bt / 0.55 : Math.max(0, 1 - (bt - 0.55) / 0.45)
+
+  const chewPeriod = 1.8 / (1 + e * 0.5)
+  life.chewT += dt / chewPeriod
+  life.chew = 0.5 - 0.5 * Math.cos((life.chewT % 1) * TAU)
+
+  life.soundRipple = 0.35 + 0.35 * Math.sin(life.t * 8.5) * Math.sin(life.t * 3.1)
 }

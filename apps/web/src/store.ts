@@ -2,9 +2,9 @@ import { create } from 'zustand'
 import { PARTS } from './data'
 import { world } from './materials'
 
-export type Part = 'body' | 'arm' | 'eye' | 'heart' | 'lungs' | 'brain' | 'tummy' | 'bones' | 'kidneys'
+export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'heart' | 'lungs' | 'brain' | 'tummy' | 'bones' | 'kidneys'
 
-export const TOUR: Part[] = ['heart', 'lungs', 'brain', 'eye', 'arm', 'bones', 'tummy', 'kidneys']
+export const TOUR: Part[] = ['heart', 'lungs', 'brain', 'eye', 'ears', 'mouth', 'arm', 'bones', 'tummy', 'kidneys']
 
 interface State {
   welcome: boolean
@@ -87,7 +87,7 @@ export const useStore = create<State>((set, get) => ({
       const first = !visited.includes(part)
       const tourIdx = TOUR.indexOf(part)
       const handoff = first
-        ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Let's explore your ${part === 'eye' ? 'eyes' : part}! ${PARTS[part].emoji}`
+        ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Let's explore your ${part === 'eye' ? 'eyes' : part === 'ears' ? 'ears' : part}! ${PARTS[part].emoji}`
         : null
       set({
         part,
