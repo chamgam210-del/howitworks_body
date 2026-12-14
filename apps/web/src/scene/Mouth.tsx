@@ -77,6 +77,21 @@ function PatrolChewShieldLink() {
   )
 }
 
+function TongueSalivaTasteWetLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tongue = part === 'mouth' && sub === 'tongue'
+  const saliva = part === 'mouth' && sub === 'saliva'
+  if (!tongue && !saliva) return null
+  const taste = [V(0.06, 2.42, 0.3), V(0.04, 2.48, 0.32), V(0.02, 2.52, 0.33)]
+  return (
+    <>
+      <Pulses poly={taste} count={tongue && saliva ? 5 : 4} speed={0.12} size={0.012} color="#ff6b8a" sys="mouth" />
+      <Pulses poly={taste} count={3} speed={0.1} size={0.011} color="#b8f0ff" sys="mouth" phase={0.45} />
+    </>
+  )
+}
+
 function SalivaEnamelWetShieldLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -174,6 +189,9 @@ export function Mouth() {
     const teethOn = st.part === 'mouth' && st.sub === 'teeth'
     const platePrev = st.part === 'blood' && st.sub === 'platelets'
     toothMat.emissiveIntensity = thyLink || (teethOn && thyPrev) ? 0.14 + 0.12 * Math.sin(life.t * 2.5) : teethOn ? 0.12 : 0.08
+    const salivaOn = st.part === 'mouth' && st.sub === 'saliva'
+    const tongueOn = st.part === 'mouth' && st.sub === 'tongue'
+    tongueMat.emissiveIntensity = salivaOn || tongueOn ? 0.22 + 0.15 * Math.sin(life.t * 2) : 0.18
     const enamelOn = st.part === 'mouth' && st.sub === 'enamel'
     enamelMat.userData.mult = enamelOn ? 1 : platePrev ? 0.72 : thyLink || thyPrev ? 1 : teethOn ? 0.85 : 0.55
     enamelMat.emissiveIntensity = enamelOn
@@ -189,6 +207,7 @@ export function Mouth() {
 
   return (
     <>
+    <TongueSalivaTasteWetLink />
     <SalivaEnamelWetShieldLink />
     <LymphEnamelTonsilGateLink />
     <EnamelPatrolMouthGateLink />

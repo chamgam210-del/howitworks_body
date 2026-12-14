@@ -92,13 +92,19 @@ function Skeleton() {
     bone.userData.mult = a
     joint.userData.mult = a
     const hemiPrev = st.part === 'brain' && (st.sub === 'hemispheres' || !st.sub)
+    const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
     const memPrev = st.part === 'brain' && st.sub === 'memory'
     const cochHemi = st.part === 'ears' && st.sub === 'cochlea'
     const zapPrev = (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
     const skullOn = st.part === 'bones' && st.sub === 'skull'
-    skull.emissiveIntensity = zapPrev
-      ? 0.14 + 0.22 * Math.sin(life.t * (skullOn ? 5.5 : 4.5))
-      : hemiPrev || memPrev || cochHemi ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
+    skull.emissiveIntensity =
+      skullOn && hemiOn
+        ? 0.12 + 0.18 * Math.sin(life.t * 2.2)
+        : zapPrev
+          ? 0.14 + 0.22 * Math.sin(life.t * (skullOn ? 5.5 : 4.5))
+          : hemiPrev || memPrev || cochHemi
+            ? 0.08 + 0.1 * Math.sin(life.t * 1.8)
+            : 0
     const veinLeg = st.part === 'blood' && st.sub === 'veins'
     const legsOn = st.part === 'bones' && st.sub === 'legs'
     const legPump = (legsOn || veinLeg) && st.excite
@@ -710,6 +716,22 @@ function SkullZapsLink() {
   )
 }
 
+function SkullHemispheresHelmetSplitLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  if (!skull && !hemi) return null
+  const left = [V(-0.12, 2.98, 0.1), V(-0.1, 2.9, -0.04), V(-0.08, 2.86, -0.06)]
+  const right = [V(0.11, 2.94, 0.04), V(0.08, 2.88, -0.05), V(0.06, 2.86, -0.06)]
+  return (
+    <>
+      <Pulses poly={left} count={skull && hemi ? 5 : 4} speed={0.14} size={0.012} color="#ff9ecf" sys="brain" />
+      <Pulses poly={right} count={4} speed={0.14} size={0.012} color="#9ecbff" sys="brain" phase={0.5} />
+    </>
+  )
+}
+
 function SkullBrainLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -945,6 +967,22 @@ function NephronAdhReclaimLink() {
   const path = [V(-0.2, 1.52, -0.08), V(-0.16, 1.58, 0.04), V(-0.1, 1.66, 0.14), V(-0.06, 1.72, 0.18)]
   return (
     <Pulses poly={path} count={neph && adh ? 6 : neph || adh ? 5 : 3} speed={adh ? 0.18 : 0.14} size={0.012} color="#74c0fc" sys="kidneys" phase={0.25} />
+  )
+}
+
+function FilterAdhCoachRingLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && sub === 'filter'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!filt && !adh) return null
+  const ring = [V(-0.2, 1.56, -0.08), V(-0.18, 1.62, 0.02), V(-0.14, 1.68, 0.1), V(-0.1, 1.72, 0.14)]
+  const spd = 0.13 + life.bladder * 0.1 + (adh ? 0.06 : 0)
+  return (
+    <>
+      <Pulses poly={ring} count={filt && adh ? 6 : 5} speed={spd} size={0.012} color="#c678dd" sys="kidneys" />
+      <Pulses poly={ring} count={4} speed={spd * 0.9} size={0.011} color="#74c0fc" sys="kidneys" phase={0.48} />
+    </>
   )
 }
 
@@ -1878,11 +1916,13 @@ export function Organs() {
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
       <HemispheresSpinalLRHighwayLink />
       <StressPacemakerSprintLubLink />
       <MemorySpinalRecallCoachLink />
       <SkullBrainLink />
+      <SkullHemispheresHelmetSplitLink />
       <SkullZapsLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />
