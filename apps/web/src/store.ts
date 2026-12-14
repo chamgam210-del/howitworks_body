@@ -113,17 +113,17 @@ export const useStore = create<State>((set, get) => ({
   setSub: (sub) => {
     const common: Record<string, string> = {
       cornea: '💎 **Flashlight** — white glare zips dome → pupil while iris pins down.',
-      pupil: '⚫ Flashlight mirrors **Cornea** — same white streaks through the clear dome.',
+      pupil: '⚫ Stress Jump! dilates — HUD puff **dilate · sprint** with Hormones → Adrenal.',
       lens: '🔍 **Cornea** sends steady arcs through the lens — Flashlight still sharpens rays.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
-      retina: '🎞️ Steady gold highway to Brain → Memory — Jump! still speeds sight zips.',
+      retina: '🎞️ Optic gold forks Brain → Two halves — Memory lobe steady arc too.',
       melanin: '☀️ Golden vitamin arc to Hormones → Thyroid — steady without Jump!.',
     }
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
-        gut: '🌀 Green peristalsis chains from Mouth → Chew/Teeth — orange bolus into the coil.',
+        gut: '🌀 Green squeeze meets Blood → Veins blue return — Tummy coil peristalsis highway.',
         stomach: '🍊 Bolus mixer + yellow **Bile** duct preview from gall sac.',
         bile: '💛 Yellow meets gold enzymes on Tummy → Pancreas duodenum duct.',
         pancreas: '🍬 Bile & gallbladder yellow drips link into enzyme duct — fat + chemistry.',
@@ -131,9 +131,9 @@ export const useStore = create<State>((set, get) => ({
       },
       brain: {
         balance: '⚖️ Canal wobble + **Cerebellum** chip — purple bridge from Ears → Semicircular canals.',
-        memory: '🧠 Steady optic arc from Eye → Retina — Bones → Skull wraps same spark.',
+        memory: '🧠 Gold sight arc splits Brain → Two halves pink/blue — Eye → Retina steady.',
         cerebellum: '🎳 Purple reflex arc toward Nerves → Reflex — canal wobble from Ears → Semicircular canals.',
-        hemispheres: '🌓 Pink/blue split mirrors Brain → Neurons yellow zaps on both halves.',
+        hemispheres: '🌓 Yellow stem from Ears → Cochlea forks pink/blue — Retina arc too.',
         zaps: '⚡ Matched spark trains on Brain → Two halves — Nerves → Action potentials stem too.',
       },
       hormones: {
@@ -141,7 +141,7 @@ export const useStore = create<State>((set, get) => ({
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — cyan airway streaks widen bronchi; Lungs → Airways preview.',
         stress: '🔥 HUD climb — Muscles → Cardiac surges red with ventricle Jump!.',
-        thyroid: '🦋 Iodine from Teeth + golden sun arc from Skin → Melanin.',
+        thyroid: '🦋 Metabolic HUD tint — Heart → Two loops + Blood → Cells factory rhythm.',
       },
       nerves: {
         myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
@@ -159,22 +159,22 @@ export const useStore = create<State>((set, get) => ({
         pacemaker: '💛 Gold zips reach Ventricles — Ears → Eardrum wiggles same beat, Sounds off.',
         ventricles: '💪 Pacemaker spark lands on walls; Blood → Arteries surges each squeeze.',
         atria: '🫁 Dual arcs: blue toward lungs + pink return on inhale with Lung loop.',
-        valves: '🚪 Dub gold hits flaps with Pacemaker timing — Ears → Eardrum sync, Sounds off.',
+        valves: '🚪 Dub flaps bridge Heart → Two loops blue pulmonary leg on inhale.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
-        circulation: '🔁 HUD tint **two loops** — Heart & lung icons pulse pump vs breath.',
+        circulation: '🔁 Two-loop HUD + thyroid metabolic tint — ribs widen air path.',
       },
       blood: {
-        lymph: '💧 Steady patrol arc — Platelets chip lights same green node highway.',
+        lymph: '💧 Green drain highway — Kidneys → Filtration glomerulus filter preview.',
         capillaries: '🕸️ Jump! — green waste zips race mesh → Kidneys → Nephron.',
         arteries: '🔴 Aortic root syncs Heart → Ventricles — Jump! squeezes harder.',
-        platelets: '🩹 Amber zips dock Kidneys → Filtration glomerulus — plug-the-leak preview.',
-        cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
+        platelets: '🩹 Amber femur trail from Bones → Marrow — docks Filtration knob.',
+        cells: '💌 HUD puff **marrow factory** — Jump! **factory surge** with Marrow chip.',
         veins: '⬅️ Blue reclaim meets Kidneys → Nephron / Filtration capillary mesh.',
         pulmonary: '🫁 Pink return + HUD **two loops** puff with Heart → Two loops.',
       },
       ears: {
         drum: '🥁 SA gold traces lub-dub — Heart → Pacemaker or Valves, Sounds off.',
-        cochlea: '🐚 Hearing stem + purple bridge to Ears → Semicircular canals.',
+        cochlea: '🐚 Yellow stem splits Brain → Two halves — Sounds on speeds pink/blue.',
         balance: '⚖️ Canal sway + yellow↔purple cochlea link — same inner ear bundle.',
         brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
       },
@@ -188,7 +188,7 @@ export const useStore = create<State>((set, get) => ({
         nephron: '🔬 Blue tubule reclaim + heart HUD ring — pair Kidneys → ADH & water.',
         filter: '🔬 Blood → Platelets amber docks glomerulus — then open Nephron coil.',
         bladder: '🎈 HUD puff **% full** — ADH & water tells you **hold** when swollen.',
-        out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
+        out: '🚽 HUD **drain · %** puff while ureter pulses — Bladder balloon falls.',
       },
       muscles: {
         smooth: '🌊 Belly band ripples with Lungs → Diaphragm on every inhale — Jump! optional.',
@@ -198,14 +198,14 @@ export const useStore = create<State>((set, get) => ({
       mouth: {
         chew: '🍊 Orange bolus chains into green peristalsis on Tummy → Intestines.',
         teeth: '🦷 Enamel glow + pink iodine trail — Hormones → Thyroid butterfly lights.',
-        saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
+        saliva: '💧 HUD **dry · conserve** pairs Kidneys → ADH & water reclaim.',
       },
       bones: {
-        skull: '💀 Gold memory spark through bone — open Brain → Memory or Two halves.',
+        skull: '💀 Helmet zaps mirror Brain → Neurons stem through the bone shell.',
         joints: '🫧 Sky-blue growth pulses from Hormones → Pituitary — cartilage cartoon.',
-        marrow: '🩸 Red Jump! rush + steady amber trail to Blood → Platelets.',
+        marrow: '🩸 HUD **marrow factory** — Blood → Platelets amber highway out.',
         spine: '🪜 Yellow zips inside stack — Nerves → Spinal cord preview.',
-        ribs: '🫁 Cyan airway pulses up sternum — pair Lungs → Airways bronchi.',
+        ribs: '🫁 Sternum arc meets Heart → Two loops pulmonary tint on breath.',
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },
       skin: {
