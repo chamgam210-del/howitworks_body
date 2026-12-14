@@ -91,6 +91,24 @@ function SignalsPupilSprintDubLink() {
   )
 }
 
+function ReflexSignalsStemSprintLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const sig = part === 'nerves' && sub === 'signals'
+  const reflex = part === 'nerves' && sub === 'reflex'
+  if (!sig && !reflex) return null
+  const sprint = [V(0.1, 2.88, -0.05), V(0.06, 2.62, -0.06), V(0.02, 2.42, -0.04), V(0, 2.35, -0.05), V(0.08, 2.15, -0.05)]
+  const jump = excite && (sig || reflex)
+  const spd = jump ? 0.78 + life.excite * 0.22 : 0.36
+  return (
+    <>
+      <Pulses poly={sprint} count={jump ? 7 : 5} speed={spd} size={0.014} color="#fff36b" sys="nerves" />
+      <Pulses poly={sprint} count={4} speed={spd * 1.12} size={0.012} color="#ffec99" sys="nerves" phase={0.48} />
+    </>
+  )
+}
+
 function SignalsReflexStemArcLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -251,6 +269,7 @@ export function Nerves() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <SignalsPupilSprintDubLink />
+      <ReflexSignalsStemSprintLink />
       <SignalsReflexStemArcLink />
       <SignalsSpinalStemSplitLink />
       <ZapsSignalsStemLink />

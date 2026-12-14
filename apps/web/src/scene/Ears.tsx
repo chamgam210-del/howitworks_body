@@ -180,6 +180,22 @@ function ValvesCochleaDubSpinLink() {
   )
 }
 
+function CochleaValvesDubWiggleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const coch = part === 'ears' && sub === 'cochlea'
+  if (!valves && !coch) return null
+  const wiggle = [V(0.04, 1.98, 0.1), V(-0.06, 2.32, 0.06), V(-0.22, 2.62, 0.02), V(-0.33, 2.84, -0.05)]
+  const dubSpd = 0.21 + life.vent * 0.44
+  return (
+    <>
+      <Pulses poly={wiggle} count={valves && coch ? 6 : 5} speed={dubSpd} size={0.013} color="#ffd8a8" sys="heart" phase={0.54} />
+      <Pulses poly={wiggle} count={4} speed={dubSpd * 1.08} size={0.012} color="#b8f2ff" sys="ears" phase={0.58} />
+    </>
+  )
+}
+
 function DrumValvesDubWiggleLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -552,6 +568,7 @@ export function Ears() {
       </mesh>
       <ValveDrumLink />
       <ValvesDrumDubLubLink />
+      <CochleaValvesDubWiggleLink />
       <DrumValvesDubWiggleLink />
       <ValvesCochleaDubSpinLink />
       <DrumCochleaDubLubLink />

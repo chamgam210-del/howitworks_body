@@ -1968,6 +1968,54 @@ function AtriaVentricleFillSurgeLink() {
   )
 }
 
+function AtriaVentricleFillWaveLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!atria && !vent) return null
+  const wave = [V(-0.08, 2.05, 0.09), V(-0.04, 2.02, 0.11), V(0.0, 1.99, 0.13), V(0.04, 1.97, 0.14)]
+  const spd = 0.18 + life.atria * 0.28 + life.breath * 0.16 + (1 - life.vent) * 0.08
+  return (
+    <>
+      <Pulses poly={wave} count={atria && vent ? 7 : 6} speed={spd} size={0.013} color="#ff9ab8" sys="heart" phase={0.08} />
+      <Pulses poly={wave} count={5} speed={spd * 1.05} size={0.012} color="#ffb3c7" sys="heart" phase={0.42} />
+    </>
+  )
+}
+
+function FilterBladderCoilDrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  if (!filt && !bladder) return null
+  const coil = [V(-0.2, 1.54, -0.1), V(-0.16, 1.48, -0.04), V(-0.1, 1.4, 0.02), V(-0.04, 1.32, 0.06), V(0, 1.28, 0.06), V(-0.06, 1.38, 0.0)]
+  const spd = 0.1 + life.bladder * 0.15 + life.vent * 0.06
+  return (
+    <>
+      <Pulses poly={coil} count={filt && bladder ? 7 : 6} speed={spd} size={0.012} color="#b197fc" sys="kidneys" />
+      <Pulses poly={coil} count={4} speed={spd * 0.88} size={0.011} color="#63e6be" sys="kidneys" phase={0.48} />
+    </>
+  )
+}
+
+function MemorySkullCrestRecallNestLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mem = part === 'brain' && sub === 'memory'
+  const skull = part === 'bones' && sub === 'skull'
+  if (!mem && !skull) return null
+  const crest = [V(0, 2.86, -0.06), V(-0.06, 2.94, 0.04), V(-0.1, 2.99, 0.08), V(-0.12, 3.0, 0.1)]
+  const spd = 0.12 + life.breath * 0.14 + (mem ? 0.04 : 0)
+  return (
+    <>
+      <Pulses poly={crest} count={mem && skull ? 7 : 6} speed={spd} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={crest} count={5} speed={spd * 0.94} size={0.011} color="#fff0c0" sys="limbBones" phase={0.32} />
+    </>
+  )
+}
+
 function NephronBladderTubuleDrainLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2456,6 +2504,7 @@ export function Organs() {
       <SkullSpineCrestStackLink />
       <FilterNephronPressureCoilLink />
       <FilterBladderDrainRingLink />
+      <FilterBladderCoilDrainLink />
       <FilterOutPurpleDrainLink />
       <AdhFilterCoilRingLink />
       <FilterAdhCoachRingLink />
@@ -2472,6 +2521,7 @@ export function Organs() {
       <SkullMemoryHelmetRecallLink />
       <SkullMemoryHelmetCrestLink />
       <MemorySkullCrestRecallLink />
+      <MemorySkullCrestRecallNestLink />
       <SkullZapsLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />
@@ -2519,6 +2569,7 @@ export function Organs() {
       <AtriaPulmonaryLink />
       <AtriaVentricleFillLink />
       <AtriaVentricleFillSurgeLink />
+      <AtriaVentricleFillWaveLink />
       <ValveAtriaBackpressureLink />
       <DiaphragmAtriaInhaleLink />
       <AtriaAirwayLink />
