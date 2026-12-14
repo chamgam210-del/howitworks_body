@@ -67,14 +67,14 @@ function CircuitView({ c }: { c: Circuit }) {
   const full = useMemo(() => new THREE.CatmullRomCurve3([...c.out, ...c.back], false, 'centripetal'), [c])
   const outGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.out, false, 'centripetal'), 24, c.r * 0.45, 5, false), [c])
   const backGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.back, false, 'centripetal'), 24, c.r * 0.45, 5, false), [c])
-  const m = useMemo(
-    () => ({
-      a: sysMat('vessels', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.58, emissiveIntensity: 0.22 }),
-      b: sysMat('vessels', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.58, emissiveIntensity: 0.22 }),
-      cell: sysMat('vessels', '#ffffff', { emissive: new THREE.Color(c.pulm ? '#9ec5ff' : '#ffaaaa'), emissiveIntensity: 0.55 }),
-    }),
-    [c]
-  )
+  const m = useMemo(() => {
+    const warm = c.pulm ? '#6eb5ff' : '#ff7070'
+  return {
+      a: sysMat('vessels', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.62, emissiveIntensity: 0.26 }),
+      b: sysMat('vessels', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.62, emissiveIntensity: 0.26 }),
+      cell: new THREE.MeshBasicMaterial({ color: warm, toneMapped: false, transparent: true, opacity: 0.92 }),
+    }
+  }, [c])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
   useFrame((_, dt) => {

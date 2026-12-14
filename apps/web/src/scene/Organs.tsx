@@ -23,7 +23,7 @@ function Ribcage() {
   const gap = 0.32
   useFrame(() => {
     const b = life.breath
-    g.current.scale.set(1 + 0.04 * b, 1 + 0.01 * b, 1 + 0.07 * b)
+    g.current.scale.set(1 + 0.06 * b, 1 + 0.02 * b, 1 + 0.1 * b)
   })
   const tap = insideTap('ribs', 'lungs')
   return (
@@ -136,9 +136,10 @@ function Lungs() {
 
   useFrame((_, dt) => {
     const b = life.breath
-    l.current.scale.set(0.17 * (1 + 0.16 * b), 0.31 * (1 + 0.1 * b), 0.15 * (1 + 0.22 * b))
-    r.current.scale.set(0.17 * (1 + 0.16 * b), 0.31 * (1 + 0.1 * b), 0.15 * (1 + 0.22 * b))
-    sacs.current.forEach((s) => s && s.scale.setScalar(1 + 0.4 * b))
+    l.current.scale.set(0.17 * (1 + 0.24 * b), 0.31 * (1 + 0.16 * b), 0.15 * (1 + 0.32 * b))
+    r.current.scale.set(0.17 * (1 + 0.24 * b), 0.31 * (1 + 0.16 * b), 0.15 * (1 + 0.32 * b))
+    sacs.current.forEach((s) => s && s.scale.setScalar(1 + 0.55 * b))
+    sacMat.emissiveIntensity = 0.2 + 0.35 * b
     off.current += life.flow * dt * 0.28
     for (let k = 0; k < 2; k++) {
       for (let i = 0; i < N; i++) {

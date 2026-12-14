@@ -289,7 +289,7 @@ export default function Scene() {
       <Flash />
       {fx && <Backdrop />}
       {fx && (
-        <EffectComposer multisampling={0} enableNormalPass={false}>
+        <EffectComposer multisampling={dpr >= 1.75 ? 4 : 0} enableNormalPass={false}>
           <Bloom mipmapBlur luminanceThreshold={0.86} luminanceSmoothing={0.18} intensity={0.42} radius={0.75} />
           <ToneMapping mode={ToneMappingMode.NEUTRAL} />
           <SMAA />
