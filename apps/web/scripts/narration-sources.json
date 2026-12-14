@@ -418,7 +418,12 @@
       [
         "airbloodfix",
         "Air–blood fix",
-        "Air–blood fix is the barrier seal after exchange fix — the air–blood plane locked for life. Peel the pale **barrier seal** on **Exchange fix** **steady bead** — mesh nest."
+        "Air–blood fix is the barrier seal after exchange fix — the air–blood plane locked for life. Peel **barrier seal**, then tap **plane lock** **plane pin** that pins the plane — seal → pin, one nest."
+      ],
+      [
+        "planelock",
+        "Plane lock",
+        "Plane lock is the plane pin after air–blood fix — the air–blood plane pinned shut. Peel the pale **plane pin** on **Air–blood fix** **barrier seal** — mesh nest."
       ],
       [
         "macrophage",
@@ -915,7 +920,12 @@
       [
         "coincok",
         "Coinc OK",
-        "Coinc OK is the window pass after timing OK — coincidence cleared to fire. Peel the bright **window pass** on **Timing OK** **beat clear** — mesh nest."
+        "Coinc OK is the window pass after timing OK — coincidence cleared to fire. Peel **window pass**, then tap **fire go** **spike launch** that launches the spike — pass → launch, one nest."
+      ],
+      [
+        "firego",
+        "Fire go",
+        "Fire go is the spike launch after coinc OK — the spike cleared to leave the calyx. Peel the bright **spike launch** on **Coinc OK** **window pass** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1281,7 +1291,12 @@
       [
         "chewok",
         "Chew OK",
-        "Chew OK is the cycle go after bite OK — the chew cycle greenlit. Peel the green **cycle go** on **Bite OK** **chew ready** — mesh nest."
+        "Chew OK is the cycle go after bite OK — the chew cycle greenlit. Peel **cycle go**, then tap **chew run** **cycle spin** that spins the cycle — go → spin, one nest."
+      ],
+      [
+        "chewrun",
+        "Chew run",
+        "Chew run is the cycle spin after chew OK — the chew cycle spinning under load. Peel the green **cycle spin** on **Chew OK** **cycle go** — mesh nest."
       ],
       [
         "tongue",
@@ -1789,7 +1804,12 @@
       [
         "whereok",
         "Where OK",
-        "Where OK is the space clear after side OK — the where cleared for maps upstream. Peel the deep **space clear** on **Side OK** **laterality clear** — mesh nest."
+        "Where OK is the space clear after side OK — the where cleared for maps upstream. Peel **space clear**, then tap **map ready** **grid arm** that arms the map — clear → arm, one nest."
+      ],
+      [
+        "mapready",
+        "Map ready",
+        "Map ready is the grid arm after where OK — the auditory map armed with a cleared where. Peel the deep **grid arm** on **Where OK** **space clear** — mesh nest."
       ],
       [
         "nigra",
