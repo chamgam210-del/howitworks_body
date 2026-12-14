@@ -1298,6 +1298,54 @@ function CirculationRibsSternumPumpLink() {
   )
 }
 
+function AtriaCirculationFillEchoLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!atria && !circ) return null
+  const fill = [V(-0.22, 1.9, 0.02), V(-0.14, 1.98, 0.06), V(-0.08, 2.04, 0.08), V(0.02, 2.06, 0.1)]
+  const spd = 0.14 + life.atria * 0.34 + life.breath * 0.18
+  return (
+    <>
+      <Pulses poly={fill} count={atria && circ ? 6 : 5} speed={spd} size={0.013} color="#ff9ab8" sys="heart" />
+      <Pulses poly={fill} count={4} speed={spd * 1.02} size={0.012} color="#6eb5ff" sys="heart" phase={0.32} />
+    </>
+  )
+}
+
+function BladderAdhHoldRingLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!bladder && !adh) return null
+  const ring = [V(-0.2, 1.54, -0.1), V(-0.14, 1.42, 0.0), V(-0.04, 1.3, 0.06), V(0, 1.26, 0.06), V(-0.08, 1.36, -0.02)]
+  const spd = 0.12 + life.bladder * 0.16 + (adh ? 0.05 : 0)
+  return (
+    <>
+      <Pulses poly={ring} count={bladder && adh ? 6 : 5} speed={spd} size={0.012} color="#e8b4f8" sys="kidneys" />
+      <Pulses poly={ring} count={4} speed={spd * 0.88} size={0.011} color="#74c0fc" sys="kidneys" phase={0.52} />
+    </>
+  )
+}
+
+function SkullSpineCrestStackLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const spine = part === 'bones' && sub === 'spine'
+  if (!skull && !spine) return null
+  const crest = [V(0, 2.86, -0.06), V(0, 2.45, -0.06), V(0, 2.05, -0.07), V(0, 1.55, -0.07)]
+  const spd = 0.13 + life.breath * 0.14
+  return (
+    <>
+      <Pulses poly={crest} count={skull && spine ? 6 : 5} speed={spd} size={0.013} color="#fff0c0" sys="limbBones" />
+      <Pulses poly={crest} count={4} speed={spd * 0.96} size={0.012} color="#ffe066" sys="spine" phase={0.3} />
+    </>
+  )
+}
+
 function VesselsAtriaReturnWaveLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2016,7 +2064,9 @@ export function Organs() {
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <AtriaCirculationFillEchoLink />
       <SpineMemoryCanalRecallLink />
+      <SkullSpineCrestStackLink />
       <FilterNephronPressureCoilLink />
       <AdhFilterCoilRingLink />
       <FilterAdhCoachRingLink />
@@ -2044,6 +2094,7 @@ export function Organs() {
       <AirwaysCirculationLink />
       <HemispheresZapsLink />
       <BladderAdhLink />
+      <BladderAdhHoldRingLink />
       <CerebellumReflexLink />
       <NephronAdhTubuleRingLink />
       <NephronAdhReclaimLink />
