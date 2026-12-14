@@ -118,7 +118,7 @@ export const useStore = create<State>((set, get) => ({
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 Purple ear-loop preview — open Ears → Semicircular canals in sync.',
-      retina: '🎞️ Optic gold forks Brain → Two halves — Memory lobe steady arc too.',
+      retina: '↩️ HUD **ray trace out** — gold bounce to Eye → Cornea dome.',
       melanin: '☀️ HUD **vitamin trail** — dual arcs to Hormones → Thyroid butterfly.',
     }
     const byPart: Record<string, Record<string, string>> = {

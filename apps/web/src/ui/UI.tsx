@@ -110,6 +110,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🤸 Canal coach', part: 'ears', sub: 'balance', handoff: '🤸 **spin coach** Jump! to Brain → Cerebellum.' },
   { label: '🕸️ Artery mesh leg', part: 'blood', sub: 'arteries', handoff: '🕸️ HUD **mesh leg** into Capillaries.' },
   { label: '🌊 Post-meal wave', part: 'muscles', sub: 'smooth', handoff: '🌊 Pancreas insulin **post-meal wave**.' },
+  { label: '↩️ Retina cornea ray', part: 'eye', sub: 'retina', handoff: '↩️ Gold ray traces back to Cornea — Lens path too.' },
+  { label: '💦 Urethra sweat budget', part: 'kidneys', sub: 'out', handoff: '💦 **water budget** pairs Skin → Sweat vs ADH.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -1209,6 +1211,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
             handoff: '🎞️ Yellow zips race sight toward memory sparkles.',
           }),
       },
+      {
+        key: 'cornea-ray',
+        label: '↗ Ray bounce: Eye → Cornea',
+        onClick: () => {
+          st().setSub('cornea')
+          useStore.setState({ handoff: '↩️ Gold **ray trace out** reverses through the clear dome.' })
+        },
+      },
     )
   }
   if (part === 'mouth' && sub === 'saliva') {
@@ -1670,6 +1680,15 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           useStore.setState({
             handoff: '🚽 Puff reads **drain · %** while the purple balloon shrinks.',
           }),
+      },
+      {
+        key: 'sweat-budget',
+        label: '↗ Balance: Skin → Sweat',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('sweat')
+          useStore.setState({ handoff: '💦 **water budget** on sweat — ADH conserve on kidneys.' })
+        },
       },
     )
   }
@@ -2381,7 +2400,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'blood' && sub === 'veins' && !excite) return 'Blue reclaim zips meet Kidneys → Nephron tubule mesh. 💧'
   if (part === 'kidneys' && sub === 'adh' && !excite) return 'Puff **conserve** / **hold** + bladder % — open Bladder balloon. 💧'
   if (part === 'kidneys' && sub === 'nephron' && !excite) return 'Tubule reclaim motes + heart HUD ring — pair ADH chip. 🔬'
-  if (part === 'skin' && sub === 'sweat' && !excite) return 'HUD puff **budget** — Jump! for **cool** beads + Kidneys → ADH conserve. 💦'
+  if (part === 'skin' && sub === 'sweat' && !excite) return 'HUD **water budget** — pair Kidneys → Urethra drain side. 💦'
   if (part === 'skin' && sub === 'sweat' && excite) return 'HUD reads **cool** — ADH side still **conserve** on Kidneys chip. 💦'
   if (part === 'brain' && sub === 'zaps') return 'Open Nerves → Action potentials — stem zips down and back up. ⚡'
   if (part === 'nerves' && sub === 'signals') return 'Brain → Neurons adds a second train on the cord stem. 💥'
@@ -2401,7 +2420,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'nerves' && sub === 'myelin') return 'Touch preview on Skin → Touch — sensory streak from dermis. 🧈'
   if (part === 'kidneys' && sub === 'out') return 'HUD **drain · %** puff while ureter pulses — bladder shrinks. 🚽'
   if (part === 'kidneys' && sub === 'bladder') return 'HUD puff **% full** — ADH chip says **hold** when swollen. 🫧'
-  if (part === 'kidneys' && sub === 'out') return 'Open Bladder — ureter drips + swell tell the storage story. 🚽'
   if (part === 'eye' && sub === 'lens' && !flashOn) return 'Tap Flashlight — lens accommodates; rays meet at one point. 🔦'
   if (part === 'lungs' && sub === 'airways') return 'Cyan bronchi bridge Heart → Two loops on inhale — tap the fork. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && soundOn) return 'HUD **live map** — spiral motes race with Sounds on. 🎹'
@@ -2431,7 +2449,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'bones' && sub === 'marrow') return 'Jump! **factory surge** — red cells race with Blood → Cells. 🩸'
   if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
   if (part === 'eye' && sub === 'pupil' && !flashOn) return 'Stress Jump! — HUD **dilate · sprint** with Hormones chip. 👁'
-  if (part === 'eye' && sub === 'retina' && !excite) return 'Gold optic arc forks Brain → Two halves pink/blue. 🎞️'
+  if (part === 'eye' && sub === 'retina' && !excite) return 'HUD **ray trace out** — gold bounce to Eye → Cornea. ↩️'
   if (part === 'blood' && sub === 'cells' && !excite) return 'HUD puff **marrow factory** — Jump! **factory surge** with Marrow. 🏭'
   if (part === 'bones' && sub === 'ribs') return 'Rib expand bridges Heart → Two loops pulmonary HUD. 🫁'
   if (part === 'eye' && sub === 'cornea' && !flashOn) return 'Tap Flashlight — rays sharpen; pair Pupil chip. 🔦'
