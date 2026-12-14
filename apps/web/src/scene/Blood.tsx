@@ -271,6 +271,38 @@ function ImmuneTraffic() {
   )
 }
 
+function CapillarySmoothLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cap = part === 'blood' && sub === 'capillaries'
+  const smooth = part === 'muscles' && sub === 'smooth'
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  if (!cap && !smooth && !gut) return null
+  const belly = [V(0.04, 1.54, 0.08), V(0.12, 1.62, 0.08), V(0.22, 1.72, 0.1), V(0.28, 1.74, 0.12)]
+  const spd = 0.12 + (smooth || gut ? 0.06 : 0.04)
+  return (
+    <>
+      <Pulses poly={belly} count={cap && (smooth || gut) ? 6 : 5} speed={spd} size={0.012} color="#ffa8a8" sys="vessels" />
+      <Pulses poly={belly} count={4} speed={spd * 0.85} size={0.011} color="#7bd34a" sys="gut" phase={0.35} />
+    </>
+  )
+}
+
+function LymphSalivaLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lymph = part === 'blood' && sub === 'lymph'
+  const saliva = part === 'mouth' && (sub === 'saliva' || sub === 'chew')
+  if (!lymph && !saliva) return null
+  const tonsil = [V(0.08, 2.64, 0.36), V(0.1, 2.48, 0.3), V(0.11, 2.15, 0.24), V(0.12, 1.92, 0.26)]
+  return (
+    <>
+      <Pulses poly={tonsil} count={lymph && saliva ? 6 : 5} speed={saliva ? 0.14 : 0.11} size={0.012} color="#b8f0ff" sys="mouth" />
+      <Pulses poly={tonsil} count={4} speed={0.1} size={0.011} color="#8ce99a" sys="immune" phase={0.42} />
+    </>
+  )
+}
+
 function LymphDefenseLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -594,13 +626,23 @@ function CapillaryMesh() {
   useFrame(() => {
     const st = useStore.getState()
     const on = st.part === 'blood' && st.sub === 'capillaries'
+    const smoothPrev = st.part === 'muscles' && st.sub === 'smooth'
+    const gutPrev = st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')
     const filterLink = st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')
     const nephron = st.part === 'kidneys' && st.sub === 'nephron'
     const capJump = st.excite && (on || filterLink || nephron)
-    mat.userData.mult = on ? 1 : filterLink ? 0.52 : 0.12
+    mat.userData.mult = on ? 1 : smoothPrev || gutPrev ? 0.68 : filterLink ? 0.52 : 0.12
     mat.emissiveIntensity = capJump
       ? 0.34 + 0.2 * life.excite + 0.1 * Math.sin(life.t * 4)
-      : nephron || on ? 0.28 + 0.15 * Math.sin(life.t * 2.5) : filterLink ? 0.22 : 0.15
+      : on && (smoothPrev || gutPrev)
+        ? 0.32 + 0.14 * Math.sin(life.t * 2.2)
+        : nephron || on
+          ? 0.28 + 0.15 * Math.sin(life.t * 2.5)
+          : filterLink
+            ? 0.22
+            : smoothPrev || gutPrev
+              ? 0.2 + 0.1 * Math.sin(life.t * 1.8)
+              : 0.15
     if (!im.current) return
     const t = life.t
     for (let i = 0; i < sites.length; i++) {
@@ -632,6 +674,8 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <CapillarySmoothLink />
+      <LymphSalivaLink />
       <HormonePlasmaPreview />
       <CortisolSurge />
       <AdrenalStressNerveLink />

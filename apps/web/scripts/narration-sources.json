@@ -11,7 +11,7 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Blood → **Lung loop** adds a second **return** pulse train into the left atrium — speed tracks **inhale** so oxygenated blood arrival matches breathing."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Blood → **Lung loop** adds a second **return** pulse train into the left atrium — speed tracks **inhale** so oxygenated blood arrival matches breathing. Lungs → **Airways** pairs sky wind zips with pink inhale return — HUD puff **inhale return** / **air meets heart**."
       ],
       [
         "ventricles",
@@ -72,12 +72,12 @@
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Kidneys → **Nephron** sends steady pink glomerulus pulses; press **Jump!** for green waste zips racing capillary mesh → nephron knob. Watch faint green lymph motes too (**Lymph**)."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Muscles → **Smooth** and Tummy → **Intestines** preview red+green belly delivery zips — HUD puff **mesh delivery**. Kidneys → **Nephron** still sends steady pink glomerulus pulses; press **Jump!** for green waste zips racing capillary mesh → nephron knob."
       ],
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Kidneys → **Filtration** sends immune green zips to the glomerulus — cartoon checkpoint at the kidney filter."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Saliva** or **Chew** adds sky+green tonsil cartoon — HUD puff **tonsil patrol**. Kidneys → **Filtration** still sends immune green zips to the glomerulus."
       ]
     ]
   },
@@ -88,7 +88,7 @@
       [
         "airways",
         "Airways",
-        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Heart → **Two loops** bridges wind to the blue pulmonary leg — inhale meets lung circulation without Jump!. Bones → **Rib cage** still expands with breath."
+        "Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. Heart → **Atria** pairs wind-to-chamber zips with inhale-timed return — same HUD puff **inhale return** as the atria chip. Heart → **Two loops** still bridges the blue pulmonary leg. Bones → **Rib cage** expands with breath."
       ],
       [
         "sacs",
@@ -114,7 +114,7 @@
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. **Jump!** on this chip dilates wide; paired with Hormones → **Stress** the HUD puff reads **dilate · sprint** while ❤️/🫁 sprint too. Hormones → **Adrenals** sends steady purple dilate zips to the eye without Jump!."
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. **Jump!** dilates wide; Hormones → **Stress** pairs HUD puff **dilate · sprint**. Nerves → **Reflex arc** shares a gold blink arc toward the eye — watch the lid snap on **blink arc**. Hormones → **Adrenals** still sends purple dilate zips without Jump!."
       ],
       [
         "lens",
@@ -145,7 +145,7 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums. Brain → **Two halves** splits hearing into pink-left and blue-right map zips along the auditory stem. Ears → **Semicircular canals** still bridges balance — same vestibulocochlear bundle."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. **Sounds** off: spiral **pitch map** zips still crawl the coil — HUD puff **pitch map** (no Jump! needed). Turn **Sounds** on for **live map** plus yellow stem to the brain. Brain → **Two halves** splits hearing into pink-left and blue-right map zips along the auditory stem."
       ],
       [
         "balance",
@@ -181,12 +181,12 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Orange bolus dots slide toward the stomach — Tummy → **Intestines** picks them up with a green peristalsis bridge while this chip is open. Cyan **airway** bubbles preview toward the lungs while you chew."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Orange bolus dots slide toward the stomach — Tummy → **Intestines** picks them up with a green peristalsis bridge while this chip is open. Blood → **Lymph** previews tonsil patrol — puff **tonsil gate**. Cyan **airway** bubbles still reach the lungs while you chew."
       ],
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Saliva helps neutralize harsh stomach acid — a faint cyan trail reaches Tummy → **Stomach** when this chip is open. Pair with Kidneys → **ADH & water**: HUD puff **dry · conserve** here; ADH adds **dry mouth** on its chip when you save water."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Blood → **Lymph** draws sky+green tonsil patrol zips beside the throat gate — immune cartoon without Jump!. Kidneys → **ADH & water** pairs HUD puff **dry · conserve** here; ADH adds **dry mouth** when you save water."
       ]
     ]
   },
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Blood → **Veins** previews the sluggish blue return loop after digestion. Lungs → **Diaphragm** still locks belly+dome pulses to inhale."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Blood → **Capillaries** brightens the belly nutrient mesh — puff **cap mesh preview**. Blood → **Veins** still previews sluggish blue return after digestion."
       ],
       [
         "fiber",
@@ -249,7 +249,7 @@
       [
         "zaps",
         "Neurons",
-        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync — open either chip to see the matched spark trains. Bones → **Skull** helmets the sparks with yellow crest zips when you open either chip."
+        "Neurons fire all-or-nothing electrical spikes; synapses pass chemical messages to the next cell. A reflex can loop through the spinal cord before the brain fully “feels” it — still lightning fast. Brain → **Two halves** mirrors yellow zaps on pink and blue hemispheres in sync. Bones → **Skull** helmets the sparks with yellow crest zips — open either chip for the matched sparkle train."
       ],
       [
         "memory",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Brain → **Cerebellum** wobbles faster on this chip — motor timing coach without full consciousness. **Jump!** sprints both arcs."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Eye → **Pupil** shares a gold blink arc — lid snaps faster here; puff **blink arc** / **reflex zip** on Jump!. Brain → **Cerebellum** wobbles faster — motor timing coach without full consciousness."
       ]
     ]
   },
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Heart → **Two loops** and Blood → **Cells** share pink metabolic pulses and a warmer HUD tint. Skin → **Melanin** adds a golden sun-vitamin arc without Jump!."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Hormones → **Chemical signals** adds gold→pink broadcast zips and HUD **throttle**. Heart → **Two loops** and Blood → **Cells** share warmer metabolic HUD tint. Skin → **Melanin** adds a golden sun-vitamin arc without Jump!."
       ],
       [
         "adrenal",

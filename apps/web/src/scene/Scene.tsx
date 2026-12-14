@@ -100,6 +100,8 @@ function Driver() {
       (st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'thyroid'))
     const cageHUD =
       (st.part === 'bones' && st.sub === 'ribs') || (st.part === 'lungs' && st.sub === 'diaphragm')
+    const atriaAirHUD =
+      (st.part === 'heart' && st.sub === 'atria') || (st.part === 'lungs' && st.sub === 'airways')
     let heartFilter = ''
     let lungFilter = ''
     if (stressHUD) {
@@ -116,6 +118,9 @@ function Driver() {
       lungFilter = `hue-rotate(4deg) brightness(${0.99 + 0.05 * life.breath})`
     } else if (cageHUD) {
       lungFilter = `brightness(${0.96 + 0.12 * life.breath})`
+    } else if (atriaAirHUD) {
+      heartFilter = `brightness(${0.98 + 0.1 * life.atria + 0.06 * life.breath})`
+      lungFilter = `hue-rotate(-4deg) brightness(${0.97 + 0.1 * life.breath})`
     } else if (adhHUD) {
       lungFilter = `brightness(${0.92 + 0.08 * Math.sin(life.t * 2)})`
     }
@@ -152,6 +157,17 @@ function Driver() {
       else if (st.part === 'mouth' && st.sub === 'saliva') puff.textContent = '💧 dry · conserve'
       else if (st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'pituitary') && !st.excite)
         puff.textContent = '🌿 calm · feedback'
+      else if (atriaAirHUD)
+        puff.textContent = life.breath > 0.58 ? '↑ inhale return' : life.breath < 0.42 ? 'wind out' : '🫁 air meets heart'
+      else if (st.part === 'nerves' && st.sub === 'reflex')
+        puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ reflex zip' : '⚡ reflex ready'
+      else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ mesh delivery'
+      else if (st.part === 'muscles' && st.sub === 'smooth') puff.textContent = '🕸️ cap mesh preview'
+      else if (st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')) puff.textContent = '🕸️ nutrient mesh'
+      else if (st.part === 'blood' && st.sub === 'lymph') puff.textContent = '💧 tonsil patrol'
+      else if (st.part === 'mouth' && st.sub === 'chew') puff.textContent = '🛡️ tonsil gate'
+      else if (st.part === 'ears' && st.sub === 'cochlea' && !st.sound) puff.textContent = '🎹 pitch map'
+      else if (st.part === 'ears' && st.sub === 'cochlea' && st.sound) puff.textContent = '🎹 live map'
       else if (cageHUD)
         puff.textContent = life.breath > 0.58 ? '↑ cage lift' : life.breath < 0.42 ? '↓ cage drop' : '🛡️ rib breath'
       else if (broadcastHUD && st.part === 'hormones' && st.sub === 'messengers') puff.textContent = '📡 broadcast'
