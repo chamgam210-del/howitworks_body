@@ -621,6 +621,57 @@ function SpineSpinalLink() {
   )
 }
 
+function PacemakerVentricleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!pace && !vent) return null
+  const saToVent = [V(-0.11, 2.02, 0.12), V(-0.07, 1.99, 0.15), V(-0.02, 1.97, 0.17), V(0.06, 1.96, 0.14)]
+  const lub = 0.28 + life.vent * 0.32 + life.atria * 0.12
+  return (
+    <>
+      <Pulses poly={saToVent} count={pace && vent ? 6 : pace || vent ? 5 : 3} speed={lub} size={0.015} color="#ffe066" sys="nerves" />
+      <Pulses poly={[V(0.06, 1.96, 0.14), V(0.1, 1.98, 0.1), V(0.12, 1.99, 0.08)]} count={4} speed={lub * 1.05} size={0.014} color="#ff5d7a" sys="heart" phase={0.12} />
+    </>
+  )
+}
+
+function NephronAdhReclaimLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const neph = part === 'kidneys' && sub === 'nephron'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!neph && !adh) return null
+  const path = [V(-0.2, 1.52, -0.08), V(-0.16, 1.58, 0.04), V(-0.1, 1.66, 0.14), V(-0.06, 1.72, 0.18)]
+  return (
+    <Pulses poly={path} count={neph && adh ? 6 : neph || adh ? 5 : 3} speed={adh ? 0.18 : 0.14} size={0.012} color="#74c0fc" sys="kidneys" phase={0.25} />
+  )
+}
+
+function ReflexSpinalLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const spinal = part === 'nerves' && (sub === 'spinal' || sub === 'myelin')
+  const spine = part === 'bones' && sub === 'spine'
+  if (!reflex && !spinal && !spine) return null
+  const arc = [V(0.48, 1.62, 0.12), V(0.22, 1.88, -0.04), V(0.08, 2.05, -0.08), V(0, 2.28, -0.04), V(0, 2.4, 0.0)]
+  const jump = excite && reflex
+  return (
+    <Pulses
+      poly={arc}
+      count={jump ? 7 : reflex ? 5 : spinal ? 4 : 3}
+      speed={jump ? 2.2 : reflex ? 1.2 : spinal ? 0.22 : 0.14}
+      size={reflex ? 0.015 : 0.012}
+      color="#ffec99"
+      sys="nerves"
+      phase={0.15}
+    />
+  )
+}
+
 function PacemakerStressLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -804,17 +855,19 @@ function ArteryHeartLink() {
 function ArteryVentricleLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const art = part === 'blood' && sub === 'arteries'
   const vent = part === 'heart' && sub === 'ventricles'
   const cardiac = part === 'muscles' && sub === 'cardiac'
   if (!art && !vent && !cardiac) return null
   const path = [V(0.14, 1.98, 0.02), V(0.13, 1.99, 0.08), V(0.11, 2.0, 0.14), V(0.1, 1.98, 0.18)]
+  const jump = excite && (art || cardiac)
   return (
     <Pulses
       poly={path}
-      count={vent && art ? 6 : vent || art ? 5 : 3}
-      speed={0.32 + life.vent * 0.22}
-      size={0.015}
+      count={jump ? 8 : vent && art ? 6 : vent || art || cardiac ? 5 : 3}
+      speed={jump ? 0.52 + life.vent * 0.35 + life.excite * 0.2 : 0.32 + life.vent * 0.22}
+      size={jump ? 0.017 : 0.015}
       color="#ff5d7a"
       sys="heart"
     />
@@ -899,10 +952,23 @@ function AtriaPulmonaryLink() {
   const atria = part === 'heart' && sub === 'atria'
   const pulm = part === 'blood' && sub === 'pulmonary'
   if (!atria && !pulm) return null
-  const path = [V(-0.22, 1.9, 0.0), V(-0.1, 2.08, 0.05), V(0.0, 2.08, 0.1), V(0.06, 1.95, 0.14)]
-  const inhale = 0.28 + life.breath * 0.22 + life.atria * 0.18
+  const toLungs = [V(-0.22, 1.9, 0.0), V(-0.1, 2.08, 0.05), V(0.0, 2.08, 0.1), V(0.06, 1.95, 0.14)]
+  const returnPath = [V(-0.28, 1.9, 0.03), V(-0.18, 2.02, 0.06), V(-0.06, 2.1, 0.08), V(0.14, 2.1, 0.05)]
+  const inhale = 0.28 + life.breath * 0.28 + life.atria * 0.22
+  const steady = atria || pulm
   return (
-    <Pulses poly={path} count={atria || pulm ? 4 : 3} speed={inhale} size={0.013} color="#ff9ab8" sys="heart" />
+    <>
+      <Pulses poly={toLungs} count={steady ? 5 : 3} speed={inhale} size={0.013} color="#6eb5ff" sys="vessels" />
+      <Pulses
+        poly={returnPath}
+        count={atria && pulm ? 6 : steady ? 5 : 3}
+        speed={inhale * (life.breath > 0.55 ? 1.08 : 0.92)}
+        size={0.014}
+        color="#ff9ab8"
+        sys="heart"
+        phase={0.2}
+      />
+    </>
   )
 }
 
@@ -1165,6 +1231,9 @@ export function Organs() {
       <JointsSmoothLink />
       <SpineSpinalLink />
       <PacemakerStressLink />
+      <PacemakerVentricleLink />
+      <NephronAdhReclaimLink />
+      <ReflexSpinalLink />
       <RibDiaphragmLink />
       <DiaphragmSmoothLink />
       <ArteryHeartLink />

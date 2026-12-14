@@ -69,6 +69,7 @@ export function Heart() {
 
   useFrame(({ camera }) => {
     const st = useStore.getState()
+    const sigPrev = st.part === 'nerves' && st.sub === 'signals'
     const p = life.beatT % 1
     const k = THREE.MathUtils.clamp((p - 0.08) / 0.35, 0, 1)
     const beatRing = focusPart === 'body' || focusPart === 'heart'
@@ -97,12 +98,16 @@ export function Heart() {
     lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
     const atriaTeach = st.part === 'heart' && st.sub === 'atria'
     const pulmPrev = st.part === 'blood' && st.sub === 'pulmonary'
+    const atriaPulm = atriaTeach || pulmPrev
     const artPrev = st.part === 'blood' && st.sub === 'arteries'
     const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
     const vessOn = st.part === 'heart' && st.sub === 'vessels'
     if (artPrev || vessOn || ventPrev) {
       m.aorta.emissiveIntensity = 0.32 + 0.28 * life.vent
-      m.pulm.emissiveIntensity = vessOn ? 0.28 + 0.22 * life.vent : 0.15
+      m.pulm.emissiveIntensity = vessOn ? 0.28 + 0.22 * life.vent : atriaPulm ? 0.2 + 0.18 * life.breath + 0.1 * life.atria : 0.15
+    } else if (atriaPulm) {
+      m.aorta.emissiveIntensity = 0.15
+      m.pulm.emissiveIntensity = 0.2 + 0.18 * life.breath + 0.1 * life.atria
     } else {
       m.aorta.emissiveIntensity = 0.15
       m.pulm.emissiveIntensity = 0.12
@@ -121,7 +126,8 @@ export function Heart() {
       vr.rotation.z = -snap * 0.55
       const valvesTeach = st.part === 'heart' && st.sub === 'valves'
       const drumPrev = st.part === 'ears' && st.sub === 'drum'
-      const sync = st.sound || valvesTeach || drumPrev
+      const paceVent = (st.part === 'heart' && (st.sub === 'pacemaker' || st.sub === 'ventricles')) || sigPrev
+      const sync = st.sound || valvesTeach || drumPrev || paceVent
       if (sync) {
         const lub = 0.35 + 0.65 * life.atria
         const dub = 0.35 + 0.65 * life.vent
@@ -136,8 +142,8 @@ export function Heart() {
       }
     }
     const paceOn = st.part === 'heart' && st.sub === 'pacemaker'
-    const sigPrev = st.part === 'nerves' && st.sub === 'signals'
-    saMat.userData.mult = paceOn || sigPrev ? 1 : 0.1
+    const ventChip = st.part === 'heart' && st.sub === 'ventricles'
+    saMat.userData.mult = paceOn || sigPrev || ventChip ? 1 : 0.1
     if (saNode.current) {
       const stressPace =
         life.excite > 0.3 &&
