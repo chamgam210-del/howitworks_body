@@ -238,7 +238,12 @@
       [
         "actinlink",
         "Actin cables",
-        "Actin cables are the cell ropes that ZO-1 grips — cytoskeleton filaments anchoring tight-junction seals against stretch. Peel the rose **cell ropes** threads on **ZO-1** **scaffold ring** — mesh nest."
+        "Actin cables are the cell ropes that ZO-1 grips — cytoskeleton filaments anchoring tight-junction seals against stretch. Peel **cell ropes**, then tap **Vinculin** **anchor plaques** that pin actin to the membrane — ropes → plaques, one nest."
+      ],
+      [
+        "vinculin",
+        "Vinculin",
+        "Vinculin forms anchor plaques that pin actin cables to the cell membrane — the sticky feet under tight-junction scaffolds. Peel the orange **anchor plaques** beads on **Actin cables** **cell ropes** — mesh nest."
       ],
       [
         "macrophage",
@@ -555,7 +560,12 @@
       [
         "amparec",
         "AMPA receptors",
-        "AMPA receptors are catch pads on the auditory nerve ending — glutamate locks on and opens fast ion gates toward a spike. Peel the gold **catch pads** beads facing **Glutamate vesicles** **vesicle cloud** — mesh nest."
+        "AMPA receptors are catch pads on the auditory nerve ending — glutamate locks on and opens fast ion gates toward a spike. Peel **catch pads**, then tap **NMDA receptors** **slow pads** that add a longer glutamate gate — pads → slow pads, one nest."
+      ],
+      [
+        "nmdarec",
+        "NMDA receptors",
+        "NMDA receptors are slow pads beside AMPA — they open later and longer, shaping how the auditory nerve integrates glutamate. Peel the amber **slow pads** beside **AMPA receptors** **catch pads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -741,7 +751,12 @@
       [
         "salivamin",
         "Salivary minerals",
-        "Salivary minerals are the ion mist of calcium and phosphate in spit — the raw stock for rebuilding soft enamel spots. Peel the aqua **ion mist** beads on **Remineralization** **rebuild glaze** — mesh nest."
+        "Salivary minerals are the ion mist of calcium and phosphate in spit — the raw stock for rebuilding soft enamel spots. Peel **ion mist**, then tap **Enamel pellicle** **surface film** that holds minerals on the tooth face — mist → film, one nest."
+      ],
+      [
+        "enamelpell",
+        "Enamel pellicle",
+        "The enamel pellicle is a thin surface film of salivary proteins that coats teeth — it holds calcium/phosphate close to enamel for repair. Peel the cream **surface film** on **Salivary minerals** **ion mist** — mesh nest."
       ],
       [
         "tongue",
@@ -1069,7 +1084,12 @@
       [
         "delayline",
         "Delay line",
-        "The delay line is a lag ladder of axons that compensates ear-to-ear travel time — coincidence detectors fire when both sides arrive together. Peel the teal **lag ladder** rungs on **ITD map** **timing map** — mesh nest."
+        "The delay line is a lag ladder of axons that compensates ear-to-ear travel time — coincidence detectors fire when both sides arrive together. Peel **lag ladder**, then tap **Coincidence detectors** **sync beads** that light when both ears match — ladder → sync, one nest."
+      ],
+      [
+        "coincell",
+        "Coincidence detectors",
+        "Coincidence detectors are sync beads that fire only when left- and right-ear spikes arrive together after the delay line — that place codes azimuth. Peel the teal **sync beads** on **Delay line** **lag ladder** — mesh nest."
       ],
       [
         "nigra",
