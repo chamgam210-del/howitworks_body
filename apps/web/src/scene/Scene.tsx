@@ -92,6 +92,10 @@ function Driver() {
     const twoLoopHUD =
       (st.part === 'heart' && st.sub === 'circulation') || (st.part === 'blood' && st.sub === 'pulmonary')
     const adhHUD = (st.part === 'kidneys' && st.sub === 'adh') || (st.part === 'skin' && st.sub === 'sweat')
+    const metaHUD =
+      (st.part === 'hormones' && st.sub === 'thyroid') ||
+      (st.part === 'heart' && st.sub === 'circulation') ||
+      (st.part === 'blood' && st.sub === 'cells')
     let heartFilter = ''
     let lungFilter = ''
     if (stressHUD) {
@@ -100,6 +104,9 @@ function Driver() {
     } else if (twoLoopHUD) {
       heartFilter = `sepia(0.12) brightness(${1.02 + 0.07 * life.vent})`
       lungFilter = `hue-rotate(-6deg) brightness(${0.96 + 0.1 * life.breath})`
+    } else if (metaHUD) {
+      heartFilter = `sepia(0.1) brightness(${1.03 + 0.08 * life.vent})`
+      lungFilter = `brightness(${0.98 + 0.06 * life.breath})`
     } else if (adhHUD) {
       lungFilter = `brightness(${0.92 + 0.08 * Math.sin(life.t * 2)})`
     }
@@ -133,6 +140,7 @@ function Driver() {
         (st.part === 'bones' && st.sub === 'marrow')
       )
         puff.textContent = '🏭 marrow factory'
+      else if (st.part === 'mouth' && st.sub === 'saliva') puff.textContent = '💧 dry · conserve'
       else if (st.part === 'kidneys' && st.sub === 'out') {
         const draining = life.bladderT % 1 >= 0.55
         const fillPct = Math.round(32 + 63 * life.bladder)
@@ -140,8 +148,8 @@ function Driver() {
       } else if (st.part === 'kidneys' && st.sub === 'bladder')
         puff.textContent = `🫧 ${Math.round(32 + 63 * life.bladder)}%`
       else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') {
-        puff.textContent = life.bladder > 0.55 ? '💧 conserve · hold' : '💧 conserve'
-      }       else if (nephAdhHUD && st.sub === 'nephron') puff.textContent = '💧 tubule reclaim'
+        puff.textContent = life.bladder > 0.55 ? '💧 conserve · hold · dry' : '💧 conserve · dry mouth'
+      } else if (nephAdhHUD && st.sub === 'nephron') puff.textContent = '💧 tubule reclaim'
       else if (adhHUD && st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💧 budget'
       else puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
     }

@@ -104,6 +104,9 @@ function CircuitView({ c }: { c: Circuit }) {
     const marrowLink = st.part === 'bones' && st.sub === 'marrow'
     const cellsFocus = st.part === 'blood' && st.sub === 'cells'
     const circTeach = st.part === 'heart' && st.sub === 'circulation'
+    const gutPeri = st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')
+    const smoothPeri = st.part === 'muscles' && st.sub === 'smooth'
+    const thyMeta = st.part === 'hormones' && st.sub === 'thyroid'
     const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
     const pulmMult = c.pulm
       ? (pulmFocus ? 1 : atriaPrev ? 0.74 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1)
@@ -123,20 +126,31 @@ function CircuitView({ c }: { c: Circuit }) {
       st.excite && ((st.part === 'arm' && st.sub === 'blood') || (st.part === 'blood' && st.sub === 'arteries'))
     const cardiacRushCells = st.excite && (cardiacPrev || artFocus)
     const veinMult =
-      !c.pulm && (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs'))
-        ? (veinFocus ? 1 : adhVein ? 0.78 : nephVein ? 0.82 : 0.72)
+      !c.pulm &&
+      (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs') || gutPeri || smoothPeri)
+        ? veinFocus ? 1 : adhVein ? 0.78 : nephVein ? 0.82 : gutPeri || smoothPeri ? 0.76 : 0.72
         : 1
     m.b.userData.mult = pulmMult * veinMult
-    if (!c.pulm && (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs'))) {
+    if (
+      !c.pulm &&
+      (veinFocus || adhVein || nephVein || (st.part === 'bones' && st.sub === 'legs') || gutPeri || smoothPeri)
+    ) {
       m.b.emissiveIntensity =
         0.26 + 0.28 * life.vent + (legsJump ? 0.2 * life.excite : 0) +
-        (adhVein || nephVein ? 0.12 * Math.sin(life.t * 2) : 0) + (nephVein ? 0.06 : 0)
+        (adhVein || nephVein ? 0.12 * Math.sin(life.t * 2) : 0) + (nephVein ? 0.06 : 0) +
+        (gutPeri || smoothPeri ? 0.1 * Math.sin(life.t * 1.4) : 0)
     } else if (!c.pulm) {
       m.b.emissiveIntensity = 0.26
     }
     const marrowCellsJump = st.excite && (cellsFocus || marrowLink)
+    const mealSlow = veinFocus ? 0.68 + 0.24 * (0.5 + 0.5 * Math.sin(life.t * 0.42)) : gutPeri || smoothPeri ? 0.85 : 1
+    const metaRush = cellsFocus && (thyMeta || circTeach) ? 1.25 + 0.2 * life.vent : 1
     const rush =
-      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (cardiacRushCells && !c.pulm ? 2.1 : 0) + (legsJump && !c.pulm ? 1.5 : 0) + (marrowCellsJump ? 2 : 0)
+      (1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) +
+        (armRush && !c.pulm ? 1.8 : 0) + (cardiacRushCells && !c.pulm ? 2.1 : 0) + (legsJump && !c.pulm ? 1.5 : 0) +
+        (marrowCellsJump ? 2 : 0)) *
+      mealSlow *
+      metaRush
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowCellsJump ? 0.82 + 0.15 * life.excite
         : marrowLink && cellsFocus ? 0.75

@@ -87,7 +87,12 @@ function Skeleton() {
     joint.userData.mult = a
     const hemiPrev = st.part === 'brain' && (st.sub === 'hemispheres' || !st.sub)
     const memPrev = st.part === 'brain' && st.sub === 'memory'
-    skull.emissiveIntensity = hemiPrev || memPrev ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
+    const cochHemi = st.part === 'ears' && st.sub === 'cochlea'
+    const zapPrev = (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
+    const skullOn = st.part === 'bones' && st.sub === 'skull'
+    skull.emissiveIntensity = zapPrev
+      ? 0.14 + 0.22 * Math.sin(life.t * (skullOn ? 5.5 : 4.5))
+      : hemiPrev || memPrev || cochHemi ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
     const veinLeg = st.part === 'blood' && st.sub === 'veins'
     const legsOn = st.part === 'bones' && st.sub === 'legs'
     const legPump = (legsOn || veinLeg) && st.excite
@@ -397,7 +402,8 @@ function Brain() {
     const memChip = st.part === 'brain' && st.sub === 'memory'
     const retinaPrev = st.part === 'eye' && st.sub === 'retina'
     const hemiChip = st.part === 'brain' && st.sub === 'hemispheres'
-    const retinaHemi = retinaPrev || hemiChip
+    const cochHemiPrev = st.part === 'ears' && st.sub === 'cochlea'
+    const retinaHemi = retinaPrev || hemiChip || cochHemiPrev
     const retinaJump = st.excite && (retinaPrev || memChip || hemiChip)
     const motorLearn = st.part === 'arm' && st.sub === 'muscles' && (life.flex > 0.25 || st.excite)
     const memHot = memChip || motorLearn || retinaPrev || hemiChip
@@ -662,6 +668,25 @@ function StomachBileLink() {
       color="#ffe066"
       sys="gut"
     />
+  )
+}
+
+function SkullZapsLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const zaps = part === 'brain' && sub === 'zaps'
+  const sig = part === 'nerves' && sub === 'signals'
+  if (!skull && !zaps && !sig) return null
+  const crest = [V(0, 2.86, -0.06), V(0.04, 2.9, -0.02), V(0.02, 2.92, 0.04)]
+  const flash = zaps || sig
+  return (
+    <>
+      <Pulses poly={crest} count={flash ? 6 : skull ? 5 : 3} speed={flash ? 0.78 : skull ? 0.34 : 0.28} size={flash ? 0.015 : 0.012} color="#fff36b" sys="nerves" phase={0.06} />
+      {skull || flash ? (
+        <Pulses poly={[V(-0.06, 2.88, -0.04), V(-0.04, 2.9, 0.0)]} count={3} speed={0.42} size={0.011} color="#ffe066" sys="brain" phase={0.4} />
+      ) : null}
+    </>
   )
 }
 
@@ -1235,6 +1260,22 @@ function SignalsPacemakerLink() {
   )
 }
 
+function PeristalsisVeinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  const smooth = part === 'muscles' && sub === 'smooth'
+  const veins = part === 'blood' && sub === 'veins'
+  if (!gut && !smooth && !veins) return null
+  const path = [
+    V(0.04, 1.54, 0.08), V(-0.02, 1.62, 0.04), V(-0.08, 1.74, 0.0), V(-0.11, 1.92, -0.02), V(-0.12, 2.18, -0.03),
+  ]
+  const slow = 0.08 + (gut || smooth ? 0.04 : 0.06) + life.vent * 0.06
+  return (
+    <Pulses poly={path} count={veins && (gut || smooth) ? 6 : gut || veins ? 5 : 4} speed={slow} size={0.012} color="#74c0fc" sys="vessels" phase={0.22} />
+  )
+}
+
 function ChewGutPeristalsisLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1479,6 +1520,7 @@ export function Organs() {
       <RibAirwayLink />
       <RibCirculationLink />
       <SkullBrainLink />
+      <SkullZapsLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />
       <JointsSmoothLink />
@@ -1513,6 +1555,7 @@ export function Organs() {
       <AtriaPulmonaryLink />
       <SignalsPacemakerLink />
       <ChewGutPeristalsisLink />
+      <PeristalsisVeinLink />
       <CardiacMuscleBridge />
       <MotorMemoryLink />
       <Gut />

@@ -6,6 +6,22 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ThyroidCirculationLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const thy = part === 'hormones' && sub === 'thyroid'
+  const circ = part === 'heart' && sub === 'circulation'
+  const cells = part === 'blood' && sub === 'cells'
+  if (!thy && !circ && !cells) return null
+  const path = [V(0, 2.48, 0.02), V(0.05, 2.28, 0.06), V(0.08, 2.08, 0.09), V(0.1, 1.98, 0.1)]
+  return (
+    <>
+      <Pulses poly={path} count={thy && circ ? 6 : thy || circ ? 5 : 4} speed={0.18 + life.vent * 0.22} size={0.013} color="#ff9de2" sys="hormones" />
+      <Pulses poly={[V(0.1, 1.98, 0.1), V(0.12, 2.02, 0.08)]} count={3} speed={0.24 + life.vent * 0.15} size={0.012} color="#ff6b8a" sys="heart" phase={0.3} />
+    </>
+  )
+}
+
 function MelaninVitaminLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -126,8 +142,13 @@ export function Hormones() {
     const teethLink = st.part === 'mouth' && st.sub === 'teeth'
     const melaninLink = st.part === 'skin' && st.sub === 'melanin'
     const thyOn = st.part === 'hormones' && st.sub === 'thyroid'
-    thyMat.emissiveIntensity = thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : melaninLink ? 0.32 + 0.18 * Math.sin(life.t * 2.2) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
-    thyMat.userData.mult = thyOn || mouthLink || melaninLink ? 1 : 0.75
+    const circPrev = st.part === 'heart' && st.sub === 'circulation'
+    const cellsPrev = st.part === 'blood' && st.sub === 'cells'
+    const metaCross = thyOn || circPrev || cellsPrev
+    thyMat.emissiveIntensity = metaCross && thyOn
+      ? 0.38 + 0.26 * Math.sin(life.t * 2.8) + (circPrev || cellsPrev ? 0.08 * life.vent : 0)
+      : thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : melaninLink ? 0.32 + 0.18 * Math.sin(life.t * 2.2) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
+    thyMat.userData.mult = thyOn || mouthLink || melaninLink || circPrev || cellsPrev ? 1 : 0.75
   })
 
   return (
@@ -153,6 +174,7 @@ export function Hormones() {
       <MelaninVitaminLink />
       <PituitaryAdhLink />
       <PituitaryGrowthLink />
+      <ThyroidCirculationLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
