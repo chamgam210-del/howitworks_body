@@ -246,6 +246,10 @@ export function Body() {
           <sphereGeometry args={[0.052, 14, 10]} />
           <primitive object={m.nose} attach="material" />
         </mesh>
+        <mesh position={[0, -0.008, 0.418]} scale={[0.35, 0.28, 0.22]}>
+          <sphereGeometry args={[0.02, 8, 6]} />
+          <meshStandardMaterial color="#ffe8dc" roughness={0.35} transparent opacity={0.55} />
+        </mesh>
         <mesh position={[0, -0.048, 0.392]} scale={[0.42, 0.55, 0.38]} raycast={skinRaycast}>
           <capsuleGeometry args={[0.008, 0.024, 4, 8]} />
           <primitive object={m.skin} attach="material" />
