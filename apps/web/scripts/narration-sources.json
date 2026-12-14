@@ -398,7 +398,12 @@
       [
         "transferok",
         "Transfer OK",
-        "Transfer OK is the done bead after O₂ lane — a confirm that gas crossed the sealed barrier. Peel the pale **done bead** on **O₂ lane** **exchange path** — mesh nest."
+        "Transfer OK is the done bead after O₂ lane — a confirm that gas crossed the sealed barrier. Peel **done bead**, then tap **cross check** **verify spark** that double-checks exchange — done → verify, one nest."
+      ],
+      [
+        "crosscheck",
+        "Cross check",
+        "Cross check is the verify spark after transfer OK — a second look that gas truly crossed. Peel the pale **verify spark** on **Transfer OK** **done bead** — mesh nest."
       ],
       [
         "macrophage",
@@ -875,7 +880,12 @@
       [
         "latlock",
         "Lat lock",
-        "Lat lock is the timing seal after sync pad — latency frozen so coincidence stays locked. Peel the bright **timing seal** on **Sync pad** **beat pad** — mesh nest."
+        "Lat lock is the timing seal after sync pad — latency frozen so coincidence stays locked. Peel **timing seal**, then tap **hold lat** **latency clamp** that keeps freeze — seal → clamp, one nest."
+      ],
+      [
+        "holdlat",
+        "Hold lat",
+        "Hold lat is the latency clamp after lat lock — freeze held so timing cannot thaw. Peel the bright **latency clamp** on **Lat lock** **timing seal** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1221,7 +1231,12 @@
       [
         "holdface",
         "Hold face",
-        "Hold face is the enamel grip after bite axis — contact held so force stays on healed enamel. Peel the green **enamel grip** on **Bite axis** **force line** — mesh nest."
+        "Hold face is the enamel grip after bite axis — contact held so force stays on healed enamel. Peel **enamel grip**, then tap **grip set** **contact lock** that sets the grip — grip → lock, one nest."
+      ],
+      [
+        "gripset",
+        "Grip set",
+        "Grip set is the contact lock after hold face — grip locked so the next chew stays on-axis. Peel the green **contact lock** on **Hold face** **enamel grip** — mesh nest."
       ],
       [
         "tongue",
@@ -1709,7 +1724,12 @@
       [
         "wherecell",
         "Where cell",
-        "Where cell is the space tag after map cell — the label that names this cell as the where. Peel the deep **space tag** on **Map cell** **place box** — mesh nest."
+        "Where cell is the space tag after map cell — the label that names this cell as the where. Peel **space tag**, then tap **name tag** **where label** that prints the name — tag → label, one nest."
+      ],
+      [
+        "nametag",
+        "Name tag",
+        "Name tag is the where label after where cell — the printed name of this place cell. Peel the deep **where label** on **Where cell** **space tag** — mesh nest."
       ],
       [
         "nigra",
