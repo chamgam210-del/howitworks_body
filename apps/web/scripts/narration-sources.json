@@ -218,7 +218,12 @@
       [
         "tightjunc",
         "Tight junctions",
-        "Tight junctions are seal beads between capillary endothelial cells — they keep plasma from flooding the air sacs. Peel the indigo **seal beads** on **Pericytes** **cap wrap**; gas still squeezes the thin cross — mesh nest."
+        "Tight junctions are seal beads between capillary endothelial cells — they keep plasma from flooding the air sacs. Peel **seal beads**, then tap **Claudin** **zipper protein** that stitches the seals shut — seals → zipper, one nest."
+      ],
+      [
+        "claudin",
+        "Claudin",
+        "Claudin proteins are the zipper protein of endothelial tight junctions — they interlock neighbors so plasma stays in the vessel. Peel the violet **zipper protein** beads on **Tight junctions** **seal beads**; gas still crosses the thin wall — mesh nest."
       ],
       [
         "macrophage",
@@ -515,7 +520,12 @@
       [
         "kentry",
         "K⁺ entry",
-        "K⁺ entry is the ion rush through open MET channels — endolymph potassium pours in and depolarizes the hair cell toward a nerve spike. Peel the lime **ion rush** sparks on **MET channel** **gate pore** — mesh nest."
+        "K⁺ entry is the ion rush through open MET channels — endolymph potassium pours in and depolarizes the hair cell toward a nerve spike. Peel **ion rush**, then tap **Hair-cell depol.** **voltage rise** as the cell tips toward firing — rush → rise, one nest."
+      ],
+      [
+        "hcdepol",
+        "Hair-cell depol.",
+        "Hair-cell depolarization is the voltage rise after K⁺ floods in — the membrane tips toward threshold so synapses can spark the auditory nerve. Peel the amber **voltage rise** beads on **K⁺ entry** **ion rush** — mesh nest."
       ],
       [
         "organofcorti",
@@ -681,7 +691,12 @@
       [
         "mineralfront",
         "Mineralization front",
-        "The mineralization front is where soft predentin hardens into living ivory — calcium-phosphate crystals lock collagen fibers. Peel the pearl **hard front** rim outside **Predentin** **soft front**; tubules still cut through — mesh nest."
+        "The mineralization front is where soft predentin hardens into living ivory — calcium-phosphate crystals lock collagen fibers. Peel **hard front**, then tap **Hydroxyapatite** **crystal grit** that builds the mineral — front → grit, one nest."
+      ],
+      [
+        "hapcrystal",
+        "Hydroxyapatite",
+        "Hydroxyapatite is the crystal grit of dentin and enamel — calcium-phosphate lattice that makes teeth hard. Peel the white **crystal grit** sparks on **Mineralization front** **hard front**; collagen still scaffolds underneath — mesh nest."
       ],
       [
         "tongue",
@@ -989,7 +1004,12 @@
       [
         "lemniscus",
         "Lateral lemniscus",
-        "The lateral lemniscus is a sound highway of axons climbing toward the inferior colliculus — brainstem hearing stations ship maps upward. Peel the gold **sound highway** ribbon under **Inferior colliculus** **sound hill**; CN VIII still starts the trip — mesh nest."
+        "The lateral lemniscus is a sound highway of axons climbing toward the inferior colliculus — brainstem hearing stations ship maps upward. Peel **sound highway**, then tap **LL nuclei** **relay beads** that switch and sharpen maps along the tract — highway → relays, one nest."
+      ],
+      [
+        "llnuclei",
+        "LL nuclei",
+        "The nuclei of the lateral lemniscus are relay beads along the sound highway — they refine timing and laterality before the inferior colliculus. Peel the teal **relay beads** on **Lateral lemniscus** **sound highway** — mesh nest."
       ],
       [
         "nigra",
