@@ -126,13 +126,18 @@ export function Heart() {
       vr.rotation.z = -snap * 0.55
       const valvesTeach = st.part === 'heart' && st.sub === 'valves'
       const drumPrev = st.part === 'ears' && st.sub === 'drum'
-      const paceVent = (st.part === 'heart' && (st.sub === 'pacemaker' || st.sub === 'ventricles')) || sigPrev
+      const paceVent =
+        (st.part === 'heart' && (st.sub === 'pacemaker' || st.sub === 'ventricles' || st.sub === 'valves')) || sigPrev
+      const stressCardiacJump =
+        life.excite > 0.25 &&
+        ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) ||
+          (st.part === 'muscles' && st.sub === 'cardiac'))
       const sync = st.sound || valvesTeach || drumPrev || paceVent
       if (sync) {
         const lub = 0.35 + 0.65 * life.atria
-        const dub = 0.35 + 0.65 * life.vent
+        const dub = (0.35 + 0.65 * life.vent) * (stressCardiacJump ? 1.18 + life.excite * 0.22 : 1)
         valveMat.emissiveIntensity = Math.max(lub, dub)
-        const bump = 1 + 0.12 * lub + 0.1 * dub
+        const bump = 1 + 0.12 * lub + 0.1 * dub + (stressCardiacJump ? 0.08 * life.excite : 0)
         vl.scale.y = 0.02 * bump
         vr.scale.y = 0.018 * bump
       } else {

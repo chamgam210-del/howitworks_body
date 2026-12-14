@@ -14,6 +14,22 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
 const cochleaBrainPath = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(0, 2.94, -0.06)]
 const cochleaStemPath = [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)]
 
+function DrumPacemakerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!pace && !drum) return null
+  const path = [V(-0.11, 2.02, 0.12), V(0.02, 2.28, 0.11), V(0.22, 2.62, 0.1), V(0.36, 2.78, 0.08)]
+  const lub = 0.24 + life.vent * 0.34 + life.atria * 0.08
+  return (
+    <>
+      <Pulses poly={path} count={pace && drum ? 5 : 4} speed={lub} size={0.013} color="#ffe066" sys="nerves" phase={0.08} />
+      <Pulses poly={[V(0.32, 2.78, 0.08), V(0.38, 2.8, 0.1)]} count={3} speed={lub * 1.05} size={0.012} color="#ffe8cc" sys="ears" phase={0.2} />
+    </>
+  )
+}
+
 function ValveDrumLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -153,14 +169,17 @@ export function Ears() {
     const soundOn = st.sound
     const drumTeach = st.part === 'ears' && st.sub === 'drum'
     const valvePrev = st.part === 'heart' && st.sub === 'valves'
-    const listen = soundOn || drumTeach || valvePrev
+    const pacePrev = st.part === 'heart' && st.sub === 'pacemaker'
+    const listen = soundOn || drumTeach || valvePrev || pacePrev
     const ripple = life.soundRipple * (listen ? 1.65 : 1)
     const lubDub = valvePrev || drumTeach ? 0.06 * life.vent + 0.05 * life.atria : 0
     const drum = 0.85 + 0.2 * ripple + (soundOn ? lubDub : listen ? lubDub * 1.35 : 0)
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
-    drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple + (valvePrev && !soundOn ? 0.15 * life.vent : 0) : 0.2
+    drumMat.emissiveIntensity = listen
+      ? 0.25 + 0.35 * ripple + ((valvePrev || pacePrev) && !soundOn ? 0.15 * life.vent : 0)
+      : 0.2
     const cochleaOn = st.part === 'ears' && st.sub === 'cochlea'
     const earBrain = st.part === 'ears' && st.sub === 'brain'
     const brainAud =
@@ -170,7 +189,10 @@ export function Ears() {
       : brainAud ? 0.38 + 0.15 * Math.sin(life.t * 2.5) : 0.45
   })
   const soundWaves = useStore(
-    (s) => s.sound || (s.part === 'ears' && s.sub === 'drum') || (s.part === 'heart' && s.sub === 'valves'),
+    (s) =>
+      s.sound ||
+      (s.part === 'ears' && s.sub === 'drum') ||
+      (s.part === 'heart' && (s.sub === 'valves' || s.sub === 'pacemaker')),
   )
   const cochleaGlow = useStore(
     (s) =>
@@ -216,6 +238,7 @@ export function Ears() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <ValveDrumLink />
+      <DrumPacemakerLink />
       <CochleaBrainLink />
       <CochleaBalanceLink />
       <CochleaAuditoryStem />

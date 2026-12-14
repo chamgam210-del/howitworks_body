@@ -235,10 +235,10 @@ function Lungs() {
       (st.part === 'heart' && st.sub === 'circulation') ||
       mouthBreath ||
       adrenalAir
+    const circSacs = st.part === 'heart' && st.sub === 'circulation'
     airMat.userData.mult = airFull ? 1 : ribsAir ? 0.68 : airPrev ? (mouthBreath ? 0.55 : adrenalAir && !airFull ? 0.7 : 0.62) : 0.28
     if (adrenalAir && st.excite) airMat.emissiveIntensity = 0.42 + 0.25 * life.excite
-    airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? (mouthBreath ? 0.3 : 0.34) : 0.15
-    const circSacs = st.part === 'heart' && st.sub === 'circulation'
+    airMat.emissiveIntensity = airFull ? 0.42 : circSacs && airFull ? 0.4 : airPrev ? (mouthBreath ? 0.3 : circSacs ? 0.36 : 0.34) : 0.15
     const capVis = exchange ? 1 : sacs && circSacs ? 0.65 : pulmLink ? 0.55 : circSacs ? 0.42 : preview ? 0.38 : 0.18
     if (circSacs && !exchange) {
       o2Mat.userData.mult = Math.max(o2Mat.userData.mult as number, 0.32)
@@ -403,20 +403,31 @@ function Brain() {
       : motorLearn ? 0.75 + 0.25 * life.flex
       : memChip || retinaPrev ? 0.65 : 0.4
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
+    const zapSym =
+      (st.part === 'brain' && (st.sub === 'zaps' || st.sub === 'hemispheres')) ||
+      (st.part === 'nerves' && st.sub === 'signals')
     const skullPrev = st.part === 'bones' && st.sub === 'skull'
     const skullMem = skullPrev || memChip
     hemiLMat.userData.mult = hemiOn || skullMem ? 1 : 0
     hemiRMat.userData.mult = hemiOn || skullMem ? 1 : 0
-    hemiLMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
-    hemiRMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2.2) : 0.2
+    const hemiFlash = zapSym ? 0.32 + 0.18 * Math.sin(life.t * (st.part === 'brain' && st.sub === 'zaps' ? 5.5 : 4)) : 0
+    hemiLMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : zapSym ? hemiFlash : 0.2
+    hemiRMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2.2) : zapSym ? hemiFlash * 0.98 : 0.2
     const earBal = st.part === 'ears' && st.sub === 'balance'
     const balChip = st.part === 'brain' && st.sub === 'balance'
+    const reflexPrev = st.part === 'nerves' && st.sub === 'reflex'
+    const reflexJump = st.excite && reflexPrev
     const cereOn =
-      st.part === 'brain' && (st.sub === 'cerebellum' || st.sub === 'balance' || life.excite > 0.3) || earBal
+      st.part === 'brain' && (st.sub === 'cerebellum' || st.sub === 'balance' || life.excite > 0.3) ||
+      earBal ||
+      reflexPrev
     cereMat.userData.mult = cereOn ? 1 : 0.5
     if (cere.current) {
-      const sway = balChip || earBal ? 1.35 : 1
-      cere.current.rotation.z = cereOn ? Math.sin(life.t * 4) * 0.08 * (1 + life.excite) * sway : 0
+      const sway = balChip || earBal ? 1.35 : reflexPrev ? 1.2 : 1
+      const reflexRate = reflexJump ? 6.5 : reflexPrev ? 4.2 : 4
+      cere.current.rotation.z = cereOn
+        ? Math.sin(life.t * (reflexPrev ? reflexRate : 4)) * 0.08 * (1 + life.excite + (reflexJump ? 0.35 : 0)) * sway
+        : 0
       cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) * sway : 1))
     }
     cereMat.emissiveIntensity = balChip || earBal ? 0.35 + 0.2 * Math.sin(life.t * 3) : cereOn ? 0.28 : 0.15
@@ -474,6 +485,84 @@ const insulinBridge = [
   V(0.22, 2.15, 0.08),
   V(0, 2.84, -0.06),
 ]
+
+function PlateletFilterLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const plate = part === 'blood' && sub === 'platelets'
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  if (!plate && !filt) return null
+  const path = [V(0.1, 1.94, 0.14), V(-0.02, 1.74, 0.02), V(-0.16, 1.58, -0.08), V(-0.2, 1.56, -0.08)]
+  const jump = excite && plate
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 6 : plate || filt ? 5 : 3}
+      speed={jump ? 0.28 : plate ? 0.14 : 0.11}
+      size={0.013}
+      color="#ffd43b"
+      sys="immune"
+      phase={0.2}
+    />
+  )
+}
+
+function AirwaysCirculationLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const air = part === 'lungs' && sub === 'airways'
+  const circ = part === 'heart' && sub === 'circulation'
+  if (!air && !circ) return null
+  const wind = [V(0, 2.58, -0.02), V(0.04, 2.38, 0.04), V(0.08, 2.12, 0.08), V(0.1, 1.98, 0.12)]
+  const pulmLeg = [V(0.1, 1.98, 0.12), V(0.02, 1.92, 0.06), V(-0.12, 1.88, 0.02), V(-0.22, 1.9, 0.0)]
+  const spd = 0.14 + life.breath * 0.2
+  return (
+    <>
+      <Pulses poly={wind} count={air || circ ? 5 : 3} speed={spd} size={0.013} color="#b9ecff" sys="air" />
+      <Pulses poly={pulmLeg} count={4} speed={spd * 0.9} size={0.012} color="#6eb5ff" sys="vessels" phase={0.35} />
+    </>
+  )
+}
+
+function HemispheresZapsLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  const zaps = part === 'brain' && sub === 'zaps'
+  const sig = part === 'nerves' && sub === 'signals'
+  if (!hemi && !zaps && !sig) return null
+  const left = [V(-0.1, 2.94, 0.05), V(-0.14, 2.98, 0.1), V(-0.12, 3.02, 0.12)]
+  const right = [V(0.11, 2.94, 0.04), V(0.15, 2.98, 0.09), V(0.13, 3.02, 0.11)]
+  const flash = zaps || sig
+  const spd = flash ? 0.85 : hemi ? 0.42 : 0.32
+  return (
+    <>
+      <Pulses poly={left} count={flash ? 5 : 3} speed={spd} size={flash ? 0.015 : 0.013} color="#fff36b" sys="brain" />
+      <Pulses poly={right} count={flash ? 5 : 3} speed={spd} size={flash ? 0.015 : 0.013} color="#fff36b" sys="brain" phase={0.48} />
+    </>
+  )
+}
+
+function BladderAdhLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!bladder && !adh) return null
+  const path = [V(-0.2, 1.54, -0.1), V(-0.1, 1.4, 0.0), V(0, 1.28, 0.06), V(0, 1.22, 0.06)]
+  return (
+    <Pulses
+      poly={path}
+      count={bladder && adh ? 6 : bladder || adh ? 5 : 3}
+      speed={adh ? 0.11 : 0.09 + life.bladder * 0.06}
+      size={0.012}
+      color={adh ? '#74c0fc' : '#e8b4f8'}
+      sys="kidneys"
+      phase={0.25}
+    />
+  )
+}
 
 function GlomerulusCapillaryLink() {
   const part = useStore((s) => s.part)
@@ -618,6 +707,82 @@ function SpineSpinalLink() {
   const path = [V(0, 2.35, 0.0), V(0, 2.1, -0.06), V(0, 1.8, -0.08), V(0, 1.45, -0.07)]
   return (
     <Pulses poly={path} count={spinal ? 5 : 3} speed={spinal ? 0.22 : 0.12} size={0.012} color="#ffe066" sys="nerves" />
+  )
+}
+
+function ValvePacemakerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const pace = part === 'heart' && sub === 'pacemaker'
+  if (!valves && !pace) return null
+  const saToValve = [V(-0.11, 2.02, 0.12), V(-0.05, 2.0, 0.13), V(0.0, 1.99, 0.11), V(0.04, 1.98, 0.1)]
+  const dub = 0.22 + life.vent * 0.4 + life.atria * 0.08
+  return (
+    <>
+      <Pulses poly={saToValve} count={valves && pace ? 5 : 4} speed={dub} size={0.014} color="#ffe066" sys="nerves" phase={0.05} />
+      <Pulses poly={[V(0.04, 1.98, 0.1), V(0.02, 2.0, 0.11)]} count={3} speed={dub * 1.12} size={0.013} color="#ffd8a8" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
+function StressCardiacLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const cardiac = part === 'muscles' && sub === 'cardiac'
+  const jump = excite && (stress || cardiac)
+  if (!stress && !cardiac && !jump) return null
+  const path = [V(0.08, 2.05, 0.18), V(0.1, 1.92, 0.2), V(0.1, 1.78, 0.22)]
+  const spd = jump ? 0.5 + life.excite * 0.35 + life.vent * 0.2 : stress ? 0.18 : 0.14
+  return (
+    <>
+      <Pulses poly={path} count={jump ? 7 : stress || cardiac ? 4 : 2} speed={spd} size={jump ? 0.016 : 0.013} color="#ff6b8a" sys="heart" />
+      {jump ? (
+        <Pulses poly={path} count={5} speed={spd * 1.08} size={0.014} color="#ff5d7a" sys="muscles" phase={0.42} />
+      ) : null}
+    </>
+  )
+}
+
+function CirculationPulmonaryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const circ = part === 'heart' && sub === 'circulation'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!circ && !pulm) return null
+  const lungLoop = [V(0.06, 1.95, 0.14), V(-0.12, 2.05, 0.08), V(-0.26, 1.88, 0.04), V(-0.22, 1.9, 0.0)]
+  const bodyLoop = [V(0.1, 1.98, 0.1), V(0.16, 2.05, 0.06), V(0.14, 2.12, 0.04)]
+  const breathSpd = 0.16 + life.breath * 0.14 + life.vent * 0.1
+  return (
+    <>
+      <Pulses poly={lungLoop} count={circ || pulm ? 5 : 3} speed={breathSpd} size={0.013} color="#4d8dff" sys="vessels" />
+      <Pulses poly={bodyLoop} count={4} speed={breathSpd * 0.92} size={0.012} color="#ff6b6b" sys="heart" phase={0.35} />
+    </>
+  )
+}
+
+function CerebellumReflexLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const cere = part === 'brain' && sub === 'cerebellum'
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const armMove = part === 'arm' && (sub === 'muscles' || sub === 'nerves')
+  if (!cere && !reflex && !armMove) return null
+  const path = [V(0.06, 2.84, -0.22), V(0.22, 2.48, 0.02), V(0.4, 2.15, 0.06), V(0.48, 1.62, 0.12)]
+  const jump = excite && (reflex || cere || armMove)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 6 : cere || reflex ? 4 : 3}
+      speed={jump ? 1.65 + life.excite * 0.4 : reflex ? 0.95 : cere ? 0.26 : 0.18}
+      size={jump ? 0.015 : 0.013}
+      color="#b197fc"
+      sys="brain"
+      phase={0.1}
+    />
   )
 }
 
@@ -1221,6 +1386,7 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <PlateletFilterLink />
       <NephronCapillaryNutrientLink />
       <StomachBileLink />
       <BilePancreasLink />
@@ -1232,6 +1398,13 @@ export function Organs() {
       <SpineSpinalLink />
       <PacemakerStressLink />
       <PacemakerVentricleLink />
+      <ValvePacemakerLink />
+      <StressCardiacLink />
+      <CirculationPulmonaryLink />
+      <AirwaysCirculationLink />
+      <HemispheresZapsLink />
+      <BladderAdhLink />
+      <CerebellumReflexLink />
       <NephronAdhReclaimLink />
       <ReflexSpinalLink />
       <RibDiaphragmLink />
