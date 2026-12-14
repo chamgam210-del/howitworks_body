@@ -83,7 +83,7 @@ export function Body() {
       shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
-      hair: shellMat(HAIR, { sheen: 0.48, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.55 }),
+      hair: shellMat(HAIR, { sheen: 0.36, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.62 }),
       cheek: shellMat('#f2a4a4', { opacity: 1, roughness: 0.95 }),
       nose: shellMat('#e4ad88', { roughness: 0.6 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
@@ -171,7 +171,7 @@ export function Body() {
           <primitive object={m.skin} attach="material" />
         </mesh>
         <mesh rotation={[-0.14, 0, 0]} scale={[1.04, 1.06, 1.02]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+          <sphereGeometry args={[0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
           <primitive object={m.hair} attach="material" />
         </mesh>
         <mesh position={[0, 0.37, -0.05]} rotation={[-0.48, 0, 0]} scale={[0.98, 0.55, 0.94]} raycast={skinRaycast}>
@@ -187,8 +187,8 @@ export function Body() {
           <primitive object={m.hair} attach="material" />
         </mesh>
         {[-1, 1].map((s) => (
-          <mesh key={'bang' + s} position={[s * 0.11, 0.2, 0.32]} rotation={[0.22, s * 0.1, s * 0.05]} scale={[0.36, 0.42, 0.2]} raycast={skinRaycast}>
-            <capsuleGeometry args={[0.032, 0.08, 6, 12]} />
+          <mesh key={'bang' + s} position={[s * 0.12, 0.14, 0.36]} rotation={[0.35, s * 0.08, s * 0.04]} scale={[0.32, 0.32, 0.18]} raycast={skinRaycast}>
+            <capsuleGeometry args={[0.03, 0.06, 6, 12]} />
             <primitive object={m.hair} attach="material" />
           </mesh>
         ))}
@@ -202,8 +202,8 @@ export function Body() {
               <sphereGeometry args={[0.075, 14, 10]} />
               <primitive object={m.cheek} attach="material" />
             </mesh>
-            <mesh position={[s * 0.13, 0.11, 0.36]} rotation={[0, 0, -s * 0.09]} raycast={skinRaycast}>
-              <capsuleGeometry args={[0.014, 0.09, 4, 8]} />
+            <mesh position={[s * 0.13, 0.05, 0.37]} rotation={[0, 0, -s * 0.09]} raycast={skinRaycast}>
+              <capsuleGeometry args={[0.014, 0.08, 4, 8]} />
               <primitive object={m.brow} attach="material" />
             </mesh>
           </group>
@@ -220,7 +220,7 @@ export function Body() {
           <sphereGeometry args={[0.03, 12, 8]} />
           <primitive object={m.lips} attach="material" />
         </mesh>
-        <group position={[0, -0.02, 0.01]}>
+        <group position={[0, -0.09, 0.025]}>
           <Eye x={-0.13} />
           <Eye x={0.13} />
         </group>
