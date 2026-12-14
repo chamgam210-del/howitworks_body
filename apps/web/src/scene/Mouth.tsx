@@ -127,6 +127,22 @@ function TongueChewTasteGateLink() {
   )
 }
 
+function TongueSalivaFoamGateLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tongue = part === 'mouth' && sub === 'tongue'
+  const saliva = part === 'mouth' && sub === 'saliva'
+  if (!tongue && !saliva) return null
+  const foam = [V(0.05, 2.46, 0.31), V(0.04, 2.5, 0.32), V(0.03, 2.52, 0.33)]
+  const c = life.chew
+  return (
+    <>
+      <Pulses poly={foam} count={tongue && saliva ? 5 : 4} speed={0.11 + c * 0.1} size={0.012} color="#ff6b8a" sys="mouth" />
+      <Pulses poly={foam} count={3} speed={0.1} size={0.011} color="#b8f0ff" sys="mouth" phase={0.46} />
+    </>
+  )
+}
+
 function TongueSalivaTasteWetLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -293,6 +309,7 @@ export function Mouth() {
     <TeethTongueGrindGateLink />
     <TongueChewTasteGateLink />
     <TongueSalivaTasteWetLink />
+    <TongueSalivaFoamGateLink />
     <EnamelTeethShieldGrindLink />
     <SalivaEnamelWetShieldLink />
     <SalivaTeethRinseGateLink />
