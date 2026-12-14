@@ -202,6 +202,13 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 }
 
 .overlay-sub { font-weight: 700; color: #5b4a86; margin: 0 0 6px !important; font-size: 15px; }
+.part-explorer { margin-top: 8px; text-align: left; }
+.try-next-label { margin: 0 0 4px !important; font-size: 13px !important; }
+.chips.try-next { margin-bottom: 8px; }
+.all-parts { margin-top: 4px; }
+.all-parts summary { font-weight: 800; font-size: 14px; color: #5b4a86; cursor: pointer; padding: 6px 0; list-style: none; }
+.all-parts summary::-webkit-details-marker { display: none; }
+.all-parts[open] summary { margin-bottom: 6px; }
 
 @media (max-width: 640px) {
   .btn.big:has(b) b { display: inline; font-size: 15px; }

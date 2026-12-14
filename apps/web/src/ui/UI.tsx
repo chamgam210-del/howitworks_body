@@ -5,6 +5,42 @@ import { useStore, TOUR, type Part } from '../store'
 import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
+import { highlight } from '../materials'
+
+function BodyPartExplorer({ visited, next, onPick }: { visited: Part[]; next: Part | null; onPick: (p: Part) => void }) {
+  const unvisited = TOUR.filter((p) => !visited.includes(p))
+  const tryList = useMemo(() => {
+    const out: Part[] = []
+    if (next && !out.includes(next)) out.push(next)
+    for (const p of unvisited) {
+      if (out.length >= 3) break
+      if (!out.includes(p)) out.push(p)
+    }
+    return out
+  }, [next, unvisited])
+  return (
+    <div className="part-explorer">
+      <p className="overlay-sub try-next-label">Try next</p>
+      <div className="chips try-next">
+        {tryList.map((p) => (
+          <button key={p} type="button" className={'chip' + (p === next ? ' on' : '')} onClick={() => onPick(p)}>
+            {PARTS[p].emoji} {PARTS[p].title}
+          </button>
+        ))}
+      </div>
+      <details className="all-parts">
+        <summary>All body parts ({TOUR.length})</summary>
+        <div className="chips picker">
+          {TOUR.map((p) => (
+            <button key={p} type="button" className={'chip' + (visited.includes(p) ? ' done' : '')} onClick={() => onPick(p)}>
+              {PARTS[p].emoji} {PARTS[p].title}{visited.includes(p) ? ' ✓' : ''}
+            </button>
+          ))}
+        </div>
+      </details>
+    </div>
+  )
+}
 
 interface PinDef { id: string; emoji: string; label: string; pos: [number, number, number]; inOnly?: boolean; onTap: () => void }
 
@@ -13,8 +49,10 @@ function PinLayer() {
   const sub = useStore((s) => s.sub)
   const inside = useStore((s) => s.inside)
   const visited = useStore((s) => s.visited)
+  const peeked = useStore((s) => s.peeked)
+  const peelTarget = useStore((s) => s.peelTarget)
   const side = useStore((s) => s.side)
-  const unlockInsidePins = visited.length > 0
+  const unlockInsidePins = peeked || peelTarget > 0.45
 
   const pins: PinDef[] = useMemo(() => {
     const st = useStore.getState
@@ -61,8 +99,22 @@ function PinLayer() {
     const extra: PinDef[] =
       part === 'arm' && st().sub === 'muscles'
         ? [
-            { id: 'biceps', emoji: '💪', label: 'Biceps', pos: [side * 0.8, 1.98, 0.3], onTap: () => {} },
-            { id: 'triceps', emoji: '🔶', label: 'Triceps', pos: [side * 0.8, 1.72, -0.3], onTap: () => {} },
+            {
+              id: 'biceps', emoji: '💪', label: 'Biceps', pos: [side * 0.8, 1.98, 0.3],
+              onTap: () => {
+                highlight.clear()
+                highlight.add('muscles')
+                useStore.setState({ handoff: '💪 Biceps on the front — watch them bunch when you Jump!' })
+              },
+            },
+            {
+              id: 'triceps', emoji: '🔶', label: 'Triceps', pos: [side * 0.8, 1.72, -0.3],
+              onTap: () => {
+                highlight.clear()
+                highlight.add('muscles')
+                useStore.setState({ handoff: '🔶 Triceps on the back — they lengthen when the biceps flex.' })
+              },
+            },
           ]
         : []
     const subKey = (id: string) => {
@@ -267,7 +319,8 @@ export function UI() {
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
   useEffect(() => {
-    setCardOpen(!focused)
+    const hasSubs = PARTS[part].subs.length > 0
+    setCardOpen(!focused || hasSubs)
   }, [focused, part, sub])
   useEffect(() => {
     if (welcome) {
@@ -373,13 +426,7 @@ export function UI() {
           <p>{text}</p>
           {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
           {!focused && (
-            <div className="chips picker">
-              {TOUR.map((p) => (
-                <button key={p} className={'chip' + (visited.includes(p) ? ' done' : '')} onClick={() => st.focusPart(p)}>
-                  {PARTS[p].emoji} {PARTS[p].title}{visited.includes(p) ? ' ✓' : ''}
-                </button>
-              ))}
-            </div>
+            <BodyPartExplorer visited={visited} next={next} onPick={(p) => st.focusPart(p)} />
           )}
           {info.subs.length > 0 && (
             <div className="chips">
