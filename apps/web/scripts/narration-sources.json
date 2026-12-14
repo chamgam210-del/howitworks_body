@@ -473,7 +473,12 @@
       [
         "fillready",
         "Fill ready",
-        "Fill ready is the fill arm after inhale go — lung fill armed for the cued inhale. Peel the pale **fill arm** on **Inhale go** **inhale cue** — mesh nest."
+        "Fill ready is the fill arm after inhale go — lung fill armed for the cued inhale. Peel **fill arm**, then tap **air in** **air inflow** that lets air in — arm → inflow, one nest."
+      ],
+      [
+        "airin",
+        "Air in",
+        "Air in is the air inflow after fill ready — air entering the armed fill. Peel the pale **air inflow** on **Fill ready** **fill arm** — mesh nest."
       ],
       [
         "macrophage",
@@ -1000,7 +1005,12 @@
       [
         "axonrun",
         "Axon run",
-        "Axon run is the train run after train go — the spike train running along the axon. Peel the bright **train run** on **Train go** **spike train** — mesh nest."
+        "Axon run is the train run after train go — the spike train running along the axon. Peel **train run**, then tap **hear ready** **hear arm** that arms hearing — run → arm, one nest."
+      ],
+      [
+        "hearready",
+        "Hear ready",
+        "Hear ready is the hear arm after axon run — hearing armed from the running train. Peel the bright **hear arm** on **Axon run** **train run** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1396,7 +1406,12 @@
       [
         "bitenext",
         "Bite next",
-        "Bite next is the bite cue after surface OK — the next bite cued on cleared enamel. Peel the green **bite cue** on **Surface OK** **surface clear** — mesh nest."
+        "Bite next is the bite cue after surface OK — the next bite cued on cleared enamel. Peel **bite cue**, then tap **chew next** **chew cue** that cues the chew — bite → chew, one nest."
+      ],
+      [
+        "chewnext",
+        "Chew next",
+        "Chew next is the chew cue after bite next — the chew cued from the next bite. Peel the green **chew cue** on **Bite next** **bite cue** — mesh nest."
       ],
       [
         "tongue",
@@ -1934,7 +1949,12 @@
       [
         "mapdone",
         "Map done",
-        "Map done is the map finish after loc go — the auditory map finished for this location. Peel the deep **map finish** on **Loc go** **location cue** — mesh nest."
+        "Map done is the map finish after loc go — the auditory map finished for this location. Peel **map finish**, then tap **where done** **where finish** that finishes the where — finish → where, one nest."
+      ],
+      [
+        "wheredone",
+        "Where done",
+        "Where done is the where finish after map done — the where finished on the completed map. Peel the deep **where finish** on **Map done** **map finish** — mesh nest."
       ],
       [
         "nigra",
