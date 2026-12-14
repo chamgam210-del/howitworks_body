@@ -11,6 +11,7 @@ import { Ears } from './Ears'
 import { Mouth } from './Mouth'
 import { Skin } from './Skin'
 import { Nerves } from './Nerves'
+import { Hormones } from './Hormones'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
 function Tube({ pts, r, mat, seg = 16, rad = 5, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; seg?: number; rad?: number; onClick?: (e: any) => void }) {
@@ -74,10 +75,14 @@ function Skeleton() {
     const swing = st.part === 'bones' && st.sub === 'legs' ? 0.35 + 0.25 * Math.sin(life.t * 2.2) : 0.12 + 0.08 * Math.sin(life.t * 1.1)
     if (kneeL.current) kneeL.current.rotation.x = swing
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
+    const marrow = st.part === 'bones' && st.sub === 'marrow'
+    marrowMat.emissiveIntensity = marrow ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
   })
   const skullTap = insideTap('skull', 'bones', undefined, 'skull')
   const spineTap = insideTap('spine', 'bones', undefined, 'spine')
   const legTap = insideTap('limbBones', 'bones', undefined, 'legs')
+  const marrowTap = insideTap('limbBones', 'bones', undefined, 'marrow')
+  const marrowMat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.4 }), [])
   return (
     <group>
       <mesh position={[0, 2.86, -0.06]} scale={[1, 0.96, 1.04]} material={skull} onClick={skullTap}>
@@ -99,6 +104,7 @@ function Skeleton() {
       {[-1, 1].map((s) => (
         <group key={s} position={[s * 0.2, 0, 0]}>
           <mesh position={[0, 0.95, 0]} material={bone} onClick={legTap}><cylinderGeometry args={[0.04, 0.034, 0.52, 6]} /></mesh>
+          <mesh position={[0, 0.95, 0]} scale={0.55} material={marrowMat} onClick={marrowTap}><cylinderGeometry args={[0.04, 0.034, 0.4, 6]} /></mesh>
           <mesh position={[0, 1.22, 0]} material={joint}><icosahedronGeometry args={[0.065, 0]} /></mesh>
           <group ref={s < 0 ? kneeL : kneeR} position={[0, 0.68, 0.01]}>
             <mesh position={[0, 0, 0]} material={joint}><icosahedronGeometry args={[0.058, 0]} /></mesh>
@@ -338,6 +344,7 @@ export function Organs() {
       <Mouth />
       <Skin />
       <Nerves />
+      <Hormones />
     </group>
   )
 }
