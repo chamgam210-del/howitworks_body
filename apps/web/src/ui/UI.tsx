@@ -246,6 +246,10 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🥁 Dub weave balance', part: 'ears', sub: 'balance', handoff: '🥁 **dub weave** — Eardrum membrane.' },
   { label: '💧 Hold reclaim bladder', part: 'kidneys', sub: 'bladder', handoff: '💧 **hold reclaim** — ADH mid-fill conserve.' },
   { label: '💧 Hold reclaim ADH', part: 'kidneys', sub: 'adh', handoff: '💧 **hold reclaim** — Bladder storage.' },
+  { label: '💓 Aortic surge ventricles', part: 'heart', sub: 'ventricles', handoff: '💓 **aortic surge** — Blood → Arteries root.' },
+  { label: '💓 Aortic surge arteries', part: 'blood', sub: 'arteries', handoff: '💓 **aortic surge** — Ventricles outlet squeeze.' },
+  { label: '🥁 Lub sprint pacemaker', part: 'heart', sub: 'pacemaker', handoff: '🥁 **lub sprint** — Reflex arc on Jump!.' },
+  { label: '🥁 Lub sprint reflex', part: 'nerves', sub: 'reflex', handoff: '🥁 **lub sprint** — Pacemaker beat meets shortcut.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -3846,7 +3850,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'brain' && sub === 'memory' && soundOn) return 'HUD **L/R recall** — Cochlea **ear recall** with Sounds on. 🔔'
   if (part === 'brain' && sub === 'hemispheres' && excite) return 'HUD **recall split** — Memory sound fork pink/blue. ↔️'
   if (part === 'muscles' && sub === 'cardiac' && excite) return 'HUD **sprint loops** — Blood → Lung loop + heart tint. 🔁'
-  if (part === 'heart' && sub === 'ventricles' && !excite) return 'HUD **surge return** / **fill wave** — Two loops systemic rebound. 💨'
+  if (part === 'heart' && sub === 'ventricles' && !excite) return 'HUD **aortic surge** / **surge return** — Arteries at outlet. 💨'
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'HUD **slow return** — open Blood → Veins after bolus. 🔵'
   if (part === 'mouth' && sub === 'chew' && !excite) return 'HUD **bubble foam** / **bubble gate** — Teeth grind foam. 🫧'
   if (part === 'kidneys' && sub === 'adh' && !excite) return 'HUD **hold reclaim** / **tubule reclaim** — Bladder mid-fill. 💧'
@@ -3862,6 +3866,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'mouth' && sub === 'chew' && excite) return 'HUD **chew shield** — Platelets + Lymph patrol. 🛡️'
   if (part === 'hormones' && sub === 'thyroid' && !excite) return 'HUD **metabolic squeeze** — Heart → Ventricles throttle. 🦋'
   if (part === 'nerves' && sub === 'reflex' && excite) return 'HUD **stem sprint** — Nerves → Action potentials spike train. ⚡'
+  if (part === 'heart' && sub === 'pacemaker' && excite) return 'HUD **lub sprint** / **sprint dub** — Reflex arc on Jump!. 🥁'
   if (part === 'heart' && sub === 'pacemaker' && !excite) return 'HUD **spin lub** / **phase lub** — Eardrum SA arc. 🥁'
   if (part === 'bones' && sub === 'ribs' && !excite) return 'HUD **stack recall** — Spine sternum→vertebrae mid-breath. 🪜'
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'HUD **dome sync** / **O₂ return** with Diaphragm inhale. 🫁'
@@ -3876,7 +3881,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'brain' && sub === 'memory' && !excite) return 'HUD **crest recall** / **recall split** — Bones → Skull sutures. 🪖'
   if (part === 'brain' && sub === 'memory' && excite) return 'HUD **recall split** — crest recall through skull on Jump!. 🧠'
   if (part === 'heart' && sub === 'ventricles' && !excite) return 'HUD **cage pump** / **metabolic squeeze** — Ribs on beat. 🛡️'
-  if (part === 'blood' && sub === 'arteries' && !excite) return 'HUD **aortic root** or **mesh leg** — Heart → Two loops. 🫀'
+  if (part === 'blood' && sub === 'arteries' && !excite) return 'HUD **aortic surge** / **aortic root** — Ventricles squeeze. 🫀'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'HUD **phase lub** / **ripple lub** — Pacemaker SA beat map. 🥁'
   if (part === 'mouth' && sub === 'saliva' && !excite) return 'HUD **wet foam** / **rinse foam** — Chew while jaws work. 🫧'
   if (part === 'kidneys' && sub === 'adh' && !excite) return 'HUD **reclaim coach** — Nephron tubule + heart ring. 💧'
@@ -3892,7 +3897,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'HUD **ripple dub** — Pacemaker + Valves phase. 🥁'
   if (part === 'mouth' && sub === 'chew' && !excite) return 'HUD **taste gate** / **wet gate** — Tongue + Saliva. 👅'
   if (part === 'bones' && sub === 'skull' && !excite) return 'HUD **crest recall** — Brain → Memory through bone. 🪖'
-  if (part === 'nerves' && sub === 'reflex' && excite) return 'HUD **sprint lub** — Hormones → Stress Jump! arc. 🔥'
+  if (part === 'nerves' && sub === 'reflex' && excite) return 'HUD **lub sprint** / **sprint lub** — Pacemaker on Jump!. 🔥'
   if (part === 'nerves' && sub === 'reflex' && !excite) return 'HUD **stem dub** / **blink dub** — Eye → Pupil dub beat. 👁'
   if (part === 'mouth' && sub === 'teeth' && !excite) return 'HUD **taste foam** / **grind foam** — Tongue taste buds meet grinders. 🦷'
   if (part === 'bones' && sub === 'spine' && !excite) return 'HUD **canal crest** — Brain → Memory gold. 🪜'
