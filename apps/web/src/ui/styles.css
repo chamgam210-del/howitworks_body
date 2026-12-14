@@ -145,9 +145,11 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 @media (max-width: 640px) {
   .card .chips { gap: 6px; }
   .chip { font-size: 14px; padding: 6px 10px; }
-  .actions .btn.big.next { width: 100%; justify-content: center; order: -1; }
   .actions-row .btn.big { flex: 1 1 42%; justify-content: center; min-width: 0; }
   .actions-row .btn.big.inside, .actions-row .btn.big.jump { flex: 1 1 48%; }
+  .focus-nav { gap: 8px; margin-bottom: 4px; }
+  .focus-nav .btn.big { flex: 1 1 45%; min-height: 50px; padding: 0 10px; }
+  .focus-nav .btn.next b { font-size: 13px; }
   .tour-progress { display: none; }
   .top { flex-wrap: wrap; }
   .crumbs { flex: 1 1 100%; order: 3; justify-content: flex-start; }
@@ -173,4 +175,5 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   .bottom-focus .card-collapsed .chips { display: none; }
   .bottom-focus .card-collapsed .card-head::after { content: 'Tap for more ▾'; display: block; font-size: 13px; font-weight: 600; color: #8a79b8; margin-top: 2px; }
   .bottom-focus .card-open .card-head::after { content: 'Tap to tuck away ▴'; display: block; font-size: 12px; font-weight: 600; color: #8a79b8; }
+  .bottom-focus .focus-nav .btn.big { min-height: 46px; }
 }

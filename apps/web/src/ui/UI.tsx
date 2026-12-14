@@ -314,10 +314,17 @@ export function UI() {
           )}
         </div>
         <div className="actions">
-          {focused && next && (
-            <button className="btn big next" onClick={() => st.focusPart(next)}>
-              {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
-            </button>
+          {focused && (
+            <div className="actions-row focus-nav">
+              {next && (
+                <button className="btn big next" onClick={() => st.focusPart(next)}>
+                  {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
+                </button>
+              )}
+              <button className="btn big inside on" onClick={() => st.focusPart('body')}>
+                🧒 <b>Whole body</b>
+              </button>
+            </div>
           )}
           <div className="actions-row">
           {part === 'eye' && (
@@ -334,9 +341,11 @@ export function UI() {
           {!focused && visited.length > 0 && (
             <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
           )}
-          <button className={'btn big inside' + (nudgeInside ? ' nudge' : '') + (inside || focused ? ' on' : '')} onClick={() => (focused ? st.focusPart('body') : st.toggleInside())}>
-            {focused ? '🧒' : inside ? '🙈' : '🔍'} <b>{focused ? 'Whole body' : inside ? 'Cover up' : 'Look inside'}</b>
-          </button>
+          {!focused && (
+            <button className={'btn big inside' + (nudgeInside ? ' nudge' : '') + (inside ? ' on' : '')} onClick={() => st.toggleInside()}>
+              {inside ? '🙈' : '🔍'} <b>{inside ? 'Cover up' : 'Look inside'}</b>
+            </button>
+          )}
           </div>
         </div>
       </div>
