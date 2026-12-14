@@ -82,4 +82,4 @@ Write-Host "Starting preview at $url" -ForegroundColor Green
 Start-Process $url
 
 # Foreground preview (close window or Ctrl+C to stop)
-npx vite preview --host 127.0.0.1 --port $Port --strictPort
+npx vite preview --host 127.0.0.1 --port $Port --bypass-lock
