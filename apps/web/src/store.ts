@@ -133,13 +133,14 @@ export const useStore = create<State>((set, get) => ({
         balance: '⚖️ Canal wobble + **Cerebellum** chip — purple bridge from Ears → Semicircular canals.',
         memory: '🧠 Gold spark + Eye → Retina optic zips when either chip is open.',
         cerebellum: '🎳 Ear canal sway in sync — open Ears → Semicircular canals.',
+        hemispheres: '🌓 Pink/blue split — Bones → Skull helmet pulses link inward.',
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
         pituitary: '🎛️ Blue ADH loop to Kidneys → ADH & water — steady zips without Jump!.',
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
-        stress: '🔥 Jump! — pupils dilate (Eye) + cortisol zips + nerve arc up the cord.',
+        stress: '🔥 Jump! — HUD beats+breaths climb; pink heart/lung motes even on Heart/Lungs tours.',
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
@@ -155,7 +156,7 @@ export const useStore = create<State>((set, get) => ({
       },
       heart: {
         pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
-        valves: '🚪 Lub-dub flaps sync with Ears → Eardrum wiggle even before Sounds on.',
+        valves: '🚪 Lub-dub — cream pulses reach Ears → Eardrum with Sounds **off**.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
@@ -163,7 +164,7 @@ export const useStore = create<State>((set, get) => ({
       },
       blood: {
         lymph: '💧 Green highway toward Skin → Immune patrol nodes — steady preview.',
-        capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
+        capillaries: '🕸️ Steady pink link to Kidneys → Nephron / Filtration glomerulus.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
@@ -171,7 +172,7 @@ export const useStore = create<State>((set, get) => ({
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
       },
       ears: {
-        drum: '🥁 Drums wiggle with Heart → Valves lub-dub — Sounds on makes it louder.',
+        drum: '🥁 Wiggles with Heart → Valves — cream pulses work with Sounds **off**.',
         cochlea: '🐚 Yellow stem to brain — steady without Sounds; Brain → Memory previews too.',
         balance: '⚖️ Purple bridge to Brain → Balance or **Cerebellum** — canal loops sway steady.',
         brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
@@ -184,7 +185,8 @@ export const useStore = create<State>((set, get) => ({
       kidneys: {
         adh: '🏜️ Pituitary fires ADH — open Hormones → Pituitary for mission control zips.',
         filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
-        nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
+        nephron: '🔬 Glomerulus knob — Blood → Capillaries mesh preview (steady, no Jump!).',
+        filter: '🔬 Same mesh bridge — open Nephron for the purple coil close-up.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
         out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
@@ -199,6 +201,7 @@ export const useStore = create<State>((set, get) => ({
         saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
       },
       bones: {
+        skull: '💀 Cartoon X-ray — Brain → Two halves tints inside the helmet.',
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
         marrow: '🩸 Jump! races newborn cells — pairs Blood → Cells & plasma (no lungs chip).',
         ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',

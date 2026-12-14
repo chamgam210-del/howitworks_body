@@ -81,6 +81,8 @@ function Skeleton() {
     const a = st.part === 'arm' ? 0.04 : 1
     bone.userData.mult = a
     joint.userData.mult = a
+    const hemiPrev = st.part === 'brain' && (st.sub === 'hemispheres' || !st.sub)
+    skull.emissiveIntensity = hemiPrev ? 0.08 + 0.1 * Math.sin(life.t * 1.8) : 0
     const veinLeg = st.part === 'blood' && st.sub === 'veins'
     const legsOn = st.part === 'bones' && st.sub === 'legs'
     const legPump = (legsOn || veinLeg) && st.excite
@@ -228,9 +230,18 @@ function Lungs() {
     co2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.38 : preview ? 0.28 : 0
     o2Mat.emissiveIntensity = gasJump ? 0.72 + 0.2 * Math.sin(life.t * 6) : 0.55
     co2Mat.emissiveIntensity = gasJump ? 0.58 + 0.18 * Math.sin(life.t * 5.5) : 0.45
+    const stressRun =
+      life.excite > 0.35 &&
+      ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) ||
+        st.part === 'heart' ||
+        st.part === 'lungs')
+    if (stressRun) {
+      mat.emissiveIntensity = 0.12 + 0.2 * life.breath + 0.1 * life.excite
+    }
     const b = life.breath
-    l.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
-    r.current.scale.set(0.17 * (1 + 0.32 * b), 0.31 * (1 + 0.22 * b), 0.15 * (1 + 0.4 * b))
+    const breathBoost = stressRun ? 1 + 0.12 * life.excite : 1
+    l.current.scale.set(0.17 * (1 + 0.32 * b * breathBoost), 0.31 * (1 + 0.22 * b * breathBoost), 0.15 * (1 + 0.4 * b * breathBoost))
+    r.current.scale.set(0.17 * (1 + 0.32 * b * breathBoost), 0.31 * (1 + 0.22 * b * breathBoost), 0.15 * (1 + 0.4 * b * breathBoost))
     sacs.current.forEach((s) => s && s.scale.setScalar(0.72 + 0.75 * b))
     sacMat.emissiveIntensity = 0.08 + 0.45 * b
     sacMat.opacity = 0.45 + 0.5 * b
@@ -373,8 +384,11 @@ function Brain() {
       : motorLearn ? 0.75 + 0.25 * life.flex
       : memChip || retinaPrev ? 0.65 : 0.4
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
-    hemiLMat.userData.mult = hemiOn ? 1 : 0
-    hemiRMat.userData.mult = hemiOn ? 1 : 0
+    const skullPrev = st.part === 'bones' && st.sub === 'skull'
+    hemiLMat.userData.mult = hemiOn || skullPrev ? 1 : 0
+    hemiRMat.userData.mult = hemiOn || skullPrev ? 1 : 0
+    hemiLMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2) : 0.2
+    hemiRMat.emissiveIntensity = skullPrev ? 0.28 + 0.12 * Math.sin(life.t * 2.2) : 0.2
     const earBal = st.part === 'ears' && st.sub === 'balance'
     const balChip = st.part === 'brain' && st.sub === 'balance'
     const cereOn =
@@ -449,7 +463,39 @@ function GlomerulusCapillaryLink() {
   if (!filterOn && !capOn) return null
   const path = [V(-0.2, 1.58, -0.08), V(-0.05, 1.65, 0.05), V(0.15, 1.72, 0.1), V(0.28, 1.74, 0.12)]
   return (
-    <Pulses poly={path} count={filterOn ? 4 : 2} speed={filterOn ? 0.2 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+    <Pulses poly={path} count={filterOn || capOn ? 4 : 2} speed={filterOn || capOn ? 0.18 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+  )
+}
+
+function SkullBrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const hemi = part === 'brain' && sub === 'hemispheres'
+  const brainRoot = part === 'brain' && !sub
+  if (!skull && !hemi && !brainRoot) return null
+  const path = [V(0, 2.86, -0.06), V(0, 2.92, -0.08), V(0.02, 2.98, 0.02)]
+  return (
+    <Pulses poly={path} count={hemi || brainRoot ? 4 : 3} speed={hemi ? 0.16 : 0.11} size={0.012} color="#ff9ecf" sys="brain" />
+  )
+}
+
+function StressHeartLungLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const heart = part === 'heart'
+  const lung = part === 'lungs'
+  const jump = excite && (stress || heart || lung)
+  if (!stress && !jump) return null
+  const heartPath = [V(0.1, 1.98, 0.2), V(0.12, 2.1, 0.14), V(0.08, 2.02, 0.1)]
+  const lungPath = [V(0.1, 1.98, 0.18), V(0.22, 1.82, 0.06), V(0.28, 1.76, 0.06)]
+  return (
+    <>
+      <Pulses poly={heartPath} count={jump ? 6 : 3} speed={jump ? 0.45 + life.excite * 0.3 : 0.14} size={0.013} color="#ff6b8a" sys="heart" />
+      <Pulses poly={lungPath} count={jump ? 5 : 3} speed={jump ? 0.4 + life.breath * 0.25 : 0.12} size={0.013} color="#ff9ab8" sys="lungs" />
+    </>
   )
 }
 
@@ -867,6 +913,8 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <SkullBrainLink />
+      <StressHeartLungLink />
       <RibDiaphragmLink />
       <DiaphragmSmoothLink />
       <ArteryHeartLink />

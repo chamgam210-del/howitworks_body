@@ -42,6 +42,10 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🐚 Cochlea stem', part: 'ears', sub: 'cochlea', handoff: '🐚 Yellow highway — Sounds optional; Brain → Memory too.' },
   { label: '🎛️ ADH loop', part: 'hormones', sub: 'pituitary', handoff: '🎛️ Blue zips to Kidneys → ADH & water.' },
   { label: '🩸 Marrow Jump', part: 'bones', sub: 'marrow', handoff: '🩸 Jump! — red cells race into Blood → Cells.' },
+  { label: '🏃 Stress sprint HUD', part: 'hormones', sub: 'stress', handoff: '🏃 Jump! — beats/min + breaths/min climb together.' },
+  { label: '🕸️ Cap ↔ nephron', part: 'blood', sub: 'capillaries', handoff: '🕸️ Steady glomerulus mesh — Kidneys → Nephron.' },
+  { label: '💀 Skull X-ray', part: 'bones', sub: 'skull', handoff: '💀 Peek Brain → Two halves inside the helmet.' },
+  { label: '🔔 Valve↔drum mute', part: 'heart', sub: 'valves', handoff: '🔔 Cream lub-dub pulses — Sounds optional.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -459,16 +463,57 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           st().setSub('filter')
         },
       },
+      {
+        key: 'kidney-nephron',
+        label: '↗ Coil close-up: Kidneys → Nephron',
+        onClick: () => {
+          st().focusPart('kidneys')
+          st().setSub('nephron')
+        },
+      },
     )
   }
   if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) {
+    links.push(
+      {
+        key: 'capillary-mesh',
+        label: '↗ Mesh preview: Blood → Capillaries',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('capillaries')
+          useStore.setState({ handoff: '🕸️ Fuzzy capillary rings glow — steady glomerulus bridge.' })
+        },
+      },
+      sub === 'filter'
+        ? {
+            key: 'nephron-coil',
+            label: '↗ Purple coil: Nephron chip',
+            onClick: () => st().setSub('nephron'),
+          }
+        : {
+            key: 'filter-knob',
+            label: '↗ Filtration chip',
+            onClick: () => st().setSub('filter'),
+          },
+    )
+  }
+  if (part === 'bones' && sub === 'skull') {
     links.push({
-      key: 'capillary-mesh',
-      label: '↗ Mesh preview: Blood → Capillaries',
+      key: 'brain-hemi',
+      label: '↗ Inside: Brain → Two halves',
       onClick: () => {
-        st().focusPart('blood')
-        st().setSub('capillaries')
-        useStore.setState({ handoff: '🕸️ Fuzzy capillary rings glow — compare glomerulus bridge.' })
+        st().focusPart('brain')
+        st().setSub('hemispheres')
+      },
+    })
+  }
+  if (part === 'brain' && sub === 'hemispheres') {
+    links.push({
+      key: 'bones-skull',
+      label: '↗ Helmet: Bones → Skull',
+      onClick: () => {
+        st().focusPart('bones')
+        st().setSub('skull')
       },
     })
   }
@@ -864,6 +909,22 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           }),
       },
       {
+        key: 'heart-sprint',
+        label: '↗ Mid-sprint: Heart tour',
+        onClick: () => {
+          st().focusPart('heart')
+          useStore.setState({ excite: true, handoff: '❤️ HUD beats/min brightens — lung motes too.' })
+        },
+      },
+      {
+        key: 'lungs-sprint',
+        label: '↗ Mid-sprint: Lungs tour',
+        onClick: () => {
+          st().focusPart('lungs')
+          useStore.setState({ excite: true, handoff: '🫁 Breath HUD climbs with the stress Jump!.' })
+        },
+      },
+      {
         key: 'nerve-stress-highway',
         label: '↗ Same highway: Nerves → Action potentials',
         onClick: () => {
@@ -940,10 +1001,11 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     links.push(
       {
         key: 'drum-preview',
-        label: '↗ Feel it: Ears → Eardrum',
+        label: '↗ Feel it: Ears → Eardrum (Sounds off OK)',
         onClick: () => {
           st().focusPart('ears')
           st().setSub('drum')
+          useStore.setState({ handoff: '🔔 Cream pulses bridge lub-dub without audio.' })
         },
       },
       {
@@ -1500,11 +1562,15 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'mouth' && sub === 'chew') return 'Orange bolus + cyan airway preview toward Lungs → Airways. 🌬️'
   if (part === 'lungs' && sub === 'airways') return 'Tap bronchi fork — faint breeze trail from Mouth → Chew. 🌬️'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
-  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! — pink vessel zips plus purple→yellow nerve arc up the cord. 🔥'
+  if (part === 'hormones' && sub === 'stress' && excite) return 'Watch beats/min + breaths/min HUD — heart/lung motes streak. 🏃'
+  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! — HUD + pink vessel zips + nerve arc up the cord. 🔥'
+  if (part === 'bones' && sub === 'skull') return 'Cartoon X-ray — open Brain → Two halves for pink/blue tint. 💀'
+  if (part === 'brain' && sub === 'hemispheres') return 'Helmet link from Bones → Skull pulses steady. 🌓'
+  if (part === 'blood' && sub === 'capillaries') return 'Steady pink bridge to Kidneys → Nephron / Filtration. 🕸️'
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Press Jump! — blood surge + spinal arc (see Nerves → Action potentials). 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
-  if (part === 'heart' && sub === 'valves' && !soundOn) return 'Gold flaps + eardrum wiggle — Sounds optional; try Ears → Eardrum. 🔔'
+  if (part === 'heart' && sub === 'valves' && !soundOn) return 'Cream lub-dub pulses reach Ears → Eardrum — no Sounds needed. 🔔'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats beads — slower drip when Kidneys → ADH reclaims. 💦'
   if (part === 'arm' && sub === 'blood' && !excite) return 'Jump! — red link syncs Blood → Arteries on the body loop. 🔴'
   if (part === 'blood' && sub === 'arteries' && !excite) return 'Press Jump! — same surge reaches Arm → Blood supply. 🔴'
@@ -1535,7 +1601,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'
   if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
   if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
-  if (part === 'ears' && sub === 'drum' && !soundOn) return 'Drums wiggle with Heart → Valves — Sounds boosts lub-dub. 🔔'
+  if (part === 'ears' && sub === 'drum' && !soundOn) return 'Valve–drum sync works muted — cream pulses from Heart → Valves. 🔔'
   if (part === 'lungs' && sub === 'sacs' && !excite) return 'Gas rings sync Heart → Two loops — Jump! races motes. 🫧'
   if (part === 'bones' && sub === 'marrow') return 'Red marrow pulse — motes climb into Blood → Cells. 🩸'
   if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
@@ -1697,7 +1763,7 @@ export function UI() {
             <p className="hud-glucose" aria-live="polite">🍬 Blood sugar ↑ (cartoon)</p>
           ) : null}
           {part === 'hormones' && sub === 'stress' && excite ? (
-            <p className="hud-cortisol" aria-live="polite">🔥 Cortisol surge (cartoon)</p>
+            <p className="hud-cortisol" aria-live="polite">🔥 Cortisol surge — watch ❤️ beats/min + 🫁 breaths/min HUD climb</p>
           ) : null}
           {(part === 'kidneys' && sub === 'adh') || (part === 'skin' && sub === 'sweat') ? (
             <p className="hud-water" aria-live="polite">💧 Water budget: ADH reclaim ↔ sweat out</p>

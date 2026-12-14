@@ -82,8 +82,17 @@ function Driver() {
     hud.br ??= document.getElementById('hud-br')
     if (hud.heart) hud.heart.style.transform = `scale(${1 + 0.45 * life.vent + 0.1 * life.atria})`
     if (hud.lung) hud.lung.style.transform = `scale(${0.85 + 0.45 * life.breath})`
+    const stressHUD =
+      life.excite > 0.25 &&
+      ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) ||
+        st.part === 'heart' ||
+        st.part === 'lungs')
     if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1)))
     if (hud.br) hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.6)))
+    if (hud.heart && stressHUD) hud.heart.style.filter = `brightness(${1 + 0.15 * life.excite})`
+    else if (hud.heart) hud.heart.style.filter = ''
+    if (hud.lung && stressHUD) hud.lung.style.filter = `brightness(${1 + 0.12 * life.excite})`
+    else if (hud.lung) hud.lung.style.filter = ''
     const puff = document.getElementById('hud-breath-puff')
     if (puff) {
       const onBody = st.part === 'body' && world.peel < 0.2

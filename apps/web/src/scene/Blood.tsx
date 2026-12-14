@@ -465,7 +465,9 @@ function CapillaryMesh() {
     const st = useStore.getState()
     const on = st.part === 'blood' && st.sub === 'capillaries'
     const filterLink = st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')
-    mat.userData.mult = on ? 1 : filterLink ? 0.48 : 0.12
+    const nephron = st.part === 'kidneys' && st.sub === 'nephron'
+    mat.userData.mult = on ? 1 : filterLink ? 0.52 : 0.12
+    mat.emissiveIntensity = nephron || on ? 0.28 + 0.15 * Math.sin(life.t * 2.5) : filterLink ? 0.22 : 0.15
     if (!im.current) return
     const t = life.t
     for (let i = 0; i < sites.length; i++) {

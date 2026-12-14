@@ -14,6 +14,18 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
 const cochleaBrainPath = [V(-0.33, 2.84, -0.05), V(-0.18, 2.9, -0.07), V(0, 2.94, -0.06)]
 const cochleaStemPath = [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)]
 
+function ValveDrumLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const valves = part === 'heart' && sub === 'valves'
+  const drum = part === 'ears' && sub === 'drum'
+  if (!valves && !drum) return null
+  const path = [V(0.08, 2.02, 0.1), V(0.2, 2.45, 0.12), V(0.38, 2.8, 0.1)]
+  return (
+    <Pulses poly={path} count={valves ? 4 : 3} speed={0.22 + life.vent * 0.35} size={0.012} color="#ffe8cc" sys="ears" />
+  )
+}
+
 function useAuditoryCross() {
   const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
@@ -115,11 +127,12 @@ export function Ears() {
     const valvePrev = st.part === 'heart' && st.sub === 'valves'
     const listen = soundOn || drumTeach || valvePrev
     const ripple = life.soundRipple * (listen ? 1.65 : 1)
-    const drum = 0.85 + 0.2 * ripple + (soundOn || valvePrev ? 0.06 * life.vent + 0.05 * life.atria : 0)
+    const lubDub = valvePrev || drumTeach ? 0.06 * life.vent + 0.05 * life.atria : 0
+    const drum = 0.85 + 0.2 * ripple + (soundOn ? lubDub : listen ? lubDub * 1.35 : 0)
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
-    drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple : 0.2
+    drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple + (valvePrev && !soundOn ? 0.15 * life.vent : 0) : 0.2
     const cochleaOn = st.part === 'ears' && st.sub === 'cochlea'
     const earBrain = st.part === 'ears' && st.sub === 'brain'
     const brainAud =
@@ -174,6 +187,7 @@ export function Ears() {
       <mesh position={[-0.33, 2.84, -0.05]} scale={cochleaGlow ? 0.04 : 0.035} material={nerveMat} onClick={cochleaTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <ValveDrumLink />
       <CochleaBrainLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
