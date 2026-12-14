@@ -57,7 +57,8 @@ export function Mouth() {
     tongue.current.scale.set(1 + c * 0.15, 1 + c * 0.1, 1)
     teethBot.current.position.y = -open * 0.35
     teethTop.current.position.y = open * 0.12
-    const spitOn = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew')
+    const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
+    const spitOn = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew') || stomachPrev
     for (let i = 0; i < M; i++) {
       const ph = (life.t * 0.9 + i * 0.11) % 1
       dummy.position.set((i - M / 2) * 0.015, -0.02 + ph * 0.06, 0.03 + Math.sin(i + life.t * 4) * 0.01)

@@ -351,12 +351,17 @@ function Brain() {
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
     hemiLMat.userData.mult = hemiOn ? 1 : 0
     hemiRMat.userData.mult = hemiOn ? 1 : 0
-    const cereOn = st.part === 'brain' && (st.sub === 'cerebellum' || st.sub === 'balance' || life.excite > 0.3)
+    const earBal = st.part === 'ears' && st.sub === 'balance'
+    const balChip = st.part === 'brain' && st.sub === 'balance'
+    const cereOn =
+      st.part === 'brain' && (st.sub === 'cerebellum' || st.sub === 'balance' || life.excite > 0.3) || earBal
     cereMat.userData.mult = cereOn ? 1 : 0.5
     if (cere.current) {
-      cere.current.rotation.z = cereOn ? Math.sin(life.t * 4) * 0.08 * (1 + life.excite) : 0
-      cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) : 1))
+      const sway = balChip || earBal ? 1.35 : 1
+      cere.current.rotation.z = cereOn ? Math.sin(life.t * 4) * 0.08 * (1 + life.excite) * sway : 0
+      cere.current.scale.setScalar(0.055 * (cereOn ? 1 + 0.15 * Math.sin(life.t * 3) * sway : 1))
     }
+    cereMat.emissiveIntensity = balChip || earBal ? 0.35 + 0.2 * Math.sin(life.t * 3) : cereOn ? 0.28 : 0.15
     const neuralFlash =
       (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
     mat.emissiveIntensity = neuralFlash ? 0.22 + 0.12 * Math.sin(life.t * 4) : 0.12
@@ -452,6 +457,30 @@ function BileLiverLink() {
   const path = [V(-0.18, 1.68, 0.12), V(-0.14, 1.7, 0.08), V(-0.08, 1.72, 0.02)]
   return (
     <Pulses poly={path} count={bile ? 4 : 2} speed={bile ? 0.16 : 0.09} size={0.013} color="#ffe066" sys="gut" />
+  )
+}
+
+function BalanceEarBrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const brain = part === 'brain' && sub === 'balance'
+  const ear = part === 'ears' && sub === 'balance'
+  if (!brain && !ear) return null
+  const path = [V(0.08, 2.86, -0.24), V(-0.12, 2.87, -0.16), V(-0.3, 2.86, -0.08)]
+  return (
+    <Pulses poly={path} count={brain ? 4 : 3} speed={0.2 + life.excite * 0.15} size={0.013} color="#b197fc" sys="brain" />
+  )
+}
+
+function SalivaStomachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const saliva = part === 'mouth' && (sub === 'saliva' || sub === 'chew')
+  const stomach = part === 'tummy' && sub === 'stomach'
+  if (!saliva && !stomach) return null
+  const path = [V(0.06, 2.64, 0.38), V(0.1, 2.2, 0.28), V(0.12, 1.64, 0.12)]
+  return (
+    <Pulses poly={path} count={saliva ? 3 : 2} speed={saliva ? 0.11 : 0.07} size={0.012} color="#b8f0ff" sys="mouth" />
   )
 }
 
@@ -650,9 +679,13 @@ function Gut() {
     const gutFull = st.part === 'tummy' && st.sub === 'gut'
     const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
     const bolusPrev = st.part === 'mouth' && st.sub === 'chew'
+    const salivaPrev = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew')
     const tummy = st.part === 'tummy'
-    mat.emissiveIntensity = stomachPrev || bolusPrev ? 0.22 + 0.12 * Math.sin(life.t * 2.4) : 0.08
-    if (stomachPrev && bolusPrev) mat.emissiveIntensity = 0.32 + 0.15 * Math.sin(life.t * 2.8)
+    mat.emissiveIntensity =
+      stomachPrev && salivaPrev ? 0.28 + 0.14 * Math.sin(life.t * 2.6)
+      : stomachPrev || bolusPrev ? 0.22 + 0.12 * Math.sin(life.t * 2.4)
+      : salivaPrev ? 0.16 + 0.08 * Math.sin(life.t * 2)
+      : 0.08
     const waveSpd = gutFull ? 4.65 : stomachPrev ? 3.95 : tummy ? 3.25 : 3.2
     linkMat.emissiveIntensity = gutFull ? 0.45 + 0.18 * Math.sin(life.t * 2) : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) : tummy ? 0.3 : 0.2
     linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : tummy ? 0.45 : 0.35
@@ -734,6 +767,8 @@ export function Organs() {
       <DiaphragmSmoothLink />
       <ArteryHeartLink />
       <BileLiverLink />
+      <BalanceEarBrainLink />
+      <SalivaStomachLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
       <CardiacMuscleBridge />

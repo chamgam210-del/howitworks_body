@@ -108,7 +108,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
       (flexing && st.sub === 'bones') || (st.part === 'muscles' && st.sub === 'skeletal' && peeled)
     const skGlow = skPrev ? 0.25 + 0.35 * life.flex + (st.excite ? 0.2 * life.bounce : 0) : 0
     m.bicep.emissiveIntensity = skGlow
-    m.tricep.emissiveIntensity = skGlow * 0.85
+    m.tricep.emissiveIntensity = skGlow ? skGlow * 0.85 : 0
     m.forem.emissiveIntensity = skPrev && st.sub === 'bones' ? skGlow * 0.7 : 0
     const reflexJump = flexing && st.excite && (st.sub === 'nerves' || st.sub === 'muscles')
     m.nerve.emissiveIntensity = reflexJump ? 0.55 + 0.35 * Math.sin(life.t * 9) : flexing && st.sub === 'nerves' ? 0.45 : 0.3
@@ -129,7 +129,14 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     tricep.current.scale.set(0.075 * (1 - f * 0.25), 0.2 * (1 + f * 0.1), 0.075 * (1 - f * 0.25))
     fore.current.scale.set(0.065 * (1 + f * 0.12), 0.2, 0.065 * (1 + f * 0.12))
 
-    flowPhase.current += dt * 0.26 * (1 + life.beat * 1.2 + life.excite * 1.4)
+    const bloodTeach = flexing && st.sub === 'blood'
+    const artLink = st.part === 'blood' && st.sub === 'arteries'
+    const vascular = bloodTeach || (artLink && peeled)
+    const jumpRush = st.excite && vascular && life.excite > 0.2
+    m.artery.emissiveIntensity = vascular ? 0.32 + 0.35 * life.vent + (jumpRush ? 0.2 * life.excite : 0) : 0.12
+    m.vein.emissiveIntensity = vascular ? 0.22 + 0.2 * life.vent : 0.1
+    cellMat.emissiveIntensity = jumpRush ? 0.55 : vascular ? 0.35 : 0.2
+    flowPhase.current += dt * 0.26 * (1 + life.beat * 1.2 + life.excite * (jumpRush ? 3.2 : vascular ? 1.8 : 1.4))
     const loops = [loopU, loopF]
     for (let k = 0; k < 2; k++) {
       const im = bloodRefs.current[k]
