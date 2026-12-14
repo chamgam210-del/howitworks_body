@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat } from '../materials'
+import { sysMat, world } from '../materials'
 import { life } from '../life'
 import { V, hover, unhover, insideTap } from './common'
 
@@ -76,12 +76,17 @@ function CircuitView({ c }: { c: Circuit }) {
   return {
       a: sysMat('vessels', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.62, emissiveIntensity: 0.26 }),
       b: sysMat('vessels', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.62, emissiveIntensity: 0.26 }),
-      cell: new THREE.MeshBasicMaterial({ color: warm, toneMapped: false, transparent: true, opacity: 0.92 }),
+      cell: sysMat('vessels', warm, { opacity: 0.92, emissiveIntensity: 0.55, roughness: 0.2, flatShading: false }),
     }
   }, [c])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
   useFrame((_, dt) => {
+    if (world.peel < 0.08) {
+      im.current.visible = false
+      return
+    }
+    im.current.visible = true
     const rush = 1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6
     phase.current += Math.min(dt, 0.05) * 0.21 * rush
     for (let i = 0; i < N; i++) {
@@ -115,8 +120,12 @@ function CircuitView({ c }: { c: Circuit }) {
 }
 
 export function Blood() {
+  const root = useRef<THREE.Group>(null!)
+  useFrame(() => {
+    if (root.current) root.current.visible = world.peel > 0.07
+  })
   return (
-    <group>
+    <group ref={root}>
       {circuits.map((c, i) => (
         <CircuitView key={i} c={c} />
       ))}

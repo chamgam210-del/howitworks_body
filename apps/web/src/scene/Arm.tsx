@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat, skinRaycast } from '../materials'
+import { sysMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
@@ -86,8 +86,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   useFrame((_, dt) => {
     const st = useStore.getState()
     const flexing = st.part === 'arm' && (st.side === side)
-    const focusMult = st.part !== 'arm' ? 1 : flexing ? 1 : 0.12
+    const peeled = world.peel > 0.18
+    const focusMult = st.part !== 'arm' ? (peeled ? 1 : 0) : flexing ? 1 : peeled ? 0.12 : 0
     for (const k of Object.keys(m)) (m as any)[k].userData.mult = focusMult
+    for (const im of bloodRefs.current) {
+      if (im) im.visible = peeled || st.part === 'arm'
+    }
     const hang = (0.1 + 0.025 * life.breath) * side
     const t = life.t
     let f = 0.12 + 0.03 * Math.sin(t * 1.3)
@@ -131,18 +135,22 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.52, 2.14, 0.02]}>
-      <mesh scale={[0.95, 0.95, 0.9]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.13, 24, 18]} />
+    <group position={[side * 0.5, 2.12, 0.015]}>
+      <mesh scale={[0.9, 0.85, 0.85]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.12, 28, 20]} />
         <primitive object={shirt} attach="material" />
       </mesh>
       <group ref={upper}>
-        <mesh position={[0, -0.12, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.11, 0.1, 10, 22]} />
+        <mesh position={[0, -0.1, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.1, 0.08, 12, 28]} />
           <primitive object={shirt} attach="material" />
         </mesh>
-        <mesh position={[0, -0.32, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.095, 0.44, 12, 22]} />
+        <mesh position={[0, -0.34, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.088, 0.46, 14, 32]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.58, 0.01]} scale={[1.05, 0.85, 0.95]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.09, 18, 14]} />
           <primitive object={skin} attach="material" />
         </mesh>
 
@@ -170,16 +178,12 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         </instancedMesh>
 
         <group ref={elbow} position={[0, -0.58, 0]}>
-          <mesh position={[0, -0.28, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <capsuleGeometry args={[0.085, 0.36, 12, 22]} />
+          <mesh position={[0, -0.3, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <capsuleGeometry args={[0.08, 0.34, 14, 30]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.58, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <capsuleGeometry args={[0.08, 0.08, 10, 18]} />
-            <primitive object={skin} attach="material" />
-          </mesh>
-          <mesh position={[0, -0.62, 0.02]} scale={[0.95, 0.75, 0.65]} raycast={skinRaycast}>
-            <sphereGeometry args={[0.09, 18, 14]} />
+          <mesh position={[0, -0.56, 0.015]} scale={[0.92, 0.7, 0.7]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.085, 20, 14]} />
             <primitive object={skin} attach="material" />
           </mesh>
           {[-0.06, -0.02, 0.02, 0.06].map((x, i) => (
