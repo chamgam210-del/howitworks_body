@@ -135,22 +135,26 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const sub = (s: string, sys: any) => insideTap(sys, 'arm', () => useStore.setState({ side }), s)
 
   return (
-    <group position={[side * 0.5, 2.12, 0.015]}>
-      <mesh scale={[0.9, 0.85, 0.85]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.12, 28, 20]} />
+    <group position={[side * 0.48, 2.14, 0.02]}>
+      <mesh scale={[1.05, 0.62, 0.78]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.11, 26, 20]} />
+        <primitive object={shirt} attach="material" />
+      </mesh>
+      <mesh position={[0, -0.06, 0]} scale={[0.95, 0.55, 0.88]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.1, 0.06, 14, 28]} />
         <primitive object={shirt} attach="material" />
       </mesh>
       <group ref={upper}>
-        <mesh position={[0, -0.1, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.1, 0.08, 12, 28]} />
-          <primitive object={shirt} attach="material" />
-        </mesh>
-        <mesh position={[0, -0.34, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.088, 0.46, 14, 32]} />
+        <mesh position={[0, -0.22, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.086, 0.4, 16, 36]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[0, -0.58, 0.01]} scale={[1.05, 0.85, 0.95]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.09, 18, 14]} />
+        <mesh position={[0, -0.44, 0.01]} scale={[1.04, 0.78, 0.96]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.088, 20, 16]} />
+          <primitive object={skin} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.56, 0.012]} scale={[1.02, 0.88, 0.94]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.085, 20, 16]} />
           <primitive object={skin} attach="material" />
         </mesh>
 
@@ -177,23 +181,17 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
           <dodecahedronGeometry args={[0.02, 0]} />
         </instancedMesh>
 
-        <group ref={elbow} position={[0, -0.58, 0]}>
-          <mesh position={[0, -0.3, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <capsuleGeometry args={[0.08, 0.34, 14, 30]} />
+        <group ref={elbow} position={[0, -0.56, 0]}>
+          <mesh position={[0, -0.28, 0]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <capsuleGeometry args={[0.076, 0.32, 16, 34]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          <mesh position={[0, -0.56, 0.015]} scale={[0.92, 0.7, 0.7]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-            <sphereGeometry args={[0.085, 20, 14]} />
+          <mesh position={[0, -0.5, 0.018]} scale={[0.9, 0.82, 0.78]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.082, 22, 16]} />
             <primitive object={skin} attach="material" />
           </mesh>
-          {[-0.06, -0.02, 0.02, 0.06].map((x, i) => (
-            <mesh key={i} position={[x, -0.68, 0.02]} rotation={[0.2, 0, x * 0.8]} raycast={skinRaycast}>
-              <capsuleGeometry args={[0.018, 0.055, 4, 8]} />
-              <primitive object={skin} attach="material" />
-            </mesh>
-          ))}
-          <mesh position={[side * -0.05, -0.62, 0.06]} rotation={[0.35, 0, -side * 0.5]} raycast={skinRaycast}>
-            <capsuleGeometry args={[0.02, 0.05, 4, 8]} />
+          <mesh position={[0, -0.64, 0.035]} scale={[0.95, 0.88, 0.72]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+            <sphereGeometry args={[0.088, 22, 16]} />
             <primitive object={skin} attach="material" />
           </mesh>
 
