@@ -15,6 +15,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '💪 Motor practice', part: 'arm', sub: 'muscles', handoff: '✨ Bend or Jump! — sparkle trail to Brain → Memory.', armSide: 1 },
   { label: '🦴 Lever demo', part: 'muscles', sub: 'skeletal', handoff: '🦴 Open Arm → Bones on the outside arm — flex the hinge.', armSide: 1 },
   { label: '🫁 Atria + lung return', part: 'heart', sub: 'atria', handoff: '🫁 Pink motes bridge Blood → Lung loop when either chip is open.' },
+  { label: '⚡ Neurons + cord', part: 'brain', sub: 'zaps', handoff: '⚡ Same yellow pulses on Nerves → Action potentials.' },
+  { label: '🩸 Filter + mesh', part: 'kidneys', sub: 'filter', handoff: '🕸️ Glomerulus bridge — open Blood → Capillaries for the mesh.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -368,10 +370,52 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'blood' && sub === 'capillaries') {
+    links.push(
+      {
+        key: 'lymph-drain',
+        label: '↗ Green motes? Open Lymph chip',
+        onClick: () => st().setSub('lymph'),
+      },
+      {
+        key: 'glomerulus-filter',
+        label: '↗ Filter end: Kidneys → Filtration',
+        onClick: () => {
+          st().focusPart('kidneys')
+          st().setSub('filter')
+        },
+      },
+    )
+  }
+  if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) {
     links.push({
-      key: 'lymph-drain',
-      label: '↗ Green motes? Open Lymph chip',
-      onClick: () => st().setSub('lymph'),
+      key: 'capillary-mesh',
+      label: '↗ Mesh preview: Blood → Capillaries',
+      onClick: () => {
+        st().focusPart('blood')
+        st().setSub('capillaries')
+        useStore.setState({ handoff: '🕸️ Fuzzy capillary rings glow — compare glomerulus bridge.' })
+      },
+    })
+  }
+  if (part === 'brain' && sub === 'zaps') {
+    links.push({
+      key: 'nerves-signals',
+      label: '↗ Spinal highway: Nerves → Action potentials',
+      onClick: () => {
+        st().focusPart('nerves')
+        st().setSub('signals')
+      },
+    })
+  }
+  if (part === 'nerves' && sub === 'signals') {
+    links.push({
+      key: 'brain-zaps',
+      label: '↗ Skull sparks: Brain → Neurons',
+      onClick: () => {
+        st().focusPart('brain')
+        st().setSub('zaps')
+        useStore.setState({ handoff: '⚡ Tap the yellow zap arcs — they open Neurons.' })
+      },
     })
   }
   if (part === 'blood' && sub === 'platelets') {
@@ -715,7 +759,10 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : part === 'skin' ? 'Getting warm — sweat beads should slide! Try the Sweat chip 💦' : part === 'hormones' ? 'Stress hormones surging — open Stress & Jump! 🧪' : 'Everything works harder when you run!'
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
   if (part === 'blood' && sub === 'platelets' && !excite) return 'Press Jump! to watch green defenders chase the red germ on the loop. 🩹'
-  if (part === 'blood' && sub === 'capillaries') return 'Faint green motes preview lymph drainage — use the Lymph cross-link below. 💧'
+  if (part === 'blood' && sub === 'capillaries') return 'Mesh + lymph motes — Filtration on Kidneys shows the glomerulus bridge. 🕸️'
+  if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) return 'Glomerulus meets capillaries — cross-link Blood → Capillaries. 🔬'
+  if (part === 'brain' && sub === 'zaps') return 'Tap the yellow zap arcs — cord pulses sync on Nerves → Action potentials. ⚡'
+  if (part === 'nerves' && sub === 'signals') return 'Yellow zips up and down — same flash as Brain → Neurons. 🧠'
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'Green peristalsis ripples below — Jump! for burp or open Intestines chip. 🥣'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
   if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'

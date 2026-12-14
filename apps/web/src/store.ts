@@ -129,6 +129,7 @@ export const useStore = create<State>((set, get) => ({
       brain: {
         balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.',
         memory: '🧠 Sparkles = skill memory — flex Arm → Muscles or Jump! to send gold motes up.',
+        zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
         messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
@@ -138,6 +139,7 @@ export const useStore = create<State>((set, get) => ({
       nerves: {
         myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.',
         reflex: '🦵 Shortcut arc on the arm — open Arm → Nerves and Jump! to see it sprint.',
+        signals: '⚡ Spinal highway zips match Brain → Neurons — tap the yellow zap arcs in the brain too.',
       },
       arm: {
         bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
@@ -153,7 +155,7 @@ export const useStore = create<State>((set, get) => ({
       },
       blood: {
         lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
-        capillaries: '🕸️ Watch faint green motes on the mesh — that is lymph preview. Open Lymph for the full story.',
+        capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
         platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
         cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
         pulmonary: '🫁 Lung loop return tops up the atria — pink motes + atria glow when this chip is open.',
@@ -168,6 +170,8 @@ export const useStore = create<State>((set, get) => ({
       },
       kidneys: {
         adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
+        filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
+        nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
       },
       muscles: {
         smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.',
