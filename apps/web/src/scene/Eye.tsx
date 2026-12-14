@@ -27,6 +27,58 @@ function OpticNervePulses({ curve }: { curve: THREE.CatmullRomCurve3 }) {
   )
 }
 
+function CorneaLensLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cornea = part === 'eye' && sub === 'cornea'
+  const lens = part === 'eye' && sub === 'lens'
+  const flash = useStore((s) => s.flash)
+  if (!cornea && !lens && !flash) return null
+  const path = [V(0, 0, R + 0.42), V(0, 0, R * 0.78), V(0, 0, R * 0.44)]
+  return (
+    <Pulses
+      poly={path}
+      count={flash ? 6 : cornea && lens ? 5 : 4}
+      speed={flash ? 0.85 : cornea || lens ? 0.38 : 0.28}
+      size={flash ? 0.013 : 0.01}
+      color="#fff6b0"
+      sys="eyeIn"
+      phase={0.2}
+    />
+  )
+}
+
+function EyeRays() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const flash = useStore((s) => s.flash)
+  const cornea = part === 'eye' && sub === 'cornea'
+  const lens = part === 'eye' && sub === 'lens'
+  const cross = cornea || lens
+  const rays = useMemo(
+    () => [0.075, 0, -0.075].map((y) => [V(0, y * 2.4, R + 0.5), V(0, y * 0.55, R * 0.48), V(0, 0, -R * 0.93)]),
+    [],
+  )
+  const on = flash || cross || (part === 'eye' && (!sub || sub === 'pupil'))
+  if (!on) return null
+  return (
+    <>
+      {rays.map((r, i) => (
+        <Pulses
+          key={i}
+          poly={r}
+          count={flash ? 5 : cross ? 4 : 3}
+          speed={flash ? 0.72 : cross ? 0.52 : 0.45}
+          size={flash ? 0.014 : 0.011}
+          color="#ffe14a"
+          sys="eyeIn"
+          phase={i * 0.13}
+        />
+      ))}
+    </>
+  )
+}
+
 function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
   const geo = useMemo(() => {
     const path = new THREE.CurvePath<THREE.Vector3>()
@@ -63,11 +115,6 @@ export function Eye({ x }: { x: number }) {
   const nerveGeo = useMemo(() => new THREE.TubeGeometry(nerve, 8, 0.02, 5, false), [nerve])
   const nerveMat = useMemo(() => sysMat('nerves', '#ffd43b', { emissiveIntensity: 0.3 }), [])
 
-  const rays = useMemo(
-    () => [0.075, 0, -0.075].map((y) => [V(0, y * 2.4, R + 0.5), V(0, y * 0.55, R * 0.48), V(0, 0, -R * 0.93)]),
-    []
-  )
-
   useFrame((_, dt) => {
     const st = useStore.getState()
     const g = life.gaze
@@ -88,15 +135,17 @@ export function Eye({ x }: { x: number }) {
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
     const lensOn = st.part === 'eye' && st.sub === 'lens'
+    const lensCross = lensOn || corneaTeach
+    const corneaCross = corneaTeach || lensOn
     const teachRay = st.part === 'eye' && (!st.sub || st.sub === 'cornea' || st.sub === 'lens' || st.sub === 'pupil')
     const rayOn = st.flash || teachRay || pupilTeach
     m.lens.emissiveIntensity =
       st.flash && lensOn ? 0.62 + 0.25 * Math.sin(life.t * 8)
       : st.flash ? 0.5
-      : lensOn ? 0.38 + 0.12 * Math.sin(life.t * 1.5) : 0.3
-    m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : pupilTeach ? 0.42 : 0.85) : 0.15
-    m.cornea.userData.mult = corneaTeach ? 1 : pupilTeach ? 0.78 : 0.55
-    m.cornea.emissiveIntensity = st.flash ? 0.45 : corneaTeach ? 0.38 : pupilTeach ? 0.3 : 0.2
+      : lensCross ? 0.4 + 0.14 * Math.sin(life.t * 1.8) : 0.3
+    m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : lensCross && corneaCross ? 0.95 : pupilTeach ? 0.42 : 0.85) : 0.15
+    m.cornea.userData.mult = corneaCross ? 1 : pupilTeach ? 0.78 : 0.55
+    m.cornea.emissiveIntensity = st.flash ? 0.45 : corneaCross ? 0.4 + (lensOn ? 0.06 * Math.sin(life.t * 2) : 0) : pupilTeach ? 0.3 : 0.2
     m.iris.emissiveIntensity =
       stressDilate ? 0.28 + 0.2 * Math.sin(life.t * 6)
       : pupilTeach || stressPrev ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
@@ -147,9 +196,8 @@ export function Eye({ x }: { x: number }) {
           <sphereGeometry args={[R * 0.95, 10, 6, 0, Math.PI * 2, 0, 0.22]} />
           <primitive object={m.fovea} attach="material" />
         </mesh>
-        {rays.map((r, i) => (
-          <Pulses key={i} poly={r} count={3} speed={0.45} size={0.011} color="#ffe14a" sys="eyeIn" phase={i * 0.13} />
-        ))}
+        <CorneaLensLink />
+        <EyeRays />
       </group>
       <mesh geometry={nerveGeo} onClick={insideTap('nerves', 'eye', undefined, 'retina')}>
         <primitive object={nerveMat} attach="material" />

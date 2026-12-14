@@ -185,11 +185,12 @@ function ImmuneTraffic() {
     const st = useStore.getState()
     const plate = st.part === 'blood' && st.sub === 'platelets'
     const marrowPrev = st.part === 'bones' && st.sub === 'marrow'
+    const lymphPrev = st.part === 'blood' && st.sub === 'lymph'
     const skinDef = st.part === 'skin' && st.sub === 'defense'
-    const on = plate || skinDef || marrowPrev
-    const dim = skinDef && !plate && !st.excite && !marrowPrev
+    const on = plate || skinDef || marrowPrev || lymphPrev
+    const dim = skinDef && !plate && !st.excite && !marrowPrev && !lymphPrev
     const chase = st.excite && (plate || skinDef) && life.excite > 0.25
-    wMat.userData.mult = on ? (dim ? 0.55 : 1) : 0
+    wMat.userData.mult = on ? (dim ? 0.55 : lymphPrev && !plate && !skinDef ? 0.45 : 1) : 0
     pMat.userData.mult = plate ? 1 : marrowPrev ? 0.5 : skinDef && st.excite ? 0.75 : skinDef ? 0.35 : 0
     germMat.userData.mult = chase ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
@@ -243,10 +244,32 @@ function LymphDefenseLink() {
   const sub = useStore((s) => s.sub)
   const lymph = part === 'blood' && sub === 'lymph'
   const def = part === 'skin' && sub === 'defense'
-  if (!lymph && !def) return null
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!lymph && !def && !plate) return null
   const path = [V(0.12, 1.92, 0.26), V(0.14, 1.88, 0.22), V(0.12, 1.85, 0.25)]
   return (
-    <Pulses poly={path} count={lymph ? 4 : 3} speed={lymph ? 0.14 : 0.11} size={0.012} color="#8ce99a" sys="immune" />
+    <Pulses poly={path} count={lymph && plate ? 5 : lymph ? 4 : plate ? 3 : 3} speed={lymph ? 0.14 : plate ? 0.12 : 0.11} size={0.012} color="#8ce99a" sys="immune" />
+  )
+}
+
+function PatrolLymphSteadyLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const plate = part === 'blood' && sub === 'platelets'
+  const lymph = part === 'blood' && sub === 'lymph'
+  const def = part === 'skin' && sub === 'defense'
+  if (!plate && !lymph && !def) return null
+  const path = [V(0.08, 1.95, 0.12), V(0.1, 1.9, 0.18), V(0.12, 1.88, 0.24), V(-0.15, 1.85, 0.25)]
+  return (
+    <Pulses
+      poly={path}
+      count={plate && (lymph || def) ? 5 : 4}
+      speed={0.11 + (lymph ? 0.03 : 0)}
+      size={0.012}
+      color="#69db7c"
+      sys="immune"
+      phase={0.3}
+    />
   )
 }
 
@@ -532,6 +555,7 @@ export function Blood() {
       <ArmBloodArteryLink />
       <VeinLegPumpLink />
       <LymphDefenseLink />
+      <PatrolLymphSteadyLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

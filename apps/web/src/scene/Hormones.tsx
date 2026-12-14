@@ -6,6 +6,18 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function MelaninVitaminLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const melanin = part === 'skin' && sub === 'melanin'
+  const thy = part === 'hormones' && sub === 'thyroid'
+  if (!melanin && !thy) return null
+  const path = [V(0.06, 1.82, 0.32), V(0.04, 2.1, 0.22), V(0.02, 2.42, 0.12), V(0, 2.48, 0.02)]
+  return (
+    <Pulses poly={path} count={melanin && thy ? 4 : 3} speed={0.11} size={0.012} color="#ffc978" sys="hormones" phase={0.4} />
+  )
+}
+
 function ThyroidMouthLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -112,9 +124,10 @@ export function Hormones() {
     if (adrenalR.current) adrenalR.current.scale.setScalar(0.038 * s * ad)
     const mouthLink = st.part === 'mouth' && (st.sub === 'teeth' || st.sub === 'chew')
     const teethLink = st.part === 'mouth' && st.sub === 'teeth'
+    const melaninLink = st.part === 'skin' && st.sub === 'melanin'
     const thyOn = st.part === 'hormones' && st.sub === 'thyroid'
-    thyMat.emissiveIntensity = thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
-    thyMat.userData.mult = thyOn || mouthLink ? 1 : 0.75
+    thyMat.emissiveIntensity = thyOn || teethLink ? 0.34 + 0.24 * Math.sin(life.t * 2.5) : melaninLink ? 0.32 + 0.18 * Math.sin(life.t * 2.2) : mouthLink ? 0.32 + 0.2 * Math.sin(life.t * 2.2) : 0.3
+    thyMat.userData.mult = thyOn || mouthLink || melaninLink ? 1 : 0.75
   })
 
   return (
@@ -137,6 +150,7 @@ export function Hormones() {
       <Pulses poly={paths[0]} count={3} speed={0.2} size={0.012} color="#ffd8ff" sys="hormones" />
       <StressFeedback />
       <ThyroidMouthLink />
+      <MelaninVitaminLink />
       <PituitaryAdhLink />
       <PituitaryGrowthLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
