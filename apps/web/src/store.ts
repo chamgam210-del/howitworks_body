@@ -22,6 +22,7 @@ export type TourKind =
   | 'jump'
   | 'rest'
   | 'compare'
+  | 'spark'
   | 'breathe'
   | 'hear'
   | 'light'
@@ -37,6 +38,7 @@ type TrailKey =
   | 'jumpTrail'
   | 'restTrail'
   | 'compareTrail'
+  | 'sparkTrail'
   | 'breatheTrail'
   | 'hearTrail'
   | 'lightTrail'
@@ -53,6 +55,7 @@ function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
     jumpTrail: 0,
     restTrail: 0,
     compareTrail: 0,
+    sparkTrail: 0,
     breatheTrail: 0,
     hearTrail: 0,
     lightTrail: 0,
@@ -71,6 +74,7 @@ function trailsActive(s: {
   jumpTrail: number
   restTrail: number
   compareTrail: number
+  sparkTrail: number
   breatheTrail: number
   hearTrail: number
   lightTrail: number
@@ -86,6 +90,7 @@ function trailsActive(s: {
     s.jumpTrail > 0 ||
     s.restTrail > 0 ||
     s.compareTrail > 0 ||
+    s.sparkTrail > 0 ||
     s.breatheTrail > 0 ||
     s.hearTrail > 0 ||
     s.lightTrail > 0 ||
@@ -97,6 +102,8 @@ function trailsActive(s: {
     s.coldTrail > 0
   )
 }
+
+const SPARK_SEEN_KEY = 'milo-spark-hl'
 
 const FAV_KEY = 'milo-favorite-part'
 const JUMP_SEEN_KEY = 'milo-seen-jump'
@@ -151,6 +158,7 @@ interface State {
   jumpTrail: number
   restTrail: number
   compareTrail: number
+  sparkTrail: number
   breatheTrail: number
   hearTrail: number
   lightTrail: number
@@ -182,6 +190,10 @@ interface State {
   tummyFull: boolean
   noteFeedDone: () => void
   clearTummyFull: () => void
+  /** Heart+Lungs both visited → pulse↔breath spark unlock. */
+  sparkReady: boolean
+  sparkPlayed: boolean
+  startHeartLungSpark: () => void
   favoritePart: Part | null
   setFavoritePart: (p: Part | null) => void
   toggleFavoritePart: (p: Part) => void
@@ -268,6 +280,7 @@ export const useStore = create<State>((set, get) => ({
   jumpTrail: 0,
   restTrail: 0,
   compareTrail: 0,
+  sparkTrail: 0,
   breatheTrail: 0,
   hearTrail: 0,
   lightTrail: 0,
@@ -285,7 +298,28 @@ export const useStore = create<State>((set, get) => ({
   actionCoach: null,
   feedCount: 0,
   tummyFull: false,
+  sparkReady: false,
+  sparkPlayed: readFlag(SPARK_SEEN_KEY),
   favoritePart: readFav(),
+  startHeartLungSpark: () => {
+    writeFlag(SPARK_SEEN_KEY, true)
+    set({
+      ...clearOtherTrails({ sparkTrail: 0.02 }),
+      lastTour: 'spark',
+      playlist: null,
+      sparkReady: true,
+      sparkPlayed: true,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.28,
+      excite: false,
+      handoff: null,
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
   setFavoritePart: (p) => {
     writeFav(p)
     set({ favoritePart: p, handoff: p ? `⭐ Favorite: ${PARTS[p].title} — tap ⭐ to return.` : null })
@@ -379,6 +413,9 @@ export const useStore = create<State>((set, get) => ({
         break
       case 'compare':
         st.startCompareTour()
+        break
+      case 'spark':
+        st.startHeartLungSpark()
         break
       case 'breathe':
         st.startBreatheTour()
@@ -771,6 +808,9 @@ export const useStore = create<State>((set, get) => ({
       const sniffHeadOpen = part === 'lungs'
       const chestCoach = shouldChestCoach(nextVisited, nextHeadCoach) && !sniffHeadOpen
       const openedChest = part === 'heart' || part === 'lungs'
+      const sparkReady =
+        nextVisited.includes('heart') && nextVisited.includes('lungs')
+      const sparkJustReady = sparkReady && !get().sparkReady
       const layeredFirst: Partial<Record<Part, string>> = {
         lungs: 'smell',
         tummy: 'stomach',
@@ -791,6 +831,7 @@ export const useStore = create<State>((set, get) => ({
         inside: true,
         peelTarget,
         visited: nextVisited,
+        sparkReady,
         handoff:
           part === 'arm' && first
             ? null
@@ -807,6 +848,13 @@ export const useStore = create<State>((set, get) => ({
         chestCoach: openedChest ? false : chestCoach,
         ...tourStamp,
       })
+      // R17: first time both Heart+Lungs visited → auto pulse↔breath tour beat (visual, not a paragraph).
+      if (sparkJustReady && !get().sparkPlayed && !trailsActive(get())) {
+        window.setTimeout(() => {
+          const s = useStore.getState()
+          if (s.sparkReady && !s.sparkPlayed && !trailsActive(s)) s.startHeartLungSpark()
+        }, 700)
+      }
     }
   },
   setSub: (sub) => {

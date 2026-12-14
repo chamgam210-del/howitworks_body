@@ -272,6 +272,7 @@ type TourCard = {
 function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () => void; onFeedPick: () => void }) {
   const seenJump = useStore((s) => s.seenJump)
   const seenRest = useStore((s) => s.seenRest)
+  const sparkReady = useStore((s) => s.sparkReady)
   const compareReady = seenJump && seenRest
   if (!open) return null
   const cards: TourCard[] = [
@@ -286,6 +287,13 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
       name: 'Compare',
       ready: compareReady,
       onPlay: () => useStore.getState().startCompareTour(),
+    },
+    {
+      id: 'spark',
+      emoji: '❤️↔🫁',
+      name: 'Pulse↔Breath',
+      ready: sparkReady,
+      onPlay: () => useStore.getState().startHeartLungSpark(),
     },
     { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: true, onPlay: () => useStore.getState().startBreatheTour() },
     { id: 'smell', emoji: '👃', name: 'Smell', ready: true, onPlay: () => useStore.getState().startSmellTour() },
@@ -1021,15 +1029,30 @@ function TourProgress() {
   const visited = useStore((s) => s.visited)
   const part = useStore((s) => s.part)
   const welcome = useStore((s) => s.welcome)
+  const sparkReady = useStore((s) => s.sparkReady)
+  const sparkTrail = useStore((s) => s.sparkTrail)
   if (welcome) return null
   const hint = visited.length === 0
   return (
-    <div className={'tour-progress' + (hint ? ' tour-progress-hint' : '')} aria-label={`Explored ${visited.length} of ${TOUR.length} parts`}>
+    <div
+      className={
+        'tour-progress' +
+        (hint ? ' tour-progress-hint' : '') +
+        (sparkReady ? ' tour-progress-spark' : '') +
+        (sparkTrail > 0 ? ' tour-progress-spark-on' : '')
+      }
+      aria-label={`Explored ${visited.length} of ${TOUR.length} parts`}
+    >
       {TOUR.map((p) => (
         <button
           key={p}
           type="button"
-          className={'dot' + (visited.includes(p) ? ' done' : '') + (part === p ? ' here' : '')}
+          className={
+            'dot' +
+            (visited.includes(p) ? ' done' : '') +
+            (part === p ? ' here' : '') +
+            ((p === 'heart' || p === 'lungs') && sparkReady ? ' spark-pair' : '')
+          }
           title={`Open ${PARTS[p].title}`}
           aria-label={`Open ${PARTS[p].title}`}
           onClick={() => openTourPart(p)}
@@ -1037,7 +1060,116 @@ function TourProgress() {
           {PARTS[p].emoji}
         </button>
       ))}
+      {sparkReady ? (
+        <button
+          type="button"
+          className={'dot spark-beat' + (sparkTrail > 0 ? ' on' : '')}
+          title="Pulse ↔ Breath"
+          aria-label="Play pulse and breath link"
+          onClick={() => useStore.getState().startHeartLungSpark()}
+        >
+          ↔
+        </button>
+      ) : null}
     </div>
+  )
+}
+
+/** One primary related-system hop (R17) — layered-zoom safe. */
+const CONNECTED_TO: Partial<Record<Part, Partial<Record<string, { part: Part; sub: string; emoji: string; label: string }>>>> = {
+  tummy: {
+    stomach: { part: 'tummy', sub: 'bile', emoji: '💛', label: 'Bile' },
+    bile: { part: 'tummy', sub: 'liver', emoji: '🫀', label: 'Liver' },
+    liver: { part: 'tummy', sub: 'bile', emoji: '💛', label: 'Bile' },
+    gut: { part: 'blood', sub: 'capillaries', emoji: '🩸', label: 'Blood' },
+    pancreas: { part: 'hormones', sub: 'messengers', emoji: '🧪', label: 'Hormones' },
+  },
+  ears: {
+    cochlea: { part: 'brain', sub: 'zaps', emoji: '🧠', label: 'Brain' },
+    balance: { part: 'brain', sub: 'cerebellum', emoji: '🧠', label: 'Cerebellum' },
+    drum: { part: 'brain', sub: 'sensory', emoji: '🧠', label: 'Brain' },
+    haircells: { part: 'brain', sub: 'zaps', emoji: '🧠', label: 'Brain' },
+  },
+  eye: {
+    retina: { part: 'brain', sub: 'memory', emoji: '🧠', label: 'Memory' },
+    opticnerve: { part: 'brain', sub: 'memory', emoji: '🧠', label: 'Memory' },
+  },
+  heart: {
+    circulation: { part: 'lungs', sub: 'sacs', emoji: '🫁', label: 'Lungs' },
+    ventricles: { part: 'lungs', sub: 'airways', emoji: '🫁', label: 'Breath' },
+    atria: { part: 'lungs', sub: 'diaphragm', emoji: '🫁', label: 'Diaphragm' },
+    pulmonary: { part: 'lungs', sub: 'sacs', emoji: '🫁', label: 'Sacs' },
+  },
+  lungs: {
+    sacs: { part: 'heart', sub: 'circulation', emoji: '❤️', label: 'Heart' },
+    airways: { part: 'heart', sub: 'ventricles', emoji: '❤️', label: 'Heart' },
+    diaphragm: { part: 'heart', sub: 'atria', emoji: '❤️', label: 'Atria' },
+  },
+  kidneys: {
+    filter: { part: 'blood', sub: 'capillaries', emoji: '🩸', label: 'Capillaries' },
+    nephron: { part: 'blood', sub: 'capillaries', emoji: '🩸', label: 'Blood' },
+  },
+  blood: {
+    pulmonary: { part: 'lungs', sub: 'sacs', emoji: '🫁', label: 'Lungs' },
+    arteries: { part: 'heart', sub: 'ventricles', emoji: '❤️', label: 'Heart' },
+  },
+  nerves: {
+    signals: { part: 'brain', sub: 'zaps', emoji: '🧠', label: 'Brain' },
+    reflex: { part: 'muscles', sub: 'skeletal', emoji: '💪', label: 'Muscles' },
+  },
+  bones: {
+    ribs: { part: 'lungs', sub: 'diaphragm', emoji: '🫁', label: 'Diaphragm' },
+    marrow: { part: 'blood', sub: 'cells', emoji: '🩸', label: 'Blood' },
+  },
+  mouth: {
+    chew: { part: 'tummy', sub: 'stomach', emoji: '🍎', label: 'Stomach' },
+    swallow: { part: 'tummy', sub: 'stomach', emoji: '🍎', label: 'Stomach' },
+  },
+  skin: {
+    defense: { part: 'blood', sub: 'platelets', emoji: '🩹', label: 'Platelets' },
+  },
+}
+
+function ConnectedChip({ part, sub }: { part: Part; sub: string | null }) {
+  if (!sub) return null
+  const link = CONNECTED_TO[part]?.[sub]
+  if (!link) return null
+  return (
+    <button
+      type="button"
+      className="chip connected-chip"
+      onClick={(e) => {
+        e.stopPropagation()
+        const st = useStore.getState()
+        st.focusPart(link.part)
+        st.setSub(link.sub)
+        useStore.setState({
+          inside: true,
+          handoff: `${link.emoji} Connected to **${link.label}**`,
+        })
+      }}
+    >
+      {link.emoji} Connected to {link.label}
+    </button>
+  )
+}
+
+function BodyGhostLandmark({ deep }: { deep: boolean }) {
+  if (!deep) return null
+  return (
+    <button
+      type="button"
+      className="body-ghost"
+      onClick={() => {
+        useStore.getState().focusPart('body')
+        useStore.setState({ inside: false, peelTarget: 0.2, handoff: '🧒 Whole body — zoom back anytime.' })
+      }}
+      aria-label="Back to whole body"
+      title="Whole body landmark"
+    >
+      <span className="body-ghost-sil" aria-hidden />
+      <b>Home</b>
+    </button>
   )
 }
 
@@ -4292,10 +4424,12 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     })
   }
-  if (!links.length) return null
-  const linkCap = part === 'arm' ? 1 : 3
+  const hasConnected = !!(sub && CONNECTED_TO[part]?.[sub])
+  if (!links.length && !hasConnected) return null
+  const linkCap = part === 'arm' ? 1 : 2
   return (
     <div className="cross-links">
+      <ConnectedChip part={part} sub={sub} />
       {links.slice(0, linkCap).map((l) => (
         <button key={l.key} type="button" className="chip cross-link" onClick={(e) => { e.stopPropagation(); l.onClick() }}>
           {l.label}
@@ -4541,6 +4675,7 @@ export function UI() {
       s.swallowTrail > 0 ||
       s.restTrail > 0 ||
       s.compareTrail > 0 ||
+      s.sparkTrail > 0 ||
       s.hotTrail > 0 ||
       s.coldTrail > 0 ||
       s.breatheTrail > 0 ||
@@ -4550,6 +4685,13 @@ export function UI() {
       s.sipTrail > 0 ||
       s.boobooTrail > 0,
   )
+  const deepZoomLandmark = (() => {
+    if (!focused || !sub) return false
+    const ladder = zoomLadderFor(part)
+    if (!ladder?.length) return peelTarget >= 0.85
+    const i = ladder.indexOf(sub)
+    return i >= 2 || peelTarget >= 0.88
+  })()
   const showAgain = !!lastTour && !tourBusy && !welcome && !playlist
   const showStopPlaylist = !!playlist
   const showArmSide = part === 'arm' || jumpTrail > 0 || tickleTrail > 0
@@ -4605,6 +4747,7 @@ export function UI() {
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
       data-fever={feverWarm > 0.08 ? '1' : '0'}
       data-tummy-full={tummyFull ? '1' : '0'}
+      data-deep-zoom={deepZoomLandmark ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <ToursHub
@@ -4659,6 +4802,7 @@ export function UI() {
         </div>
         <TourProgress />
         <DepthCrumbs part={part} sub={sub} />
+        <BodyGhostLandmark deep={deepZoomLandmark} />
       </div>
 
       <div className={'bottom' + (focused ? ' bottom-focus' : '')}>
