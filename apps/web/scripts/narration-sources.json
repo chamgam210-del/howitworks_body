@@ -393,7 +393,12 @@
       [
         "o2lane",
         "O₂ lane",
-        "O₂ lane is the exchange path after gas pass — the dedicated path oxygen takes across the barrier. Peel the pale **exchange path** on **Gas pass** **gas lane** — mesh nest."
+        "O₂ lane is the exchange path after gas pass — the dedicated path oxygen takes across the barrier. Peel **exchange path**, then tap **transfer OK** **done bead** that confirms exchange — path → done, one nest."
+      ],
+      [
+        "transferok",
+        "Transfer OK",
+        "Transfer OK is the done bead after O₂ lane — a confirm that gas crossed the sealed barrier. Peel the pale **done bead** on **O₂ lane** **exchange path** — mesh nest."
       ],
       [
         "macrophage",
@@ -865,7 +870,12 @@
       [
         "syncpad",
         "Sync pad",
-        "Sync pad is the beat pad after phase fit — a pad that holds coincidence in sync. Peel the bright **beat pad** on **Phase fit** **align beads** — mesh nest."
+        "Sync pad is the beat pad after phase fit — a pad that holds coincidence in sync. Peel **beat pad**, then tap **lat lock** **timing seal** that freezes latency — pad → seal, one nest."
+      ],
+      [
+        "latlock",
+        "Lat lock",
+        "Lat lock is the timing seal after sync pad — latency frozen so coincidence stays locked. Peel the bright **timing seal** on **Sync pad** **beat pad** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1206,7 +1216,12 @@
       [
         "biteaxis",
         "Bite axis",
-        "Bite axis is the force line after axis ring — the straight path bite force should follow. Peel the green **force line** on **Axis ring** **guide ring** — mesh nest."
+        "Bite axis is the force line after axis ring — the straight path bite force should follow. Peel **force line**, then tap **hold face** **enamel grip** that keeps contact — line → grip, one nest."
+      ],
+      [
+        "holdface",
+        "Hold face",
+        "Hold face is the enamel grip after bite axis — contact held so force stays on healed enamel. Peel the green **enamel grip** on **Bite axis** **force line** — mesh nest."
       ],
       [
         "tongue",
@@ -1689,7 +1704,12 @@
       [
         "mapcell",
         "Map cell",
-        "Map cell is the place box after cell seal — the owned grid box that holds one where. Peel the deep **place box** on **Cell seal** **seal cap** — mesh nest."
+        "Map cell is the place box after cell seal — the owned grid box that holds one where. Peel **place box**, then tap **where cell** **space tag** that labels the where — box → tag, one nest."
+      ],
+      [
+        "wherecell",
+        "Where cell",
+        "Where cell is the space tag after map cell — the label that names this cell as the where. Peel the deep **space tag** on **Map cell** **place box** — mesh nest."
       ],
       [
         "nigra",
