@@ -6,6 +6,27 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ZapsMemoryMotorLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const zaps = part === 'brain' && sub === 'zaps'
+  const mem = part === 'brain' && sub === 'memory'
+  const arm = part === 'arm' && sub === 'muscles'
+  if (!zaps && !mem && !arm) return null
+  const spark = [V(0.08, 2.9, -0.06), V(0, 2.95, 0.02), V(-0.1, 2.99, 0.04)]
+  const motor = [V(-0.1, 2.99, 0.04), V(0.18, 2.55, 0.05), V(0.45, 2.15, 0.08)]
+  const jump = excite && (zaps || mem)
+  return (
+    <>
+      <Pulses poly={spark} count={jump ? 5 : zaps || mem ? 4 : 3} speed={jump ? 0.55 : zaps ? 0.38 : 0.28} size={0.013} color="#fff3bf" sys="brain" />
+      {mem || arm || zaps ? (
+        <Pulses poly={motor} count={jump ? 6 : mem || arm ? 5 : 3} speed={jump ? 0.62 : arm ? 0.45 : 0.32} size={0.012} color="#fff3bf" sys="brain" phase={0.14} />
+      ) : null}
+    </>
+  )
+}
+
 function ZapsSignalsStemLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -132,6 +153,7 @@ export function Nerves() {
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
       <ZapsSignalsStemLink />
+      <ZapsMemoryMotorLink />
     </group>
   )
 }

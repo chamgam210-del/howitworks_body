@@ -206,22 +206,26 @@ function Driver() {
       else if (st.part === 'brain' && st.sub === 'memory' && !st.sound) puff.textContent = '🔔 ear recall'
       else if (st.part === 'skin' && st.sub === 'touch') puff.textContent = st.excite ? '🌡️ heat flush' : life.bladder > 0.38 ? '🏜️ dry skin' : '🌡️ thermal zip'
       else if (st.part === 'kidneys' && st.sub === 'adh') puff.textContent = '🏜️ dry skin zip'
+      else if (st.part === 'heart' && st.sub === 'atria')
+        puff.textContent = life.vent > 0.42 ? '↓ fill ventricles' : '💧 fill wave'
       else if (st.part === 'heart' && st.sub === 'ventricles')
-        puff.textContent = life.breath > 0.58 ? '↑ inhale surge' : life.breath < 0.42 ? 'squeeze out' : '💨 lung surge'
+        puff.textContent = st.excite ? '💨 vent surge' : life.breath > 0.58 ? '↑ inhale surge' : life.breath < 0.42 ? 'squeeze out' : '💨 lung surge'
+      else if (st.part === 'nerves' && st.sub === 'signals') puff.textContent = '⚡ SA squeeze'
       else if (st.part === 'blood' && st.sub === 'pulmonary' && !st.excite)
         puff.textContent = life.breath > 0.58 ? '↑ O₂ return' : '💨 vent surge'
       else if ((st.part === 'heart' && st.sub === 'pacemaker') || (st.part === 'ears' && st.sub === 'drum'))
         puff.textContent = '🥁 lub · dub'
-      else if (st.part === 'tummy' && st.sub === 'stomach') puff.textContent = '🔵 slow return'
+      else if (st.part === 'tummy' && st.sub === 'stomach') puff.textContent = '🔵 slow · mesh'
+      else if (st.part === 'brain' && st.sub === 'zaps') puff.textContent = st.excite ? '🏃 motor recall' : '⚡ zap train'
       else if (st.part === 'brain' && st.sub === 'hemispheres') puff.textContent = st.excite ? '↔️ recall split' : '↔️ L/R recall'
       else if (st.part === 'brain' && st.sub === 'memory' && st.sound) puff.textContent = '↔️ L/R recall'
       else if (st.excite && ((st.part === 'muscles' && st.sub === 'cardiac') || (st.part === 'blood' && st.sub === 'pulmonary')))
         puff.textContent = '🔁 sprint loops'
       else if (st.part === 'nerves' && st.sub === 'reflex')
         puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ reflex zip' : '⚡ reflex ready'
-      else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ mesh delivery'
+      else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ stomach mesh'
       else if (st.part === 'blood' && st.sub === 'lymph') puff.textContent = '💧 tonsil patrol'
-      else if (st.part === 'mouth' && st.sub === 'chew') puff.textContent = '🛡️ tonsil gate'
+      else if (st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'teeth')) puff.textContent = '💧 wet gate'
       else if (st.part === 'ears' && st.sub === 'cochlea' && !st.sound) puff.textContent = '🎹 pitch map'
       else if (st.part === 'ears' && st.sub === 'cochlea' && st.sound) puff.textContent = '🎹 live map'
       else if (cageHUD)

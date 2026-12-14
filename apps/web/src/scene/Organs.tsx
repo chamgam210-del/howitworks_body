@@ -1256,6 +1256,55 @@ function AtriaAirwayLink() {
   )
 }
 
+function AtriaVentricleFillLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!atria && !vent) return null
+  const fill = [V(-0.06, 2.06, 0.08), V(-0.03, 2.0, 0.12), V(0.02, 1.98, 0.15), V(0.06, 1.96, 0.14)]
+  const spd = 0.24 + life.atria * 0.3 + life.vent * 0.22
+  return (
+    <>
+      <Pulses poly={fill} count={atria && vent ? 6 : 5} speed={spd} size={0.014} color="#ff9ab8" sys="heart" />
+      <Pulses poly={fill} count={4} speed={spd * 1.06} size={0.013} color="#ff5d7a" sys="heart" phase={0.18} />
+    </>
+  )
+}
+
+function StressVentSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  const vent = part === 'heart' && sub === 'ventricles'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!stress && !vent && !pulm) return null
+  const surge = [V(0.08, 2.02, 0.16), V(0.04, 1.98, 0.12), V(-0.12, 1.94, 0.06), V(-0.22, 1.9, 0.02)]
+  const jump = excite && (stress || vent || pulm)
+  const spd = jump ? 0.46 + life.excite * 0.28 + life.vent * 0.15 : stress ? 0.18 : 0.14 + life.vent * 0.24
+  return (
+    <Pulses poly={surge} count={jump ? 7 : stress || vent || pulm ? 5 : 3} speed={spd} size={jump ? 0.015 : 0.012} color="#ff8787" sys="heart" />
+  )
+}
+
+function SignalsVentricleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sig = part === 'nerves' && sub === 'signals'
+  const vent = part === 'heart' && sub === 'ventricles'
+  const pace = part === 'heart' && sub === 'pacemaker'
+  if (!sig && !vent && !pace) return null
+  const path = [V(0, 2.35, -0.06), V(-0.05, 2.18, 0.02), V(-0.03, 2.02, 0.1), V(0.06, 1.96, 0.14)]
+  const lub = 0.28 + life.vent * 0.34 + life.atria * 0.1
+  return (
+    <>
+      <Pulses poly={path} count={sig && (vent || pace) ? 7 : sig || vent ? 6 : 4} speed={sig ? 0.52 : lub} size={0.014} color="#fff36b" sys="nerves" />
+      <Pulses poly={[V(0.06, 1.96, 0.14), V(0.1, 1.98, 0.1)]} count={vent ? 4 : 3} speed={lub * 1.05} size={0.013} color="#ff5d7a" sys="heart" phase={0.22} />
+    </>
+  )
+}
+
 function AtriaPulmonaryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1663,8 +1712,11 @@ export function Organs() {
       <SalivaStomachLink />
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
+      <AtriaVentricleFillLink />
       <AtriaAirwayLink />
       <SignalsPacemakerLink />
+      <SignalsVentricleLink />
+      <StressVentSurgeLink />
       <ChewGutPeristalsisLink />
       <PeristalsisVeinLink />
       <StomachVeinReturnLink />
