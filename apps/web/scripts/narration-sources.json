@@ -333,7 +333,17 @@
       [
         "matrixgene",
         "Matrix gene",
-        "Matrix gene is the collagen cue inside the txn program — transcripts that rebuild basement fibers after injury cues. Peel the purple **collagen cue** rods on **Txn program** **gene ribbon** — mesh nest."
+        "Matrix gene is the collagen cue inside the txn program — transcripts that rebuild basement fibers after injury cues. Peel **collagen cue**, then tap **collagen synth** **fiber loom** that builds new strands — cue → loom, one nest."
+      ],
+      [
+        "collsyn",
+        "Collagen synth",
+        "Collagen synth is the fiber loom after matrix genes fire — cells spin new collagen for the basement. Peel **fiber loom**, then tap **fiber assemble** **lattice weave** that packs strands into sheets — loom → weave, one nest."
+      ],
+      [
+        "fibassemble",
+        "Fiber assemble",
+        "Fiber assemble is the lattice weave of new collagen — strands crosslink into a load-bearing basement sheet. Peel the purple **lattice weave** on **Collagen synth** **fiber loom** — mesh nest."
       ],
       [
         "macrophage",
@@ -745,7 +755,17 @@
       [
         "nmdaextra",
         "Extra NMDA",
-        "Extra NMDA are slow pads beyond the cleft — spillover-gated NMDA that stretch the glutamate echo. Peel the indigo **slow pads** on **Extrasynaptic** **catch pads** — mesh nest."
+        "Extra NMDA are slow pads beyond the cleft — spillover-gated NMDA that stretch the glutamate echo. Peel **slow pads**, then tap **extra Ca²⁺** **spark mist** that enters through those pads — NMDA → Ca, one nest."
+      ],
+      [
+        "caextra",
+        "Extra Ca²⁺",
+        "Extra Ca²⁺ is spark mist through extrasynaptic NMDA — a slow calcium nudge that retunes the synapse. Peel **spark mist**, then tap **plastic tune** **gain knob** that sets how loud the echo stays — Ca → tune, one nest."
+      ],
+      [
+        "plastictune",
+        "Plastic tune",
+        "Plastic tune is the gain knob set by extrasynaptic Ca²⁺ — it adjusts how strongly later spikes land. Peel the soft-indigo **gain knob** on **Extra Ca²⁺** **spark mist** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1026,7 +1046,17 @@
       [
         "hardface",
         "Hard face",
-        "Hard face is the enamel cap after shine returns — a denser outer shell that shrugs off plaque acid better. Peel the deep-blue **enamel cap** on **Enamel shine** **gloss film** — mesh nest."
+        "Hard face is the enamel cap after shine returns — a denser outer shell that shrugs off plaque acid better. Peel **enamel cap**, then tap **acid resist** **resist shell** that slows etch — cap → shell, one nest."
+      ],
+      [
+        "acidresist",
+        "Acid resist",
+        "Acid resist is the resist shell on a hard face — local chemistry that slows H⁺ attack on healed enamel. Peel **resist shell**, then tap **fluor armor** **armor coat** that crowns the shell with F — shell → armor, one nest."
+      ],
+      [
+        "fluorarmor",
+        "Fluor armor",
+        "Fluor armor is the armor coat of fluoride on acid-resist shells — a thin F-rich finish that hardens healed enamel further. Peel the teal **armor coat** on **Acid resist** **resist shell** — mesh nest."
       ],
       [
         "tongue",
@@ -1449,7 +1479,17 @@
       [
         "audspace",
         "Auditory space",
-        "Auditory space is the space field fed by where cues — a distributed map of left/right sound location. Peel the indigo **space field** sheets on **Where cue** **space beacon** — mesh nest."
+        "Auditory space is the space field fed by where cues — a distributed map of left/right sound location. Peel **space field**, then tap **location map** **map grid** that tiles places — field → grid, one nest."
+      ],
+      [
+        "locmap",
+        "Location map",
+        "Location map is the map grid inside auditory space — discrete place tiles for left vs right sound. Peel **map grid**, then tap **hemifield** **side panel** that splits the world in two — grid → panels, one nest."
+      ],
+      [
+        "hemifield",
+        "Hemifield",
+        "Hemifield is the side panel split of the location map — left vs right halves of auditory space. Peel the deep-indigo **side panel** slabs on **Location map** **map grid** — mesh nest."
       ],
       [
         "nigra",
