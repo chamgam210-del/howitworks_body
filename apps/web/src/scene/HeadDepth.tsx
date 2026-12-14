@@ -98,13 +98,14 @@ function FlavorSmellTongueLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const smell = part === 'lungs' && (sub === 'smell' || sub === 'sinuses')
-  const tongue = part === 'mouth' && sub === 'tongue'
+  const tongue = part === 'mouth' && (sub === 'tongue' || sub === 'taste')
+  const taste = part === 'mouth' && sub === 'taste'
   const sensory = part === 'brain' && sub === 'sensory'
   if (!smell && !tongue && !sensory) return null
   const path = [V(0, 2.72, 0.36), V(0.02, 2.66, 0.4), V(0.04, 2.62, 0.42), V(0.06, 2.58, 0.38)]
   return (
     <>
-      <Pulses poly={path} count={smell && tongue ? 6 : 4} speed={0.32} size={0.012} color="#ffa8c2" sys="mouth" phase={0.1} />
+      <Pulses poly={path} count={smell && tongue ? 6 : taste ? 5 : 4} speed={0.32} size={0.012} color="#ffa8c2" sys="mouth" phase={0.1} />
       <Pulses poly={path} count={4} speed={0.28} size={0.011} color="#b2f2bb" sys="air" phase={0.45} />
     </>
   )
@@ -181,6 +182,10 @@ function HeadPortals() {
     { pos: [0.1, 2.9, 0.08], scale: 0.04, part: 'nerves', sub: 'trigeminal' },
     { pos: [0.12, 2.84, 0.36], scale: 0.032, part: 'eye', sub: 'fovea' },
     { pos: [0.08, 2.86, -0.1], scale: 0.042, part: 'brain', sub: 'cerebellum' },
+    { pos: [0.05, 2.64, 0.43], scale: 0.034, part: 'mouth', sub: 'taste' },
+    { pos: [0, 2.7, 0.36], scale: 0.04, part: 'mouth', sub: 'palate' },
+    { pos: [0.02, 2.58, 0.36], scale: 0.036, part: 'mouth', sub: 'swallow' },
+    { pos: [0.14, 2.85, 0.28], scale: 0.038, part: 'nerves', sub: 'oculomotor' },
   ]
 
   return (
@@ -740,6 +745,123 @@ function CerebellumHeadPortalMesh() {
   )
 }
 
+function PalateSealAirLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const palate = part === 'mouth' && sub === 'palate'
+  const taste = part === 'mouth' && sub === 'taste'
+  const sin = part === 'lungs' && sub === 'sinuses'
+  if (!palate && !taste && !sin) return null
+  const seal = [V(0, 2.7, 0.36), V(0.02, 2.68, 0.34), V(0.04, 2.66, 0.42)]
+  return <Pulses poly={seal} count={palate || taste ? 5 : 3} speed={0.22 + life.breath * 0.12} size={0.011} color="#f8f0ff" sys="mouth" phase={0.18} />
+}
+
+function SwallowBolusGutLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const swallow = part === 'mouth' && sub === 'swallow'
+  const chew = part === 'mouth' && sub === 'chew'
+  const stomach = part === 'tummy' && sub === 'stomach'
+  const tonsil = part === 'mouth' && sub === 'tonsils'
+  if (!swallow && !chew && !stomach && !tonsil) return null
+  const drop = [V(0.04, 2.62, 0.38), V(0.06, 2.48, 0.28), V(0.08, 2.28, 0.22), V(0.12, 1.88, 0.28)]
+  const spd = 0.24 + life.chew * 0.35 + (swallow ? 0.1 : 0)
+  return (
+    <>
+      <Pulses poly={drop} count={swallow || stomach ? 6 : 4} speed={spd} size={0.012} color="#ffc43d" sys="gut" phase={0.1} />
+      <Pulses poly={drop} count={swallow ? 4 : 3} speed={spd * 0.85} size={0.01} color="#ffa8a8" sys="mouth" phase={0.35} />
+    </>
+  )
+}
+
+function OculomotorOrbitSteerLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const oculo = part === 'nerves' && sub === 'oculomotor'
+  const pupil = part === 'eye' && (sub === 'pupil' || sub === 'lens' || sub === 'fovea')
+  const reflex = part === 'nerves' && sub === 'reflex'
+  if (!oculo && !pupil && !reflex) return null
+  const steerL = [V(0.1, 2.86, 0.18), V(-0.1, 2.84, 0.38), V(-0.13, 2.83, 0.4)]
+  const steerR = [V(0.1, 2.86, 0.18), V(0.12, 2.84, 0.38), V(0.13, 2.83, 0.4)]
+  const spd = life.blink > 0.3 ? 0.55 : 0.36
+  return (
+    <>
+      <Pulses poly={steerL} count={oculo || pupil ? 5 : 4} speed={spd} size={0.011} color="#ffd43b" sys="nerves" phase={0.1} />
+      <Pulses poly={steerR} count={oculo || pupil ? 5 : 4} speed={spd} size={0.011} color="#ffd43b" sys="nerves" phase={0.25} />
+    </>
+  )
+}
+
+function TastePalateSwallowNest() {
+  const root = useRef<THREE.Group>(null!)
+  const tasteMat = useMemo(() => sysMat('mouth', '#ff8fab', { emissiveIntensity: 0.5 }), [])
+  const palateMat = useMemo(() => sysMat('mouth', '#f8f0ff', { emissiveIntensity: 0.35 }), [])
+  const throatMat = useMemo(() => sysMat('gut', '#ffc43d', { emissiveIntensity: 0.42 }), [])
+  const tasteTap = insideTap('mouth', 'mouth', undefined, 'taste')
+  const palateTap = insideTap('mouth', 'mouth', undefined, 'palate')
+  const swallowTap = insideTap('mouth', 'mouth', undefined, 'swallow')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'taste' || sub === 'palate' || sub === 'swallow' || sub === 'tongue')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    tasteMat.emissiveIntensity = on ? 0.55 + 0.15 * Math.sin(life.t * 3) : 0.2
+    palateMat.emissiveIntensity = on ? 0.4 : 0.15
+    throatMat.emissiveIntensity = sub === 'swallow' || life.chew > 0.45 ? 0.55 : 0.2
+    tasteMat.userData.mult = on ? 1 : 0.35
+  })
+
+  const papillae: [number, number, number][] = [
+    [-0.03, 2.65, 0.44],
+    [0.02, 2.64, 0.45],
+    [0.06, 2.63, 0.43],
+  ]
+
+  return (
+    <group ref={root}>
+      {papillae.map((pos, i) => (
+        <mesh key={i} position={pos} scale={0.011} material={tasteMat} onClick={tasteTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <mesh position={[0, 2.7, 0.35]} scale={[0.14, 0.035, 0.08]} material={palateMat} onClick={palateTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <mesh position={[0.03, 2.57, 0.34]} scale={0.016} material={throatMat} onClick={swallowTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <PalateSealAirLink />
+      <SwallowBolusGutLink />
+    </group>
+  )
+}
+
+function OculomotorOrbitRingHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#ffd43b', { emissiveIntensity: 0.45 }), [])
+  const oculoTap = insideTap('nerves', 'nerves', undefined, 'oculomotor')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'nerves' && sub === 'oculomotor'
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    root.current.rotation.y = Math.sin(life.t * 0.8) * 0.12
+    mat.emissiveIntensity = on ? 0.6 + 0.15 * Math.sin(life.t * 4) : 0.2
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.1, 2.85, 0.26]}>
+      <mesh scale={0.028} material={mat} onClick={oculoTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.22, 8, 16]} />
+      </mesh>
+      <OculomotorOrbitSteerLink />
+    </group>
+  )
+}
+
 function JawHingeNest() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('skull', '#fff0c0', { emissiveIntensity: 0.35 }), [])
@@ -870,6 +992,8 @@ export function HeadDepth() {
       <SalivaryGlandBeads />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
+      <TastePalateSwallowNest />
+      <OculomotorOrbitRingHub />
       <JawHingeNest />
       <TrigeminalForkHub />
       <CranialStemHub />
