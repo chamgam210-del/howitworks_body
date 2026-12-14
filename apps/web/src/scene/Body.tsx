@@ -93,7 +93,7 @@ export function Body() {
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
       hair: shellMat(HAIR, { sheen: 0.36, sheenColor: new THREE.Color('#5c3a22'), roughness: 0.62 }),
-      cheek: shellMat('#f0b0a5', { opacity: 0.5, roughness: 0.93, transparent: true }),
+      cheek: shellMat('#f2b4a8', { opacity: 0.52, roughness: 0.9, sheen: 0.12, transparent: true }),
       nose: shellMat('#e7b28e', { roughness: 0.56, clearcoat: 0.08 }),
       mouth: shellMat('#c86a7a', { roughness: 0.45 }),
       brow: shellMat('#342018'),

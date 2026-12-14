@@ -156,7 +156,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .onboard-steps span { width: 26px; height: 26px; border-radius: 50%; background: #ffd43b; color: #3a2a6b; font-weight: 700; display: grid; place-items: center; flex: none; font-size: 14px; }
 .handoff { align-self: center; background: linear-gradient(90deg,#fff3bf,#ffe8cc); color: #3a2a6b; font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 22px; box-shadow: 0 4px 0 #e9a23b; max-width: 100%; text-align: center; animation: pop .3s ease-out; }
 .tour-progress { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; margin-right: 4px; }
-.tour-progress .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 16px; opacity: .45; box-shadow: 0 2px 0 rgba(80,50,120,.12); }
+.tour-progress .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 16px; opacity: .45; box-shadow: 0 2px 0 rgba(80,50,120,.12); border: none; padding: 0; cursor: pointer; font-family: inherit; }
+.tour-progress .dot:focus-visible { outline: 3px solid #4dabf7; outline-offset: 2px; }
 .tour-progress .dot.done { opacity: 1; background: #e6fcf5; }
 .tour-progress .dot.here { opacity: 1; background: #fff; box-shadow: 0 3px 0 var(--pop); transform: scale(1.08); }
 .tour-progress-hint .dot { opacity: 0.32; }
