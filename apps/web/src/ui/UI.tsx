@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
-import { useStore, TOUR, type Part } from '../store'
+import { useStore, TOUR, FEED_FOODS, type Part, type FeedFood } from '../store'
 import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub, layerVisibleSubs, layerNextSub, layerBrief, zoomLadderFor } from '../data'
 
 const ARM_RUNG_META: Record<(typeof ARM_ZOOM_LADDER)[number], string> = {
@@ -269,15 +269,15 @@ type TourCard = {
   onPlay?: () => void
 }
 
-function ToursHub({ open, onClose }: { open: boolean; onClose: () => void }) {
+function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () => void; onFeedPick: () => void }) {
   if (!open) return null
   const cards: TourCard[] = [
-    { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: () => useStore.getState().startFeed() },
+    { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: onFeedPick },
     { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
     { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: true, onPlay: () => useStore.getState().startBreatheTour() },
     { id: 'hear', emoji: '👂', name: 'Hear', ready: true, onPlay: () => useStore.getState().startHearTour() },
     { id: 'light', emoji: '🔦', name: 'Light', ready: true, onPlay: () => useStore.getState().startLightTour() },
-    { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: false },
+    { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: true, onPlay: () => useStore.getState().startTickleTour() },
   ]
   return (
     <div className="sheet-backdrop" role="presentation" onClick={onClose}>
@@ -307,6 +307,106 @@ function ToursHub({ open, onClose }: { open: boolean; onClose: () => void }) {
           ))}
         </div>
       </div>
+    </div>
+  )
+}
+
+function FeedFoodPicker({ open, onClose }: { open: boolean; onClose: () => void }) {
+  if (!open) return null
+  const foods = Object.entries(FEED_FOODS) as [FeedFood, (typeof FEED_FOODS)[FeedFood]][]
+  return (
+    <div className="sheet-backdrop" role="presentation" onClick={onClose}>
+      <div className="sheet feed-sheet" role="dialog" aria-label="Pick a food" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head">
+          <h3>🍎 Feed</h3>
+          <button type="button" className="btn round" onClick={onClose} aria-label="Close food picker">✕</button>
+        </div>
+        <p className="sheet-sub">Different foods, same tummy trip.</p>
+        <div className="food-grid">
+          {foods.map(([id, f]) => (
+            <button
+              key={id}
+              type="button"
+              className="tour-card food-card"
+              onClick={() => {
+                useStore.getState().startFeed(id)
+                onClose()
+              }}
+            >
+              <span className="tour-emoji">{f.emoji}</span>
+              <b>{f.name}</b>
+              <small>{f.burp ? 'slow · burp' : id === 'milk' ? 'fast' : 'classic'}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Nested zoom trail — tap a segment to zoom out one layer. Hidden on whole-body overview. */
+function DepthCrumbs({ part, sub }: { part: Part; sub: string | null }) {
+  if (part === 'body') return null
+  const st = useStore.getState
+  const info = PARTS[part]
+  const ladder = zoomLadderFor(part)
+  type Seg = { key: string; label: string; on?: boolean; go: () => void; ellipsis?: boolean }
+  const segs: Seg[] = [
+    { key: 'body', label: '🧒 Body', go: () => st().focusPart('body') },
+    {
+      key: part,
+      label: `${info.emoji} ${info.title === 'Lungs' && ladder?.includes('smell') ? 'Head' : info.title}`,
+      on: !sub,
+      go: () => st().setSub(null),
+    },
+  ]
+  if (sub) {
+    const i = ladder ? ladder.indexOf(sub) : -1
+    const pathIds = i >= 0 ? ladder!.slice(0, i + 1) : [sub]
+    // Keep trail short: first + last two when deep.
+    const showIds: (string | null)[] =
+      pathIds.length <= 3 ? pathIds : [pathIds[0]!, null, ...pathIds.slice(-2)]
+    for (const id of showIds) {
+      if (id === null) {
+        segs.push({ key: '…', label: '…', ellipsis: true, go: () => {} })
+        continue
+      }
+      const s = info.subs.find((x) => x.id === id)
+      const short =
+        id === 'smell' || id === 'nares'
+          ? id === 'smell'
+            ? 'Nose'
+            : 'Nares'
+          : id === 'turbinates'
+            ? 'Turbinate'
+            : (s?.title ?? id)
+      segs.push({
+        key: id,
+        label: `${s?.emoji ?? '•'} ${short}`,
+        on: id === sub,
+        go: () => st().setSub(id),
+      })
+    }
+  }
+  return (
+    <div className="crumbs depth-crumbs" aria-label="Zoom path">
+      {segs.map((seg, idx) => (
+        <span key={seg.key + idx} className="crumb-wrap">
+          {idx > 0 ? <span className="crumb-sep" aria-hidden>›</span> : null}
+          {seg.ellipsis ? (
+            <span className="crumb ellipsis" aria-hidden>…</span>
+          ) : (
+            <button
+              type="button"
+              className={'crumb' + (seg.on ? ' on' : '')}
+              onClick={seg.go}
+              aria-current={seg.on ? 'location' : undefined}
+            >
+              {seg.label}
+            </button>
+          )}
+        </span>
+      ))}
     </div>
   )
 }
@@ -4262,6 +4362,7 @@ export function UI() {
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
   const [toursOpen, setToursOpen] = useState(false)
+  const [feedOpen, setFeedOpen] = useState(false)
   const [optionsOpen, setOptionsOpen] = useState(false)
   useEffect(() => {
     setLayerMore(false)
@@ -4307,7 +4408,12 @@ export function UI() {
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
-      <ToursHub open={toursOpen} onClose={() => setToursOpen(false)} />
+      <ToursHub
+        open={toursOpen}
+        onClose={() => setToursOpen(false)}
+        onFeedPick={() => setFeedOpen(true)}
+      />
+      <FeedFoodPicker open={feedOpen} onClose={() => setFeedOpen(false)} />
       <OptionsDrawer open={optionsOpen} onClose={() => setOptionsOpen(false)} />
       {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}
       {ending && !welcome && <Ending />}
@@ -4348,21 +4454,7 @@ export function UI() {
           <span id="hud-breath-puff" className="breath-puff" />
         </div>
         <TourProgress />
-        <div className="crumbs">
-          {focused && (
-            <>
-              <button className="crumb" onClick={() => st.focusPart('body')}>🧒 Body</button>
-              <span>›</span>
-              <button className={'crumb' + (sub ? '' : ' on')} onClick={() => st.setSub(null)}>{info.emoji} {info.title}</button>
-              {subInfo && (
-                <>
-                  <span>›</span>
-                  <span className="crumb on">{subInfo.emoji} {subInfo.title}</span>
-                </>
-              )}
-            </>
-          )}
-        </div>
+        <DepthCrumbs part={part} sub={sub} />
       </div>
 
       <div className={'bottom' + (focused ? ' bottom-focus' : '')}>

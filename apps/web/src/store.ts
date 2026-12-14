@@ -5,9 +5,29 @@ import { life } from './life'
 
 export type Part = 'body' | 'arm' | 'eye' | 'ears' | 'mouth' | 'skin' | 'heart' | 'blood' | 'lungs' | 'brain' | 'nerves' | 'hormones' | 'muscles' | 'tummy' | 'bones' | 'kidneys'
 
+export type FeedFood = 'apple' | 'milk' | 'bean'
+
+export const FEED_FOODS: Record<FeedFood, { emoji: string; name: string; color: string; poop: string; speed: number; burp: boolean }> = {
+  apple: { emoji: '🍎', name: 'Apple', color: '#ff922b', poop: '#a8793a', speed: 0.28, burp: false },
+  milk: { emoji: '🥛', name: 'Milk', color: '#fff4e6', poop: '#c2a878', speed: 0.34, burp: false },
+  bean: { emoji: '🫘', name: 'Bean', color: '#8b5a2b', poop: '#6b4423', speed: 0.22, burp: true },
+}
+
 export const TOUR: Part[] = ['heart', 'blood', 'lungs', 'brain', 'nerves', 'eye', 'ears', 'mouth', 'arm', 'muscles', 'bones', 'tummy', 'kidneys', 'hormones', 'skin']
 
 const HEAD_FEATURE: Part[] = ['eye', 'ears', 'mouth']
+
+function clearOtherTrails(active: Partial<Record<'swallowTrail' | 'jumpTrail' | 'breatheTrail' | 'hearTrail' | 'lightTrail' | 'tickleTrail', number>>) {
+  return {
+    swallowTrail: 0,
+    jumpTrail: 0,
+    breatheTrail: 0,
+    hearTrail: 0,
+    lightTrail: 0,
+    tickleTrail: 0,
+    ...active,
+  }
+}
 
 interface State {
   welcome: boolean
@@ -23,11 +43,14 @@ interface State {
   breatheTrail: number
   hearTrail: number
   lightTrail: number
-  startFeed: () => void
+  tickleTrail: number
+  feedFood: FeedFood
+  startFeed: (food?: FeedFood) => void
   startJumpTour: () => void
   startBreatheTour: () => void
   startHearTour: () => void
   startLightTour: () => void
+  startTickleTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -86,25 +109,25 @@ export const useStore = create<State>((set, get) => ({
   breatheTrail: 0,
   hearTrail: 0,
   lightTrail: 0,
+  tickleTrail: 0,
+  feedFood: 'apple',
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
     window.setTimeout(() => {
       if (useStore.getState().armFlexPing === which) set({ armFlexPing: null })
     }, 2200)
   },
-  startFeed: () => {
+  startFeed: (food = 'apple') => {
+    const f = FEED_FOODS[food] ?? FEED_FOODS.apple
     set({
-      swallowTrail: 0.02,
-      jumpTrail: 0,
-      breatheTrail: 0,
-      hearTrail: 0,
-      lightTrail: 0,
+      ...clearOtherTrails({ swallowTrail: 0.02 }),
+      feedFood: food,
       part: 'body',
       sub: null,
       inside: false,
       peelTarget: 0.18,
       excite: false,
-      handoff: '🍎 Watch the trip — bite → tummy → out!',
+      handoff: `${f.emoji} ${f.name} trip — bite → tummy → out!`,
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
@@ -113,11 +136,7 @@ export const useStore = create<State>((set, get) => ({
   },
   startJumpTour: () => {
     set({
-      jumpTrail: 0.02,
-      swallowTrail: 0,
-      breatheTrail: 0,
-      hearTrail: 0,
-      lightTrail: 0,
+      ...clearOtherTrails({ jumpTrail: 0.02 }),
       part: 'body',
       sub: null,
       inside: false,
@@ -131,11 +150,7 @@ export const useStore = create<State>((set, get) => ({
   },
   startBreatheTour: () => {
     set({
-      breatheTrail: 0.02,
-      swallowTrail: 0,
-      jumpTrail: 0,
-      hearTrail: 0,
-      lightTrail: 0,
+      ...clearOtherTrails({ breatheTrail: 0.02 }),
       part: 'body',
       sub: null,
       inside: false,
@@ -149,11 +164,7 @@ export const useStore = create<State>((set, get) => ({
   },
   startHearTour: () => {
     set({
-      hearTrail: 0.02,
-      swallowTrail: 0,
-      jumpTrail: 0,
-      breatheTrail: 0,
-      lightTrail: 0,
+      ...clearOtherTrails({ hearTrail: 0.02 }),
       sound: true,
       part: 'body',
       sub: null,
@@ -168,11 +179,7 @@ export const useStore = create<State>((set, get) => ({
   },
   startLightTour: () => {
     set({
-      lightTrail: 0.02,
-      swallowTrail: 0,
-      jumpTrail: 0,
-      breatheTrail: 0,
-      hearTrail: 0,
+      ...clearOtherTrails({ lightTrail: 0.02 }),
       flash: true,
       part: 'body',
       sub: null,
@@ -180,6 +187,20 @@ export const useStore = create<State>((set, get) => ({
       peelTarget: 0.2,
       excite: false,
       handoff: '🔦 Cornea → pupil → lens → retina!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startTickleTour: () => {
+    set({
+      ...clearOtherTrails({ tickleTrail: 0.02 }),
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.25,
+      excite: false,
+      handoff: '🤭 Tickle → nerve zap → brain!',
       headCoach: false,
       faceIntro: false,
       chestCoach: false,

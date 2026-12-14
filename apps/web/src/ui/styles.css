@@ -106,6 +106,12 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .tour-card small { font-size: 12px; opacity: 0.7; font-weight: 600; }
 .tour-emoji { font-size: 28px; line-height: 1; }
 .tour-card.soon { opacity: 0.45; filter: grayscale(0.35); cursor: not-allowed; box-shadow: none; }
+.food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.food-card { border-color: #ffd8a8; background: linear-gradient(180deg, #fff4e6, #ffd8a8); }
+.depth-crumbs { max-width: min(100%, 560px); }
+.depth-crumbs .crumb-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.depth-crumbs .crumb-sep { opacity: 0.55; font-weight: 700; }
+.depth-crumbs .crumb.ellipsis { box-shadow: none; background: transparent; padding: 8px 4px; min-height: auto; }
 .opt-list { display: flex; flex-direction: column; gap: 8px; }
 .opt-row {
   font: inherit; display: flex; align-items: center; gap: 10px; width: 100%;

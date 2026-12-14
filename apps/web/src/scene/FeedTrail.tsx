@@ -3,12 +3,12 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { sysMat, world } from '../materials'
 import { life } from '../life'
-import { useStore, type Part } from '../store'
+import { useStore, FEED_FOODS, type Part } from '../store'
 import { polyAt, V } from './common'
 
 /** Mouth → swallow → stomach → intestines coil → cartoon exit. */
 const path = [
-  V(0.08, 2.72, 0.55), // apple approach
+  V(0.08, 2.72, 0.55), // approach
   V(0.05, 2.66, 0.42), // bite
   V(0.03, 2.58, 0.36), // chew
   V(0.02, 2.42, 0.32), // swallow
@@ -28,7 +28,7 @@ const path = [
 type Stage = { u: number; part: Part; sub: string; peel: number; handoff: string; puff: string }
 
 const STAGES: Stage[] = [
-  { u: 0.06, part: 'mouth', sub: 'chew', peel: 0.5, handoff: '🍎 Bite & chew!', puff: '🍎 bite' },
+  { u: 0.06, part: 'mouth', sub: 'chew', peel: 0.5, handoff: 'Bite & chew!', puff: 'bite' },
   { u: 0.22, part: 'mouth', sub: 'swallow', peel: 0.68, handoff: '⬇️ Down the hatch…', puff: '⬇️ swallow' },
   { u: 0.4, part: 'tummy', sub: 'stomach', peel: 0.88, handoff: '🥣 Stomach mixes food.', puff: '🥣 mix' },
   { u: 0.58, part: 'tummy', sub: 'gut', peel: 1, handoff: '🌀 Intestines squeeze along.', puff: '🌀 digest' },
@@ -42,45 +42,50 @@ function setHudPuff(text: string) {
 
 export function FeedTrail() {
   const trail = useStore((s) => s.swallowTrail)
+  const food = useStore((s) => s.feedFood)
+  const foodMeta = FEED_FOODS[food] ?? FEED_FOODS.apple
   const bolus = useRef<THREE.Mesh>(null!)
   const tummyGlow = useRef<THREE.Mesh>(null!)
   const exitGlow = useRef<THREE.Mesh>(null!)
   const crumbs = useRef<THREE.InstancedMesh>(null!)
   const stageIdx = useRef(-1)
+  const burped = useRef(false)
   const crumbN = 18
   const dummy = useMemo(() => new THREE.Object3D(), [])
-  const mat = useMemo(() => sysMat('gut', '#ff922b', { emissiveIntensity: 0.85, transparent: true, opacity: 0.92 }), [])
+  const mat = useMemo(() => sysMat('gut', foodMeta.color, { emissiveIntensity: 0.85, transparent: true, opacity: 0.92 }), [foodMeta.color])
   const glowMat = useMemo(
-    () => sysMat('gut', '#ffa94d', { emissiveIntensity: 0.5, transparent: true, opacity: 0.35, depthWrite: false }),
-    [],
+    () => sysMat('gut', foodMeta.color, { emissiveIntensity: 0.5, transparent: true, opacity: 0.35, depthWrite: false }),
+    [foodMeta.color],
   )
   const exitMat = useMemo(
-    () => sysMat('gut', '#c4823a', { emissiveIntensity: 0.7, transparent: true, opacity: 0.55, depthWrite: false }),
-    [],
+    () => sysMat('gut', foodMeta.poop, { emissiveIntensity: 0.7, transparent: true, opacity: 0.55, depthWrite: false }),
+    [foodMeta.poop],
   )
   const crumbMat = useMemo(
-    () => sysMat('gut', '#ffd8a8', { emissiveIntensity: 0.4, transparent: true, opacity: 0.55, depthWrite: false }),
-    [],
+    () => sysMat('gut', foodMeta.color, { emissiveIntensity: 0.4, transparent: true, opacity: 0.55, depthWrite: false }),
+    [foodMeta.color],
   )
   const pos = useMemo(() => new THREE.Vector3(), [])
-  const biteCol = useMemo(() => new THREE.Color('#ff922b'), [])
-  const digestCol = useMemo(() => new THREE.Color('#ffa94d'), [])
-  const poopCol = useMemo(() => new THREE.Color('#a8793a'), [])
+  const biteCol = useMemo(() => new THREE.Color(foodMeta.color), [foodMeta.color])
+  const digestCol = useMemo(() => new THREE.Color(foodMeta.color).offsetHSL(0.02, -0.05, 0.08), [foodMeta.color])
+  const poopCol = useMemo(() => new THREE.Color(foodMeta.poop), [foodMeta.poop])
   const tmpCol = useMemo(() => new THREE.Color(), [])
 
   useFrame((_, dt) => {
     const st = useStore.getState()
     if (st.swallowTrail <= 0) {
       stageIdx.current = -1
+      burped.current = false
       return
     }
+    const meta = FEED_FOODS[st.feedFood] ?? FEED_FOODS.apple
     life.chewT += dt * 2.2
-    // Slightly slower so kids can watch each layer.
-    const next = Math.min(1, st.swallowTrail + dt * 0.28)
+    const slow = st.reducedMotion ? 0.55 : 1
+    const next = Math.min(1, st.swallowTrail + dt * meta.speed * slow)
     if (next >= 1) {
       useStore.setState({
         swallowTrail: 0,
-        handoff: '🍎 Trip done — tap tummy chips to explore more.',
+        handoff: `${meta.emoji} Trip done — tap tummy chips to explore more.`,
         peelTarget: 1,
         inside: true,
       })
@@ -93,6 +98,13 @@ export function FeedTrail() {
       return
     }
     useStore.setState({ swallowTrail: next })
+
+    // Bean burp personality mid-stomach.
+    if (meta.burp && !burped.current && next > 0.42 && next < 0.55) {
+      burped.current = true
+      setHudPuff('💨 burp')
+      useStore.setState({ handoff: `${meta.emoji} Bean burp! Still the same tummy trip.` })
+    }
 
     // One layer at a time along the trail.
     let idx = stageIdx.current
@@ -108,8 +120,10 @@ export function FeedTrail() {
       const cur = useStore.getState()
       if (cur.part !== s.part) cur.focusPart(s.part)
       cur.setSub(s.sub)
-      useStore.setState({ inside: true, peelTarget: s.peel, handoff: s.handoff, headCoach: false, faceIntro: false })
-      setHudPuff(s.puff)
+      const handoff = idx === 0 ? `${meta.emoji} ${s.handoff}` : s.handoff
+      const puff = idx === 0 ? `${meta.emoji} ${s.puff}` : s.puff
+      useStore.setState({ inside: true, peelTarget: s.peel, handoff, headCoach: false, faceIntro: false })
+      setHudPuff(puff)
     }
 
     polyAt(path, next, pos)

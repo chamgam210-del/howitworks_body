@@ -196,6 +196,57 @@ const LIGHT_STAGES: Stage[] = [
   { u: 0.9, part: 'brain', sub: 'memory', peel: 1, handoff: '🧠 Sight reaches memory!', puff: '🧠 memory' },
 ]
 
+/** Skin tickle → nerve highway → brain (optional arm reflex yank). */
+const TICKLE_PATH = [
+  V(0.58, 1.48, 0.38),
+  V(0.48, 1.72, 0.28),
+  V(0.32, 1.98, 0.16),
+  V(0.14, 2.28, 0.1),
+  V(0.04, 2.58, 0.08),
+  V(0.0, 2.9, 0.1),
+]
+
+const TICKLE_STAGES: Stage[] = [
+  { u: 0.05, part: 'skin', sub: 'touch', peel: 0.52, handoff: '🤭 Soft tickle on the skin!', puff: '🤭 tickle' },
+  { u: 0.3, part: 'nerves', sub: 'myelin', peel: 0.78, handoff: '⚡ Zap races up the nerve!', puff: '⚡ zap' },
+  { u: 0.55, part: 'nerves', sub: 'spinal', peel: 0.9, handoff: '🪜 Up the spinal highway…', puff: '🪜 spine' },
+  { u: 0.78, part: 'brain', sub: 'sensory', peel: 1, handoff: '🧠 Brain feels the tickle!', puff: '🧠 ouch' },
+]
+
+function TickleTrail() {
+  const active = useStore((s) => s.tickleTrail)
+  const yanked = useRef(false)
+
+  useFrame((_, dt) => {
+    if (active <= 0) {
+      yanked.current = false
+      return
+    }
+    // Mid-trail reflex yank — cartoon, not scary.
+    if (!yanked.current && active > 0.62 && active < 0.95) {
+      yanked.current = true
+      useStore.getState().pingArmFlex('biceps')
+    }
+    void dt
+  })
+
+  return (
+    <SenseTrail
+      active={active}
+      path={TICKLE_PATH}
+      stages={TICKLE_STAGES}
+      color="#ffc9c9"
+      glowColor="#ffa8a8"
+      glowAt={[0.02, 2.88, 0.1]}
+      doneHandoff="🤭 Tickle trip done — skin → nerve → brain!"
+      donePart="brain"
+      doneSub="sensory"
+      speed={0.27}
+      onClear={(v) => useStore.setState(v === undefined ? { tickleTrail: 0 } : { tickleTrail: v })}
+    />
+  )
+}
+
 export function SenseTrails() {
   const breathe = useStore((s) => s.breatheTrail)
   const hear = useStore((s) => s.hearTrail)
@@ -242,6 +293,7 @@ export function SenseTrails() {
         speed={0.3}
         onClear={(v) => useStore.setState(v === undefined ? { lightTrail: 0 } : { lightTrail: v })}
       />
+      <TickleTrail />
     </group>
   )
 }
