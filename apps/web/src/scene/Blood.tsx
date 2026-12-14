@@ -93,6 +93,8 @@ function CircuitView({ c }: { c: Circuit }) {
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
     const artFocus = st.part === 'blood' && st.sub === 'arteries'
     const heartVess = st.part === 'heart' && st.sub === 'vessels'
+    const veinFocus = st.part === 'blood' && st.sub === 'veins'
+    const legsJump = st.excite && (veinFocus || (st.part === 'bones' && st.sub === 'legs'))
     const sacsJump = st.excite && (pulmFocus || (st.part === 'lungs' && st.sub === 'sacs'))
     const marrowLink = st.part === 'bones' && st.sub === 'marrow'
     const cellsFocus = st.part === 'blood' && st.sub === 'cells'
@@ -100,7 +102,6 @@ function CircuitView({ c }: { c: Circuit }) {
     const pulmMult = c.pulm ? (pulmFocus ? 1 : circTeach ? 0.72 : 1) : circTeach ? 0.82 : 1
     const artMult = !c.pulm && (artFocus || heartVess) ? (artFocus ? 1 : 0.78) : 1
     m.a.userData.mult = pulmMult * artMult
-    m.b.userData.mult = pulmMult
     if (!c.pulm && (artFocus || heartVess)) {
       m.a.emissiveIntensity = 0.26 + 0.32 * life.vent
     } else if (!c.pulm) {
@@ -109,8 +110,15 @@ function CircuitView({ c }: { c: Circuit }) {
     m.cell.userData.mult = c.pulm && circTeach && !pulmFocus ? 0.85 : 1
     const armRush =
       st.excite && ((st.part === 'arm' && st.sub === 'blood') || st.part === 'blood' && st.sub === 'arteries')
+    const veinMult = !c.pulm && (veinFocus || (st.part === 'bones' && st.sub === 'legs')) ? (veinFocus ? 1 : 0.72) : 1
+    m.b.userData.mult = pulmMult * veinMult
+    if (!c.pulm && (veinFocus || st.part === 'bones' && st.sub === 'legs')) {
+      m.b.emissiveIntensity = 0.26 + 0.28 * life.vent + (legsJump ? 0.2 * life.excite : 0)
+    } else if (!c.pulm) {
+      m.b.emissiveIntensity = 0.26
+    }
     const rush =
-      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0)
+      1 + life.vent * 3.4 + life.beat * 1.0 + life.excite * 1.6 + (c.pulm && sacsJump ? 2.2 : 0) + (armRush && !c.pulm ? 1.8 : 0) + (legsJump && !c.pulm ? 1.5 : 0)
     if (cellsFocus || marrowLink) {
       m.cell.emissiveIntensity = marrowLink && cellsFocus ? 0.75 : marrowLink || cellsFocus ? 0.65 : 0.55
     } else if (!c.pulm && (artFocus || heartVess)) {
@@ -250,6 +258,27 @@ function LymphFlow() {
   )
 }
 
+function VeinLegPumpLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const veins = part === 'blood' && sub === 'veins'
+  const legs = part === 'bones' && sub === 'legs'
+  if (!veins && !legs) return null
+  const path = [V(0.2, 0.95, 0.04), V(0.12, 1.45, 0.06), V(0.08, 1.85, 0.08), V(0.05, 2.05, 0.1)]
+  const jump = excite && (veins || legs)
+  return (
+    <Pulses
+      poly={path}
+      count={jump ? 5 : veins ? 3 : 2}
+      speed={jump ? 0.38 : 0.14}
+      size={0.013}
+      color="#4d8dff"
+      sys="vessels"
+    />
+  )
+}
+
 function ArmBloodArteryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -381,6 +410,7 @@ function CortisolSurge() {
 function HormonePlasmaPreview() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const poly = useMemo(
     () => [V(0.13, 2.25, 0.07), V(0.15, 2.0, 0.12), V(0.05, 1.8, 0.1), V(-0.04, 1.75, 0.08)],
     [],
@@ -388,12 +418,13 @@ function HormonePlasmaPreview() {
   const cells = part === 'blood' && sub === 'cells'
   const msg = part === 'hormones' && sub === 'messengers'
   if (!cells && !msg) return null
+  const jump = excite && (cells || msg)
   return (
     <Pulses
       poly={poly}
-      count={cells && !msg ? 2 : 3}
-      speed={cells ? 0.09 : 0.18}
-      size={cells ? 0.011 : 0.014}
+      count={jump ? 5 : cells && !msg ? 2 : 4}
+      speed={jump ? 0.38 : cells ? 0.09 : 0.18}
+      size={jump ? 0.016 : cells ? 0.011 : 0.014}
       color="#ffe066"
       sys="hormones"
     />
@@ -454,6 +485,7 @@ export function Blood() {
       <MarrowBloodLink />
       <DefensePatrolLink />
       <ArmBloodArteryLink />
+      <VeinLegPumpLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

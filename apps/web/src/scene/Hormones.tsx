@@ -57,8 +57,9 @@ export function Hormones() {
     const st = useStore.getState()
     const pancLink = st.part === 'tummy' && st.sub === 'pancreas'
     const rush = st.excite && (st.part === 'hormones' || pancLink) ? 2.2 : 1
+    const cellsLink = st.part === 'blood' && st.sub === 'cells'
     const teach =
-      (st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'stress')) || pancLink
+      (st.part === 'hormones' && (st.sub === 'messengers' || st.sub === 'stress')) || pancLink || cellsLink
     const calm = st.part === 'hormones' && st.sub === 'stress' && !st.excite
     dropMat.userData.mult = teach || calm ? 1 : 0.6
     off.current += dt * (teach ? 0.45 : 0.18) * rush

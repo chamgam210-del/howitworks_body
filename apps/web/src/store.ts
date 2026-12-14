@@ -132,19 +132,19 @@ export const useStore = create<State>((set, get) => ({
         zaps: '⚡ Yellow arcs in the skull sync with Nerves → Action potentials down the cord.',
       },
       hormones: {
-        messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
+        messengers: '💌 Jump! speeds gold fleet — same motes on Blood → Cells & plasma.',
         adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
         stress: '🔥 Jump! — pupils dilate (Eye) + cortisol zips + nerve arc up the cord.',
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
         myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.',
-        reflex: '🦵 Shortcut arc on the arm — open Arm → Nerves and Jump! to see it sprint.',
+        reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
         signals: '⚡ Spinal highway zips match Brain → Neurons and Heart → Pacemaker sparks.',
       },
       arm: {
         bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
-        nerves: '⚡ Jump! speeds the same reflex arc you see on Nerves → Reflex.',
+        nerves: '⚡ Jump! — faster nerve zips + same reflex arc as Nerves → Reflex.',
         muscles: '💪 Flex or Jump! — biceps bunch and gold motes streak toward Brain → Memory.',
         blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
@@ -161,7 +161,8 @@ export const useStore = create<State>((set, get) => ({
         capillaries: '🕸️ Fuzzy mesh + green lymph preview — Kidneys → Filtration lights the glomerulus end.',
         arteries: '🔴 Red pulses bridge Heart → Vessels — Jump! syncs Arm → Blood supply too.',
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
-        cells: '🔴 Red motes from Bones → Marrow climb into vessels when this chip is open.',
+        cells: '💌 Gold hormone motes in plasma — Jump! races them; pair Hormones → Chemical signals.',
+        veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
         pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
       },
       ears: {
@@ -170,7 +171,7 @@ export const useStore = create<State>((set, get) => ({
         balance: '⚖️ Canal fluid slosh — purple sync to Brain → Balance.',
       },
       lungs: {
-        airways: '🌬️ Tap the wide fork where bronchi split — cyan bubbles ride the one-way breeze.',
+        airways: '🌬️ Bronchi fork + faint trail from Mouth → Chew at the throat.',
         sacs: '🫧 O₂/CO₂ motes swap at sacs — pair Blood → Lung loop; Jump! speeds the exchange.',
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
@@ -185,7 +186,7 @@ export const useStore = create<State>((set, get) => ({
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
       mouth: {
-        chew: '🍊 Orange bolus dots race down — open Tummy → Stomach for the boosted stream.',
+        chew: '🍊 Bolus down + cyan airway preview — open Lungs → Airways for the full breeze.',
         teeth: '🦷 Enamel + iodine trail preview — open Hormones → Thyroid for the butterfly gland.',
         saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
       },
@@ -193,6 +194,7 @@ export const useStore = create<State>((set, get) => ({
         joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
         marrow: '🩸 Marrow factory — red motes bridge to Blood → Cells & plasma.',
         ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
+        legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
       },
       skin: {
         defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',

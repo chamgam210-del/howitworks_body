@@ -29,6 +29,9 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🔴 Arm artery Jump', part: 'arm', sub: 'blood', handoff: '🔴 Jump! — same red as Blood → Arteries.', armSide: 1 },
   { label: '⚖️ Balance team', part: 'brain', sub: 'balance', handoff: '⚖️ Purple link to Ears → Semicircular canals.' },
   { label: '💧 Saliva trail', part: 'mouth', sub: 'saliva', handoff: '💧 Cyan motes ease Tummy → Stomach acid.' },
+  { label: '⬅️ Leg vein pump', part: 'blood', sub: 'veins', handoff: '⬅️ Jump! with Bones → Legs — blue surge up the leg.' },
+  { label: '💌 Plasma fleet', part: 'hormones', sub: 'messengers', handoff: '💌 Jump! — gold motes match Blood → Cells & plasma.' },
+  { label: '🌬️ Chew breeze', part: 'mouth', sub: 'chew', handoff: '🌬️ Cyan airway trail — pair Lungs → Airways.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -492,14 +495,67 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'blood' && sub === 'cells') {
-    links.push({
-      key: 'hormone-fleet',
-      label: '↗ Hormones → Chemical signals',
-      onClick: () => {
-        st().focusPart('hormones')
-        st().setSub('messengers')
+    links.push(
+      {
+        key: 'hormone-fleet',
+        label: '↗ Hormones → Chemical signals',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('messengers')
+        },
       },
-    })
+      {
+        key: 'cells-jump',
+        label: '↗ Press Jump! — rush gold motes',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '💌 Hormone preview motes race through the plasma river.',
+          }),
+      },
+    )
+  }
+  if (part === 'blood' && sub === 'veins') {
+    links.push(
+      {
+        key: 'bones-legs',
+        label: '↗ Muscle pump: Bones → Legs',
+        onClick: () => {
+          st().focusPart('bones')
+          st().setSub('legs')
+        },
+      },
+      {
+        key: 'vein-jump',
+        label: '↗ Press Jump! — leg pump surge',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '⬅️ Blue return flow surges with knee sway and leg bands.',
+          }),
+      },
+    )
+  }
+  if (part === 'bones' && sub === 'legs') {
+    links.push(
+      {
+        key: 'blood-veins',
+        label: '↗ Return highway: Blood → Veins',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('veins')
+        },
+      },
+      {
+        key: 'legs-jump',
+        label: '↗ Press Jump! — vein pump',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '⬅️ Knee swing pumps blue motes toward the heart.',
+          }),
+      },
+    )
   }
   if (part === 'tummy' && sub === 'pancreas') {
     links.push({
@@ -512,14 +568,33 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'hormones' && sub === 'messengers') {
-    links.push({
-      key: 'pancreas-src',
-      label: '↗ Follow bridge to Tummy → Pancreas',
-      onClick: () => {
-        st().focusPart('tummy')
-        st().setSub('pancreas')
+    links.push(
+      {
+        key: 'pancreas-src',
+        label: '↗ Follow bridge to Tummy → Pancreas',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('pancreas')
+        },
       },
-    })
+      {
+        key: 'plasma-cells',
+        label: '↗ Same motes: Blood → Cells & plasma',
+        onClick: () => {
+          st().focusPart('blood')
+          st().setSub('cells')
+        },
+      },
+      {
+        key: 'messenger-jump',
+        label: '↗ Press Jump! — speed the fleet',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '💌 Gold hormones rush through vessels — same preview on Blood.',
+          }),
+      },
+    )
   }
   if (part === 'skin' && sub === 'defense') {
     links.push(
@@ -733,25 +808,47 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'arm' && (sub === 'nerves' || sub === 'muscles')) {
-    links.push({
-      key: 'reflex-nerves',
-      label: '↗ Full lesson: Nerves → Reflex',
-      onClick: () => {
-        st().focusPart('nerves')
-        st().setSub('reflex')
+    links.push(
+      {
+        key: 'reflex-nerves',
+        label: '↗ Full lesson: Nerves → Reflex',
+        onClick: () => {
+          st().focusPart('nerves')
+          st().setSub('reflex')
+        },
       },
-    })
+      {
+        key: 'arm-reflex-jump',
+        label: '↗ Press Jump! — sprint reflex',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '⚡ Faster nerve zips on this arm — matches Nerves → Reflex.',
+          }),
+      },
+    )
   }
   if (part === 'nerves' && sub === 'reflex') {
-    links.push({
-      key: 'arm-reflex',
-      label: '↗ Try Arm → Nerves + Jump!',
-      onClick: () => {
-        st().focusPart('arm', 1)
-        st().setSub('nerves')
-        useStore.setState({ handoff: '🦵 Jump! sprints the same shortcut arc on the arm path.' })
+    links.push(
+      {
+        key: 'arm-reflex',
+        label: '↗ Try Arm → Nerves + Jump!',
+        onClick: () => {
+          st().focusPart('arm', 1)
+          st().setSub('nerves')
+          useStore.setState({ handoff: '🦵 Jump! sprints the same shortcut arc on the arm path.' })
+        },
       },
-    })
+      {
+        key: 'reflex-jump',
+        label: '↗ Press Jump! — faster zips',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '⚡ Spinal shortcut arc streaks faster — arm nerves flash too.',
+          }),
+      },
+    )
   }
   if (part === 'heart' && sub === 'valves') {
     links.push(
@@ -897,12 +994,32 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'lungs' && sub === 'airways') {
+    links.push(
+      {
+        key: 'heart-loops-air',
+        label: '↗ Preview on Heart → Two loops',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('circulation')
+        },
+      },
+      {
+        key: 'mouth-chew-air',
+        label: '↗ Throat trail: Mouth → Chew',
+        onClick: () => {
+          st().focusPart('mouth')
+          st().setSub('chew')
+        },
+      },
+    )
+  }
+  if (part === 'mouth' && sub === 'chew') {
     links.push({
-      key: 'heart-loops-air',
-      label: '↗ Preview on Heart → Two loops',
+      key: 'lungs-airways',
+      label: '↗ Air path: Lungs → Airways',
       onClick: () => {
-        st().focusPart('heart')
-        st().setSub('circulation')
+        st().focusPart('lungs')
+        st().setSub('airways')
       },
     })
   }
@@ -1109,7 +1226,12 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'mouth' && sub === 'chew') return 'Watch orange dots slide — stomach glows when you open Tummy → Stomach. 🍊'
   if (part === 'heart' && sub === 'pacemaker') return 'Gold SA sparks — same yellow highway as Nerves → Action potentials. 💛'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
-  if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'
+  if (part === 'blood' && sub === 'cells' && excite) return 'Gold hormone motes racing — same fleet on Hormones → Chemical signals. 💌'
+  if (part === 'blood' && sub === 'veins' && !excite) return 'Jump! with Bones → Legs — muscle pump pushes blue return flow. ⬅️'
+  if (part === 'bones' && sub === 'legs' && !excite) return 'Knee sway + Jump! surges Blood → Veins — watch leg muscle bands. 🦵'
+  if (part === 'hormones' && sub === 'messengers' && !excite) return 'Jump! speeds gold fleet — paired motes on Blood → Cells & plasma. 💌'
+  if (part === 'mouth' && sub === 'chew') return 'Orange bolus + cyan airway preview toward Lungs → Airways. 🌬️'
+  if (part === 'lungs' && sub === 'airways') return 'Tap bronchi fork — faint breeze trail from Mouth → Chew. 🌬️'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
   if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! — pink vessel zips plus purple→yellow nerve arc up the cord. 🔥'
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Press Jump! — blood surge + spinal arc (see Nerves → Action potentials). 🔥'
