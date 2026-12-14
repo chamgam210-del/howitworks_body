@@ -313,7 +313,17 @@
       [
         "fos",
         "c-Fos",
-        "c-Fos is an immediate-early gene burst after CREB opens — a fast transcription flash that marks cells answering growth cues. Peel the deep-coral **immediate gene** sparks on **CREB** **gene switch** — mesh nest."
+        "c-Fos is an immediate-early gene burst after CREB opens — a fast transcription flash that marks cells answering growth cues. Peel **immediate gene**, then tap **c-Jun** **partner gene** beads that pair with Fos — burst → partner, one nest."
+      ],
+      [
+        "jun",
+        "c-Jun",
+        "c-Jun is the partner gene that dimers with c-Fos — together they build AP-1 and drive repair transcription. Peel **partner gene**, then tap **AP-1** **transcription dimer** that binds DNA — partner → dimer, one nest."
+      ],
+      [
+        "ap1",
+        "AP-1",
+        "AP-1 is the transcription dimer of Fos+Jun — it sits on DNA and turns FGFR/ERK cues into lasting gene programs. Peel the deep-rose **transcription dimer** on **c-Jun** **partner gene** — mesh nest."
       ],
       [
         "macrophage",
@@ -705,7 +715,17 @@
       [
         "fport",
         "Fusion pore",
-        "The fusion pore is the pore ring that opens when SNARE zippers finish — a brief tunnel for glutamate to leave the vesicle. Peel the violet **pore ring** on **VAMP** **vesicle helix** — mesh nest."
+        "The fusion pore is the pore ring that opens when SNARE zippers finish — a brief tunnel for glutamate to leave the vesicle. Peel **pore ring**, then tap **Glu efflux** **efflux spray** that shoots transmitter into the cleft — pore → efflux, one nest."
+      ],
+      [
+        "glutout",
+        "Glu efflux",
+        "Glu efflux is the glutamate spray through an open fusion pore — transmitter crosses into the cleft to hit AMPA/NMDA. Peel **efflux spray**, then tap **spillover** **cleft mist** that drifts beyond the cleft — efflux → spill, one nest."
+      ],
+      [
+        "spill",
+        "Spillover",
+        "Spillover is cleft mist of escaped glutamate — some transmitter drifts to extrasynaptic receptors and shapes timing. Peel the violet **cleft mist** on **Glu efflux** **efflux spray** — mesh nest."
       ],
       [
         "organofcorti",
@@ -966,7 +986,17 @@
       [
         "phguard",
         "pH guard",
-        "pH guard is the surface shield that keeps enamel-face pH from crashing during acid attacks — the last soft wall before chalk returns. Peel the blue **surface shield** on **Acid buffer** **buffer halo** — mesh nest."
+        "pH guard is the surface shield that keeps enamel-face pH from crashing during acid attacks — the last soft wall before chalk returns. Peel **surface shield**, then tap **remin lock** **crystal seal** that hardens the repaired face — guard → lock, one nest."
+      ],
+      [
+        "reminlock",
+        "Remin lock",
+        "Remin lock is the crystal seal that finishes a remineralized patch — ordered layers lock so acid struggles to reopen chalk. Peel **crystal seal**, then tap **chalk heal** **rebuild glaze** that restores shine — seal → glaze, one nest."
+      ],
+      [
+        "chalkheal",
+        "Chalk heal",
+        "Chalk heal is the rebuild glaze after remin lock — surface optics and hardness recover so white spots fade. Peel the blue **rebuild glaze** on **Remin lock** **crystal seal** — mesh nest."
       ],
       [
         "tongue",
@@ -1369,7 +1399,17 @@
       [
         "ildhush",
         "ILD hush",
-        "ILD hush is the level pad where shunting inhibition shapes interaural level difference coding — quieter on the louder-ear side so space stays sharp. Peel the indigo **level pad** on **Shunting** **inhibition veil** — mesh nest."
+        "ILD hush is the level pad where shunting inhibition shapes interaural level difference coding — quieter on the louder-ear side so space stays sharp. Peel **level pad**, then tap **side bias** **level tilt** that weights which ear wins — hush → tilt, one nest."
+      ],
+      [
+        "sidebias",
+        "Side bias",
+        "Side bias is the level tilt from ILD hush — ipsilateral excitation vs contralateral inhibition tips which side owns the sound. Peel **level tilt**, then tap **space code** **place map** that turns tilt into where — tilt → map, one nest."
+      ],
+      [
+        "spacecode",
+        "Space code",
+        "Space code is the place map built from side bias — LSO/ILD output that tags sounds to left or right space. Peel the deep-indigo **place map** pads on **Side bias** **level tilt** — mesh nest."
       ],
       [
         "nigra",
