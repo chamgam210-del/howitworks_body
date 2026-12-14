@@ -342,6 +342,23 @@ function CanalCerebellumCoachLink() {
   )
 }
 
+function CochleaBalanceWeaveSpinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const coch = part === 'ears' && sub === 'cochlea'
+  const bal = part === 'ears' && sub === 'balance'
+  if (!coch && !bal) return null
+  const weave = [V(-0.33, 2.84, -0.05), V(-0.2, 2.8, 0.02), V(-0.32, 2.87, -0.1), V(-0.31, 2.85, -0.08)]
+  const lub = 0.21 + life.vent * 0.3
+  const spin = 0.24 + life.breath * 0.16
+  return (
+    <>
+      <Pulses poly={weave} count={coch && bal ? 7 : 6} speed={lub} size={0.012} color="#b8f2ff" sys="ears" phase={0.08} />
+      <Pulses poly={weave} count={5} speed={spin} size={0.011} color="#b197fc" sys="ears" phase={0.46} />
+    </>
+  )
+}
+
 function CochleaBalanceLubSpinLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -652,6 +669,7 @@ export function Ears() {
       <CochleaSoundMapLink />
       <CochleaHemispheresLink />
       <CochleaBalanceLink />
+      <CochleaBalanceWeaveSpinLink />
       <CochleaBalanceRippleSpinLink />
       <CochleaBalanceLubSpinLink />
       <DrumBalanceDubSpinLink />
