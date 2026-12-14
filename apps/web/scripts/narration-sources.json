@@ -42,7 +42,7 @@
   },
   "blood": {
     "title": "Blood",
-    "text": "Blood is a living tissue: red blood cells carry oxygen on hemoglobin, plasma is the fluid highway, and platelets patch leaks. The cartoon colours follow oxygen — not the colour of blood in a test tube.",
+    "text": "Blood is a living tissue: red blood cells carry oxygen on hemoglobin, plasma is the fluid highway, and platelets patch leaks. The cartoon colours follow oxygen — not the colour of blood in a test tube. Great two-chip combo: **Capillaries** then **Lymph** to see delivery and drainage.",
     "subs": [
       [
         "arteries",
@@ -62,7 +62,7 @@
       [
         "cells",
         "Cells & plasma",
-        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river."
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals)."
       ],
       [
         "platelets",
@@ -321,7 +321,7 @@
       [
         "messengers",
         "Chemical signals",
-        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network."
+        "Hormones travel dissolved in blood, bind receptors on target cells, and change gene activity or metabolism. The drifting gold motes are that slow broadcast network — follow the bridge from Tummy → Pancreas when insulin dumps after a meal. Jump! speeds the fleet."
       ],
       [
         "stress",
@@ -357,7 +357,7 @@
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — same idea as the Hormones stop."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — a golden bridge reaches Hormones mission control. Press Jump! to mimic a post-snack sugar rush."
       ]
     ]
   },

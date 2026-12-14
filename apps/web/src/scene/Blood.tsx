@@ -218,6 +218,28 @@ function LymphFlow() {
   )
 }
 
+function HormonePlasmaPreview() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const poly = useMemo(
+    () => [V(0.13, 2.25, 0.07), V(0.15, 2.0, 0.12), V(0.05, 1.8, 0.1), V(-0.04, 1.75, 0.08)],
+    [],
+  )
+  const cells = part === 'blood' && sub === 'cells'
+  const msg = part === 'hormones' && sub === 'messengers'
+  if (!cells && !msg) return null
+  return (
+    <Pulses
+      poly={poly}
+      count={cells && !msg ? 2 : 3}
+      speed={cells ? 0.09 : 0.18}
+      size={cells ? 0.011 : 0.014}
+      color="#ffe066"
+      sys="hormones"
+    />
+  )
+}
+
 function CapillaryMesh() {
   const im = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('vessels', '#ffa8a8', { opacity: 0.35, emissiveIntensity: 0.25 }), [])
@@ -264,6 +286,7 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <HormonePlasmaPreview />
       <LymphFlow />
       <ImmuneTraffic />
     </group>
