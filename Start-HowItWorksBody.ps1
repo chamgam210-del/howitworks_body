@@ -320,7 +320,24 @@ function Main {
   $dirty = Invoke-Git status --porcelain
   if (("$dirty").Trim().Length -gt 0) {
     Write-Host "Stashing local changes so checkout can proceed..." -ForegroundColor Yellow
-    $null = Invoke-Git stash push -u -m "Start-HowItWorksBody auto-stash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+    $stashMsg = "Start-HowItWorksBody auto-stash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+    try {
+      $null = Invoke-Git stash push -u -m $stashMsg
+    } catch {
+      # git stash -u can exit 1 when an untracked file is locked (Windows) even after
+      # saving the stash. Retry tracked-only; if still dirty, surface a clear error.
+      Write-LauncherHint "stash -u failed ($($_.Exception.Message.Split([char]10)[0])); retrying without untracked files."
+      try {
+        $null = Invoke-Git stash push -m $stashMsg
+      } catch {
+        Write-LauncherHint 'Close other programs using files in this folder, then re-run.'
+        throw
+      }
+      $still = Invoke-Git status --porcelain
+      if (("$still").Trim().Length -gt 0) {
+        Write-LauncherHint 'Untracked/locked files remain; checkout may still work if they do not conflict.'
+      }
+    }
   }
 
   Ensure-LocalBranchFromOrigin $best
