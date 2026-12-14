@@ -123,8 +123,8 @@ export const useStore = create<State>((set, get) => ({
     }
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
-        gut: '🌀 Peristalsis wave is strongest here — preview on Stomach too.',
-        stomach: '🍊 Bolus + pale blue saliva motes from Mouth → Saliva.',
+        gut: '🌀 Green peristalsis chains from Mouth → Chew/Teeth — orange bolus into the coil.',
+        stomach: '🍊 Stronger bolus stream + green peristalsis preview on Intestines below.',
         pancreas: '🍬 Steady gold bridge to Hormones → Chemical signals — Jump! sugar rush optional.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
         bile: '🟡 Yellow bile from Liver — storage squirt on this chip.',
@@ -141,13 +141,13 @@ export const useStore = create<State>((set, get) => ({
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
         adrenal: '🔥 Jump! — cyan airway streaks widen bronchi; Lungs → Airways preview.',
         stress: '🔥 HUD climb + Heart → Pacemaker SA gold doubles on same Jump!.',
-        thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
+        thyroid: '🦋 Mouth → Teeth brightens enamel + steady pink iodine trail — no Jump! needed.',
       },
       nerves: {
         myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
         spinal: '🪜 Cord inside vertebrae — Bones → Spine steady preview.',
         reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
-        signals: '⚡ Spinal highway zips match Brain → Neurons and Heart → Pacemaker sparks.',
+        signals: '⚡ Gold SA sparkles preview on Heart → Pacemaker — steady without Jump!.',
       },
       arm: {
         bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
@@ -156,12 +156,12 @@ export const useStore = create<State>((set, get) => ({
         blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
       heart: {
-        pacemaker: '💛 Jump! with Hormones → Stress doubles SA sparkle tempo.',
+        pacemaker: '💛 SA gold — Nerves → Action potentials previews same path steady.',
+        atria: '🫁 Pink return bridge speeds on **inhale** — Blood → Lung loop pairs.',
         valves: '🚪 Lub-dub — cream pulses reach Ears → Eardrum with Sounds **off**.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
-        atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
       },
       blood: {
         lymph: '💧 Green highway toward Skin → Immune patrol nodes — steady preview.',
@@ -170,7 +170,7 @@ export const useStore = create<State>((set, get) => ({
         platelets: '🩹 Jump! germ chase — syncs Skin → Immune patrol + amber platelet motes.',
         cells: '💌 Gold hormones in plasma — Jump! with Bones → Marrow races red cell birth.',
         veins: '⬅️ Blue return — Bones → Legs knee pump + Jump! surges leg muscle bands.',
-        pulmonary: '🫁 Gas swap links Lungs → Alveoli — Jump! races cyan/amber motes on both chips.',
+        pulmonary: '🫁 Return motes timed to inhale — Heart → Atria tops up with breath.',
       },
       ears: {
         drum: '🥁 Wiggles with Heart → Valves — cream pulses work with Sounds **off**.',
@@ -196,8 +196,8 @@ export const useStore = create<State>((set, get) => ({
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
       mouth: {
-        chew: '🍊 Bolus down + cyan airway preview — open Lungs → Airways for the full breeze.',
-        teeth: '🦷 Enamel + iodine trail preview — open Hormones → Thyroid for the butterfly gland.',
+        chew: '🍊 Orange bolus chains into green peristalsis on Tummy → Intestines.',
+        teeth: '🦷 Enamel glow + pink iodine trail — Hormones → Thyroid butterfly lights.',
         saliva: '💧 Cyan trail eases stomach acid — open Tummy → Stomach.',
       },
       bones: {

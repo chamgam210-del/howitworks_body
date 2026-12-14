@@ -14,11 +14,11 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '❤️ Cardiac sync', part: 'heart', sub: 'ventricles', handoff: '💪 Pink bridge = same wall as Muscles → Cardiac.' },
   { label: '💪 Motor practice', part: 'arm', sub: 'muscles', handoff: '✨ Bend or Jump! — sparkle trail to Brain → Memory.', armSide: 1 },
   { label: '🦴 Lever demo', part: 'muscles', sub: 'skeletal', handoff: '🦴 Open Arm → Bones on the outside arm — flex the hinge.', armSide: 1 },
-  { label: '🫁 Atria + lung return', part: 'heart', sub: 'atria', handoff: '🫁 Pink motes bridge Blood → Lung loop when either chip is open.' },
+  { label: '🫁 Inhale + atria', part: 'heart', sub: 'atria', handoff: '🫁 Pink bridge speeds on breath in — pair Blood → Lung loop.' },
   { label: '⚡ Neurons + cord', part: 'brain', sub: 'zaps', handoff: '⚡ Same yellow pulses on Nerves → Action potentials.' },
   { label: '🩸 Filter + mesh', part: 'kidneys', sub: 'filter', handoff: '🕸️ Glomerulus bridge — open Blood → Capillaries for the mesh.' },
   { label: '💛 SA node + cord', part: 'heart', sub: 'pacemaker', handoff: '💛 Gold highway syncs with Nerves → Action potentials.' },
-  { label: '🍊 Bolus path', part: 'mouth', sub: 'chew', handoff: '🍊 Follow orange dots to Tummy → Stomach (thicker stream).' },
+  { label: '🍊 Chew → gut wave', part: 'mouth', sub: 'chew', handoff: '🌀 Orange bolus chains into green peristalsis on Intestines.' },
   { label: '🫧 Gas exchange', part: 'lungs', sub: 'sacs', handoff: '🫧 Jump! races O₂/CO₂ — try Blood → Lung loop too.' },
   { label: '🔔 Lub-dub feel', part: 'heart', sub: 'valves', handoff: '🔔 Eardrums wiggle too — open Ears → Eardrum.' },
   { label: '🛡️ Immune patrol', part: 'skin', sub: 'defense', handoff: '🩹 Pair Blood → Platelets — Jump! on either chip.' },
@@ -50,6 +50,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🫧 Joints + squeeze', part: 'bones', sub: 'joints', handoff: '🫧 Teal link to Muscles → Smooth belly band.' },
   { label: '🪜 Spine highway', part: 'bones', sub: 'spine', handoff: '🪜 Steady zips to Nerves → Spinal cord.' },
   { label: '💛 SA stress Jump', part: 'heart', sub: 'pacemaker', handoff: '💛 Stress Jump! doubles gold SA tempo.' },
+  { label: '💥 Signals + SA', part: 'nerves', sub: 'signals', handoff: '💛 Gold SA preview — open Heart → Pacemaker to compare.' },
+  { label: '🦷 Iodine teeth', part: 'mouth', sub: 'teeth', handoff: '🦷 Pink trail feeds Hormones → Thyroid — enamel glows.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -756,14 +758,24 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'mouth' && sub === 'teeth') {
-    links.push({
-      key: 'thyroid-gland',
-      label: '↗ Metabolism: Hormones → Thyroid',
-      onClick: () => {
-        st().focusPart('hormones')
-        st().setSub('thyroid')
+    links.push(
+      {
+        key: 'thyroid-gland',
+        label: '↗ Metabolism: Hormones → Thyroid',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('thyroid')
+        },
       },
-    })
+      {
+        key: 'gut-peristalsis',
+        label: '↗ Downstream: Tummy → Intestines',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('gut')
+        },
+      },
+    )
   }
   if (part === 'blood' && sub === 'arteries') {
     links.push(
@@ -1039,14 +1051,25 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'nerves' && sub === 'signals') {
-    links.push({
-      key: 'pacemaker-sa',
-      label: '↗ Beat spark: Heart → Pacemaker',
-      onClick: () => {
-        st().focusPart('heart')
-        st().setSub('pacemaker')
+    links.push(
+      {
+        key: 'pacemaker-sa',
+        label: '↗ SA node: Heart → Pacemaker',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('pacemaker')
+          useStore.setState({ handoff: '💛 Same gold path — SA sparkles already preview here.' })
+        },
       },
-    })
+      {
+        key: 'brain-neurons',
+        label: '↗ Inside skull: Brain → Neurons',
+        onClick: () => {
+          st().focusPart('brain')
+          st().setSub('zaps')
+        },
+      },
+    )
   }
   if (part === 'arm' && (sub === 'nerves' || sub === 'muscles')) {
     links.push(
@@ -1377,14 +1400,32 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'mouth' && sub === 'chew') {
-    links.push({
-      key: 'lungs-airways',
-      label: '↗ Air path: Lungs → Airways',
-      onClick: () => {
-        st().focusPart('lungs')
-        st().setSub('airways')
+    links.push(
+      {
+        key: 'gut-chain',
+        label: '↗ Green wave: Tummy → Intestines',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('gut')
+        },
       },
-    })
+      {
+        key: 'stomach-bolus',
+        label: '↗ Stopover: Tummy → Stomach',
+        onClick: () => {
+          st().focusPart('tummy')
+          st().setSub('stomach')
+        },
+      },
+      {
+        key: 'lungs-airways',
+        label: '↗ Air path: Lungs → Airways',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('airways')
+        },
+      },
+    )
   }
   if (part === 'blood' && sub === 'pulmonary') {
     links.push(
@@ -1501,11 +1542,21 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'tummy' && sub === 'gut') {
-    links.push({
-      key: 'stomach-prev',
-      label: '↗ Preview was on Stomach',
-      onClick: () => st().setSub('stomach'),
-    })
+    links.push(
+      {
+        key: 'stomach-prev',
+        label: '↗ Preview was on Stomach',
+        onClick: () => st().setSub('stomach'),
+      },
+      {
+        key: 'mouth-chew-src',
+        label: '↗ Source: Mouth → Chew',
+        onClick: () => {
+          st().focusPart('mouth')
+          st().setSub('chew')
+        },
+      },
+    )
   }
   if (part === 'heart' && sub === 'ventricles') {
     links.push({
@@ -1648,14 +1699,17 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'skin' && sub === 'defense' && !excite) return 'Jump! speeds patrol — pairs Blood → Platelets chase. 🛡️'
   if (part === 'lungs' && sub === 'diaphragm' && !excite) return 'Jump! syncs dome flare with Muscles → Smooth belly band. ⬇️'
   if (part === 'muscles' && sub === 'smooth' && !excite) return 'Belly ripple links Lungs → Diaphragm — Jump! to boost both. 🌊'
-  if (part === 'hormones' && sub === 'thyroid') return 'Pink iodine trail from Mouth → Teeth feeds this butterfly gland. 🦋'
-  if (part === 'mouth' && sub === 'teeth') return 'Faint trail toward Hormones → Thyroid — iodine from food. 🦷'
+  if (part === 'hormones' && sub === 'thyroid') return 'Open Mouth → Teeth — enamel glows + pink iodine trail (steady). 🦋'
+  if (part === 'mouth' && sub === 'teeth') return 'Enamel brightens with thyroid trail — green gut wave follows Chew. 🦷'
   if (part === 'blood' && sub === 'capillaries') return 'Mesh + lymph motes — Filtration on Kidneys shows the glomerulus bridge. 🕸️'
   if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) return 'Glomerulus meets capillaries — cross-link Blood → Capillaries. 🔬'
   if (part === 'brain' && sub === 'zaps') return 'Tap the yellow zap arcs — cord pulses sync on Nerves → Action potentials. ⚡'
-  if (part === 'nerves' && sub === 'signals') return 'Yellow zips up and down — same flash as Brain → Neurons. 🧠'
+  if (part === 'nerves' && sub === 'signals') return 'Gold SA sparkles preview — Heart → Pacemaker shows the same beat. 💛'
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'Thicker orange bolus from chew — Jump! for burp or open Intestines. 🍊'
-  if (part === 'mouth' && sub === 'chew') return 'Watch orange dots slide — stomach glows when you open Tummy → Stomach. 🍊'
+  if (part === 'mouth' && sub === 'chew') return 'Orange bolus chains into green peristalsis on Tummy → Intestines. 🍊'
+  if (part === 'tummy' && sub === 'gut') return 'Green squeeze wave — trace back to Mouth → Chew bolus motes. 🌀'
+  if (part === 'heart' && sub === 'atria') return 'Pink return bridge speeds on inhale — try Blood → Lung loop. 🫁'
+  if (part === 'blood' && sub === 'pulmonary') return 'Return motes line up with breath — Heart → Atria tops up. 🫁'
   if (part === 'heart' && sub === 'pacemaker') return 'Stress Jump! doubles SA gold tempo — try Hormones → Stress. 💛'
   if (part === 'bones' && sub === 'spine') return 'Steady yellow zips — open Nerves → Spinal cord inside. 🪜'
   if (part === 'nerves' && sub === 'spinal') return 'Vertebrae glow from Bones → Spine shares the canal preview. 🪜'
@@ -1704,7 +1758,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'lungs' && !sub) return 'Pair with Heart — Jump! both for sprint sync pedagogy. 🫁'
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'Gas motes link Alveoli — Jump! to race O₂ and CO₂. 🫧'
   if (part === 'blood' && sub === 'pulmonary' && excite) return 'Gas exchange rushing — open Lungs → Alveoli for the sac view. 🫁'
-  if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'
   if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
   if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'Valve–drum sync works muted — cream pulses from Heart → Valves. 🔔'
