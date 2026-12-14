@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { cur, tap, world, type Sys } from '../materials'
 import { life } from '../life'
 import { useStore, type Part } from '../store'
-import { headPeelDepth, HEAD_SUB_LADDER } from '../data'
+import { tourPeelDepth, HEAD_SUB_LADDER } from '../data'
 
 const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
@@ -54,7 +54,7 @@ export function outsideTap(part: Part, side?: 1 | -1) {
     if (world.peel > 0.62 && st.part === 'body') return
     e.stopPropagation()
     st.focusPart(part, side)
-    useStore.setState({ inside: true, peelTarget: headPeelDepth(part, null) })
+    useStore.setState({ inside: true, peelTarget: tourPeelDepth(part, null) })
   }
 }
 

@@ -4,25 +4,25 @@ import { useFrame } from '@react-three/fiber'
 import { sysMat, world } from '../materials'
 import { life } from '../life'
 import { useStore, FEED_FOODS, type Part } from '../store'
+import { tourPeelDepth } from '../data'
 import { polyAt, V } from './common'
 
-/** Mouth → swallow → stomach → intestines coil → cartoon exit. */
 const path = [
-  V(0.08, 2.72, 0.55), // approach
-  V(0.05, 2.66, 0.42), // bite
-  V(0.03, 2.58, 0.36), // chew
-  V(0.02, 2.42, 0.32), // swallow
+  V(0.08, 2.72, 0.55),
+  V(0.05, 2.66, 0.42),
+  V(0.03, 2.58, 0.36),
+  V(0.02, 2.42, 0.32),
   V(0.03, 2.18, 0.3),
   V(0.06, 1.92, 0.28),
-  V(0.12, 1.68, 0.26), // stomach
+  V(0.12, 1.68, 0.26),
   V(0.18, 1.58, 0.2),
-  V(-0.12, 1.52, 0.14), // gut coil
+  V(-0.12, 1.52, 0.14),
   V(0.14, 1.42, 0.1),
   V(-0.1, 1.3, 0.08),
   V(0.08, 1.16, 0.06),
   V(-0.04, 1.02, 0.04),
-  V(0.02, 0.88, -0.02), // toward exit
-  V(0.0, 0.72, -0.08), // poop exit (cartoon)
+  V(0.02, 0.88, -0.02),
+  V(0.0, 0.72, -0.08),
 ]
 
 type Stage = { u: number; part: Part; sub: string; peel: number; handoff: string; puff: string }
@@ -32,7 +32,8 @@ const STAGES: Stage[] = [
   { u: 0.22, part: 'mouth', sub: 'swallow', peel: 0.68, handoff: '⬇️ Down the hatch…', puff: '⬇️ swallow' },
   { u: 0.4, part: 'tummy', sub: 'stomach', peel: 0.88, handoff: '🥣 Stomach mixes food.', puff: '🥣 mix' },
   { u: 0.58, part: 'tummy', sub: 'gut', peel: 1, handoff: '🌀 Intestines squeeze along.', puff: '🌀 digest' },
-  { u: 0.86, part: 'tummy', sub: 'gut', peel: 1, handoff: '💩 Cartoon exit — trip done!', puff: '💩 exit' },
+  { u: 0.75, part: 'kidneys', sub: 'bladder', peel: 0.88, handoff: '💧 Bladder stores spare water.', puff: '💧 filter' },
+  { u: 0.88, part: 'kidneys', sub: 'out', peel: 1, handoff: '🚽 Out goes what you cannot use.', puff: '🚽 out' },
 ]
 
 function setHudPuff(text: string) {
@@ -88,21 +89,21 @@ export function FeedTrail() {
     if (next >= 1) {
       useStore.setState({
         swallowTrail: 0,
-        handoff: `${meta.emoji} Trip done — tap tummy chips to explore more.`,
-        peelTarget: 1,
+        handoff: `${meta.emoji} Full trip — eat, digest, filter, out. Tap chips to explore.`,
+        peelTarget: tourPeelDepth('kidneys', 'out'),
         inside: true,
+        excite: false,
       })
-      st.focusPart('tummy')
-      st.setSub('gut')
-      setHudPuff('💩 done')
+      st.focusPart('kidneys')
+      st.setSub('out')
+      setHudPuff('🚽 done')
       window.setTimeout(() => {
-        if (document.getElementById('hud-breath-puff')?.textContent === '💩 done') setHudPuff('')
+        if (document.getElementById('hud-breath-puff')?.textContent === '🚽 done') setHudPuff('')
       }, 2200)
       return
     }
     useStore.setState({ swallowTrail: next })
 
-    // Silly guts: mid-stomach burp (bean always when silly; others get a soft burp too).
     if (silly && !burped.current && next > 0.42 && next < 0.55) {
       burped.current = true
       const line = meta.burp ? `${meta.emoji} Bean burp! Still the same tummy trip.` : `${meta.emoji} Tiny burp — tummy gas!`
@@ -110,14 +111,12 @@ export function FeedTrail() {
       useStore.setState({ handoff: line })
     }
 
-    // Soft toot near cartoon exit (silly only).
     if (silly && !tooted.current && next > 0.82 && next < 0.92) {
       tooted.current = true
       setHudPuff('💨 toot')
       useStore.setState({ handoff: `${meta.emoji} Soft toot — gut gas on the way out.` })
     }
 
-    // One layer at a time along the trail.
     let idx = stageIdx.current
     for (let i = STAGES.length - 1; i >= 0; i--) {
       if (next >= STAGES[i].u) {
@@ -133,7 +132,8 @@ export function FeedTrail() {
       cur.setSub(s.sub)
       const handoff = idx === 0 ? `${meta.emoji} ${s.handoff}` : s.handoff
       const puff = idx === 0 ? `${meta.emoji} ${s.puff}` : s.puff
-      useStore.setState({ inside: true, peelTarget: s.peel, handoff, headCoach: false, faceIntro: false })
+      const peel = s.part === 'tummy' || s.part === 'kidneys' ? tourPeelDepth(s.part, s.sub) : s.peel
+      useStore.setState({ inside: true, peelTarget: peel, handoff, headCoach: false, faceIntro: false })
       setHudPuff(puff)
     }
 

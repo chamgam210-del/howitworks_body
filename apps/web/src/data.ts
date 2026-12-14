@@ -563,6 +563,61 @@ export function headPeelDepth(part: Part, sub: string | null) {
   return 0.52 + headSubTier(part, sub) * 0.48
 }
 
+/** Chest / gut / kidney chip order — peel deepens with each layer. */
+export const TOUR_SUB_LADDER: Partial<Record<Part, readonly string[]>> = {
+  lungs: [
+    'smell',
+    'nares',
+    'turbinates',
+    'sinuses',
+    'ethmoid',
+    'frontal',
+    'maxillary',
+    'sphenoid',
+    'septum',
+    'vomer',
+    'cribriform',
+    'olfactorytract',
+    'airways',
+    'larynx',
+    'sacs',
+    'diaphragm',
+  ],
+  tummy: ['stomach', 'gut', 'liver', 'bile', 'pancreas'],
+  kidneys: ['filter', 'nephron', 'adh', 'bladder', 'out'],
+}
+
+export function tourSubTier(part: Part, sub: string | null) {
+  if (!sub) return 0
+  const ladder = TOUR_SUB_LADDER[part] ?? HEAD_SUB_LADDER[part]
+  if (!ladder?.length) return 1
+  const i = ladder.indexOf(sub)
+  if (i < 0) return 0.65
+  return (i + 1) / ladder.length
+}
+
+export function tourNextSub(part: Part, sub: string | null): string | null {
+  if (part === 'arm') return armNextSub(sub)
+  const ladder = TOUR_SUB_LADDER[part] ?? HEAD_SUB_LADDER[part]
+  if (!ladder?.length) return null
+  if (!sub) return ladder[0] ?? null
+  const i = ladder.indexOf(sub)
+  if (i < 0 || i >= ladder.length - 1) return null
+  return ladder[i + 1] ?? null
+}
+
+/** Layered peel: head senses, lungs/tummy/kidneys ladders, arm rungs. */
+export function tourPeelDepth(part: Part, sub: string | null) {
+  if (part === 'arm') return armPeelDepth(sub)
+  if (HEAD_PARTS.includes(part)) return headPeelDepth(part, sub)
+  const ladder = zoomLadderFor(part) ?? TOUR_SUB_LADDER[part]
+  if (!ladder?.length) return 1
+  if (!sub) return 0.5
+  const i = ladder.indexOf(sub)
+  const tier = i < 0 ? 0.65 : (i + 1) / ladder.length
+  return 0.52 + tier * 0.48
+}
+
 export function headFocusDistScale(part: Part, sub: string | null) {
   if (!HEAD_PARTS.includes(part)) return 1
   return 1.2 - headPeelDepth(part, sub) * 0.58

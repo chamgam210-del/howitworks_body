@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { PARTS, armPeelDepth, headPeelDepth, shouldChestCoach, exploredHead } from './data'
+import { PARTS, tourPeelDepth, shouldChestCoach, exploredHead } from './data'
 import { world } from './materials'
 import { life } from './life'
 
@@ -190,7 +190,7 @@ export const useStore = create<State>((set, get) => ({
       inside: false,
       peelTarget: 0.18,
       excite: false,
-      handoff: `${f.emoji} ${f.name} trip — bite → tummy → out!`,
+      handoff: `${f.emoji} ${f.name} — chew → digest → out!`,
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
@@ -494,18 +494,29 @@ export const useStore = create<State>((set, get) => ({
             ? '👂 Open a chip — peel goes deeper for inner ear detail.'
             : part === 'mouth' && first
               ? '👄 Pick teeth, tongue, or chewing — zoom follows.'
-              : first
-                ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Explore ${PARTS[part].title}. ${PARTS[part].emoji}`
-                : null
+              : part === 'lungs' && first
+                ? '👃 Nose layer first — each chip zooms deeper (turbinates → sinuses → airways).'
+                : part === 'tummy' && first
+                  ? '🍎 Stomach layer first — chips march through gut and liver.'
+                  : part === 'kidneys' && first
+                    ? '💧 Filter layer first — peel deepens toward bladder and out.'
+                    : first
+                      ? `${tourIdx === 0 ? 'Great start — ' : 'Nice! '}Explore ${PARTS[part].title}. ${PARTS[part].emoji}`
+                      : null
       const openedHead = HEAD_FEATURE.includes(part)
       const nextVisited = visited.includes(part) ? visited : [...visited, part]
       const nextHeadCoach = openedHead ? false : get().headCoach
       const sniffHeadOpen = part === 'lungs'
       const chestCoach = shouldChestCoach(nextVisited, nextHeadCoach) && !sniffHeadOpen
       const openedChest = part === 'heart' || part === 'lungs'
-      const peelSub = part === 'arm' && first ? 'muscles' : null
-      const peelTarget =
-        part === 'arm' ? armPeelDepth(peelSub) : headPeelDepth(part, peelSub)
+      const layeredFirst: Partial<Record<Part, string>> = {
+        lungs: 'smell',
+        tummy: 'stomach',
+        kidneys: 'filter',
+      }
+      const peelSub =
+        part === 'arm' && first ? 'muscles' : first && layeredFirst[part] ? layeredFirst[part]! : null
+      const peelTarget = tourPeelDepth(part, peelSub)
       set({
         part,
         sub: peelSub,
@@ -516,11 +527,13 @@ export const useStore = create<State>((set, get) => ({
         handoff:
           part === 'arm' && first
             ? null
-            : part === 'heart' && first && chestCoach
-              ? '❤️ Jump! to feel the beat.'
-              : part === 'lungs' && first && chestCoach
-                ? '🫁 Jump! to feel breath swell.'
-                : handoff,
+            : (part === 'lungs' || part === 'tummy' || part === 'kidneys') && first
+              ? handoff
+              : part === 'heart' && first && chestCoach
+                ? '❤️ Jump! to feel the beat.'
+                : part === 'lungs' && first && chestCoach
+                  ? '🫁 Jump! to feel breath swell.'
+                  : handoff,
         peeked: true,
         faceIntro: openedHead || sniffHeadOpen ? false : get().faceIntro,
         headCoach: openedHead || sniffHeadOpen ? false : nextHeadCoach,
@@ -541,8 +554,8 @@ export const useStore = create<State>((set, get) => ({
     }
     const byPart: Record<string, Record<string, string>> = {
       tummy: {
-        gut: '🔄 HUD **waste return** — green arcs to Blood → Capillaries mesh.',
-        stomach: '🍊 Bolus mixer + yellow **Bile** duct preview from gall sac.',
+        gut: '🔄 Intestine layer — absorbs fuel; **waste return** arcs to Blood → Capillaries.',
+        stomach: '🍊 Acid churn layer — bolus mixer + yellow **Bile** preview.',
         bile: '🍋 HUD **emulsify team** — Pancreas puff **enzyme meet** at duodenum.',
         pancreas: '⚗️ Gold insulin wave to Muscles → Smooth **post-meal wave**.',
         liver: '🫀 Bile factory — open Bile to see yellow drips from the gallbladder.',
@@ -597,14 +610,26 @@ export const useStore = create<State>((set, get) => ({
         brain: 'Nerve pathway toward the brain stem.',
       },
       lungs: {
+        smell: '👃 Sniff layer — open Turbinates or Sinuses to zoom deeper.',
+        turbinates: '🌀 Scroll shelves warm air — Sinuses are the cave layer next.',
+        sinuses: '🫧 Skull air pockets — try Ethmoid, Frontal, or Maxillary chips.',
+        ethmoid: '🐝 Honeycomb between the eyes — shares pressure with **sinus haze**.',
+        frontal: '🧊 Forehead vaults warm breath — Frontal grows through the teen years.',
+        maxillary: '😷 Cheek caves above teeth — feel pressure when you dive or fly.',
+        sphenoid: '🦋 Deep skull cave near pituitary — rare but serious when infected.',
+        septum: '📏 Midline wall — Vomer bone anchors the keel below.',
+        vomer: '📐 Keel bone under the septum — trauma can bruise both.',
+        cribriform: '🕳️ Scent sieve to the brain — olfactory nerves poke through.',
+        olfactorytract: '👃 Scent highway to memory — smell skips the usual relay.',
         airways: '↑ Inhale puff **cage breeze** with Bones → Rib cage.',
+        larynx: '🎤 Voice box above the trachea — Epiglottis guards swallow.',
         sacs: '🫧 Steady O₂ wall motes + Blood → Lung loop ring — Jump! races both.',
         diaphragm: '⬇️ Pink belly+dome pulses lock to breath — Muscles → Smooth syncs without Jump!.',
       },
       kidneys: {
         adh: '🏜️ HUD **conserve** / **hold** + heart ring — Bladder % dims while reclaiming.',
         nephron: '🔬 Blue tubule reclaim + heart HUD ring — pair Kidneys → ADH & water.',
-        filter: '🔬 Blood → Platelets amber docks glomerulus — then open Nephron coil.',
+        filter: '🔬 First filter layer — open Nephron for the tubule coil.',
         bladder: '🎈 HUD puff **% full** — ADH & water tells you **hold** when swollen.',
         out: '🚽 Drain pairs Skin → Sweat **water budget** vs ADH conserve.',
       },
@@ -634,8 +659,7 @@ export const useStore = create<State>((set, get) => ({
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])
-      const peelTarget =
-        s.part === 'arm' ? armPeelDepth(sub) : headPeelDepth(s.part, sub)
+      const peelTarget = tourPeelDepth(s.part, sub)
       const sniffHead = s.part === 'lungs' && sub === 'smell'
       const visited = s.visited
       const headCoachNext = sniffHead ? false : s.headCoach
