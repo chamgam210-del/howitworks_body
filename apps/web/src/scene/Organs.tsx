@@ -1727,6 +1727,23 @@ function BladderAdhHoldRingLink() {
   )
 }
 
+function BladderAdhHoldReclaimLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bladder = part === 'kidneys' && sub === 'bladder'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!bladder && !adh) return null
+  const hold = [V(-0.2, 1.54, -0.1), V(-0.12, 1.4, 0.02), V(-0.04, 1.28, 0.08), V(0, 1.24, 0.1)]
+  const reclaim = life.bladder > 0.42 && life.bladder < 0.58
+  const spd = 0.11 + life.bladder * 0.14 + (reclaim ? 0.07 : 0)
+  return (
+    <>
+      <Pulses poly={hold} count={bladder && adh ? 7 : 6} speed={spd} size={0.012} color="#e8b4f8" sys="kidneys" />
+      <Pulses poly={hold} count={5} speed={spd * 0.9} size={0.011} color="#74c0fc" sys="kidneys" phase={0.44} />
+    </>
+  )
+}
+
 function SkullSpineCrestStackLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1739,6 +1756,23 @@ function SkullSpineCrestStackLink() {
     <>
       <Pulses poly={crest} count={skull && spine ? 6 : 5} speed={spd} size={0.013} color="#fff0c0" sys="limbBones" />
       <Pulses poly={crest} count={4} speed={spd * 0.96} size={0.012} color="#ffe066" sys="spine" phase={0.3} />
+    </>
+  )
+}
+
+function SpineSkullStackHelmetLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const spine = part === 'bones' && sub === 'spine'
+  if (!skull && !spine) return null
+  const stack = [V(0, 1.35, -0.06), V(0, 1.75, -0.06), V(0, 2.2, -0.04), V(0, 2.65, 0.08)]
+  const mid = life.breath > 0.45 && life.breath < 0.58
+  const spd = 0.12 + life.breath * 0.16 + (mid ? 0.04 : 0)
+  return (
+    <>
+      <Pulses poly={stack} count={skull && spine ? 7 : 6} speed={spd} size={0.013} color="#ffe066" sys="spine" />
+      <Pulses poly={stack} count={5} speed={spd * 0.94} size={0.012} color="#fff0c0" sys="limbBones" phase={0.32} />
     </>
   )
 }
@@ -2677,6 +2711,7 @@ export function Organs() {
       <SpineMemoryCanalRecallNestLink />
       <SpineMemoryCanalCrestLink />
       <SkullSpineCrestStackLink />
+      <SpineSkullStackHelmetLink />
       <FilterNephronPressureCoilLink />
       <NephronFilterPressureCoilLink />
       <FilterBladderDrainRingLink />
@@ -2721,6 +2756,7 @@ export function Organs() {
       <HemispheresZapsLink />
       <BladderAdhLink />
       <BladderAdhHoldRingLink />
+      <BladderAdhHoldReclaimLink />
       <AdhOutCoolDrainLink />
       <CerebellumReflexLink />
       <NephronAdhTubuleRingLink />
