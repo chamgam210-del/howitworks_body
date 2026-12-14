@@ -453,7 +453,12 @@
       [
         "airin",
         "Air in",
-        "Air in is the air inflow after fill ready — air entering the armed fill. Peel the pale **air inflow** on **Fill ready** **fill arm** — mesh nest."
+        "Air in is the air inflow after fill ready — air entering the armed fill. Peel **air inflow**, then tap **cycle arm** **cycle arm** that arms the next cycle — inflow → arm, one nest."
+      ],
+      [
+        "cyclearm",
+        "Cycle arm",
+        "Cycle arm is the cycle arm after air in — the breath cycle armed after inflow. Peel the pale **cycle arm** on **Air in** **air inflow** — mesh nest."
       ],
       [
         "macrophage",
@@ -985,7 +990,12 @@
       [
         "hearready",
         "Hear ready",
-        "Hear ready is the hear arm after axon run — hearing armed from the running train. Peel the bright **hear arm** on **Axon run** **train run** — mesh nest."
+        "Hear ready is the hear arm after axon run — hearing armed from the running train. Peel **hear arm**, then tap **hear OK** **hear clear** that clears hearing — arm → clear, one nest."
+      ],
+      [
+        "hearok",
+        "Hear OK",
+        "Hear OK is the hear clear after hear ready — hearing cleared for the next train. Peel the bright **hear clear** on **Hear ready** **hear arm** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1386,7 +1396,12 @@
       [
         "chewnext",
         "Chew next",
-        "Chew next is the chew cue after bite next — the chew cued from the next bite. Peel the green **chew cue** on **Bite next** **bite cue** — mesh nest."
+        "Chew next is the chew cue after bite next — the chew cued from the next bite. Peel **chew cue**, then tap **mouth OK** **mouth clear** that clears the mouth cycle — chew → clear, one nest."
+      ],
+      [
+        "mouthok",
+        "Mouth OK",
+        "Mouth OK is the mouth clear after chew next — the mouth cycle cleared for the next bite. Peel the green **mouth clear** on **Chew next** **chew cue** — mesh nest."
       ],
       [
         "tongue",
@@ -1929,7 +1944,12 @@
       [
         "wheredone",
         "Where done",
-        "Where done is the where finish after map done — the where finished on the completed map. Peel the deep **where finish** on **Map done** **map finish** — mesh nest."
+        "Where done is the where finish after map done — the where finished on the completed map. Peel **where finish**, then tap **loc OK** **loc clear** that clears the location — finish → clear, one nest."
+      ],
+      [
+        "locok",
+        "Loc OK",
+        "Loc OK is the loc clear after where done — the location cleared for the next where. Peel the deep **loc clear** on **Where done** **where finish** — mesh nest."
       ],
       [
         "nigra",
