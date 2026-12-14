@@ -1414,6 +1414,75 @@ function SkullSpineCrestStackLink() {
   )
 }
 
+function VesselsVentricleWaveSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vess = part === 'heart' && sub === 'vessels'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!vess && !vent) return null
+  const wave = [V(-0.14, 2.0, 0.06), V(-0.08, 1.99, 0.1), V(0.02, 1.97, 0.14), V(0.08, 1.96, 0.12)]
+  const spd = 0.18 + life.atria * 0.26 + life.vent * 0.32 + life.breath * 0.12
+  return (
+    <>
+      <Pulses poly={wave} count={vess && vent ? 6 : 5} speed={spd} size={0.013} color="#6eb5ff" sys="vessels" />
+      <Pulses poly={wave} count={4} speed={spd * 1.04} size={0.012} color="#ff5d7a" sys="heart" phase={0.24} />
+    </>
+  )
+}
+
+function AdhOutCoolDrainLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const adh = part === 'kidneys' && sub === 'adh'
+  const out = part === 'kidneys' && sub === 'out'
+  const sweat = part === 'skin' && sub === 'sweat'
+  if (!adh && !out && !sweat) return null
+  const drain = [V(-0.2, 1.54, -0.1), V(-0.1, 1.4, 0.0), V(0, 1.24, 0.08), V(0, 1.14, 0.12)]
+  const draining = life.bladderT % 1 >= 0.55
+  const spd = 0.11 + life.bladder * 0.1 + (draining || sweat ? 0.08 : 0)
+  return (
+    <>
+      <Pulses poly={drain} count={adh && (out || sweat) ? 6 : 5} speed={spd} size={0.012} color="#74c0fc" sys="kidneys" />
+      <Pulses poly={drain} count={4} speed={spd * 0.92} size={0.011} color="#8cecff" sys="kidneys" phase={0.5} />
+    </>
+  )
+}
+
+function SkullMemoryHelmetCrestLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!skull && !mem) return null
+  const crest = [V(0, 2.86, -0.06), V(-0.06, 2.92, 0.02), V(-0.1, 2.98, 0.08), V(-0.12, 3.0, 0.1)]
+  const spd = mem ? 0.15 : 0.11
+  return (
+    <>
+      <Pulses poly={crest} count={skull && mem ? 6 : 5} speed={spd} size={0.012} color="#fff0c0" sys="limbBones" />
+      <Pulses poly={crest} count={4} speed={spd * 0.95} size={0.011} color="#fff3bf" sys="brain" phase={0.38} />
+    </>
+  )
+}
+
+function PacemakerStressSprintDubLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const stress = part === 'hormones' && (sub === 'stress' || sub === 'adrenal')
+  if (!pace && !stress) return null
+  const dub = [V(-0.21, 1.54, -0.08), V(-0.16, 1.82, 0.0), V(-0.12, 2.0, 0.1), V(-0.11, 2.02, 0.12)]
+  const jump = excite && (pace || stress)
+  const lub = 0.24 + life.vent * 0.34
+  const dubSpd = jump ? 0.58 + life.excite * 0.3 : lub * 1.12
+  return (
+    <>
+      <Pulses poly={dub} count={jump ? 7 : 5} speed={lub} size={0.013} color="#ffe066" sys="heart" phase={0.08} />
+      <Pulses poly={dub} count={4} speed={dubSpd} size={0.012} color="#e599f7" sys="hormones" phase={0.55} />
+    </>
+  )
+}
+
 function VesselsAtriaReturnWaveLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -2200,6 +2269,7 @@ export function Organs() {
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <VesselsVentricleWaveSurgeLink />
       <AtriaCirculationFillEchoLink />
       <VentricleCirculationSurgeEchoLink />
       <SpineMemoryCanalRecallLink />
@@ -2217,6 +2287,7 @@ export function Organs() {
       <SkullBrainLink />
       <SkullHemispheresHelmetSplitLink />
       <SkullMemoryHelmetRecallLink />
+      <SkullMemoryHelmetCrestLink />
       <MemorySkullCrestRecallLink />
       <SkullZapsLink />
       <StressHeartLungLink />
@@ -2224,6 +2295,7 @@ export function Organs() {
       <JointsSmoothLink />
       <SpineSpinalLink />
       <PacemakerStressLink />
+      <PacemakerStressSprintDubLink />
       <PacemakerVentricleLink />
       <ValvePacemakerLink />
       <PacemakerValvesDubPhaseLink />
@@ -2236,6 +2308,7 @@ export function Organs() {
       <HemispheresZapsLink />
       <BladderAdhLink />
       <BladderAdhHoldRingLink />
+      <AdhOutCoolDrainLink />
       <CerebellumReflexLink />
       <NephronAdhTubuleRingLink />
       <NephronBladderTubuleDrainLink />

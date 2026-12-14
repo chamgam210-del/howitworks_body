@@ -16,12 +16,12 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Atria** pairs **fill surge** on atria top-up — puff **fill surge**. **Two loops** **surge echo** at peak vent. **Rib cage** **cage pump**. Hormones → **Stress** **vent surge** on Jump!."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Heart → **Vessels** shares blue **wave surge** on fill+squeeze — puff **wave surge**. **Atria** **fill surge**. **Two loops** **surge echo**. **Rib cage** **cage pump**. Hormones → **Stress** **vent surge** on Jump!."
       ],
       [
         "vessels",
         "Vessels",
-        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Blood → **Veins** echoes blue **wave echo** zips on deep inhale — puff **wave echo**. **Atria** still **return wave**. **Arteries** pulse harder each beat."
+        "Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker. Heart → **Ventricles** echoes **wave surge** zips when vent fills — puff **wave surge**. **Atria** **wave echo** / **return wave**. Blood → **Veins** **wave echo**."
       ],
       [
         "valves",
@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Nerves → **Reflex arc** pairs **blink lub** on beat-timed blinks — puff **blink lub**. Eye → **Pupil** **lub blink**. Ears → **Eardrum** **ripple dub**. Hormones → **Stress** **sprint lub**."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Hormones → **Stress** pairs **sprint dub** on Jump! — puff **sprint dub**. Nerves → **Reflex** **blink lub**. Eye → **Pupil** **lub blink**. Ears → **Eardrum** **ripple dub**."
       ],
       [
         "circulation",
@@ -140,12 +140,12 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Semicircular canals** spirals **dub spin** drum→loops — puff **dub spin** on vent squeeze. **Cochlea** **spin lub**. **Pacemaker** **ripple dub**. **Valves** **dub wiggle**."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Ears → **Cochlea** pairs **dub lub** spiral arc on mid-vent — puff **dub lub**. **Semicircular canals** **dub spin**. **Pacemaker** **ripple dub**. **Valves** **dub wiggle**."
       ],
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** weaves **lub spin** between spiral and loops — puff **lub spin** on beat. **Valves** **dub spin**. **Eardrum** **spin lub**. **Pacemaker** **ripple phase**. **Sounds** **live map**."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Eardrum** shares **dub lub** drum→spiral — puff **dub lub**. **Semicircular canals** **lub spin**. **Valves** **dub spin**. **Pacemaker** **ripple phase**. **Sounds** **live map**."
       ],
       [
         "balance",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Heart → **Pacemaker** pairs **blink lub** zips arm→SA on beat blinks — puff **blink lub**. Eye → **Pupil** **stem blink**. **Action potentials** **stem arc**. **Neurons** **fast arc** on Jump!."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Hormones → **Stress** shares **sprint lub** on Jump! — puff **sprint lub**. Heart → **Pacemaker** **blink lub**. Eye → **Pupil** **stem blink**. **Action potentials** **stem arc**. **Neurons** **fast arc** on Jump!."
       ]
     ]
   },
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Eye → **Pupil & iris** shares purple **sprint blink** on Jump! with a lid snap — puff **sprint blink**. **Pacemaker** **sprint lub**. **Ventricles** / **Lung loop** **vent surge**. **Pituitary** **calm · feedback** when resting."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Nerves → **Reflex arc** pairs **sprint lub** arm streak on Jump! — puff **sprint lub**. Eye → **Pupil** **sprint blink**. **Pacemaker** **sprint lub**. **Ventricles** **vent surge**. **Pituitary** **calm · feedback** when resting."
       ]
     ]
   },
