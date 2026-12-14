@@ -31,15 +31,17 @@ export function shellMat(color: string, o: THREE.MeshPhysicalMaterialParameters 
 }
 
 export function sysMat(system: Sys, color: string, o: THREE.MeshStandardMaterialParameters = {}) {
-  const m = new THREE.MeshStandardMaterial({
+  const m = new THREE.MeshPhysicalMaterial({
     color,
     flatShading: true,
-    roughness: 0.42,
+    roughness: 0.38,
     metalness: 0,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.28,
     emissive: new THREE.Color(color),
     emissiveIntensity: 0.12,
     side: THREE.DoubleSide,
-    ...o,
+    ...(o as THREE.MeshPhysicalMaterialParameters),
   })
   m.userData.sys = system
   if (!sys.has(system)) sys.set(system, new Set())
@@ -79,6 +81,8 @@ export function applyShell(a: number) {
     }
     m.opacity = op
     m.depthWrite = op > 0.7
+    ;(m as THREE.MeshPhysicalMaterial).envMapIntensity = a * a
+    ;(m as THREE.MeshPhysicalMaterial).sheen = (m.userData.sheen0 ??= (m as THREE.MeshPhysicalMaterial).sheen) * a
   }
 }
 

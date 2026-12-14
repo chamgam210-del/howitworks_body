@@ -1,7 +1,9 @@
 import * as THREE from 'three'
 import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls, PerformanceMonitor } from '@react-three/drei'
+import { ContactShadows, Environment, Lightformer, OrbitControls, PerformanceMonitor } from '@react-three/drei'
+import { Bloom, EffectComposer, SMAA, ToneMapping } from '@react-three/postprocessing'
+import { ToneMappingMode } from 'postprocessing'
 import { useState } from 'react'
 import { pinReg } from '../pins'
 import { Body } from './Body'
@@ -165,18 +167,40 @@ function CameraRig() {
   )
 }
 
-function Floor() {
-  const tex = useMemo(() => {
+function Backdrop() {
+  const scene = useThree((t) => t.scene)
+  useEffect(() => {
     const c = document.createElement('canvas')
-    c.width = c.height = 256
+    c.width = 512
+    c.height = 512
     const x = c.getContext('2d')!
-    const g = x.createRadialGradient(128, 128, 10, 128, 128, 126)
-    g.addColorStop(0, 'rgba(60,40,90,0.35)')
-    g.addColorStop(1, 'rgba(60,40,90,0)')
-    x.fillStyle = g
-    x.fillRect(0, 0, 256, 256)
-    return new THREE.CanvasTexture(c)
-  }, [])
+    const lin = x.createLinearGradient(0, 0, 0, 512)
+    lin.addColorStop(0, '#8fd8ff')
+    lin.addColorStop(0.55, '#c9f0ff')
+    lin.addColorStop(1, '#ffeccf')
+    x.fillStyle = lin
+    x.fillRect(0, 0, 512, 512)
+    const blob = (cx: number, cy: number, r: number, rgb: string) => {
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, r)
+      g.addColorStop(0, `rgba(${rgb},1)`)
+      g.addColorStop(1, `rgba(${rgb},0)`)
+      x.fillStyle = g
+      x.fillRect(0, 0, 512, 512)
+    }
+    blob(102, 77, 150, '255,247,194')
+    blob(435, 128, 155, '255,214,240')
+    const tex = new THREE.CanvasTexture(c)
+    tex.colorSpace = THREE.SRGBColorSpace
+    scene.background = tex
+    return () => {
+      scene.background = null
+      tex.dispose()
+    }
+  }, [scene])
+  return null
+}
+
+function Floor() {
   return (
     <group position={[0, -0.02, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
@@ -187,16 +211,14 @@ function Floor() {
         <ringGeometry args={[1.55, 1.7, 48]} />
         <meshStandardMaterial color="#ffb86b" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
-        <planeGeometry args={[1.8, 1.8]} />
-        <meshBasicMaterial map={tex} transparent depthWrite={false} />
-      </mesh>
     </group>
   )
 }
 
 export default function Scene() {
-  const [dpr, setDpr] = useState(1.75)
+  const [dpr, setDpr] = useState(() => Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2))
+  const param = new URLSearchParams(location.search).get('fx')
+  const [fx, setFx] = useState(() => (param ? param === '1' : !matchMedia('(pointer: coarse)').matches))
   return (
     <Canvas
       dpr={dpr}
@@ -218,13 +240,35 @@ export default function Scene() {
       <directionalLight position={[3, 6, 5]} intensity={2.1} color="#fff2e0" />
       <directionalLight position={[-5, 3, 3]} intensity={0.9} color="#cfe3ff" />
       <directionalLight position={[0, 4, -6]} intensity={0.9} color="#ffd6f0" />
-      <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.5))} flipflops={3} />
+      <PerformanceMonitor
+        onDecline={() => {
+          if (param) return
+          if (fx) setFx(false)
+          else setDpr((d) => Math.max(1, d - 0.5))
+        }}
+        flipflops={3}
+      />
+      <Environment resolution={64} environmentIntensity={0.55}>
+        <Lightformer form="rect" intensity={3.2} color="#fff1dd" position={[3, 5, 4]} scale={[6, 4, 1]} onUpdate={(l) => l.lookAt(0, 0, 0)} />
+        <Lightformer form="rect" intensity={1.6} color="#bcd8ff" position={[-5, 2, 2]} scale={[4, 5, 1]} onUpdate={(l) => l.lookAt(0, 0, 0)} />
+        <Lightformer form="ring" intensity={1.4} color="#ffd0ec" position={[0, 3, -6]} scale={5} onUpdate={(l) => l.lookAt(0, 0, 0)} />
+        <Lightformer form="rect" intensity={0.8} color="#ffffff" position={[0, -4, 3]} scale={[8, 2, 1]} onUpdate={(l) => l.lookAt(0, 0, 0)} />
+      </Environment>
+      <ContactShadows position={[0, 0.01, 0]} opacity={0.42} scale={5} blur={2.6} far={1.6} resolution={256} color="#3b2766" />
       <Driver />
       <CameraRig />
       <Floor />
       <Body />
       <Organs />
       <Flash />
+      {fx && <Backdrop />}
+      {fx && (
+        <EffectComposer multisampling={0} enableNormalPass={false}>
+          <Bloom mipmapBlur luminanceThreshold={0.92} luminanceSmoothing={0.2} intensity={0.35} radius={0.7} />
+          <ToneMapping mode={ToneMappingMode.NEUTRAL} />
+          <SMAA />
+        </EffectComposer>
+      )}
     </Canvas>
   )
 }
