@@ -26,7 +26,7 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on, then try Jump! to speed it up."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up."
       ],
       [
         "pacemaker",
@@ -412,6 +412,11 @@
         "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops!"
       ],
       [
+        "adh",
+        "ADH & water",
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; pair with Skin → Sweat to see both sides of your water budget."
+      ],
+      [
         "bladder",
         "Bladder",
         "Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying."
@@ -435,7 +440,7 @@
       [
         "sweat",
         "Sweat",
-        "Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action."
+        "Sweat glands dump water and salts to the surface; evaporation cools you. Jump! to heat up — watch the blue beads slide. That is thermoregulation in action. When Kidneys → ADH & water is reclaiming fluid, sweat beads move slower — your body is conserving."
       ],
       [
         "melanin",

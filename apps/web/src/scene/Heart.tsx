@@ -35,8 +35,13 @@ export function Heart() {
   )
 
   const focusPart = useStore((s) => s.part)
+  const valveMat = useMemo(
+    () => sysMat('heart', '#ffd8a8', { opacity: 0.95, emissiveIntensity: 0.1, clippingPlanes: [heartPlane] }),
+    [],
+  )
 
   useFrame(({ camera }) => {
+    const st = useStore.getState()
     const p = life.beatT % 1
     const k = THREE.MathUtils.clamp((p - 0.08) / 0.35, 0, 1)
     const beatRing = focusPart === 'body' || focusPart === 'heart'
@@ -58,6 +63,20 @@ export function Heart() {
       const snap = Math.sin(p * Math.PI * 2) > 0.3 ? 0.25 : 1
       vl.rotation.z = snap * 0.55
       vr.rotation.z = -snap * 0.55
+      const valvesTeach = st.part === 'heart' && st.sub === 'valves'
+      const sync = st.sound || valvesTeach
+      if (sync) {
+        const lub = 0.35 + 0.65 * life.atria
+        const dub = 0.35 + 0.65 * life.vent
+        valveMat.emissiveIntensity = Math.max(lub, dub)
+        const bump = 1 + 0.12 * lub + 0.1 * dub
+        vl.scale.y = 0.02 * bump
+        vr.scale.y = 0.018 * bump
+      } else {
+        valveMat.emissiveIntensity = 0.1
+        vl.scale.y = 0.02
+        vr.scale.y = 0.018
+      }
     }
     const paceOn = useStore.getState().part === 'heart' && useStore.getState().sub === 'pacemaker'
     saMat.userData.mult = paceOn ? 1 : 0.1
@@ -101,10 +120,10 @@ export function Heart() {
       <mesh ref={la} position={[0.11, 0.1, -0.06]} material={m.atrium} onClick={atrTap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <mesh ref={valveL} position={[-0.02, 0.02, 0.04]} rotation={[0.4, 0, 0]} scale={[0.06, 0.02, 0.05]} material={m.muscleDark} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh ref={valveL} position={[-0.02, 0.02, 0.04]} rotation={[0.4, 0, 0]} scale={[0.06, 0.02, 0.05]} material={valveMat} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
         <boxGeometry args={[1, 1, 1]} />
       </mesh>
-      <mesh ref={valveR} position={[0.04, 0.0, 0.02]} rotation={[0.5, 0.2, 0]} scale={[0.055, 0.018, 0.045]} material={m.muscleDark} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh ref={valveR} position={[0.04, 0.0, 0.02]} rotation={[0.5, 0.2, 0]} scale={[0.055, 0.018, 0.045]} material={valveMat} onClick={valveTap} onPointerOver={hover} onPointerOut={unhover}>
         <boxGeometry args={[1, 1, 1]} />
       </mesh>
       <mesh ref={saNode} position={[-0.11, 0.1, 0.02]} material={saMat} onClick={pacemakerTap} onPointerOver={hover} onPointerOut={unhover}>

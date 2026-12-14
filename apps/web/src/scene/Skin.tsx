@@ -32,13 +32,15 @@ export function Skin() {
     const peel = st.part === 'skin' && st.sub === 'layers' ? 0.22 + 0.12 * Math.sin(life.t * 1.5) : 0.08
     if (layers.current) layers.current.position.z = peel
     const sweatOn = st.part === 'skin' && (st.sub === 'sweat' || life.excite > 0.35)
-    const spd = sweatOn ? 0.35 + life.excite * 0.4 : 0.08
+    const conserve = st.part === 'kidneys' && st.sub === 'adh'
+    const spd = sweatOn ? (conserve ? 0.12 + life.excite * 0.15 : 0.35 + life.excite * 0.4) : 0.08
     let off = (life.t * spd) % 1
     for (let i = 0; i < N; i++) {
       const u = (off + i / N) % 1
       const side = i % 2 ? 1 : -1
       dummy.position.set(side * (0.06 + (i % 5) * 0.02), 1.55 + u * 0.55, 0.38 + Math.sin(i * 2.1) * 0.03)
-      dummy.scale.setScalar(sweatOn ? 0.012 + 0.008 * Math.sin(u * Math.PI) : 0.006)
+      const bead = sweatOn ? (conserve ? 0.008 : 0.012) + 0.008 * Math.sin(u * Math.PI) : 0.006
+      dummy.scale.setScalar(bead)
       dummy.updateMatrix()
       sweatIM.current.setMatrixAt(i, dummy.matrix)
     }
