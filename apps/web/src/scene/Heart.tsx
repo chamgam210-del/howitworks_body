@@ -62,7 +62,17 @@ export function Heart() {
     ring.current.quaternion.copy(camera.quaternion)
     g.current.scale.setScalar(1.18 * (1 + 0.13 * life.vent + 0.03 * life.atria))
     const v = 1 - 0.34 * life.vent
-    for (const k of Object.keys(m)) (m as any)[k].userData.glow = 0.55 * life.vent + 0.25 * life.atria
+    const cardiacTeach =
+      (st.part === 'heart' && st.sub === 'ventricles') || (st.part === 'muscles' && st.sub === 'cardiac')
+    const ventGlow = cardiacTeach ? 0.55 * life.vent + 0.25 * life.atria : 0.55 * life.vent + 0.25 * life.atria
+    for (const k of Object.keys(m)) (m as any)[k].userData.glow = ventGlow
+    if (cardiacTeach) {
+      m.muscle.emissiveIntensity = 0.18 + 0.42 * life.vent
+      m.muscleDark.emissiveIntensity = 0.15 + 0.38 * life.vent
+    } else {
+      m.muscle.emissiveIntensity = 0.15
+      m.muscleDark.emissiveIntensity = 0.12
+    }
     rv.current.scale.set(0.1 * v, 0.14 * v, 0.1 * v)
     lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
     const a = 1 - 0.22 * life.atria

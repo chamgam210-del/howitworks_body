@@ -318,9 +318,12 @@ function Brain() {
   useFrame(() => {
     const st = useStore.getState()
     const s = 1 + 0.012 * Math.sin(life.t * 2.1)
-    const memPulse = st.part === 'brain' && st.sub === 'memory' ? 1 + 0.12 * Math.sin(life.t * 4.5) : 1
+    const memChip = st.part === 'brain' && st.sub === 'memory'
+    const motorLearn = st.part === 'arm' && st.sub === 'muscles' && (life.flex > 0.25 || st.excite)
+    const memPulse = memChip || motorLearn ? 1 + 0.12 * Math.sin(life.t * 4.5) : 1
     ref.current.scale.set(0.31 * s * memPulse, 0.25 * s * memPulse, 0.29 * s * memPulse)
-    if (mem.current) mem.current.visible = st.sub === 'memory'
+    if (mem.current) mem.current.visible = memChip || motorLearn
+    sparkMat.emissiveIntensity = motorLearn ? 0.75 + 0.25 * life.flex : memChip ? 0.65 : 0.4
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
     hemiLMat.userData.mult = hemiOn ? 1 : 0
     hemiRMat.userData.mult = hemiOn ? 1 : 0
@@ -367,6 +370,35 @@ const insulinBridge = [
   V(0.22, 2.15, 0.08),
   V(0, 2.84, -0.06),
 ]
+
+function CardiacMuscleBridge() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on =
+    (part === 'muscles' && sub === 'cardiac') || (part === 'heart' && sub === 'ventricles')
+  if (!on) return null
+  const path = [V(0.12, 1.98, 0.16), V(0.12, 1.99, 0.12), V(0.1, 1.98, 0.1)]
+  return <Pulses poly={path} count={4} speed={0.35 + life.vent * 0.2} size={0.014} color="#ff5d7a" sys="muscles" />
+}
+
+function MotorMemoryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const armSkill = part === 'arm' && sub === 'muscles'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!armSkill && !mem) return null
+  const path = [V(0.48, 2.12, 0.08), V(0.28, 2.45, 0.02), V(0.02, 2.82, -0.04), V(-0.1, 2.99, 0.04)]
+  return (
+    <Pulses
+      poly={path}
+      count={armSkill ? 5 : 3}
+      speed={armSkill ? 0.55 + life.flex * 0.35 : 0.28}
+      size={0.013}
+      color="#fff3bf"
+      sys="brain"
+    />
+  )
+}
 
 function PancreasInsulinLink() {
   const part = useStore((s) => s.part)
@@ -529,6 +561,8 @@ export function Organs() {
       <Blood />
       <Brain />
       <PancreasInsulinLink />
+      <CardiacMuscleBridge />
+      <MotorMemoryLink />
       <Gut />
       <Kidneys />
       <Ears />
