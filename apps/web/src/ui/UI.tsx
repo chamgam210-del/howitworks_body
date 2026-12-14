@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
+import { PARTS } from '../data'
 
-const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string }[] = [
+const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; armSide?: 1 | -1 }[] = [
   { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
   { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
+  { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
 ]
-import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 import { highlight } from '../materials'
@@ -42,7 +43,8 @@ function BodyPartExplorer({ visited, next, onPick }: { visited: Part[]; next: Pa
               type="button"
               className="chip"
               onClick={() => {
-                onPick(pair.part)
+                if (pair.armSide) useStore.getState().focusPart('arm', pair.armSide)
+                else onPick(pair.part)
                 useStore.getState().setSub(pair.sub)
                 useStore.setState({ inside: true, peelTarget: 1, peeked: true, handoff: pair.handoff })
               }}
@@ -182,7 +184,7 @@ function PinLayer() {
               if (el) pinReg.set(part + p.id, { el, pos: new THREE.Vector3(...p.pos) })
               else pinReg.delete(part + p.id)
             }}
-            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense') ? ' pin-mob-label' : '')}
+            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress') ? ' pin-mob-label' : '')}
             onClick={p.onTap}
             aria-label={p.label}
           >
@@ -412,6 +414,38 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     })
   }
+  if (part === 'hormones' && (sub === 'stress' || sub === 'adrenal')) {
+    links.push({
+      key: 'cortisol-jump',
+      label: '↗ Press Jump! — cortisol surge',
+      onClick: () =>
+        useStore.setState({
+          excite: true,
+          handoff: '🔥 Pink zips in the blood loops = cartoon cortisol — tap Rest to calm down.',
+        }),
+    })
+  }
+  if (part === 'arm' && (sub === 'nerves' || sub === 'muscles')) {
+    links.push({
+      key: 'reflex-nerves',
+      label: '↗ Full lesson: Nerves → Reflex',
+      onClick: () => {
+        st().focusPart('nerves')
+        st().setSub('reflex')
+      },
+    })
+  }
+  if (part === 'nerves' && sub === 'reflex') {
+    links.push({
+      key: 'arm-reflex',
+      label: '↗ Try Arm → Nerves + Jump!',
+      onClick: () => {
+        st().focusPart('arm', 1)
+        st().setSub('nerves')
+        useStore.setState({ handoff: '🦵 Jump! sprints the same shortcut arc on the arm path.' })
+      },
+    })
+  }
   if (!links.length) return null
   return (
     <div className="cross-links">
@@ -442,6 +476,10 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
   if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
+  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! for the cortisol surge — pink motes race through the blood loops. 🔥'
+  if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Open Stress & Jump! or press Jump! here to see adrenal bursts in the vessels. 🔥'
+  if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
+  if (part === 'arm' && (sub === 'nerves' || sub === 'muscles') && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   return null
 }
 
@@ -588,6 +626,9 @@ export function UI() {
           <p>{text}</p>
           {part === 'tummy' && sub === 'pancreas' && excite ? (
             <p className="hud-glucose" aria-live="polite">🍬 Blood sugar ↑ (cartoon)</p>
+          ) : null}
+          {part === 'hormones' && sub === 'stress' && excite ? (
+            <p className="hud-cortisol" aria-live="polite">🔥 Cortisol surge (cartoon)</p>
           ) : null}
           <SubCrossLinks part={part} sub={sub} />
           {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}

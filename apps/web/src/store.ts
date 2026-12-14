@@ -112,7 +112,6 @@ export const useStore = create<State>((set, get) => ({
     }
     const byPart: Record<string, Record<string, string>> = {
       ears: { balance: '🌀 Inner-ear fluid sloshes harder when you Jump! — that is your tilt sense.' },
-      nerves: { myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.' },
       tummy: {
         gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.',
         stomach: '🥣 Press Jump! for a silly burp bubble rising toward your mouth.',
@@ -121,9 +120,18 @@ export const useStore = create<State>((set, get) => ({
       brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },
       hormones: {
         messengers: '💌 Gold motes ride plasma — compare Tummy → Pancreas and the insulin bridge.',
-        stress: '🔥 Jump! for sprint hormones — with Stress open, tap Rest and watch green motes feed back to calm you.',
+        adrenal: '🔥 Adrenals sit on the kidneys — Jump! on Stress sends purple/pink motes through the blood.',
+        stress: '🔥 Jump! for sprint hormones — pink zips are the cortisol surge in the vessels.',
       },
-      arm: { bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.' },
+      nerves: {
+        myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.',
+        reflex: '🦵 Shortcut arc on the arm — open Arm → Nerves and Jump! to see it sprint.',
+      },
+      arm: {
+        bones: '🦴 Bones chip on an arm — the gold ring is the elbow hinge when you flex.',
+        nerves: '⚡ Jump! speeds the same reflex arc you see on Nerves → Reflex.',
+        muscles: '💪 Flex + Jump! — watch muscles bunch as the reflex arc streaks faster.',
+      },
       heart: { pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.' },
       lungs: { diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.' },
       muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },

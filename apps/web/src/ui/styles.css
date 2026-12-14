@@ -79,6 +79,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .chip { font: inherit; font-weight: 600; font-size: 16px; min-height: 48px; padding: 0 16px; border-radius: 24px; border: 3px solid var(--accent); background: #fff; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
 .chip.on { background: var(--accent); color: #fff; }
 .hud-glucose { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #e67700; }
+.hud-cortisol { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #ae3ec9; }
 .paired-lessons, .all-parts { margin-top: 8px; }
 .paired-lessons summary, .all-parts summary { font-weight: 700; cursor: pointer; font-size: 15px; }
 .btn.big.feed { background: #fff3bf; border-color: #fab005; }
