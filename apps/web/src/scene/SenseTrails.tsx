@@ -60,8 +60,14 @@ function SenseTrail({
       stageIdx.current = -1
       return
     }
-    const slow = useStore.getState().reducedMotion ? 0.55 : 1
-    const next = Math.min(1, active + dt * speed * slow)
+    const st0 = useStore.getState()
+    // Short trails: one pulse then land (skip long path).
+    if (st0.reducedMotion && active < 0.9) {
+      onClear(0.92)
+      setHudPuff('✦')
+      return
+    }
+    const next = Math.min(1, active + dt * speed)
     if (next >= 1) {
       onClear()
       const st = useStore.getState()

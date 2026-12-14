@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { useStore, TOUR, FEED_FOODS, type Part, type FeedFood } from '../store'
@@ -270,12 +270,22 @@ type TourCard = {
 }
 
 function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () => void; onFeedPick: () => void }) {
+  const seenJump = useStore((s) => s.seenJump)
+  const seenRest = useStore((s) => s.seenRest)
+  const compareReady = seenJump && seenRest
   if (!open) return null
   const cards: TourCard[] = [
     { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: onFeedPick },
     { id: 'sip', emoji: '🥤', name: 'Sip', ready: true, onPlay: () => useStore.getState().startSipTour() },
     { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
     { id: 'rest', emoji: '😴', name: 'Rest', ready: true, onPlay: () => useStore.getState().startRestTour() },
+    {
+      id: 'compare',
+      emoji: '⚖️',
+      name: 'Compare',
+      ready: compareReady,
+      onPlay: () => useStore.getState().startCompareTour(),
+    },
     { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: true, onPlay: () => useStore.getState().startBreatheTour() },
     { id: 'smell', emoji: '👃', name: 'Smell', ready: true, onPlay: () => useStore.getState().startSmellTour() },
     { id: 'hear', emoji: '👂', name: 'Hear', ready: true, onPlay: () => useStore.getState().startHearTour() },
@@ -511,7 +521,7 @@ function OptionsDrawer({ open, onClose, onParentTips }: { open: boolean; onClose
             <span>{sound ? '🔔' : '🔕'}</span> <b>Sounds</b> <em>{sound ? 'on' : 'off'}</em>
           </button>
           <button type="button" className={'opt-row' + (reducedMotion ? ' on' : '')} onClick={() => st().toggleReducedMotion()}>
-            <span>🐢</span> <b>Calm motion</b> <em>{reducedMotion ? 'on' : 'off'}</em>
+            <span>🐢</span> <b>Short trails</b> <em>{reducedMotion ? 'on' : 'off'}</em>
           </button>
           <button
             type="button"
@@ -649,6 +659,7 @@ function PinLayer() {
   const headCoach = useStore((s) => s.headCoach)
   const chestCoach = useStore((s) => s.chestCoach)
   const showLabels = useStore((s) => s.showLabels)
+  const favoritePart = useStore((s) => s.favoritePart)
   const side = useStore((s) => s.side)
   const deepPeelUnlock = peelTarget >= DEEP_PEEL_BODY
   const unlockInsidePins = deepPeelUnlock
@@ -661,6 +672,8 @@ function PinLayer() {
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 640)
   const [labelFlash, setLabelFlash] = useState<string | null>(null)
   const [coachPulse, setCoachPulse] = useState<string | null>(null)
+  const pressTimer = useRef<number | null>(null)
+  const longPressed = useRef(false)
   useEffect(() => {
     const on = () => setNarrow(window.innerWidth <= 640)
     window.addEventListener('resize', on)
@@ -820,6 +833,7 @@ function PinLayer() {
               (sub === p.id ? ' active' : '') +
               (iconOnlyOutside ? ' pin-icon-only' : '') +
               (part === 'body' && PIN_TO_PART[p.id] && visited.includes(PIN_TO_PART[p.id]) ? ' pin-stamped' : '') +
+              (part === 'body' && PIN_TO_PART[p.id] && favoritePart === PIN_TO_PART[p.id] ? ' pin-fav' : '') +
               (headCoach && part === 'body' && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
               (chestCoach && part === 'body' && !CHEST_PIN_IDS.has(p.id) && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
               (coachPulse === p.id || chestPulse === p.id ? ' pin-coach-step' : '') +
@@ -827,11 +841,39 @@ function PinLayer() {
               (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress' || p.id === 'adh' || p.id === 'valves' || p.id === 'circulation' || p.id === 'drum') ? ' pin-mob-label' : '')
             }
             onClick={() => {
+              if (longPressed.current) {
+                longPressed.current = false
+                return
+              }
               if (iconOnlyOutside) {
                 setLabelFlash(p.id)
                 window.setTimeout(() => setLabelFlash((cur) => (cur === p.id ? null : cur)), 900)
               }
               p.onTap()
+            }}
+            onPointerDown={() => {
+              if (part !== 'body') return
+              const mapped = PIN_TO_PART[p.id]
+              if (!mapped) return
+              longPressed.current = false
+              if (pressTimer.current) window.clearTimeout(pressTimer.current)
+              pressTimer.current = window.setTimeout(() => {
+                longPressed.current = true
+                useStore.getState().toggleFavoritePart(mapped)
+                setLabelFlash(p.id)
+              }, 520)
+            }}
+            onPointerUp={() => {
+              if (pressTimer.current) {
+                window.clearTimeout(pressTimer.current)
+                pressTimer.current = null
+              }
+            }}
+            onPointerCancel={() => {
+              if (pressTimer.current) {
+                window.clearTimeout(pressTimer.current)
+                pressTimer.current = null
+              }
             }}
             onPointerEnter={() => {
               if (iconOnlyOutside && typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
@@ -839,6 +881,10 @@ function PinLayer() {
               }
             }}
             onPointerLeave={() => {
+              if (pressTimer.current) {
+                window.clearTimeout(pressTimer.current)
+                pressTimer.current = null
+              }
               if (iconOnlyOutside && typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
                 setLabelFlash((cur) => (cur === p.id ? null : cur))
               }
@@ -4456,12 +4502,14 @@ export function UI() {
   const jumpTrail = useStore((s) => s.jumpTrail)
   const tickleTrail = useStore((s) => s.tickleTrail)
   const lastTour = useStore((s) => s.lastTour)
+  const favoritePart = useStore((s) => s.favoritePart)
   const tourBusy = useStore(
     (s) =>
       s.jumpTrail > 0 ||
       s.tickleTrail > 0 ||
       s.swallowTrail > 0 ||
       s.restTrail > 0 ||
+      s.compareTrail > 0 ||
       s.hotTrail > 0 ||
       s.coldTrail > 0 ||
       s.breatheTrail > 0 ||
@@ -4473,6 +4521,7 @@ export function UI() {
   )
   const showAgain = !!lastTour && !tourBusy && !welcome
   const showArmSide = part === 'arm' || jumpTrail > 0 || tickleTrail > 0
+  const favOn = focused && favoritePart === part
   useEffect(() => {
     setLayerMore(false)
   }, [part, sub])
@@ -4719,6 +4768,24 @@ export function UI() {
               aria-label="Play last tour again"
             >
               🔁 <b>Again</b>
+            </button>
+          )}
+          {!focused && favoritePart && (
+            <button
+              className="btn big fav-btn"
+              onClick={() => useStore.getState().goFavorite()}
+              aria-label={`Go to favorite ${PARTS[favoritePart].title}`}
+            >
+              ⭐ <b>{PARTS[favoritePart].title}</b>
+            </button>
+          )}
+          {focused && (
+            <button
+              className={'btn big fav-btn' + (favOn ? ' on' : '')}
+              onClick={() => useStore.getState().toggleFavoritePart(part)}
+              aria-label={favOn ? 'Clear favorite' : 'Star this part'}
+            >
+              {favOn ? '⭐' : '☆'} <b>{favOn ? 'Favorite' : 'Star'}</b>
             </button>
           )}
           {!focused && (

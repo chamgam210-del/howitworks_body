@@ -21,6 +21,7 @@ export type TourKind =
   | 'feed'
   | 'jump'
   | 'rest'
+  | 'compare'
   | 'breathe'
   | 'hear'
   | 'light'
@@ -35,6 +36,7 @@ type TrailKey =
   | 'swallowTrail'
   | 'jumpTrail'
   | 'restTrail'
+  | 'compareTrail'
   | 'breatheTrail'
   | 'hearTrail'
   | 'lightTrail'
@@ -50,6 +52,7 @@ function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
     swallowTrail: 0,
     jumpTrail: 0,
     restTrail: 0,
+    compareTrail: 0,
     breatheTrail: 0,
     hearTrail: 0,
     lightTrail: 0,
@@ -60,6 +63,46 @@ function clearOtherTrails(active: Partial<Record<TrailKey, number>>) {
     hotTrail: 0,
     coldTrail: 0,
     ...active,
+  }
+}
+
+const FAV_KEY = 'milo-favorite-part'
+const JUMP_SEEN_KEY = 'milo-seen-jump'
+const REST_SEEN_KEY = 'milo-seen-rest'
+
+function readFav(): Part | null {
+  try {
+    const v = localStorage.getItem(FAV_KEY)
+    if (v && PARTS[v as Part]) return v as Part
+  } catch {
+    /* ignore */
+  }
+  return null
+}
+
+function writeFav(p: Part | null) {
+  try {
+    if (p) localStorage.setItem(FAV_KEY, p)
+    else localStorage.removeItem(FAV_KEY)
+  } catch {
+    /* ignore */
+  }
+}
+
+function readFlag(key: string) {
+  try {
+    return localStorage.getItem(key) === '1'
+  } catch {
+    return false
+  }
+}
+
+function writeFlag(key: string, on: boolean) {
+  try {
+    if (on) localStorage.setItem(key, '1')
+    else localStorage.removeItem(key)
+  } catch {
+    /* ignore */
   }
 }
 
@@ -75,6 +118,7 @@ interface State {
   swallowTrail: number
   jumpTrail: number
   restTrail: number
+  compareTrail: number
   breatheTrail: number
   hearTrail: number
   lightTrail: number
@@ -86,9 +130,18 @@ interface State {
   coldTrail: number
   feedFood: FeedFood
   lastTour: TourKind | null
+  favoritePart: Part | null
+  setFavoritePart: (p: Part | null) => void
+  toggleFavoritePart: (p: Part) => void
+  goFavorite: () => void
+  seenJump: boolean
+  seenRest: boolean
+  markJumpSeen: () => void
+  markRestSeen: () => void
   startFeed: (food?: FeedFood) => void
   startJumpTour: () => void
   startRestTour: () => void
+  startCompareTour: () => void
   startBreatheTour: () => void
   startHearTour: () => void
   startLightTour: () => void
@@ -162,6 +215,7 @@ export const useStore = create<State>((set, get) => ({
   swallowTrail: 0,
   jumpTrail: 0,
   restTrail: 0,
+  compareTrail: 0,
   breatheTrail: 0,
   hearTrail: 0,
   lightTrail: 0,
@@ -173,6 +227,30 @@ export const useStore = create<State>((set, get) => ({
   coldTrail: 0,
   feedFood: 'apple',
   lastTour: null,
+  favoritePart: readFav(),
+  setFavoritePart: (p) => {
+    writeFav(p)
+    set({ favoritePart: p, handoff: p ? `⭐ Favorite: ${PARTS[p].title} — tap ⭐ to return.` : null })
+  },
+  toggleFavoritePart: (p) => {
+    const cur = get().favoritePart
+    get().setFavoritePart(cur === p ? null : p)
+  },
+  goFavorite: () => {
+    const p = get().favoritePart
+    if (!p) return
+    get().focusPart(p)
+  },
+  seenJump: readFlag(JUMP_SEEN_KEY),
+  seenRest: readFlag(REST_SEEN_KEY),
+  markJumpSeen: () => {
+    writeFlag(JUMP_SEEN_KEY, true)
+    set({ seenJump: true })
+  },
+  markRestSeen: () => {
+    writeFlag(REST_SEEN_KEY, true)
+    set({ seenRest: true })
+  },
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
     window.setTimeout(() => {
@@ -222,6 +300,21 @@ export const useStore = create<State>((set, get) => ({
       peelTarget: 0.22,
       excite: false,
       handoff: '😴 Heart → lungs settle — calm vs Jump!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  startCompareTour: () => {
+    set({
+      ...clearOtherTrails({ compareTrail: 0.02 }),
+      lastTour: 'compare',
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.25,
+      excite: true,
+      handoff: '⚖️ Fast Jump beat → then calm Rest!',
       headCoach: false,
       faceIntro: false,
       chestCoach: false,
@@ -378,6 +471,9 @@ export const useStore = create<State>((set, get) => ({
       case 'rest':
         st.startRestTour()
         break
+      case 'compare':
+        st.startCompareTour()
+        break
       case 'breathe':
         st.startBreatheTour()
         break
@@ -409,7 +505,10 @@ export const useStore = create<State>((set, get) => ({
   },
   showLabels: false,
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
-  reducedMotion: false,
+  reducedMotion:
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   toggleReducedMotion: () => set((s) => ({ reducedMotion: !s.reducedMotion })),
   deepCopy: false,
   toggleDeepCopy: () => set((s) => ({ deepCopy: !s.deepCopy })),

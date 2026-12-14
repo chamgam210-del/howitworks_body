@@ -57,8 +57,14 @@ export function JumpTrail() {
       return
     }
     life.excite = Math.max(life.excite, 0.85)
+    if (st.reducedMotion && st.jumpTrail < 0.9) {
+      useStore.setState({ jumpTrail: 0.92 })
+      setHudPuff('🏃')
+      return
+    }
     const next = Math.min(1, st.jumpTrail + dt * 0.32)
     if (next >= 1) {
+      st.markJumpSeen()
       useStore.setState({
         jumpTrail: 0,
         handoff: '🏃 Sprint done — Jump! anytime to feel it again.',

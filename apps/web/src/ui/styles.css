@@ -147,6 +147,12 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .paired-lessons summary, .all-parts summary { font-weight: 700; cursor: pointer; font-size: 15px; }
 .btn.big.feed { background: #fff3bf; border-color: #fab005; }
 .btn.big.again-btn { background: #e7f5ff; border-color: #74c0fc; }
+.btn.big.fav-btn { background: #fff9db; border-color: #ffd43b; }
+.btn.big.fav-btn.on { background: #ffe066; }
+.pin.pin-fav { box-shadow: 0 0 0 3px #ffd43b, 0 4px 0 rgba(0,0,0,.18); }
+.pin.pin-fav::after {
+  content: '⭐'; position: absolute; top: -6px; right: -4px; font-size: 14px; line-height: 1;
+}
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 .pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }

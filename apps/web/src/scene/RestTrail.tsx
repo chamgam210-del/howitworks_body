@@ -59,9 +59,14 @@ export function RestTrail() {
     life.excite = Math.min(life.excite, 0.04)
     if (life.nextBlink > 1.1) life.nextBlink = 0.55 + Math.random() * 0.7
 
-    const slow = st.reducedMotion ? 0.5 : 0.85
-    const next = Math.min(1, st.restTrail + dt * 0.22 * slow)
+    if (st.reducedMotion && st.restTrail < 0.9) {
+      useStore.setState({ restTrail: 0.92, excite: false })
+      setHudPuff('😴')
+      return
+    }
+    const next = Math.min(1, st.restTrail + dt * 0.22)
     if (next >= 1) {
+      st.markRestSeen()
       useStore.setState({
         restTrail: 0,
         handoff: '😴 Rest done — Jump anytime to speed back up.',

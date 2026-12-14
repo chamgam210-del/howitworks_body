@@ -84,8 +84,12 @@ export function FeedTrail() {
     const meta = FEED_FOODS[st.feedFood] ?? FEED_FOODS.apple
     const silly = st.sillyGuts
     life.chewT += dt * 2.2
-    const slow = st.reducedMotion ? 0.55 : 1
-    const next = Math.min(1, st.swallowTrail + dt * meta.speed * slow)
+    if (st.reducedMotion && st.swallowTrail < 0.9) {
+      useStore.setState({ swallowTrail: 0.92 })
+      setHudPuff(meta.emoji)
+      return
+    }
+    const next = Math.min(1, st.swallowTrail + dt * meta.speed)
     if (next >= 1) {
       useStore.setState({
         swallowTrail: 0,
