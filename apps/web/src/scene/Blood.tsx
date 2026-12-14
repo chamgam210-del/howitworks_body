@@ -295,8 +295,10 @@ function CapillaryMesh() {
   )
   const tap = insideTap('vessels', 'blood', undefined, 'capillaries')
   useFrame(() => {
-    const on = useStore.getState().part === 'blood' && useStore.getState().sub === 'capillaries'
-    mat.userData.mult = on ? 1 : 0.12
+    const st = useStore.getState()
+    const on = st.part === 'blood' && st.sub === 'capillaries'
+    const filterLink = st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')
+    mat.userData.mult = on ? 1 : filterLink ? 0.48 : 0.12
     if (!im.current) return
     const t = life.t
     for (let i = 0; i < sites.length; i++) {
