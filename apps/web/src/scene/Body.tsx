@@ -10,7 +10,7 @@ import { hover, unhover, outsideTap } from './common'
 const SKIN = '#f5d1b9'
 const SHIRT = '#539bf7'
 const SHORTS = '#416fcd'
-const SHOES = '#e85a72'
+const SHOES = '#e95b73'
 const HAIR = '#3d2919'
 
 function childHeadGeo() {

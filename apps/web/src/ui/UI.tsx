@@ -17,6 +17,8 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🫁 Atria + lung return', part: 'heart', sub: 'atria', handoff: '🫁 Pink motes bridge Blood → Lung loop when either chip is open.' },
   { label: '⚡ Neurons + cord', part: 'brain', sub: 'zaps', handoff: '⚡ Same yellow pulses on Nerves → Action potentials.' },
   { label: '🩸 Filter + mesh', part: 'kidneys', sub: 'filter', handoff: '🕸️ Glomerulus bridge — open Blood → Capillaries for the mesh.' },
+  { label: '💛 SA node + cord', part: 'heart', sub: 'pacemaker', handoff: '💛 Gold highway syncs with Nerves → Action potentials.' },
+  { label: '🍊 Bolus path', part: 'mouth', sub: 'chew', handoff: '🍊 Follow orange dots to Tummy → Stomach (thicker stream).' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -466,14 +468,44 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'hormones' && (sub === 'stress' || sub === 'adrenal')) {
+    links.push(
+      {
+        key: 'cortisol-jump',
+        label: '↗ Press Jump! — surge + nerve arc',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🔥 Pink blood zips + purple→yellow arc up the cord — tap Rest to calm.',
+          }),
+      },
+      {
+        key: 'nerve-stress-highway',
+        label: '↗ Same highway: Nerves → Action potentials',
+        onClick: () => {
+          st().focusPart('nerves')
+          st().setSub('signals')
+        },
+      },
+    )
+  }
+  if (part === 'heart' && sub === 'pacemaker') {
     links.push({
-      key: 'cortisol-jump',
-      label: '↗ Press Jump! — cortisol surge',
-      onClick: () =>
-        useStore.setState({
-          excite: true,
-          handoff: '🔥 Pink zips in the blood loops = cartoon cortisol — tap Rest to calm down.',
-        }),
+      key: 'signals-pacemaker',
+      label: '↗ Spinal sync: Nerves → Action potentials',
+      onClick: () => {
+        st().focusPart('nerves')
+        st().setSub('signals')
+      },
+    })
+  }
+  if (part === 'nerves' && sub === 'signals') {
+    links.push({
+      key: 'pacemaker-sa',
+      label: '↗ Beat spark: Heart → Pacemaker',
+      onClick: () => {
+        st().focusPart('heart')
+        st().setSub('pacemaker')
+      },
     })
   }
   if (part === 'arm' && (sub === 'nerves' || sub === 'muscles')) {
@@ -659,11 +691,21 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     )
   }
   if (part === 'tummy' && sub === 'stomach') {
-    links.push({
-      key: 'gut-wave',
-      label: '↗ Scroll: Intestines chip',
-      onClick: () => st().setSub('gut'),
-    })
+    links.push(
+      {
+        key: 'gut-wave',
+        label: '↗ Scroll: Intestines chip',
+        onClick: () => st().setSub('gut'),
+      },
+      {
+        key: 'bolus-chew',
+        label: '↗ Source: Mouth → Chew',
+        onClick: () => {
+          st().focusPart('mouth')
+          st().setSub('chew')
+        },
+      },
+    )
   }
   if (part === 'tummy' && sub === 'gut') {
     links.push({
@@ -763,19 +805,21 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'kidneys' && (sub === 'filter' || sub === 'nephron')) return 'Glomerulus meets capillaries — cross-link Blood → Capillaries. 🔬'
   if (part === 'brain' && sub === 'zaps') return 'Tap the yellow zap arcs — cord pulses sync on Nerves → Action potentials. ⚡'
   if (part === 'nerves' && sub === 'signals') return 'Yellow zips up and down — same flash as Brain → Neurons. 🧠'
-  if (part === 'tummy' && sub === 'stomach' && !excite) return 'Green peristalsis ripples below — Jump! for burp or open Intestines chip. 🥣'
+  if (part === 'tummy' && sub === 'stomach' && !excite) return 'Thicker orange bolus from chew — Jump! for burp or open Intestines. 🍊'
+  if (part === 'mouth' && sub === 'chew') return 'Watch orange dots slide — stomach glows when you open Tummy → Stomach. 🍊'
+  if (part === 'heart' && sub === 'pacemaker') return 'Gold SA sparks — same yellow highway as Nerves → Action potentials. 💛'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
   if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
-  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! for the cortisol surge — pink motes race through the blood loops. 🔥'
-  if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Open Stress & Jump! or press Jump! here to see adrenal bursts in the vessels. 🔥'
+  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! — pink vessel zips plus purple→yellow nerve arc up the cord. 🔥'
+  if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Press Jump! — blood surge + spinal arc (see Nerves → Action potentials). 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
   if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
   if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
-  if (part === 'lungs' && sub === 'airways') return 'Cyan breeze bubbles — brighter preview on Heart → Two loops. 🌬️'
+  if (part === 'lungs' && sub === 'airways') return 'Tap the bronchi fork (wide hit zone) — cyan one-way breeze. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
   if (part === 'blood' && sub === 'pulmonary') return 'Atria glow + pink return motes — cross-link Heart → Atria. 🫁'
   if (part === 'heart' && sub === 'atria') return 'Gentle atria squeeze — use Blood → Lung loop for pulmonary return. 💗'
