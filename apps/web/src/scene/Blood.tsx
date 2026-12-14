@@ -218,6 +218,37 @@ function LymphFlow() {
   )
 }
 
+function CortisolSurge() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const paths = useMemo(
+    () => [
+      [V(-0.21, 1.54, -0.08), V(-0.06, 1.82, 0.04), V(0.13, 2.25, 0.07), V(0.17, 1.98, 0.09)],
+      [V(0.19, 1.5, -0.09), V(0.12, 1.78, 0.02), V(0.06, 1.95, 0.14), V(0.06, 1.95, 0.14)],
+    ],
+    [],
+  )
+  const burst = part === 'hormones' && (sub === 'stress' || sub === 'adrenal') && excite
+  const preview = part === 'hormones' && sub === 'stress' && !excite
+  if (!burst && !preview) return null
+  return (
+    <>
+      {paths.map((poly, i) => (
+        <Pulses
+          key={i}
+          poly={poly}
+          count={burst ? 5 : 2}
+          speed={burst ? 0.42 + i * 0.05 : 0.08}
+          size={burst ? 0.015 : 0.01}
+          color="#e599f7"
+          sys="hormones"
+        />
+      ))}
+    </>
+  )
+}
+
 function HormonePlasmaPreview() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -287,6 +318,7 @@ export function Blood() {
       ))}
       <CapillaryMesh />
       <HormonePlasmaPreview />
+      <CortisolSurge />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

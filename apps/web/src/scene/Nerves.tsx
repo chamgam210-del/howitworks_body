@@ -22,6 +22,10 @@ export function Nerves() {
     () => [V(0.5, 1.6, 0.1), V(0.35, 1.75, 0.05), V(0.1, 1.95, -0.05), V(0, 2.1, -0.08), V(0.08, 1.85, 0.0), V(0.45, 1.65, 0.08)],
     [],
   )
+  const reflexTeach = useStore((s) => s.part === 'nerves' && s.sub === 'reflex')
+  const armReflex = useStore(
+    (s) => s.part === 'arm' && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
+  )
 
   useFrame(() => {
     const st = useStore.getState()
@@ -30,6 +34,10 @@ export function Nerves() {
     const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
     myelinMat.userData.mult = myelinOn ? 1 : 0.12
     if (cord.current) cord.current.scale.x = 1 + 0.08 * Math.sin(life.t * 2.2)
+    const reflexFlash =
+      (st.part === 'nerves' && st.sub === 'reflex') ||
+      (st.part === 'arm' && st.excite && (st.sub === 'nerves' || st.sub === 'muscles'))
+    nodeMat.emissiveIntensity = reflexFlash ? 0.65 + 0.25 * Math.sin(life.t * 8) : 0.55
   })
 
   return (
@@ -49,7 +57,17 @@ export function Nerves() {
       </mesh>
       <Pulses poly={[V(0, 2.92, -0.1), V(0, 2.4, -0.09), V(0, 1.8, -0.08), V(0, 1.2, -0.07)]} count={4} speed={0.55} size={0.018} color="#fff36b" sys="nerves" />
       <Pulses poly={[V(0.55, 2.1, 0.05), V(0.2, 2.15, 0), V(-0.55, 2.1, 0.05)]} count={3} speed={0.7} size={0.014} color="#ffd43b" sys="nerves" phase={0.2} />
-      <Pulses poly={reflexPath} count={3} speed={1.1} size={0.016} color="#ffec99" sys="nerves" phase={0.4} />
+      {reflexTeach || armReflex ? (
+        <Pulses
+          poly={reflexPath}
+          count={armReflex ? 6 : 4}
+          speed={armReflex ? 2.4 : 1.15}
+          size={armReflex ? 0.02 : 0.016}
+          color="#ffec99"
+          sys="nerves"
+          phase={0.4}
+        />
+      ) : null}
       <mesh position={[0.48, 1.62, 0.12]} scale={0.03} material={nodeMat} onClick={reflexTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
