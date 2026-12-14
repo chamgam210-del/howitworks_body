@@ -69,21 +69,24 @@ function CircuitView({ c }: { c: Circuit }) {
   const backGeo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.back, false, 'centripetal'), 24, c.r * 0.45, 5, false), [c])
   const m = useMemo(
     () => ({
-      a: sysMat('trunk', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.45 }),
-      b: sysMat('trunk', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.45 }),
-      cell: sysMat('trunk', '#ffffff', { emissive: new THREE.Color('#555555') }),
+      a: sysMat('vessels', c.pulm ? '#4d8dff' : '#ff4a4a', { opacity: 0.58, emissiveIntensity: 0.22 }),
+      b: sysMat('vessels', c.pulm ? '#ff4a4a' : '#4d8dff', { opacity: 0.58, emissiveIntensity: 0.22 }),
+      cell: sysMat('vessels', '#ffffff', { emissive: new THREE.Color(c.pulm ? '#9ec5ff' : '#ffaaaa'), emissiveIntensity: 0.55 }),
     }),
     [c]
   )
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const pt = useMemo(() => new THREE.Vector3(), [])
   useFrame((_, dt) => {
-    phase.current += Math.min(dt, 0.05) * 0.17 * (1 + life.vent * 2.2 + life.beat * 0.6 + life.excite * 1.4)
+    const rush = 1 + life.vent * 2.8 + life.beat * 0.85 + life.excite * 1.5
+    phase.current += Math.min(dt, 0.05) * 0.19 * rush
     for (let i = 0; i < N; i++) {
       const u = (phase.current + i / N) % 1
       full.getPointAt(u, pt)
       dummy.position.copy(pt)
-      dummy.scale.setScalar(1 + 0.35 * Math.sin(u * Math.PI * 2 * 3 + i))
+      const nearHeart = Math.min(Math.abs(u - 0.05), Math.abs(u - 0.98))
+      const beatPop = 1 + 0.28 * life.vent * Math.exp(-(nearHeart * nearHeart) * 120)
+      dummy.scale.setScalar((1 + 0.38 * Math.sin(u * Math.PI * 2 * 3 + i)) * beatPop)
       dummy.updateMatrix()
       im.current.setMatrixAt(i, dummy.matrix)
       const s = THREE.MathUtils.smoothstep(u, 0.42, 0.58)

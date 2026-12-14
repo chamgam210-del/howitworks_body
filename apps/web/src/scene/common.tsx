@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { cur, tap, world, type Sys } from '../materials'
+import { life } from '../life'
 import { useStore, type Part } from '../store'
 
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
@@ -69,7 +70,8 @@ export function Pulses({
       m.position.copy(tmp)
       const a = sys ? cur[sys] ?? 1 : 1
       m.visible = a * world.peel > 0.15
-      m.scale.setScalar(0.7 + 0.5 * Math.sin(u * Math.PI))
+      const vital = sys === 'heart' ? 1 + 0.4 * life.vent : sys === 'air' ? 1 + 0.25 * life.breath : 1
+      m.scale.setScalar((0.7 + 0.5 * Math.sin(u * Math.PI)) * vital)
     }
   })
   return (

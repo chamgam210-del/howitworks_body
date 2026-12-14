@@ -35,12 +35,12 @@ export function Heart() {
     const p = life.beatT % 1
     const k = THREE.MathUtils.clamp((p - 0.08) / 0.35, 0, 1)
     ring.current.visible = cur.heart * world.peel > 0.3 && k < 1
-    ring.current.scale.setScalar(0.12 + k * 0.17)
-    ringMat.opacity = (1 - k) * 0.6
+    ring.current.scale.setScalar(0.1 + k * 0.2)
+    ringMat.opacity = (1 - k) * 0.78
     ring.current.quaternion.copy(camera.quaternion)
-    g.current.scale.setScalar(1.18 * (1 + 0.1 * life.vent + 0.02 * life.atria))
-    const v = 1 - 0.24 * life.vent
-    for (const k of Object.keys(m)) (m as any)[k].userData.glow = 0.7 * life.vent
+    g.current.scale.setScalar(1.18 * (1 + 0.13 * life.vent + 0.03 * life.atria))
+    const v = 1 - 0.28 * life.vent
+    for (const k of Object.keys(m)) (m as any)[k].userData.glow = 0.55 * life.vent + 0.25 * life.atria
     rv.current.scale.set(0.1 * v, 0.14 * v, 0.1 * v)
     lv.current.scale.set(0.12 * v, 0.17 * v, 0.11 * v)
     const a = 1 - 0.22 * life.atria

@@ -18,10 +18,12 @@ const sys = new Map<string, Set<THREE.MeshStandardMaterial>>()
 export function shellMat(color: string, o: THREE.MeshPhysicalMaterialParameters = {}) {
   const m = new THREE.MeshPhysicalMaterial({
     color,
-    roughness: 0.62,
-    sheen: 0.8,
-    sheenRoughness: 0.5,
+    roughness: 0.58,
+    sheen: 0.85,
+    sheenRoughness: 0.45,
     sheenColor: new THREE.Color('#ffd9c4'),
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.35,
     clippingPlanes: [clipPlane],
     side: THREE.DoubleSide,
     ...o,
@@ -34,12 +36,12 @@ export function sysMat(system: Sys, color: string, o: THREE.MeshStandardMaterial
   const m = new THREE.MeshPhysicalMaterial({
     color,
     flatShading: true,
-    roughness: 0.38,
+    roughness: 0.34,
     metalness: 0,
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.28,
+    clearcoat: 0.52,
+    clearcoatRoughness: 0.22,
     emissive: new THREE.Color(color),
-    emissiveIntensity: 0.12,
+    emissiveIntensity: 0.14,
     side: THREE.DoubleSide,
     ...(o as THREE.MeshPhysicalMaterialParameters),
   })

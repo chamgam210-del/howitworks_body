@@ -213,6 +213,18 @@ function Backdrop() {
   return null
 }
 
+function ChestFill() {
+  const light = useRef<THREE.PointLight>(null!)
+  useFrame(() => {
+    const st = useStore.getState()
+    const peel = world.peel * (st.inside ? 1 : 0.35)
+    const l = light.current
+    l.intensity = 0.35 + peel * 1.1 + life.vent * 0.65 + life.breath * 0.15
+    l.color.setRGB(1, 0.72 + life.breath * 0.08, 0.78 + life.breath * 0.12)
+  })
+  return <pointLight ref={light} position={[0.08, 1.92, 0.42]} distance={4.2} decay={2} />
+}
+
 function Floor() {
   return (
     <group position={[0, -0.02, 0]}>
@@ -229,7 +241,7 @@ function Floor() {
 }
 
 export default function Scene() {
-  const [dpr, setDpr] = useState(() => Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2))
+  const [dpr, setDpr] = useState(() => Math.min(Math.max(window.devicePixelRatio || 1, 1.25), 2))
   const param = new URLSearchParams(location.search).get('fx')
   const [fx, setFx] = useState(() => (param ? param === '1' : !matchMedia('(pointer: coarse)').matches))
   return (
@@ -242,17 +254,18 @@ export default function Scene() {
         ;(window as any).__gl = gl
         gl.setClearColor(0x000000, 0)
         gl.toneMapping = THREE.ACESFilmicToneMapping
-        gl.toneMappingExposure = 1.05
+        gl.toneMappingExposure = 1.08
         const el = gl.domElement
         let sx = 0, sy = 0
         el.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; tap.moved = false })
         el.addEventListener('pointermove', (e) => { if (e.buttons && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) tap.moved = true })
       }}
     >
-      <hemisphereLight args={['#fff4e6', '#a8c8ff', 1.1]} />
-      <directionalLight position={[3, 6, 5]} intensity={2.1} color="#fff2e0" />
-      <directionalLight position={[-5, 3, 3]} intensity={0.9} color="#cfe3ff" />
-      <directionalLight position={[0, 4, -6]} intensity={0.9} color="#ffd6f0" />
+      <hemisphereLight args={['#fff8ee', '#9ec4ff', 1.15]} />
+      <directionalLight position={[3, 6, 5]} intensity={2.25} color="#fff4e6" castShadow={false} />
+      <directionalLight position={[-5, 3, 3]} intensity={1.0} color="#cfe3ff" />
+      <directionalLight position={[0, 4, -6]} intensity={0.85} color="#ffd6f0" />
+      <ChestFill />
       <PerformanceMonitor
         onDecline={() => {
           if (param) return
@@ -261,7 +274,7 @@ export default function Scene() {
         }}
         flipflops={3}
       />
-      <Environment resolution={64} environmentIntensity={0.55}>
+      <Environment resolution={64} environmentIntensity={0.62}>
         <Lightformer form="rect" intensity={3.2} color="#fff1dd" position={[3, 5, 4]} scale={[6, 4, 1]} onUpdate={(l) => l.lookAt(0, 0, 0)} />
         <Lightformer form="rect" intensity={1.6} color="#bcd8ff" position={[-5, 2, 2]} scale={[4, 5, 1]} onUpdate={(l) => l.lookAt(0, 0, 0)} />
         <Lightformer form="ring" intensity={1.4} color="#ffd0ec" position={[0, 3, -6]} scale={5} onUpdate={(l) => l.lookAt(0, 0, 0)} />
@@ -277,7 +290,7 @@ export default function Scene() {
       {fx && <Backdrop />}
       {fx && (
         <EffectComposer multisampling={0} enableNormalPass={false}>
-          <Bloom mipmapBlur luminanceThreshold={0.92} luminanceSmoothing={0.2} intensity={0.35} radius={0.7} />
+          <Bloom mipmapBlur luminanceThreshold={0.86} luminanceSmoothing={0.18} intensity={0.42} radius={0.75} />
           <ToneMapping mode={ToneMappingMode.NEUTRAL} />
           <SMAA />
         </EffectComposer>

@@ -40,9 +40,9 @@ export function updateLife(dt: number, excited: boolean) {
   const beatPeriod = 0.85 / (1 + e * 1.1)
   life.beatT += dt / beatPeriod
   const p = life.beatT % 1
-  life.atria = g(p, 0.02, 0.05)
-  life.vent = g(p, 0.14, 0.055)
-  life.beat = Math.min(1, life.vent + 0.55 * g(p, 0.38, 0.045))
+  life.atria = g(p, 0.02, 0.048)
+  life.vent = g(p, 0.14, 0.05)
+  life.beat = Math.min(1, life.vent + 0.6 * g(p, 0.38, 0.04))
 
   life.nextBlink -= dt
   if (life.nextBlink <= 0 && life.blinkT < 0) {
