@@ -225,6 +225,19 @@ function ChestFill() {
   return <pointLight ref={light} position={[0.08, 1.92, 0.42]} distance={4.2} decay={2} />
 }
 
+function SkinRim() {
+  const light = useRef<THREE.DirectionalLight>(null!)
+  const off = useMemo(() => new THREE.Vector3(), [])
+  useFrame(({ camera }) => {
+    const outside = 1 - THREE.MathUtils.smoothstep(world.peel, 0.15, 0.55)
+    const l = light.current
+    l.intensity = 0.2 + outside * 0.75
+    off.set(1.2, 0.5, -1).applyQuaternion(camera.quaternion)
+    l.position.copy(camera.position).add(off)
+  })
+  return <directionalLight ref={light} color="#fff9f0" />
+}
+
 function Floor() {
   return (
     <group position={[0, -0.02, 0]}>
@@ -266,6 +279,7 @@ export default function Scene() {
       <directionalLight position={[-5, 3, 3]} intensity={1.0} color="#cfe3ff" />
       <directionalLight position={[0, 4, -6]} intensity={0.85} color="#ffd6f0" />
       <ChestFill />
+      <SkinRim />
       <PerformanceMonitor
         onDecline={() => {
           if (param) return
