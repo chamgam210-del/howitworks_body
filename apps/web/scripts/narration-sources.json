@@ -423,7 +423,12 @@
       [
         "planelock",
         "Plane lock",
-        "Plane lock is the plane pin after air–blood fix — the air–blood plane pinned shut. Peel the pale **plane pin** on **Air–blood fix** **barrier seal** — mesh nest."
+        "Plane lock is the plane pin after air–blood fix — the air–blood plane pinned shut. Peel **plane pin**, then tap **gas ready** **flow arm** that arms gas flow — pin → arm, one nest."
+      ],
+      [
+        "gasready",
+        "Gas ready",
+        "Gas ready is the flow arm after plane lock — gas flow armed across the pinned plane. Peel the pale **flow arm** on **Plane lock** **plane pin** — mesh nest."
       ],
       [
         "macrophage",
@@ -925,7 +930,12 @@
       [
         "firego",
         "Fire go",
-        "Fire go is the spike launch after coinc OK — the spike cleared to leave the calyx. Peel the bright **spike launch** on **Coinc OK** **window pass** — mesh nest."
+        "Fire go is the spike launch after coinc OK — the spike cleared to leave the calyx. Peel **spike launch**, then tap **burst OK** **spike clear** that clears the burst — launch → clear, one nest."
+      ],
+      [
+        "burstok",
+        "Burst OK",
+        "Burst OK is the spike clear after fire go — the burst cleared for the next spike. Peel the bright **spike clear** on **Fire go** **spike launch** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1296,7 +1306,12 @@
       [
         "chewrun",
         "Chew run",
-        "Chew run is the cycle spin after chew OK — the chew cycle spinning under load. Peel the green **cycle spin** on **Chew OK** **cycle go** — mesh nest."
+        "Chew run is the cycle spin after chew OK — the chew cycle spinning under load. Peel **cycle spin**, then tap **load go** **force cue** that cues the load — spin → cue, one nest."
+      ],
+      [
+        "loadgo",
+        "Load go",
+        "Load go is the force cue after chew run — the next load cued into the spinning cycle. Peel the green **force cue** on **Chew run** **cycle spin** — mesh nest."
       ],
       [
         "tongue",
@@ -1809,7 +1824,12 @@
       [
         "mapready",
         "Map ready",
-        "Map ready is the grid arm after where OK — the auditory map armed with a cleared where. Peel the deep **grid arm** on **Where OK** **space clear** — mesh nest."
+        "Map ready is the grid arm after where OK — the auditory map armed with a cleared where. Peel **grid arm**, then tap **space go** **map cue** that cues space coding — arm → cue, one nest."
+      ],
+      [
+        "spacego",
+        "Space go",
+        "Space go is the map cue after map ready — space coding cued on the armed grid. Peel the deep **map cue** on **Map ready** **grid arm** — mesh nest."
       ],
       [
         "nigra",

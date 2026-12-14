@@ -170,10 +170,10 @@ function HeadPortals() {
           s.sub === 'integrin' ||
           s.sub === 'collagen' ||
           s.sub === 'laminin' ||
-          s.sub === 'nidogen' || s.sub === 'perlecan' || s.sub === 'heparan' || s.sub === 'sulfation' || s.sub === 'fgfbind' || s.sub === 'fgfr' || s.sub === 'rasmapk' || s.sub === 'erk' || s.sub === 'creb' || s.sub === 'fos' || s.sub === 'jun' || s.sub === 'ap1' || s.sub === 'txnprog' || s.sub === 'matrixgene' || s.sub === 'collsyn' || s.sub === 'fibassemble' || s.sub === 'crosslink' || s.sub === 'basesheet' || s.sub === 'sheetseal' || s.sub === 'sealclamp' || s.sub === 'edgeglue' || s.sub === 'rimweld' || s.sub === 'seamcure' || s.sub === 'flexskin' || s.sub === 'gaspass' || s.sub === 'o2lane' || s.sub === 'transferok' || s.sub === 'crosscheck' || s.sub === 'barrierok' || s.sub === 'exchangefix' || s.sub === 'airbloodfix' || s.sub === 'planelock')) ||
+          s.sub === 'nidogen' || s.sub === 'perlecan' || s.sub === 'heparan' || s.sub === 'sulfation' || s.sub === 'fgfbind' || s.sub === 'fgfr' || s.sub === 'rasmapk' || s.sub === 'erk' || s.sub === 'creb' || s.sub === 'fos' || s.sub === 'jun' || s.sub === 'ap1' || s.sub === 'txnprog' || s.sub === 'matrixgene' || s.sub === 'collsyn' || s.sub === 'fibassemble' || s.sub === 'crosslink' || s.sub === 'basesheet' || s.sub === 'sheetseal' || s.sub === 'sealclamp' || s.sub === 'edgeglue' || s.sub === 'rimweld' || s.sub === 'seamcure' || s.sub === 'flexskin' || s.sub === 'gaspass' || s.sub === 'o2lane' || s.sub === 'transferok' || s.sub === 'crosscheck' || s.sub === 'barrierok' || s.sub === 'exchangefix' || s.sub === 'airbloodfix' || s.sub === 'planelock' || s.sub === 'gasready')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj' || s.sub === 'sella')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
-      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'colliculus' || s.sub === 'incolliculus' || s.sub === 'lemniscus' || s.sub === 'llnuclei' || s.sub === 'ildmap' || s.sub === 'itdmap' || s.sub === 'delayline' || s.sub === 'coincell' || s.sub === 'mso' || s.sub === 'lso' || s.sub === 'soc' || s.sub === 'trapz' || s.sub === 'mntb' || s.sub === 'glycine' || s.sub === 'glyrec' || s.sub === 'gephyrin' || s.sub === 'clion' || s.sub === 'kcc2' || s.sub === 'nkcc1' || s.sub === 'ecl' || s.sub === 'shunt' || s.sub === 'ildhush' || s.sub === 'sidebias' || s.sub === 'spacecode' || s.sub === 'wherecue' || s.sub === 'audspace' || s.sub === 'locmap' || s.sub === 'hemifield' || s.sub === 'laterality' || s.sub === 'sideselect' || s.sub === 'wherelock' || s.sub === 'placelock' || s.sub === 'mapanchor' || s.sub === 'gridstake' || s.sub === 'placepeg' || s.sub === 'cellfix' || s.sub === 'cellseal' || s.sub === 'mapcell' || s.sub === 'wherecell' || s.sub === 'nametag' || s.sub === 'wheretag' || s.sub === 'sideok' || s.sub === 'whereok' || s.sub === 'mapready' || s.sub === 'nigra' || s.sub === 'rednucleus' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
+      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'falx' || s.sub === 'tentorium' || s.sub === 'sagittalsinus' || s.sub === 'arachnoidgran' || s.sub === 'arachnoid' || s.sub === 'pia' || s.sub === 'choroidplexus' || s.sub === 'csf' || s.sub === 'aqueduct' || s.sub === 'fourthventricle' || s.sub === 'magendie' || s.sub === 'luschka' || s.sub === 'cisternamagna' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'midbrain' || s.sub === 'colliculus' || s.sub === 'incolliculus' || s.sub === 'lemniscus' || s.sub === 'llnuclei' || s.sub === 'ildmap' || s.sub === 'itdmap' || s.sub === 'delayline' || s.sub === 'coincell' || s.sub === 'mso' || s.sub === 'lso' || s.sub === 'soc' || s.sub === 'trapz' || s.sub === 'mntb' || s.sub === 'glycine' || s.sub === 'glyrec' || s.sub === 'gephyrin' || s.sub === 'clion' || s.sub === 'kcc2' || s.sub === 'nkcc1' || s.sub === 'ecl' || s.sub === 'shunt' || s.sub === 'ildhush' || s.sub === 'sidebias' || s.sub === 'spacecode' || s.sub === 'wherecue' || s.sub === 'audspace' || s.sub === 'locmap' || s.sub === 'hemifield' || s.sub === 'laterality' || s.sub === 'sideselect' || s.sub === 'wherelock' || s.sub === 'placelock' || s.sub === 'mapanchor' || s.sub === 'gridstake' || s.sub === 'placepeg' || s.sub === 'cellfix' || s.sub === 'cellseal' || s.sub === 'mapcell' || s.sub === 'wherecell' || s.sub === 'nametag' || s.sub === 'wheretag' || s.sub === 'sideok' || s.sub === 'whereok' || s.sub === 'mapready' || s.sub === 'spacego' || s.sub === 'nigra' || s.sub === 'rednucleus' || s.sub === 'pons' || s.sub === 'medulla' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
     )
   })
@@ -538,6 +538,10 @@ function HeadPortals() {
     { pos: [-0.304, 2.883, -0.017], scale: 0.0004, part: 'ears', sub: 'firego', side: -1 },
     { pos: [0.091, 2.719, 0.508], scale: 0.0007, part: 'mouth', sub: 'chewrun' },
     { pos: [0.225, 2.826, -0.092], scale: 0.001, part: 'brain', sub: 'mapready' },
+    { pos: [0.526, 1.836, 0.306], scale: 0.00085, part: 'lungs', sub: 'gasready' },
+    { pos: [-0.3035, 2.884, -0.0165], scale: 0.00038, part: 'ears', sub: 'burstok', side: -1 },
+    { pos: [0.092, 2.72, 0.51], scale: 0.00065, part: 'mouth', sub: 'loadgo' },
+    { pos: [0.23, 2.824, -0.094], scale: 0.00095, part: 'brain', sub: 'spacego' },
   ]
 
   return (
@@ -1431,7 +1435,7 @@ function EnamelTonsilNest() {
   const sub = useStore((s) => s.sub)
   const gingTap = insideTap('mouth', 'mouth', undefined, 'gingiva')
   const gingMat = useMemo(() => sysMat('mouth', '#ff8fab', { emissiveIntensity: 0.42 }), [])
-  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp' || sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun')
+  const on = part === 'mouth' && (sub === 'enamel' || sub === 'tonsils' || sub === 'teeth' || sub === 'gingiva' || sub === 'periodontal' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp' || sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -5698,7 +5702,7 @@ function MidbrainTopStem() {
   const ponsTap = insideTap('brain', 'brain', undefined, 'pons')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'midbrain' || sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'nigra' || sub === 'rednucleus' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
+  const on = part === 'brain' && (sub === 'midbrain' || sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'nigra' || sub === 'rednucleus' || sub === 'pons' || sub === 'aqueduct' || sub === 'brainstem')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6169,7 +6173,7 @@ function InnerHairSignalRow() {
   const hairTap = insideTap('ears', 'ears', undefined, 'haircells')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
+  const on = part === 'ears' && (sub === 'innerhc' || sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'haircells' || sub === 'organofcorti' || sub === 'spiralganglion' || sub === 'tectorial')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6286,7 +6290,7 @@ function BloodAirThinCross() {
   const t1Tap = insideTap('lungs', 'lungs', undefined, 'type1')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
+  const on = part === 'lungs' && (sub === 'bloodair' || sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'type1' || sub === 'sacs' || sub === 'surfactant')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6321,7 +6325,7 @@ function OuterHairAmpRow() {
   const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
+  const on = part === 'ears' && (sub === 'outerhc' || sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'innerhc' || sub === 'haircells' || sub === 'tectorial' || sub === 'organofcorti')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6416,7 +6420,7 @@ function EndotheliumVesselSkin() {
   const baTap = insideTap('vessels', 'lungs', undefined, 'bloodair')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'bloodair' || sub === 'type1' || sub === 'sacs')
+  const on = part === 'lungs' && (sub === 'endothelium' || sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'bloodair' || sub === 'type1' || sub === 'sacs')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6450,7 +6454,7 @@ function StereociliaTipHairs() {
   const ihcTap = insideTap('ears', 'ears', undefined, 'innerhc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'tectorial')
+  const on = part === 'ears' && (sub === 'stereocilia' || sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells' || sub === 'tectorial')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6484,7 +6488,7 @@ function OdontoblastDentinMakers() {
   const pulpTap = insideTap('mouth', 'mouth', undefined, 'pulp')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'pulp' || sub === 'dentin' || sub === 'denttubules' || sub === 'teeth')
+  const on = part === 'mouth' && (sub === 'odontoblast' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'pulp' || sub === 'dentin' || sub === 'denttubules' || sub === 'teeth')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6554,7 +6558,7 @@ function BasementGlueSheet() {
   const endTap = insideTap('vessels', 'lungs', undefined, 'endothelium')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'endothelium' || sub === 'bloodair' || sub === 'type1')
+  const on = part === 'lungs' && (sub === 'basement' || sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'endothelium' || sub === 'bloodair' || sub === 'type1')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6589,7 +6593,7 @@ function TipLinksZipper() {
   const sterTap = insideTap('ears', 'ears', undefined, 'stereocilia')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells')
+  const on = part === 'ears' && (sub === 'tiplinks' || sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'outerhc' || sub === 'haircells')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6623,7 +6627,7 @@ function DentinalTubePaths() {
   const dentTap = insideTap('mouth', 'mouth', undefined, 'dentin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'denttubules' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'dentin' || sub === 'odontoblast' || sub === 'pulp' || sub === 'teeth')
+  const on = part === 'mouth' && (sub === 'denttubules' || sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'dentin' || sub === 'odontoblast' || sub === 'pulp' || sub === 'teeth')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6657,7 +6661,7 @@ function ColliculusGazeHill() {
   const midTap = insideTap('brain', 'brain', undefined, 'midbrain')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'midbrain' || sub === 'nigra' || sub === 'rednucleus' || sub === 'aqueduct')
+  const on = part === 'brain' && (sub === 'colliculus' || sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'midbrain' || sub === 'nigra' || sub === 'rednucleus' || sub === 'aqueduct')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6684,7 +6688,7 @@ function PericyteCapWrap() {
   const baseTap = insideTap('lungs', 'lungs', undefined, 'basement')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'basement' || sub === 'endothelium' || sub === 'bloodair')
+  const on = part === 'lungs' && (sub === 'pericyte' || sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'basement' || sub === 'endothelium' || sub === 'bloodair')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.32
@@ -6718,7 +6722,7 @@ function MetChannelGatePore() {
   const tipTap = insideTap('ears', 'ears', undefined, 'tiplinks')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'haircells')
+  const on = part === 'ears' && (sub === 'metchannel' || sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc' || sub === 'haircells')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6761,7 +6765,7 @@ function PredentinSoftFront() {
   const odTap = insideTap('mouth', 'mouth', undefined, 'odontoblast')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp')
+  const on = part === 'mouth' && (sub === 'predentin' || sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules' || sub === 'pulp')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -6789,7 +6793,7 @@ function InColliculusSoundHill() {
   const colTap = insideTap('brain', 'brain', undefined, 'colliculus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'colliculus' || sub === 'midbrain' || sub === 'aqueduct' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'incolliculus' || sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'colliculus' || sub === 'midbrain' || sub === 'aqueduct' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6816,7 +6820,7 @@ function TightJuncSealBeads() {
   const perTap = insideTap('vessels', 'lungs', undefined, 'pericyte')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'pericyte' || sub === 'basement' || sub === 'endothelium')
+  const on = part === 'lungs' && (sub === 'tightjunc' || sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'pericyte' || sub === 'basement' || sub === 'endothelium')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.34
@@ -6850,7 +6854,7 @@ function KEntryIonRush() {
   const metTap = insideTap('ears', 'ears', undefined, 'metchannel')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'kentry' || sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'stereocilia' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -6893,7 +6897,7 @@ function MineralFrontHardBand() {
   const preTap = insideTap('mouth', 'mouth', undefined, 'predentin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules')
+  const on = part === 'mouth' && (sub === 'mineralfront' || sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin' || sub === 'denttubules')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -6921,7 +6925,7 @@ function LemniscusSoundHighway() {
   const inTap = insideTap('brain', 'brain', undefined, 'incolliculus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'midbrain' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'lemniscus' || sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'midbrain' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -6948,7 +6952,7 @@ function ClaudinZipperProtein() {
   const tjTap = insideTap('vessels', 'lungs', undefined, 'tightjunc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'tightjunc' || sub === 'pericyte' || sub === 'endothelium')
+  const on = part === 'lungs' && (sub === 'claudin' || sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'tightjunc' || sub === 'pericyte' || sub === 'endothelium')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.36
@@ -6982,7 +6986,7 @@ function HcDepolVoltageRise() {
   const kTap = insideTap('ears', 'ears', undefined, 'kentry')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'kentry' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'hcdepol' || sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'kentry' || sub === 'metchannel' || sub === 'tiplinks' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -7016,7 +7020,7 @@ function HapCrystalGrit() {
   const minTap = insideTap('mouth', 'mouth', undefined, 'mineralfront')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'mineralfront' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'hapcrystal' || sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'mineralfront' || sub === 'predentin' || sub === 'odontoblast' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -7050,7 +7054,7 @@ function LlNucleiRelayBeads() {
   const lemTap = insideTap('brain', 'brain', undefined, 'lemniscus')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'llnuclei' || sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'colliculus' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7084,7 +7088,7 @@ function OccludinSealPartner() {
   const clTap = insideTap('vessels', 'lungs', undefined, 'claudin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'claudin' || sub === 'tightjunc' || sub === 'pericyte')
+  const on = part === 'lungs' && (sub === 'occludin' || sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'claudin' || sub === 'tightjunc' || sub === 'pericyte')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.38
@@ -7118,7 +7122,7 @@ function RibbonSynapseDock() {
   const depTap = insideTap('ears', 'ears', undefined, 'hcdepol')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'hcdepol' || sub === 'kentry' || sub === 'metchannel' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'ribbonsyn' || sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'hcdepol' || sub === 'kentry' || sub === 'metchannel' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7152,7 +7156,7 @@ function FluorapatFCrystal() {
   const hapTap = insideTap('mouth', 'mouth', undefined, 'hapcrystal')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'predentin' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'fluorapat' || sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'predentin' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -7186,7 +7190,7 @@ function IldMapSideMap() {
   const llTap = insideTap('brain', 'brain', undefined, 'llnuclei')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'pons')
+  const on = part === 'brain' && (sub === 'ildmap' || sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus' || sub === 'pons')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7216,7 +7220,7 @@ function Zo1ScaffoldRing() {
   const actTap = insideTap('vessels', 'lungs', undefined, 'actinlink')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
+  const on = part === 'lungs' && (sub === 'zo1' || sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -7243,7 +7247,7 @@ function GlutVesicleCloud() {
   const ampaTap = insideTap('ears', 'ears', undefined, 'amparec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'kentry' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'glutves' || sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'kentry' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7286,7 +7290,7 @@ function ReminRebuildGlaze() {
   const salTap = insideTap('mouth', 'mouth', undefined, 'salivamin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'dentin')
+  const on = part === 'mouth' && (sub === 'remin' || sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront' || sub === 'dentin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7314,7 +7318,7 @@ function ItdMapTimingMap() {
   const delayTap = insideTap('brain', 'brain', undefined, 'delayline')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus')
+  const on = part === 'brain' && (sub === 'itdmap' || sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus' || sub === 'incolliculus')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7344,7 +7348,7 @@ function ActinCablesCellRopes() {
   const vinTap = insideTap('vessels', 'lungs', undefined, 'vinculin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
+  const on = part === 'lungs' && (sub === 'actinlink' || sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin' || sub === 'tightjunc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -7379,7 +7383,7 @@ function AmpaCatchPads() {
   const nmdaTap = insideTap('ears', 'ears', undefined, 'nmdarec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'amparec' || sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'hcdepol' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7422,7 +7426,7 @@ function SalivaMineralMist() {
   const pellTap = insideTap('mouth', 'mouth', undefined, 'enamelpell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront')
+  const on = part === 'mouth' && (sub === 'salivamin' || sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal' || sub === 'mineralfront')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7457,7 +7461,7 @@ function DelayLineLagLadder() {
   const coinTap = insideTap('brain', 'brain', undefined, 'coincell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus')
+  const on = part === 'brain' && (sub === 'delayline' || sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei' || sub === 'lemniscus')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7492,7 +7496,7 @@ function VinculinAnchorPlaques() {
   const talTap = insideTap('vessels', 'lungs', undefined, 'talin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin')
+  const on = part === 'lungs' && (sub === 'vinculin' || sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin' || sub === 'claudin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.44
@@ -7526,7 +7530,7 @@ function NmdaSlowPads() {
   const caTap = insideTap('ears', 'ears', undefined, 'cacurrent')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'amparec' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'nmdarec' || sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'amparec' || sub === 'glutves' || sub === 'ribbonsyn' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7569,7 +7573,7 @@ function EnamelPellicleFilm() {
   const plaqueTap = insideTap('mouth', 'mouth', undefined, 'plaque')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal')
+  const on = part === 'mouth' && (sub === 'enamelpell' || sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat' || sub === 'hapcrystal')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7597,7 +7601,7 @@ function CoincidenceDetectorBeads() {
   const msoTap = insideTap('brain', 'brain', undefined, 'mso')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei')
+  const on = part === 'brain' && (sub === 'coincell' || sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap' || sub === 'llnuclei')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7631,7 +7635,7 @@ function TalinIntegrinBridge() {
   const intTap = insideTap('vessels', 'lungs', undefined, 'integrin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin')
+  const on = part === 'lungs' && (sub === 'talin' || sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1' || sub === 'occludin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.46
@@ -7666,7 +7670,7 @@ function CaCurrentRushSparks() {
   const spikeTap = insideTap('ears', 'ears', undefined, 'anspike')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves' || sub === 'innerhc')
+  const on = part === 'ears' && (sub === 'cacurrent' || sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves' || sub === 'innerhc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7709,7 +7713,7 @@ function DentalPlaqueBiofilmMat() {
   const acidTap = insideTap('mouth', 'mouth', undefined, 'plaqueacid')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat')
+  const on = part === 'mouth' && (sub === 'plaque' || sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin' || sub === 'fluorapat')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -7744,7 +7748,7 @@ function MsoPlaceCodePad() {
   const lsoTap = insideTap('brain', 'brain', undefined, 'lso')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'coincell' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'mso' || sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'coincell' || sub === 'delayline' || sub === 'itdmap' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -7774,7 +7778,7 @@ function IntegrinMembraneClasp() {
   const colTap = insideTap('vessels', 'lungs', undefined, 'collagen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1')
+  const on = part === 'lungs' && (sub === 'integrin' || sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink' || sub === 'zo1')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.48
@@ -7808,7 +7812,7 @@ function AuditoryNerveSpikeArc() {
   const cnTap = insideTap('ears', 'ears', undefined, 'cochnuc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves')
+  const on = part === 'ears' && (sub === 'anspike' || sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec' || sub === 'glutves')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -7852,7 +7856,7 @@ function PlaqueAcidEtchMist() {
   const spotTap = insideTap('mouth', 'mouth', undefined, 'whitespot')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'plaque' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'plaqueacid' || sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'plaque' || sub === 'enamelpell' || sub === 'salivamin' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -7887,7 +7891,7 @@ function LsoLevelMapPad() {
   const socTap = insideTap('brain', 'brain', undefined, 'soc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'mso' || sub === 'coincell' || sub === 'delayline' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'lso' || sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'mso' || sub === 'coincell' || sub === 'delayline' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -7926,7 +7930,7 @@ function CollagenBasementMesh() {
   const lamTap = insideTap('vessels', 'lungs', undefined, 'laminin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink')
+  const on = part === 'lungs' && (sub === 'collagen' || sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin' || sub === 'actinlink')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.5
@@ -7965,7 +7969,7 @@ function CochlearNucleusRelay() {
   const bushTap = insideTap('ears', 'ears', undefined, 'bushycell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec')
+  const on = part === 'ears' && (sub === 'cochnuc' || sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec' || sub === 'amparec')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -8008,7 +8012,7 @@ function WhiteSpotLesionPatch() {
   const poreTap = insideTap('mouth', 'mouth', undefined, 'enamelpore')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'enamelpell' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'whitespot' || sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'enamelpell' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -8036,7 +8040,7 @@ function SocOliveComplexHub() {
   const trapTap = insideTap('brain', 'brain', undefined, 'trapz')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'lso' || sub === 'mso' || sub === 'coincell' || sub === 'ildmap')
+  const on = part === 'brain' && (sub === 'soc' || sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'lso' || sub === 'mso' || sub === 'coincell' || sub === 'ildmap')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8076,7 +8080,7 @@ function LamininAdhesiveSheet() {
   const colTap = insideTap('vessels', 'lungs', undefined, 'collagen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'collagen' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin')
+  const on = part === 'lungs' && (sub === 'laminin' || sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'collagen' || sub === 'integrin' || sub === 'talin' || sub === 'vinculin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.52
@@ -8124,7 +8128,7 @@ function NidogenCrosslinkPins() {
   const lamTap = insideTap('vessels', 'lungs', undefined, 'laminin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin' || sub === 'talin')
+  const on = part === 'lungs' && (sub === 'nidogen' || sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin' || sub === 'talin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.54
@@ -8169,7 +8173,7 @@ function PerlecanSugarBrush() {
   const nidTap = insideTap('vessels', 'lungs', undefined, 'nidogen')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin')
+  const on = part === 'lungs' && (sub === 'perlecan' || sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen' || sub === 'integrin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.56
@@ -8214,7 +8218,7 @@ function HeparanSulfateChains() {
   const perlTap = insideTap('vessels', 'lungs', undefined, 'perlecan')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen')
+  const on = part === 'lungs' && (sub === 'heparan' || sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin' || sub === 'collagen')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -8259,7 +8263,7 @@ function SulfationChargeBeads() {
   const hepTap = insideTap('vessels', 'lungs', undefined, 'heparan')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin')
+  const on = part === 'lungs' && (sub === 'sulfation' || sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen' || sub === 'laminin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8304,7 +8308,7 @@ function FgfBindDockPods() {
   const sulTap = insideTap('vessels', 'lungs', undefined, 'sulfation')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen')
+  const on = part === 'lungs' && (sub === 'fgfbind' || sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan' || sub === 'nidogen')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8349,7 +8353,7 @@ function FgfrAntennaBuds() {
   const fgfTap = insideTap('vessels', 'lungs', undefined, 'fgfbind')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'fgfbind' || sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan')
+  const on = part === 'lungs' && (sub === 'fgfr' || sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'fgfbind' || sub === 'sulfation' || sub === 'heparan' || sub === 'perlecan')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8385,7 +8389,7 @@ function BushyCellTimingPods() {
   const cnTap = insideTap('ears', 'ears', undefined, 'cochnuc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec')
+  const on = part === 'ears' && (sub === 'bushycell' || sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent' || sub === 'nmdarec')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8420,7 +8424,7 @@ function EndbulbOfHeldCup() {
   const bushTap = insideTap('ears', 'ears', undefined, 'bushycell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent')
+  const on = part === 'ears' && (sub === 'endbulb' || sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike' || sub === 'cacurrent')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8458,7 +8462,7 @@ function ActiveZoneReleasePads() {
   const endTap = insideTap('ears', 'ears', undefined, 'endbulb')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike')
+  const on = part === 'ears' && (sub === 'activezone' || sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc' || sub === 'anspike')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8493,7 +8497,7 @@ function SnareFusionTwists() {
   const zoneTap = insideTap('ears', 'ears', undefined, 'activezone')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc')
+  const on = part === 'ears' && (sub === 'snare' || sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell' || sub === 'cochnuc')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -8529,7 +8533,7 @@ function SynaptotagminCaSensor() {
   const snareTap = insideTap('ears', 'ears', undefined, 'snare')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell')
+  const on = part === 'ears' && (sub === 'syt' || sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb' || sub === 'bushycell')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -8564,7 +8568,7 @@ function ComplexinClampBand() {
   const sytTap = insideTap('ears', 'ears', undefined, 'syt')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'syt' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb')
+  const on = part === 'ears' && (sub === 'complexin' || sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'syt' || sub === 'snare' || sub === 'activezone' || sub === 'endbulb')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.7
@@ -8602,7 +8606,7 @@ function Munc18PrimeChaperone() {
   const cpxTap = insideTap('ears', 'ears', undefined, 'complexin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'complexin' || sub === 'syt' || sub === 'snare' || sub === 'activezone')
+  const on = part === 'ears' && (sub === 'munc18' || sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'complexin' || sub === 'syt' || sub === 'snare' || sub === 'activezone')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.72
@@ -8646,7 +8650,7 @@ function EnamelPoreNanogaps() {
   const spotTap = insideTap('mouth', 'mouth', undefined, 'whitespot')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'enamelpore' || sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'plaque' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.58
@@ -8691,7 +8695,7 @@ function PoreFluidLeachMist() {
   const poreTap = insideTap('mouth', 'mouth', undefined, 'enamelpore')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'porefluid' || sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'plaqueacid' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.6
@@ -8736,7 +8740,7 @@ function CalciumIonSparks() {
   const fluidTap = insideTap('mouth', 'mouth', undefined, 'porefluid')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'caion' || sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'whitespot' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8781,7 +8785,7 @@ function PhosphateIonPairs() {
   const caTap = insideTap('mouth', 'mouth', undefined, 'caion')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'caion' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'phosphate' || sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'caion' || sub === 'porefluid' || sub === 'enamelpore' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -8826,7 +8830,7 @@ function ApatiteSeedCrystal() {
   const phosTap = insideTap('mouth', 'mouth', undefined, 'phosphate')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'phosphate' || sub === 'caion' || sub === 'porefluid' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'apatite' || sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'phosphate' || sub === 'caion' || sub === 'porefluid' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -8874,7 +8878,7 @@ function CrystalLatticeStack() {
   const apaTap = insideTap('mouth', 'mouth', undefined, 'apatite')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'apatite' || sub === 'phosphate' || sub === 'caion' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'lattice' || sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'apatite' || sub === 'phosphate' || sub === 'caion' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -8919,7 +8923,7 @@ function FluorapatiteFinishCap() {
   const latTap = insideTap('mouth', 'mouth', undefined, 'lattice')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'lattice' || sub === 'apatite' || sub === 'phosphate' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'fluseed' || sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'lattice' || sub === 'apatite' || sub === 'phosphate' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.7
@@ -8958,7 +8962,7 @@ function TrapezoidBodyCrossPath() {
   const socTap = insideTap('brain', 'brain', undefined, 'soc')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'soc' || sub === 'lso' || sub === 'mso' || sub === 'coincell')
+  const on = part === 'brain' && (sub === 'trapz' || sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'soc' || sub === 'lso' || sub === 'mso' || sub === 'coincell')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.62
@@ -8989,7 +8993,7 @@ function MntbCalyxNest() {
   const trapTap = insideTap('brain', 'brain', undefined, 'trapz')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'trapz' || sub === 'soc' || sub === 'lso' || sub === 'mso')
+  const on = part === 'brain' && (sub === 'mntb' || sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'trapz' || sub === 'soc' || sub === 'lso' || sub === 'mso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.64
@@ -9027,7 +9031,7 @@ function GlycineInhibitSpray() {
   const mntbTap = insideTap('brain', 'brain', undefined, 'mntb')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'mntb' || sub === 'trapz' || sub === 'soc' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'glycine' || sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'mntb' || sub === 'trapz' || sub === 'soc' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -9062,7 +9066,7 @@ function GlycineReceptorGates() {
   const glyTap = insideTap('brain', 'brain', undefined, 'glycine')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'glycine' || sub === 'mntb' || sub === 'trapz' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'glyrec' || sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'glycine' || sub === 'mntb' || sub === 'trapz' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -9097,7 +9101,7 @@ function GephyrinScaffoldLattice() {
   const recTap = insideTap('brain', 'brain', undefined, 'glyrec')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'glyrec' || sub === 'glycine' || sub === 'mntb' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'gephyrin' || sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'glyrec' || sub === 'glycine' || sub === 'mntb' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.7
@@ -9132,7 +9136,7 @@ function ChlorideInfluxSparks() {
   const gephTap = insideTap('brain', 'brain', undefined, 'gephyrin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'gephyrin' || sub === 'glyrec' || sub === 'glycine' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'clion' || sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'gephyrin' || sub === 'glyrec' || sub === 'glycine' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.72
@@ -9167,7 +9171,7 @@ function Kcc2ChloridePump() {
   const clTap = insideTap('brain', 'brain', undefined, 'clion')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'clion' || sub === 'gephyrin' || sub === 'glyrec' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'kcc2' || sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'clion' || sub === 'gephyrin' || sub === 'glyrec' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.74
@@ -9215,7 +9219,7 @@ function RasMapkCascadeSparks() {
   const frTap = insideTap('vessels', 'lungs', undefined, 'fgfr')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'fgfr' || sub === 'fgfbind' || sub === 'sulfation' || sub === 'heparan')
+  const on = part === 'lungs' && (sub === 'rasmapk' || sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'fgfr' || sub === 'fgfbind' || sub === 'sulfation' || sub === 'heparan')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.66
@@ -9251,7 +9255,7 @@ function Munc13PrimingFinger() {
   const muncTap = insideTap('ears', 'ears', undefined, 'munc18')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'munc18' || sub === 'complexin' || sub === 'syt' || sub === 'snare')
+  const on = part === 'ears' && (sub === 'munc13' || sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'munc18' || sub === 'complexin' || sub === 'syt' || sub === 'snare')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.74
@@ -9298,7 +9302,7 @@ function Caf2FluorideReservoir() {
   const fluTap = insideTap('mouth', 'mouth', undefined, 'fluseed')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'fluseed' || sub === 'lattice' || sub === 'apatite' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'caf2' || sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'fluseed' || sub === 'lattice' || sub === 'apatite' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.72
@@ -9334,7 +9338,7 @@ function Nkcc1ChlorideImporter() {
   const kccTap = insideTap('brain', 'brain', undefined, 'kcc2')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'kcc2' || sub === 'clion' || sub === 'gephyrin' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'nkcc1' || sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'kcc2' || sub === 'clion' || sub === 'gephyrin' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.76
@@ -9382,7 +9386,7 @@ function ErkNuclearRunBeads() {
   const rasTap = insideTap('vessels', 'lungs', undefined, 'rasmapk')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'rasmapk' || sub === 'fgfr' || sub === 'fgfbind' || sub === 'sulfation')
+  const on = part === 'lungs' && (sub === 'erk' || sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'rasmapk' || sub === 'fgfr' || sub === 'fgfbind' || sub === 'sulfation')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.68
@@ -9418,7 +9422,7 @@ function Snap25SnareHelix() {
   const m13Tap = insideTap('ears', 'ears', undefined, 'munc13')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'munc13' || sub === 'munc18' || sub === 'complexin' || sub === 'snare')
+  const on = part === 'ears' && (sub === 'snap25' || sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'munc13' || sub === 'munc18' || sub === 'complexin' || sub === 'snare')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.76
@@ -9463,7 +9467,7 @@ function FluorideReleaseMist() {
   const cafTap = insideTap('mouth', 'mouth', undefined, 'caf2')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'caf2' || sub === 'fluseed' || sub === 'lattice' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'frelease' || sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'caf2' || sub === 'fluseed' || sub === 'lattice' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.74
@@ -9499,7 +9503,7 @@ function EclEquilibriumGlow() {
   const nkccTap = insideTap('brain', 'brain', undefined, 'nkcc1')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'nkcc1' || sub === 'kcc2' || sub === 'clion' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'ecl' || sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'nkcc1' || sub === 'kcc2' || sub === 'clion' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.78
@@ -9547,7 +9551,7 @@ function CrebGeneSwitchPads() {
   const erkTap = insideTap('vessels', 'lungs', undefined, 'erk')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'erk' || sub === 'rasmapk' || sub === 'fgfr' || sub === 'fgfbind')
+  const on = part === 'lungs' && (sub === 'creb' || sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'erk' || sub === 'rasmapk' || sub === 'fgfr' || sub === 'fgfbind')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.7
@@ -9583,7 +9587,7 @@ function VampVesicleHelix() {
   const snapTap = insideTap('ears', 'ears', undefined, 'snap25')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'snap25' || sub === 'munc13' || sub === 'munc18' || sub === 'snare')
+  const on = part === 'ears' && (sub === 'vamp' || sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'snap25' || sub === 'munc13' || sub === 'munc18' || sub === 'snare')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.78
@@ -9628,7 +9632,7 @@ function AcidBufferHalo() {
   const frTap = insideTap('mouth', 'mouth', undefined, 'frelease')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'frelease' || sub === 'caf2' || sub === 'fluseed' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'acidbuf' || sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'frelease' || sub === 'caf2' || sub === 'fluseed' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.76
@@ -9676,7 +9680,7 @@ function ShuntInhibitionVeil() {
   const eclTap = insideTap('brain', 'brain', undefined, 'ecl')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'ecl' || sub === 'nkcc1' || sub === 'kcc2' || sub === 'clion')
+  const on = part === 'brain' && (sub === 'shunt' || sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'ecl' || sub === 'nkcc1' || sub === 'kcc2' || sub === 'clion')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.8
@@ -9722,7 +9726,7 @@ function FosImmediateGeneBurst() {
   const crebTap = insideTap('vessels', 'lungs', undefined, 'creb')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'creb' || sub === 'erk' || sub === 'rasmapk' || sub === 'fgfr')
+  const on = part === 'lungs' && (sub === 'fos' || sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'creb' || sub === 'erk' || sub === 'rasmapk' || sub === 'fgfr')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.72
@@ -9758,7 +9762,7 @@ function FusionPoreRing() {
   const vampTap = insideTap('ears', 'ears', undefined, 'vamp')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'vamp' || sub === 'snap25' || sub === 'munc13' || sub === 'snare')
+  const on = part === 'ears' && (sub === 'fport' || sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'vamp' || sub === 'snap25' || sub === 'munc13' || sub === 'snare')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.8
@@ -9805,7 +9809,7 @@ function PhGuardSurfaceShield() {
   const abTap = insideTap('mouth', 'mouth', undefined, 'acidbuf')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'acidbuf' || sub === 'frelease' || sub === 'caf2' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'phguard' || sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'acidbuf' || sub === 'frelease' || sub === 'caf2' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.78
@@ -9844,7 +9848,7 @@ function IldHushLevelPad() {
   const shuntTap = insideTap('brain', 'brain', undefined, 'shunt')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'shunt' || sub === 'ecl' || sub === 'nkcc1' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'ildhush' || sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'shunt' || sub === 'ecl' || sub === 'nkcc1' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.82
@@ -9892,7 +9896,7 @@ function JunPartnerGeneBeads() {
   const fosTap = insideTap('vessels', 'lungs', undefined, 'fos')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'fos' || sub === 'creb' || sub === 'erk' || sub === 'rasmapk')
+  const on = part === 'lungs' && (sub === 'jun' || sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'fos' || sub === 'creb' || sub === 'erk' || sub === 'rasmapk')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.74
@@ -9928,7 +9932,7 @@ function GlutamateEffluxSpray() {
   const fportTap = insideTap('ears', 'ears', undefined, 'fport')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'fport' || sub === 'vamp' || sub === 'snap25' || sub === 'snare')
+  const on = part === 'ears' && (sub === 'glutout' || sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'fport' || sub === 'vamp' || sub === 'snap25' || sub === 'snare')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.82
@@ -9972,7 +9976,7 @@ function ReminLockCrystalSeal() {
   const phTap = insideTap('mouth', 'mouth', undefined, 'phguard')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'phguard' || sub === 'acidbuf' || sub === 'frelease' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'reminlock' || sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'phguard' || sub === 'acidbuf' || sub === 'frelease' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.8
@@ -10008,7 +10012,7 @@ function SideBiasLevelTilt() {
   const hushTap = insideTap('brain', 'brain', undefined, 'ildhush')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'ildhush' || sub === 'shunt' || sub === 'ecl' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'sidebias' || sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'ildhush' || sub === 'shunt' || sub === 'ecl' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.84
@@ -10056,7 +10060,7 @@ function Ap1TranscriptionDimer() {
   const junTap = insideTap('vessels', 'lungs', undefined, 'jun')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'jun' || sub === 'fos' || sub === 'creb' || sub === 'erk')
+  const on = part === 'lungs' && (sub === 'ap1' || sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'jun' || sub === 'fos' || sub === 'creb' || sub === 'erk')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.76
@@ -10101,7 +10105,7 @@ function SpilloverCleftMist() {
   const glutTap = insideTap('ears', 'ears', undefined, 'glutout')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'glutout' || sub === 'fport' || sub === 'vamp' || sub === 'snap25')
+  const on = part === 'ears' && (sub === 'spill' || sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'glutout' || sub === 'fport' || sub === 'vamp' || sub === 'snap25')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.84
@@ -10146,7 +10150,7 @@ function ChalkHealRebuildGlaze() {
   const lockTap = insideTap('mouth', 'mouth', undefined, 'reminlock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'reminlock' || sub === 'phguard' || sub === 'acidbuf' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'chalkheal' || sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'reminlock' || sub === 'phguard' || sub === 'acidbuf' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.82
@@ -10185,7 +10189,7 @@ function SpaceCodePlaceMap() {
   const sideTap = insideTap('brain', 'brain', undefined, 'sidebias')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'sidebias' || sub === 'ildhush' || sub === 'shunt' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'spacecode' || sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'sidebias' || sub === 'ildhush' || sub === 'shunt' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.86
@@ -10230,7 +10234,7 @@ function TxnProgramGeneRibbon() {
   const ap1Tap = insideTap('vessels', 'lungs', undefined, 'ap1')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'ap1' || sub === 'jun' || sub === 'fos' || sub === 'creb')
+  const on = part === 'lungs' && (sub === 'txnprog' || sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'ap1' || sub === 'jun' || sub === 'fos' || sub === 'creb')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.78
@@ -10266,7 +10270,7 @@ function ExtrasynapticCatchPads() {
   const spillTap = insideTap('ears', 'ears', undefined, 'spill')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'spill' || sub === 'glutout' || sub === 'fport' || sub === 'vamp')
+  const on = part === 'ears' && (sub === 'extrasyn' || sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'spill' || sub === 'glutout' || sub === 'fport' || sub === 'vamp')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.86
@@ -10310,7 +10314,7 @@ function EnamelShineGlossFilm() {
   const healTap = insideTap('mouth', 'mouth', undefined, 'chalkheal')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'chalkheal' || sub === 'reminlock' || sub === 'phguard' || sub === 'remin')
+  const on = part === 'mouth' && (sub === 'enamelshine' || sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'chalkheal' || sub === 'reminlock' || sub === 'phguard' || sub === 'remin')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.84
@@ -10349,7 +10353,7 @@ function WhereCueSpaceBeacon() {
   const spaceTap = insideTap('brain', 'brain', undefined, 'spacecode')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacecode' || sub === 'sidebias' || sub === 'ildhush' || sub === 'lso')
+  const on = part === 'brain' && (sub === 'wherecue' || sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'spacecode' || sub === 'sidebias' || sub === 'ildhush' || sub === 'lso')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.88
@@ -10397,7 +10401,7 @@ function MatrixGeneCollagenCue() {
   const txnTap = insideTap('vessels', 'lungs', undefined, 'txnprog')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'txnprog' || sub === 'ap1' || sub === 'jun' || sub === 'fos')
+  const on = part === 'lungs' && (sub === 'matrixgene' || sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'txnprog' || sub === 'ap1' || sub === 'jun' || sub === 'fos')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.8
@@ -10433,7 +10437,7 @@ function NmdaExtraSlowPads() {
   const extraTap = insideTap('ears', 'ears', undefined, 'extrasyn')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'extrasyn' || sub === 'spill' || sub === 'glutout' || sub === 'fport')
+  const on = part === 'ears' && (sub === 'nmdaextra' || sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'extrasyn' || sub === 'spill' || sub === 'glutout' || sub === 'fport')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.88
@@ -10477,7 +10481,7 @@ function HardFaceEnamelCap() {
   const shineTap = insideTap('mouth', 'mouth', undefined, 'enamelshine')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'enamelshine' || sub === 'chalkheal' || sub === 'reminlock' || sub === 'phguard')
+  const on = part === 'mouth' && (sub === 'hardface' || sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'enamelshine' || sub === 'chalkheal' || sub === 'reminlock' || sub === 'phguard')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.86
@@ -10525,7 +10529,7 @@ function AuditorySpaceField() {
   const whereTap = insideTap('brain', 'brain', undefined, 'wherecue')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'wherecue' || sub === 'spacecode' || sub === 'sidebias' || sub === 'ildhush')
+  const on = part === 'brain' && (sub === 'audspace' || sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'wherecue' || sub === 'spacecode' || sub === 'sidebias' || sub === 'ildhush')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.9
@@ -10571,7 +10575,7 @@ function CollagenSynthesisLoom() {
   const matTap = insideTap('vessels', 'lungs', undefined, 'matrixgene')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'matrixgene' || sub === 'txnprog' || sub === 'ap1' || sub === 'jun')
+  const on = part === 'lungs' && (sub === 'collsyn' || sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'matrixgene' || sub === 'txnprog' || sub === 'ap1' || sub === 'jun')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.82
@@ -10607,7 +10611,7 @@ function ExtraCaSparkMist() {
   const nmdaTap = insideTap('ears', 'ears', undefined, 'nmdaextra')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'nmdaextra' || sub === 'extrasyn' || sub === 'spill' || sub === 'glutout')
+  const on = part === 'ears' && (sub === 'caextra' || sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'nmdaextra' || sub === 'extrasyn' || sub === 'spill' || sub === 'glutout')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.9
@@ -10651,7 +10655,7 @@ function AcidResistShell() {
   const hardTap = insideTap('mouth', 'mouth', undefined, 'hardface')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'hardface' || sub === 'enamelshine' || sub === 'chalkheal' || sub === 'reminlock')
+  const on = part === 'mouth' && (sub === 'acidresist' || sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'hardface' || sub === 'enamelshine' || sub === 'chalkheal' || sub === 'reminlock')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.88
@@ -10690,7 +10694,7 @@ function LocationMapGrid() {
   const audTap = insideTap('brain', 'brain', undefined, 'audspace')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'audspace' || sub === 'wherecue' || sub === 'spacecode' || sub === 'sidebias')
+  const on = part === 'brain' && (sub === 'locmap' || sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'audspace' || sub === 'wherecue' || sub === 'spacecode' || sub === 'sidebias')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.92
@@ -10735,7 +10739,7 @@ function FiberAssembleLattice() {
   const colTap = insideTap('vessels', 'lungs', undefined, 'collsyn')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'collsyn' || sub === 'matrixgene' || sub === 'txnprog' || sub === 'ap1')
+  const on = part === 'lungs' && (sub === 'fibassemble' || sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'collsyn' || sub === 'matrixgene' || sub === 'txnprog' || sub === 'ap1')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.84
@@ -10771,7 +10775,7 @@ function PlasticTuneGainKnob() {
   const caTap = insideTap('ears', 'ears', undefined, 'caextra')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'caextra' || sub === 'nmdaextra' || sub === 'extrasyn' || sub === 'spill')
+  const on = part === 'ears' && (sub === 'plastictune' || sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'caextra' || sub === 'nmdaextra' || sub === 'extrasyn' || sub === 'spill')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.92
@@ -10818,7 +10822,7 @@ function FluorArmorCoat() {
   const arTap = insideTap('mouth', 'mouth', undefined, 'acidresist')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'acidresist' || sub === 'hardface' || sub === 'enamelshine' || sub === 'chalkheal')
+  const on = part === 'mouth' && (sub === 'fluorarmor' || sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'acidresist' || sub === 'hardface' || sub === 'enamelshine' || sub === 'chalkheal')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.9
@@ -10857,7 +10861,7 @@ function HemifieldSidePanel() {
   const locTap = insideTap('brain', 'brain', undefined, 'locmap')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'locmap' || sub === 'audspace' || sub === 'wherecue' || sub === 'spacecode')
+  const on = part === 'brain' && (sub === 'hemifield' || sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'locmap' || sub === 'audspace' || sub === 'wherecue' || sub === 'spacecode')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.94
@@ -10893,7 +10897,7 @@ function CrosslinkPinLattice() {
   const fibTap = insideTap('vessels', 'lungs', undefined, 'fibassemble')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'fibassemble' || sub === 'collsyn' || sub === 'matrixgene' || sub === 'txnprog')
+  const on = part === 'lungs' && (sub === 'crosslink' || sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'fibassemble' || sub === 'collsyn' || sub === 'matrixgene' || sub === 'txnprog')
   useFrame(() => { root.current.visible = world.peel > 0.86; mat.opacity = on ? 0.58 : 0.1; mat.emissiveIntensity = on ? 0.7 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.494, 1.804, 0.274]}>
@@ -10914,7 +10918,7 @@ function GainSetDialBead() {
   const plasTap = insideTap('ears', 'ears', undefined, 'plastictune')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'plastictune' || sub === 'caextra' || sub === 'nmdaextra' || sub === 'extrasyn')
+  const on = part === 'ears' && (sub === 'gainset' || sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'plastictune' || sub === 'caextra' || sub === 'nmdaextra' || sub === 'extrasyn')
   useFrame(() => { root.current.visible = world.peel > 0.94; mat.emissiveIntensity = on ? 0.76 + life.soundRipple * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3115, 2.868, -0.0245]}>
@@ -10932,7 +10936,7 @@ function PlaqueBlockBarrier() {
   const faTap = insideTap('mouth', 'mouth', undefined, 'fluorarmor')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'fluorarmor' || sub === 'acidresist' || sub === 'hardface' || sub === 'enamelshine')
+  const on = part === 'mouth' && (sub === 'plaqueblock' || sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'fluorarmor' || sub === 'acidresist' || sub === 'hardface' || sub === 'enamelshine')
   useFrame(() => { root.current.visible = world.peel > 0.92; mat.opacity = on ? 0.56 : 0.1; mat.emissiveIntensity = on ? 0.64 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.076, 2.704, 0.478]}>
@@ -10952,7 +10956,7 @@ function LateralityChooser() {
   const hemiTap = insideTap('brain', 'brain', undefined, 'hemifield')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'hemifield' || sub === 'locmap' || sub === 'audspace' || sub === 'wherecue')
+  const on = part === 'brain' && (sub === 'laterality' || sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'hemifield' || sub === 'locmap' || sub === 'audspace' || sub === 'wherecue')
   useFrame(() => { root.current.visible = world.peel > 0.96; mat.emissiveIntensity = on ? 0.78 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.15, 2.856, -0.062]}>
@@ -10972,7 +10976,7 @@ function BasementSheetWeave() {
   const xlTap = insideTap('vessels', 'lungs', undefined, 'crosslink')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'crosslink' || sub === 'fibassemble' || sub === 'collsyn' || sub === 'matrixgene')
+  const on = part === 'lungs' && (sub === 'basesheet' || sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'crosslink' || sub === 'fibassemble' || sub === 'collsyn' || sub === 'matrixgene')
   useFrame(() => { root.current.visible = world.peel > 0.88; mat.opacity = on ? 0.54 : 0.1; mat.emissiveIntensity = on ? 0.68 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.496, 1.806, 0.276]}>
@@ -10991,7 +10995,7 @@ function EndbulbGainMeter() {
   const gainTap = insideTap('ears', 'ears', undefined, 'gainset')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'gainset' || sub === 'plastictune' || sub === 'caextra' || sub === 'nmdaextra')
+  const on = part === 'ears' && (sub === 'endgain' || sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'gainset' || sub === 'plastictune' || sub === 'caextra' || sub === 'nmdaextra')
   useFrame(() => { root.current.visible = world.peel > 0.96; mat.emissiveIntensity = on ? 0.74 + life.soundRipple * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.311, 2.869, -0.024]}>
@@ -11010,7 +11014,7 @@ function SugarGuardFilm() {
   const pbTap = insideTap('mouth', 'mouth', undefined, 'plaqueblock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'plaqueblock' || sub === 'fluorarmor' || sub === 'acidresist' || sub === 'hardface')
+  const on = part === 'mouth' && (sub === 'sugarguard' || sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'plaqueblock' || sub === 'fluorarmor' || sub === 'acidresist' || sub === 'hardface')
   useFrame(() => { root.current.visible = world.peel > 0.94; mat.opacity = on ? 0.54 : 0.1; mat.emissiveIntensity = on ? 0.62 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.077, 2.705, 0.48]}>
@@ -11028,7 +11032,7 @@ function SideSelectArrow() {
   const latTap = insideTap('brain', 'brain', undefined, 'laterality')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'laterality' || sub === 'hemifield' || sub === 'locmap' || sub === 'audspace')
+  const on = part === 'brain' && (sub === 'sideselect' || sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'laterality' || sub === 'hemifield' || sub === 'locmap' || sub === 'audspace')
   useFrame(() => { root.current.visible = world.peel > 0.98; mat.emissiveIntensity = on ? 0.8 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.155, 2.854, -0.064]}>
@@ -11047,7 +11051,7 @@ function SheetSealEpiPads() {
   const baseTap = insideTap('vessels', 'lungs', undefined, 'basesheet')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'basesheet' || sub === 'crosslink' || sub === 'fibassemble' || sub === 'collsyn')
+  const on = part === 'lungs' && (sub === 'sheetseal' || sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'basesheet' || sub === 'crosslink' || sub === 'fibassemble' || sub === 'collsyn')
   useFrame(() => { root.current.visible = world.peel > 0.9; mat.opacity = on ? 0.52 : 0.1; mat.emissiveIntensity = on ? 0.66 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.498, 1.808, 0.278]}>
@@ -11066,7 +11070,7 @@ function SpikeAmpBarBeads() {
   const endTap = insideTap('ears', 'ears', undefined, 'endgain')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'endgain' || sub === 'gainset' || sub === 'plastictune' || sub === 'caextra')
+  const on = part === 'ears' && (sub === 'spikeamp' || sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'endgain' || sub === 'gainset' || sub === 'plastictune' || sub === 'caextra')
   useFrame(() => { root.current.visible = world.peel > 0.98; mat.emissiveIntensity = on ? 0.72 + life.soundRipple * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3105, 2.87, -0.0235]}>
@@ -11085,7 +11089,7 @@ function MealGuardCanopy() {
   const sgTap = insideTap('mouth', 'mouth', undefined, 'sugarguard')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'sugarguard' || sub === 'plaqueblock' || sub === 'fluorarmor' || sub === 'acidresist')
+  const on = part === 'mouth' && (sub === 'mealguard' || sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'sugarguard' || sub === 'plaqueblock' || sub === 'fluorarmor' || sub === 'acidresist')
   useFrame(() => { root.current.visible = world.peel > 0.96; mat.opacity = on ? 0.52 : 0.1; mat.emissiveIntensity = on ? 0.6 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.078, 2.706, 0.482]}>
@@ -11103,7 +11107,7 @@ function WhereLockBeacon() {
   const sideTap = insideTap('brain', 'brain', undefined, 'sideselect')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'sideselect' || sub === 'laterality' || sub === 'hemifield' || sub === 'locmap')
+  const on = part === 'brain' && (sub === 'wherelock' || sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'sideselect' || sub === 'laterality' || sub === 'hemifield' || sub === 'locmap')
   useFrame(() => { root.current.visible = world.peel > 0.995; mat.emissiveIntensity = on ? 0.82 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.16, 2.852, -0.066]}>
@@ -11122,7 +11126,7 @@ function SealClampEpiRings() {
   const sealTap = insideTap('vessels', 'lungs', undefined, 'sheetseal')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'sheetseal' || sub === 'basesheet' || sub === 'crosslink' || sub === 'fibassemble')
+  const on = part === 'lungs' && (sub === 'sealclamp' || sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'sheetseal' || sub === 'basesheet' || sub === 'crosslink' || sub === 'fibassemble')
   useFrame(() => { root.current.visible = world.peel > 0.92; mat.opacity = on ? 0.5 : 0.1; mat.emissiveIntensity = on ? 0.64 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.5, 1.81, 0.28]}>
@@ -11141,7 +11145,7 @@ function BushyDriveSparks() {
   const ampTap = insideTap('ears', 'ears', undefined, 'spikeamp')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'spikeamp' || sub === 'endgain' || sub === 'gainset' || sub === 'plastictune')
+  const on = part === 'ears' && (sub === 'bushydrive' || sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'spikeamp' || sub === 'endgain' || sub === 'gainset' || sub === 'plastictune')
   useFrame(() => { root.current.visible = world.peel > 0.99; mat.emissiveIntensity = on ? 0.7 + life.soundRipple * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.31, 2.871, -0.023]}>
@@ -11160,7 +11164,7 @@ function BiteGuardRim() {
   const mealTap = insideTap('mouth', 'mouth', undefined, 'mealguard')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'mealguard' || sub === 'sugarguard' || sub === 'plaqueblock' || sub === 'fluorarmor')
+  const on = part === 'mouth' && (sub === 'biteguard' || sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'mealguard' || sub === 'sugarguard' || sub === 'plaqueblock' || sub === 'fluorarmor')
   useFrame(() => { root.current.visible = world.peel > 0.97; mat.opacity = on ? 0.5 : 0.1; mat.emissiveIntensity = on ? 0.58 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.079, 2.707, 0.484]}>
@@ -11178,7 +11182,7 @@ function PlaceLockPin() {
   const lockTap = insideTap('brain', 'brain', undefined, 'wherelock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'wherelock' || sub === 'sideselect' || sub === 'laterality' || sub === 'hemifield')
+  const on = part === 'brain' && (sub === 'placelock' || sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'wherelock' || sub === 'sideselect' || sub === 'laterality' || sub === 'hemifield')
   useFrame(() => { root.current.visible = world.peel > 0.998; mat.emissiveIntensity = on ? 0.84 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.165, 2.85, -0.068]}>
@@ -11197,7 +11201,7 @@ function EdgeGlueSealBeads() {
   const clampTap = insideTap('vessels', 'lungs', undefined, 'sealclamp')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'sealclamp' || sub === 'sheetseal' || sub === 'basesheet' || sub === 'crosslink')
+  const on = part === 'lungs' && (sub === 'edgeglue' || sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'sealclamp' || sub === 'sheetseal' || sub === 'basesheet' || sub === 'crosslink')
   useFrame(() => { root.current.visible = world.peel > 0.94; mat.opacity = on ? 0.48 : 0.1; mat.emissiveIntensity = on ? 0.62 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.502, 1.812, 0.282]}>
@@ -11216,7 +11220,7 @@ function TimingPushPulse() {
   const driveTap = insideTap('ears', 'ears', undefined, 'bushydrive')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'bushydrive' || sub === 'spikeamp' || sub === 'endgain' || sub === 'gainset')
+  const on = part === 'ears' && (sub === 'timingpush' || sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'bushydrive' || sub === 'spikeamp' || sub === 'endgain' || sub === 'gainset')
   useFrame(() => { root.current.visible = world.peel > 0.992; mat.emissiveIntensity = on ? 0.68 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3095, 2.872, -0.0225]}>
@@ -11235,7 +11239,7 @@ function ChewShieldCap() {
   const biteTap = insideTap('mouth', 'mouth', undefined, 'biteguard')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'biteguard' || sub === 'mealguard' || sub === 'sugarguard' || sub === 'plaqueblock')
+  const on = part === 'mouth' && (sub === 'chewshield' || sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'biteguard' || sub === 'mealguard' || sub === 'sugarguard' || sub === 'plaqueblock')
   useFrame(() => { root.current.visible = world.peel > 0.98; mat.opacity = on ? 0.48 : 0.1; mat.emissiveIntensity = on ? 0.56 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.08, 2.708, 0.486]}>
@@ -11253,7 +11257,7 @@ function MapAnchorStub() {
   const placeTap = insideTap('brain', 'brain', undefined, 'placelock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'placelock' || sub === 'wherelock' || sub === 'sideselect' || sub === 'laterality')
+  const on = part === 'brain' && (sub === 'mapanchor' || sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'placelock' || sub === 'wherelock' || sub === 'sideselect' || sub === 'laterality')
   useFrame(() => { root.current.visible = world.peel > 0.999; mat.emissiveIntensity = on ? 0.86 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.17, 2.848, -0.07]}>
@@ -11272,7 +11276,7 @@ function RimWeldBarrierSeam() {
   const glueTap = insideTap('vessels', 'lungs', undefined, 'edgeglue')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'edgeglue' || sub === 'sealclamp' || sub === 'sheetseal' || sub === 'basesheet')
+  const on = part === 'lungs' && (sub === 'rimweld' || sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'edgeglue' || sub === 'sealclamp' || sub === 'sheetseal' || sub === 'basesheet')
   useFrame(() => { root.current.visible = world.peel > 0.95; mat.opacity = on ? 0.46 : 0.1; mat.emissiveIntensity = on ? 0.6 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.504, 1.814, 0.284]}>
@@ -11291,7 +11295,7 @@ function CoincideLockGate() {
   const pushTap = insideTap('ears', 'ears', undefined, 'timingpush')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'timingpush' || sub === 'bushydrive' || sub === 'spikeamp' || sub === 'endgain')
+  const on = part === 'ears' && (sub === 'coincidelock' || sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'timingpush' || sub === 'bushydrive' || sub === 'spikeamp' || sub === 'endgain')
   useFrame(() => { root.current.visible = world.peel > 0.994; mat.emissiveIntensity = on ? 0.66 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.309, 2.873, -0.022]}>
@@ -11309,7 +11313,7 @@ function GrindPadWearPlate() {
   const chewTap = insideTap('mouth', 'mouth', undefined, 'chewshield')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'chewshield' || sub === 'biteguard' || sub === 'mealguard' || sub === 'sugarguard')
+  const on = part === 'mouth' && (sub === 'grindpad' || sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'chewshield' || sub === 'biteguard' || sub === 'mealguard' || sub === 'sugarguard')
   useFrame(() => { root.current.visible = world.peel > 0.985; mat.opacity = on ? 0.46 : 0.1; mat.emissiveIntensity = on ? 0.54 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.081, 2.709, 0.488]}>
@@ -11327,7 +11331,7 @@ function GridStakePeg() {
   const mapTap = insideTap('brain', 'brain', undefined, 'mapanchor')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'mapanchor' || sub === 'placelock' || sub === 'wherelock' || sub === 'sideselect')
+  const on = part === 'brain' && (sub === 'gridstake' || sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'mapanchor' || sub === 'placelock' || sub === 'wherelock' || sub === 'sideselect')
   useFrame(() => { root.current.visible = world.peel > 0.9995; mat.emissiveIntensity = on ? 0.88 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.175, 2.846, -0.072]}>
@@ -11346,7 +11350,7 @@ function SeamCureBarrierFilm() {
   const weldTap = insideTap('vessels', 'lungs', undefined, 'rimweld')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'rimweld' || sub === 'edgeglue' || sub === 'sealclamp' || sub === 'sheetseal')
+  const on = part === 'lungs' && (sub === 'seamcure' || sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'rimweld' || sub === 'edgeglue' || sub === 'sealclamp' || sub === 'sheetseal')
   useFrame(() => { root.current.visible = world.peel > 0.96; mat.opacity = on ? 0.44 : 0.1; mat.emissiveIntensity = on ? 0.58 + life.breath * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.506, 1.816, 0.286]}>
@@ -11364,7 +11368,7 @@ function BeatSnapTimingClick() {
   const coinTap = insideTap('ears', 'ears', undefined, 'coincidelock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'coincidelock' || sub === 'timingpush' || sub === 'bushydrive' || sub === 'spikeamp')
+  const on = part === 'ears' && (sub === 'beatsnap' || sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'coincidelock' || sub === 'timingpush' || sub === 'bushydrive' || sub === 'spikeamp')
   useFrame(() => { root.current.visible = world.peel > 0.996; mat.emissiveIntensity = on ? 0.64 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3085, 2.874, -0.0215]}>
@@ -11383,7 +11387,7 @@ function ForceFaceLoadCap() {
   const grindTap = insideTap('mouth', 'mouth', undefined, 'grindpad')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'grindpad' || sub === 'chewshield' || sub === 'biteguard' || sub === 'mealguard')
+  const on = part === 'mouth' && (sub === 'forceface' || sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'grindpad' || sub === 'chewshield' || sub === 'biteguard' || sub === 'mealguard')
   useFrame(() => { root.current.visible = world.peel > 0.99; mat.opacity = on ? 0.44 : 0.1; mat.emissiveIntensity = on ? 0.52 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.082, 2.71, 0.49]}>
@@ -11401,7 +11405,7 @@ function PlacePegGridPin() {
   const stakeTap = insideTap('brain', 'brain', undefined, 'gridstake')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'gridstake' || sub === 'mapanchor' || sub === 'placelock' || sub === 'wherelock')
+  const on = part === 'brain' && (sub === 'placepeg' || sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'gridstake' || sub === 'mapanchor' || sub === 'placelock' || sub === 'wherelock')
   useFrame(() => { root.current.visible = world.peel > 0.9997; mat.emissiveIntensity = on ? 0.9 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.18, 2.844, -0.074]}>
@@ -11420,7 +11424,7 @@ function FlexSkinBreathFilm() {
   const cureTap = insideTap('vessels', 'lungs', undefined, 'seamcure')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'seamcure' || sub === 'rimweld' || sub === 'edgeglue' || sub === 'sealclamp')
+  const on = part === 'lungs' && (sub === 'flexskin' || sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'seamcure' || sub === 'rimweld' || sub === 'edgeglue' || sub === 'sealclamp')
   useFrame(() => { root.current.visible = world.peel > 0.97; mat.opacity = on ? 0.42 : 0.1; mat.emissiveIntensity = on ? 0.56 + life.breath * 0.1 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.508, 1.818, 0.288]}>
@@ -11438,7 +11442,7 @@ function ZeroLatTimingNull() {
   const snapTap = insideTap('ears', 'ears', undefined, 'beatsnap')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'beatsnap' || sub === 'coincidelock' || sub === 'timingpush' || sub === 'bushydrive')
+  const on = part === 'ears' && (sub === 'zerolat' || sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'beatsnap' || sub === 'coincidelock' || sub === 'timingpush' || sub === 'bushydrive')
   useFrame(() => { root.current.visible = world.peel > 0.997; mat.emissiveIntensity = on ? 0.62 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.308, 2.875, -0.021]}>
@@ -11457,7 +11461,7 @@ function BiteBraceLoadRing() {
   const forceTap = insideTap('mouth', 'mouth', undefined, 'forceface')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'forceface' || sub === 'grindpad' || sub === 'chewshield' || sub === 'biteguard')
+  const on = part === 'mouth' && (sub === 'bitebrace' || sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'forceface' || sub === 'grindpad' || sub === 'chewshield' || sub === 'biteguard')
   useFrame(() => { root.current.visible = world.peel > 0.992; mat.opacity = on ? 0.42 : 0.1; mat.emissiveIntensity = on ? 0.5 + life.chew * 0.08 : 0.12; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.083, 2.711, 0.492]}>
@@ -11475,7 +11479,7 @@ function CellFixMapBolt() {
   const pegTap = insideTap('brain', 'brain', undefined, 'placepeg')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'placepeg' || sub === 'gridstake' || sub === 'mapanchor' || sub === 'placelock')
+  const on = part === 'brain' && (sub === 'cellfix' || sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'placepeg' || sub === 'gridstake' || sub === 'mapanchor' || sub === 'placelock')
   useFrame(() => { root.current.visible = world.peel > 0.9998; mat.emissiveIntensity = on ? 0.92 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.185, 2.842, -0.076]}>
@@ -11494,7 +11498,7 @@ function GasPassBarrierLane() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'flexskin')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'flexskin' || sub === 'seamcure' || sub === 'rimweld' || sub === 'edgeglue')
+  const on = part === 'lungs' && (sub === 'gaspass' || sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'flexskin' || sub === 'seamcure' || sub === 'rimweld' || sub === 'edgeglue')
   useFrame(() => { root.current.visible = world.peel > 0.975; mat.opacity = on ? 0.40 : 0.1; mat.emissiveIntensity = on ? 0.54 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.51, 1.82, 0.29]}>
@@ -11515,7 +11519,7 @@ function PhaseFitAlignBeads() {
   const parentTap = insideTap('ears', 'ears', undefined, 'zerolat')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'zerolat' || sub === 'beatsnap' || sub === 'coincidelock' || sub === 'timingpush')
+  const on = part === 'ears' && (sub === 'phasefit' || sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'zerolat' || sub === 'beatsnap' || sub === 'coincidelock' || sub === 'timingpush')
   useFrame(() => { root.current.visible = world.peel > 0.998; mat.emissiveIntensity = on ? 0.58 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3075, 2.876, -0.0205]}>
@@ -11535,7 +11539,7 @@ function AxisRingBiteGuide() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'bitebrace')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'bitebrace' || sub === 'forceface' || sub === 'grindpad' || sub === 'chewshield')
+  const on = part === 'mouth' && (sub === 'axisring' || sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'bitebrace' || sub === 'forceface' || sub === 'grindpad' || sub === 'chewshield')
   useFrame(() => { root.current.visible = world.peel > 0.994; mat.opacity = on ? 0.38 : 0.1; mat.emissiveIntensity = on ? 0.50 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.084, 2.712, 0.494]}>
@@ -11556,7 +11560,7 @@ function CellSealMapCap() {
   const parentTap = insideTap('brain', 'brain', undefined, 'cellfix')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'cellfix' || sub === 'placepeg' || sub === 'gridstake' || sub === 'mapanchor')
+  const on = part === 'brain' && (sub === 'cellseal' || sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'cellfix' || sub === 'placepeg' || sub === 'gridstake' || sub === 'mapanchor')
   useFrame(() => { root.current.visible = world.peel > 0.99985; mat.emissiveIntensity = on ? 0.92 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.19, 2.84, -0.078]}>
@@ -11577,7 +11581,7 @@ function O2LaneExchangePath() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'gaspass')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gaspass' || sub === 'flexskin' || sub === 'seamcure' || sub === 'rimweld')
+  const on = part === 'lungs' && (sub === 'o2lane' || sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'gaspass' || sub === 'flexskin' || sub === 'seamcure' || sub === 'rimweld')
   useFrame(() => { root.current.visible = world.peel > 0.98; mat.opacity = on ? 0.38 : 0.1; mat.emissiveIntensity = on ? 0.52 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.512, 1.822, 0.292]}>
@@ -11598,7 +11602,7 @@ function SyncPadBeatPad() {
   const parentTap = insideTap('ears', 'ears', undefined, 'phasefit')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'phasefit' || sub === 'zerolat' || sub === 'beatsnap' || sub === 'coincidelock')
+  const on = part === 'ears' && (sub === 'syncpad' || sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'phasefit' || sub === 'zerolat' || sub === 'beatsnap' || sub === 'coincidelock')
   useFrame(() => { root.current.visible = world.peel > 0.9985; mat.emissiveIntensity = on ? 0.56 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.307, 2.877, -0.02]}>
@@ -11619,7 +11623,7 @@ function BiteAxisForceLine() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'axisring')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'axisring' || sub === 'bitebrace' || sub === 'forceface' || sub === 'grindpad')
+  const on = part === 'mouth' && (sub === 'biteaxis' || sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'axisring' || sub === 'bitebrace' || sub === 'forceface' || sub === 'grindpad')
   useFrame(() => { root.current.visible = world.peel > 0.995; mat.opacity = on ? 0.36 : 0.1; mat.emissiveIntensity = on ? 0.48 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.085, 2.713, 0.496]}>
@@ -11640,7 +11644,7 @@ function MapCellPlaceBox() {
   const parentTap = insideTap('brain', 'brain', undefined, 'cellseal')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'cellseal' || sub === 'cellfix' || sub === 'placepeg' || sub === 'gridstake')
+  const on = part === 'brain' && (sub === 'mapcell' || sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'cellseal' || sub === 'cellfix' || sub === 'placepeg' || sub === 'gridstake')
   useFrame(() => { root.current.visible = world.peel > 0.9999; mat.emissiveIntensity = on ? 0.94 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.195, 2.838, -0.08]}>
@@ -11661,7 +11665,7 @@ function TransferOkBarrierDone() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'o2lane')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'o2lane' || sub === 'gaspass' || sub === 'flexskin' || sub === 'seamcure')
+  const on = part === 'lungs' && (sub === 'transferok' || sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'o2lane' || sub === 'gaspass' || sub === 'flexskin' || sub === 'seamcure')
   useFrame(() => { root.current.visible = world.peel > 0.985; mat.opacity = on ? 0.36 : 0.1; mat.emissiveIntensity = on ? 0.50 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.514, 1.824, 0.294]}>
@@ -11681,7 +11685,7 @@ function LatLockTimingSeal() {
   const parentTap = insideTap('ears', 'ears', undefined, 'syncpad')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'syncpad' || sub === 'phasefit' || sub === 'zerolat' || sub === 'beatsnap')
+  const on = part === 'ears' && (sub === 'latlock' || sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'syncpad' || sub === 'phasefit' || sub === 'zerolat' || sub === 'beatsnap')
   useFrame(() => { root.current.visible = world.peel > 0.999; mat.emissiveIntensity = on ? 0.54 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3065, 2.878, -0.0195]}>
@@ -11702,7 +11706,7 @@ function HoldFaceEnamelGrip() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'biteaxis')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'biteaxis' || sub === 'axisring' || sub === 'bitebrace' || sub === 'forceface')
+  const on = part === 'mouth' && (sub === 'holdface' || sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'biteaxis' || sub === 'axisring' || sub === 'bitebrace' || sub === 'forceface')
   useFrame(() => { root.current.visible = world.peel > 0.996; mat.opacity = on ? 0.34 : 0.1; mat.emissiveIntensity = on ? 0.46 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.086, 2.714, 0.498]}>
@@ -11723,7 +11727,7 @@ function WhereCellSpaceTag() {
   const parentTap = insideTap('brain', 'brain', undefined, 'mapcell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'mapcell' || sub === 'cellseal' || sub === 'cellfix' || sub === 'placepeg')
+  const on = part === 'brain' && (sub === 'wherecell' || sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'mapcell' || sub === 'cellseal' || sub === 'cellfix' || sub === 'placepeg')
   useFrame(() => { root.current.visible = world.peel > 0.99995; mat.emissiveIntensity = on ? 0.96 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.2, 2.836, -0.082]}>
@@ -11744,7 +11748,7 @@ function CrossCheckGasVerify() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'transferok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'transferok' || sub === 'o2lane' || sub === 'gaspass' || sub === 'flexskin')
+  const on = part === 'lungs' && (sub === 'crosscheck' || sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'transferok' || sub === 'o2lane' || sub === 'gaspass' || sub === 'flexskin')
   useFrame(() => { root.current.visible = world.peel > 0.988; mat.opacity = on ? 0.34 : 0.1; mat.emissiveIntensity = on ? 0.48 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.516, 1.826, 0.296]}>
@@ -11764,7 +11768,7 @@ function HoldLatLatencyClamp() {
   const parentTap = insideTap('ears', 'ears', undefined, 'latlock')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'latlock' || sub === 'syncpad' || sub === 'phasefit' || sub === 'zerolat')
+  const on = part === 'ears' && (sub === 'holdlat' || sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'latlock' || sub === 'syncpad' || sub === 'phasefit' || sub === 'zerolat')
   useFrame(() => { root.current.visible = world.peel > 0.9992; mat.emissiveIntensity = on ? 0.52 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.306, 2.879, -0.019]}>
@@ -11785,7 +11789,7 @@ function GripSetContactLock() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'holdface')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'holdface' || sub === 'biteaxis' || sub === 'axisring' || sub === 'bitebrace')
+  const on = part === 'mouth' && (sub === 'gripset' || sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'holdface' || sub === 'biteaxis' || sub === 'axisring' || sub === 'bitebrace')
   useFrame(() => { root.current.visible = world.peel > 0.997; mat.opacity = on ? 0.32 : 0.1; mat.emissiveIntensity = on ? 0.44 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.087, 2.715, 0.5]}>
@@ -11806,7 +11810,7 @@ function NameTagWhereLabel() {
   const parentTap = insideTap('brain', 'brain', undefined, 'wherecell')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'wherecell' || sub === 'mapcell' || sub === 'cellseal' || sub === 'cellfix')
+  const on = part === 'brain' && (sub === 'nametag' || sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'wherecell' || sub === 'mapcell' || sub === 'cellseal' || sub === 'cellfix')
   useFrame(() => { root.current.visible = world.peel > 0.99997; mat.emissiveIntensity = on ? 0.98 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.205, 2.834, -0.084]}>
@@ -11827,7 +11831,7 @@ function BarrierOkSealPass() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'crosscheck')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'crosscheck' || sub === 'transferok' || sub === 'o2lane' || sub === 'gaspass')
+  const on = part === 'lungs' && (sub === 'barrierok' || sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'crosscheck' || sub === 'transferok' || sub === 'o2lane' || sub === 'gaspass')
   useFrame(() => { root.current.visible = world.peel > 0.99; mat.opacity = on ? 0.32 : 0.1; mat.emissiveIntensity = on ? 0.46 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.518, 1.828, 0.298]}>
@@ -11848,7 +11852,7 @@ function BeatSafeTimingGuard() {
   const parentTap = insideTap('ears', 'ears', undefined, 'holdlat')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'holdlat' || sub === 'latlock' || sub === 'syncpad' || sub === 'phasefit')
+  const on = part === 'ears' && (sub === 'beatsafe' || sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'holdlat' || sub === 'latlock' || sub === 'syncpad' || sub === 'phasefit')
   useFrame(() => { root.current.visible = world.peel > 0.9994; mat.emissiveIntensity = on ? 0.50 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3055, 2.88, -0.0185]}>
@@ -11869,7 +11873,7 @@ function EnamelOkSurfaceReady() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'gripset')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'gripset' || sub === 'holdface' || sub === 'biteaxis' || sub === 'axisring')
+  const on = part === 'mouth' && (sub === 'enamelok' || sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'gripset' || sub === 'holdface' || sub === 'biteaxis' || sub === 'axisring')
   useFrame(() => { root.current.visible = world.peel > 0.998; mat.opacity = on ? 0.30 : 0.1; mat.emissiveIntensity = on ? 0.42 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.088, 2.716, 0.502]}>
@@ -11890,7 +11894,7 @@ function WhereTagSideMark() {
   const parentTap = insideTap('brain', 'brain', undefined, 'nametag')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'nametag' || sub === 'wherecell' || sub === 'mapcell' || sub === 'cellseal')
+  const on = part === 'brain' && (sub === 'wheretag' || sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'nametag' || sub === 'wherecell' || sub === 'mapcell' || sub === 'cellseal')
   useFrame(() => { root.current.visible = world.peel > 0.99998; mat.emissiveIntensity = on ? 1.00 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.21, 2.832, -0.086]}>
@@ -11911,7 +11915,7 @@ function ExchangeFixGasSteady() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'barrierok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'barrierok' || sub === 'crosscheck' || sub === 'transferok' || sub === 'o2lane')
+  const on = part === 'lungs' && (sub === 'exchangefix' || sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'barrierok' || sub === 'crosscheck' || sub === 'transferok' || sub === 'o2lane')
   useFrame(() => { root.current.visible = world.peel > 0.992; mat.opacity = on ? 0.30 : 0.1; mat.emissiveIntensity = on ? 0.44 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.52, 1.83, 0.3]}>
@@ -11931,7 +11935,7 @@ function TimingOkBeatClear() {
   const parentTap = insideTap('ears', 'ears', undefined, 'beatsafe')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'beatsafe' || sub === 'holdlat' || sub === 'latlock' || sub === 'syncpad')
+  const on = part === 'ears' && (sub === 'timingok' || sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'beatsafe' || sub === 'holdlat' || sub === 'latlock' || sub === 'syncpad')
   useFrame(() => { root.current.visible = world.peel > 0.9995; mat.emissiveIntensity = on ? 0.48 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.305, 2.881, -0.018]}>
@@ -11952,7 +11956,7 @@ function BiteOkChewReady() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'enamelok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'enamelok' || sub === 'gripset' || sub === 'holdface' || sub === 'biteaxis')
+  const on = part === 'mouth' && (sub === 'biteok' || sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'enamelok' || sub === 'gripset' || sub === 'holdface' || sub === 'biteaxis')
   useFrame(() => { root.current.visible = world.peel > 0.9985; mat.opacity = on ? 0.28 : 0.1; mat.emissiveIntensity = on ? 0.40 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.089, 2.717, 0.504]}>
@@ -11973,7 +11977,7 @@ function SideOkLateralityClear() {
   const parentTap = insideTap('brain', 'brain', undefined, 'wheretag')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'wheretag' || sub === 'nametag' || sub === 'wherecell' || sub === 'mapcell')
+  const on = part === 'brain' && (sub === 'sideok' || sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'wheretag' || sub === 'nametag' || sub === 'wherecell' || sub === 'mapcell')
   useFrame(() => { root.current.visible = world.peel > 0.99999; mat.emissiveIntensity = on ? 1.02 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.215, 2.83, -0.088]}>
@@ -11994,7 +11998,7 @@ function AirBloodFixBarrierSeal() {
   const parentTap = insideTap('vessels', 'lungs', undefined, 'exchangefix')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'airbloodfix' || sub === 'planelock' || sub === 'exchangefix' || sub === 'barrierok' || sub === 'crosscheck' || sub === 'transferok')
+  const on = part === 'lungs' && (sub === 'airbloodfix' || sub === 'planelock' || sub === 'gasready' || sub === 'exchangefix' || sub === 'barrierok' || sub === 'crosscheck' || sub === 'transferok')
   useFrame(() => { root.current.visible = world.peel > 0.994; mat.opacity = on ? 0.28 : 0.1; mat.emissiveIntensity = on ? 0.42 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.522, 1.832, 0.302]}>
@@ -12015,7 +12019,7 @@ function CoincOkWindowPass() {
   const parentTap = insideTap('ears', 'ears', undefined, 'timingok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'coincok' || sub === 'firego' || sub === 'timingok' || sub === 'beatsafe' || sub === 'holdlat' || sub === 'latlock')
+  const on = part === 'ears' && (sub === 'coincok' || sub === 'firego' || sub === 'burstok' || sub === 'timingok' || sub === 'beatsafe' || sub === 'holdlat' || sub === 'latlock')
   useFrame(() => { root.current.visible = world.peel > 0.9996; mat.emissiveIntensity = on ? 0.46 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.3045, 2.882, -0.0175]}>
@@ -12036,7 +12040,7 @@ function ChewOkCycleGo() {
   const parentTap = insideTap('mouth', 'mouth', undefined, 'biteok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'chewok' || sub === 'chewrun' || sub === 'biteok' || sub === 'enamelok' || sub === 'gripset' || sub === 'holdface')
+  const on = part === 'mouth' && (sub === 'chewok' || sub === 'chewrun' || sub === 'loadgo' || sub === 'biteok' || sub === 'enamelok' || sub === 'gripset' || sub === 'holdface')
   useFrame(() => { root.current.visible = world.peel > 0.999; mat.opacity = on ? 0.26 : 0.1; mat.emissiveIntensity = on ? 0.38 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.09, 2.718, 0.506]}>
@@ -12057,7 +12061,7 @@ function WhereOkSpaceClear() {
   const parentTap = insideTap('brain', 'brain', undefined, 'sideok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'whereok' || sub === 'mapready' || sub === 'sideok' || sub === 'wheretag' || sub === 'nametag' || sub === 'wherecell')
+  const on = part === 'brain' && (sub === 'whereok' || sub === 'mapready' || sub === 'spacego' || sub === 'sideok' || sub === 'wheretag' || sub === 'nametag' || sub === 'wherecell')
   useFrame(() => { root.current.visible = world.peel > 0.999995; mat.emissiveIntensity = on ? 1.04 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.22, 2.828, -0.09]}>
@@ -12074,15 +12078,16 @@ function PlaneLockBarrierPin() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('vessels', '#9775fa', { opacity: 0.18, transparent: true, depthWrite: false, emissiveIntensity: 0.3 }), [])
   const childTap = insideTap('vessels', 'lungs', undefined, 'planelock')
+  const nestChildTap = insideTap('vessels', 'lungs', undefined, 'gasready')
   const parentTap = insideTap('vessels', 'lungs', undefined, 'airbloodfix')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'lungs' && (sub === 'planelock' || sub === 'airbloodfix' || sub === 'exchangefix' || sub === 'barrierok' || sub === 'crosscheck')
+  const on = part === 'lungs' && (sub === 'planelock' || sub === 'gasready' || sub === 'airbloodfix' || sub === 'exchangefix' || sub === 'barrierok' || sub === 'crosscheck')
   useFrame(() => { root.current.visible = world.peel > 0.995; mat.opacity = on ? 0.26 : 0.1; mat.emissiveIntensity = on ? 0.40 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.524, 1.834, 0.304]}>
       <>
-      <mesh scale={[0.0004,0.0011,0.0004]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><cylinderGeometry args={[1,1,1,5]} /></mesh>
+      <mesh scale={[0.0004,0.0011,0.0004]} material={mat} onClick={nestChildTap} onPointerOver={hover} onPointerOut={unhover}><cylinderGeometry args={[1,1,1,5]} /></mesh>
       <mesh position={[0.0004,0.00025,0]} scale={0.00026} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
     </>
     </group>
@@ -12094,15 +12099,16 @@ function FireGoSpikeLaunch() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('ears', '#0b3d6e', { emissiveIntensity: 0.34 }), [])
   const childTap = insideTap('ears', 'ears', undefined, 'firego')
+  const nestChildTap = insideTap('ears', 'ears', undefined, 'burstok')
   const parentTap = insideTap('ears', 'ears', undefined, 'coincok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'firego' || sub === 'coincok' || sub === 'timingok' || sub === 'beatsafe' || sub === 'holdlat')
+  const on = part === 'ears' && (sub === 'firego' || sub === 'burstok' || sub === 'coincok' || sub === 'timingok' || sub === 'beatsafe' || sub === 'holdlat')
   useFrame(() => { root.current.visible = world.peel > 0.9997; mat.emissiveIntensity = on ? 0.44 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[-0.304, 2.883, -0.017]}>
       <>
-      <mesh scale={[0.0003,0.0009,0.0003]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><coneGeometry args={[1,1.5,5]} /></mesh>
+      <mesh scale={[0.0003,0.0009,0.0003]} material={mat} onClick={nestChildTap} onPointerOver={hover} onPointerOut={unhover}><coneGeometry args={[1,1.5,5]} /></mesh>
       <mesh position={[0.0003,0,0]} scale={0.00022} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
     </>
     </group>
@@ -12114,15 +12120,16 @@ function ChewRunCycleSpin() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('mouth', '#ffec99', { opacity: 0.16, transparent: true, depthWrite: false, emissiveIntensity: 0.26 }), [])
   const childTap = insideTap('mouth', 'mouth', undefined, 'chewrun')
+  const nestChildTap = insideTap('mouth', 'mouth', undefined, 'loadgo')
   const parentTap = insideTap('mouth', 'mouth', undefined, 'chewok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'mouth' && (sub === 'chewrun' || sub === 'chewok' || sub === 'biteok' || sub === 'enamelok' || sub === 'gripset')
+  const on = part === 'mouth' && (sub === 'chewrun' || sub === 'loadgo' || sub === 'chewok' || sub === 'biteok' || sub === 'enamelok' || sub === 'gripset')
   useFrame(() => { root.current.visible = world.peel > 0.9992; mat.opacity = on ? 0.24 : 0.1; mat.emissiveIntensity = on ? 0.36 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.091, 2.719, 0.508]}>
       <>
-      <mesh scale={0.0007} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><torusGeometry args={[1,0.15,6,10]} /></mesh>
+      <mesh scale={0.0007} material={mat} onClick={nestChildTap} onPointerOver={hover} onPointerOut={unhover}><torusGeometry args={[1,0.15,6,10]} /></mesh>
       <mesh position={[0.00035,0.00022,0]} scale={0.00022} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
     </>
     </group>
@@ -12134,16 +12141,96 @@ function MapReadyGridArm() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('brain', '#000000', { emissiveIntensity: 0.96 }), [])
   const childTap = insideTap('brain', 'brain', undefined, 'mapready')
+  const nestChildTap = insideTap('brain', 'brain', undefined, 'spacego')
   const parentTap = insideTap('brain', 'brain', undefined, 'whereok')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'mapready' || sub === 'whereok' || sub === 'sideok' || sub === 'wheretag' || sub === 'nametag')
+  const on = part === 'brain' && (sub === 'mapready' || sub === 'spacego' || sub === 'whereok' || sub === 'sideok' || sub === 'wheretag' || sub === 'nametag')
   useFrame(() => { root.current.visible = world.peel > 0.999997; mat.emissiveIntensity = on ? 1.06 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
   return (
     <group ref={root} position={[0.225, 2.826, -0.092]}>
       <>
-      <mesh scale={[0.0009,0.0009,0.0009]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><octahedronGeometry args={[1,0]} /></mesh>
+      <mesh scale={[0.0009,0.0009,0.0009]} material={mat} onClick={nestChildTap} onPointerOver={hover} onPointerOut={unhover}><octahedronGeometry args={[1,0]} /></mesh>
       <mesh position={[0,-0.00045,0]} scale={0.00026} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
+    </>
+    </group>
+  )
+}
+
+
+function GasReadyFlowArm() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#845ef7', { opacity: 0.16, transparent: true, depthWrite: false, emissiveIntensity: 0.28 }), [])
+  const childTap = insideTap('vessels', 'lungs', undefined, 'gasready')
+  const parentTap = insideTap('vessels', 'lungs', undefined, 'planelock')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'gasready' || sub === 'planelock' || sub === 'airbloodfix' || sub === 'exchangefix' || sub === 'barrierok')
+  useFrame(() => { root.current.visible = world.peel > 0.996; mat.opacity = on ? 0.24 : 0.1; mat.emissiveIntensity = on ? 0.38 + life.breath * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
+  return (
+    <group ref={root} position={[0.526, 1.836, 0.306]}>
+      <>
+      <mesh scale={[0.001,0.0002,0.00075]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><boxGeometry args={[1,1,1]} /></mesh>
+      <mesh position={[0.00035,0.00022,0]} scale={0.00024} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
+    </>
+    </group>
+  )
+}
+
+
+function BurstOkSpikeClear() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#062a4a', { emissiveIntensity: 0.32 }), [])
+  const childTap = insideTap('ears', 'ears', undefined, 'burstok')
+  const parentTap = insideTap('ears', 'ears', undefined, 'firego')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'burstok' || sub === 'firego' || sub === 'coincok' || sub === 'timingok' || sub === 'beatsafe')
+  useFrame(() => { root.current.visible = world.peel > 0.99975; mat.emissiveIntensity = on ? 0.42 + life.soundRipple * 0.1 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
+  return (
+    <group ref={root} position={[-0.3035, 2.884, -0.0165]}>
+      {[0,1].map((i)=>(
+        <mesh key={i} position={[Math.sin(i*2.4)*0.00045, i*0.00025, Math.cos(i*2.4)*0.00035]} scale={0.00022} material={mat} onClick={i===0?childTap:parentTap} onPointerOver={hover} onPointerOut={unhover}><octahedronGeometry args={[1,0]} /></mesh>
+      ))}
+    </group>
+  )
+}
+
+
+function LoadGoForceCue() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('mouth', '#ffe066', { opacity: 0.14, transparent: true, depthWrite: false, emissiveIntensity: 0.24 }), [])
+  const childTap = insideTap('mouth', 'mouth', undefined, 'loadgo')
+  const parentTap = insideTap('mouth', 'mouth', undefined, 'chewrun')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'loadgo' || sub === 'chewrun' || sub === 'chewok' || sub === 'biteok' || sub === 'enamelok')
+  useFrame(() => { root.current.visible = world.peel > 0.9994; mat.opacity = on ? 0.22 : 0.1; mat.emissiveIntensity = on ? 0.34 + life.chew * 0.08 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
+  return (
+    <group ref={root} position={[0.092, 2.72, 0.51]}>
+      <>
+      <mesh scale={[0.00028,0.0009,0.00028]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><cylinderGeometry args={[1,1,1,6]} /></mesh>
+      <mesh position={[0.00032,0.0002,0]} scale={0.0002} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
+    </>
+    </group>
+  )
+}
+
+
+function SpaceGoMapCue() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#000000', { emissiveIntensity: 0.98 }), [])
+  const childTap = insideTap('brain', 'brain', undefined, 'spacego')
+  const parentTap = insideTap('brain', 'brain', undefined, 'mapready')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'spacego' || sub === 'mapready' || sub === 'whereok' || sub === 'sideok' || sub === 'wheretag')
+  useFrame(() => { root.current.visible = world.peel > 0.999998; mat.emissiveIntensity = on ? 1.08 + 0 : 0.14; mat.userData.mult = on ? 1 : 0.28 })
+  return (
+    <group ref={root} position={[0.23, 2.824, -0.094]}>
+      <>
+      <mesh scale={[0.00085,0.0003,0.00085]} material={mat} onClick={childTap} onPointerOver={hover} onPointerOut={unhover}><boxGeometry args={[1,1,1]} /></mesh>
+      <mesh position={[0,-0.0004,0]} scale={0.00024} material={mat} onClick={parentTap} onPointerOver={hover} onPointerOut={unhover}><sphereGeometry args={[1,6,4]} /></mesh>
     </>
     </group>
   )
@@ -12364,6 +12451,7 @@ export function HeadDepth() {
       <ExchangeFixGasSteady />
       <AirBloodFixBarrierSeal />
       <PlaneLockBarrierPin />
+      <GasReadyFlowArm />
       <MacrophageDustEaters />
       <Type2SoapMakers />
       <LamellarSoapVaults />
@@ -12421,6 +12509,7 @@ export function HeadDepth() {
       <TimingOkBeatClear />
       <CoincOkWindowPass />
       <FireGoSpikeLaunch />
+      <BurstOkSpikeClear />
       <PeriodontalRootHammock />
       <ChoroidPlexusFountain />
       <LensCapsuleClearBag />
@@ -12473,6 +12562,7 @@ export function HeadDepth() {
       <SideOkLateralityClear />
       <WhereOkSpaceClear />
       <MapReadyGridArm />
+      <SpaceGoMapCue />
       <NigraDopamineBand />
       <RedNucleusCrawlHub />
       <MagendieMidExit />
@@ -12523,6 +12613,7 @@ export function HeadDepth() {
       <BiteOkChewReady />
       <ChewOkCycleGo />
       <ChewRunCycleSpin />
+      <LoadGoForceCue />
       <OpticNerveCablePair />
       <OpticChiasmHub />
     </group>
