@@ -179,6 +179,8 @@ function HeadPortals() {
     { pos: [0, 2.64, 0.4], scale: 0.042, part: 'bones', sub: 'jaw' },
     { pos: [0.06, 2.66, 0.42], scale: 0.038, part: 'mouth', sub: 'chew' },
     { pos: [0.1, 2.9, 0.08], scale: 0.04, part: 'nerves', sub: 'trigeminal' },
+    { pos: [0.12, 2.84, 0.36], scale: 0.032, part: 'eye', sub: 'fovea' },
+    { pos: [0.08, 2.86, -0.1], scale: 0.042, part: 'brain', sub: 'cerebellum' },
   ]
 
   return (
@@ -660,6 +662,84 @@ function TrigeminalFaceJawLink() {
   )
 }
 
+function FoveaChiasmPinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const fov = part === 'eye' && sub === 'fovea'
+  const lens = part === 'eye' && sub === 'lens'
+  const chiasm = part === 'eye' && sub === 'chiasm'
+  const flash = useStore((s) => s.flash)
+  if (!fov && !lens && !chiasm && !flash) return null
+  const pin = [V(0.13, 2.83, 0.35), V(0.1, 2.86, 0.2), V(0.06, 2.88, 0.1)]
+  return <Pulses poly={pin} count={fov || flash ? 6 : 4} speed={flash ? 0.65 : 0.38} size={0.011} color="#ffe066" sys="eyeIn" phase={0.12} />
+}
+
+function CerebellumVestibuleCoachLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cere = part === 'brain' && sub === 'cerebellum'
+  const bal = part === 'brain' && sub === 'balance'
+  const vest = part === 'ears' && sub === 'vestibule'
+  if (!cere && !bal && !vest) return null
+  const coach = [V(0.08, 2.86, -0.14), V(0.04, 2.88, -0.08), V(-0.28, 2.87, -0.06)]
+  const wobble = life.excite > 0.3 ? 0.6 : 0.38
+  return <Pulses poly={coach} count={cere || bal ? 6 : 4} speed={wobble} size={0.012} color="#b197fc" sys="brain" phase={0.15} />
+}
+
+function FoveaRetinaPin() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeIn', '#ffe066', { emissiveIntensity: 0.65 }), [])
+  const fovTap = insideTap('eyeIn', 'eye', undefined, 'fovea')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const flash = useStore((s) => s.flash)
+  const on = part === 'eye' && (sub === 'fovea' || sub === 'lens' || sub === 'retina' || !sub)
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = flash ? 0.9 : on ? 0.7 + 0.2 * Math.sin(life.t * 3) : 0.25
+    mat.userData.mult = on || flash ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.12, 2.83, 0.34]}>
+      <mesh scale={0.014} material={mat} onClick={fovTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <FoveaChiasmPinLink />
+    </group>
+  )
+}
+
+function CerebellumHeadPortalMesh() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#b197fc', { emissiveIntensity: 0.45 }), [])
+  const cereTap = insideTap('brain', 'brain', undefined, 'cerebellum')
+  const balTap = insideTap('brain', 'brain', undefined, 'balance')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'cerebellum' || sub === 'balance' || sub === 'sensory')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    const wobble = on ? Math.sin(life.t * 4) * 0.08 : 0
+    root.current.rotation.z = wobble
+    mat.emissiveIntensity = on ? 0.55 + Math.abs(wobble) * 2 : 0.18
+  })
+
+  return (
+    <group ref={root} position={[0.08, 2.86, -0.12]}>
+      <mesh scale={0.032} material={mat} onClick={cereTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[-0.04, 0.02, 0.05]} scale={0.02} material={mat} onClick={balTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 8, 6]} />
+      </mesh>
+      <CerebellumVestibuleCoachLink />
+    </group>
+  )
+}
+
 function JawHingeNest() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('skull', '#fff0c0', { emissiveIntensity: 0.35 }), [])
@@ -788,6 +868,8 @@ export function HeadDepth() {
       <TearBeads />
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
+      <FoveaRetinaPin />
+      <CerebellumHeadPortalMesh />
       <JawHingeNest />
       <TrigeminalForkHub />
       <CranialStemHub />

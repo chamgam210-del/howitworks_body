@@ -447,7 +447,7 @@ export function Eye({ x }: { x: number }) {
           <sphereGeometry args={[R * 0.955, 14, 8, 0, Math.PI * 2, 0, 1.15]} />
           <primitive object={m.retina} attach="material" />
         </mesh>
-        <mesh position={[0, 0, -R * 0.93]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0, -R * 0.93]} rotation={[-Math.PI / 2, 0, 0]} onClick={insideTap('eyeIn', 'eye', undefined, 'fovea')} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[R * 0.95, 10, 6, 0, Math.PI * 2, 0, 0.22]} />
           <primitive object={m.fovea} attach="material" />
         </mesh>
