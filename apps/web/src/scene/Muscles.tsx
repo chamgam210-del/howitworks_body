@@ -28,6 +28,8 @@ export function Muscles() {
     const gutSqueeze = 0.5 + 0.5 * Math.sin(life.t * 3.2)
     abs.current.scale.set(0.42, 0.28 * (1.1 - 0.35 * gutSqueeze), 0.2)
     heartMat.emissiveIntensity = st.sub === 'cardiac' ? 0.35 + 0.35 * life.vent : 0.2
+    const diaphLink = (st.part === 'muscles' && st.sub === 'smooth') || (st.part === 'lungs' && st.sub === 'diaphragm')
+    gutMat.emissiveIntensity = diaphLink ? 0.3 + 0.25 * life.breath : 0.12
     const show = st.part === 'muscles' && st.sub === 'fiber'
     for (let i = 0; i < 8; i++) {
       dummy.position.set(-0.12 + (i % 4) * 0.08, 1.72 - Math.floor(i / 4) * 0.06, 0.28)

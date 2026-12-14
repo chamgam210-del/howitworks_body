@@ -59,7 +59,7 @@ export const PARTS: Record<Part, PartInfo> = {
     subs: [
       { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze.', hl: ['air'] },
       { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall.', hl: ['lungs', 'vessels'] },
-      { id: 'diaphragm', title: 'Diaphragm', emoji: '⬇️', text: 'The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes.', hl: ['ribs', 'lungs', 'muscles'] },
+      { id: 'diaphragm', title: 'Diaphragm', emoji: '⬇️', text: 'The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out.', hl: ['ribs', 'lungs', 'muscles'] },
     ],
   },
   eye: {
@@ -99,7 +99,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'teeth', title: 'Teeth', emoji: '🦷', text: 'Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it!', hl: ['mouth'] },
       { id: 'enamel', title: 'Enamel', emoji: '🛡️', text: 'Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth.', hl: ['mouth'] },
       { id: 'tongue', title: 'Tongue', emoji: '👅', text: 'Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus.', hl: ['mouth'] },
-      { id: 'chew', title: 'Mastication', emoji: '😋', text: 'Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the jaws — that mechanical + chemical prep feeds the gut below.', hl: ['mouth', 'gut'] },
+      { id: 'chew', title: 'Mastication', emoji: '😋', text: 'Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the orange bolus dots slide toward the stomach — same path lunch takes into Tummy → Stomach.', hl: ['mouth', 'gut'] },
       { id: 'saliva', title: 'Saliva', emoji: '💧', text: 'Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew.', hl: ['mouth'] },
     ],
   },
@@ -112,7 +112,7 @@ export const PARTS: Record<Part, PartInfo> = {
     subs: [
       { id: 'skeletal', title: 'Skeletal', emoji: '🏋️', text: 'Skeletal muscle attaches to bones by tendons and only pulls. When you bend your arm or Jump!, motor neurons trigger overlapping protein filaments to slide — the bands here squish shorter.', hl: ['muscles', 'limbBones'] },
       { id: 'cardiac', title: 'Cardiac', emoji: '❤️', text: 'Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control.', hl: ['muscles', 'heart'] },
-      { id: 'smooth', title: 'Smooth', emoji: '🌊', text: 'Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — watch the belly band ripple even when you are resting.', hl: ['muscles', 'gut'] },
+      { id: 'smooth', title: 'Smooth', emoji: '🌊', text: 'Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple.', hl: ['muscles', 'gut'] },
       { id: 'fiber', title: 'Sarcomere', emoji: '〰️', text: 'A sarcomere is the contractile unit between Z-lines. Actin and myosin ratchet together using ATP — the sliding filament theory you learn in bio class. The wiggling stripes are that microscopic slide, blown up huge.', hl: ['muscles'] },
     ],
   },
@@ -177,7 +177,7 @@ export const PARTS: Record<Part, PartInfo> = {
     color: '#ffc43d',
     text: 'Digestion is mechanical breaking + chemical enzymes along a long tube, then absorption into blood — turning lunch into fuel and building blocks.',
     subs: [
-      { id: 'stomach', title: 'Stomach', emoji: '🥣', text: 'Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer.', hl: ['gut'] },
+      { id: 'stomach', title: 'Stomach', emoji: '🥣', text: 'Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above.', hl: ['gut', 'mouth'] },
       { id: 'gut', title: 'Intestines', emoji: '🌀', text: 'Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil even before you open this chip. Large intestine pulls out water and hosts helpful bacteria.', hl: ['gut'] },
       { id: 'liver', title: 'Liver', emoji: '🟤', text: 'The liver makes bile to help break fats, stores glycogen, detoxifies chemicals, and builds proteins like albumin — a busy chemical factory above the stomach.', hl: ['gut'] },
       { id: 'bile', title: 'Bile & gallbladder', emoji: '💛', text: 'Bile emulsifies fats (breaks big droplets into tiny ones) so enzymes can work. The gallbladder stores extra bile and squirts it into the duodenum after you eat — watch the yellow drips slide down when this chip is open.', hl: ['gut'] },
@@ -195,6 +195,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'spine', title: 'Spine', emoji: '🪜', text: 'Vertebrae stack with intervertebral discs (shock cushions) and shelter the spinal cord — the superhighway between brain and body.', hl: ['spine'] },
       { id: 'ribs', title: 'Rib cage', emoji: '🛡️', text: 'Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale!', hl: ['ribs'] },
       { id: 'legs', title: 'Lower limb', emoji: '🦵', text: 'Femur is the longest, strongest bone. Knee hinge + ankle pivot transfer your whole weight every step — the swing animation shows flexion and extension.', hl: ['limbBones'] },
+      { id: 'joints', title: 'Joints & fluid', emoji: '🫧', text: 'Synovial joints are cushioned by cartilage and slippery synovial fluid so bones glide instead of grinding. The teal beads at the knees show that lubricant — compare the Arm stop’s elbow hinge too.', hl: ['limbBones'] },
       { id: 'marrow', title: 'Marrow', emoji: '🩸', text: 'Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells.', hl: ['limbBones', 'vessels'] },
     ],
   },

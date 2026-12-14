@@ -4,7 +4,17 @@ import { useFrame } from '@react-three/fiber'
 import { sysMat } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
-import { hover, unhover, insideTap } from './common'
+import { Pulses, V, hover, unhover, insideTap } from './common'
+
+function BolusToStomach() {
+  const on = useStore((s) => (s.part === 'mouth' && s.sub === 'chew') || (s.part === 'tummy' && s.sub === 'stomach'))
+  const path = useMemo(
+    () => [V(0.06, 2.64, 0.4), V(0.1, 2.25, 0.32), V(0.12, 1.9, 0.22), V(0.12, 1.64, 0.12)],
+    [],
+  )
+  if (!on) return null
+  return <Pulses poly={path} count={3} speed={0.1 + life.chew * 0.08} size={0.018} color="#ffa94d" sys="gut" />
+}
 
 export function Mouth() {
   const jaw = useRef<THREE.Group>(null!)
@@ -57,6 +67,8 @@ export function Mouth() {
     })
 
   return (
+    <>
+    <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
       <mesh scale={[0.2, 0.12, 0.1]} material={gumMat} onClick={chewTap}>
         <icosahedronGeometry args={[1, 1]} />
@@ -94,5 +106,6 @@ export function Mouth() {
         <icosahedronGeometry args={[1, 0]} />
       </instancedMesh>
     </group>
+    </>
   )
 }

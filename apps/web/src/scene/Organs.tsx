@@ -68,6 +68,8 @@ function Skeleton() {
   const verts = useMemo(() => Array.from({ length: 13 }, (_, i) => ({ y: 2.5 - i * 0.092, z: -0.13 - Math.sin((i / 12) * Math.PI) * 0.04 })), [])
   const cord = useMemo(() => verts.map((v) => V(0, v.y, v.z + 0.045)), [verts])
   const cordCurve = useMemo(() => new THREE.CatmullRomCurve3(cord), [cord])
+  const marrowMat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.4 }), [])
+  const synovMat = useMemo(() => sysMat('limbBones', '#74ffea', { emissiveIntensity: 0.4, opacity: 0.85 }), [])
   useFrame(() => {
     const st = useStore.getState()
     const a = st.part === 'arm' ? 0.04 : 1
@@ -78,12 +80,14 @@ function Skeleton() {
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
     const marrow = st.part === 'bones' && st.sub === 'marrow'
     marrowMat.emissiveIntensity = marrow ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
+    const joints = st.part === 'bones' && st.sub === 'joints'
+    synovMat.userData.mult = joints ? 1 : 0.12
   })
+  const jointsTap = insideTap('limbBones', 'bones', undefined, 'joints')
   const skullTap = insideTap('skull', 'bones', undefined, 'skull')
   const spineTap = insideTap('spine', 'bones', undefined, 'spine')
   const legTap = insideTap('limbBones', 'bones', undefined, 'legs')
   const marrowTap = insideTap('limbBones', 'bones', undefined, 'marrow')
-  const marrowMat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.4 }), [])
   return (
     <group>
       <mesh position={[0, 2.86, -0.06]} scale={[1, 0.96, 1.04]} material={skull} onClick={skullTap}>
@@ -109,6 +113,9 @@ function Skeleton() {
           <mesh position={[0, 1.22, 0]} material={joint}><icosahedronGeometry args={[0.065, 0]} /></mesh>
           <group ref={s < 0 ? kneeL : kneeR} position={[0, 0.68, 0.01]}>
             <mesh position={[0, 0, 0]} material={joint}><icosahedronGeometry args={[0.058, 0]} /></mesh>
+            <mesh position={[0, 0, 0.02]} scale={0.04} material={synovMat} onClick={jointsTap} onPointerOver={hover} onPointerOut={unhover}>
+              <icosahedronGeometry args={[1, 0]} />
+            </mesh>
             <mesh position={[0, -0.23, 0]} material={bone} onClick={legTap}><cylinderGeometry args={[0.03, 0.026, 0.45, 6]} /></mesh>
             <mesh position={[0, -0.46, -0.02]} material={joint}><icosahedronGeometry args={[0.045, 0]} /></mesh>
             <mesh position={[0, -0.56, 0.06]} material={bone}><boxGeometry args={[0.1, 0.05, 0.2]} /></mesh>
@@ -195,6 +202,8 @@ function Lungs() {
       }
     }
     airIM.current.instanceMatrix.needsUpdate = true
+    const diaphTeach = st.part === 'lungs' && st.sub === 'diaphragm' || (st.part === 'muscles' && st.sub === 'smooth')
+    diaphragmMat.emissiveIntensity = diaphTeach ? 0.35 + 0.35 * b : 0.15
     if (diaphragm.current) {
       diaphragm.current.position.y = 1.68 - 0.08 * b
       diaphragm.current.scale.set(0.52 + 0.12 * b, 1, 0.38 + 0.1 * b)
