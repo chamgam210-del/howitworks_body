@@ -220,7 +220,7 @@ export function UI() {
   const nudgeInside = !welcome && !focused && !inside && visited.length === 0
 
   return (
-    <div className="ui">
+    <div className="ui" data-inside={inside ? '1' : '0'} data-peel={peelTarget > 0.15 ? '1' : '0'}>
       {welcome && <Welcome />}
       {ending && !welcome && <Ending />}
       <PinLayer />

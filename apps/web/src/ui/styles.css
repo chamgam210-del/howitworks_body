@@ -52,7 +52,7 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .pin.active { background: #ffd43b; color: var(--ink); animation: none; }
 .pin.active em { text-shadow: none; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,107,157,.7); } 100% { box-shadow: 0 0 0 16px rgba(255,107,157,0); } }
-.pin:not(.active) span { animation: ring 1.6s ease-out infinite; }
+.ui[data-peel="1"] .pin:not(.active) span { animation: ring 1.6s ease-out infinite; }
 
 @media (max-width: 640px) {
   .card { max-height: 32vh; padding: 10px 14px 12px; }
