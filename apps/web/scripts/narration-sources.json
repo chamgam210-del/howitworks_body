@@ -323,7 +323,17 @@
       [
         "ap1",
         "AP-1",
-        "AP-1 is the transcription dimer of Fos+Jun — it sits on DNA and turns FGFR/ERK cues into lasting gene programs. Peel the deep-rose **transcription dimer** on **c-Jun** **partner gene** — mesh nest."
+        "AP-1 is the transcription dimer of Fos+Jun — it sits on DNA and turns FGFR/ERK cues into lasting gene programs. Peel **transcription dimer**, then tap **txn program** **gene ribbon** that lists repair genes — dimer → program, one nest."
+      ],
+      [
+        "txnprog",
+        "Txn program",
+        "Txn program is the gene ribbon AP-1 opens — a set of repair/growth transcripts the cell starts reading. Peel **gene ribbon**, then tap **matrix gene** **collagen cue** that builds basement fibers — program → matrix, one nest."
+      ],
+      [
+        "matrixgene",
+        "Matrix gene",
+        "Matrix gene is the collagen cue inside the txn program — transcripts that rebuild basement fibers after injury cues. Peel the purple **collagen cue** rods on **Txn program** **gene ribbon** — mesh nest."
       ],
       [
         "macrophage",
@@ -725,7 +735,17 @@
       [
         "spill",
         "Spillover",
-        "Spillover is cleft mist of escaped glutamate — some transmitter drifts to extrasynaptic receptors and shapes timing. Peel the violet **cleft mist** on **Glu efflux** **efflux spray** — mesh nest."
+        "Spillover is cleft mist of escaped glutamate — some transmitter drifts to extrasynaptic receptors and shapes timing. Peel **cleft mist**, then tap **extrasynaptic** **catch pads** outside the cleft — mist → pads, one nest."
+      ],
+      [
+        "extrasyn",
+        "Extrasynaptic",
+        "Extrasynaptic catch pads sit outside the cleft — they taste spillover glutamate and slow-tune the synapse. Peel **catch pads**, then tap **extra NMDA** **slow pads** that linger after spill — pads → NMDA, one nest."
+      ],
+      [
+        "nmdaextra",
+        "Extra NMDA",
+        "Extra NMDA are slow pads beyond the cleft — spillover-gated NMDA that stretch the glutamate echo. Peel the indigo **slow pads** on **Extrasynaptic** **catch pads** — mesh nest."
       ],
       [
         "organofcorti",
@@ -996,7 +1016,17 @@
       [
         "chalkheal",
         "Chalk heal",
-        "Chalk heal is the rebuild glaze after remin lock — surface optics and hardness recover so white spots fade. Peel the blue **rebuild glaze** on **Remin lock** **crystal seal** — mesh nest."
+        "Chalk heal is the rebuild glaze after remin lock — surface optics and hardness recover so white spots fade. Peel **rebuild glaze**, then tap **enamel shine** **gloss film** that restores specular gloss — glaze → shine, one nest."
+      ],
+      [
+        "enamelshine",
+        "Enamel shine",
+        "Enamel shine is the gloss film on healed chalk — light returns as the surface densifies. Peel **gloss film**, then tap **hard face** **enamel cap** that resists the next acid — shine → hard face, one nest."
+      ],
+      [
+        "hardface",
+        "Hard face",
+        "Hard face is the enamel cap after shine returns — a denser outer shell that shrugs off plaque acid better. Peel the deep-blue **enamel cap** on **Enamel shine** **gloss film** — mesh nest."
       ],
       [
         "tongue",
@@ -1409,7 +1439,17 @@
       [
         "spacecode",
         "Space code",
-        "Space code is the place map built from side bias — LSO/ILD output that tags sounds to left or right space. Peel the deep-indigo **place map** pads on **Side bias** **level tilt** — mesh nest."
+        "Space code is the place map built from side bias — LSO/ILD output that tags sounds to left or right space. Peel **place map**, then tap **where cue** **space beacon** that flashes the winning side — map → beacon, one nest."
+      ],
+      [
+        "wherecue",
+        "Where cue",
+        "Where cue is the space beacon from the place map — a brief “this side” pulse the rest of the pathway can use. Peel **space beacon**, then tap **auditory space** **space field** that spreads the where — beacon → field, one nest."
+      ],
+      [
+        "audspace",
+        "Auditory space",
+        "Auditory space is the space field fed by where cues — a distributed map of left/right sound location. Peel the indigo **space field** sheets on **Where cue** **space beacon** — mesh nest."
       ],
       [
         "nigra",
