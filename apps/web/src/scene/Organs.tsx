@@ -93,14 +93,17 @@ function Skeleton() {
     joint.userData.mult = a
     const hemiPrev = st.part === 'brain' && (st.sub === 'hemispheres' || !st.sub)
     const hemiOn = st.part === 'brain' && st.sub === 'hemispheres'
-    const memPrev = st.part === 'brain' && st.sub === 'memory'
+    const memOn = st.part === 'brain' && st.sub === 'memory'
+    const memPrev = memOn
     const cochHemi = st.part === 'ears' && st.sub === 'cochlea'
     const zapPrev = (st.part === 'brain' && st.sub === 'zaps') || (st.part === 'nerves' && st.sub === 'signals')
     const skullOn = st.part === 'bones' && st.sub === 'skull'
     skull.emissiveIntensity =
-      skullOn && hemiOn
-        ? 0.12 + 0.18 * Math.sin(life.t * 2.2)
-        : zapPrev
+      skullOn && memOn
+        ? 0.14 + 0.2 * Math.sin(life.t * 2.4)
+        : skullOn && hemiOn
+          ? 0.12 + 0.18 * Math.sin(life.t * 2.2)
+          : zapPrev
           ? 0.14 + 0.22 * Math.sin(life.t * (skullOn ? 5.5 : 4.5))
           : hemiPrev || memPrev || cochHemi
             ? 0.08 + 0.1 * Math.sin(life.t * 1.8)
@@ -716,6 +719,21 @@ function SkullZapsLink() {
   )
 }
 
+function SkullMemoryHelmetRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const skull = part === 'bones' && sub === 'skull'
+  const mem = part === 'brain' && sub === 'memory'
+  if (!skull && !mem) return null
+  const recall = [V(0, 2.86, -0.06), V(-0.06, 2.92, 0.02), V(-0.12, 3.0, 0.1)]
+  return (
+    <>
+      <Pulses poly={recall} count={skull && mem ? 6 : 5} speed={mem ? 0.15 : 0.11} size={0.012} color="#fff3bf" sys="brain" />
+      <Pulses poly={recall} count={4} speed={0.12} size={0.011} color="#fff0c0" sys="limbBones" phase={0.4} />
+    </>
+  )
+}
+
 function SkullHemispheresHelmetSplitLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -967,6 +985,22 @@ function NephronAdhReclaimLink() {
   const path = [V(-0.2, 1.52, -0.08), V(-0.16, 1.58, 0.04), V(-0.1, 1.66, 0.14), V(-0.06, 1.72, 0.18)]
   return (
     <Pulses poly={path} count={neph && adh ? 6 : neph || adh ? 5 : 3} speed={adh ? 0.18 : 0.14} size={0.012} color="#74c0fc" sys="kidneys" phase={0.25} />
+  )
+}
+
+function FilterNephronPressureCoilLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && sub === 'filter'
+  const neph = part === 'kidneys' && sub === 'nephron'
+  if (!filt && !neph) return null
+  const coil = [V(-0.2, 1.56, -0.08), V(-0.18, 1.64, 0.02), V(-0.14, 1.7, 0.1), V(-0.1, 1.74, 0.14)]
+  const spd = 0.16 + life.vent * 0.24
+  return (
+    <>
+      <Pulses poly={coil} count={filt && neph ? 6 : 5} speed={spd} size={0.013} color="#c678dd" sys="kidneys" />
+      <Pulses poly={coil} count={4} speed={spd * 1.05} size={0.012} color="#ff6b6b" sys="vessels" phase={0.28} />
+    </>
   )
 }
 
@@ -1916,6 +1950,7 @@ export function Organs() {
       <VentricleRibsCagePumpLink />
       <CirculationRibsSternumPumpLink />
       <VesselsAtriaReturnWaveLink />
+      <FilterNephronPressureCoilLink />
       <FilterAdhCoachRingLink />
       <AdhNephronReclaimCoachLink />
       <HemispheresSpinalLRHighwayLink />
@@ -1923,6 +1958,7 @@ export function Organs() {
       <MemorySpinalRecallCoachLink />
       <SkullBrainLink />
       <SkullHemispheresHelmetSplitLink />
+      <SkullMemoryHelmetRecallLink />
       <SkullZapsLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />

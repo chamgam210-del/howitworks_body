@@ -77,6 +77,22 @@ function PatrolChewShieldLink() {
   )
 }
 
+function TongueChewTasteGateLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tongue = part === 'mouth' && sub === 'tongue'
+  const chew = part === 'mouth' && (sub === 'chew' || sub === 'teeth')
+  if (!tongue && !chew) return null
+  const gate = [V(0.04, 2.48, 0.32), V(0.06, 2.55, 0.34), V(0.08, 2.62, 0.34)]
+  const chewAmt = life.chew
+  return (
+    <>
+      <Pulses poly={gate} count={tongue && chew ? 5 : 4} speed={0.11 + chewAmt * 0.08} size={0.012} color="#ff6b8a" sys="mouth" />
+      <Pulses poly={gate} count={3} speed={0.1} size={0.011} color="#8ce99a" sys="immune" phase={0.42} />
+    </>
+  )
+}
+
 function TongueSalivaTasteWetLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -207,6 +223,7 @@ export function Mouth() {
 
   return (
     <>
+    <TongueChewTasteGateLink />
     <TongueSalivaTasteWetLink />
     <SalivaEnamelWetShieldLink />
     <LymphEnamelTonsilGateLink />
