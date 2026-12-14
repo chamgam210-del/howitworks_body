@@ -103,7 +103,12 @@
       [
         "smell",
         "Nose & smell",
-        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Peel **Olfactory bulb** **bulb spark** under the frontal lobe; **Cribriform plate** **scent sieve** lets nerves through — puff **sniff trail** / **scent sieve**."
+        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Peel **Nares** **nostril pair** at the nose tip; **Olfactory bulb** **bulb spark** names scents — puff **sniff trail** / **scent sieve**."
+      ],
+      [
+        "nares",
+        "Nares (nostrils)",
+        "The nares are the paired nostril openings where inhaled air first enters — one side often flows more than the other (normal nasal cycle). Peel the pink **nostril pair** on the nose tip; **Nasal turbinates** **turb swirl** warms air deeper in — puff **nostril pair** / **sniff breeze**."
       ],
       [
         "cribriform",
@@ -143,7 +148,7 @@
       [
         "turbinates",
         "Nasal turbinates",
-        "Curled shelves of bone and mucosa inside the nose slow airflow so it warms and wets before hitting the lungs. Peel the green **scroll** ridges in the sniff path; **Nose & smell** **sniff trail** and **Sinuses** **sinus haze** share warmed-air motes — puff **turb swirl** / **sniff breeze**."
+        "Curled shelves inside the nose slow airflow so it warms and wets. Open from **Nares** **nostril pair** inward, then peel the green **scroll** ridges — sniff deeper from smell → turbinates → sinuses, one layer per tap."
       ],
       [
         "septum",
@@ -279,7 +284,12 @@
       [
         "tears",
         "Tear film",
-        "Lacrimal glands drip a slick film that washes dust, fights germs, and keeps the cornea from drying. Peel and tap the cyan beads at the inner eye corners — puff **blink wash** when lids close; **Lacrimal gland** **duct drip** from the outer orbit bead. **Pupil & iris** **arc blink** on Jump!."
+        "Lacrimal glands drip a slick film that washes dust, fights germs, and keeps the cornea from drying. Peel cyan beads at the inner corners; **Caruncle** **tear bead** is the pink nook beside the nose — puff **blink wash** / **duct sip**."
+      ],
+      [
+        "caruncle",
+        "Lacrimal caruncle",
+        "The caruncle is the small pink bead at the inner eye corner — it makes oily mucus and helps tears sheet across the eye. Peel the rose **tear bead** by the nose bridge; **Nasolacrimal duct** **duct sip** drains below — puff **tear bead** / **blink wash**."
       ],
       [
         "lacrimal",
@@ -453,9 +463,14 @@
         "Each semicircular canal is a partial circle filled with fluid — head rotation pushes the fluid and bends the cupula hair tuft at the base. Peel the violet **loop swirl** arcs beside the cochlea; **Cupula** **flag tuft** is the hair sail each loop bends — puff **loop swirl** / **canal coach**."
       ],
       [
+        "ampulla",
+        "Canal ampulla",
+        "Each semicircular canal swells into an ampulla at the base — the bulge where hair cells sense fluid push. Peel the lavender **swell bulb** at a loop base; **Cupula** **flag tuft** sits atop those hairs — puff **swell bulb** / **loop swirl**."
+      ],
+      [
         "cupula",
         "Cupula",
-        "The cupula is a jelly cap over hair cells at each canal ampulla — spinning sloshes endolymph and bends it like a windsock. Peel the pink **flag tuft** where loops meet; **Semicircular loops** **loop swirl** and **Vestibule** **vest sway** share stem zips — puff **flag tuft** / **spin weave** on Jump!."
+        "The cupula is a jelly cap over hair cells at each canal ampulla — spinning sloshes endolymph and bends it like a windsock. Peel the pink **flag tuft** on the **Canal ampulla** **swell bulb**; **Semicircular loops** still arc above — puff **flag tuft** / **spin weave** on Jump!."
       ],
       [
         "brain",
@@ -689,12 +704,17 @@
       [
         "meninges",
         "Meninges",
-        "Three membrane layers (dura, arachnoid, pia) wrap the brain and spinal cord; cerebrospinal fluid cushions between them. Peel the faint **brain wrap** shell inside the skull portal — **CSF** **csf float** motes show the cushion bath — puff **csf float** / **wrap guard**. Bones → **Skull** **helmet chin** still guards outside."
+        "Three membrane layers wrap the brain and cord. Peel the faint **brain wrap**, then tap **Dura mater** **tough wrap** for the outer leather coat, or **CSF** for the fluid bath between softer layers — one click, one layer."
+      ],
+      [
+        "dura",
+        "Dura mater",
+        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel the ivory **tough wrap** shell under **Meninges**; **CSF** **csf float** pools beneath softer layers — puff **tough wrap** / **wrap guard**."
       ],
       [
         "csf",
         "Cerebrospinal fluid",
-        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads inside the meningeal shell; **Meninges** **wrap guard** still surrounds the brain — puff **csf float** / **stem split** down the canal."
+        "CSF is clear fluid bathing the brain and cord — it absorbs shocks and carries waste toward veins. Peel pale **csf float** beads inside the meningeal shell; **Dura mater** **tough wrap** is the outer coat — puff **csf float** / **stem split** down the canal."
       ],
       [
         "hypothalamus",
