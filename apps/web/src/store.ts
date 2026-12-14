@@ -19,7 +19,9 @@ interface State {
   chestCoach: boolean
   armFlexPing: 'biceps' | 'triceps' | null
   swallowTrail: number
+  jumpTrail: number
   startFeed: () => void
+  startJumpTour: () => void
   pingArmFlex: (which: 'biceps' | 'triceps') => void
   handoff: string | null
   peeked: boolean
@@ -40,6 +42,11 @@ interface State {
   toggleSound: () => void
   toggleFlash: () => void
   reading: boolean
+  /** Outside pin text labels (default off — emoji pins). */
+  showLabels: boolean
+  toggleLabels: () => void
+  reducedMotion: boolean
+  toggleReducedMotion: () => void
   focusPart: (p: Part, side?: 1 | -1) => void
   peekHead: () => void
   setSub: (s: string | null) => void
@@ -69,6 +76,7 @@ export const useStore = create<State>((set, get) => ({
   chestCoach: false,
   armFlexPing: null,
   swallowTrail: 0,
+  jumpTrail: 0,
   pingArmFlex: (which) => {
     set({ armFlexPing: which })
     window.setTimeout(() => {
@@ -78,6 +86,7 @@ export const useStore = create<State>((set, get) => ({
   startFeed: () => {
     set({
       swallowTrail: 0.02,
+      jumpTrail: 0,
       part: 'body',
       sub: null,
       inside: false,
@@ -90,6 +99,25 @@ export const useStore = create<State>((set, get) => ({
     })
     life.chewT = 0
   },
+  startJumpTour: () => {
+    set({
+      jumpTrail: 0.02,
+      swallowTrail: 0,
+      part: 'body',
+      sub: null,
+      inside: false,
+      peelTarget: 0.22,
+      excite: true,
+      handoff: '🏃 Legs → muscles → heart → lungs!',
+      headCoach: false,
+      faceIntro: false,
+      chestCoach: false,
+    })
+  },
+  showLabels: false,
+  toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
+  reducedMotion: false,
+  toggleReducedMotion: () => set((s) => ({ reducedMotion: !s.reducedMotion })),
   handoff: null,
   peeked: false,
   visited: [],

@@ -9,6 +9,7 @@ import { pinReg } from '../pins'
 import { Body } from './Body'
 import { HeadDepth } from './HeadDepth'
 import { FeedTrail } from './FeedTrail'
+import { JumpTrail } from './JumpTrail'
 import { Organs } from './Organs'
 import { Flash } from './Flash'
 import { lubDub, breathSound } from '../audio'
@@ -942,6 +943,7 @@ export default function Scene() {
       <Floor />
       <Body />
       <FeedTrail />
+      <JumpTrail />
       <HeadDepth />
       <Organs />
       <Flash />

@@ -261,6 +261,107 @@ import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
 import { highlight } from '../materials'
 
+type TourCard = {
+  id: string
+  emoji: string
+  name: string
+  ready: boolean
+  onPlay?: () => void
+}
+
+function ToursHub({ open, onClose }: { open: boolean; onClose: () => void }) {
+  if (!open) return null
+  const cards: TourCard[] = [
+    { id: 'feed', emoji: '🍎', name: 'Feed', ready: true, onPlay: () => useStore.getState().startFeed() },
+    { id: 'jump', emoji: '🏃', name: 'Jump', ready: true, onPlay: () => useStore.getState().startJumpTour() },
+    { id: 'breathe', emoji: '🫁', name: 'Breathe', ready: false },
+    { id: 'hear', emoji: '👂', name: 'Hear', ready: false },
+    { id: 'light', emoji: '🔦', name: 'Light', ready: false },
+    { id: 'tickle', emoji: '🤭', name: 'Tickle', ready: false },
+  ]
+  return (
+    <div className="sheet-backdrop" role="presentation" onClick={onClose}>
+      <div className="sheet tours-sheet" role="dialog" aria-label="Tours" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head">
+          <h3>🎮 Tours</h3>
+          <button type="button" className="btn round" onClick={onClose} aria-label="Close tours">✕</button>
+        </div>
+        <p className="sheet-sub">Pick a trip — watch the path.</p>
+        <div className="tour-grid">
+          {cards.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={'tour-card' + (c.ready ? '' : ' soon')}
+              disabled={!c.ready}
+              onClick={() => {
+                if (!c.ready || !c.onPlay) return
+                c.onPlay()
+                onClose()
+              }}
+            >
+              <span className="tour-emoji">{c.emoji}</span>
+              <b>{c.name}</b>
+              {!c.ready ? <small>soon</small> : <small>play</small>}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function OptionsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const sound = useStore((s) => s.sound)
+  const showLabels = useStore((s) => s.showLabels)
+  const reducedMotion = useStore((s) => s.reducedMotion)
+  const visited = useStore((s) => s.visited)
+  const st = useStore.getState
+  if (!open) return null
+  return (
+    <div className="sheet-backdrop" role="presentation" onClick={onClose}>
+      <div className="sheet options-sheet" role="dialog" aria-label="Options" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head">
+          <h3>⚙️ Options</h3>
+          <button type="button" className="btn round" onClick={onClose} aria-label="Close options">✕</button>
+        </div>
+        <div className="opt-list">
+          <button type="button" className={'opt-row' + (showLabels ? ' on' : '')} onClick={() => st().toggleLabels()}>
+            <span>🏷️</span> <b>Labels</b> <em>{showLabels ? 'on' : 'off'}</em>
+          </button>
+          <button
+            type="button"
+            className={'opt-row' + (sound ? ' on' : '')}
+            onClick={() => {
+              st().toggleSound()
+              unlockAudio()
+            }}
+          >
+            <span>{sound ? '🔔' : '🔕'}</span> <b>Sounds</b> <em>{sound ? 'on' : 'off'}</em>
+          </button>
+          <button type="button" className={'opt-row' + (reducedMotion ? ' on' : '')} onClick={() => st().toggleReducedMotion()}>
+            <span>🐢</span> <b>Calm motion</b> <em>{reducedMotion ? 'on' : 'off'}</em>
+          </button>
+          <button
+            type="button"
+            className="opt-row"
+            onClick={() => {
+              onClose()
+              // Voice picker opened by parent via callback — use custom event.
+              window.dispatchEvent(new CustomEvent('milo-open-voice'))
+            }}
+          >
+            <span>🎙️</span> <b>Narration</b> <em>voice</em>
+          </button>
+        </div>
+        <p className="sheet-sub discovery-count" aria-live="polite">
+          ✦ {visited.length} / {TOUR.length} parts explored
+        </p>
+      </div>
+    </div>
+  )
+}
+
 function BodyPartExplorer({
   visited,
   next,
@@ -338,6 +439,25 @@ const CHEST_COACH_PULSE = ['heart', 'lungs'] as const
 /** Body overview: emoji-only pins + shallow inOnly gate (ideation R3 / vision). */
 const DEEP_PEEL_BODY = 0.7
 
+const PIN_TO_PART: Record<string, Part> = {
+  eye: 'eye',
+  ears: 'ears',
+  mouth: 'mouth',
+  nose: 'lungs',
+  heart: 'heart',
+  lungs: 'lungs',
+  arm: 'arm',
+  muscles: 'muscles',
+  bones: 'bones',
+  tummy: 'tummy',
+  kidneys: 'kidneys',
+  brain: 'brain',
+  nerves: 'nerves',
+  blood: 'blood',
+  hormones: 'hormones',
+  skin: 'skin',
+}
+
 function PinLayer() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -347,11 +467,12 @@ function PinLayer() {
   const peelTarget = useStore((s) => s.peelTarget)
   const headCoach = useStore((s) => s.headCoach)
   const chestCoach = useStore((s) => s.chestCoach)
+  const showLabels = useStore((s) => s.showLabels)
   const side = useStore((s) => s.side)
   const deepPeelUnlock = peelTarget >= DEEP_PEEL_BODY
   const unlockInsidePins = deepPeelUnlock
   const focused = part !== 'body'
-  const iconOnlyOutside = part === 'body' && peelTarget < DEEP_PEEL_BODY
+  const iconOnlyOutside = part === 'body' && peelTarget < DEEP_PEEL_BODY && !showLabels
   const shallowBodyInside = part === 'body' && inside && peelTarget < DEEP_PEEL_BODY
   const SHALLOW_BODY_PINS = new Set(['arm', 'heart', 'eye', 'ears', 'nose', 'mouth'])
   const shallowPinOk = (id: string) => SHALLOW_BODY_PINS.has(id) || (chestCoach && id === 'lungs')
@@ -511,6 +632,7 @@ function PinLayer() {
               'pin' +
               (sub === p.id ? ' active' : '') +
               (iconOnlyOutside ? ' pin-icon-only' : '') +
+              (part === 'body' && PIN_TO_PART[p.id] && visited.includes(PIN_TO_PART[p.id]) ? ' pin-stamped' : '') +
               (headCoach && part === 'body' && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
               (chestCoach && part === 'body' && !CHEST_PIN_IDS.has(p.id) && !HEAD_PIN_IDS.has(p.id) ? ' pin-dim' : '') +
               (coachPulse === p.id || chestPulse === p.id ? ' pin-coach-step' : '') +
@@ -538,6 +660,9 @@ function PinLayer() {
           >
             <span>{p.emoji}</span>
             <em>{p.label}</em>
+            {part === 'body' && PIN_TO_PART[p.id] && visited.includes(PIN_TO_PART[p.id]) ? (
+              <i className="pin-stamp" aria-hidden>✓</i>
+            ) : null}
           </button>
         )
       })}
@@ -4136,9 +4261,16 @@ export function UI() {
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
+  const [toursOpen, setToursOpen] = useState(false)
+  const [optionsOpen, setOptionsOpen] = useState(false)
   useEffect(() => {
     setLayerMore(false)
   }, [part, sub])
+  useEffect(() => {
+    const openVoice = () => setVoiceOpen(true)
+    window.addEventListener('milo-open-voice', openVoice)
+    return () => window.removeEventListener('milo-open-voice', openVoice)
+  }, [])
   useEffect(() => {
     const headPart = part === 'eye' || part === 'ears' || part === 'mouth' || part === 'brain'
     setCardOpen(part === 'arm' || headPart ? !!sub : false)
@@ -4175,6 +4307,8 @@ export function UI() {
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
+      <ToursHub open={toursOpen} onClose={() => setToursOpen(false)} />
+      <OptionsDrawer open={optionsOpen} onClose={() => setOptionsOpen(false)} />
       {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}
       {ending && !welcome && <Ending />}
       <PinLayer />
@@ -4366,8 +4500,13 @@ export function UI() {
             <button className="btn big soft-end" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
           )}
           {!focused && (
-            <button className="btn big feed" onClick={() => st.startFeed()}>
-              🍎 <b>Feed Milo</b>
+            <button className="btn big feed tours-btn" onClick={() => setToursOpen(true)}>
+              🎮 <b>Tours</b>
+            </button>
+          )}
+          {!focused && (
+            <button className="btn big soft-end" onClick={() => setOptionsOpen(true)}>
+              ⚙️ <b>Options</b>
             </button>
           )}
           {!focused && (
