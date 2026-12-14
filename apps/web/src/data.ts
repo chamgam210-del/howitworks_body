@@ -46,6 +46,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'veins', title: 'Veins', emoji: '⬅️', text: 'Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs.', hl: ['vessels'] },
       { id: 'pulmonary', title: 'Lung loop', emoji: '🫁', text: 'Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood!', hl: ['vessels', 'lungs', 'heart'] },
       { id: 'cells', title: 'Cells & plasma', emoji: '🔴', text: 'Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river.', hl: ['vessels'] },
+      { id: 'platelets', title: 'Platelets & WBC', emoji: '🩹', text: 'Platelets stick together to plug small cuts; white blood cells hunt germs. The amber flakes and green cruisers appear when this chip is open — press Jump! to see defenders race faster, like after you scrape a knee.', hl: ['vessels', 'immune'] },
       { id: 'capillaries', title: 'Capillaries', emoji: '🕸️', text: 'Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up.', hl: ['vessels'] },
     ],
   },
@@ -95,6 +96,7 @@ export const PARTS: Record<Part, PartInfo> = {
     text: 'Digestion starts before the stomach: teeth increase surface area, saliva begins starch breakdown, and the tongue forms a bolus you can swallow safely.',
     subs: [
       { id: 'teeth', title: 'Teeth', emoji: '🦷', text: 'Incisors slice, canines grip, molars grind. Smaller pieces dissolve faster — that is why chewing matters. Enamel is the hardest stuff in your body; brush to protect it!', hl: ['mouth'] },
+      { id: 'enamel', title: 'Enamel', emoji: '🛡️', text: 'Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth.', hl: ['mouth'] },
       { id: 'tongue', title: 'Tongue', emoji: '👅', text: 'Taste buds detect chemicals, but smell helps flavour too. The tongue is skeletal muscle that mixes food with saliva and pushes the bolus toward the oesophagus.', hl: ['mouth'] },
       { id: 'chew', title: 'Mastication', emoji: '😋', text: 'Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Watch the jaws — that mechanical + chemical prep feeds the gut below.', hl: ['mouth', 'gut'] },
       { id: 'saliva', title: 'Saliva', emoji: '💧', text: 'Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew.', hl: ['mouth'] },

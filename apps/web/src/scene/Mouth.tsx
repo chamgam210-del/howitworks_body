@@ -23,6 +23,8 @@ export function Mouth() {
   const tongueTap = insideTap('mouth', 'mouth', undefined, 'tongue')
   const chewTap = insideTap('mouth', 'mouth', undefined, 'chew')
   const salivaTap = insideTap('mouth', 'mouth', undefined, 'saliva')
+  const enamelTap = insideTap('mouth', 'mouth', undefined, 'enamel')
+  const enamelMat = useMemo(() => sysMat('mouth', '#d8f8ff', { opacity: 0.55, emissiveIntensity: 0.35 }), [])
 
   useFrame(() => {
     const st = useStore.getState()
@@ -43,6 +45,9 @@ export function Mouth() {
       spitIM.current.setMatrixAt(i, dummy.matrix)
     }
     spitIM.current.instanceMatrix.needsUpdate = true
+    const enamelOn = st.part === 'mouth' && st.sub === 'enamel'
+    enamelMat.userData.mult = enamelOn ? 1 : 0
+    enamelMat.emissiveIntensity = enamelOn ? 0.25 + 0.2 * Math.sin(life.t * 2) : 0
   })
 
   const row = (n: number, y: number, s: number) =>
@@ -58,17 +63,27 @@ export function Mouth() {
       </mesh>
       <group ref={teethTop}>
         {row(8, 0.03, 1).map((p, i) => (
-          <mesh key={'t' + i} position={p} scale={[0.018, 0.022, 0.014]} material={toothMat} onClick={teethTap}>
-            <boxGeometry args={[1, 1, 1]} />
-          </mesh>
+          <group key={'t' + i} position={p}>
+            <mesh scale={[0.018, 0.022, 0.014]} material={toothMat} onClick={teethTap}>
+              <boxGeometry args={[1, 1, 1]} />
+            </mesh>
+            <mesh scale={[0.021, 0.025, 0.017]} material={enamelMat} onClick={enamelTap} onPointerOver={hover} onPointerOut={unhover}>
+              <boxGeometry args={[1, 1, 1]} />
+            </mesh>
+          </group>
         ))}
       </group>
       <group ref={jaw}>
         <group ref={teethBot}>
           {row(8, -0.01, 0.95).map((p, i) => (
-            <mesh key={'b' + i} position={p} scale={[0.017, 0.02, 0.013]} material={toothMat} onClick={teethTap}>
-              <boxGeometry args={[1, 1, 1]} />
-            </mesh>
+            <group key={'b' + i} position={p}>
+              <mesh scale={[0.017, 0.02, 0.013]} material={toothMat} onClick={teethTap}>
+                <boxGeometry args={[1, 1, 1]} />
+              </mesh>
+              <mesh scale={[0.02, 0.023, 0.016]} material={enamelMat} onClick={enamelTap}>
+                <boxGeometry args={[1, 1, 1]} />
+              </mesh>
+            </group>
           ))}
         </group>
         <mesh ref={tongue} position={[0, -0.035, 0.01]} scale={[0.07, 0.025, 0.05]} material={tongueMat} onClick={tongueTap}>
