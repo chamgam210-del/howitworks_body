@@ -358,7 +358,12 @@
       [
         "sheetseal",
         "Sheet seal",
-        "Sheet seal is the epi pads that close basement sheet to epithelium — a sealed air–blood plane. Peel the pale **epi pads** on **Basement sheet** **sheet weave** — mesh nest."
+        "Sheet seal is the epi pads that close basement sheet to epithelium — a sealed air–blood plane. Peel **epi pads**, then tap **seal clamp** **epi rings** that lock the edge — pads → rings, one nest."
+      ],
+      [
+        "sealclamp",
+        "Seal clamp",
+        "Seal clamp is the epi rings that lock sheet seal to the air–blood edge — a clamped barrier finish. Peel the pale **epi rings** on **Sheet seal** **epi pads** — mesh nest."
       ],
       [
         "macrophage",
@@ -795,7 +800,12 @@
       [
         "spikeamp",
         "Spike amp",
-        "Spike amp is the amp bars after endbulb gain — the height of each timed spike sent upstream. Peel the pale **amp bars** on **Endbulb gain** **gain meter** — mesh nest."
+        "Spike amp is the amp bars after endbulb gain — the height of each timed spike sent upstream. Peel **amp bars**, then tap **bushy drive** **drive sparks** that push bushy cells — amp → drive, one nest."
+      ],
+      [
+        "bushydrive",
+        "Bushy drive",
+        "Bushy drive is the drive sparks after spike amp — the push that fires bushy-cell timing. Peel the bright **drive sparks** on **Spike amp** **amp bars** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1101,7 +1111,12 @@
       [
         "mealguard",
         "Meal guard",
-        "Meal guard is the meal canopy over sugar guard — a snack-time shield for healed enamel. Peel the green **meal canopy** on **Sugar guard** **guard film** — mesh nest."
+        "Meal guard is the meal canopy over sugar guard — a snack-time shield for healed enamel. Peel **meal canopy**, then tap **bite guard** **bite rim** that rings each chew — canopy → rim, one nest."
+      ],
+      [
+        "biteguard",
+        "Bite guard",
+        "Bite guard is the bite rim after meal guard — a chew-edge ring that keeps acid off healed enamel. Peel the green **bite rim** on **Meal guard** **meal canopy** — mesh nest."
       ],
       [
         "tongue",
@@ -1549,7 +1564,12 @@
       [
         "wherelock",
         "Where lock",
-        "Where lock is the lock beacon after side select — a frozen left/right tag for upstream maps. Peel the deep **lock beacon** on **Side select** **select arrow** — mesh nest."
+        "Where lock is the lock beacon after side select — a frozen left/right tag for upstream maps. Peel **lock beacon**, then tap **place lock** **lock pin** that pins the tag — beacon → pin, one nest."
+      ],
+      [
+        "placelock",
+        "Place lock",
+        "Place lock is the lock pin after where lock — the pinned left/right place tag for maps. Peel the deep **lock pin** on **Where lock** **lock beacon** — mesh nest."
       ],
       [
         "nigra",
