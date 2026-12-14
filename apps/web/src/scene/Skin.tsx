@@ -66,12 +66,14 @@ export function Skin() {
       })
     }
     const lymphPrev = st.part === 'blood' && st.sub === 'lymph'
+    const platePrev = st.part === 'blood' && st.sub === 'platelets'
     const patrolHot =
-      (st.part === 'skin' && st.sub === 'defense') || (st.part === 'blood' && st.sub === 'platelets') || lymphPrev
+      (st.part === 'skin' && st.sub === 'defense') || platePrev || lymphPrev || (platePrev && lymphPrev)
     immuneMat.emissiveIntensity = patrolHot
       ? 0.45 + 0.2 * Math.sin(life.t * 2) + (st.excite && patrolHot ? 0.15 * life.excite : 0)
       : 0.35
-    const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35)
+    const thySun = st.part === 'hormones' && st.sub === 'thyroid'
+    const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35) || thySun
     melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
     melaninMat.userData.mult = sun ? 1 : 0.85
     const touchHot = (st.part === 'skin' && st.sub === 'touch') || (st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal'))
@@ -143,11 +145,11 @@ export function Skin() {
           sys="nerves"
         />
       ) : null}
-      {lymphLink || defenseOn ? (
+      {lymphLink || defenseOn || plateLink ? (
         <Pulses
           poly={[V(-0.15, 1.85, 0.25), V(0, 1.72, 0.16), V(0.18, 1.72, 0.22)]}
-          count={lymphLink ? 4 : 3}
-          speed={lymphLink ? 0.14 : 0.1}
+          count={lymphLink && plateLink ? 5 : lymphLink ? 4 : plateLink ? 3 : 3}
+          speed={lymphLink ? 0.14 : plateLink ? 0.12 : 0.1}
           size={0.012}
           color="#8ce99a"
           sys="immune"

@@ -32,7 +32,8 @@ function Ribcage() {
     const st = useStore.getState()
     const ribsOn = st.part === 'bones' && st.sub === 'ribs'
     const diaphPrev = st.part === 'lungs' && st.sub === 'diaphragm'
-    const teach = ribsOn || diaphPrev
+    const airPrev = st.part === 'lungs' && st.sub === 'airways'
+    const teach = ribsOn || diaphPrev || airPrev
     const b = life.breath * (teach ? 1.45 : 1)
     const lift = teach ? 0.05 * b : 0
     g.current.scale.set(1 + 0.06 * b + lift, 1 + 0.02 * b + lift * 0.4, 1 + 0.1 * b + lift * 0.8)
@@ -223,6 +224,7 @@ function Lungs() {
     const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && st.sub === 'airways'
+    const ribsAir = st.part === 'bones' && st.sub === 'ribs'
     const mouthBreath = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'saliva')
     const adrenalAir =
       st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal') || st.part === 'lungs' && st.sub === 'airways'
@@ -231,7 +233,7 @@ function Lungs() {
       (st.part === 'heart' && st.sub === 'circulation') ||
       mouthBreath ||
       adrenalAir
-    airMat.userData.mult = airFull ? 1 : airPrev ? (mouthBreath ? 0.55 : adrenalAir && !airFull ? 0.7 : 0.62) : 0.28
+    airMat.userData.mult = airFull ? 1 : ribsAir ? 0.68 : airPrev ? (mouthBreath ? 0.55 : adrenalAir && !airFull ? 0.7 : 0.62) : 0.28
     if (adrenalAir && st.excite) airMat.emissiveIntensity = 0.42 + 0.25 * life.excite
     airMat.emissiveIntensity = airFull ? 0.42 : airPrev ? (mouthBreath ? 0.3 : 0.34) : 0.15
     const circSacs = st.part === 'heart' && st.sub === 'circulation'
@@ -501,6 +503,40 @@ function NephronCapillaryNutrientLink() {
       sys="vessels"
       phase={0.35}
     />
+  )
+}
+
+function RibAirwayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const ribs = part === 'bones' && sub === 'ribs'
+  const air = part === 'lungs' && sub === 'airways'
+  if (!ribs && !air) return null
+  const path = [V(0, 2.02, 0.19), V(0, 2.22, 0.08), V(0, 2.42, -0.01), V(0, 2.52, -0.01)]
+  return (
+    <Pulses
+      poly={path}
+      count={ribs ? 5 : 3}
+      speed={0.12 + life.breath * 0.2}
+      size={0.013}
+      color="#b9ecff"
+      sys="air"
+    />
+  )
+}
+
+function BilePancreasLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bile = part === 'tummy' && sub === 'bile'
+  const panc = part === 'tummy' && sub === 'pancreas'
+  if (!bile && !panc) return null
+  const path = [V(-0.18, 1.68, 0.12), V(-0.14, 1.64, 0.14), V(-0.1, 1.62, 0.2), V(0.02, 1.58, 0.15)]
+  return (
+    <>
+      <Pulses poly={path} count={bile && panc ? 5 : 4} speed={bile ? 0.16 : 0.11} size={0.013} color="#ffe066" sys="gut" />
+      <Pulses poly={[V(-0.1, 1.62, 0.2), V(-0.02, 1.58, 0.12), V(0.04, 1.56, 0.06)]} count={3} speed={0.14} size={0.012} color="#ffd43b" sys="hormones" phase={0.25} />
+    </>
   )
 }
 
@@ -937,8 +973,9 @@ function Gut() {
     if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
     if (pancreas.current) pancreas.current.scale.set(0.09 + 0.01 * Math.sin(life.t * 1.8), 0.05, 0.07)
     const pancSub = st.part === 'tummy' && st.sub === 'pancreas'
+    const bileCross = st.part === 'tummy' && st.sub === 'bile'
     const hormLink = st.part === 'hormones' && st.sub === 'messengers'
-    const pancTeach = pancSub || hormLink
+    const pancTeach = pancSub || hormLink || bileCross
     pancreasMat.emissiveIntensity = pancTeach ? 0.35 + 0.2 * Math.sin(life.t * 3) : 0.12
     hormoneMat.userData.mult = pancTeach ? 1 : 0.15
     if (pancreas.current && pancSub && st.excite) {
@@ -951,7 +988,8 @@ function Gut() {
     const bileOn = st.part === 'tummy' && st.sub === 'bile'
     const liverOn = st.part === 'tummy' && st.sub === 'liver'
     const stomachBile = st.part === 'tummy' && st.sub === 'stomach'
-    bileMat.userData.mult = bileOn ? 1 : liverOn ? 0.5 : stomachBile ? 0.55 : 0.1
+    const pancBile = st.part === 'tummy' && st.sub === 'pancreas'
+    bileMat.userData.mult = bileOn ? 1 : liverOn ? 0.5 : stomachBile || pancBile ? 0.55 : 0.1
     gallMat.userData.mult = bileOn ? 1 : liverOn ? 0.7 : stomachBile ? 0.65 : 0.35
     liverMat.emissiveIntensity = liverOn
       ? 0.18 + 0.15 * Math.sin(life.t * 2)
@@ -1066,6 +1104,8 @@ export function Organs() {
       <GlomerulusCapillaryLink />
       <NephronCapillaryNutrientLink />
       <StomachBileLink />
+      <BilePancreasLink />
+      <RibAirwayLink />
       <SkullBrainLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />
