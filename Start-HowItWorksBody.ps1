@@ -3,15 +3,11 @@
 .SYNOPSIS
   Fetch latest web app, build, and open in browser (Windows desktop launcher).
 
-.DESKTOP SHORTCUT (recommended)
-  Target — use the .cmd wrapper (works on double-click and avoids ExecutionPolicy issues):
-    C:\path\to\howitworks_body\Start-HowItWorksBody.cmd
-
-  Or PowerShell directly:
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\path\to\howitworks_body\Start-HowItWorksBody.ps1"
-
-  Start in: C:\path\to\howitworks_body
-  (Optional; the script cd's to its own folder.)
+.DESKTOP SHORTCUT
+  1) Double-click Install-DesktopShortcut.cmd once (creates Desktop icon), or
+  2) Point a shortcut Target at:
+       C:\Users\YOU\Documents\howitworks_body-1\Start-HowItWorksBody.cmd
+     Start in: that same folder.
 #>
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -30,6 +26,13 @@ function Write-LauncherError([string]$Message) {
   Write-Host $Message -ForegroundColor Red
 }
 
+function Assert-Command([string]$Name, [string]$Hint) {
+  $cmd = Get-Command $Name -ErrorAction SilentlyContinue
+  if (-not $cmd) {
+    throw "Missing '$Name'. $Hint"
+  }
+}
+
 function Invoke-Git {
   param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
   $prev = $ErrorActionPreference
@@ -41,6 +44,7 @@ function Invoke-Git {
     $text = ($out | Out-String).Trim()
     throw "git $($GitArgs -join ' ') failed (exit $code): $text"
   }
+  if ($null -eq $out) { return '' }
   if ($out -is [System.Array]) { return ($out | ForEach-Object { "$_" }) -join "`n" }
   return "$out"
 }
@@ -70,34 +74,23 @@ function Select-NewestWebBranch {
   $haveExterior = Test-RefExists "refs/remotes/origin/$ExteriorBranch"
   $haveLiving = Test-RefExists "refs/remotes/origin/$LivingBranch"
 
-  if ($haveExterior -and $haveLiving) {
-    if (Test-IsAncestor $LivingBranch $ExteriorBranch) {
-      Write-Host "  Using $ExteriorBranch (includes newest living-body merge + PR #7 UX)." -ForegroundColor DarkGray
-      return $ExteriorBranch
+  # Desktop always prefers PR #7 exterior when present: it carries voice/UX + merged living-body.
+  # Only fall back to living-body if exterior remote is missing.
+  if ($haveExterior) {
+    if ($haveLiving -and -not (Test-IsAncestor $LivingBranch $ExteriorBranch)) {
+      Write-Host "  Note: living-body tip is ahead of exterior; still using $ExteriorBranch for full UX. Merge living into PR #7 later if needed." -ForegroundColor DarkYellow
+    } else {
+      Write-Host "  Using $ExteriorBranch (desktop product tip)." -ForegroundColor DarkGray
     }
-    if (Test-IsAncestor $ExteriorBranch $LivingBranch) {
-      Write-Host "  Using $LivingBranch (living-body tip ahead of exterior branch)." -ForegroundColor DarkGray
-      return $LivingBranch
-    }
+    return $ExteriorBranch
   }
 
-  $best = $null
-  $bestTs = [int64]-1
-  foreach ($b in $WebBranches) {
-    if (-not (Test-RefExists "refs/remotes/origin/$b")) {
-      Write-Host "  (skip missing origin/$b)" -ForegroundColor DarkGray
-      continue
-    }
-    $ts = Get-RemoteTipUnix $b
-    if ($null -ne $ts -and $ts -gt $bestTs) {
-      $bestTs = $ts
-      $best = $b
-    }
+  if ($haveLiving) {
+    Write-Host "  Using $LivingBranch (exterior branch missing on origin)." -ForegroundColor DarkGray
+    return $LivingBranch
   }
-  if (-not $best) {
-    throw "No known web branch on origin. Run git fetch manually. Expected: $($WebBranches -join ', ')"
-  }
-  return $best
+
+  throw "No known web branch on origin. Expected: $($WebBranches -join ', ')"
 }
 
 function Stop-ListenerOnPort([int]$Port) {
@@ -113,12 +106,29 @@ function Stop-ListenerOnPort([int]$Port) {
     }
     if ($listeners.Count -gt 0) { Start-Sleep -Milliseconds 500 }
   } catch {
-    Write-Host "Could not inspect port $Port via Get-NetTCPConnection (continuing): $_" -ForegroundColor DarkYellow
+    # Fallback: netstat (works without Get-NetTCPConnection)
+    try {
+      $lines = @(netstat -ano | Select-String ":$Port\s+.*LISTENING")
+      foreach ($line in $lines) {
+        $parts = ($line.ToString() -split '\s+') | Where-Object { $_ }
+        $procId = [int]$parts[-1]
+        if ($procId -and $procId -ne $PID) {
+          Write-Host "Stopping process on port ${Port}: PID $procId" -ForegroundColor Yellow
+          Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
+        }
+      }
+    } catch {
+      Write-Host "Could not free port $Port (continuing): $_" -ForegroundColor DarkYellow
+    }
   }
 }
 
 function Main {
   Set-Location $RepoRoot
+
+  Assert-Command git 'Install Git for Windows: https://git-scm.com/download/win'
+  Assert-Command node 'Install Node.js LTS: https://nodejs.org/'
+  Assert-Command npm 'Install Node.js LTS (includes npm): https://nodejs.org/'
 
   $best = Select-NewestWebBranch
   $short = Invoke-Git rev-parse --short "origin/$best"
@@ -151,9 +161,10 @@ function Main {
 
   $url = "http://127.0.0.1:${PreviewPort}/"
   Write-Host "Starting preview at $url (branch $best)" -ForegroundColor Green
+  Write-Host "Leave this window open while you use the app. Ctrl+C to stop." -ForegroundColor DarkGray
   Start-Process $url
 
-  & npx vite preview --host 127.0.0.1 --port $PreviewPort --strictPort --bypass-lock
+  & npx --yes vite preview --host 127.0.0.1 --port $PreviewPort --strictPort --bypass-lock
   if ($LASTEXITCODE -ne 0) { throw "vite preview failed (exit $LASTEXITCODE)" }
 }
 
