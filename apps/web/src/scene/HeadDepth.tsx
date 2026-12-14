@@ -135,7 +135,9 @@ function HeadPortals() {
       s.part === 'skin' ||
       s.part === 'nerves' ||
       (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) ||
-      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw'))
+      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw')) ||
+      (s.part === 'blood' && s.sub === 'carotid') ||
+      (s.part === 'brain' && s.sub === 'thalamus')
     )
   })
 
@@ -186,6 +188,12 @@ function HeadPortals() {
     { pos: [0, 2.7, 0.36], scale: 0.04, part: 'mouth', sub: 'palate' },
     { pos: [0.02, 2.58, 0.36], scale: 0.036, part: 'mouth', sub: 'swallow' },
     { pos: [0.14, 2.85, 0.28], scale: 0.038, part: 'nerves', sub: 'oculomotor' },
+    { pos: [0.17, 2.87, 0.36], scale: 0.032, part: 'eye', sub: 'lacrimal' },
+    { pos: [0, 2.59, 0.33], scale: 0.034, part: 'mouth', sub: 'epiglottis' },
+    { pos: [0.09, 2.84, 0.24], scale: 0.036, part: 'nerves', sub: 'facial' },
+    { pos: [0.04, 2.91, 0.06], scale: 0.04, part: 'brain', sub: 'thalamus' },
+    { pos: [0.12, 2.56, 0.22], scale: 0.038, part: 'blood', sub: 'carotid', side: 1 },
+    { pos: [-0.12, 2.56, 0.22], scale: 0.038, part: 'blood', sub: 'carotid', side: -1 },
   ]
 
   return (
@@ -949,13 +957,216 @@ function CranialStemHub() {
   )
 }
 
+function LacrimalDuctDripLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const lac = part === 'eye' && (sub === 'lacrimal' || sub === 'tears')
+  const facial = part === 'nerves' && sub === 'facial'
+  if (!lac && !facial) return null
+  const duct = [V(0.16, 2.87, 0.36), V(0.08, 2.85, 0.37), V(-0.1, 2.84, 0.36)]
+  const spd = life.blink > 0.32 ? 0.48 : 0.28
+  return <Pulses poly={duct} count={lac || facial ? 5 : 3} speed={spd} size={0.011} color="#74c0fc" sys="eyeOut" phase={0.14} />
+}
+
+function LacrimalGlandNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeOut', '#63e6be', { emissiveIntensity: 0.45 }), [])
+  const lacTap = insideTap('eyeOut', 'eye', undefined, 'lacrimal')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'lacrimal' || sub === 'tears' || sub === 'cornea')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.55 + 0.12 * Math.sin(life.t * 2.5) : 0.18
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.16, 2.87, 0.34]}>
+      <mesh scale={0.022} material={mat} onClick={lacTap} onPointerOver={hover} onPointerOut={unhover}>
+        <icosahedronGeometry args={[1, 0]} />
+      </mesh>
+      <LacrimalDuctDripLink />
+    </group>
+  )
+}
+
+function EpiglottisLidFlipLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const epig = part === 'mouth' && sub === 'epiglottis'
+  const swallow = part === 'mouth' && sub === 'swallow'
+  const air = part === 'lungs' && sub === 'airways'
+  if (!epig && !swallow && !air) return null
+  const lid = [V(0, 2.58, 0.32), V(0.02, 2.54, 0.24), V(0.04, 2.48, 0.18)]
+  const spd = life.chew > 0.4 ? 0.42 : 0.24
+  return <Pulses poly={lid} count={epig || swallow ? 5 : 3} speed={spd} size={0.012} color="#ff8fab" sys="air" phase={0.1} />
+}
+
+function EpiglottisFlapNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('mouth', '#ff8fab', { emissiveIntensity: 0.4 }), [])
+  const epigTap = insideTap('mouth', 'mouth', undefined, 'epiglottis')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'epiglottis' || sub === 'swallow' || sub === 'tonsils')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const flip = on && life.chew > 0.35 ? -0.55 : -0.25
+    root.current.rotation.x = flip + Math.sin(life.t * 2) * 0.04
+    mat.emissiveIntensity = on ? 0.5 : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.58, 0.32]}>
+      <mesh scale={[0.06, 0.035, 0.02]} material={mat} onClick={epigTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <EpiglottisLidFlipLink />
+    </group>
+  )
+}
+
+function FacialSmileCheekLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const facial = part === 'nerves' && sub === 'facial'
+  const face = part === 'skin' && sub === 'face'
+  const taste = part === 'mouth' && sub === 'taste'
+  if (!facial && !face && !taste) return null
+  const smile = [V(0.08, 2.88, 0.14), V(0.2, 2.8, 0.34), V(0.04, 2.64, 0.42)]
+  return <Pulses poly={smile} count={facial || face ? 5 : 4} speed={0.34} size={0.011} color="#ffa8c8" sys="nerves" phase={0.12} />
+}
+
+function FacialSmileArcHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#ff8fab', { emissiveIntensity: 0.45 }), [])
+  const facialTap = insideTap('nerves', 'nerves', undefined, 'facial')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'nerves' && (sub === 'facial' || sub === 'trigeminal')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.58 + 0.1 * Math.sin(life.t * 3) : 0.2
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.08, 2.87, 0.18]}>
+      <mesh scale={0.024} material={mat} onClick={facialTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.18, 6, 12, Math.PI * 0.65]} />
+      </mesh>
+      <FacialSmileCheekLink />
+    </group>
+  )
+}
+
+function ThalamusRelayScentLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const thal = part === 'brain' && sub === 'thalamus'
+  const sensory = part === 'brain' && sub === 'sensory'
+  const smell = part === 'lungs' && sub === 'smell'
+  const chiasm = part === 'eye' && sub === 'chiasm'
+  if (!thal && !sensory && !smell && !chiasm) return null
+  const relay = [V(0.04, 2.9, 0.08), V(0.06, 2.94, 0.1), V(0.08, 2.98, 0.06)]
+  return (
+    <>
+      <Pulses poly={relay} count={thal || sensory ? 6 : 4} speed={0.36} size={0.012} color="#ffe066" sys="brain" phase={0.1} />
+      <Pulses poly={relay} count={chiasm || thal ? 5 : 3} speed={0.32} size={0.011} color="#ff9ecf" sys="eyeIn" phase={0.35} />
+    </>
+  )
+}
+
+function ThalamusSwitchboardHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#ffe066', { emissiveIntensity: 0.5 }), [])
+  const thalTap = insideTap('brain', 'brain', undefined, 'thalamus')
+  const sensoryTap = insideTap('brain', 'brain', undefined, 'sensory')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'thalamus' || sub === 'sensory' || sub === 'hemispheres')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.62 + 0.15 * Math.sin(life.t * 4) : 0.18
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.04, 2.9, 0.06]}>
+      <mesh scale={0.026} material={mat} onClick={thalTap} onPointerOver={hover} onPointerOut={unhover}>
+        <dodecahedronGeometry args={[1, 0]} />
+      </mesh>
+      <mesh position={[0.03, 0.04, 0.02]} scale={0.018} material={mat} onClick={sensoryTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 8, 6]} />
+      </mesh>
+      <ThalamusRelayScentLink />
+    </group>
+  )
+}
+
+function CarotidThalamusPulseLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const carotid = part === 'blood' && sub === 'carotid'
+  const art = part === 'blood' && sub === 'arteries'
+  const thal = part === 'brain' && sub === 'thalamus'
+  const heart = part === 'heart' && (sub === 'ventricles' || !sub)
+  if (!carotid && !art && !thal && !heart) return null
+  const neck = [V(0.12, 2.56, 0.22), V(0.08, 2.72, 0.18), V(0.06, 2.88, 0.1), V(0.04, 2.92, 0.06)]
+  const spd = 0.28 + life.vent * 0.45
+  return <Pulses poly={neck} count={carotid || thal ? 6 : 4} speed={spd} size={0.012} color="#ff6b6b" sys="vessels" phase={0.08} />
+}
+
+function CarotidNeckTubes() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#ff6b6b', { emissiveIntensity: 0.42 }), [])
+  const carTap = insideTap('vessels', 'blood', undefined, 'carotid')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'blood' && (sub === 'carotid' || sub === 'arteries')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const pulse = on ? 1 + life.vent * 0.12 : 1
+    root.current.scale.setScalar(pulse)
+    mat.emissiveIntensity = on ? 0.5 + life.vent * 0.35 : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh
+          key={side}
+          position={[side * 0.12, 2.56, 0.22]}
+          rotation={[0.35, side * 0.15, 0]}
+          scale={[0.014, 0.014, 0.055]}
+          material={mat}
+          onClick={carTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <capsuleGeometry args={[1, 0.6, 4, 8]} />
+        </mesh>
+      ))}
+      <CarotidThalamusPulseLink />
+    </group>
+  )
+}
+
 function TearBeads() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('eyeOut', '#74c0fc', { opacity: 0.85, emissiveIntensity: 0.4 }), [])
   const tearTap = insideTap('eyeOut', 'eye', undefined, 'tears')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'eye' && (sub === 'tears' || sub === 'cornea' || sub === 'pupil')
+  const on = part === 'eye' && (sub === 'tears' || sub === 'cornea' || sub === 'pupil' || sub === 'lacrimal')
   const blink = life.blink > 0.35
 
   useFrame(() => {
@@ -971,6 +1182,7 @@ function TearBeads() {
           <sphereGeometry args={[1, 8, 6]} />
         </mesh>
       ))}
+      <LacrimalDuctDripLink />
     </group>
   )
 }
@@ -987,13 +1199,18 @@ export function HeadDepth() {
       <EarCanalTubes />
       <FaceTouchSpots />
       <EnamelTonsilNest />
+      <LacrimalGlandNest />
       <TearBeads />
+      <EpiglottisFlapNest />
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
       <TastePalateSwallowNest />
       <OculomotorOrbitRingHub />
+      <FacialSmileArcHub />
+      <ThalamusSwitchboardHub />
+      <CarotidNeckTubes />
       <JawHingeNest />
       <TrigeminalForkHub />
       <CranialStemHub />
