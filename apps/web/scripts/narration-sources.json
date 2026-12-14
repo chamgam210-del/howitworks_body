@@ -26,7 +26,7 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up. Ears → **Eardrum** wiggles to the same beat even without Sounds on."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up. Ears → **Eardrum** wiggles to the same lub-dub with Sounds **off** — great for deaf-access teaching; cream pulses bridge heart to drum."
       ],
       [
         "pacemaker",
@@ -72,7 +72,7 @@
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Watch faint green motes too: lymph picking up leaked fluid (full story on **Lymph**). Kidneys **Filtration** lights the glomerulus end of the same tiny vessels."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Kidneys → **Nephron** or **Filtration** previews the glomerulus knob at the mesh end — steady pink pulses without Jump!. Watch faint green motes too: lymph picking up leaked fluid (full story on **Lymph**)."
       ],
       [
         "lymph",
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** previews the same lub-dub wiggle on the drum mesh."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** flashes the gold flaps in sync here without audio — **ValveDrum** pulses show the shared beat for quiet classrooms."
       ],
       [
         "cochlea",
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Bones → **Skull** glows the helmet shell when this chip is open — pulses link bone to cortex."
       ],
       [
         "cerebellum",
@@ -326,7 +326,7 @@
       [
         "stress",
         "Stress & Jump!",
-        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
+        "Press Jump! to mimic a sprint: heart and lungs speed up while adrenal hormones widen airways and boost blood sugar — the **cortisol surge** is the pink zips along the vessels. Watch the HUD: **beats/min** and **breaths/min** climb together; pink lung motes and heart pulses streak even if you hop to Heart or Lungs mid-sprint. Your **pupils dilate** in the scene too (check Eye → Pupil before/after). Press Rest and watch green motes cruise back to the pituitary — negative feedback calming you down."
       ]
     ]
   },
@@ -368,7 +368,7 @@
       [
         "skull",
         "Skull",
-        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull!"
+        "Cranial bones protect the brain; the mandible is the moving jaw hinge. Suture joints knit plates together as you grow. Helmets add extra protection for your real skull! Brain → **Two halves** tints the pink and blue hemispheres inside when this chip is open — cartoon “X-ray” peek."
       ],
       [
         "spine",
@@ -404,12 +404,12 @@
       [
         "nephron",
         "Nephron",
-        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus."
+        "Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus. Blood → **Capillaries** lights the fuzzy mesh that feeds the glomerulus — same steady link as Filtration."
       ],
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! The glomerulus taps **capillaries** — open Blood → Capillaries for the fuzzy mesh preview."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! The glomerulus taps **capillaries** — open Blood → Capillaries or **Nephron** for the fuzzy mesh and pink pulse preview (steady, no Jump!)."
       ],
       [
         "adh",

@@ -76,7 +76,11 @@ export function Heart() {
     ring.current.scale.setScalar(0.1 + k * 0.2)
     ringMat.opacity = (1 - k) * 0.78
     ring.current.quaternion.copy(camera.quaternion)
-    g.current.scale.setScalar(1.18 * (1 + 0.13 * life.vent + 0.03 * life.atria))
+    const stressRun =
+      life.excite > 0.35 &&
+      ((st.part === 'hormones' && (st.sub === 'stress' || st.sub === 'adrenal')) || st.part === 'heart')
+    const ventBoost = stressRun ? 1 + 0.08 * life.excite : 1
+    g.current.scale.setScalar(1.18 * (1 + 0.13 * life.vent * ventBoost + 0.03 * life.atria))
     const v = 1 - 0.34 * life.vent
     const cardiacTeach =
       (st.part === 'heart' && st.sub === 'ventricles') || (st.part === 'muscles' && st.sub === 'cardiac')
