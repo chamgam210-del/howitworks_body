@@ -60,6 +60,11 @@
         "Jugular veins carry oxygen-poor blood downhill from the brain toward the heart. Peel the twin blue neck tubes paired with **Carotid pulse** — puff **neck return** / **drain flash** on exhale. Blood → **Veins** **root surge** still lights the leg highway."
       ],
       [
+        "willis",
+        "Circle of Willis",
+        "Arteries at the brain base form a ring (Circle of Willis) so blood can reroute if one feeder narrows. Peel the red **brain ring** above **Carotid pulse** — **Thalamus** **relay flash** brightens with flow — puff **ring surge** / **neck pulse**."
+      ],
+      [
         "veins",
         "Veins",
         "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Blood → **Two loops** pairs **root surge** on strong inhale — puff **root surge** (venous leg meets pump tour). **echo surge** / **wave echo**. **post-meal return** from **Gut**."
@@ -144,7 +149,17 @@
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. Eye → **Lens** extends yellow arcs through the lens to the **fovea** focus point — HUD puff **bend light** / **focus fovea** without Jump!. Brain → **Head senses** weaves **eye-ear map** zips when you hop face features."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press **Flashlight** on this chip or **Pupil & iris** — white zips race dome → pupil while the iris flares and the pupil pins down. **Sclera** white coat wraps the rest of the globe — **Ciliary body** makes aqueous humor behind the iris."
+      ],
+      [
+        "sclera",
+        "Sclera",
+        "The sclera is the tough white outer coat of the eye — muscle tendons clip here to swivel the globe. Peel the matte **white ring** around the iris when skin is off; **Optic nerve** cable exits at the back — puff **white guard** / **nerve cable**."
+      ],
+      [
+        "ciliary",
+        "Ciliary body",
+        "The ciliary body makes aqueous humor (clear fluid) and squeezes the lens for focus. Peel the teal **focus crown** behind the iris; **Lens** accommodation and **Meibomian** tear layers still tie in — puff **aqueous drip** / **focus fovea** with Flashlight."
       ],
       [
         "pupil",
@@ -220,7 +235,17 @@
       [
         "roundwindow",
         "Round window",
-        "The round window is a flexible membrane on the cochlea’s wall — fluid pushed in at the oval window bulges out here, like a trampoline vent. Peel the mint **ear vent** beside the stirrup; **Middle ear bones** **bone amp** and **Cochlea** **cochlea leap** share timing — puff **round vent** / **oval tap**."
+        "The round window is a flexible membrane on the cochlea’s wall — fluid pushed in at the oval window bulges out here, like a trampoline vent. Peel the mint **ear vent** beside the stirrup; **Oval window** **stapes tap** feeds in pressure — puff **round vent** / **oval tap**."
+      ],
+      [
+        "ovalwindow",
+        "Oval window",
+        "The oval window is where the stirrup (stapes) footplate pushes into cochlear fluid — the inlet that starts the wave after **Eardrum** vibration. Peel the amber **stapes tap** beside middle-ear bones; **Round window** vents the out-bulge — puff **oval tap** / **bone amp**."
+      ],
+      [
+        "mastoid",
+        "Mastoid air cells",
+        "Behind the ear, mastoid bone is honeycombed with air pockets that drain toward the middle ear. Peel pale **honeycomb** bumps on the skull bank; **Eustachian tube** **ear pop** still vents pressure — puff **honey vent** / **ear pop**."
       ],
       [
         "cochlea",
@@ -296,7 +321,12 @@
       [
         "chew",
         "Mastication",
-        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Bones → **Mandible & hinge** rocks the TMJ when this chip is open — puff **hinge chew** / **jaw hinge**. **Tongue** **gate foam**; **Enamel** **chew shield** on Jump!."
+        "Chewing is a rhythmic dance of jaw muscles plus saliva enzymes (like amylase) starting to break starches. Bones → **Mandible & hinge** rocks the TMJ when this chip is open — puff **hinge chew** / **jaw hinge**. **Buccinator** cheek muscle keeps food between teeth — puff **cheek squeeze**."
+      ],
+      [
+        "buccinator",
+        "Buccinator",
+        "The buccinator is the cheek muscle that presses food against your teeth while you chew and lets you purse your lips to whistle. Peel the pink **cheek band** beside the molars; **Trigeminal** V2 cheek branch and **Mastication** **hinge chew** sync — puff **cheek squeeze** / **cheek spark**."
       ],
       [
         "saliva",
@@ -425,6 +455,11 @@
         "pineal",
         "Pineal gland",
         "The pineal gland deep in the brain releases melatonin when it gets dark — your “sleep hormone” schedule. Peel the indigo **night bead** behind the thalamus; Skin → **Melanin** still talks day/night with light — puff **melatonin hush** / **night bead**."
+      ],
+      [
+        "brainstem",
+        "Brainstem",
+        "Medulla, pons, and midbrain form the brainstem — breathing, heartbeat, swallow timing, and cranial-nerve exits. Peel the tan **stem trunk** at **Head senses** stem hub; **Vagus** / **Accessory** zips branch here — puff **stem split** / **wander calm**."
       ]
     ]
   },
@@ -466,6 +501,11 @@
         "glossopharyngeal",
         "Glossopharyngeal nerve",
         "Cranial nerve IX carries taste from the back of the tongue and throat touch — plus helps the parotid gland spit saliva. Peel the rose **throat taste** fork at the stem; **Tonsils** **throat patrol** and **Taste buds** **bud zip** bridge — puff **back taste** / **parotid zip**."
+      ],
+      [
+        "accessory",
+        "Accessory nerve",
+        "Cranial nerve XI powers neck and shoulder shrug muscles (and works with the vagus in the throat). Peel the silver **shrug zip** leaving the stem; **Brainstem** **stem split** shares the highway — puff **shrug zip** / **neck steer** on Jump!."
       ],
       [
         "myelin",

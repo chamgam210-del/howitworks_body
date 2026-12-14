@@ -136,8 +136,8 @@ function HeadPortals() {
       s.part === 'skin' ||
       s.part === 'nerves' ||
       (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses' || s.sub === 'larynx' || s.sub === 'turbinates' || s.sub === 'septum')) ||
-      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal')) ||
-      (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid')) ||
+      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem')) ||
+      (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw'))
     )
   })
@@ -213,6 +213,14 @@ function HeadPortals() {
     { pos: [0.03, 2.89, 0.05], scale: 0.036, part: 'brain', sub: 'hypothalamus' },
     { pos: [0, 2.92, -0.02], scale: 0.032, part: 'brain', sub: 'pineal' },
     { pos: [-0.34, 2.82, -0.05], scale: 0.03, part: 'ears', sub: 'roundwindow', side: -1 },
+    { pos: [0.14, 2.84, 0.4], scale: 0.04, part: 'eye', sub: 'sclera' },
+    { pos: [0.11, 2.855, 0.36], scale: 0.032, part: 'eye', sub: 'ciliary' },
+    { pos: [-0.33, 2.83, -0.04], scale: 0.03, part: 'ears', sub: 'ovalwindow', side: -1 },
+    { pos: [-0.42, 2.78, -0.08], scale: 0.036, part: 'ears', sub: 'mastoid', side: -1 },
+    { pos: [0.05, 2.88, -0.02], scale: 0.034, part: 'nerves', sub: 'accessory' },
+    { pos: [0, 2.91, -0.02], scale: 0.042, part: 'brain', sub: 'brainstem' },
+    { pos: [0.06, 2.86, 0.08], scale: 0.038, part: 'blood', sub: 'willis' },
+    { pos: [0.18, 2.72, 0.36], scale: 0.034, part: 'mouth', sub: 'buccinator' },
   ]
 
   return (
@@ -536,12 +544,38 @@ function RoundWindowOvalVentLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const round = part === 'ears' && sub === 'roundwindow'
+  const oval = part === 'ears' && sub === 'ovalwindow'
   const oss = part === 'ears' && sub === 'ossicles'
   const coch = part === 'ears' && sub === 'cochlea'
-  if (!round && !oss && !coch) return null
+  if (!round && !oval && !oss && !coch) return null
   const vent = [V(-0.34, 2.82, -0.05), V(-0.33, 2.83, -0.06), V(-0.32, 2.84, -0.05)]
   const spd = 0.32 + life.soundRipple * 0.5
-  return <Pulses poly={vent} count={round || oss ? 5 : 3} speed={spd} size={0.01} color="#96f2d7" sys="ears" phase={0.12} />
+  return <Pulses poly={vent} count={round || oval || oss ? 5 : 3} speed={spd} size={0.01} color="#96f2d7" sys="ears" phase={0.12} />
+}
+
+function OvalWindowStapesTap() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#ffc078', { emissiveIntensity: 0.45 }), [])
+  const ovalTap = insideTap('ears', 'ears', undefined, 'ovalwindow')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'ovalwindow' || sub === 'ossicles' || sub === 'drum')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.55 + life.soundRipple * 0.35 : 0.18
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root}>
+      {([-1, 1] as const).map((side) => (
+        <mesh key={side} position={[side * 0.33, 2.83, -0.04]} scale={0.014} material={mat} onClick={ovalTap} onPointerOver={hover} onPointerOut={unhover}>
+          <circleGeometry args={[1, 10]} />
+        </mesh>
+      ))}
+    </group>
+  )
 }
 
 function RoundWindowVentMembrane() {
@@ -1808,6 +1842,257 @@ function CarotidNeckTubes() {
   )
 }
 
+function ScleraWhiteGuardLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const scl = part === 'eye' && sub === 'sclera'
+  const cable = part === 'eye' && sub === 'opticnerve'
+  if (!scl && !cable) return null
+  const guard = [V(0.14, 2.84, 0.4), V(0.1, 2.85, 0.28), V(0.06, 2.86, 0.18)]
+  return <Pulses poly={guard} count={scl || cable ? 4 : 3} speed={0.3} size={0.01} color="#f8f9fa" sys="eyeOut" phase={0.1} />
+}
+
+function ScleraWhiteRing() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeOut', '#f8f9fa', { emissiveIntensity: 0.28 }), [])
+  const sclTap = insideTap('eyeOut', 'eye', undefined, 'sclera')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'sclera' || sub === 'cornea' || !sub)
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.38 : 0.12
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.14, 2.84, 0.38]}>
+      <mesh rotation={[0, 0, 0]} scale={0.055} material={mat} onClick={sclTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.12, 8, 20]} />
+      </mesh>
+      <ScleraWhiteGuardLink />
+    </group>
+  )
+}
+
+function CiliaryAqueousDripLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cil = part === 'eye' && sub === 'ciliary'
+  const lens = part === 'eye' && sub === 'lens'
+  const flash = useStore((s) => s.flash)
+  if (!cil && !lens && !flash) return null
+  const drip = [V(0.11, 2.855, 0.36), V(0.1, 2.85, 0.38), V(0.09, 2.84, 0.4)]
+  return <Pulses poly={drip} count={cil || flash ? 5 : 3} speed={0.28} size={0.01} color="#63e6be" sys="eyeIn" phase={0.12} />
+}
+
+function CiliaryAqueousCrown() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeIn', '#63e6be', { emissiveIntensity: 0.42 }), [])
+  const cilTap = insideTap('eyeIn', 'eye', undefined, 'ciliary')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'ciliary' || sub === 'lens' || sub === 'pupil')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.52 + 0.1 * Math.sin(life.t * 3) : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.11, 2.855, 0.35]}>
+      <mesh scale={0.028} material={mat} onClick={cilTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.2, 6, 14]} />
+      </mesh>
+      <CiliaryAqueousDripLink />
+    </group>
+  )
+}
+
+function MastoidHoneyVentLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const mast = part === 'ears' && sub === 'mastoid'
+  const eus = part === 'ears' && sub === 'eustachian'
+  if (!mast && !eus) return null
+  const honey = [V(-0.42, 2.78, -0.08), V(-0.36, 2.8, -0.02), V(-0.3, 2.76, 0.1)]
+  return <Pulses poly={honey} count={mast || eus ? 4 : 3} speed={0.24} size={0.011} color="#e9ecef" sys="air" phase={0.15} />
+}
+
+function MastoidHoneycombBumps() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('skull', '#e9ecef', { emissiveIntensity: 0.32 }), [])
+  const mastTap = insideTap('skull', 'ears', undefined, 'mastoid')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'mastoid' || sub === 'outer')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.42 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[-0.42, 2.78, -0.06]}>
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} position={[0.02 * i, 0.015 * i, -0.01 * i]} scale={0.01 + i * 0.002} material={mat} onClick={mastTap} onPointerOver={hover} onPointerOut={unhover}>
+          <sphereGeometry args={[1, 6, 5]} />
+        </mesh>
+      ))}
+      <MastoidHoneyVentLink />
+    </group>
+  )
+}
+
+function AccessoryShrugNeckLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const acc = part === 'nerves' && sub === 'accessory'
+  const stem = part === 'brain' && sub === 'brainstem'
+  const muscles = part === 'muscles' && !sub
+  if (!acc && !stem && !muscles) return null
+  const shrug = [V(0.05, 2.88, -0.02), V(0.12, 2.78, 0.18), V(0.18, 2.62, 0.22)]
+  const spd = life.excite > 0.35 ? 0.48 : 0.3
+  return <Pulses poly={shrug} count={acc ? 5 : 3} speed={spd} size={0.011} color="#ced4da" sys="nerves" phase={0.1} />
+}
+
+function AccessoryShrugZipHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#ced4da', { emissiveIntensity: 0.45 }), [])
+  const accTap = insideTap('nerves', 'nerves', undefined, 'accessory')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'nerves' && (sub === 'accessory' || sub === 'signals')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.58 : 0.18
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.05, 2.88, -0.02]}>
+      <mesh scale={0.022} material={mat} onClick={accTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1.6]} />
+      </mesh>
+      <AccessoryShrugNeckLink />
+    </group>
+  )
+}
+
+function BrainstemStemSplitLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const stem = part === 'brain' && sub === 'brainstem'
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const spinal = part === 'nerves' && sub === 'spinal'
+  if (!stem && !reflex && !spinal) return null
+  const split = [V(0, 2.91, -0.02), V(0, 2.75, -0.04), V(0, 2.45, -0.02)]
+  return <Pulses poly={split} count={stem || spinal ? 6 : 4} speed={0.32} size={0.012} color="#e9ecef" sys="nerves" phase={0.08} />
+}
+
+function BrainstemTrunkHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('brain', '#d0bfff', { emissiveIntensity: 0.42 }), [])
+  const stemTap = insideTap('brain', 'brain', undefined, 'brainstem')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'brainstem' || sub === 'sensory')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.42
+    mat.emissiveIntensity = on ? 0.55 + 0.12 * Math.sin(life.t * 2.5) : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0, 2.91, -0.02]}>
+      <mesh scale={[0.02, 0.055, 0.02]} material={mat} onClick={stemTap} onPointerOver={hover} onPointerOut={unhover}>
+        <cylinderGeometry args={[1, 1, 1, 10]} />
+      </mesh>
+      <BrainstemStemSplitLink />
+    </group>
+  )
+}
+
+function WillisRingSurgeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const willis = part === 'blood' && sub === 'willis'
+  const car = part === 'blood' && sub === 'carotid'
+  const thal = part === 'brain' && sub === 'thalamus'
+  if (!willis && !car && !thal) return null
+  const ring = [V(0.06, 2.86, 0.08), V(0.04, 2.9, 0.06), V(0, 2.92, 0.04), V(-0.04, 2.9, 0.06)]
+  const spd = 0.28 + life.vent * 0.4
+  return <Pulses poly={ring} count={willis || car ? 6 : 4} speed={spd} size={0.011} color="#ff6b6b" sys="vessels" phase={0.1} />
+}
+
+function CircleWillisBrainRing() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('vessels', '#ff6b6b', { opacity: 0.85, emissiveIntensity: 0.4 }), [])
+  const willTap = insideTap('vessels', 'blood', undefined, 'willis')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'blood' && (sub === 'willis' || sub === 'carotid')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    root.current.rotation.y += 0.004
+    mat.emissiveIntensity = on ? 0.52 + life.vent * 0.3 : 0.16
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.06, 2.86, 0.06]}>
+      <mesh rotation={[0.35, 0, 0]} scale={0.038} material={mat} onClick={willTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.16, 8, 18]} />
+      </mesh>
+      <WillisRingSurgeLink />
+    </group>
+  )
+}
+
+function BuccinatorCheekSqueezeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const bucc = part === 'mouth' && sub === 'buccinator'
+  const chew = part === 'mouth' && sub === 'chew'
+  const face = part === 'skin' && sub === 'face'
+  if (!bucc && !chew && !face) return null
+  const squeeze = [V(0.18, 2.72, 0.36), V(0.1, 2.68, 0.4), V(0.04, 2.64, 0.42)]
+  const spd = 0.3 + life.chew * 0.4
+  return <Pulses poly={squeeze} count={bucc || chew ? 5 : 3} speed={spd} size={0.011} color="#ffa8c2" sys="muscles" phase={0.1} />
+}
+
+function BuccinatorCheekBand() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('muscles', '#ffa8c2', { emissiveIntensity: 0.38 }), [])
+  const buccTap = insideTap('mouth', 'mouth', undefined, 'buccinator')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'mouth' && (sub === 'buccinator' || sub === 'chew')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const pinch = on && life.chew > 0.2 ? 1.08 : 1
+    root.current.scale.set(pinch, 1, 1)
+    mat.emissiveIntensity = on ? 0.48 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.18, 2.72, 0.34]}>
+      <mesh scale={[0.04, 0.02, 0.03]} material={mat} onClick={buccTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <BuccinatorCheekSqueezeLink />
+    </group>
+  )
+}
+
 function TearBeads() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('eyeOut', '#74c0fc', { opacity: 0.85, emissiveIntensity: 0.4 }), [])
@@ -1847,6 +2132,8 @@ export function HeadDepth() {
       <AdenoidNasalGuardNest />
       <MiddleEarBones />
       <RoundWindowVentMembrane />
+      <OvalWindowStapesTap />
+      <MastoidHoneycombBumps />
       <CochleaSpiralNest />
       <CochleaAudioZapLink />
       <EarCanalTubes />
@@ -1857,13 +2144,17 @@ export function HeadDepth() {
       <EpiglottisFlapNest />
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
+      <ScleraWhiteRing />
+      <CiliaryAqueousCrown />
       <FoveaRetinaPin />
       <CerebellumHeadPortalMesh />
+      <BuccinatorCheekBand />
       <TastePalateSwallowNest />
       <OculomotorOrbitRingHub />
       <FacialSmileArcHub />
       <ThalamusSwitchboardHub />
       <CarotidNeckTubes />
+      <CircleWillisBrainRing />
       <JugularNeckTubes />
       <LarynxVoiceRingNest />
       <EustachianVentTubes />
@@ -1874,6 +2165,8 @@ export function HeadDepth() {
       <CranialStemHub />
       <VagusWanderCordHub />
       <GlossopharyngealThroatForkHub />
+      <AccessoryShrugZipHub />
+      <BrainstemTrunkHub />
       <HypothalamusThermoKnob />
       <PinealNightBead />
       <MeningesBrainWrapShell />
