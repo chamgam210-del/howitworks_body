@@ -46,6 +46,10 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🕸️ Cap ↔ nephron', part: 'blood', sub: 'capillaries', handoff: '🕸️ Steady glomerulus mesh — Kidneys → Nephron.' },
   { label: '💀 Skull X-ray', part: 'bones', sub: 'skull', handoff: '💀 Peek Brain → Two halves inside the helmet.' },
   { label: '🔔 Valve↔drum mute', part: 'heart', sub: 'valves', handoff: '🔔 Cream lub-dub pulses — Sounds optional.' },
+  { label: '🔥 Adrenal bronchi', part: 'hormones', sub: 'adrenal', handoff: '🔥 Jump! — cyan airway streak widens bronchi.' },
+  { label: '🫧 Joints + squeeze', part: 'bones', sub: 'joints', handoff: '🫧 Teal link to Muscles → Smooth belly band.' },
+  { label: '🪜 Spine highway', part: 'bones', sub: 'spine', handoff: '🪜 Steady zips to Nerves → Spinal cord.' },
+  { label: '💛 SA stress Jump', part: 'heart', sub: 'pacemaker', handoff: '💛 Stress Jump! doubles gold SA tempo.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -419,12 +423,52 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (part === 'bones' && sub === 'joints') {
+    links.push(
+      {
+        key: 'smooth-squeeze',
+        label: '↗ Organ squeeze: Muscles → Smooth',
+        onClick: () => {
+          st().focusPart('muscles')
+          st().setSub('smooth')
+        },
+      },
+      {
+        key: 'elbow',
+        label: '↗ Compare Arm → Bones (elbow hinge)',
+        onClick: () => {
+          st().focusPart('arm', 1)
+          st().setSub('bones')
+        },
+      },
+    )
+  }
+  if (part === 'bones' && sub === 'spine') {
     links.push({
-      key: 'elbow',
-      label: '↗ Compare Arm → Bones (elbow hinge)',
+      key: 'spinal-cord',
+      label: '↗ Inside: Nerves → Spinal cord',
       onClick: () => {
-        st().focusPart('arm', 1)
-        st().setSub('bones')
+        st().focusPart('nerves')
+        st().setSub('spinal')
+      },
+    })
+  }
+  if (part === 'nerves' && (sub === 'spinal' || sub === 'myelin')) {
+    links.push({
+      key: 'bones-spine',
+      label: '↗ Vertebrae: Bones → Spine',
+      onClick: () => {
+        st().focusPart('bones')
+        st().setSub('spine')
+      },
+    })
+  }
+  if (part === 'muscles' && sub === 'smooth') {
+    links.push({
+      key: 'bones-joints',
+      label: '↗ Joint fluid: Bones → Joints & fluid',
+      onClick: () => {
+        st().focusPart('bones')
+        st().setSub('joints')
       },
     })
   }
@@ -925,6 +969,24 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         },
       },
       {
+        key: 'airways-bronchi',
+        label: '↗ Bronchi widen: Lungs → Airways',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('airways')
+          useStore.setState({ excite: true, handoff: '🌬️ Cyan airway pulses with cortisol Jump!.' })
+        },
+      },
+      {
+        key: 'pacemaker-sprint',
+        label: '↗ SA doubles: Heart → Pacemaker',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('pacemaker')
+          useStore.setState({ excite: true, handoff: '💛 Gold SA tempo doubles with stress Jump!.' })
+        },
+      },
+      {
         key: 'nerve-stress-highway',
         label: '↗ Same highway: Nerves → Action potentials',
         onClick: () => {
@@ -934,15 +996,47 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     )
   }
-  if (part === 'heart' && sub === 'pacemaker') {
-    links.push({
-      key: 'signals-pacemaker',
-      label: '↗ Spinal sync: Nerves → Action potentials',
-      onClick: () => {
-        st().focusPart('nerves')
-        st().setSub('signals')
+  if (part === 'hormones' && sub === 'adrenal') {
+    links.push(
+      {
+        key: 'lungs-air-adrenal',
+        label: '↗ Airways preview: Lungs → Airways',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('airways')
+        },
       },
-    })
+      {
+        key: 'adrenal-jump',
+        label: '↗ Press Jump! — bronchi streak',
+        onClick: () =>
+          useStore.setState({
+            excite: true,
+            handoff: '🌬️ Purple cortisol + cyan airway pulses widen bronchi.',
+          }),
+      },
+    )
+  }
+  if (part === 'heart' && sub === 'pacemaker') {
+    links.push(
+      {
+        key: 'signals-pacemaker',
+        label: '↗ Spinal sync: Nerves → Action potentials',
+        onClick: () => {
+          st().focusPart('nerves')
+          st().setSub('signals')
+        },
+      },
+      {
+        key: 'stress-pace',
+        label: '↗ Stress Jump!: Hormones → Stress',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('stress')
+          useStore.setState({ excite: true, handoff: '💛 Same Jump! doubles SA sparkle rate here.' })
+        },
+      },
+    )
   }
   if (part === 'nerves' && sub === 'signals') {
     links.push({
@@ -1272,6 +1366,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           st().setSub('chew')
         },
       },
+      {
+        key: 'adrenal-widen',
+        label: '↗ Fight-flight: Hormones → Adrenals',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('adrenal')
+        },
+      },
     )
   }
   if (part === 'mouth' && sub === 'chew') {
@@ -1554,7 +1656,11 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'nerves' && sub === 'signals') return 'Yellow zips up and down — same flash as Brain → Neurons. 🧠'
   if (part === 'tummy' && sub === 'stomach' && !excite) return 'Thicker orange bolus from chew — Jump! for burp or open Intestines. 🍊'
   if (part === 'mouth' && sub === 'chew') return 'Watch orange dots slide — stomach glows when you open Tummy → Stomach. 🍊'
-  if (part === 'heart' && sub === 'pacemaker') return 'Gold SA sparks — same yellow highway as Nerves → Action potentials. 💛'
+  if (part === 'heart' && sub === 'pacemaker') return 'Stress Jump! doubles SA gold tempo — try Hormones → Stress. 💛'
+  if (part === 'bones' && sub === 'spine') return 'Steady yellow zips — open Nerves → Spinal cord inside. 🪜'
+  if (part === 'nerves' && sub === 'spinal') return 'Vertebrae glow from Bones → Spine shares the canal preview. 🪜'
+  if (part === 'bones' && sub === 'joints') return 'Teal synovial beads link Muscles → Smooth belly squeeze. 🫧'
+  if (part === 'lungs' && sub === 'airways' && excite) return 'Bronchi widen with adrenal cortisol Jump! streaks. 🌬️'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Gold bridge to Hormones → Chemical signals runs steady — Jump! for rush. 🍬'
   if (part === 'blood' && sub === 'cells' && excite) return 'Gold hormone motes racing — same fleet on Hormones → Chemical signals. 💌'
   if (part === 'blood' && sub === 'veins' && !excite) return 'Jump! with Bones → Legs — muscle pump pushes blue return flow. ⬅️'
@@ -1563,11 +1669,11 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'lungs' && sub === 'airways') return 'Tap bronchi fork — faint breeze trail from Mouth → Chew. 🌬️'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
   if (part === 'hormones' && sub === 'stress' && excite) return 'Watch beats/min + breaths/min HUD — heart/lung motes streak. 🏃'
-  if (part === 'hormones' && sub === 'stress' && !excite) return 'Press Jump! — HUD + pink vessel zips + nerve arc up the cord. 🔥'
+  if (part === 'hormones' && sub === 'stress' && !excite) return 'Jump! — airways widen + Heart → Pacemaker SA doubles tempo. 🔥'
   if (part === 'bones' && sub === 'skull') return 'Cartoon X-ray — open Brain → Two halves for pink/blue tint. 💀'
   if (part === 'brain' && sub === 'hemispheres') return 'Helmet link from Bones → Skull pulses steady. 🌓'
   if (part === 'blood' && sub === 'capillaries') return 'Steady pink bridge to Kidneys → Nephron / Filtration. 🕸️'
-  if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Press Jump! — blood surge + spinal arc (see Nerves → Action potentials). 🔥'
+  if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Jump! — cyan airway streaks + Lungs → Airways bronchi widen. 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Cream lub-dub pulses reach Ears → Eardrum — no Sounds needed. 🔔'

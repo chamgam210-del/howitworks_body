@@ -139,12 +139,13 @@ export const useStore = create<State>((set, get) => ({
       hormones: {
         pituitary: '🎛️ Blue ADH loop to Kidneys → ADH & water — steady zips without Jump!.',
         messengers: '💌 Tummy → Pancreas steady insulin pulses — Jump! still speeds fleet.',
-        adrenal: '🔥 Jump! — purple blood motes plus purple→yellow arc up the cord (Nerves → Action potentials).',
-        stress: '🔥 Jump! — HUD beats+breaths climb; pink heart/lung motes even on Heart/Lungs tours.',
+        adrenal: '🔥 Jump! — cyan airway streaks widen bronchi; Lungs → Airways preview.',
+        stress: '🔥 HUD climb + Heart → Pacemaker SA gold doubles on same Jump!.',
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
-        myelin: '🧈 White rings on the cord — Skin → Touch lights dermis spots + sensory zips.',
+        myelin: '🧈 White rings — Bones → Spine vertebrae glow shares yellow zips.',
+        spinal: '🪜 Cord inside vertebrae — Bones → Spine steady preview.',
         reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
         signals: '⚡ Spinal highway zips match Brain → Neurons and Heart → Pacemaker sparks.',
       },
@@ -155,7 +156,7 @@ export const useStore = create<State>((set, get) => ({
         blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
       },
       heart: {
-        pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
+        pacemaker: '💛 Jump! with Hormones → Stress doubles SA sparkle tempo.',
         valves: '🚪 Lub-dub — cream pulses reach Ears → Eardrum with Sounds **off**.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
         circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
@@ -178,20 +179,19 @@ export const useStore = create<State>((set, get) => ({
         brain: '🧠 Nerve VIII — open Cochlea for spiral glow + dual yellow pulses.',
       },
       lungs: {
-        airways: '🌬️ Bronchi fork + faint trail from Mouth → Chew at the throat.',
+        airways: '🌬️ Hormones → Adrenals/Stress Jump! widens bronchi — purple/cyan streaks.',
         sacs: '🫧 Capillary rings sync Heart → Two loops pulmonary cells — Jump! races gas motes.',
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
       kidneys: {
         adh: '🏜️ Pituitary fires ADH — open Hormones → Pituitary for mission control zips.',
-        filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
         nephron: '🔬 Glomerulus knob — Blood → Capillaries mesh preview (steady, no Jump!).',
         filter: '🔬 Same mesh bridge — open Nephron for the purple coil close-up.',
         bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
         out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
       muscles: {
-        smooth: '🌊 Belly band + Lungs → Diaphragm — Jump! boosts the pink pulse link.',
+        smooth: '🌊 Teal link from Bones → Joints — belly band ripple + organ squeeze.',
         cardiac: '❤️ Same tissue as Heart → Ventricles — watch pink pulses bridge when either chip is open.',
         skeletal: '🦴 Lever tissue — open Arm → Bones and bend to see biceps/triceps glow with the hinge.',
       },
@@ -202,7 +202,8 @@ export const useStore = create<State>((set, get) => ({
       },
       bones: {
         skull: '💀 Cartoon X-ray — Brain → Two halves tints inside the helmet.',
-        joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.',
+        joints: '🫧 Teal beads — Muscles → Smooth sends belly pulses up from knees.',
+        spine: '🪜 Yellow zips inside stack — Nerves → Spinal cord preview.',
         marrow: '🩸 Jump! races newborn cells — pairs Blood → Cells & plasma (no lungs chip).',
         ribs: '🫁 Rib cage lifts on inhale — cream link to Lungs → Diaphragm.',
         legs: '🦵 Knee sway — Jump! pumps Blood → Veins blue return highway.',
