@@ -115,6 +115,7 @@ export function Kidneys() {
     nephronMat.userData.mult = nephOn ? 1 : adh ? 0.42 : 0.08
     if (adh && !nephOn) nephronMat.emissiveIntensity = 0.22 + 0.12 * Math.sin(life.t * 2)
     const capLink = part === 'blood' && sub === 'capillaries'
+    const artLink = part === 'blood' && sub === 'arteries'
     const filtOn = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
     const capJump = excite && (capLink || filtOn || nephOn)
     glomMat.emissiveIntensity = capJump
@@ -130,9 +131,11 @@ export function Kidneys() {
     const filterChip = part === 'kidneys' && sub === 'filter'
     kidneyMat.emissiveIntensity = adh
       ? 0.15 + 0.2 * Math.sin(life.t * 2)
-      : veinPrev || filterChip
-        ? 0.1 + 0.1 * Math.sin(life.t * 1.6)
-        : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0
+      : artLink && (filtOn || filterChip)
+        ? 0.14 + 0.16 * Math.sin(life.t * 2.2) + 0.06 * life.vent
+        : veinPrev || filterChip
+          ? 0.1 + 0.1 * Math.sin(life.t * 1.6)
+          : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0
     filterOff.current += dt * spd
     for (let i = 0; i < N; i++) {
       let u = (filterOff.current + i / N) % 1

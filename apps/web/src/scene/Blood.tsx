@@ -108,8 +108,9 @@ function CircuitView({ c }: { c: Circuit }) {
     const smoothPeri = st.part === 'muscles' && st.sub === 'smooth'
     const thyMeta = st.part === 'hormones' && st.sub === 'thyroid'
     const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
+    const cardiacPulmJump = st.excite && c.pulm && (pulmFocus || cardiacPrev)
     const pulmMult = c.pulm
-      ? (pulmFocus ? 1 : atriaPrev ? 0.74 : circTeach ? 0.72 : sacsPrev ? 0.7 : 1)
+      ? (pulmFocus ? 1 : cardiacPulmJump ? 0.95 : atriaPrev ? 0.74 : circTeach ? 0.72 : cardiacPrev ? 0.75 : sacsPrev ? 0.7 : 1)
       : circTeach ? 0.82 : sacsPrev ? 0.78 : 1
     const artMult = !c.pulm && (artFocus || heartVess || ventPrev || cardiacPrev)
       ? (artFocus ? 1 : ventPrev || cardiacPrev ? 0.86 : 0.78)
@@ -285,6 +286,38 @@ function ImmuneTraffic() {
   )
 }
 
+function VeinGutPostMealLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const veins = part === 'blood' && sub === 'veins'
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  const panc = part === 'tummy' && sub === 'pancreas'
+  if (!veins && !gut && !panc) return null
+  const meal = [V(0.2, 1.72, 0.1), V(0.05, 1.78, 0.06), V(-0.1, 1.88, 0.0), V(-0.14, 2.05, 0.02)]
+  const team = veins || gut || panc
+  return (
+    <>
+      <Pulses poly={meal} count={team ? 6 : 4} speed={0.1 + (gut || panc ? 0.05 : 0.03)} size={0.012} color="#4d8dff" sys="vessels" phase={0.18} />
+      <Pulses poly={[V(0.1, 1.64, 0.1), V(0.04, 1.7, 0.08), V(-0.02, 1.78, 0.05)]} count={gut || panc ? 5 : 3} speed={0.12} size={0.011} color="#ffa94d" sys="gut" phase={0.42} />
+    </>
+  )
+}
+
+function FilterArteryPressureLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
+  const art = part === 'blood' && sub === 'arteries'
+  if (!filt && !art) return null
+  const pressure = [V(-0.2, 1.56, -0.08), V(-0.08, 1.68, 0.0), V(0.06, 1.86, 0.05), V(0.14, 1.98, 0.02)]
+  return (
+    <>
+      <Pulses poly={pressure} count={filt && art ? 6 : 5} speed={0.22 + life.vent * 0.2} size={0.013} color="#ff6b6b" sys="vessels" />
+      <Pulses poly={[V(-0.2, 1.56, -0.08), V(-0.22, 1.52, -0.1)]} count={4} speed={0.16} size={0.012} color="#c678dd" sys="kidneys" phase={0.32} />
+    </>
+  )
+}
+
 function GutCapillaryWasteLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -342,10 +375,15 @@ function LymphSalivaLink() {
   const saliva = part === 'mouth' && (sub === 'saliva' || sub === 'chew')
   if (!lymph && !saliva) return null
   const tonsil = [V(0.08, 2.64, 0.36), V(0.1, 2.48, 0.3), V(0.11, 2.15, 0.24), V(0.12, 1.92, 0.26)]
+  const gateLoop = [V(0.11, 2.15, 0.24), V(0.1, 2.48, 0.3), V(0.08, 2.64, 0.36), V(0.09, 2.52, 0.32)]
+  const steady = lymph || saliva
   return (
     <>
       <Pulses poly={tonsil} count={lymph && saliva ? 6 : 5} speed={saliva ? 0.14 : 0.11} size={0.012} color="#b8f0ff" sys="mouth" />
       <Pulses poly={tonsil} count={4} speed={0.1} size={0.011} color="#8ce99a" sys="immune" phase={0.42} />
+      {steady ? (
+        <Pulses poly={gateLoop} count={lymph && saliva ? 5 : 4} speed={0.09} size={0.01} color="#8ce99a" sys="immune" phase={0.65} />
+      ) : null}
     </>
   )
 }
@@ -730,6 +768,8 @@ export function Blood() {
       ))}
       <CapillaryMesh />
       <ArteryCapillaryMeshLink />
+      <FilterArteryPressureLink />
+      <VeinGutPostMealLink />
       <GutCapillaryWasteLink />
       <CapillarySmoothLink />
       <LymphSalivaLink />

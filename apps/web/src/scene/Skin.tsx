@@ -6,6 +6,46 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function AdhTouchDryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const adh = part === 'kidneys' && sub === 'adh'
+  const touch = part === 'skin' && sub === 'touch'
+  if (!adh && !touch) return null
+  const dry = [V(0.04, 1.68, 0.34), V(-0.02, 1.78, 0.32), V(-0.08, 1.88, 0.28)]
+  const conserve = [V(-0.06, 1.72, 0.18), V(-0.02, 1.78, 0.28), V(0.04, 1.68, 0.34)]
+  return (
+    <>
+      <Pulses poly={dry} count={adh && touch ? 6 : 5} speed={adh ? 0.13 : 0.1} size={0.011} color="#d0ebff" sys="dermis" />
+      {adh ? (
+        <Pulses poly={conserve} count={touch ? 4 : 3} speed={0.11} size={0.01} color="#69db7c" sys="hormones" phase={0.4} />
+      ) : null}
+    </>
+  )
+}
+
+function TouchSweatThermalLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const touch = part === 'skin' && sub === 'touch'
+  const sweat = part === 'skin' && sub === 'sweat'
+  if (!touch && !sweat) return null
+  const thermal = [V(-0.08, 1.88, 0.3), V(-0.04, 1.78, 0.32), V(0.04, 1.68, 0.34)]
+  const hot = excite && (touch || sweat)
+  return (
+    <Pulses
+      poly={thermal}
+      count={hot ? 6 : touch || sweat ? 5 : 3}
+      speed={hot ? 0.3 : touch ? 0.18 : 0.14}
+      size={0.012}
+      color="#9be7ff"
+      sys="sweat"
+      phase={0.2}
+    />
+  )
+}
+
 export function Skin() {
   const layers = useRef<THREE.Group>(null!)
   const sweatIM = useRef<THREE.InstancedMesh>(null!)
@@ -73,7 +113,15 @@ export function Skin() {
       ? 0.45 + 0.2 * Math.sin(life.t * 2) + (st.excite && patrolHot ? 0.15 * life.excite : 0)
       : 0.35
     const thySun = st.part === 'hormones' && st.sub === 'thyroid'
+    const touchChip = st.part === 'skin' && st.sub === 'touch'
+    const touchDry = touchChip && (adhPreview || (!st.excite && life.bladder > 0.38))
     const sun = st.part === 'skin' && (st.sub === 'melanin' || life.excite > 0.35) || thySun
+    if (touchChip) sweatMat.userData.mult = Math.max(sweatMat.userData.mult as number, touchDry ? 0.52 : 0.72)
+    if (touchChip)
+      sweatMat.emissiveIntensity = Math.max(
+        sweatMat.emissiveIntensity,
+        touchDry ? 0.2 + 0.06 * Math.sin(life.t * 1.8) : 0.32 + 0.12 * Math.sin(life.t * 2.2),
+      )
     melaninMat.emissiveIntensity = sun ? 0.35 + 0.25 * Math.sin(life.t * 2) : 0.12
     melaninMat.userData.mult = sun ? 1 : 0.85
     const touchHot = (st.part === 'skin' && st.sub === 'touch') || (st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal'))
@@ -165,6 +213,8 @@ export function Skin() {
           sys="vessels"
         />
       ) : null}
+      <AdhTouchDryLink />
+      <TouchSweatThermalLink />
     </group>
   )
 }

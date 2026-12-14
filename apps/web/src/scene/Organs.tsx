@@ -514,19 +514,26 @@ function PlateletFilterLink() {
   const excite = useStore((s) => s.excite)
   const plate = part === 'blood' && sub === 'platelets'
   const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
-  if (!plate && !filt) return null
+  const art = part === 'blood' && sub === 'arteries'
+  if (!plate && !filt && !art) return null
   const path = [V(0.1, 1.94, 0.14), V(-0.02, 1.74, 0.02), V(-0.16, 1.58, -0.08), V(-0.2, 1.56, -0.08)]
   const jump = excite && plate
+  const pressure = [V(-0.2, 1.56, -0.08), V(0.02, 1.72, 0.04), V(0.14, 1.98, 0.02)]
   return (
-    <Pulses
-      poly={path}
-      count={jump ? 6 : plate || filt ? 5 : 3}
-      speed={jump ? 0.28 : plate ? 0.14 : 0.11}
-      size={0.013}
-      color="#ffd43b"
-      sys="immune"
-      phase={0.2}
-    />
+    <>
+      <Pulses
+        poly={path}
+        count={jump ? 6 : plate || filt ? 5 : 3}
+        speed={jump ? 0.28 : plate ? 0.14 : 0.11}
+        size={0.013}
+        color="#ffd43b"
+        sys="immune"
+        phase={0.2}
+      />
+      {filt || art ? (
+        <Pulses poly={pressure} count={filt && art ? 5 : 4} speed={0.2 + life.vent * 0.16} size={0.012} color="#ff6b6b" sys="vessels" phase={0.45} />
+      ) : null}
+    </>
   )
 }
 
@@ -772,18 +779,24 @@ function MemoryHemispheresLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const excite = useStore((s) => s.excite)
+  const sound = useStore((s) => s.sound)
   const mem = part === 'brain' && sub === 'memory'
   const hemi = part === 'brain' && sub === 'hemispheres'
   if (!mem && !hemi) return null
   const spark = [V(-0.12, 2.98, 0.1), V(-0.1, 2.94, 0.05)]
   const left = [V(-0.12, 2.98, 0.1), V(-0.11, 2.96, 0.06), V(-0.1, 2.94, 0.05)]
   const right = [V(-0.08, 2.98, 0.1), V(0.02, 2.96, 0.05), V(0.11, 2.94, 0.04)]
+  const cross = [V(-0.1, 2.94, 0.05), V(-0.02, 2.96, 0.05), V(0.11, 2.94, 0.04)]
   const jump = excite && (mem || hemi)
+  const recall = mem || hemi
   return (
     <>
       {mem ? <Pulses poly={spark} count={jump ? 4 : 3} speed={jump ? 0.55 : 0.32} size={0.012} color="#fff3bf" sys="brain" /> : null}
-      <Pulses poly={left} count={jump ? 5 : 4} speed={jump ? 0.48 : 0.28} size={0.012} color="#ff9ecf" sys="brain" phase={0.1} />
-      <Pulses poly={right} count={jump ? 5 : 4} speed={jump ? 0.48 : 0.28} size={0.012} color="#9ecbff" sys="brain" phase={0.52} />
+      <Pulses poly={left} count={jump ? 5 : recall ? 4 : 3} speed={jump ? 0.48 : sound ? 0.38 : 0.28} size={0.012} color="#ff9ecf" sys="brain" phase={0.1} />
+      <Pulses poly={right} count={jump ? 5 : recall ? 4 : 3} speed={jump ? 0.48 : sound ? 0.38 : 0.28} size={0.012} color="#9ecbff" sys="brain" phase={0.52} />
+      {recall ? (
+        <Pulses poly={cross} count={jump ? 4 : 3} speed={0.26} size={0.011} color="#fff3bf" sys="brain" phase={0.35} />
+      ) : null}
     </>
   )
 }
@@ -1281,6 +1294,39 @@ function SignalsPacemakerLink() {
   )
 }
 
+function StomachVeinReturnLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const stomach = part === 'tummy' && sub === 'stomach'
+  const veins = part === 'blood' && sub === 'veins'
+  if (!stomach && !veins) return null
+  const path = [
+    V(0.02, 1.5, 0.07), V(-0.04, 1.62, 0.04), V(-0.09, 1.8, 0.0), V(-0.12, 2.02, -0.02), V(-0.12, 2.2, -0.03),
+  ]
+  const slow = 0.07 + life.vent * 0.05 + (stomach && veins ? 0.03 : 0)
+  return (
+    <Pulses poly={path} count={stomach && veins ? 6 : 5} speed={slow} size={0.012} color="#74c0fc" sys="vessels" phase={0.18} />
+  )
+}
+
+function VentriclePulmonaryInhaleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const vent = part === 'heart' && sub === 'ventricles'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!vent && !pulm) return null
+  const surge = [V(0.06, 1.96, 0.14), V(-0.04, 1.94, 0.1), V(-0.18, 1.92, 0.04), V(-0.26, 1.9, 0.02)]
+  const oxygenReturn = [V(-0.28, 1.9, 0.03), V(-0.14, 2.04, 0.08), V(0.04, 2.08, 0.1)]
+  const inhale = 0.3 + life.breath * 0.32 + life.vent * 0.26
+  const breathGate = life.breath > 0.55 ? 1.1 : 0.88
+  return (
+    <>
+      <Pulses poly={surge} count={vent && pulm ? 7 : 6} speed={inhale * breathGate} size={0.014} color="#4d8dff" sys="vessels" />
+      <Pulses poly={oxygenReturn} count={5} speed={inhale * 0.92} size={0.013} color="#ff9ab8" sys="heart" phase={0.22} />
+    </>
+  )
+}
+
 function PeristalsisVeinLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1315,6 +1361,24 @@ function ChewGutPeristalsisLink() {
       color="#7bd34a"
       sys="gut"
     />
+  )
+}
+
+function CardiacPulmonaryJumpLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const cardiac = part === 'muscles' && sub === 'cardiac'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!cardiac && !pulm) return null
+  const path = [V(0.1, 1.98, 0.18), V(-0.02, 2.02, 0.12), V(-0.18, 1.92, 0.05)]
+  const jump = excite && (cardiac || pulm)
+  const spd = jump ? 0.5 + life.excite * 0.28 : 0.22
+  return (
+    <>
+      <Pulses poly={path} count={jump ? 7 : 5} speed={spd} size={jump ? 0.015 : 0.012} color="#ff5d7a" sys="heart" />
+      <Pulses poly={path} count={jump ? 6 : 4} speed={spd * 0.9} size={0.012} color="#4d8dff" sys="vessels" phase={0.38} />
+    </>
   )
 }
 
@@ -1603,7 +1667,10 @@ export function Organs() {
       <SignalsPacemakerLink />
       <ChewGutPeristalsisLink />
       <PeristalsisVeinLink />
+      <StomachVeinReturnLink />
+      <VentriclePulmonaryInhaleLink />
       <CardiacMuscleBridge />
+      <CardiacPulmonaryJumpLink />
       <MotorMemoryLink />
       <Gut />
       <Kidneys />
