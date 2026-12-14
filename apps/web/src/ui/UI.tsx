@@ -346,9 +346,12 @@ function PinLayer() {
   const headCoach = useStore((s) => s.headCoach)
   const chestCoach = useStore((s) => s.chestCoach)
   const side = useStore((s) => s.side)
-  const unlockInsidePins = peeked || peelTarget > 0.45
+  const deepPeelUnlock = peelTarget > 0.58
+  const unlockInsidePins = deepPeelUnlock
   const focused = part !== 'body'
-  const iconOnlyOutside = part === 'body' && peelTarget < 0.22
+  const iconOnlyOutside = part === 'body' && peelTarget < 0.58
+  const shallowBodyInside = part === 'body' && inside && peelTarget < 0.58
+  const SHALLOW_BODY_PINS = new Set(['arm', 'heart', 'eye', 'ears', 'nose', 'mouth'])
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 640)
   const [labelFlash, setLabelFlash] = useState<string | null>(null)
   const [coachPulse, setCoachPulse] = useState<string | null>(null)
@@ -435,7 +438,8 @@ function PinLayer() {
       zaps: [0.3, 3.1, 0.2], memory: [-0.25, 3.05, 0.15], balance: [0.15, 2.88, -0.2], brainBalance: [0.15, 2.88, -0.2],
       hemispheres: [-0.08, 3.04, 0.22], cerebellum: [0.06, 2.72, -0.18],
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25], bile: [-0.18, 1.68, 0.14], pancreas: [-0.1, 1.62, 0.22],
-      skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
+      skull: [0.05, 3.05, 0.15], jaw: [0, 2.66, 0.4], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
+      trigeminal: [0.1, 2.9, 0.1],
       pituitary: [0.05, 2.92, 0.15], thyroid: [0, 2.52, 0.3], adrenal: [-0.2, 1.55, 0.1], messengers: [0.15, 2.0, 0.35], stress: [0.2, 1.9, 0.3],
       nephron: [-0.24, 1.56, -0.08], filter: [-0.28, 1.55, -0.05], adh: [-0.2, 1.5, -0.12], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
       joints: [0.2, 0.68, 0.14],
@@ -484,8 +488,8 @@ function PinLayer() {
   return (
     <div className="pins">
       {pins.map((p) => {
-        const headZoom = part === 'body' && peelTarget > 0.4
-        if (p.inOnly && !(headZoom && p.id === 'brain') && (!inside || !unlockInsidePins)) return null
+        if (shallowBodyInside && !SHALLOW_BODY_PINS.has(p.id)) return null
+        if (p.inOnly && (!inside || !unlockInsidePins)) return null
         return (
           <button
             key={part + p.id}
@@ -4151,7 +4155,7 @@ export function UI() {
       data-peel={peelTarget > 0.15 ? '1' : '0'}
       data-coach={headCoach ? '1' : '0'}
       data-chest-coach={chestCoach ? '1' : '0'}
-      data-body-outside={!focused && peelTarget < 0.22 ? '1' : '0'}
+      data-body-outside={!focused && peelTarget < 0.58 ? '1' : '0'}
     >
       <VoicePicker open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       {welcome && <Welcome onVoice={() => setVoiceOpen(true)} />}

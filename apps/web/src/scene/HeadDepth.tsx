@@ -132,8 +132,9 @@ function HeadPortals() {
       s.part === 'mouth' ||
       s.part === 'hormones' ||
       s.part === 'skin' ||
+      s.part === 'nerves' ||
       (s.part === 'lungs' && (s.sub === 'smell' || s.sub === 'sinuses')) ||
-      (s.part === 'bones' && s.sub === 'skull')
+      (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw'))
     )
   })
 
@@ -175,6 +176,9 @@ function HeadPortals() {
     { pos: [0.22, 2.78, 0.34], scale: 0.038, part: 'skin', sub: 'face' },
     { pos: [0.04, 2.68, 0.43], scale: 0.036, part: 'mouth', sub: 'enamel' },
     { pos: [0, 2.6, 0.37], scale: 0.034, part: 'mouth', sub: 'tonsils' },
+    { pos: [0, 2.64, 0.4], scale: 0.042, part: 'bones', sub: 'jaw' },
+    { pos: [0.06, 2.66, 0.42], scale: 0.038, part: 'mouth', sub: 'chew' },
+    { pos: [0.1, 2.9, 0.08], scale: 0.04, part: 'nerves', sub: 'trigeminal' },
   ]
 
   return (
@@ -638,6 +642,79 @@ function EnamelTonsilNest() {
   )
 }
 
+function TrigeminalFaceJawLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tri = part === 'nerves' && sub === 'trigeminal'
+  const face = part === 'skin' && sub === 'face'
+  const jaw = part === 'bones' && sub === 'jaw'
+  const chew = part === 'mouth' && sub === 'chew'
+  if (!tri && !face && !jaw && !chew) return null
+  const vFork = [V(0.06, 2.92, 0.02), V(0.12, 2.86, 0.14), V(0.2, 2.78, 0.32)]
+  const vJaw = [V(0.06, 2.92, 0.02), V(0.04, 2.72, 0.28), V(0, 2.62, 0.38)]
+  return (
+    <>
+      <Pulses poly={vFork} count={tri || face ? 5 : 3} speed={0.36} size={0.012} color="#fff36b" sys="nerves" phase={0.1} />
+      <Pulses poly={vJaw} count={tri || jaw || chew ? 5 : 3} speed={0.32} size={0.011} color="#fff0c0" sys="skull" phase={0.35} />
+    </>
+  )
+}
+
+function JawHingeNest() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('skull', '#fff0c0', { emissiveIntensity: 0.35 }), [])
+  const jawTap = insideTap('skull', 'bones', undefined, 'jaw')
+  const chewTap = insideTap('mouth', 'mouth', undefined, 'chew')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = (part === 'bones' && (sub === 'jaw' || sub === 'skull')) || (part === 'mouth' && (sub === 'chew' || sub === 'teeth'))
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    const c = on ? life.chew : life.chew * 0.2
+    root.current.rotation.x = c * 0.18
+    root.current.position.y = -c * 0.02
+    mat.emissiveIntensity = on ? 0.42 + c * 0.2 : 0.14
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0, 2.64, 0.4]}>
+      <mesh scale={[0.09, 0.025, 0.05]} material={mat} onClick={jawTap} onPointerOver={hover} onPointerOut={unhover}>
+        <torusGeometry args={[1, 0.22, 8, 16, Math.PI]} />
+      </mesh>
+      <mesh position={[0, -0.02, 0]} scale={[0.04, 0.015, 0.03]} material={mat} onClick={chewTap} onPointerOver={hover} onPointerOut={unhover}>
+        <boxGeometry args={[1, 1, 1]} />
+      </mesh>
+      <TrigeminalFaceJawLink />
+    </group>
+  )
+}
+
+function TrigeminalForkHub() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('nerves', '#fff36b', { emissiveIntensity: 0.55 }), [])
+  const triTap = insideTap('nerves', 'nerves', undefined, 'trigeminal')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'nerves' && (sub === 'trigeminal' || sub === 'myelin' || sub === 'reflex')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.65 + 0.15 * Math.sin(life.t * 4) : 0.2
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root} position={[0.08, 2.9, 0.06]}>
+      <mesh scale={0.026} material={mat} onClick={triTap} onPointerOver={hover} onPointerOut={unhover}>
+        <octahedronGeometry args={[1, 0]} />
+      </mesh>
+      <TrigeminalFaceJawLink />
+    </group>
+  )
+}
+
 function CranialStemHub() {
   const root = useRef<THREE.Group>(null!)
   const mat = useMemo(() => sysMat('nerves', '#fff36b', { emissiveIntensity: 0.5 }), [])
@@ -711,6 +788,8 @@ export function HeadDepth() {
       <TearBeads />
       <VestibuleOtolithNest />
       <SalivaryGlandBeads />
+      <JawHingeNest />
+      <TrigeminalForkHub />
       <CranialStemHub />
       <OpticChiasmHub />
     </group>
