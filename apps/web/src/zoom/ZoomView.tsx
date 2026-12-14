@@ -2,7 +2,9 @@ import * as THREE from 'three'
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
-import { STAGES, useZoom, type Stage } from './zoomStore'
+import { STAGES, isBuilt, useZoom, type Stage } from './zoomStore'
+import { HeadStage } from './HeadStage'
+import { EyeStage } from './EyeStage'
 import { ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { PinLabels, PinProjector } from './kit'
@@ -13,7 +15,7 @@ const CAMS: Record<Stage, Cam> = {
   chest: { pos: [0.45, 0.35, 5.0], target: [0, 0.1, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [2.5, 0.75, 2.6], target: [0.05, 0.1, 0] },
-  eye: { pos: [1.3, 1.25, 3.1], target: [-0.1, 0, 0] },
+  eye: { pos: [1.2, 2.0, 6.3], target: [-0.15, -0.05, 0] },
   ear: { pos: [0.6, 0.4, 3.6], target: [0, 0, 0] },
   tummy: { pos: [0.35, 0.1, 4.1], target: [0, -0.05, 0] },
   arm: { pos: [0.4, 0.2, 4.0], target: [0, 0, 0] },
@@ -84,6 +86,10 @@ function StageModel({ stage }: { stage: Stage }) {
       return <ChestStage onHeart={() => into('heart')} />
     case 'heart':
       return <HeartStage />
+    case 'head':
+      return <HeadStage onEye={() => into('eye')} onEar={() => isBuilt('ear') && into('ear')} />
+    case 'eye':
+      return <EyeStage />
     default:
       return null
   }

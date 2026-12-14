@@ -14,7 +14,11 @@ await page.goto(url)
 await page.waitForTimeout(2500)
 await page.screenshot({ path: `${out}/body-${w}.png` })
 for (const p of paths) {
-  await page.evaluate((p) => window.__zoom.getState().open(p), p)
+  await page.evaluate((p) => {
+    const z = window.__zoom.getState()
+    z.open(p.filter((s) => s !== 'exploded'))
+    if (p.includes('exploded')) window.__zoom.getState().toggleExploded()
+  }, p)
   await page.waitForTimeout(2600)
   await page.screenshot({ path: `${out}/${p.join('-')}-${w}${process.env.SUFFIX ?? ''}.png` })
 }

@@ -129,7 +129,8 @@ export function zoomPathFor(part: Part): Stage[] | null {
   }
 }
 
-const BUILT = new Set<Stage>(['chest', 'heart'])
+const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye'])
+export const isBuilt = (s: Stage) => BUILT.has(s)
 
 export function openZoomFor(part: Part): boolean {
   const path = zoomPathFor(part)
