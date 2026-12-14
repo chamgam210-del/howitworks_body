@@ -193,6 +193,10 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         </instancedMesh>
 
         <group ref={elbow} position={[0, -0.52, 0]}>
+          <mesh position={[side * 0.042, 0, 0.01]} scale={[0.72, 0.46, 0.5]} raycast={skinRaycast}>
+            <sphereGeometry args={[0.07, 16, 12]} />
+            <primitive object={skin} attach="material" />
+          </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]} material={m.joint} onClick={sub('bones', 'limbBones')}>
             <torusGeometry args={[0.058, 0.014, 6, 14]} />
           </mesh>

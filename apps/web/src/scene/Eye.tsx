@@ -7,7 +7,7 @@ import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap, outsideTap } from './common'
 
 const R = 0.086
-const SKIN_LID = '#f2c9ae'
+const SKIN_LID = '#f4d0b8'
 
 function RayLine({ pts, mat }: { pts: THREE.Vector3[]; mat: THREE.Material }) {
   const geo = useMemo(() => {
