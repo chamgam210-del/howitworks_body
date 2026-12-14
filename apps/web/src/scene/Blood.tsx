@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { sysMat, world } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
-import { V, hover, unhover, insideTap } from './common'
+import { Pulses, V, hover, unhover, insideTap } from './common'
 
 const LV = V(0.17, 1.98, 0.09)
 const RA = V(0.0, 2.08, 0.1)
@@ -134,9 +134,12 @@ function ImmuneTraffic() {
   const NP = 5
   useFrame((_, dt) => {
     const st = useStore.getState()
-    const on = st.part === 'blood' && st.sub === 'platelets'
-    wMat.userData.mult = on ? 1 : 0
-    pMat.userData.mult = on ? 1 : 0
+    const plate = st.part === 'blood' && st.sub === 'platelets'
+    const skinDef = st.part === 'skin' && st.sub === 'defense'
+    const on = plate || skinDef
+    const dim = skinDef && !plate
+    wMat.userData.mult = on ? (dim ? 0.55 : 1) : 0
+    pMat.userData.mult = plate ? 1 : 0
     if (!on || !wbc.current || !plt.current) return
     const rush = 1 + life.excite * 2.2 + life.vent * 0.5
     phase.current += dt * 0.18 * rush
@@ -169,6 +172,30 @@ function ImmuneTraffic() {
         <cylinderGeometry args={[1, 1, 0.2, 6]} />
       </instancedMesh>
     </>
+  )
+}
+
+function LymphFlow() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const tap = insideTap('immune', 'blood', undefined, 'lymph')
+  const paths = useMemo(
+    () => [
+      [V(0.2, 0.55, 0.04), V(0.16, 1.0, 0.06), V(0.18, 1.72, 0.22)],
+      [V(-0.2, 0.55, 0.04), V(-0.1, 1.05, 0.08), V(-0.15, 1.85, 0.25)],
+      [V(0.5, 1.68, 0.12), V(0.32, 1.9, 0.18), V(0.12, 2.05, 0.2)],
+    ],
+    [],
+  )
+  const lymph = part === 'blood' && sub === 'lymph'
+  const skinDef = part === 'skin' && sub === 'defense'
+  if (!lymph && !skinDef) return null
+  return (
+    <group onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
+      {paths.map((poly, i) => (
+        <Pulses key={i} poly={poly} count={4} speed={skinDef && !lymph ? 0.1 : 0.16 + i * 0.02} size={0.013} color="#b8ff7a" sys="immune" />
+      ))}
+    </group>
   )
 }
 
@@ -218,6 +245,7 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <LymphFlow />
       <ImmuneTraffic />
     </group>
   )

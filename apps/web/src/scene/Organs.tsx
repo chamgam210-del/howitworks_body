@@ -107,10 +107,18 @@ function Skeleton() {
         <torusGeometry args={[0.22, 0.06, 5, 8]} />
       </mesh>
       {[-1, 1].map((s) => (
+        <mesh key={'sh' + s} position={[s * 0.22, 2.38, 0.04]} scale={0.038} material={synovMat} onClick={jointsTap} onPointerOver={hover} onPointerOut={unhover}>
+          <icosahedronGeometry args={[1, 0]} />
+        </mesh>
+      ))}
+      {[-1, 1].map((s) => (
         <group key={s} position={[s * 0.2, 0, 0]}>
           <mesh position={[0, 0.95, 0]} material={bone} onClick={legTap}><cylinderGeometry args={[0.04, 0.034, 0.52, 6]} /></mesh>
           <mesh position={[0, 0.95, 0]} scale={0.55} material={marrowMat} onClick={marrowTap}><cylinderGeometry args={[0.04, 0.034, 0.4, 6]} /></mesh>
           <mesh position={[0, 1.22, 0]} material={joint}><icosahedronGeometry args={[0.065, 0]} /></mesh>
+          <mesh position={[0, 1.22, 0.02]} scale={0.042} material={synovMat} onClick={jointsTap} onPointerOver={hover} onPointerOut={unhover}>
+            <icosahedronGeometry args={[1, 0]} />
+          </mesh>
           <group ref={s < 0 ? kneeL : kneeR} position={[0, 0.68, 0.01]}>
             <mesh position={[0, 0, 0]} material={joint}><icosahedronGeometry args={[0.058, 0]} /></mesh>
             <mesh position={[0, 0, 0.02]} scale={0.04} material={synovMat} onClick={jointsTap} onPointerOver={hover} onPointerOut={unhover}>
