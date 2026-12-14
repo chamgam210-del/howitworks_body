@@ -27,6 +27,11 @@ export const life = {
 }
 
 export function updateLife(dt: number, excited: boolean) {
+  const fr = (globalThis as any).__freeze
+  if (fr) {
+    Object.assign(life, fr)
+    return
+  }
   life.t += dt
   life.excite += ((excited ? 1 : 0) - life.excite) * (1 - Math.exp(-dt * 1.5))
   const e = life.excite

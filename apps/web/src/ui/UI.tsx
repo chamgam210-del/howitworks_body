@@ -254,6 +254,7 @@ export function UI() {
         <div className="hud" aria-hidden>
           <div className="hud-item"><span id="hud-heart">❤️</span><b id="hud-bpm">75</b><small>beats/min</small></div>
           <div className="hud-item"><span id="hud-lung">🫁</span><b id="hud-br">15</b><small>breaths/min</small></div>
+          <span id="hud-breath-puff" className="breath-puff" />
         </div>
         <TourProgress />
         <div className="crumbs">

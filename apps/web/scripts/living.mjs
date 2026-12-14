@@ -11,12 +11,8 @@ await p.waitForTimeout(3500)
 const st = (o) => p.evaluate((o) => window.__store.setState(o), o)
 const frame = async (name, clip) => { await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${name}.png`, clip, timeout: 120000 }) }
 const body = { x: 340, y: 20, width: 600, height: 740 }
-await p.evaluate(() => {
-  const l = window.__life
-  window.__freeze = null
-  setInterval(() => { if (window.__freeze) Object.assign(l, window.__freeze) }, 5)
-})
 const hold = (o) => p.evaluate((o) => (window.__freeze = o), o)
+await hold(null)
 await hold({ breathT: 0.0, breath: 0, flow: 0, vent: 0, atria: 0, beat: 0, beatT: 0.6 })
 await frame('breath-exhale-outside', body)
 await hold({ breathT: 0.5, breath: 1, flow: 0, vent: 0, atria: 0, beat: 0, beatT: 0.6 })

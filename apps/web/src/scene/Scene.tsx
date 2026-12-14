@@ -84,6 +84,11 @@ function Driver() {
     if (hud.lung) hud.lung.style.transform = `scale(${0.85 + 0.45 * life.breath})`
     if (hud.bpm) hud.bpm.textContent = String(Math.round(75 * (1 + life.excite * 1.1)))
     if (hud.br) hud.br.textContent = String(Math.round(14 * (1 + life.excite * 1.6)))
+    const puff = document.getElementById('hud-breath-puff')
+    if (puff) {
+      const onBody = st.part === 'body' && world.peel < 0.2
+      puff.textContent = onBody ? (life.breath > 0.62 ? '↑ Air in' : life.breath < 0.38 ? '↓ Air out' : '') : ''
+    }
 
     const open = st.part === 'heart' && (st.sub === 'atria' || st.sub === 'ventricles') ? 0 : 0.6
     heartOff.current += (open - heartOff.current) * (1 - Math.exp(-dt * 4))
