@@ -146,10 +146,11 @@ function HeadPortals() {
           s.sub === 'frontal' ||
           s.sub === 'maxillary' ||
           s.sub === 'sphenoid' ||
-          s.sub === 'vomer')) ||
+          s.sub === 'vomer' ||
+          s.sub === 'nares')) ||
       (s.part === 'bones' && (s.sub === 'skull' || s.sub === 'jaw' || s.sub === 'foramen' || s.sub === 'zygomatic' || s.sub === 'hyoid' || s.sub === 'tmj' || s.sub === 'sella')) ||
       (s.part === 'brain' && (s.sub === 'olfactorytract' || s.sub === 'olfactorybulb')) ||
-      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
+      (s.part === 'brain' && (s.sub === 'thalamus' || s.sub === 'meninges' || s.sub === 'dura' || s.sub === 'csf' || s.sub === 'hypothalamus' || s.sub === 'pineal' || s.sub === 'brainstem' || s.sub === 'corpus')) ||
       (s.part === 'blood' && (s.sub === 'jugular' || s.sub === 'carotid' || s.sub === 'willis'))
     )
   })
@@ -290,6 +291,10 @@ function HeadPortals() {
     { pos: [0.03, 2.9, 0.1], scale: 0.038, part: 'bones', sub: 'sella' },
     { pos: [-0.326, 2.836, -0.041], scale: 0.025, part: 'ears', sub: 'organofcorti', side: -1 },
     { pos: [0.06, 2.68, 0.46], scale: 0.032, part: 'mouth', sub: 'gingiva' },
+    { pos: [0, 2.74, 0.42], scale: 0.034, part: 'lungs', sub: 'nares' },
+    { pos: [0.08, 2.848, 0.38], scale: 0.024, part: 'eye', sub: 'caruncle' },
+    { pos: [-0.262, 2.888, -0.068], scale: 0.022, part: 'ears', sub: 'ampulla', side: -1 },
+    { pos: [0, 2.945, 0.05], scale: 0.04, part: 'brain', sub: 'dura' },
   ]
 
   return (
@@ -790,13 +795,14 @@ function MeningesCsfFloatLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const men = part === 'brain' && sub === 'meninges'
+  const dura = part === 'brain' && sub === 'dura'
   const csf = part === 'brain' && sub === 'csf'
   const stem = part === 'brain' && sub === 'brainstem'
   const skull = part === 'bones' && sub === 'skull'
   const spine = part === 'bones' && sub === 'spine'
-  if (!men && !csf && !stem && !skull && !spine) return null
+  if (!men && !dura && !csf && !stem && !skull && !spine) return null
   const float = [V(0, 2.95, 0.04), V(0, 2.88, 0.02), V(0, 2.72, -0.02), V(0, 2.35, -0.04)]
-  return <Pulses poly={float} count={men || csf ? 5 : 3} speed={0.18} size={0.01} color="#a5d8ff" sys="brain" phase={0.15} />
+  return <Pulses poly={float} count={men || dura || csf ? 5 : 3} speed={0.18} size={0.01} color="#a5d8ff" sys="brain" phase={0.15} />
 }
 
 function MeningesBrainWrapShell() {
@@ -814,7 +820,7 @@ function MeningesBrainWrapShell() {
   const menTap = insideTap('brain', 'brain', undefined, 'meninges')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'brain' && (sub === 'meninges' || sub === 'csf' || sub === 'sensory')
+  const on = part === 'brain' && (sub === 'meninges' || sub === 'dura' || sub === 'csf' || sub === 'sensory')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.42
@@ -4185,15 +4191,16 @@ function CanalLoopsSpinCoachLink() {
   const sub = useStore((s) => s.sub)
   const loops = part === 'ears' && sub === 'canalloops'
   const cup = part === 'ears' && sub === 'cupula'
+  const amp = part === 'ears' && sub === 'ampulla'
   const bal = part === 'ears' && sub === 'balance'
   const cere = part === 'brain' && sub === 'cerebellum'
   const brainBal = part === 'brain' && sub === 'balance'
-  if (!loops && !cup && !bal && !cere && !brainBal) return null
+  if (!loops && !cup && !amp && !bal && !cere && !brainBal) return null
   const arc = [V(-0.27, 2.89, -0.07), V(-0.12, 2.94, -0.06), V(0.08, 2.86, -0.12)]
   const wobble = life.excite > 0.3 ? 0.6 + life.excite * 0.3 : 0.34
   return (
     <>
-      <Pulses poly={arc} count={loops || cup || bal ? 6 : 4} speed={wobble} size={0.011} color="#cc5de8" sys="ears" phase={0.11} />
+      <Pulses poly={arc} count={loops || cup || amp || bal ? 6 : 4} speed={wobble} size={0.011} color="#cc5de8" sys="ears" phase={0.11} />
       <Pulses poly={arc} count={cere || brainBal ? 5 : 2} speed={wobble * 0.85} size={0.01} color="#b197fc" sys="brain" phase={0.4} />
     </>
   )
@@ -4214,7 +4221,7 @@ function SemicircularCanalLoopArcs() {
   const loopsTap = insideTap('ears', 'ears', undefined, 'canalloops')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'canalloops' || sub === 'cupula' || sub === 'balance' || sub === 'vestibule')
+  const on = part === 'ears' && (sub === 'canalloops' || sub === 'cupula' || sub === 'ampulla' || sub === 'balance' || sub === 'vestibule')
 
   const arcs: { pos: [number, number, number]; rot: [number, number, number]; scale: number }[] = [
     { pos: [-0.27, 2.895, -0.07], rot: [0.5, 0.2, 0.8], scale: 0.028 },
@@ -4278,7 +4285,7 @@ function CupulaCanalFlagTuft() {
   const cupTap = insideTap('ears', 'ears', undefined, 'cupula')
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
-  const on = part === 'ears' && (sub === 'cupula' || sub === 'canalloops' || sub === 'balance')
+  const on = part === 'ears' && (sub === 'cupula' || sub === 'ampulla' || sub === 'canalloops' || sub === 'balance')
 
   useFrame(() => {
     root.current.visible = world.peel > 0.4
@@ -4549,6 +4556,175 @@ function OrganOfCortiPianoStrip() {
   )
 }
 
+function NaresTurbinatesSniffLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const nares = part === 'lungs' && sub === 'nares'
+  const smell = part === 'lungs' && sub === 'smell'
+  const turb = part === 'lungs' && sub === 'turbinates'
+  if (!nares && !smell && !turb) return null
+  const sniff = [V(0, 2.74, 0.42), V(0.04, 2.75, 0.34)]
+  return <Pulses poly={sniff} count={nares || smell ? 4 : 3} speed={0.16 + life.breath * 0.2} size={0.01} color="#ffa8c2" sys="air" phase={0.12} />
+}
+
+function NaresNostrilPair() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('air', '#ffa8c2', { emissiveIntensity: 0.4 }), [])
+  const naresTap = insideTap('air', 'lungs', undefined, 'nares')
+  const smellTap = insideTap('air', 'lungs', undefined, 'smell')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'lungs' && (sub === 'nares' || sub === 'smell' || sub === 'turbinates')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.48 + life.breath * 0.2 : 0.14
+    mat.userData.mult = on ? 1 : 0.35
+  })
+
+  return (
+    <group ref={root}>
+      {([-0.022, 0.022] as const).map((x, i) => (
+        <mesh
+          key={x}
+          position={[x, 2.74, 0.42]}
+          scale={0.012}
+          material={mat}
+          onClick={i === 0 ? naresTap : smellTap}
+          onPointerOver={hover}
+          onPointerOut={unhover}
+        >
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      <NaresTurbinatesSniffLink />
+    </group>
+  )
+}
+
+function CaruncleDuctTearLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const car = part === 'eye' && sub === 'caruncle'
+  const nas = part === 'eye' && sub === 'nasolacrimal'
+  const tears = part === 'eye' && sub === 'tears'
+  if (!car && !nas && !tears) return null
+  const bead = [V(0.08, 2.848, 0.38), V(0.08, 2.845, 0.35)]
+  return <Pulses poly={bead} count={car || nas ? 3 : 2} speed={0.2} size={0.009} color="#ff8fab" sys="eyeOut" phase={0.14} />
+}
+
+function CaruncleInnerTearBead() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('eyeOut', '#ff8fab', { emissiveIntensity: 0.44 }), [])
+  const carTap = insideTap('eyeOut', 'eye', undefined, 'caruncle')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'eye' && (sub === 'caruncle' || sub === 'nasolacrimal' || sub === 'tears')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.38
+    mat.emissiveIntensity = on ? 0.52 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[0.08, 2.848, 0.38]}>
+      <mesh scale={0.012} material={mat} onClick={carTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <CaruncleDuctTearLink />
+    </group>
+  )
+}
+
+function AmpullaCupulaSwellLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const amp = part === 'ears' && sub === 'ampulla'
+  const cup = part === 'ears' && sub === 'cupula'
+  const loops = part === 'ears' && sub === 'canalloops'
+  if (!amp && !cup && !loops) return null
+  const swell = [V(-0.262, 2.888, -0.068), V(-0.265, 2.892, -0.072)]
+  return <Pulses poly={swell} count={amp || cup ? 4 : 2} speed={0.28 + life.excite * 0.2} size={0.01} color="#b197fc" sys="ears" phase={0.13} />
+}
+
+function AmpullaCanalSwellBulb() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(() => sysMat('ears', '#b197fc', { emissiveIntensity: 0.45 }), [])
+  const ampTap = insideTap('ears', 'ears', undefined, 'ampulla')
+  const cupTap = insideTap('ears', 'ears', undefined, 'cupula')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'ears' && (sub === 'ampulla' || sub === 'cupula' || sub === 'canalloops')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.4
+    mat.emissiveIntensity = on ? 0.54 : 0.16
+    mat.userData.mult = on ? 1 : 0.4
+  })
+
+  return (
+    <group ref={root} position={[-0.262, 2.888, -0.068]}>
+      <mesh scale={0.014} material={mat} onClick={ampTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 10, 8]} />
+      </mesh>
+      <mesh position={[0, 0.008, 0]} scale={0.01} material={mat} onClick={cupTap} onPointerOver={hover} onPointerOut={unhover}>
+        <coneGeometry args={[1, 1.2, 6]} />
+      </mesh>
+      <AmpullaCupulaSwellLink />
+    </group>
+  )
+}
+
+function DuraMeningesWrapLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const dura = part === 'brain' && sub === 'dura'
+  const men = part === 'brain' && sub === 'meninges'
+  const csf = part === 'brain' && sub === 'csf'
+  if (!dura && !men && !csf) return null
+  const wrap = [V(0, 2.945, 0.05), V(0, 2.93, 0.03)]
+  return <Pulses poly={wrap} count={dura || men ? 3 : 2} speed={0.16} size={0.009} color="#f8f0c8" sys="skull" phase={0.15} />
+}
+
+function DuraMaterToughWrap() {
+  const root = useRef<THREE.Group>(null!)
+  const mat = useMemo(
+    () =>
+      sysMat('skull', '#f8f0c8', {
+        opacity: 0.25,
+        transparent: true,
+        depthWrite: false,
+        emissiveIntensity: 0.36,
+      }),
+    [],
+  )
+  const duraTap = insideTap('skull', 'brain', undefined, 'dura')
+  const menTap = insideTap('brain', 'brain', undefined, 'meninges')
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const on = part === 'brain' && (sub === 'dura' || sub === 'meninges' || sub === 'csf')
+
+  useFrame(() => {
+    root.current.visible = world.peel > 0.42
+    mat.opacity = on ? 0.32 : 0.14
+    mat.emissiveIntensity = on ? 0.46 : 0.14
+    mat.userData.mult = on ? 1 : 0.38
+  })
+
+  return (
+    <group ref={root} position={[0, 2.945, 0.05]}>
+      <mesh scale={0.2} material={mat} onClick={duraTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <mesh scale={0.19} material={mat} onClick={menTap} onPointerOver={hover} onPointerOut={unhover}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <DuraMeningesWrapLink />
+    </group>
+  )
+}
+
 function GingivaEnamelCuffLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -4609,6 +4785,7 @@ export function HeadDepth() {
     <group>
       <HeadPortals />
       <NoseOlfactory />
+      <NaresNostrilPair />
       <CribriformScentSieve />
       <EthmoidHoneycombNest />
       <FrontalSinusBrowVault />
@@ -4653,6 +4830,7 @@ export function HeadDepth() {
       <VestibuleOtolithNest />
       <OtolithCrystalGritNest />
       <SemicircularCanalLoopArcs />
+      <AmpullaCanalSwellBulb />
       <CupulaCanalFlagTuft />
       <UtricleTiltPouch />
       <SacculeLiftPouch />
@@ -4667,6 +4845,7 @@ export function HeadDepth() {
       <LimbusCorneaRimSeam />
       <ZonuleLensSuspenderWeb />
       <ConjunctivaClearVeilSheath />
+      <CaruncleInnerTearBead />
       <OpticDiscBlindSpotHub />
       <IrisRingDonut />
       <VitreousGelGlobe />
@@ -4708,6 +4887,7 @@ export function HeadDepth() {
       <ForamenMagnumNeckDoor />
       <HypothalamusThermoKnob />
       <PinealNightBead />
+      <DuraMaterToughWrap />
       <MeningesBrainWrapShell />
       <CsfVentricularFloatBeads />
       <OpticNerveCablePair />
