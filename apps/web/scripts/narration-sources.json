@@ -193,7 +193,12 @@
       [
         "type1",
         "Type I cells",
-        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel the pale **gas wall** sheets on the sac nest; **Type II** **soap makers** sit between them — mesh nest, not a HUD dump."
+        "Type I alveolar cells are the ultra-thin gas wall — most of the surface where O₂ and CO₂ cross into blood. Peel **gas wall**, then tap **Alveolar macrophages** **dust eaters** that patrol the sac — wall → cleaners, one nest."
+      ],
+      [
+        "macrophage",
+        "Alveolar macrophages",
+        "Alveolar macrophages are the dust eaters of the sacs — immune cells that swallow particles before they scar the gas wall. Peel the olive **dust eaters** beads on **Type I** **gas wall**; **Type II** still makes soap nearby — mesh nest."
       ],
       [
         "surfactant",
@@ -460,7 +465,12 @@
       [
         "spiralganglion",
         "Spiral ganglion",
-        "The spiral ganglion is the coiled nerve hub inside the cochlea’s bony core — cell bodies that carry hair-cell zaps toward the brain. Peel the amber **nerve hub** beads under **Organ of Corti**; CN VIII still carries the rest of the way — mesh nest."
+        "The spiral ganglion is the coiled nerve hub inside the cochlea’s bony core — cell bodies that carry hair-cell zaps toward the brain. Peel **nerve hub**, then tap **Modiolus** **bony core** that houses the hub — hub → core, one nest."
+      ],
+      [
+        "modiolus",
+        "Modiolus",
+        "The modiolus is the porous bony core of the cochlea — the spiral ganglion sits in its canals like wires in a screw. Peel the ivory **bony core** under **Spiral ganglion** **nerve hub**; the spiral wraps around it — mesh nest."
       ],
       [
         "tectorial",
@@ -809,7 +819,12 @@
       [
         "sagittalsinus",
         "Superior sagittal sinus",
-        "The superior sagittal sinus is a big vein channel along the falx top — it drains brain blood and CSF into the venous system. Peel the crimson **mid vein** ridge on the **mid sail**; **CSF** still floats nearby — mesh nest, not a HUD essay."
+        "The superior sagittal sinus is a big vein channel along the falx top — it drains brain blood and CSF into the venous system. Peel **mid vein**, then tap **Arachnoid granulations** **drain buds** that dump CSF into the vein — vein → buds, one nest."
+      ],
+      [
+        "arachnoidgran",
+        "Arachnoid granulations",
+        "Arachnoid granulations are tiny CSF drain buds that poke into the sagittal sinus — one-way valves for the bath. Peel the silver **drain buds** on the **mid vein**; **Arachnoid** **web veil** still makes the parent coat — mesh nest."
       ],
       [
         "arachnoid",
@@ -839,7 +854,12 @@
       [
         "fourthventricle",
         "Fourth ventricle",
-        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel the teal **hind bath** under **Aqueduct** **mid pipe**; **Medulla** still sits below — mesh nest."
+        "The fourth ventricle is a diamond-shaped CSF bath between pons/medulla and cerebellum — aqueduct inflow, then exits to the outer CSF spaces. Peel **hind bath**, then tap **Foramen of Magendie** **mid exit** for the midline outflow — bath → exit, one nest."
+      ],
+      [
+        "magendie",
+        "Foramen of Magendie",
+        "The foramen of Magendie is the midline CSF exit from the fourth ventricle into the cisterna magna — the bath’s main drain. Peel the cyan **mid exit** under **Fourth ventricle** **hind bath**; side Luschka doors sit nearby in real anatomy — mesh nest."
       ],
       [
         "hypothalamus",
