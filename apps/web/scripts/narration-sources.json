@@ -47,17 +47,17 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Blood → **Capillaries** extends a red+pink **mesh leg** into the hair-thin coil — HUD puff **mesh leg**. Heart → **Ventricles** still previews the squeeze. **Jump!** fires a red surge through the body loops."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Kidneys → **Filtration** sends red **pressure pulse** zips upstream when you watch glomerulus pressure — puff **sprint pressure** on Jump! here. **Capillaries** still shows **mesh leg**. **Jump!** fires a red surge through the body loops."
       ],
       [
         "veins",
         "Veins",
-        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Kidneys → **Nephron** or **Filtration** sends pale blue reclaim zips into the return loop after the tubule holds water — steady preview. Tummy → **Intestines** or Muscles → **Smooth** adds slow blue post-meal return pulses up the vena cava. ADH & sweat still tint the HUD water budget."
+        "Veins return blood toward the heart. Valves inside veins stop backflow, and skeletal muscle squeezes help move blood — especially in your legs. Tummy → **Intestines** extends blue **post-meal return** with orange gut tail — HUD puff **post-meal return**. Kidneys → **Nephron** / **Filtration** still sends reclaim zips. Peristalsis + **Smooth** slows cells after dinner."
       ],
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Two loops** shares the dual-loop HUD tint and blue/red bridge zips when either chip is open. **Jump!** sprints cells on both legs."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Muscles → **Cardiac** with **Jump!** tints ❤️/🫁 sprint — puff **sprint loops** + red/blue jump zips. Heart → **Two loops** still shares dual-loop HUD tint."
       ],
       [
         "cells",
@@ -145,12 +145,12 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. **Sounds** off: spiral **pitch map** zips still crawl the coil — HUD puff **pitch map** (no Jump! needed). Turn **Sounds** on for **live map** plus yellow stem to the brain. Brain → **Two halves** splits hearing into pink-left and blue-right map zips along the auditory stem."
+        "The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Ears → **Semicircular canals** with Jump! weaves **spin weave** zips between canal loops and the spiral — HUD puff **spin weave**. Brain → **Memory** recalls gold **ear recall** zips up the stem when you studied a jingle. **Sounds** on = **live map**; off = **pitch map** crawl."
       ],
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Cerebellum** adds purple **balance coach** zips from canal to coach knob — puff **spin coach** on Jump!. **Cochlea** still previews the yellow hearing stem."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. **Cochlea** ↔ canals on Jump! share **spin weave** HUD + violet/cyan weave zips between loops and the spiral. Brain → **Cerebellum** still sends **spin coach** purple zips. **Cochlea** previews the yellow hearing stem."
       ],
       [
         "brain",
@@ -202,7 +202,7 @@
       [
         "cardiac",
         "Cardiac",
-        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Hormones → **Stress** with Jump! doubles lub-dub bumps here — pink duplicate pulses on the chest wall. Blood → **Arteries** still surges red on Jump!."
+        "Cardiac muscle cells branch and beat on their own rhythm, kept in sync by electrical junctions. That is why heart tissue keeps pumping even when disconnected — it is built for endurance, not voluntary control. Blood → **Lung loop** pairs **CardiacPulmonaryJumpLink** on Jump! — HUD **sprint loops** tints heart+lungs. Hormones → **Stress** still doubles lub-dub bumps. Blood → **Arteries** surges red on Jump!."
       ],
       [
         "smooth",
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Eye → **Retina** with **Flashlight** sends a white glare zip into memory — afterimage pedagogy. Brain → **Two halves** fans gold recall zips into pink left and blue right hemispheres."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Ears → **Cochlea** sends gold **ear recall** zips down the auditory stem — stronger when **Sounds** on. Eye → **Retina** / **Flashlight** still glare into memory. Brain → **Two halves** splits recall pink/blue."
       ],
       [
         "balance",
@@ -409,7 +409,7 @@
       [
         "filter",
         "Filtration",
-        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Lymph** adds green immune patrol at the glomerulus; **Platelets** still shows amber plug zips. **Veins** shows blue reclaim."
+        "Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops! Blood → **Arteries** shows red **pressure pulse** zips toward the aorta — puff **pressure pulse**. **Lymph** / **Platelets** still show immune cartoons. **Veins** blue reclaim."
       ],
       [
         "adh",
@@ -440,7 +440,7 @@
       [
         "sweat",
         "Sweat",
-        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** heats you up — puff **cool**. Kidneys → **Urethra** draws cyan budget zips toward the bladder exit — puff **water budget** vs pee **cool budget**. Kidneys → **ADH & water** still shows conserve **dry mouth** when you save water."
+        "Sweat glands dump water and salts to the surface; evaporation cools you. Skin → **Touch** sends cyan **thermal zip** from touch spots toward sweat beads — puff **heat flush** on Jump!. **Jump!** alone still heats you — puff **cool**. Kidneys → **Urethra** / **ADH** budget zips unchanged."
       ],
       [
         "melanin",
@@ -450,7 +450,7 @@
       [
         "touch",
         "Touch",
-        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Nerves → **Myelin** (or Spinal cord) previews the white insulation rings and a signal streak from your touch spots toward the spine."
+        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Skin → **Sweat** links cyan **thermal zip** toward sweat beads — puff **heat flush** on Jump!. Nerves → **Myelin** still previews insulation rings toward the spine."
       ],
       [
         "defense",

@@ -514,19 +514,26 @@ function PlateletFilterLink() {
   const excite = useStore((s) => s.excite)
   const plate = part === 'blood' && sub === 'platelets'
   const filt = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
-  if (!plate && !filt) return null
+  const art = part === 'blood' && sub === 'arteries'
+  if (!plate && !filt && !art) return null
   const path = [V(0.1, 1.94, 0.14), V(-0.02, 1.74, 0.02), V(-0.16, 1.58, -0.08), V(-0.2, 1.56, -0.08)]
   const jump = excite && plate
+  const pressure = [V(-0.2, 1.56, -0.08), V(0.02, 1.72, 0.04), V(0.14, 1.98, 0.02)]
   return (
-    <Pulses
-      poly={path}
-      count={jump ? 6 : plate || filt ? 5 : 3}
-      speed={jump ? 0.28 : plate ? 0.14 : 0.11}
-      size={0.013}
-      color="#ffd43b"
-      sys="immune"
-      phase={0.2}
-    />
+    <>
+      <Pulses
+        poly={path}
+        count={jump ? 6 : plate || filt ? 5 : 3}
+        speed={jump ? 0.28 : plate ? 0.14 : 0.11}
+        size={0.013}
+        color="#ffd43b"
+        sys="immune"
+        phase={0.2}
+      />
+      {filt || art ? (
+        <Pulses poly={pressure} count={filt && art ? 5 : 4} speed={0.2 + life.vent * 0.16} size={0.012} color="#ff6b6b" sys="vessels" phase={0.45} />
+      ) : null}
+    </>
   )
 }
 
@@ -1318,6 +1325,24 @@ function ChewGutPeristalsisLink() {
   )
 }
 
+function CardiacPulmonaryJumpLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const cardiac = part === 'muscles' && sub === 'cardiac'
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  if (!cardiac && !pulm) return null
+  const path = [V(0.1, 1.98, 0.18), V(-0.02, 2.02, 0.12), V(-0.18, 1.92, 0.05)]
+  const jump = excite && (cardiac || pulm)
+  const spd = jump ? 0.5 + life.excite * 0.28 : 0.22
+  return (
+    <>
+      <Pulses poly={path} count={jump ? 7 : 5} speed={spd} size={jump ? 0.015 : 0.012} color="#ff5d7a" sys="heart" />
+      <Pulses poly={path} count={jump ? 6 : 4} speed={spd * 0.9} size={0.012} color="#4d8dff" sys="vessels" phase={0.38} />
+    </>
+  )
+}
+
 function CardiacMuscleBridge() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1604,6 +1629,7 @@ export function Organs() {
       <ChewGutPeristalsisLink />
       <PeristalsisVeinLink />
       <CardiacMuscleBridge />
+      <CardiacPulmonaryJumpLink />
       <MotorMemoryLink />
       <Gut />
       <Kidneys />

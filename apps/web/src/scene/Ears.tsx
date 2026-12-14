@@ -122,6 +122,50 @@ function CanalCerebellumCoachLink() {
   )
 }
 
+function CochleaBalanceSpinLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const balance = part === 'ears' && sub === 'balance'
+  if (!cochlea && !balance) return null
+  const weave = [V(-0.33, 2.84, -0.05), V(-0.32, 2.87, -0.1), V(-0.31, 2.85, -0.08), V(-0.33, 2.83, -0.06)]
+  const jump = excite && balance
+  const team = cochlea || balance
+  return (
+    <Pulses
+      poly={weave}
+      count={jump ? 7 : team ? 6 : 4}
+      speed={jump ? 0.46 : cochlea ? 0.34 : 0.26}
+      size={0.012}
+      color={jump ? '#b197fc' : '#fff36b'}
+      sys="ears"
+      phase={0.12}
+    />
+  )
+}
+
+function MemoryCochleaRecallLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const sound = useStore((s) => s.sound)
+  const mem = part === 'brain' && sub === 'memory'
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  if (!mem && !cochlea) return null
+  const recall = [V(-0.1, 2.99, 0.04), V(-0.18, 2.94, -0.02), V(-0.28, 2.9, -0.05), V(-0.33, 2.84, -0.05)]
+  return (
+    <Pulses
+      poly={recall}
+      count={sound ? 7 : mem || cochlea ? 6 : 4}
+      speed={sound ? 0.58 : 0.32}
+      size={0.012}
+      color="#fff3bf"
+      sys="brain"
+      phase={0.15}
+    />
+  )
+}
+
 function CochleaBalanceLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -304,6 +348,8 @@ export function Ears() {
       <CochleaSoundMapLink />
       <CochleaHemispheresLink />
       <CochleaBalanceLink />
+      <CochleaBalanceSpinLink />
+      <MemoryCochleaRecallLink />
       <CanalCerebellumCoachLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>

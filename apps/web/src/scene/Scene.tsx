@@ -104,6 +104,9 @@ function Driver() {
       (st.part === 'heart' && st.sub === 'atria') || (st.part === 'lungs' && st.sub === 'airways')
     const ribAirHUD =
       (st.part === 'bones' && st.sub === 'ribs') || (st.part === 'lungs' && st.sub === 'airways')
+    const cardioPulmJumpHUD =
+      st.excite &&
+      ((st.part === 'muscles' && st.sub === 'cardiac') || (st.part === 'blood' && st.sub === 'pulmonary'))
     let heartFilter = ''
     let lungFilter = ''
     if (stressHUD) {
@@ -125,6 +128,9 @@ function Driver() {
       lungFilter = `hue-rotate(-4deg) brightness(${0.97 + 0.1 * life.breath})`
     } else if (ribAirHUD && st.part === 'bones' && st.sub === 'ribs') {
       lungFilter = `brightness(${0.96 + 0.11 * life.breath})`
+    } else if (cardioPulmJumpHUD) {
+      heartFilter = `brightness(${1 + 0.18 * life.excite + 0.08 * life.vent})`
+      lungFilter = `hue-rotate(-8deg) brightness(${1 + 0.14 * life.excite})`
     } else if (adhHUD) {
       lungFilter = `brightness(${0.92 + 0.08 * Math.sin(life.t * 2)})`
     }
@@ -187,6 +193,15 @@ function Driver() {
       else if (st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💦 water budget'
       else if (st.part === 'muscles' && st.sub === 'smooth') puff.textContent = '🌊 post-meal wave'
       else if (st.part === 'eye' && st.sub === 'retina') puff.textContent = '↩️ ray trace out'
+      else if (st.part === 'blood' && st.sub === 'veins') puff.textContent = '🍽️ post-meal return'
+      else if (st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')) puff.textContent = '💓 pressure pulse'
+      else if (st.part === 'blood' && st.sub === 'arteries' && st.excite) puff.textContent = '💓 sprint pressure'
+      else if (st.part === 'ears' && st.sub === 'cochlea' && st.excite) puff.textContent = '🎹 spin weave'
+      else if (st.part === 'ears' && st.sub === 'balance' && st.excite) puff.textContent = '🌀 spin weave'
+      else if (st.part === 'brain' && st.sub === 'memory' && !st.sound) puff.textContent = '🔔 ear recall'
+      else if (st.part === 'skin' && st.sub === 'touch') puff.textContent = st.excite ? '🌡️ heat flush' : '🌡️ thermal zip'
+      else if (st.excite && ((st.part === 'muscles' && st.sub === 'cardiac') || (st.part === 'blood' && st.sub === 'pulmonary')))
+        puff.textContent = '🔁 sprint loops'
       else if (st.part === 'nerves' && st.sub === 'reflex')
         puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ reflex zip' : '⚡ reflex ready'
       else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ mesh delivery'
