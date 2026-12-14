@@ -433,7 +433,12 @@
       [
         "o2ready",
         "O₂ ready",
-        "O₂ ready is the oxygen arm after gas ready — oxygen specifically armed for exchange. Peel the pale **oxygen arm** on **Gas ready** **flow arm** — mesh nest."
+        "O₂ ready is the oxygen arm after gas ready — oxygen specifically armed for exchange. Peel **oxygen arm**, then tap **breath OK** **cycle clear** that clears the breath — oxygen → clear, one nest."
+      ],
+      [
+        "breathok",
+        "Breath OK",
+        "Breath OK is the cycle clear after O₂ ready — the breath cycle cleared for the next inhale. Peel the pale **cycle clear** on **O₂ ready** **oxygen arm** — mesh nest."
       ],
       [
         "macrophage",
@@ -945,7 +950,12 @@
       [
         "spikeok",
         "Spike OK",
-        "Spike OK is the nerve ready after burst OK — the auditory nerve ready for the next spike. Peel the bright **nerve ready** on **Burst OK** **spike clear** — mesh nest."
+        "Spike OK is the nerve ready after burst OK — the auditory nerve ready for the next spike. Peel **nerve ready**, then tap **nerve OK** **axon clear** that clears the axon — ready → clear, one nest."
+      ],
+      [
+        "nerveok",
+        "Nerve OK",
+        "Nerve OK is the axon clear after spike OK — the axon cleared for the next spike train. Peel the bright **axon clear** on **Spike OK** **nerve ready** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1326,7 +1336,12 @@
       [
         "forceok",
         "Force OK",
-        "Force OK is the load clear after load go — the cued load cleared onto enamel. Peel the green **load clear** on **Load go** **force cue** — mesh nest."
+        "Force OK is the load clear after load go — the cued load cleared onto enamel. Peel **load clear**, then tap **enamel go** **surface go** that greens the surface — clear → go, one nest."
+      ],
+      [
+        "enamelgo",
+        "Enamel go",
+        "Enamel go is the surface go after force OK — healed enamel greenlit for the next load. Peel the green **surface go** on **Force OK** **load clear** — mesh nest."
       ],
       [
         "tongue",
@@ -1849,7 +1864,12 @@
       [
         "placego",
         "Place go",
-        "Place go is the where cue after space go — place coding cued from the space map. Peel the deep **where cue** on **Space go** **map cue** — mesh nest."
+        "Place go is the where cue after space go — place coding cued from the space map. Peel **where cue**, then tap **aud OK** **space done** that finishes the where — cue → done, one nest."
+      ],
+      [
+        "audok",
+        "Aud OK",
+        "Aud OK is the space done after place go — auditory space coding finished for this where. Peel the deep **space done** on **Place go** **where cue** — mesh nest."
       ],
       [
         "nigra",
