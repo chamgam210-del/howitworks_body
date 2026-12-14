@@ -22,10 +22,13 @@ function DrumPacemakerLink() {
   if (!pace && !drum) return null
   const path = [V(-0.11, 2.02, 0.12), V(0.02, 2.28, 0.11), V(0.22, 2.62, 0.1), V(0.36, 2.78, 0.08)]
   const lub = 0.24 + life.vent * 0.34 + life.atria * 0.08
+  const dub = lub * 1.14 + 0.04
+  const team = pace && drum
   return (
     <>
-      <Pulses poly={path} count={pace && drum ? 5 : 4} speed={lub} size={0.013} color="#ffe066" sys="nerves" phase={0.08} />
-      <Pulses poly={[V(0.32, 2.78, 0.08), V(0.38, 2.8, 0.1)]} count={3} speed={lub * 1.05} size={0.012} color="#ffe8cc" sys="ears" phase={0.2} />
+      <Pulses poly={path} count={team ? 6 : pace || drum ? 5 : 4} speed={lub} size={0.013} color="#ffe066" sys="nerves" phase={0.08} />
+      <Pulses poly={path} count={team ? 4 : 3} speed={dub} size={0.012} color="#ffd8a8" sys="heart" phase={0.48} />
+      <Pulses poly={[V(0.32, 2.78, 0.08), V(0.38, 2.8, 0.1)]} count={team ? 4 : 3} speed={dub * 1.02} size={0.012} color="#ffe8cc" sys="ears" phase={0.52} />
     </>
   )
 }
@@ -131,13 +134,14 @@ function CochleaBalanceSpinLink() {
   if (!cochlea && !balance) return null
   const weave = [V(-0.33, 2.84, -0.05), V(-0.32, 2.87, -0.1), V(-0.31, 2.85, -0.08), V(-0.33, 2.83, -0.06)]
   const jump = excite && balance
+  const cochleaJump = excite && cochlea && !balance
   const team = cochlea || balance
   return (
     <Pulses
       poly={weave}
-      count={jump ? 7 : team ? 6 : 4}
-      speed={jump ? 0.46 : cochlea ? 0.34 : 0.26}
-      size={0.012}
+      count={jump ? 6 : cochleaJump ? 5 : team ? 5 : 4}
+      speed={jump ? 0.42 : cochleaJump ? 0.36 : cochlea ? 0.32 : 0.24}
+      size={jump ? 0.011 : 0.012}
       color={jump ? '#b197fc' : '#fff36b'}
       sys="ears"
       phase={0.12}

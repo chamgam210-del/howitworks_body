@@ -375,10 +375,15 @@ function LymphSalivaLink() {
   const saliva = part === 'mouth' && (sub === 'saliva' || sub === 'chew')
   if (!lymph && !saliva) return null
   const tonsil = [V(0.08, 2.64, 0.36), V(0.1, 2.48, 0.3), V(0.11, 2.15, 0.24), V(0.12, 1.92, 0.26)]
+  const gateLoop = [V(0.11, 2.15, 0.24), V(0.1, 2.48, 0.3), V(0.08, 2.64, 0.36), V(0.09, 2.52, 0.32)]
+  const steady = lymph || saliva
   return (
     <>
       <Pulses poly={tonsil} count={lymph && saliva ? 6 : 5} speed={saliva ? 0.14 : 0.11} size={0.012} color="#b8f0ff" sys="mouth" />
       <Pulses poly={tonsil} count={4} speed={0.1} size={0.011} color="#8ce99a" sys="immune" phase={0.42} />
+      {steady ? (
+        <Pulses poly={gateLoop} count={lymph && saliva ? 5 : 4} speed={0.09} size={0.01} color="#8ce99a" sys="immune" phase={0.65} />
+      ) : null}
     </>
   )
 }

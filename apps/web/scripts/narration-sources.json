@@ -16,7 +16,7 @@
       [
         "ventricles",
         "Ventricles",
-        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. They are **cardiac muscle** — open Muscles → Cardiac to see the same wall tissue glow in sync. Heart → **Pacemaker** shows gold zips landing on the ventricles in time with lub-dub. Blood → **Arteries** lights the systemic red highways on each squeeze."
+        "The thick-walled ventricles are the main pumps. The right ventricle sends deoxygenated blood to the lungs; the left ventricle is the powerhouse that shoots oxygen-rich blood to your whole body. Blood → **Lung loop** pairs **VentriclePulmonaryInhaleLink** — blue surge on inhale, HUD puff **lung surge** / **inhale surge**. **Pacemaker** still lands SA zips on the walls. **Arteries** lights systemic squeeze."
       ],
       [
         "vessels",
@@ -31,7 +31,7 @@
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Ears → **Eardrum** shares the beat with Sounds off — cream pulses land on the drum in time with ventricle squeeze."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Ears → **Eardrum** doubles **lub · dub** zips (no Sounds) — puff **lub · dub**; coil spin weave stays on canals only."
       ],
       [
         "circulation",
@@ -57,7 +57,7 @@
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Muscles → **Cardiac** with **Jump!** tints ❤️/🫁 sprint — puff **sprint loops** + red/blue jump zips. Heart → **Two loops** still shares dual-loop HUD tint."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Ventricles** shares breath-timed **vent surge** zips — puff **O₂ return** on inhale. **Cardiac** Jump! still sprints both loops. Heart → **Two loops** HUD tint."
       ],
       [
         "cells",
@@ -77,7 +77,7 @@
       [
         "lymph",
         "Lymph",
-        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Blood → **Platelets** and Skin → **Immune patrol** loop steady green arcs — puff **node loop**. Mouth → **Saliva** adds tonsil patrol. Kidneys → **Filtration** still zips green to the glomerulus."
+        "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Saliva** / chew adds steady **tonsil gate** loop — puff **tonsil gate**. **Platelets** / **Immune patrol** still show **node loop**. Kidneys → **Filtration** green glomerulus zips."
       ]
     ]
   },
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** or **Pacemaker** wiggles the drum to the same lub-dub **without audio** — gold pulses trace SA→drum for quiet classrooms."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Pacemaker** sends phased **lub · dub** gold+cream zips **without audio** — quiet-classroom pedagogy. **Valves** still wiggles the drum."
       ],
       [
         "cochlea",
@@ -186,7 +186,7 @@
       [
         "saliva",
         "Saliva",
-        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Blood → **Lymph** draws sky+green tonsil patrol zips beside the throat gate — immune cartoon without Jump!. Kidneys → **ADH & water** pairs HUD puff **dry · conserve** here; ADH adds **dry mouth** when you save water."
+        "Salivary glands release water, mucus, and enzymes that wet food and begin starch digestion. The shiny drops here are our cartoon of that slippery mix while you chew. Blood → **Lymph** loops steady **tonsil gate** green arcs — puff **tonsil gate**. Kidneys → **ADH** still pairs **dry · conserve** on Jump!."
       ]
     ]
   },
@@ -254,7 +254,7 @@
       [
         "memory",
         "Memory",
-        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Ears → **Cochlea** sends gold **ear recall** zips down the auditory stem — stronger when **Sounds** on. Eye → **Retina** / **Flashlight** still glare into memory. Brain → **Two halves** splits recall pink/blue."
+        "Short-term holds info for seconds; long-term rewires synapses for facts and skills. Sparkles here = networks strengthening when you recall a name, song, or motor skill. Brain → **Two halves** sends pink/blue **L/R recall** arcs across the spark — louder with **Sounds** on. Ears → **Cochlea** **ear recall** zips. Eye → **Retina** / **Flashlight** glare paths unchanged."
       ],
       [
         "balance",
@@ -264,7 +264,7 @@
       [
         "hemispheres",
         "Two halves",
-        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** sends matched gold→pink/blue recall arcs — **Jump!** brightens both sides together. Eye → **Retina** and Ears → **Cochlea** fan L/R sight and hearing map pulses."
+        "Left and right cerebral hemispheres do not do identical jobs — language often leans left, spatial reasoning often leans right (but brains are diverse!). The pink and blue tints are our cartoon split, not a real scan. Brain → **Memory** extends **L/R recall** bridge + gold cross-spark — puff **recall split** on Jump!. Eye → **Retina** and Ears → **Cochlea** still fan L/R map pulses."
       ],
       [
         "cerebellum",
@@ -337,7 +337,7 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above — on this chip the bolus stream is **stronger** and the stomach glows. **Bile & gallbladder** previews yellow drips from the green sac into the duodenum beside the stomach — fat emulsion on the way. Press Jump! for a silly burp bubble."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Blood → **Veins** sends cyan **slow return** zips toward the vena cava — puff **slow return**. Bolus from Mouth chew still streams in. **Bile** yellow drips beside the duodenum. Jump! burp bubble unchanged."
       ],
       [
         "gut",
@@ -414,7 +414,7 @@
       [
         "adh",
         "ADH & water",
-        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve · dry mouth** (or **hold** when the bladder is filling). Mouth → **Saliva** pairs the dry side — puff **dry · conserve**. Kidneys → **Bladder** previews the purple balloon — ADH dims its glow while you save water."
+        "When you are low on water, the pituitary releases ADH — antidiuretic hormone — and kidneys reclaim more H₂O back into blood instead of peeing it away. Blue motes show water being held in; the HUD puff reads **conserve · dry mouth** (or **hold** when the bladder is filling). Skin → **Touch** links **dry skin zip** toward dermis — puff **dry skin** on touch chip. Mouth → **Saliva** **dry · conserve** on Jump!. **Bladder** preview dims while saving water."
       ],
       [
         "bladder",
@@ -450,7 +450,7 @@
       [
         "touch",
         "Touch",
-        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Skin → **Sweat** links cyan **thermal zip** toward sweat beads — puff **heat flush** on Jump!. Nerves → **Myelin** still previews insulation rings toward the spine."
+        "Mechanoreceptors in the dermis detect pressure, vibration, and texture. Signals race along sensory neurons to the somatosensory cortex — your brain maps hot, cold, soft, and sharp. Kidneys → **ADH** draws pale **dry skin** zips + dimmer sweat beads — puff **dry skin**. **Sweat** **thermal zip** / **heat flush** on Jump!. Nerves → **Myelin** toward the spine."
       ],
       [
         "defense",
