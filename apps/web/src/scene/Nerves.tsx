@@ -26,6 +26,7 @@ export function Nerves() {
   const armReflex = useStore(
     (s) => s.part === 'arm' && s.excite && (s.sub === 'nerves' || s.sub === 'muscles'),
   )
+  const soundStem = useStore((s) => s.sound)
 
   useFrame(() => {
     const st = useStore.getState()
@@ -57,6 +58,9 @@ export function Nerves() {
       </mesh>
       <Pulses poly={[V(0, 2.92, -0.1), V(0, 2.4, -0.09), V(0, 1.8, -0.08), V(0, 1.2, -0.07)]} count={4} speed={0.55} size={0.018} color="#fff36b" sys="nerves" />
       <Pulses poly={[V(0.55, 2.1, 0.05), V(0.2, 2.15, 0), V(-0.55, 2.1, 0.05)]} count={3} speed={0.7} size={0.014} color="#ffd43b" sys="nerves" phase={0.2} />
+      {soundStem ? (
+        <Pulses poly={[V(-0.33, 2.84, -0.05), V(-0.12, 2.92, -0.08), V(0, 2.94, -0.06)]} count={2} speed={0.35} size={0.012} color="#ffe066" sys="nerves" />
+      ) : null}
       {reflexTeach || armReflex ? (
         <Pulses
           poly={reflexPath}

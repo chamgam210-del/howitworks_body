@@ -11,6 +11,22 @@ function Canal({ pts, mat, onClick }: { pts: THREE.Vector3[]; mat: THREE.Materia
   return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
 }
 
+function CochleaAuditoryStem() {
+  const sound = useStore((s) => s.sound)
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const show =
+    sound || (part === 'ears' && (sub === 'cochlea' || sub === 'drum' || sub === 'brain'))
+  if (!show) return null
+  const path = useMemo(
+    () => [V(-0.33, 2.84, -0.05), V(-0.22, 2.9, -0.08), V(-0.08, 2.93, -0.07), V(0, 2.94, -0.06)],
+    [],
+  )
+  return (
+    <Pulses poly={path} count={sound ? 6 : 4} speed={sound ? 0.75 : 0.48} size={0.015} color="#fff36b" sys="nerves" phase={0.15} />
+  )
+}
+
 export function Ears() {
   const drumL = useRef<THREE.Mesh>(null!)
   const drumR = useRef<THREE.Mesh>(null!)
@@ -66,8 +82,11 @@ export function Ears() {
     drumR.current?.scale.setScalar(drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
     drumMat.emissiveIntensity = listen ? 0.25 + 0.35 * ripple : 0.2
+    const cochleaOn = st.part === 'ears' && st.sub === 'cochlea'
+    nerveMat.emissiveIntensity = soundOn || cochleaOn ? 0.55 + 0.3 * ripple : 0.45
   })
   const soundWaves = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'drum'))
+  const cochleaGlow = useStore((s) => s.sound || (s.part === 'ears' && s.sub === 'cochlea'))
 
   return (
     <group>
@@ -102,9 +121,10 @@ export function Ears() {
       {soundWaves ? (
         <Pulses poly={[V(0.55, 2.8, 0.12), V(0.42, 2.82, 0.08), V(0.38, 2.8, -0.04)]} count={5} speed={1.2} size={0.013} color="#b8f2ff" sys="ears" phase={0.2} />
       ) : null}
-      <mesh position={[-0.33, 2.84, -0.05]} scale={0.035} material={nerveMat} onClick={cochleaTap}>
+      <mesh position={[-0.33, 2.84, -0.05]} scale={cochleaGlow ? 0.04 : 0.035} material={nerveMat} onClick={cochleaTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
+      <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>

@@ -32,7 +32,7 @@ export const PARTS: Record<Part, PartInfo> = {
       { id: 'vessels', title: 'Vessels', emoji: '🩸', text: 'Arteries carry blood away from the heart (mostly oxygen-rich), veins carry it back (mostly oxygen-poor). We colour them red and blue here so you can follow the loop — real blood is always red, just brighter or darker.', hl: ['trunk', 'vessels'] },
       { id: 'valves', title: 'Valves', emoji: '🚪', text: 'One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up.', hl: ['heart'] },
       { id: 'pacemaker', title: 'Pacemaker', emoji: '⚡', text: 'The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too).', hl: ['heart', 'nerves'] },
-      { id: 'circulation', title: 'Two loops', emoji: '🔁', text: 'Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here (full detail on Blood → Lung loop).', hl: ['vessels', 'heart', 'lungs'] },
+      { id: 'circulation', title: 'Two loops', emoji: '🔁', text: 'Pulmonary circulation: heart → lungs → heart again (pick up oxygen). Systemic circulation: heart → body → heart (deliver oxygen, collect waste). Watch the coloured cells race both routes — the **blue lung loop** brightens here, and cyan **airway** bubbles preview the wind path (full detail on Lungs → Airways).', hl: ['vessels', 'heart', 'lungs'] },
     ],
   },
   blood: {
@@ -56,9 +56,9 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Lungs',
     emoji: '🫁',
     color: '#ff9ab8',
-    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries.',
+    text: 'Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too.',
     subs: [
-      { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze.', hl: ['air'] },
+      { id: 'airways', title: 'Airways', emoji: '🌬️', text: 'Air flows trachea → bronchi → bronchioles, like a tree upside down. Mucus and tiny hairs catch dust; the bubbles you see are our cartoon of that steady one-way breeze. You catch a preview on other Lungs chips and on Heart → Two loops (air meets blood at the lungs).', hl: ['air'] },
       { id: 'sacs', title: 'Alveoli', emoji: '🎈', text: 'Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall.', hl: ['lungs', 'vessels'] },
       { id: 'diaphragm', title: 'Diaphragm', emoji: '⬇️', text: 'The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Team up with Muscles → Smooth for belly squeeze that helps push air out.', hl: ['ribs', 'lungs', 'muscles'] },
     ],
@@ -85,7 +85,7 @@ export const PARTS: Record<Part, PartInfo> = {
     subs: [
       { id: 'outer', title: 'Outer ear', emoji: '👂', text: 'The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost!', hl: ['ears'] },
       { id: 'drum', title: 'Eardrum', emoji: '🥁', text: 'The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix.', hl: ['ears'] },
-      { id: 'cochlea', title: 'Cochlea', emoji: '🐚', text: 'The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard.', hl: ['ears', 'nerves'] },
+      { id: 'cochlea', title: 'Cochlea', emoji: '🐚', text: 'The cochlea is a spiral filled with fluid. Different spots resonate with different pitches; hair cells turn those vibrations into nerve impulses — your built-in piano keyboard. Turn **Sounds** on and watch the yellow stem to the brain light up with the drums.', hl: ['ears', 'nerves'] },
       { id: 'balance', title: 'Semicircular canals', emoji: '🌀', text: 'Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh.', hl: ['ears', 'brain'] },
       { id: 'brain', title: 'Vestibulocochlear nerve', emoji: '🧠', text: 'Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot.', hl: ['nerves', 'brain', 'ears'] },
     ],
