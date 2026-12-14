@@ -226,6 +226,23 @@ function EnamelSalivaRinseFoamLink() {
   )
 }
 
+function SalivaEnamelRinseWetLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const saliva = part === 'mouth' && sub === 'saliva'
+  const enamel = part === 'mouth' && sub === 'enamel'
+  if (!saliva && !enamel) return null
+  const rinse = [V(0.08, 2.64, 0.36), V(0.08, 2.58, 0.34), V(0.07, 2.52, 0.32), V(0.08, 2.62, 0.34)]
+  const c = life.chew
+  const spd = c < 0.35 ? 0.12 : 0.1
+  return (
+    <>
+      <Pulses poly={rinse} count={saliva && enamel ? 6 : 5} speed={spd} size={0.012} color="#b8f0ff" sys="mouth" />
+      <Pulses poly={rinse} count={4} speed={spd * 1.05} size={0.011} color="#d8f8ff" sys="mouth" phase={0.44} />
+    </>
+  )
+}
+
 function SalivaEnamelWetShieldLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -398,6 +415,7 @@ export function Mouth() {
     <TongueSalivaFoamGateLink />
     <EnamelTeethShieldGrindLink />
     <TeethEnamelGrindFoamLink />
+    <SalivaEnamelRinseWetLink />
     <SalivaEnamelWetShieldLink />
     <EnamelSalivaRinseFoamLink />
     <SalivaTeethRinseGateLink />
