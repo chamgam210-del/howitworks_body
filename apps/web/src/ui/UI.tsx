@@ -4,6 +4,8 @@ import { pinReg } from '../pins'
 import { useStore, TOUR, type Part } from '../store'
 import { PARTS } from '../data'
 
+const ARM_ZOOM_SUBS = ['muscles', 'blood', 'nerves', 'bones'] as const
+
 const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; armSide?: 1 | -1 }[] = [
   { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
   { label: '🍬 Insulin bridge', part: 'tummy', sub: 'pancreas', handoff: '🍬 Steady gold pulses — Hormones → Chemical signals (no Jump! needed).' },
@@ -3802,9 +3804,10 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
     })
   }
   if (!links.length) return null
+  const linkCap = part === 'arm' ? 1 : 3
   return (
     <div className="cross-links">
-      {links.map((l) => (
+      {links.slice(0, linkCap).map((l) => (
         <button key={l.key} type="button" className="chip cross-link" onClick={(e) => { e.stopPropagation(); l.onClick() }}>
           {l.label}
         </button>
@@ -3814,6 +3817,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
 }
 
 function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, flashOn: boolean, visited: Part[], next: Part | null): string | null {
+  if (part === 'arm') {
+    if (!sub) return 'Open Muscles, then Blood, then Nerves — peel slider zooms under the skin.'
+    if (sub === 'muscles') return excite ? 'Muscles working harder!' : 'Bend the elbow. Next chip: Blood.'
+    if (sub === 'blood') return excite ? 'Faster blood flow!' : 'Red arteries, blue veins. Next: Nerves.'
+    if (sub === 'nerves') return excite ? 'Quick reflex zip!' : 'Signals to muscle. Optional: Bones chip.'
+    if (sub === 'bones') return 'Elbow hinge — muscles pull on these bones.'
+    return null
+  }
   if (part === 'body') {
     if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
     if (excite && inside) return 'Tap the Heart to see it race! ❤️'
@@ -3936,10 +3947,8 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'blood' && sub === 'capillaries') return 'Steady pink bridge to Kidneys → Nephron / Filtration. 🕸️'
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Jump! — cyan airway streaks + Lungs → Airways bronchi widen. 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Gold highway up the canal — Nerves → Spinal cord or Bones → Spine. 🦵'
-  if (part === 'arm' && sub === 'nerves' && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
   if (part === 'heart' && sub === 'valves' && !soundOn) return 'Dub gold hits flaps with Pacemaker timing — Ears → Eardrum sync. 🔔'
   if (part === 'skin' && sub === 'sweat') return 'Jump! heats beads — slower drip when Kidneys → ADH reclaims. 💦'
-  if (part === 'arm' && sub === 'blood' && !excite) return 'Jump! — red link syncs Blood → Arteries on the body loop. 🔴'
   if (part === 'blood' && sub === 'arteries' && !excite) return 'Press Jump! — same surge reaches Arm → Blood supply. 🔴'
   if (part === 'brain' && sub === 'balance') return 'Purple motes sync Ears → Semicircular canals — try Jump! ⚖️'
   if (part === 'ears' && sub === 'balance') return 'Purple bridge — open Brain → Cerebellum or Balance. 🌀'
@@ -3990,7 +3999,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'lungs' && !sub) return 'Pair with Heart — Jump! both for sprint sync pedagogy. 🫁'
   if (part === 'blood' && sub === 'pulmonary' && excite) return 'Gas exchange rushing — open Lungs → Alveoli for the sac view. 🫁'
   if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
-  if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'SA gold traces lub-dub on drum — Heart → Pacemaker or Valves. 🥁'
   if (part === 'lungs' && sub === 'sacs' && !excite) return 'Gas rings sync Heart → Two loops — Jump! races motes. 🫧'
   if (part === 'bones' && sub === 'marrow' && !excite) return 'HUD puff **marrow factory** — amber trail to Blood → Platelets. 🏭'
@@ -4010,8 +4018,6 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'tummy' && sub === 'liver') return 'Gallbladder + bile preview on Bile chip. 🫀'
   if (part === 'muscles' && sub === 'cardiac' && excite) return 'Red artery surge matches ventricle squeeze — Heart → Ventricles too. ❤️'
   if (part === 'muscles' && sub === 'cardiac') return 'Pink tissue = ventricle walls — Jump! for Blood → Arteries rush. 💓'
-  if (part === 'arm' && sub === 'muscles' && !excite) return 'Jump! — brighter gold arc to Brain → Memory after practice. ✨'
-  if (part === 'arm' && sub === 'muscles' && excite) return 'Gold motor arc lit — open Brain → Memory sparkles. ✨'
   if (part === 'brain' && sub === 'memory') return 'Eye → Retina optic preview — Jump! or flex Arm → Muscles. 🧠'
   return null
 }
@@ -4046,14 +4052,16 @@ export function UI() {
   const visited = useStore((s) => s.visited)
   const handoff = useStore((s) => s.handoff)
   const next = st.nextPart()
+  const armSubIdx = part === 'arm' && sub ? ARM_ZOOM_SUBS.indexOf(sub as (typeof ARM_ZOOM_SUBS)[number]) : -1
+  const armNextSub = armSubIdx >= 0 && armSubIdx < ARM_ZOOM_SUBS.length - 1 ? ARM_ZOOM_SUBS[armSubIdx + 1] : null
+  const armNextSubInfo = armNextSub ? info.subs.find((s) => s.id === armNextSub) : null
   const hintRaw = hintFor(part, sub, inside, excite, sound, flash, visited, next)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
   useEffect(() => {
-    // Default expanded when switching parts so kids/parents see the blurb without an extra tap.
-    setCardOpen(true)
+    setCardOpen(part === 'arm' ? !!sub : false)
   }, [focused, part, sub])
   useEffect(() => {
     if (welcome) {
@@ -4180,6 +4188,7 @@ export function UI() {
               {part === 'kidneys' && !sub ? (
                 <p className="chip-cluster-label">Filter, nephron, pee path — or ADH &amp; water for conservation</p>
               ) : null}
+              {part === 'arm' ? <p className="chip-cluster-label">Zoom: muscles → blood → nerves</p> : null}
               <div className="chips">
                 {info.subs.map((s) => (
                   <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={(e) => { e.stopPropagation(); st.setSub(sub === s.id ? null : s.id) }}>
@@ -4193,11 +4202,21 @@ export function UI() {
         <div className="actions">
           {focused && (
             <div className="actions-row focus-nav">
-              {next && (
+              {part === 'arm' && armNextSubInfo ? (
+                <button
+                  className="btn big next"
+                  onClick={() => {
+                    st.setSub(armNextSub!)
+                    useStore.setState({ peelTarget: 1, inside: true })
+                  }}
+                >
+                  {armNextSubInfo.emoji} <b>Next: {armNextSubInfo.title}</b> ➜
+                </button>
+              ) : next ? (
                 <button className="btn big next" onClick={() => st.focusPart(next)}>
                   {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
                 </button>
-              )}
+              ) : null}
               <button className="btn big inside on" onClick={() => st.focusPart('body')}>
                 🧒 <b>Whole body</b>
               </button>

@@ -122,12 +122,12 @@ export const PARTS: Record<Part, PartInfo> = {
     title: 'Arm',
     emoji: '💪',
     color: '#ffa94d',
-    text: 'A limb is a lever system: bones provide rigid beams, joints are hinges, skeletal muscle pulls on tendons, and nerves plus blood supply make it all controllable.',
+    text: 'Your arm is a lever: bone, muscle, blood, and nerves work together so you can reach and grab.',
     subs: [
-      { id: 'bones', title: 'Bones', emoji: '🦴', text: 'Humerus in the upper arm; radius and ulna in the forearm let your wrist rotate. The elbow hinge glows gold when this chip is open — a synovial joint where two bones pivot like a door. Skeletal muscle on the arm lights up too — same tissue as Muscles → Skeletal.', hl: ['limbBones', 'muscles'] },
-      { id: 'muscles', title: 'Muscles', emoji: '💪', text: 'Skeletal muscle only pulls. Biceps flex the elbow; triceps extend it — an antagonistic pair. When one shortens (contracts), the other often lengthens. Watch the biceps bunch as you bend — repeated practice sends a sparkle trail toward Brain → Memory. **Jump!** while either chip is open fires a brighter gold arc up to Memory in one beat.', hl: ['muscles', 'brain'] },
-      { id: 'blood', title: 'Blood supply', emoji: '🩸', text: 'Arterioles bring oxygen and glucose for aerobic muscle work; veins carry away CO₂ and waste. Faster pumping when you Jump! shows demand rising. Open Blood → **Arteries** for the same red surge along the body loops toward the arm.', hl: ['vessels'] },
-      { id: 'nerves', title: 'Nerves', emoji: '⚡', text: 'Motor neurons release signals at the neuromuscular junction; sensory neurons return touch, temperature, and pain. The zaps are our cartoon of action potentials zipping along axons — on Jump! the shortcut reflex arc in the Nerves tour streaks faster too. Nerves → **Reflex arc** shows the full spinal shortcut when this chip is open.', hl: ['nerves'] },
+      { id: 'muscles', title: 'Muscles', emoji: '💪', text: 'Muscles pull on tendons to bend the elbow. Biceps flex; triceps extend. Peel the skin slider or use the chips to zoom in.', hl: ['muscles', 'brain'] },
+      { id: 'blood', title: 'Blood', emoji: '🩸', text: 'Red arteries bring oxygen in; blue veins carry waste out. Jump! to see flow speed up.', hl: ['vessels'] },
+      { id: 'nerves', title: 'Nerves', emoji: '⚡', text: 'Yellow zaps are nerve signals telling muscles when to fire. Jump! for a quick reflex burst.', hl: ['nerves'] },
+      { id: 'bones', title: 'Bones', emoji: '🦴', text: 'The humerus, radius, and ulna form a hinge at the elbow — rigid beams the muscles tug on.', hl: ['limbBones', 'muscles'] },
     ],
   },
   brain: {

@@ -14,7 +14,7 @@ const SHOES = '#ea5c74'
 const HAIR = '#3e2a1a'
 
 function childHeadGeo() {
-  const g = new THREE.SphereGeometry(0.4, 52, 40)
+  const g = new THREE.SphereGeometry(0.36, 52, 40)
   const p = g.attributes.position
   const v = new THREE.Vector3()
   for (let i = 0; i < p.count; i++) {
@@ -126,8 +126,8 @@ export function Body() {
   return (
     <group ref={root}>
       <group ref={torso} position={[0, 1.72, 0]}>
-        <mesh position={[0, 0.12, 0.02]} scale={[0.94, 1, 0.86]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
-          <capsuleGeometry args={[0.33, 0.62, 20, 44]} />
+        <mesh position={[0, 0.12, 0.02]} scale={[0.9, 1, 0.82]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
+          <capsuleGeometry args={[0.29, 0.58, 20, 44]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
         <mesh position={[0, 0.28, 0.04]} scale={[0.86, 0.4, 0.78]} raycast={skinRaycast}>
@@ -152,21 +152,9 @@ export function Body() {
             <primitive object={m.skin} attach="material" />
           </mesh>
         ))}
-        {[-1, 1].map((s) => (
-          <mesh key={'sleeve' + s} position={[s * 0.34, 0.34, 0.025]} scale={[0.23, 0.2, 0.19]} raycast={skinRaycast}>
-            <sphereGeometry args={[1, 22, 18]} />
-            <primitive object={m.shirt} attach="material" />
-          </mesh>
-        ))}
-        {[-1, 1].map((s) => (
-          <mesh key={'sleeve-tail' + s} position={[s * 0.4, 0.26, 0.02]} scale={[0.18, 0.14, 0.16]} raycast={skinRaycast}>
-            <capsuleGeometry args={[0.1, 0.04, 10, 18]} />
-            <primitive object={m.shirt} attach="material" />
-          </mesh>
-        ))}
       </group>
 
-      <group ref={shoulders}>
+      <group ref={shoulders} position={[0, 2.1, 0.01]}>
         <Arm side={1} skin={m.skin} shirt={m.shirt} />
         <Arm side={-1} skin={m.skin} shirt={m.shirt} />
       </group>
@@ -174,25 +162,17 @@ export function Body() {
       <Leg side={1} skin={m.skin} shorts={m.shorts} shoes={m.shoes} sock={m.sock} />
       <Leg side={-1} skin={m.skin} shorts={m.shorts} shoes={m.shoes} sock={m.sock} />
 
-        <mesh position={[0, 2.24, 0.012]} scale={[1.02, 1, 0.9]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.095, 20, 16]} />
+        <mesh position={[0, 2.22, 0.01]} scale={[0.88, 0.95, 0.86]} raycast={skinRaycast}>
+          <capsuleGeometry args={[0.07, 0.12, 12, 24]} />
           <primitive object={m.skin} attach="material" />
         </mesh>
-        <mesh position={[0, 2.18, 0.02]} scale={[0.78, 0.38, 0.72]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.11, 16, 12]} />
-          <primitive object={m.skin} attach="material" />
-        </mesh>
-      <mesh position={[0, 2.3, 0.008]} scale={[0.92, 0.48, 0.86]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.068, 0.05, 12, 24]} />
-        <primitive object={m.skin} attach="material" />
-      </mesh>
 
-      <group ref={head} position={[0, 2.78, 0]} scale={1.08}>
+      <group ref={head} position={[0, 2.72, 0]} scale={1}>
         <mesh geometry={headGeo} raycast={skinRaycast} onClick={outsideTap('brain')} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.skin} attach="material" />
         </mesh>
         <mesh rotation={[-0.14, 0, 0]} scale={[1.04, 1.06, 1.02]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
+          <sphereGeometry args={[0.38, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
           <primitive object={m.hair} attach="material" />
         </mesh>
         <mesh position={[0, 0.37, -0.05]} rotation={[-0.48, 0, 0]} scale={[0.98, 0.55, 0.94]} raycast={skinRaycast}>
@@ -270,9 +250,9 @@ export function Body() {
           <sphereGeometry args={[0.04, 12, 8]} />
           <primitive object={m.skin} attach="material" />
         </mesh>
-        <group position={[0, -0.09, 0.025]}>
-          <Eye x={-0.13} />
-          <Eye x={0.13} />
+        <group position={[0, -0.06, 0.022]}>
+          <Eye x={-0.105} />
+          <Eye x={0.105} />
         </group>
       </group>
     </group>

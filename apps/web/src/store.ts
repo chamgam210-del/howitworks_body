@@ -100,12 +100,12 @@ export const useStore = create<State>((set, get) => ({
         : null
       set({
         part,
-        sub: null,
-        side: side ?? get().side,
+        sub: part === 'arm' && first ? 'muscles' : null,
+        side: side ?? (part === 'arm' ? 1 : get().side),
         inside: true,
         peelTarget: 1,
         visited: visited.includes(part) ? visited : [...visited, part],
-        handoff,
+        handoff: part === 'arm' && first ? 'Slide **inside** or open Muscles → Blood → Nerves. One arm, peel to zoom.' : handoff,
         peeked: true,
       })
     }
@@ -150,10 +150,10 @@ export const useStore = create<State>((set, get) => ({
         signals: '⚡ Brain → Neurons adds stem zips down the cord — Heart → Pacemaker too.',
       },
       arm: {
-        bones: '🦴 Elbow hinge glows gold — skeletal muscle lights up, same as Muscles → Skeletal.',
-        nerves: '⚡ Jump! — faster nerve zips + same reflex arc as Nerves → Reflex.',
-        muscles: '💪 Jump! — brighter gold arc to Brain → Memory in one practice beat.',
-        blood: '🔴 Jump! — red surge links Blood → Arteries into this limb.',
+        muscles: 'Bend the elbow — watch biceps bunch.',
+        blood: 'Red in, blue out. Jump! speeds the loop.',
+        nerves: 'Yellow signals race to the muscle. Jump! for reflex.',
+        bones: 'Gold hinge where upper and forearm bones meet.',
       },
       heart: {
         pacemaker: '💛 Gold zips reach Ventricles — Ears → Eardrum wiggles same beat, Sounds off.',
