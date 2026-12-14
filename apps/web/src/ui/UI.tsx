@@ -171,9 +171,11 @@ function HandoffBanner({ text }: { text: string }) {
 function TourProgress() {
   const visited = useStore((s) => s.visited)
   const part = useStore((s) => s.part)
-  if (part === 'body' && !visited.length) return null
+  const welcome = useStore((s) => s.welcome)
+  if (welcome) return null
+  const hint = visited.length === 0
   return (
-    <div className="tour-progress" aria-label={`Explored ${visited.length} of ${TOUR.length} parts`}>
+    <div className={'tour-progress' + (hint ? ' tour-progress-hint' : '')} aria-label={`Explored ${visited.length} of ${TOUR.length} parts`}>
       {TOUR.map((p) => (
         <span key={p} className={'dot' + (visited.includes(p) ? ' done' : '') + (part === p ? ' here' : '')} title={PARTS[p].title}>
           {PARTS[p].emoji}

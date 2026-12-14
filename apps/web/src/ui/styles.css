@@ -150,6 +150,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .tour-progress .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 16px; opacity: .45; box-shadow: 0 2px 0 rgba(80,50,120,.12); }
 .tour-progress .dot.done { opacity: 1; background: #e6fcf5; }
 .tour-progress .dot.here { opacity: 1; background: #fff; box-shadow: 0 3px 0 var(--pop); transform: scale(1.08); }
+.tour-progress-hint .dot { opacity: 0.32; }
+.tour-progress-hint .dot.here { opacity: 0.55; }
 .actions { flex-direction: column; align-items: stretch; }
 .actions-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .btn.soft-end { background: #f3f0ff; box-shadow: 0 5px 0 #b197fc; }
