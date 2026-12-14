@@ -136,9 +136,13 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
 
   return (
     <group position={[side * 0.48, 2.14, 0.02]}>
-      <mesh scale={[1.05, 0.62, 0.78]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.11, 26, 20]} />
+      <mesh scale={[1.08, 0.58, 0.82]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.105, 26, 20]} />
         <primitive object={shirt} attach="material" />
+      </mesh>
+      <mesh position={[0, -0.04, 0.02]} scale={[0.88, 0.5, 0.75]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.088, 0.05, 12, 24]} />
+        <primitive object={skin} attach="material" />
       </mesh>
       <mesh position={[0, -0.06, 0]} scale={[0.95, 0.55, 0.88]} raycast={skinRaycast}>
         <capsuleGeometry args={[0.1, 0.06, 14, 28]} />

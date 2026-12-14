@@ -38,12 +38,16 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
   })
   return (
     <group ref={root} position={[side * 0.2, 0.72, side * 0.02]} rotation={[0, -side * 0.03, side * 0.01]}>
-      <mesh position={[0, 0.28, 0]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.088, 0.42, 18, 40]} />
+      <mesh position={[0, 0.34, -0.008]} scale={[1.1, 0.72, 0.96]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.09, 20, 16]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, 0.02, 0.012]} scale={[1.04, 0.82, 0.94]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.084, 20, 16]} />
+      <mesh position={[0, 0.24, 0]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.086, 0.4, 18, 40]} />
+        <primitive object={skin} attach="material" />
+      </mesh>
+      <mesh position={[0, 0.04, 0.01]} scale={[0.98, 0.76, 0.9]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.08, 18, 14]} />
         <primitive object={skin} attach="material" />
       </mesh>
       <mesh position={[0, -0.22, 0.01]} raycast={skinRaycast}>
@@ -95,7 +99,7 @@ export function Body() {
     shoulders.current.position.y = 0.032 * b
     head.current.rotation.z = Math.sin(life.t * 0.7) * 0.016
     head.current.rotation.x = Math.sin(life.t * 0.9) * 0.01 - 0.02 * b
-    head.current.position.y = 2.76 + 0.014 * b
+    head.current.position.y = 2.78 + 0.014 * b
   })
 
   return (
@@ -117,8 +121,12 @@ export function Body() {
           <torusGeometry args={[0.2, 0.034, 10, 26]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>
-        <mesh position={[0, -0.28, 0.01]} scale={[0.38, 0.26, 0.34]} raycast={skinRaycast} onClick={outsideTap('tummy')}>
-          <capsuleGeometry args={[0.3, 0.14, 16, 32]} />
+        <mesh position={[0, -0.18, 0.02]} scale={[0.37, 0.14, 0.3]} raycast={skinRaycast}>
+          <sphereGeometry args={[1, 22, 18]} />
+          <primitive object={m.shirt} attach="material" />
+        </mesh>
+        <mesh position={[0, -0.28, 0.01]} scale={[0.4, 0.28, 0.36]} raycast={skinRaycast} onClick={outsideTap('tummy')}>
+          <capsuleGeometry args={[0.3, 0.16, 16, 32]} />
           <primitive object={m.shorts} attach="material" />
         </mesh>
         {[-1, 1].map((s) => (
@@ -151,7 +159,11 @@ export function Body() {
           <primitive object={m.skin} attach="material" />
         </mesh>
         <mesh rotation={[-0.14, 0, 0]} scale={[1.04, 1.06, 1.02]} raycast={skinRaycast}>
-          <sphereGeometry args={[0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.58]} />
+          <sphereGeometry args={[0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+          <primitive object={m.hair} attach="material" />
+        </mesh>
+        <mesh position={[0, 0.36, -0.06]} rotation={[-0.48, 0, 0]} scale={[0.9, 0.48, 0.88]} raycast={skinRaycast}>
+          <sphereGeometry args={[0.22, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
           <primitive object={m.hair} attach="material" />
         </mesh>
         <mesh position={[0, 0.28, 0.06]} scale={[1.05, 0.5, 0.8]} raycast={skinRaycast}>
