@@ -80,6 +80,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .chip.on { background: var(--accent); color: #fff; }
 .hud-glucose { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #e67700; }
 .hud-cortisol { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #ae3ec9; }
+.hud-water { margin: 8px 0 0; font-weight: 700; font-size: 15px; color: #1971c2; }
+.chip-cluster-label { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); opacity: 0.85; }
 .paired-lessons, .all-parts { margin-top: 8px; }
 .paired-lessons summary, .all-parts summary { font-weight: 700; cursor: pointer; font-size: 15px; }
 .btn.big.feed { background: #fff3bf; border-color: #fab005; }

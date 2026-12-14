@@ -67,7 +67,14 @@ export const useStore = create<State>((set, get) => ({
   excite: false,
   flash: false,
   sound: false,
-  toggleSound: () => set((s) => ({ sound: !s.sound })),
+  toggleSound: () =>
+    set((s) => {
+      const sound = !s.sound
+      const handoff = sound
+        ? '🔔 Lub-dub! Open Heart → Valves — gold flaps flash with each beat (try Jump! faster).'
+        : s.handoff
+      return { sound, handoff }
+    }),
   toggleFlash: () => set((s) => ({ flash: !s.flash })),
   reading: false,
   focusPart: (part, side) => {
@@ -132,7 +139,13 @@ export const useStore = create<State>((set, get) => ({
         nerves: '⚡ Jump! speeds the same reflex arc you see on Nerves → Reflex.',
         muscles: '💪 Flex + Jump! — watch muscles bunch as the reflex arc streaks faster.',
       },
-      heart: { pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.' },
+      heart: {
+        pacemaker: '⚡ The SA node sparks each beat — Jump! and the pacemaker flash matches your faster pulse.',
+        valves: '🚪 Turn Sounds on — valve flaps pulse with lub-dub even outside the Valves chip.',
+      },
+      kidneys: {
+        adh: '🏜️ Pituitary ADH tells kidneys to reclaim water — pair with Skin → Sweat for your water budget.',
+      },
       lungs: { diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.' },
       muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
       mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
@@ -143,7 +156,10 @@ export const useStore = create<State>((set, get) => ({
         platelets: '🩹 Press Jump! — green defenders chase the red germ on the blood loop.',
         cells: '🔴 Faint gold motes = hormones in plasma — open Hormones → Chemical signals for the full fleet.',
       },
-      skin: { defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.' },
+      skin: {
+        defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.',
+        sweat: '💦 Sweat dumps water out; when Kidneys → ADH reclaims, beads here move slower.',
+      },
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])

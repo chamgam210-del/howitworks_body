@@ -8,6 +8,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🕸️ Capillaries + Lymph', part: 'blood', sub: 'capillaries', handoff: '💧 Pair with Lymph next — leak then drain-back.' },
   { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
+  { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -129,7 +130,7 @@ function PinLayer() {
       stomach: [0.38, 1.78, 0.3], gut: [-0.38, 1.45, 0.3], liver: [0.05, 1.72, 0.25], bile: [-0.18, 1.68, 0.14], pancreas: [-0.1, 1.62, 0.22],
       skull: [0.05, 3.05, 0.15], spine: [0, 2.2, -0.05], ribs: [-0.42, 2.05, 0.25], legs: [0.28, 0.65, 0.15], marrow: [0.22, 0.95, 0.2],
       pituitary: [0.05, 2.92, 0.15], thyroid: [0, 2.52, 0.3], adrenal: [-0.2, 1.55, 0.1], messengers: [0.15, 2.0, 0.35], stress: [0.2, 1.9, 0.3],
-      nephron: [-0.24, 1.56, -0.08], filter: [-0.28, 1.55, -0.05], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
+      nephron: [-0.24, 1.56, -0.08], filter: [-0.28, 1.55, -0.05], adh: [-0.2, 1.5, -0.12], bladder: [0.02, 1.22, 0.2], out: [0.05, 1.08, 0.22],
       joints: [0.2, 0.68, 0.14],
     }
     const extra: PinDef[] =
@@ -184,7 +185,7 @@ function PinLayer() {
               if (el) pinReg.set(part + p.id, { el, pos: new THREE.Vector3(...p.pos) })
               else pinReg.delete(part + p.id)
             }}
-            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress') ? ' pin-mob-label' : '')}
+            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense' || p.id === 'adrenal' || p.id === 'stress' || p.id === 'adh' || p.id === 'valves') ? ' pin-mob-label' : '')}
             onClick={p.onTap}
             aria-label={p.label}
           >
@@ -446,6 +447,47 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       },
     })
   }
+  if (part === 'heart' && sub === 'valves') {
+    links.push({
+      key: 'sounds-lub',
+      label: useStore.getState().sound ? '↗ Sounds on — lub-dub sync' : '↗ Turn Sounds on for lub-dub',
+      onClick: () =>
+        useStore.setState({
+          sound: true,
+          handoff: '🔔 Gold valve flaps flash with each lub and dub.',
+        }),
+    })
+  }
+  if (part === 'kidneys' && sub === 'adh') {
+    links.push(
+      {
+        key: 'sweat-budget',
+        label: '↗ Other side: Skin → Sweat',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('sweat')
+        },
+      },
+      {
+        key: 'pituitary-adh',
+        label: '↗ Hormones → Pituitary',
+        onClick: () => {
+          st().focusPart('hormones')
+          st().setSub('pituitary')
+        },
+      },
+    )
+  }
+  if (part === 'skin' && sub === 'sweat') {
+    links.push({
+      key: 'adh-reclaim',
+      label: '↗ Conserve side: Kidneys → ADH',
+      onClick: () => {
+        st().focusPart('kidneys')
+        st().setSub('adh')
+      },
+    })
+  }
   if (!links.length) return null
   return (
     <div className="cross-links">
@@ -458,7 +500,7 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   )
 }
 
-function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, visited: Part[], next: Part | null): string | null {
+function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, visited: Part[], next: Part | null): string | null {
   if (part === 'body') {
     if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
     if (excite && inside) return 'Tap the Heart to see it race! ❤️'
@@ -480,6 +522,9 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'hormones' && sub === 'adrenal' && !excite) return 'Open Stress & Jump! or press Jump! here to see adrenal bursts in the vessels. 🔥'
   if (part === 'nerves' && sub === 'reflex') return 'Shortcut arc on the arm — try Arm → Nerves with Jump! too. 🦵'
   if (part === 'arm' && (sub === 'nerves' || sub === 'muscles') && !excite) return 'Press Jump! to sprint the reflex arc along this arm. ⚡'
+  if (part === 'heart' && sub === 'valves' && !soundOn) return 'Tap Sounds below — valve flaps sync with lub-dub. 🔔'
+  if (part === 'kidneys' && sub === 'adh') return 'Your water budget: reclaim here, lose it on Skin → Sweat. 💧'
+  if (part === 'skin' && sub === 'sweat') return 'Jump! heats you up — beads slow when Kidneys → ADH conserves water. 💦'
   return null
 }
 
@@ -513,7 +558,7 @@ export function UI() {
   const visited = useStore((s) => s.visited)
   const handoff = useStore((s) => s.handoff)
   const next = st.nextPart()
-  const hintRaw = hintFor(part, sub, inside, excite, visited, next)
+  const hintRaw = hintFor(part, sub, inside, excite, sound, visited, next)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -630,19 +675,27 @@ export function UI() {
           {part === 'hormones' && sub === 'stress' && excite ? (
             <p className="hud-cortisol" aria-live="polite">🔥 Cortisol surge (cartoon)</p>
           ) : null}
+          {(part === 'kidneys' && sub === 'adh') || (part === 'skin' && sub === 'sweat') ? (
+            <p className="hud-water" aria-live="polite">💧 Water budget: ADH reclaim ↔ sweat out</p>
+          ) : null}
           <SubCrossLinks part={part} sub={sub} />
           {subInfo?.deep && <p className="deep-fact"><span className="deep-label">Deeper dive</span> {subInfo.deep}</p>}
           {!focused && (
             <BodyPartExplorer visited={visited} next={next} onPick={(p) => st.focusPart(p)} />
           )}
           {info.subs.length > 0 && (
-            <div className="chips">
-              {info.subs.map((s) => (
-                <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={(e) => { e.stopPropagation(); st.setSub(sub === s.id ? null : s.id) }}>
-                  <span>{s.emoji}</span> {s.title}
-                </button>
-              ))}
-            </div>
+            <>
+              {part === 'kidneys' && !sub ? (
+                <p className="chip-cluster-label">Filter, nephron, pee path — or ADH &amp; water for conservation</p>
+              ) : null}
+              <div className="chips">
+                {info.subs.map((s) => (
+                  <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={(e) => { e.stopPropagation(); st.setSub(sub === s.id ? null : s.id) }}>
+                    <span>{s.emoji}</span> {s.title}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
         </div>
         <div className="actions">
