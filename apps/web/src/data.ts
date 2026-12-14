@@ -69,6 +69,7 @@ export const PARTS: Record<Part, PartInfo> = {
     color: '#4dabf7',
     text: 'Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion.',
     subs: [
+      { id: 'cornea', title: 'Cornea', emoji: '💎', text: 'The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press Flashlight and watch the yellow rays sharpen; open this chip to see the dome glow.', hl: ['eyeIn', 'eyeOut'] },
       { id: 'pupil', title: 'Pupil & iris', emoji: '⚫', text: 'The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight!', hl: ['eyeIn', 'eyeOut'] },
       { id: 'lens', title: 'Lens', emoji: '🔍', text: 'The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. Rays should meet at one crisp point.', hl: ['eyeIn', 'eyeOut'] },
       { id: 'retina', title: 'Retina', emoji: '🎞️', text: 'Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience.', hl: ['eyeIn', 'nerves'] },
@@ -201,7 +202,7 @@ export const PARTS: Record<Part, PartInfo> = {
     color: '#b197fc',
     text: 'Kidneys filter about 180 litres of fluid a day — mostly reclaiming water and salts — and fine-tune blood chemistry while making urine from leftover waste.',
     subs: [
-      { id: 'nephron', title: 'Nephron', emoji: '🔬', text: 'Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Sparkles = our cartoon filtrate.', hl: ['kidneys', 'vessels'] },
+      { id: 'nephron', title: 'Nephron', emoji: '🔬', text: 'Each kidney has about a million nephrons: a glomerulus filters plasma, the tubule reabsorbs glucose, ions, and water you need, and what is left becomes urine. Open this chip — the purple coil is one tubule blown up big; the red knob is the glomerulus.', hl: ['kidneys', 'vessels'] },
       { id: 'filter', title: 'Filtration', emoji: '✨', text: 'Blood pressure pushes water and small solutes into the tubule; big cells and proteins stay in vessels. It is selective, not a kitchen strainer — follow the drops!', hl: ['kidneys', 'vessels'] },
       { id: 'bladder', title: 'Bladder', emoji: '🎈', text: 'Ureters drip urine into the muscular bladder. Stretch receptors fire when full, creating the urge to go — the swell animation shows filling vs emptying.', hl: ['kidneys'] },
       { id: 'out', title: 'Urethra', emoji: '🚽', text: 'The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job.', hl: ['kidneys'] },
