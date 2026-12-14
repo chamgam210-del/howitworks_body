@@ -106,6 +106,23 @@ function FlashPupilCorneaLink() {
   )
 }
 
+function PacemakerPupilLubBlinkLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pace = part === 'heart' && sub === 'pacemaker'
+  const pupil = part === 'eye' && sub === 'pupil'
+  if (!pace && !pupil) return null
+  const lub = [V(-0.11, 2.02, 0.12), V(-0.2, 2.35, 0.1), V(-0.32, 2.68, 0.12), V(-0.38, 2.78, 0.18)]
+  const lubSpd = 0.24 + life.vent * 0.32 + life.atria * 0.1
+  const blink = life.blink > 0.32
+  return (
+    <>
+      <Pulses poly={lub} count={pace && pupil ? 6 : 5} speed={lubSpd} size={0.013} color="#ffe066" sys="heart" phase={0.1} />
+      <Pulses poly={lub} count={blink ? 5 : 4} speed={blink ? 0.85 : lubSpd * 0.92} size={0.012} color="#e599f7" sys="eyeIn" phase={0.48} />
+    </>
+  )
+}
+
 function StressPupilSprintBlinkLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -410,6 +427,7 @@ export function Eye({ x }: { x: number }) {
         <CorneaLensLink />
         <RetinaCorneaRayLink />
         <StressPupilSprintBlinkLink />
+        <PacemakerPupilLubBlinkLink />
         <AdrenalPupilLink />
         <ReflexPupilStemBlinkLink />
         <ReflexPupilLink />
