@@ -193,7 +193,12 @@
       [
         "surfactant",
         "Surfactant",
-        "Surfactant is a soap-like film lining alveoli — it cuts surface tension so tiny sacs stay open between breaths. Peel the pale **soap film** sheen on **Alveoli**; **Alveolar ducts** still feed air in — mesh nest, not a HUD essay."
+        "Surfactant is a soap-like film lining alveoli — it cuts surface tension so tiny sacs stay open between breaths. Peel **soap film**, then tap **Type II cells** **soap makers** that brew it — film → makers, one nest."
+      ],
+      [
+        "type2",
+        "Type II cells",
+        "Type II alveolar cells are the soap makers — they secrete surfactant and can repair the sac wall. Peel the gold **soap makers** beads on the **Surfactant** sheen; **Alveoli** still host the gas swap — mesh nest, not a HUD dump."
       ],
       [
         "diaphragm",
@@ -465,7 +470,12 @@
       [
         "scalamedia",
         "Scala media",
-        "Scala media (cochlear duct) is the middle fluid ribbon that carries endolymph and the organ of Corti. Peel the violet **duct ribbon** between perilymph floors; **Basilar** **wave floor** and **Tectorial** **gel roof** bound it — one click per layer."
+        "Scala media (cochlear duct) is the middle fluid ribbon that carries endolymph and the organ of Corti. Peel **duct ribbon**, then tap **Reissner’s membrane** **roof skin** that seals it from upper perilymph — ribbon → roof skin."
+      ],
+      [
+        "reissner",
+        "Reissner's membrane",
+        "Reissner’s membrane is the thin roof skin that separates scala media endolymph from scala vestibuli perilymph. Peel the pale **roof skin** over the **duct ribbon**; **Basilar** still floors the ribbon below — one click per seal."
       ],
       [
         "perilymph",
@@ -779,7 +789,12 @@
       [
         "dura",
         "Dura mater",
-        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel the ivory **tough wrap**; next tap **Arachnoid** **web veil** for the spider-web middle coat — CSF still floats deeper."
+        "The dura is the tough outer meningeal layer — leathery lining stuck to the skull inside. Peel **tough wrap**, then tap **Falx cerebri** **mid sail** for the midline fold, or **Arachnoid** **web veil** next — one nest each."
+      ],
+      [
+        "falx",
+        "Falx cerebri",
+        "The falx cerebri is a sickle-shaped dura fold between the two hemispheres — a midline sail that keeps the halves from flopping. Peel the ivory **mid sail** under **Dura**; **Corpus callosum** still bridges beneath — mesh nest, not a text flood."
       ],
       [
         "arachnoid",
@@ -819,12 +834,17 @@
       [
         "brainstem",
         "Brainstem",
-        "Medulla, pons, and midbrain form the brainstem. Peel **stem trunk**, then nest **Pons** **bridge pad** above **Medulla** **breath knob** — stem → pons → medulla, one click each."
+        "Medulla, pons, and midbrain form the brainstem. Peel **stem trunk**, then nest **Midbrain** **top stem** → **Pons** **bridge pad** → **Medulla** **breath knob** — one click per slab."
+      ],
+      [
+        "midbrain",
+        "Midbrain",
+        "The midbrain is the top brainstem slab — it houses vision/hearing reflex centers and the cerebral aqueduct pipe. Peel the amber **top stem** above **Pons**; **Aqueduct** **mid pipe** still drains CSF here — mesh nest."
       ],
       [
         "pons",
         "Pons",
-        "The pons is the middle brainstem bridge — it relays face and hearing signals and helps pace breathing with the medulla. Peel the lilac **bridge pad** above **Medulla** **breath knob**; cranial nerves exit here — mesh nest, not a text flood."
+        "The pons is the middle brainstem bridge — it relays face and hearing signals and helps pace breathing with the medulla. Peel the lilac **bridge pad** between **Midbrain** **top stem** and **Medulla** **breath knob**."
       ],
       [
         "medulla",
