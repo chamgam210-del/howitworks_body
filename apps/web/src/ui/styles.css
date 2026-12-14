@@ -139,3 +139,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 }
 
 .overlay-sub { font-weight: 700; color: #5b4a86; margin: 0 0 6px !important; font-size: 15px; }
+
+@media (max-width: 640px) {
+  .btn.big:has(b) b { display: inline; font-size: 15px; }
+  .actions .btn.big { min-height: 52px; }
+}
