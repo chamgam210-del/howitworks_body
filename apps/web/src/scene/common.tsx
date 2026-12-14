@@ -5,6 +5,7 @@ import { cur, tap, world, type Sys } from '../materials'
 import { life } from '../life'
 import { useStore, type Part } from '../store'
 import { tourPeelDepth, HEAD_SUB_LADDER } from '../data'
+import { openZoomFor, useZoom, type Stage } from '../zoom/zoomStore'
 
 const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
@@ -53,6 +54,8 @@ export function outsideTap(part: Part, side?: 1 | -1) {
     const st = useStore.getState()
     if (world.peel > 0.62 && st.part === 'body') return
     e.stopPropagation()
+    if (part === 'arm' && side) useStore.setState({ side })
+    if (openZoomFor(part)) return
     st.focusPart(part, side)
     useStore.setState({ inside: true, peelTarget: tourPeelDepth(part, null) })
   }
@@ -62,7 +65,15 @@ export function peekHeadTap() {
   return (e: any) => {
     if (tap.moved) return
     e.stopPropagation()
-    useStore.getState().peekHead()
+    useZoom.getState().open(['head'])
+  }
+}
+
+export function zoomTap(path: Stage[]) {
+  return (e: any) => {
+    if (tap.moved) return
+    e.stopPropagation()
+    useZoom.getState().open(path)
   }
 }
 

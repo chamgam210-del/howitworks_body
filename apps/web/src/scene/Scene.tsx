@@ -907,13 +907,14 @@ function Floor() {
   )
 }
 
-export default function Scene() {
+export default function Scene({ paused = false }: { paused?: boolean }) {
   const [dpr, setDpr] = useState(() => Math.min(Math.max(window.devicePixelRatio || 1, 1.25), 2))
   const param = new URLSearchParams(location.search).get('fx')
   const [fx, setFx] = useState(() => (param ? param === '1' : !matchMedia('(pointer: coarse)').matches))
   return (
     <Canvas
       dpr={dpr}
+      frameloop={paused ? 'never' : 'always'}
       camera={{ fov: 36, near: 0.05, far: 60, position: [1, 2, 7.2] }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }}
       onCreated={({ gl }) => {

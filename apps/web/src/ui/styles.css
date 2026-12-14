@@ -510,3 +510,67 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   .bottom-focus .card-open .card-head::after { content: 'Tap to tuck away ▴'; display: block; font-size: 12px; font-weight: 600; color: #8a79b8; }
   .bottom-focus .focus-nav .btn.big { min-height: 46px; }
 }
+
+/* ---------- Cutaway zoom explorer ---------- */
+.zoom { position: absolute; inset: 0; z-index: 40; background:
+  radial-gradient(circle at 18% 12%, #fffbe6 0, rgba(255,251,230,0) 32%),
+  radial-gradient(circle at 88% 20%, #ffe3f3 0, rgba(255,227,243,0) 30%),
+  linear-gradient(180deg, #dff3fb 0%, #eef8fb 60%, #fff4e4 100%);
+  animation: zoom-in .35s ease-out; }
+@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+.zoom-canvas { position: absolute !important; inset: 0; touch-action: none; }
+.zoom-top { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; gap: 12px; pointer-events: none; z-index: 50; }
+.zoom-top > * { pointer-events: auto; }
+.zback { font: inherit; font-weight: 600; font-size: 18px; border: 0; cursor: pointer; color: var(--ink); background: #fff; border-radius: 999px; min-height: 52px; padding: 0 20px; box-shadow: 0 4px 0 rgba(80,50,120,.2), 0 8px 18px rgba(80,50,120,.12); display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.zback:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(80,50,120,.2); }
+.ztrail { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.75); backdrop-filter: blur(6px); padding: 6px; border-radius: 999px; box-shadow: 0 6px 18px rgba(80,50,120,.1); overflow-x: auto; scrollbar-width: none; }
+.ztrail-pair { display: inline-flex; align-items: center; gap: 6px; }
+.ztrail-arrow { font-style: normal; color: #8fb3c9; font-size: 22px; font-weight: 700; }
+.ztrail-step { font: inherit; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; border-radius: 999px; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: #fff; background: #2fb3a6; box-shadow: 0 3px 0 #1f8d82; }
+.ztrail-step.current { background: #ff9f43; box-shadow: 0 3px 0 #e07b1f; cursor: default; }
+.ztrail-step span { font-size: 18px; }
+
+.zcard { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: min(320px, 34vw); background: #fff; border-radius: 26px; padding: 26px 22px 20px; box-shadow: 0 8px 0 rgba(80,50,120,.08), 0 18px 40px rgba(80,50,120,.14); text-align: center; z-index: 45; animation: zcard-in .4s ease-out; }
+@keyframes zcard-in { from { opacity: 0; transform: translateY(-46%); } to { opacity: 1; transform: translateY(-50%); } }
+.zcard-step { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #ff9f43; color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; }
+.zcard h2 { margin: 4px 0 8px; font-size: 26px; line-height: 1.15; }
+.zcard-prompt { margin: 0 0 12px; font-weight: 600; color: #2d7f9a; text-transform: uppercase; letter-spacing: .03em; font-size: 15px; }
+.zcard-fact { margin: 0 0 14px; background: #f1f8fb; border: 1px solid #d5eaf2; border-radius: 16px; padding: 10px 12px; text-align: left; font-size: 15px; line-height: 1.35; }
+.zcard-fact b { display: block; color: #e07b1f; margin-bottom: 2px; }
+.zcard-actions { display: flex; flex-direction: column; gap: 10px; }
+.zbtn { font: inherit; font-weight: 600; font-size: 17px; border: 0; cursor: pointer; border-radius: 999px; min-height: 52px; padding: 0 18px; color: var(--ink); background: #eef4ff; box-shadow: 0 4px 0 #c9d6f0; }
+.zbtn-go { background: #ff9f43; color: #fff; box-shadow: 0 4px 0 #e07b1f; }
+.zbtn:active { transform: translateY(2px); box-shadow: none; }
+
+.zpins { position: absolute; inset: 0; pointer-events: none; z-index: 42; overflow: hidden; }
+.zpin { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity .2s; font-family: 'Fredoka', system-ui, sans-serif; }
+.zpin-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--zc, #2fb3a6); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.zpin-line { position: absolute; top: -1px; height: 2px; width: var(--len); background: var(--zc, #2fb3a6); opacity: .75; }
+.zpin-right .zpin-line { left: 7px; }
+.zpin-left .zpin-line { right: 7px; }
+.zpin-tag { position: absolute; top: 0; transform: translateY(-50%); font: inherit; border: 0; background: #fff; color: #2d3a4a; border-radius: 999px; padding: 6px 14px; white-space: nowrap; box-shadow: 0 3px 10px rgba(40,60,90,.16); display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; cursor: default; }
+.zpin-right .zpin-tag { left: calc(var(--len) + 7px); }
+.zpin-left .zpin-tag { right: calc(var(--len) + 7px); align-items: flex-end; }
+.zpin-tag b { font-weight: 600; font-size: 16px; }
+.zpin-tag small { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #8a6a4a; }
+.zpin-teal { --zc: #2fb3a6; }
+.zpin-orange { --zc: #ff9f43; }
+.zpin-blue { --zc: #3d8ee8; }
+.zpin-red { --zc: #e8434f; }
+.zpin-plain { --zc: #7d8fa3; }
+.zpin-blue .zpin-tag { background: #3d8ee8; color: #fff; }
+.zpin-red .zpin-tag { background: #ef5a5a; color: #fff; }
+.zpin-tap .zpin-tag { cursor: pointer; box-shadow: 0 3px 0 #ffb86b, 0 6px 14px rgba(255,159,67,.3); }
+.zpin-tap .zpin-dot { background: #ff9f43; animation: zpin-pulse 1.6s ease-in-out infinite; }
+@keyframes zpin-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,159,67,.5); } 50% { box-shadow: 0 0 0 8px rgba(255,159,67,0); } }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .zcard { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px; width: auto; transform: none; padding: 20px 16px 14px; animation: none; }
+  .zcard h2 { font-size: 21px; }
+  .zcard-fact { font-size: 14px; }
+  .zcard-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .zback b { display: none; }
+  .ztrail-step { font-size: 13px; padding: 0 10px; min-height: 36px; }
+  .zpin-tag b { font-size: 13px; }
+  .zpin-tag { padding: 4px 10px; }
+}

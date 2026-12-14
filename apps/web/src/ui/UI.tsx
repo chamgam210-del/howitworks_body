@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
+import { openZoomFor } from '../zoom/zoomStore'
 import { useStore, TOUR, FEED_FOODS, type Part, type FeedFood } from '../store'
 import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub, layerVisibleSubs, layerNextSub, layerBrief, zoomLadderFor } from '../data'
 
@@ -807,6 +808,8 @@ function PinLayer() {
   const pins: PinDef[] = useMemo(() => {
     const st = useStore.getState
     const go = (p: Part, s?: 1 | -1) => () => {
+      if (s) useStore.setState({ side: s })
+      if (openZoomFor(p)) return
       st().focusPart(p, s)
       useStore.setState({ inside: true })
     }
@@ -4937,7 +4940,7 @@ export function UI() {
             </p>
           )}
           {!focused && (
-            <BodyPartExplorer visited={visited} next={next} chestCoach={chestCoach} onPick={(p) => st.focusPart(p)} />
+            <BodyPartExplorer visited={visited} next={next} chestCoach={chestCoach} onPick={(p) => { if (!openZoomFor(p)) st.focusPart(p) }} />
           )}
           {info.subs.length > 0 && (
             <>

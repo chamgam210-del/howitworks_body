@@ -6,7 +6,7 @@ import { life } from '../life'
 import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { useStore } from '../store'
-import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell } from './common'
+import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell, zoomTap } from './common'
 
 const SKIN = '#f9e6e0'
 const SHIRT = '#5a9fd6'
@@ -178,7 +178,7 @@ export function Body() {
   return (
     <group ref={root}>
       <group ref={torso} position={[0, 1.68, 0]}>
-        <mesh position={[0, 0.04, 0.028]} scale={[1.06, 1.0, 0.96]} raycast={skinRaycast} onClick={outsideTap('heart')} onPointerOver={hover} onPointerOut={unhover}>
+        <mesh position={[0, 0.04, 0.028]} scale={[1.06, 1.0, 0.96]} raycast={skinRaycast} onClick={(e) => zoomTap(e.point.y < 1.62 ? ['tummy'] : ['chest'])(e)} onPointerOver={hover} onPointerOut={unhover}>
           <capsuleGeometry args={[0.31, 0.36, 26, 52]} />
           <primitive object={m.shirt} attach="material" />
         </mesh>

@@ -1,0 +1,194 @@
+import * as THREE from 'three'
+import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { ContactShadows, OrbitControls } from '@react-three/drei'
+import { STAGES, useZoom, type Stage } from './zoomStore'
+import { ChestStage } from './ChestStage'
+import { HeartStage } from './HeartStage'
+import { PinLabels, PinProjector } from './kit'
+
+interface Cam { pos: [number, number, number]; target: [number, number, number] }
+
+const CAMS: Record<Stage, Cam> = {
+  chest: { pos: [0.45, 0.35, 5.0], target: [0, 0.1, 0] },
+  heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
+  head: { pos: [2.5, 0.75, 2.6], target: [0.05, 0.1, 0] },
+  eye: { pos: [1.3, 1.25, 3.1], target: [-0.1, 0, 0] },
+  ear: { pos: [0.6, 0.4, 3.6], target: [0, 0, 0] },
+  tummy: { pos: [0.35, 0.1, 4.1], target: [0, -0.05, 0] },
+  arm: { pos: [0.4, 0.2, 4.0], target: [0, 0, 0] },
+}
+
+function Rig({ stage }: { stage: Stage }) {
+  const controls = useRef<any>(null)
+  const { camera } = useThree()
+  const goal = useRef({ t: 0 })
+  const cam = CAMS[stage]
+  const pos = useMemo(() => new THREE.Vector3(...cam.pos), [cam])
+  const target = useMemo(() => new THREE.Vector3(...cam.target), [cam])
+  const az0 = Math.atan2(cam.pos[0] - cam.target[0], cam.pos[2] - cam.target[2])
+  useEffect(() => {
+    goal.current.t = 0
+    camera.position.copy(pos).sub(target).multiplyScalar(1.35).add(target)
+    controls.current?.target.copy(target)
+  }, [stage, camera, pos, target])
+  useFrame((state, dt) => {
+    const c = controls.current
+    if (!c) return
+    const { width: w, height: h } = state.size
+    const side = w > 760 && w > h
+    camera.setViewOffset(w, h, side ? Math.min(180, w * 0.13) : 0, side ? 0 : h * 0.14, w, h)
+    if (goal.current.t < 1.4) {
+      goal.current.t += Math.min(dt, 0.05)
+      const k = 1 - Math.exp(-Math.min(dt, 0.05) * 4.5)
+      camera.position.lerp(pos, k)
+      c.target.lerp(target, k)
+    }
+    c.update()
+  })
+  const dist = pos.distanceTo(target)
+  return (
+    <OrbitControls
+      ref={controls}
+      makeDefault
+      enablePan={false}
+      enableDamping
+      dampingFactor={0.08}
+      minDistance={dist * 0.7}
+      maxDistance={dist * 1.35}
+      minAzimuthAngle={az0 - 0.85}
+      maxAzimuthAngle={az0 + 0.85}
+      minPolarAngle={0.7}
+      maxPolarAngle={2.0}
+      rotateSpeed={0.6}
+    />
+  )
+}
+
+/** Pops a stage in so each click reads as a new, single layer. */
+function Enter({ children }: { children: ReactNode }) {
+  const g = useRef<THREE.Group>(null!)
+  const t = useRef(0)
+  useFrame((_, dt) => {
+    t.current = Math.min(1, t.current + dt * 2.4)
+    const e = 1 - (1 - t.current) ** 3
+    g.current.scale.setScalar(0.86 + 0.14 * e)
+  })
+  return <group ref={g}>{children}</group>
+}
+
+function StageModel({ stage }: { stage: Stage }) {
+  const into = useZoom((s) => s.into)
+  switch (stage) {
+    case 'chest':
+      return <ChestStage onHeart={() => into('heart')} />
+    case 'heart':
+      return <HeartStage />
+    default:
+      return null
+  }
+}
+
+function Trail({ path }: { path: Stage[] }) {
+  const jump = useZoom((s) => s.jump)
+  return (
+    <nav className="ztrail" aria-label="Zoom steps">
+      <button type="button" className="ztrail-step done" onClick={() => jump(0)}>
+        <span>🧒</span> Whole body
+      </button>
+      {path.map((s, i) => {
+        const last = i === path.length - 1
+        return (
+          <span key={s} className="ztrail-pair">
+            <i className="ztrail-arrow" aria-hidden>›</i>
+            <button
+              type="button"
+              className={'ztrail-step' + (last ? ' current' : ' done')}
+              onClick={() => !last && jump(i + 1)}
+              aria-current={last ? 'step' : undefined}
+            >
+              <span>{STAGES[s].emoji}</span> {STAGES[s].crumb}
+            </button>
+          </span>
+        )
+      })}
+    </nav>
+  )
+}
+
+export function ZoomView() {
+  const path = useZoom((s) => s.path)
+  const back = useZoom((s) => s.back)
+  const into = useZoom((s) => s.into)
+  const exploded = useZoom((s) => s.exploded)
+  const toggleExploded = useZoom((s) => s.toggleExploded)
+  const stage = path[path.length - 1]
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Backspace') back()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [back])
+  if (!stage) return null
+  const info = STAGES[stage]
+  return (
+    <div className="zoom" data-stage={stage}>
+      <Canvas
+        className="zoom-canvas"
+        dpr={[1, 2]}
+        camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[stage].pos }}
+        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+        onCreated={({ gl }) => {
+          gl.localClippingEnabled = true
+          gl.toneMapping = THREE.ACESFilmicToneMapping
+          gl.toneMappingExposure = 1.05
+        }}
+      >
+        <hemisphereLight args={['#fffaf0', '#b9d4ff', 1.5]} />
+        <directionalLight position={[3, 5, 6]} intensity={2.1} color="#fff2e2" />
+        <directionalLight position={[-4, 2, 3]} intensity={0.9} color="#d6e6ff" />
+        <directionalLight position={[0, 3, -5]} intensity={0.6} color="#ffd9ef" />
+        <Rig stage={stage} />
+        <Suspense fallback={null}>
+          <Enter key={stage}>
+            <StageModel stage={stage} />
+          </Enter>
+        </Suspense>
+        <PinProjector />
+        <ContactShadows position={[0, -1.45, 0]} opacity={0.25} scale={6} blur={2.8} far={2} color="#4a6a8a" />
+      </Canvas>
+      <PinLabels />
+
+      <div className="zoom-top">
+        <button type="button" className="zback" onClick={back} aria-label="Back one step">
+          ◀ <b>Back</b>
+        </button>
+        <Trail path={path} />
+      </div>
+
+      <aside className="zcard" key={stage}>
+        <span className="zcard-step">Step {path.length + 1}</span>
+        <h2>
+          <span aria-hidden>{info.emoji}</span> {info.title}
+        </h2>
+        <p className="zcard-prompt">{info.prompt}</p>
+        <p className="zcard-fact">
+          <b>Did you know?</b> {info.fact}
+        </p>
+        <div className="zcard-actions">
+          {stage === 'eye' ? (
+            <button type="button" className="zbtn" onClick={toggleExploded}>
+              {exploded ? '🧩 Put it back together' : '🧩 Pull it apart'}
+            </button>
+          ) : null}
+          {info.next ? (
+            <button type="button" className="zbtn zbtn-go" onClick={() => into(info.next!.stage)}>
+              🔍 {info.next.label} ➜
+            </button>
+          ) : null}
+        </div>
+      </aside>
+    </div>
+  )
+}
