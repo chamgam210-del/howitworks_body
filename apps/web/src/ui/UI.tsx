@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
-import { useStore, type Part } from '../store'
+import { useStore, TOUR, type Part } from '../store'
 import { PARTS } from '../data'
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, stopSpeaking } from '../speech'
@@ -76,6 +76,61 @@ function PinLayer() {
   )
 }
 
+function Welcome() {
+  const start = useStore((s) => s.startPlay)
+  return (
+    <div className="overlay welcome">
+      <div className="overlay-card">
+        <div className="big-emoji">👋🧒</div>
+        <h1>Hi, I'm Milo!</h1>
+        <p>My body is busy right now. Can you see my tummy going up and down? That is me breathing!</p>
+        <button className="btn big go" onClick={() => { start(); unlockAudio() }}>
+          ▶️ <b>Let's explore!</b>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function Ending() {
+  const visited = useStore((s) => s.visited)
+  const st = useStore.getState()
+  const left = TOUR.filter((p) => !visited.includes(p))
+  return (
+    <div className="overlay">
+      <div className="overlay-card">
+        <div className="big-emoji">{'⭐'.repeat(Math.min(3, Math.max(1, Math.ceil(visited.length / 2))))}</div>
+        <h1>Great exploring!</h1>
+        <p>You looked at {visited.length} of {TOUR.length} body parts.{left.length ? ' Want to see more?' : ' You saw them all!'}</p>
+        <div className="picker">
+          {left.map((p) => (
+            <button key={p} className="chip" onClick={() => { st.setEnding(false); st.focusPart(p) }}>
+              {PARTS[p].emoji} {PARTS[p].title}
+            </button>
+          ))}
+        </div>
+        <div className="row">
+          <button className="btn big" onClick={() => st.setEnding(false)}>🔍 <b>Keep playing</b></button>
+          <button className="btn big go" onClick={() => st.rest()}>😴 <b>All done for now</b></button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, visited: Part[]): string | null {
+  if (part === 'body') {
+    if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
+    if (excite && inside) return 'Tap the Heart to see it race! ❤️'
+    if (!inside && visited.length === 0) return 'Press Look inside to peek under my skin!'
+    if (inside && visited.length === 0) return 'Tap a glowing button, or try Jump! 🏃'
+    return null
+  }
+  if (excite) return part === 'heart' ? 'See? Your heart pumps faster when you run!' : part === 'lungs' ? 'Fast breaths while you run!' : 'Everything works harder when you run!'
+  if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more, or try Jump!`
+  return null
+}
+
 export function UI() {
   const { part, sub, inside, excite, flash, reading, sound, peelTarget } = useStore()
   const st = useStore.getState()
@@ -101,9 +156,17 @@ export function UI() {
 
   const focused = part !== 'body'
   void inside
+  const welcome = useStore((s) => s.welcome)
+  const ending = useStore((s) => s.ending)
+  const visited = useStore((s) => s.visited)
+  const next = st.nextPart()
+  const hint = hintFor(part, sub, inside, excite, visited)
+  const nudgeInside = !welcome && !focused && !inside && visited.length === 0
 
   return (
     <div className="ui">
+      {welcome && <Welcome />}
+      {ending && !welcome && <Ending />}
       <PinLayer />
       {!focused && (
         <div className="peel">
@@ -154,7 +217,8 @@ export function UI() {
       </div>
 
       <div className="bottom">
-        <div className="card" style={{ ['--accent' as any]: info.color }}>
+        {hint && <div className="hint">{hint}</div>}
+        <div className={'card' + (focused ? '' : ' bodycard')} style={{ ['--accent' as any]: info.color }}>
           <div className="card-head">
             <span className="card-emoji">{subInfo ? subInfo.emoji : info.emoji}</span>
             <h2>{title}</h2>
@@ -165,6 +229,15 @@ export function UI() {
             )}
           </div>
           <p>{text}</p>
+          {!focused && (
+            <div className="chips picker">
+              {TOUR.map((p) => (
+                <button key={p} className={'chip' + (visited.includes(p) ? ' done' : '')} onClick={() => st.focusPart(p)}>
+                  {PARTS[p].emoji} {PARTS[p].title}{visited.includes(p) ? ' ✓' : ''}
+                </button>
+              ))}
+            </div>
+          )}
           {info.subs.length > 0 && (
             <div className="chips">
               {info.subs.map((s) => (
@@ -187,7 +260,15 @@ export function UI() {
           <button className={'btn big jump' + (excite ? ' on' : '')} onClick={st.toggleExcite}>
             🏃 <b>{excite ? 'Rest' : 'Jump!'}</b>
           </button>
-          <button className={'btn big inside' + (inside || focused ? ' on' : '')} onClick={() => (focused ? st.focusPart('body') : st.toggleInside())}>
+          {focused && next && (
+            <button className="btn big next" onClick={() => st.focusPart(next)}>
+              {PARTS[next].emoji} <b>Next: {PARTS[next].title}</b> ➜
+            </button>
+          )}
+          {!focused && visited.length > 0 && (
+            <button className="btn big" onClick={() => st.setEnding(true)}>😴 <b>I'm done</b></button>
+          )}
+          <button className={'btn big inside' + (nudgeInside ? ' nudge' : '') + (inside || focused ? ' on' : '')} onClick={() => (focused ? st.focusPart('body') : st.toggleInside())}>
             {focused ? '🧒' : inside ? '🙈' : '🔍'} <b>{focused ? 'Whole body' : inside ? 'Cover up' : 'Look inside'}</b>
           </button>
         </div>

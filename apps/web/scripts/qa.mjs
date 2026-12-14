@@ -1,0 +1,92 @@
+// Usage: node scripts/qa.mjs <outDir> [mobile]
+// Walks every part, sub-system and control with real clicks; logs page errors and failed expectations.
+import { chromium } from 'playwright-core'
+import fs from 'node:fs'
+const [out, mobile] = process.argv.slice(2)
+const m = mobile === 'mobile'
+fs.mkdirSync(out, { recursive: true })
+const b = await chromium.launch({ executablePath: '/usr/local/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] })
+const ctx = await b.newContext({ viewport: m ? { width: 390, height: 780 } : { width: 1280, height: 800 }, deviceScaleFactor: m ? 2 : 1, isMobile: m, hasTouch: m })
+const p = await ctx.newPage()
+const problems = []
+p.on('pageerror', (e) => problems.push('pageerror: ' + e.message))
+p.on('console', (c) => { if (c.type() === 'error') problems.push('console: ' + c.text()) })
+const base = process.env.URL || 'http://localhost:4173/?fx=0&welcome=1'
+let n = 0
+const shot = async (name) => p.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` })
+const expect = async (label, fn) => { try { if (!(await fn())) problems.push('expect failed: ' + label) } catch (e) { problems.push('expect threw: ' + label + ' ' + e.message) } }
+const click = async (sel, label) => { try { await p.locator(sel).first().click({ timeout: 4000, force: true }) } catch (e) { problems.push('click failed: ' + (label || sel)) } }
+const wait = (ms) => p.waitForTimeout(ms)
+const part = () => p.evaluate(() => window.__store.getState().part)
+
+await p.goto(base)
+await wait(2500)
+await shot('welcome')
+await expect('welcome overlay visible', () => p.locator('.welcome').isVisible())
+await click('.welcome .go', 'start')
+await wait(1200)
+await expect('welcome gone', async () => !(await p.locator('.welcome').count()))
+await expect('hint on body', () => p.locator('.hint').isVisible())
+await shot('body-hint')
+
+await click('.btn.inside', 'look inside')
+await wait(3500)
+await shot('inside')
+await click('.btn.inside', 'cover up')
+await wait(2500)
+await click('.btn.jump', 'jump on')
+await wait(1500)
+await expect('jump hint', async () => /faster|race/i.test(await p.locator('.hint').innerText()))
+await shot('jump-outside')
+await click('.btn.jump', 'jump off')
+
+const parts = ['Heart', 'Lungs', 'Brain', 'Eyes', 'Arm', 'Tummy']
+for (const name of parts) {
+  await click(`.chips.picker .chip:has-text("${name}")`, 'picker ' + name)
+  await wait(3000)
+  await expect('part focused ' + name, async () => (await part()) !== 'body')
+  await shot('part-' + name.toLowerCase())
+  const chips = p.locator('.card .chips:not(.picker) .chip')
+  const cnt = await chips.count()
+  for (let i = 0; i < cnt; i++) {
+    await chips.nth(i).click().catch(() => problems.push(`sub chip ${name}#${i}`))
+    await wait(1200)
+    if (i === 0) await shot(`sub-${name.toLowerCase()}-0`)
+  }
+  if (cnt) await shot(`sub-${name.toLowerCase()}-last`)
+  await click('.btn.jump', 'jump in ' + name)
+  await wait(800)
+  await click('.btn.jump', 'rest in ' + name)
+  await click('.speak', 'speaker ' + name).catch(() => {})
+  await click('.back', 'back from ' + name)
+  await wait(400)
+  await click('.back', 'back2 from ' + name)
+  await wait(800)
+  await expect('back to body from ' + name, async () => (await part()) === 'body')
+}
+
+await expect('ending overlay shown after 3+ parts', () => p.locator('.overlay-card:has-text("Great exploring")').isVisible())
+await shot('ending')
+await click('.overlay .go', 'all done')
+await wait(1500)
+await shot('after-rest')
+
+await click('.chips.picker .chip:has-text("Heart")')
+await wait(2500)
+await click('.btn.next', 'next')
+await wait(2500)
+await shot('next-chain')
+for (let i = 0; i < 12; i++) await p.locator('.chip, .btn.next, .crumb').nth(i % 4).click({ timeout: 800, force: true }).catch(() => {})
+await shot('rapid-taps')
+await p.mouse.move(m ? 195 : 640, 400)
+for (let i = 0; i < 12; i++) await p.mouse.wheel(0, -400)
+await wait(800)
+await shot('zoom-in-edge')
+for (let i = 0; i < 25; i++) await p.mouse.wheel(0, 500)
+await wait(800)
+await shot('zoom-out-edge')
+await click('.btn.snd', 'sounds')
+await wait(500)
+
+console.log(problems.length ? 'PROBLEMS:\n' + problems.join('\n') : 'NO PROBLEMS')
+await b.close()
