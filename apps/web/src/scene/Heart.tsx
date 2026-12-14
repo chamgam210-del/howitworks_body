@@ -105,7 +105,8 @@ export function Heart() {
       vl.rotation.z = snap * 0.55
       vr.rotation.z = -snap * 0.55
       const valvesTeach = st.part === 'heart' && st.sub === 'valves'
-      const sync = st.sound || valvesTeach
+      const drumPrev = st.part === 'ears' && st.sub === 'drum'
+      const sync = st.sound || valvesTeach || drumPrev
       if (sync) {
         const lub = 0.35 + 0.65 * life.atria
         const dub = 0.35 + 0.65 * life.vent

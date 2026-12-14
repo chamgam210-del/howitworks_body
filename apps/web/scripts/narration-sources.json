@@ -26,7 +26,7 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub, then try Jump! to speed it up. Ears → **Eardrum** wiggles to the same beat even without Sounds on."
       ],
       [
         "pacemaker",
@@ -57,12 +57,12 @@
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! You get a preview of this loop on Heart → Two loops, and the **atria** glow when this chip is open."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! You get a preview of this loop on Heart → Two loops, and the **atria** glow when this chip is open. Lungs → **Alveoli** lights the sac gas exchange — Jump! speeds both."
       ],
       [
         "cells",
         "Cells & plasma",
-        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals)."
+        "Red blood cells are biconcave disks packed with hemoglobin. Plasma carries nutrients, CO₂, hormones, and platelets. The bouncing gems are our stand-in for cells surfing the plasma river — watch faint gold motes for dissolved hormones (full ride on Hormones → Chemical signals). Bones → **Marrow** glows when this chip is open — that is where new cells are born."
       ],
       [
         "platelets",
@@ -93,7 +93,7 @@
       [
         "sacs",
         "Alveoli",
-        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall."
+        "Alveoli are microscopic air sacs with walls so thin that oxygen diffuses into capillaries and CO₂ diffuses out — that swap is the whole point of breathing. Open this chip to see the blue capillary rings and cyan/amber motes crossing the wall. Blood → **Lung loop** previews the same gas swap; press **Jump!** on either chip to race O₂ and CO₂ faster."
       ],
       [
         "diaphragm",
@@ -140,7 +140,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix."
+        "The tympanic membrane vibrates with the sound wave. Those tiny movements are amplified by middle-ear bones — here we wiggle the drum faster for high pitch, slower for bass. Turn **Sounds** on and the drums plus cyan waves pulse with heartbeat ripples in the mix. Heart → **Valves** previews the same lub-dub wiggle on the drum mesh."
       ],
       [
         "cochlea",
@@ -393,7 +393,7 @@
       [
         "marrow",
         "Marrow",
-        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells."
+        "Red marrow inside bones makes new blood cells — red cells, white cells, platelets — through hematopoiesis. Yellow marrow stores fat in adults but can switch back if you need more blood cells. Open Blood → **Cells & plasma** for red motes climbing out of the leg bone and into the vessels."
       ]
     ]
   },
