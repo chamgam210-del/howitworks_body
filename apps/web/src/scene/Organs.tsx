@@ -389,13 +389,16 @@ function Gut() {
       }
       bileIM.current.instanceMatrix.needsUpdate = true
     }
+    const tummy = useStore.getState().part === 'tummy'
+    const waveSpd = tummy ? 4.4 : 3.2
+    linkMat.emissiveIntensity = tummy ? 0.35 + 0.15 * Math.sin(life.t * 2) : 0.2
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
       curve.getPointAt(u, pt)
       curve.getTangentAt(u, tan)
       dummy.position.copy(pt)
       dummy.quaternion.setFromUnitVectors(V(0, 1, 0), tan)
-      const squeeze = 0.5 + 0.5 * Math.sin(i * 0.55 - life.t * 3.2)
+      const squeeze = 0.5 + 0.5 * Math.sin(i * 0.55 - life.t * waveSpd)
       const r = 0.032 * (1.15 - 0.45 * squeeze)
       dummy.scale.set(r * 1.3, 0.0235 * (0.9 + 0.5 * squeeze), r * 1.3)
       dummy.updateMatrix()

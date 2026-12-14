@@ -11,6 +11,8 @@ export function Nerves() {
   const mat = useMemo(() => sysMat('nerves', '#ffe066', { emissiveIntensity: 0.35 }), [])
   const nodeMat = useMemo(() => sysMat('nerves', '#fff3bf', { emissiveIntensity: 0.55 }), [])
 
+  const myelinMat = useMemo(() => sysMat('nerves', '#f1f3f5', { opacity: 0.92, emissiveIntensity: 0.12 }), [])
+  const myelinTap = insideTap('nerves', 'nerves', undefined, 'myelin')
   const spineTap = insideTap('nerves', 'nerves', undefined, 'spinal')
   const signalTap = insideTap('nerves', 'nerves', undefined, 'signals')
   const reflexTap = insideTap('nerves', 'nerves', undefined, 'reflex')
@@ -25,15 +27,22 @@ export function Nerves() {
     const st = useStore.getState()
     const flash = st.part === 'nerves' && st.sub === 'signals' ? 0.35 + 0.25 * Math.sin(life.t * 5) : 0.15
     mat.emissiveIntensity = flash
+    const myelinOn = st.part === 'nerves' && (st.sub === 'myelin' || st.sub === 'spinal')
+    myelinMat.userData.mult = myelinOn ? 1 : 0.12
     if (cord.current) cord.current.scale.x = 1 + 0.08 * Math.sin(life.t * 2.2)
   })
 
   return (
     <group>
       {cordPts.map((p, i) => (
-        <mesh key={i} position={p} scale={[0.02, 0.04, 0.02]} material={mat} onClick={spineTap} onPointerOver={hover} onPointerOut={unhover}>
-          <boxGeometry args={[1, 1, 1]} />
-        </mesh>
+        <group key={i} position={p}>
+          <mesh scale={[0.02, 0.04, 0.02]} material={mat} onClick={spineTap} onPointerOver={hover} onPointerOut={unhover}>
+            <boxGeometry args={[1, 1, 1]} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]} scale={[0.055, 0.055, 1]} material={myelinMat} onClick={myelinTap}>
+            <torusGeometry args={[1, 0.22, 4, 8]} />
+          </mesh>
+        </group>
       ))}
       <mesh ref={cord} position={[0, 2.05, -0.08]} scale={[0.045, 0.35, 0.045]} material={nodeMat} onClick={spineTap}>
         <icosahedronGeometry args={[1, 1]} />

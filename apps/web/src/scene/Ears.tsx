@@ -15,6 +15,8 @@ export function Ears() {
   const drumL = useRef<THREE.Mesh>(null!)
   const drumR = useRef<THREE.Mesh>(null!)
   const canals = useRef<THREE.Group>(null!)
+  const fluidIM = useRef<THREE.InstancedMesh>(null!)
+  const dummy = useMemo(() => new THREE.Object3D(), [])
   const mat = useMemo(() => sysMat('ears', '#ffd8a8', { opacity: 0.9 }), [])
   const drumMat = useMemo(() => sysMat('ears', '#ffe8cc', { emissiveIntensity: 0.2 }), [])
   const nerveMat = useMemo(() => sysMat('nerves', '#ffe066', { emissiveIntensity: 0.45 }), [])
@@ -41,8 +43,20 @@ export function Ears() {
 
   useFrame(() => {
     const st = useStore.getState()
-    const wobble = st.part === 'ears' && st.sub === 'balance' ? 0.08 * Math.sin(life.t * 3.5) : 0.02 * Math.sin(life.t * 1.4)
+    const balanceTeach = st.part === 'ears' && (st.sub === 'balance' || life.excite > 0.35)
+    const wobble = balanceTeach ? (0.08 + life.excite * 0.12) * Math.sin(life.t * (3.5 + life.excite * 4)) : 0.02 * Math.sin(life.t * 1.4)
     if (canals.current) canals.current.rotation.z = wobble
+    waveMat.userData.mult = balanceTeach ? 1 : 0.5
+    if (fluidIM.current) {
+      for (let i = 0; i < 6; i++) {
+        const lag = Math.sin(life.t * (balanceTeach ? 5 : 2) + i * 1.2) * 0.015
+        dummy.position.set(-0.32 + lag, 2.86 + (i % 3) * 0.02, -0.1 + (i % 2) * 0.04)
+        dummy.scale.setScalar(balanceTeach ? 0.012 : 0.006)
+        dummy.updateMatrix()
+        fluidIM.current.setMatrixAt(i, dummy.matrix)
+      }
+      fluidIM.current.instanceMatrix.needsUpdate = true
+    }
     const drum = 0.85 + 0.2 * life.soundRipple
     drumL.current?.scale.setScalar(drum)
     drumR.current?.scale.setScalar(drum * 0.98)
@@ -66,6 +80,9 @@ export function Ears() {
           <Canal key={i} pts={pts} mat={mat} onClick={balanceTap} />
         ))}
       </group>
+      <instancedMesh ref={fluidIM} args={[undefined, undefined, 6]} material={waveMat} frustumCulled={false} onClick={balanceTap}>
+        <sphereGeometry args={[1, 5, 5]} />
+      </instancedMesh>
       <group scale={[-1, 1, 1]} position={[-0.6, 0, 0]}>
         <group position={[-0.3, 2.86, -0.08]}>
           {canalPts.map((pts, i) => (
