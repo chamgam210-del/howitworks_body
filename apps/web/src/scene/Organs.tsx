@@ -222,6 +222,7 @@ function Lungs() {
     const st = useStore.getState()
     const exchange = st.part === 'lungs' && st.sub === 'sacs'
     const pulmLink = st.part === 'blood' && st.sub === 'pulmonary'
+    const sacsPrev = st.part === 'lungs' && st.sub === 'sacs'
     const gasJump = st.excite && (exchange || pulmLink)
     const preview = st.part === 'lungs' && st.sub !== 'sacs'
     const airFull = st.part === 'lungs' && st.sub === 'airways'
@@ -244,8 +245,8 @@ function Lungs() {
       co2Mat.userData.mult = Math.max(co2Mat.userData.mult as number, 0.28)
     }
     capMat.userData.mult = capVis
-    o2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.42 : preview ? 0.3 : 0
-    co2Mat.userData.mult = exchange ? 1 : pulmLink ? 0.38 : preview ? 0.28 : 0
+    o2Mat.userData.mult = exchange ? 1 : pulmLink || sacsPrev ? 0.48 : preview ? 0.3 : 0
+    co2Mat.userData.mult = exchange ? 1 : pulmLink || sacsPrev ? 0.42 : preview ? 0.28 : 0
     o2Mat.emissiveIntensity = gasJump ? 0.72 + 0.2 * Math.sin(life.t * 6) : 0.55
     co2Mat.emissiveIntensity = gasJump ? 0.58 + 0.18 * Math.sin(life.t * 5.5) : 0.45
     const stressRun =
@@ -800,6 +801,26 @@ function ArteryHeartLink() {
   )
 }
 
+function ArteryVentricleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const art = part === 'blood' && sub === 'arteries'
+  const vent = part === 'heart' && sub === 'ventricles'
+  const cardiac = part === 'muscles' && sub === 'cardiac'
+  if (!art && !vent && !cardiac) return null
+  const path = [V(0.14, 1.98, 0.02), V(0.13, 1.99, 0.08), V(0.11, 2.0, 0.14), V(0.1, 1.98, 0.18)]
+  return (
+    <Pulses
+      poly={path}
+      count={vent && art ? 6 : vent || art ? 5 : 3}
+      speed={0.32 + life.vent * 0.22}
+      size={0.015}
+      color="#ff5d7a"
+      sys="heart"
+    />
+  )
+}
+
 function DiaphragmSmoothLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -837,24 +858,37 @@ function AlveolarPulmonaryLink() {
   if (!sacs && !pulm) return null
   const lungSide = [V(0.28, 1.76, 0.06), V(0.08, 1.85, 0.05), V(-0.08, 1.92, 0.06)]
   const jump = excite && (sacs || pulm)
+  const steady = sacs || pulm
+  const breathSpd = 0.16 + life.breath * 0.12
   return (
     <>
       <Pulses
         poly={lungSide}
-        count={jump ? 6 : sacs ? 4 : 2}
-        speed={jump ? 0.42 : 0.14}
+        count={jump ? 6 : steady ? 5 : 2}
+        speed={jump ? 0.42 : steady ? breathSpd : 0.14}
         size={jump ? 0.015 : 0.012}
         color="#74ffda"
         sys="air"
       />
       <Pulses
         poly={[V(-0.08, 1.92, 0.06), V(0.05, 1.88, 0.04), V(0.28, 1.76, 0.06)]}
-        count={jump ? 5 : 2}
-        speed={jump ? 0.38 : 0.11}
+        count={jump ? 5 : steady ? 4 : 2}
+        speed={jump ? 0.38 : steady ? breathSpd * 0.9 : 0.11}
         size={0.012}
         color="#ffc078"
         sys="air"
       />
+      {steady ? (
+        <Pulses
+          poly={[V(0.22, 1.78, 0.05), V(0.24, 1.8, 0.04), V(0.26, 1.82, 0.05)]}
+          count={3}
+          speed={breathSpd * 0.75}
+          size={0.01}
+          color="#74c0fc"
+          sys="vessels"
+          phase={0.6}
+        />
+      ) : null}
     </>
   )
 }
@@ -918,16 +952,18 @@ function CardiacMuscleBridge() {
 function MotorMemoryLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
   const armSkill = part === 'arm' && sub === 'muscles'
   const mem = part === 'brain' && sub === 'memory'
   if (!armSkill && !mem) return null
   const path = [V(0.48, 2.12, 0.08), V(0.28, 2.45, 0.02), V(0.02, 2.82, -0.04), V(-0.1, 2.99, 0.04)]
+  const jump = excite && (armSkill || mem)
   return (
     <Pulses
       poly={path}
-      count={armSkill ? 5 : 3}
-      speed={armSkill ? 0.55 + life.flex * 0.35 : 0.28}
-      size={0.013}
+      count={jump ? 7 : armSkill || mem ? 5 : 3}
+      speed={jump ? 0.75 + life.flex * 0.4 + life.excite * 0.2 : armSkill ? 0.5 + life.flex * 0.3 : mem ? 0.32 : 0.28}
+      size={jump ? 0.016 : 0.013}
       color="#fff3bf"
       sys="brain"
     />
@@ -1132,6 +1168,7 @@ export function Organs() {
       <RibDiaphragmLink />
       <DiaphragmSmoothLink />
       <ArteryHeartLink />
+      <ArteryVentricleLink />
       <BileLiverLink />
       <BalanceEarBrainLink />
       <RetinaMemoryLink />

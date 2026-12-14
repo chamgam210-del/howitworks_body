@@ -93,6 +93,7 @@ function CircuitView({ c }: { c: Circuit }) {
     const pulmFocus = st.part === 'blood' && st.sub === 'pulmonary'
     const atriaPrev = st.part === 'heart' && st.sub === 'atria'
     const artFocus = st.part === 'blood' && st.sub === 'arteries'
+    const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
     const heartVess = st.part === 'heart' && st.sub === 'vessels'
     const veinFocus = st.part === 'blood' && st.sub === 'veins'
     const adhVein = st.part === 'kidneys' && st.sub === 'adh'
@@ -130,7 +131,7 @@ function CircuitView({ c }: { c: Circuit }) {
         : marrowLink && cellsFocus ? 0.75
         : marrowLink || cellsFocus ? 0.65 : 0.55
     } else if (!c.pulm && (artFocus || heartVess)) {
-      m.cell.emissiveIntensity = artFocus ? 0.62 : 0.55
+      m.cell.emissiveIntensity = artFocus || ventPrev ? 0.62 + (ventPrev ? 0.06 * life.vent : 0) : 0.55
     } else {
       m.cell.emissiveIntensity = 0.55
     }
