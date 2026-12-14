@@ -133,7 +133,12 @@
       [
         "maxillary",
         "Maxillary sinus",
-        "Maxillary sinuses are the largest — cave-like spaces in your cheek bones above the upper teeth. Peel the teal **cheek vault** beside the nose; toothache can sometimes echo here when sinuses are inflamed — puff **cheek vault** / **sinus haze**."
+        "Maxillary sinuses are the largest — cave-like spaces in your cheek bones above the upper teeth. Peel the teal **cheek vault** beside the nose; **Sphenoid sinus** **skull cave** sits deeper behind — puff **cheek vault** / **sinus haze**."
+      ],
+      [
+        "sphenoid",
+        "Sphenoid sinus",
+        "Sphenoid sinuses are deep in the skull, near the pituitary — small in kids, roomy in adults. Peel the purple **skull cave** behind the nasal roof; **Pituitary** **head stem** neighbors this air space — puff **skull cave** / **sniff breeze**."
       ],
       [
         "turbinates",
@@ -214,7 +219,12 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Optic nerve** **nerve cable** zips leave each eye toward **Optic chiasm** — puff **nerve cable** / **chiasm trace**."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Choroid** **vein coat** feeds the retina with blood — puff **nerve cable** / **chiasm trace** toward **Optic nerve**."
+      ],
+      [
+        "choroid",
+        "Choroid layer",
+        "The choroid is the blood-rich middle coat behind the retina — it feeds oxygen to photoreceptors. Peel the burgundy **vein coat** inside the sclera; **Retina** **fovea pin** sits just inside — puff **vein coat** / **nerve cable**."
       ],
       [
         "opticnerve",
@@ -260,7 +270,12 @@
       [
         "outer",
         "Outer ear",
-        "The pinna collects sound and helps your brain tell left from right. The ear canal carries waves inward — cup your hand behind your ear and hear the boost! Brain → **Head senses** links **eye-ear map** when you tour face features together."
+        "The pinna collects sound and helps your brain tell left from right. Peel **Pinna** folds on the auricle — **Ear canal** **canal boost** funnels waves inward. Brain → **Head senses** links **eye-ear map** when you tour face features together."
+      ],
+      [
+        "pinna",
+        "Pinna (auricle)",
+        "The pinna is the visible part of the outer ear — its curves help you tell if sound came from the left or right. Peel the pink **auricle curl** on the cheek portal; **Outer ear** **canal boost** and **Cerumen** **wax guard** still line the tube — puff **auricle curl** / **canal boost**."
       ],
       [
         "canal",
@@ -738,7 +753,12 @@
       [
         "jaw",
         "Mandible & hinge",
-        "The mandible is the only skull bone that swings on a joint (TMJ) to open and close your mouth. Peel and tap the bone arc under the teeth — it wobbles with **Mouth → Chew** — puff **jaw hinge** / **hinge chew**. Nerves → **Trigeminal nerve** forks touch + chew on CN V. Bones → **Skull** **helmet chin** guard."
+        "The mandible is the only skull bone that swings on a joint (TMJ) to open and close your mouth. Peel and tap the bone arc under the teeth — **Hyoid bone** **U-neck float** anchors tongue muscles above — puff **jaw hinge** / **hinge chew**. Nerves → **Trigeminal nerve** forks touch + chew on CN V."
+      ],
+      [
+        "hyoid",
+        "Hyoid bone",
+        "The hyoid is a U-shaped floating bone in the neck — no joint to other bones, but tongue and swallow muscles hang from it. Peel the ivory **U-neck float** above the larynx; **Swallow** **throat wave** and **Larynx** **voice box** share timing — puff **U-neck float** / **throat wave**."
       ],
       [
         "spine",
