@@ -103,7 +103,7 @@
       [
         "smell",
         "Nose & smell",
-        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. **Cribriform plate** holes in the skull roof let smell nerves through — puff **sniff trail** / **scent sieve**."
+        "Odor molecules dissolve in mucus high in the nasal cavity; olfactory receptors send nerve signals straight to the brain — often before you “name” a scent. Peel **Olfactory bulb** **bulb spark** under the frontal lobe; **Cribriform plate** **scent sieve** lets nerves through — puff **sniff trail** / **scent sieve**."
       ],
       [
         "cribriform",
@@ -128,7 +128,12 @@
       [
         "frontal",
         "Frontal sinus",
-        "Frontal sinuses sit in your forehead bone — they warm inhaled air and lighten the skull. Peel the pale **brow vault** pockets above the nose bridge; **Ethmoid** **hive drip** and **Sinuses** **sinus haze** share pressure motes — puff **brow haze** / **sniff breeze**."
+        "Frontal sinuses sit in your forehead bone — they warm inhaled air and lighten the skull. Peel the pale **brow vault** pockets above the nose bridge; **Maxillary sinus** **cheek vault** and **Ethmoid** **hive drip** share pressure motes — puff **brow haze** / **sniff breeze**."
+      ],
+      [
+        "maxillary",
+        "Maxillary sinus",
+        "Maxillary sinuses are the largest — cave-like spaces in your cheek bones above the upper teeth. Peel the teal **cheek vault** beside the nose; toothache can sometimes echo here when sinuses are inflamed — puff **cheek vault** / **sinus haze**."
       ],
       [
         "turbinates",
@@ -260,7 +265,12 @@
       [
         "canal",
         "Ear canal",
-        "The auditory tube funnels sound from the pinna to the drum; cerumen (earwax) traps junk before it reaches the middle ear. Peel shows cyan **canal wave** tubes on both sides — tap to open this chip; **Outer ear** **canal boost** when Sounds ripple. **Eardrum** **wave drum** next."
+        "The auditory tube funnels sound from the pinna to the drum; cerumen (earwax) traps junk before it reaches the middle ear. Peel shows cyan **canal wave** tubes — **Cerumen** **wax guard** amber beads line the tube. **Outer ear** **canal boost** when Sounds ripple. **Eardrum** **wave drum** next."
+      ],
+      [
+        "cerumen",
+        "Cerumen (earwax)",
+        "Cerumen is sticky earwax made in the canal — it traps dust and bugs before they hit the drum. Peel amber **wax guard** beads inside the **Ear canal** tube; **Eardrum** still vibrates beyond — puff **wax guard** / **canal boost**."
       ],
       [
         "drum",
@@ -431,7 +441,12 @@
       [
         "submandibular",
         "Submandibular gland",
-        "The submandibular gland sits under the jaw angle and drips saliva near the floor of the mouth — much of your quiet drool between meals comes from here. Peel the teal **jaw drip** under the chin; **Parotid** **cheek squirt** and **Saliva** **wet gate** share chew — puff **jaw drip** / **wet foam**."
+        "The submandibular gland sits under the jaw angle and drips saliva near the floor of the mouth — much of your quiet drool between meals comes from here. Peel the teal **jaw drip** under the chin; **Sublingual gland** **floor bead** and **Parotid** **cheek squirt** share chew — puff **jaw drip** / **wet foam**."
+      ],
+      [
+        "sublingual",
+        "Sublingual gland",
+        "The sublingual glands lie under the tongue and secrete thinner saliva right onto the mouth floor — they help keep the tongue slick for speech. Peel the rose **floor bead** under the tongue root; **Taste buds** **bud zip** still meets flavor — puff **floor bead** / **taste foam**."
       ],
       [
         "tonsils",
@@ -504,7 +519,12 @@
       [
         "sensory",
         "Head senses",
-        "Eyes, ears, nose, tongue, cheek touch, and jaw hinge are neighborhood sensors. Violet **portals** plus **Thalamus** switchboard, **Carotid pulse**, lacrimal island, epiglottis lid, **Facial** smile arc. Puff **relay flash**, **neck pulse**, **duct drip**, **lid flip**."
+        "Eyes, ears, nose, tongue, cheek touch, and jaw hinge are neighborhood sensors. Violet **portals** plus **Olfactory bulb** **bulb spark**, **Thalamus** switchboard, **Carotid pulse**, lacrimal island, epiglottis lid, **Facial** smile arc. Puff **relay flash**, **neck pulse**, **duct drip**, **lid flip**."
+      ],
+      [
+        "olfactorybulb",
+        "Olfactory bulb",
+        "The olfactory bulb is the brain’s first smell processor — it sits on the cribriform highway and sparks before cortex names a scent. Peel the gold **bulb spark** under the frontal lobe; **Olfactory tract** **scent highway** and **Memory** **scent memory** branch — puff **bulb spark** / **sniff trail**."
       ],
       [
         "zaps",
