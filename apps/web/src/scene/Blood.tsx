@@ -736,6 +736,23 @@ function HormonePlasmaPreview() {
   )
 }
 
+function PulmonaryDiaphragmDomeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const pulm = part === 'blood' && sub === 'pulmonary'
+  const diaph = part === 'lungs' && sub === 'diaphragm'
+  if (!pulm && !diaph) return null
+  const dome = [V(-0.22, 1.9, 0.02), V(-0.1, 1.8, 0.05), V(0, 1.68, 0.06)]
+  const spd = 0.16 + life.breath * 0.24 + life.vent * 0.1
+  const gate = life.breath > 0.55 ? 1.08 : 0.9
+  return (
+    <>
+      <Pulses poly={dome} count={pulm && diaph ? 6 : 5} speed={spd * gate} size={0.013} color="#4d8dff" sys="vessels" />
+      <Pulses poly={dome} count={4} speed={spd * 0.94} size={0.012} color="#b9ecff" sys="air" phase={0.36} />
+    </>
+  )
+}
+
 function CapillaryMesh() {
   const im = useRef<THREE.InstancedMesh>(null!)
   const mat = useMemo(() => sysMat('vessels', '#ffa8a8', { opacity: 0.35, emissiveIntensity: 0.25 }), [])
@@ -821,6 +838,7 @@ export function Blood() {
       <VeinNephronFilterLink />
       <LymphDefenseLink />
       <PatrolLymphSteadyLink />
+      <PulmonaryDiaphragmDomeLink />
       <LymphFlow />
       <ImmuneTraffic />
     </group>

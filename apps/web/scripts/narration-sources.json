@@ -11,7 +11,7 @@
       [
         "atria",
         "Atria",
-        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Heart → **Ventricles** shows pink **fill wave** zips — puff **fill wave** / **fill ventricles**. **Valves** returns cream **back-pressure** zips on dub. Lungs → **Diaphragm** pairs **inhale fill** with breath — puff **inhale fill** on deep inhale."
+        "The two upper chambers (atria) receive blood returning to the heart. A gentle squeeze tops up the ventricles below — like pouring water into a cup before the big push. Bones → **Rib cage** sends cream+pink **cage fill** zips on inhale — puff **cage fill** on ribs chip. Heart → **Ventricles** shows pink **fill wave** zips — puff **fill wave** / **fill ventricles**. **Valves** returns cream **back-pressure** zips on dub. Lungs → **Diaphragm** pairs **inhale fill** with breath — puff **inhale fill** on deep inhale."
       ],
       [
         "ventricles",
@@ -26,12 +26,12 @@
       [
         "valves",
         "Valves",
-        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Atria** shows cream **back-pressure** zips climbing back on dub — puff **back-pressure** / **dub · fill**. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
+        "One-way valves stop blood from sloshing backward. “Lub” is mainly the AV valves closing; “dub” is the pulmonary and aortic valves — listen with Sounds on and watch the gold flaps flash with each lub-dub. Heart → **Pacemaker** splits **lub phase** / **dub phase** zips — puff **dub phase** on vent squeeze. Heart → **Atria** shows cream **back-pressure** on dub. Heart → **Two loops** lights the **systemic** red lub along the aorta in sync with the flaps — open either chip to see matching timing."
       ],
       [
         "pacemaker",
         "Pacemaker",
-        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Ears → **Eardrum** doubles **lub · dub** zips (no Sounds) — puff **lub · dub**; coil spin weave stays on canals only."
+        "The SA node in the right atrium fires an electrical signal that spreads through the heart muscle, making it beat in rhythm — your built-in metronome. The gold sparkles race outward on every beat; Jump! makes them flash faster (watch the beats/min HUD climb too). Heart → **Valves** pairs phased **lub phase** / **dub phase** zips — HUD puff **lub phase** / **dub phase**. Ears → **Eardrum** still doubles **lub · dub** zips (no Sounds); coil spin weave stays on canals only."
       ],
       [
         "circulation",
@@ -57,7 +57,7 @@
       [
         "pulmonary",
         "Lung loop",
-        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Heart → **Ventricles** shares breath-timed **vent surge** zips — puff **O₂ return** on inhale. **Cardiac** Jump! still sprints both loops. Heart → **Two loops** HUD tint."
+        "Pulmonary arteries (blue here) carry deoxygenated blood to the lungs; pulmonary veins (red return) bring freshly oxygenated blood back to the left atrium. It is the only artery that carries oxygen-poor blood! Lungs → **Diaphragm** shares blue **dome sync** zips on inhale — puff **dome sync**. Heart → **Ventricles** shares breath-timed **vent surge** zips — puff **O₂ return**. **Cardiac** Jump! still sprints both loops. Heart → **Two loops** HUD tint."
       ],
       [
         "cells",
@@ -98,7 +98,7 @@
       [
         "diaphragm",
         "Diaphragm",
-        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Heart → **Atria** shares cyan **inhale fill** zips on deep breath — puff **inhale fill** (also on Atria chip). Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
+        "The diaphragm is a dome-shaped skeletal muscle. When it contracts it flattens, chest volume grows, pressure drops, and air rushes in — passive recoil pushes air out when it relaxes. Blood → **Lung loop** pairs **dome sync** zips up the blue leg — puff **dome sync** on pulmonary chip. Heart → **Atria** shares cyan **inhale fill** zips on deep breath — puff **inhale fill** (also on Atria chip). Bones → **Rib cage** pairs for HUD puff **cage lift** / **cage drop** with breath — sternum basket glows on inhale. Muscles → **Smooth** ripples the belly band in sync. **Jump!** still flares both faster."
       ]
     ]
   },
@@ -171,7 +171,7 @@
       [
         "enamel",
         "Enamel",
-        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Blood → **Platelets** adds icy shield zips toward vessel plugs — clot pedagogy beside the kidney filter cartoon."
+        "Enamel is the shiny mineral shell on each tooth — harder than bone. It does not grow back once worn down, so sugary drinks and missed brushing are enemies. Open this chip to see the pearly shields wrap every tooth. Skin → **Immune patrol** / Blood → **Platelets** add steady green **mouth gate** zips — puff **mouth gate**. Blood → **Platelets** still adds icy shield zips toward vessel plugs."
       ],
       [
         "tongue",
@@ -280,12 +280,12 @@
       [
         "spinal",
         "Spinal cord",
-        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Bones → **Spine** glows the vertebrae column and shares steady yellow zips along the canal."
+        "Protected inside vertebrae, the spinal cord carries ascending sensory tracks and descending motor commands. Damage here is serious — that is why helmets and seatbelts matter. Nerves → **Reflex arc** pairs **blink coach** zips canal→eye when the lid blinks — puff **blink coach**. Bones → **Spine** glows the vertebrae column and shares steady yellow zips along the canal."
       ],
       [
         "myelin",
         "Myelin",
-        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open. Bones → **Spine** shares the vertebrae glow along the canal. Skin → **Touch** glows the same dermis spots and shows sensory zips starting where your finger would press."
+        "Myelin is a fatty insulation wrap around many axons — like rubber on a wire, it speeds signals and stops leaks. The white rings on the cord light up when this chip is open. Nerves → **Reflex arc** shares **blink coach** zips toward the eye — puff **blink coach** when the lid blinks. Bones → **Spine** shares the vertebrae glow along the canal. Skin → **Touch** glows the same dermis spots and shows sensory zips starting where your finger would press."
       ],
       [
         "signals",
@@ -295,7 +295,7 @@
       [
         "reflex",
         "Reflex arc",
-        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Brain → **Neurons** extends a **fast arc** zip toward cortex on Jump! — puff **fast arc**. Eye → **Pupil** shares a gold blink arc — lid snaps faster here; puff **blink arc**. Brain → **Cerebellum** wobbles faster — motor timing coach without full consciousness."
+        "A knee tap can loop sensory → spinal interneuron → motor without waiting for the brain — you jerk before you “decide.” Watch the shortcut arc on the arm path plus a gold highway up the spinal canal. Nerves → **Spinal cord** / **Myelin** sends gold **blink coach** zips toward the eye on lid snap — puff **blink coach**. Brain → **Neurons** extends a **fast arc** zip toward cortex on Jump! — puff **fast arc**. Eye → **Pupil** shares a gold blink arc — lid snaps faster here; puff **blink arc**. Brain → **Cerebellum** wobbles faster — motor timing coach without full consciousness."
       ]
     ]
   },
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Heart → **Ventricles** pairs pink **metabolic squeeze** zips on each beat — HUD puff **metabolic squeeze**. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Tummy → **Pancreas** shares **throttle meet** insulin arcs — puff **throttle meet** on pancreas chip. Heart → **Ventricles** pairs pink **metabolic squeeze** zips on each beat — HUD puff **metabolic squeeze**. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
       ],
       [
         "adrenal",
@@ -357,7 +357,7 @@
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast. Muscles → **Smooth** ripples faster with **post-meal wave** zips when this chip is open — no Jump! required. Tummy → **Bile & gallbladder** still teams at the duodenum — puff **enzyme meet**. Hormones → **Chemical signals** shows the steady bridge to mission control."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast. Hormones → **Thyroid** links gold+pink **throttle meet** zips belly→neck — puff **throttle meet**. Muscles → **Smooth** ripples faster with **post-meal wave** zips when this chip is open — no Jump! required. Tummy → **Bile & gallbladder** still teams at the duodenum. Hormones → **Chemical signals** shows the steady bridge to mission control."
       ]
     ]
   },
@@ -378,7 +378,7 @@
       [
         "ribs",
         "Rib cage",
-        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. See the basket expand on inhale — HUD puff **rib wind** / **cage breeze** here; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea. Heart → **Two loops** sends red zips along the sternum."
+        "Ribs + sternum guard heart and lungs. Intercostal muscles lift the cage so volume increases — paired with the diaphragm for breathing. Heart → **Atria** shares **cage fill** zips toward the upper chambers — puff **cage fill** on inhale. See the basket expand on inhale; Lungs → **Diaphragm** still uses **cage lift**. Lungs → **Airways** previews dual cyan sternum + lateral cage arcs toward the trachea. Heart → **Two loops** sends red zips along the sternum."
       ],
       [
         "legs",

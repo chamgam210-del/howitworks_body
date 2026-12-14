@@ -6,6 +6,22 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function EnamelPatrolMouthGateLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const enamel = part === 'mouth' && sub === 'enamel'
+  const def = part === 'skin' && sub === 'defense'
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!enamel && !def && !plate) return null
+  const gate = [V(0.08, 2.62, 0.34), V(0.1, 2.48, 0.32), V(0.1, 2.35, 0.28)]
+  return (
+    <>
+      <Pulses poly={gate} count={enamel || def ? 4 : 3} speed={enamel ? 0.11 : 0.09} size={0.012} color="#e7f5ff" sys="mouth" />
+      <Pulses poly={gate} count={3} speed={0.1} size={0.011} color="#8ce99a" sys="immune" phase={0.48} />
+    </>
+  )
+}
+
 function EnamelPlateletLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -143,6 +159,7 @@ export function Mouth() {
 
   return (
     <>
+    <EnamelPatrolMouthGateLink />
     <EnamelPlateletLink />
     <PatrolChewShieldLink />
     <ChewSalivaWetLink />
