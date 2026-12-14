@@ -112,7 +112,7 @@ export const useStore = create<State>((set, get) => ({
     const common: Record<string, string> = {
       cornea: '💎 Cornea glows here — try **Pupil & iris** + Flashlight to see the pupil pin down.',
       pupil: '⚫ Flashlight shrinks the pupil — Jump! on Hormones → Stress dilates both eyes.',
-      lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
+      lens: '🔍 Press **Flashlight** — lens flattens while yellow rays brighten (accommodation).',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
       cerebellum: '🎳 The cerebellum coaches smooth moves — press Jump! and watch the back wobble with balance.',
@@ -138,7 +138,7 @@ export const useStore = create<State>((set, get) => ({
         thyroid: '🦋 Iodine from food — faint pink trail from Mouth → Teeth lights the gland.',
       },
       nerves: {
-        myelin: '🧈 Myelin wraps the cord like wire insulation — white rings glow on this chip.',
+        myelin: '🧈 White rings on the cord — Skin → Touch lights dermis spots + sensory zips.',
         reflex: '🦵 Arm nerves flash faster on Jump! — open Arm → Nerves or Muscles on the limb.',
         signals: '⚡ Spinal highway zips match Brain → Neurons and Heart → Pacemaker sparks.',
       },
@@ -152,7 +152,7 @@ export const useStore = create<State>((set, get) => ({
         pacemaker: '💛 SA node gold sparks match Nerves → Action potentials — Jump! speeds the flash.',
         valves: '🚪 Lub-dub flaps sync with Ears → Eardrum wiggle even before Sounds on.',
         vessels: '🔴 Aortic pulses link Blood → Arteries — same red highway leaving the heart.',
-        circulation: '🔁 Blue blood loop + cyan airway bubbles preview — open Lungs → Airways for the full wind path.',
+        circulation: '🔁 Blue lung loop + Lungs → Alveoli gas rings glow steady — no Jump! needed.',
         ventricles: '💪 Ventricle walls = cardiac muscle — pink bridge syncs with Muscles → Cardiac.',
         atria: '🫁 Upper chambers fill before each beat — pink motes link Blood → Lung loop return.',
       },
@@ -172,13 +172,15 @@ export const useStore = create<State>((set, get) => ({
       },
       lungs: {
         airways: '🌬️ Bronchi fork + faint trail from Mouth → Chew at the throat.',
-        sacs: '🫧 O₂/CO₂ motes swap at sacs — pair Blood → Lung loop; Jump! speeds the exchange.',
+        sacs: '🫧 Capillary rings sync Heart → Two loops pulmonary cells — Jump! races gas motes.',
         diaphragm: '⬇️ Cream pulses link Bones → Rib cage — Jump! boosts inhale with smooth belly.',
       },
       kidneys: {
         adh: '🏜️ Reclaim water here — sweat bead preview on Skin → Sweat slows when conserving.',
         filter: '🔬 Glomerulus taps capillaries — faint mesh preview on Blood → Capillaries.',
         nephron: '🔬 Coiled tubule — open Filtration for the glomerulus knob + capillary bridge.',
+        bladder: '🎈 Swell animation + pink drain link — open Urethra for the exit tube.',
+        out: '🚽 Drain pulses — balloon on Bladder chip stays bright in sync.',
       },
       muscles: {
         smooth: '🌊 Belly band + Lungs → Diaphragm — Jump! boosts the pink pulse link.',
@@ -199,6 +201,7 @@ export const useStore = create<State>((set, get) => ({
       skin: {
         defense: '🛡️ Jump! — green patrol syncs Blood → Platelets germ chase under the skin.',
         sweat: '💦 Jump! heats beads — ADH reclaim on Kidneys slows the drip.',
+        touch: '✋ Dermis hotspots — white streak toward Nerves → Myelin on the cord.',
       },
     }
     set((s) => {

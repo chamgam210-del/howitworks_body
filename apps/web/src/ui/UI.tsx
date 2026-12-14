@@ -9,7 +9,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🍬 Pancreas + Hormones', part: 'tummy', sub: 'pancreas', handoff: '🍬 Watch the golden insulin bridge — try Hormones next.' },
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
-  { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue loop + airway bubbles — try Lungs → Airways next.' },
+  { label: '🔁 Two loops + sacs', part: 'heart', sub: 'circulation', handoff: '🔁 Pulmonary cells + Lungs → Alveoli rings glow together.' },
   { label: '🥣 Stomach + gut wave', part: 'tummy', sub: 'stomach', handoff: '🌀 Peristalsis preview on the coil — open Intestines chip next.' },
   { label: '❤️ Cardiac sync', part: 'heart', sub: 'ventricles', handoff: '💪 Pink bridge = same wall as Muscles → Cardiac.' },
   { label: '💪 Motor practice', part: 'arm', sub: 'muscles', handoff: '✨ Bend or Jump! — sparkle trail to Brain → Memory.', armSide: 1 },
@@ -32,6 +32,9 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '⬅️ Leg vein pump', part: 'blood', sub: 'veins', handoff: '⬅️ Jump! with Bones → Legs — blue surge up the leg.' },
   { label: '💌 Plasma fleet', part: 'hormones', sub: 'messengers', handoff: '💌 Jump! — gold motes match Blood → Cells & plasma.' },
   { label: '🌬️ Chew breeze', part: 'mouth', sub: 'chew', handoff: '🌬️ Cyan airway trail — pair Lungs → Airways.' },
+  { label: '✋ Touch highway', part: 'skin', sub: 'touch', handoff: '✋ Sensory zips link Nerves → Myelin rings.' },
+  { label: '🎈 Bladder plumbing', part: 'kidneys', sub: 'bladder', handoff: '🎈 Pink drain syncs Kidneys → Urethra.' },
+  { label: '🔍 Lens + flash', part: 'eye', sub: 'lens', handoff: '🔦 Flashlight flattens lens — watch yellow rays.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -903,6 +906,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         },
       },
       {
+        key: 'heart-circ',
+        label: '↗ Same loop: Heart → Two loops',
+        onClick: () => {
+          st().focusPart('heart')
+          st().setSub('circulation')
+        },
+      },
+      {
         key: 'gas-jump',
         label: '↗ Press Jump! — faster O₂/CO₂',
         onClick: () =>
@@ -912,6 +923,51 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
           }),
       },
     )
+  }
+  if (part === 'skin' && sub === 'touch') {
+    links.push({
+      key: 'myelin-cord',
+      label: '↗ Insulation: Nerves → Myelin',
+      onClick: () => {
+        st().focusPart('nerves')
+        st().setSub('myelin')
+      },
+    })
+  }
+  if (part === 'nerves' && (sub === 'myelin' || sub === 'spinal')) {
+    links.push(
+      {
+        key: 'skin-touch',
+        label: '↗ Where it starts: Skin → Touch',
+        onClick: () => {
+          st().focusPart('skin')
+          st().setSub('touch')
+        },
+      },
+      ...(sub === 'myelin'
+        ? [
+            {
+              key: 'spinal-highway',
+              label: '↗ Full cord: Spinal cord',
+              onClick: () => st().setSub('spinal'),
+            },
+          ]
+        : []),
+    )
+  }
+  if (part === 'kidneys' && sub === 'bladder') {
+    links.push({
+      key: 'urethra-out',
+      label: '↗ Exit tube: Urethra',
+      onClick: () => st().setSub('out'),
+    })
+  }
+  if (part === 'kidneys' && sub === 'out') {
+    links.push({
+      key: 'bladder-store',
+      label: '↗ Storage: Bladder',
+      onClick: () => st().setSub('bladder'),
+    })
   }
   if (part === 'blood' && sub === 'pulmonary') {
     links.push({
@@ -989,6 +1045,14 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         onClick: () => {
           st().focusPart('lungs')
           st().setSub('airways')
+        },
+      },
+      {
+        key: 'circ-sacs',
+        label: '↗ Gas swap: Lungs → Alveoli',
+        onClick: () => {
+          st().focusPart('lungs')
+          st().setSub('sacs')
         },
       },
     )
@@ -1099,6 +1163,24 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         key: 'flash-pupil',
         label: useStore.getState().flash ? '↗ Flashlight on' : '↗ Try Flashlight',
         onClick: () => useStore.setState({ flash: true, handoff: '🔦 Iris pins the pupil — cornea stays lit in back.' }),
+      },
+    )
+  }
+  if (part === 'eye' && sub === 'lens') {
+    links.push(
+      {
+        key: 'flash-lens',
+        label: useStore.getState().flash ? '↗ Flashlight on' : '↗ Try Flashlight',
+        onClick: () =>
+          useStore.setState({
+            flash: true,
+            handoff: '🔦 Lens flattens a bit — yellow rays brighten (accommodation).',
+          }),
+      },
+      {
+        key: 'pupil-light',
+        label: '↗ Brightness: Pupil & iris',
+        onClick: () => st().setSub('pupil'),
       },
     )
   }
@@ -1246,7 +1328,12 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'balance') return 'Canal slosh links Brain → Balance cerebellum coach. ⚖️'
   if (part === 'mouth' && sub === 'saliva') return 'Cyan trail toward Tummy → Stomach — buffers acid. 💧'
   if (part === 'tummy' && sub === 'stomach') return 'Orange bolus + blue saliva motes from Mouth → Saliva. 🍊'
-  if (part === 'heart' && sub === 'circulation') return 'Blue blood loop + cyan airway bubbles — air meets blood at the lungs. 🔁'
+  if (part === 'heart' && sub === 'circulation') return 'Blue lung loop + Lungs → Alveoli rings glow steady — open sacs chip. 🔁'
+  if (part === 'skin' && sub === 'touch') return 'Dermis hotspots — white zips link Nerves → Myelin on the cord. ✋'
+  if (part === 'nerves' && sub === 'myelin') return 'Touch preview on Skin → Touch — sensory streak from dermis. 🧈'
+  if (part === 'kidneys' && sub === 'bladder') return 'Pink drain pulses toward Urethra — balloon swell in sync. 🎈'
+  if (part === 'kidneys' && sub === 'out') return 'Open Bladder — ureter drips + swell tell the storage story. 🚽'
+  if (part === 'eye' && sub === 'lens' && !flashOn) return 'Tap Flashlight — lens accommodates; rays meet at one point. 🔦'
   if (part === 'lungs' && sub === 'airways') return 'Tap the bronchi fork (wide hit zone) — cyan one-way breeze. 🌬️'
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
   if (part === 'blood' && sub === 'pulmonary' && !excite) return 'Gas motes link Alveoli — Jump! to race O₂ and CO₂. 🫧'
@@ -1255,7 +1342,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'muscles' && sub === 'skeletal') return 'Striated pullers — try Arm → Bones and bend the elbow. 🦴'
   if (part === 'arm' && sub === 'bones' && !excite) return 'Gold hinge + muscle glow — same story as Muscles → Skeletal. 💪'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'Drums wiggle with Heart → Valves — Sounds boosts lub-dub. 🔔'
-  if (part === 'lungs' && sub === 'sacs' && !excite) return 'Cyan O₂ in, amber CO₂ out — Jump! or open Blood → Lung loop. 🫧'
+  if (part === 'lungs' && sub === 'sacs' && !excite) return 'Gas rings sync Heart → Two loops — Jump! races motes. 🫧'
   if (part === 'bones' && sub === 'marrow') return 'Red marrow pulse — motes climb into Blood → Cells. 🩸'
   if (part === 'blood' && sub === 'cells') return 'Cells born in Bones → Marrow — watch the red bridge. 🔴'
   if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; Jump! on Stress dilates pupils. 🔦'
