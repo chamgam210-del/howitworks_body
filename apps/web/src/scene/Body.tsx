@@ -89,8 +89,8 @@ export function Body() {
   const m = useMemo(
     () => ({
       skin: shellMat(SKIN, { sheen: 0.44, sheenColor: new THREE.Color('#ffe9dd'), roughness: 0.6, clearcoat: 0.17 }),
-      shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
-      shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
+      shirt: shellMat(SHIRT, { sheen: 0.24, roughness: 0.76, clearcoat: 0.06 }),
+      shorts: shellMat(SHORTS, { sheen: 0.2, roughness: 0.8, clearcoat: 0.04 }),
       shoes: shellMat(SHOES, { sheen: 0.16, roughness: 0.45, clearcoat: 0.18 }),
       hair: shellMat(HAIR, { sheen: 0.38, sheenColor: new THREE.Color('#6a4228'), roughness: 0.6 }),
       cheek: shellMat('#f2b4a8', { opacity: 0.52, roughness: 0.9, sheen: 0.12, transparent: true }),
