@@ -382,8 +382,11 @@ function Gut() {
   const c1 = useMemo(() => new THREE.Color('#ffd166'), [])
   const c2 = useMemo(() => new THREE.Color('#ffb4a2'), [])
   const tmpC = useMemo(() => new THREE.Color(), [])
+  const burpOn = useStore((s) => s.part === 'tummy' && s.sub === 'stomach' && s.excite)
   useFrame((_, dt) => {
-    const s = 1 + 0.08 * Math.sin(life.t * 1.6)
+    const st = useStore.getState()
+    const burp = st.part === 'tummy' && st.sub === 'stomach' && st.excite
+    const s = 1 + 0.08 * Math.sin(life.t * 1.6) + (burp ? 0.12 * life.excite * Math.abs(Math.sin(life.t * 7.5)) : 0)
     stomach.current.scale.set(0.15 * s, 0.1 / s, 0.1)
     if (liver.current) liver.current.scale.set(0.22 + 0.02 * Math.sin(life.t * 1.2), 0.14, 0.16)
     if (pancreas.current) pancreas.current.scale.set(0.09 + 0.01 * Math.sin(life.t * 1.8), 0.05, 0.07)
@@ -458,6 +461,16 @@ function Gut() {
         <icosahedronGeometry args={[1, 1]} />
       </instancedMesh>
       <Pulses curve={curve} count={5} speed={0.08} size={0.02} color="#7bd34a" sys="gut" />
+      {burpOn ? (
+        <Pulses
+          poly={[V(0.12, 1.64, 0.08), V(0.1, 1.92, 0.16), V(0.07, 2.28, 0.26), V(0.05, 2.55, 0.32)]}
+          count={4}
+          speed={0.14 + life.excite * 0.12}
+          size={0.022}
+          color="#f8f9fa"
+          sys="gut"
+        />
+      ) : null}
     </group>
   )
 }
