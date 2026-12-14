@@ -110,42 +110,138 @@ function Invoke-Git {
 }
 
 function Test-RefExists([string]$Ref) {
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
   & git -C $RepoRoot show-ref --verify --quiet $Ref 2>$null | Out-Null
-  return ($LASTEXITCODE -eq 0)
+  $ok = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+  return $ok
+}
+
+function Test-IsShallowRepo {
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $raw = & git -C $RepoRoot rev-parse --is-shallow-repository 2>$null
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) { return $false }
+  return ("$raw".Trim() -eq 'true')
+}
+
+function Ensure-OriginDepth {
+  if (-not (Test-IsShallowRepo)) { return }
+  Write-Host '  Shallow clone detected; deepening history...' -ForegroundColor DarkYellow
+  try {
+    $null = Invoke-Git fetch --unshallow origin
+  } catch {
+    Write-LauncherHint 'Unshallow failed; trying fetch --depth 200 instead.'
+    $null = Invoke-Git fetch --depth 200 origin
+  }
+}
+
+function Update-OriginRemoteBranch([string]$Branch) {
+  # Explicit refspec so remote-tracking refs are created (plain "git fetch origin br"
+  # only updates FETCH_HEAD and can leave origin/br missing).
+  $refspec = "+refs/heads/${Branch}:refs/remotes/origin/${Branch}"
+  $null = Invoke-Git fetch --prune origin $refspec
+  if (-not (Test-RefExists "refs/remotes/origin/$Branch")) {
+    throw @"
+Remote-tracking ref origin/$Branch is still missing after fetch.
+Tried: git fetch origin $refspec
+Check: git -C "$RepoRoot" remote -v
+       git -C "$RepoRoot" ls-remote --heads origin $Branch
+       git -C "$RepoRoot" show-ref
+"@
+  }
+}
+
+function Get-OriginBranchShortSha([string]$Branch) {
+  $ref = "refs/remotes/origin/$Branch"
+  if (-not (Test-RefExists $ref)) {
+    throw "Missing $ref. Run: git fetch origin +refs/heads/${Branch}:refs/remotes/origin/${Branch}"
+  }
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $short = & git -C $RepoRoot rev-parse --short "origin/${Branch}^{commit}" 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) {
+    $text = ($short | Out-String).Trim()
+    throw @"
+git rev-parse --short origin/${Branch}^{commit} failed (exit $code): $text
+Ref exists check: git show-ref --verify $ref
+"@
+  }
+  return ("$short").Trim()
+}
+
+function Ensure-LocalBranchFromOrigin([string]$Branch) {
+  if (-not (Test-RefExists "refs/remotes/origin/$Branch")) {
+    Update-OriginRemoteBranch $Branch
+  }
+
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  & git -C $RepoRoot show-ref --verify --quiet "refs/heads/$Branch" 2>$null | Out-Null
+  $haveLocal = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+
+  if (-not $haveLocal) {
+    Write-Host "  Creating local branch $Branch from origin/$Branch..." -ForegroundColor DarkGray
+    $null = Invoke-Git fetch origin "${Branch}:${Branch}"
+    $null = Invoke-Git checkout $Branch
+  } else {
+    $null = Invoke-Git checkout $Branch
+  }
+
+  $null = Invoke-Git pull --ff-only origin $Branch
 }
 
 function Test-IsAncestor([string]$MaybeAncestor, [string]$Descendant) {
   if (-not (Test-RefExists "refs/remotes/origin/$MaybeAncestor")) { return $false }
   if (-not (Test-RefExists "refs/remotes/origin/$Descendant")) { return $false }
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
   & git -C $RepoRoot merge-base --is-ancestor "origin/$MaybeAncestor" "origin/$Descendant" 2>$null | Out-Null
-  return ($LASTEXITCODE -eq 0)
+  $ok = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+  return $ok
 }
 
 function Select-NewestWebBranch {
   Write-Host "Fetching origin ($($WebBranches -join ', '))..." -ForegroundColor Cyan
-  Invoke-Git fetch origin $ExteriorBranch $LivingBranch
+  Ensure-OriginDepth
+  Update-OriginRemoteBranch $ExteriorBranch
+  try {
+    Update-OriginRemoteBranch $LivingBranch
+  } catch {
+    Write-LauncherHint "Living-body branch fetch skipped: $($_.Exception.Message)"
+  }
 
   $haveExterior = Test-RefExists "refs/remotes/origin/$ExteriorBranch"
   $haveLiving = Test-RefExists "refs/remotes/origin/$LivingBranch"
 
+  # Important: discard any pipeline output from helpers so caller gets ONLY the branch name.
   if ($haveExterior) {
     if ($haveLiving -and -not (Test-IsAncestor $LivingBranch $ExteriorBranch)) {
       Write-Host "  Note: living-body tip is ahead of exterior; still using $ExteriorBranch for full UX. Merge living into PR #7 later if needed." -ForegroundColor DarkYellow
     } else {
       Write-Host "  Using $ExteriorBranch (desktop product tip)." -ForegroundColor DarkGray
     }
-    return $ExteriorBranch
+    Write-Output $ExteriorBranch
+    return
   }
 
   if ($haveLiving) {
     Write-Host "  Using $LivingBranch (exterior branch missing on origin)." -ForegroundColor DarkGray
-    return $LivingBranch
+    Write-Output $LivingBranch
+    return
   }
 
   throw @"
 No known web branch on origin. Expected: $($WebBranches -join ', ')
 From repo root run: git remote -v
-Then: git fetch origin $ExteriorBranch $LivingBranch
+Then: git fetch origin +refs/heads/$ExteriorBranch:refs/remotes/origin/$ExteriorBranch
 "@
 }
 
@@ -212,18 +308,22 @@ function Main {
   Set-Location $RepoRoot
   Assert-LauncherPrerequisites
 
-  $best = Select-NewestWebBranch
-  $short = Invoke-Git rev-parse --short "origin/$best"
-  Write-Host "Checking out $best @ origin/$short" -ForegroundColor Green
-
-  $dirty = Invoke-Git status --porcelain
-  if ($dirty.Trim().Length -gt 0) {
-    Write-Host "Stashing local changes so checkout can proceed..." -ForegroundColor Yellow
-    Invoke-Git stash push -u -m "Start-HowItWorksBody auto-stash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+  # Capture only the last pipeline object (branch name). Helpers must not leak git text.
+  $best = @(Select-NewestWebBranch)[-1]
+  if ([string]::IsNullOrWhiteSpace("$best") -or ("$best" -match '\s')) {
+    throw "Select-NewestWebBranch returned an invalid branch name: '$best'"
   }
 
-  Invoke-Git checkout $best
-  Invoke-Git pull --ff-only origin $best
+  $short = Get-OriginBranchShortSha $best
+  Write-Host "Checking out $best @ $short (origin/$best)" -ForegroundColor Green
+
+  $dirty = Invoke-Git status --porcelain
+  if (("$dirty").Trim().Length -gt 0) {
+    Write-Host "Stashing local changes so checkout can proceed..." -ForegroundColor Yellow
+    $null = Invoke-Git stash push -u -m "Start-HowItWorksBody auto-stash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+  }
+
+  Ensure-LocalBranchFromOrigin $best
 
   $WebDir = Join-Path $RepoRoot 'apps\web'
   if (-not (Test-Path $WebDir)) {
