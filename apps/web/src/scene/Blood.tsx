@@ -561,6 +561,24 @@ function DefensePatrolLink() {
   )
 }
 
+function MarrowCapillaryFactoryLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const marrow = part === 'bones' && sub === 'marrow'
+  const cap = part === 'blood' && sub === 'capillaries'
+  const cells = part === 'blood' && sub === 'cells'
+  if (!marrow && !cap && !cells) return null
+  const path = [V(0.2, 0.95, 0.02), V(0.22, 1.32, 0.04), V(0.26, 1.68, 0.09), V(0.28, 1.74, 0.12)]
+  const jump = excite && (marrow || cap)
+  return (
+    <>
+      <Pulses poly={path} count={jump ? 6 : marrow || cap ? 5 : 4} speed={jump ? 0.26 : 0.12} size={0.012} color="#ffd43b" sys="vessels" />
+      <Pulses poly={path} count={4} speed={0.1} size={0.011} color="#ffa8a8" sys="vessels" phase={0.38} />
+    </>
+  )
+}
+
 function MarrowPlateletLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -794,6 +812,7 @@ export function Blood() {
       <AdrenalStressNerveLink />
       <MarrowBloodLink />
       <MarrowPlateletLink />
+      <MarrowCapillaryFactoryLink />
       <LymphFilterLink />
       <DefensePatrolLink />
       <ArmBloodArteryLink />

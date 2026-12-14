@@ -99,14 +99,15 @@ export function Heart() {
     const atriaTeach = st.part === 'heart' && st.sub === 'atria'
     const pulmPrev = st.part === 'blood' && st.sub === 'pulmonary'
     const airPrev = st.part === 'lungs' && st.sub === 'airways'
-    const atriaPulm = atriaTeach || pulmPrev || airPrev
+    const diaphPrev = st.part === 'lungs' && st.sub === 'diaphragm'
+    const atriaPulm = atriaTeach || pulmPrev || airPrev || diaphPrev
     const artPrev = st.part === 'blood' && st.sub === 'arteries'
     const ventPrev = st.part === 'heart' && st.sub === 'ventricles'
-    const atriaVentTeach = atriaTeach || ventPrev
+    const valveChip = st.part === 'heart' && st.sub === 'valves'
+    const atriaVentTeach = atriaTeach || ventPrev || valveChip
     const ventPulmTeach = ventPrev || pulmPrev
     const vessOn = st.part === 'heart' && st.sub === 'vessels'
     const circChip = st.part === 'heart' && st.sub === 'circulation'
-    const valveChip = st.part === 'heart' && st.sub === 'valves'
     const circValve = circChip || valveChip
     const ribsPrev = st.part === 'bones' && st.sub === 'ribs'
     if (artPrev || vessOn || ventPrev) {
@@ -136,7 +137,7 @@ export function Heart() {
       m.atrium.emissiveIntensity = 0.12
     }
     const atriaChip = st.part === 'heart' && st.sub === 'atria'
-    const atriaGlow = atriaTeach || pulmPrev || airPrev || (atriaChip && life.breath > 0.45)
+    const atriaGlow = atriaTeach || pulmPrev || airPrev || diaphPrev || valveChip || (atriaChip && life.breath > 0.45)
     m.atrium.emissiveIntensity = atriaGlow ? 0.22 + 0.35 * life.atria + 0.12 * life.breath : 0.08
     const a = 1 - (atriaGlow ? 0.28 : 0.22) * life.atria
     ra.current.scale.setScalar(0.085 * a)

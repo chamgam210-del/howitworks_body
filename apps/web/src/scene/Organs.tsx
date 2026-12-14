@@ -105,14 +105,17 @@ function Skeleton() {
     if (kneeR.current) kneeR.current.rotation.x = swing * 0.92
     const marrow = st.part === 'bones' && st.sub === 'marrow'
     const cellsLink = st.part === 'blood' && st.sub === 'cells'
+    const capPrev = st.part === 'blood' && st.sub === 'capillaries'
     const marrowJump = st.excite && (marrow || cellsLink)
     marrowMat.emissiveIntensity = marrowJump
       ? 0.5 + 0.35 * life.excite + 0.2 * Math.sin(life.t * 5)
       : marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
     const platePrev = st.part === 'blood' && st.sub === 'platelets'
-    marrowMat.userData.mult = marrow || cellsLink || platePrev ? 1 : 0.28
+    marrowMat.userData.mult = marrow || cellsLink || platePrev || capPrev ? 1 : 0.28
     if (platePrev && !marrow && !cellsLink) {
       marrowMat.emissiveIntensity = 0.28 + 0.2 * Math.sin(life.t * 2.8)
+    } else if (capPrev && !marrow && !cellsLink) {
+      marrowMat.emissiveIntensity = 0.32 + 0.22 * Math.sin(life.t * 2.6)
     }
     const joints = st.part === 'bones' && st.sub === 'joints'
     const smoothPrev = st.part === 'muscles' && st.sub === 'smooth'
@@ -1256,6 +1259,44 @@ function AtriaAirwayLink() {
   )
 }
 
+function ValveAtriaBackpressureLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const valves = part === 'heart' && sub === 'valves'
+  if (!atria && !valves) return null
+  const back = [V(0.06, 1.96, 0.14), V(0.02, 2.0, 0.12), V(-0.04, 2.05, 0.09), V(-0.06, 2.06, 0.08)]
+  const dub = 0.2 + life.vent * 0.38 + life.atria * 0.1
+  const rise = life.vent > 0.48 ? 1.06 : 0.88
+  return (
+    <>
+      <Pulses poly={back} count={atria && valves ? 5 : 4} speed={dub * rise} size={0.013} color="#ffd8a8" sys="heart" phase={0.55} />
+      <Pulses poly={back} count={3} speed={dub * 0.92} size={0.012} color="#ff9ab8" sys="heart" phase={0.72} />
+    </>
+  )
+}
+
+function DiaphragmAtriaInhaleLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const atria = part === 'heart' && sub === 'atria'
+  const diaph = part === 'lungs' && sub === 'diaphragm'
+  if (!atria && !diaph) return null
+  const path = [V(0, 1.68, 0.06), V(-0.02, 1.86, 0.07), V(-0.05, 2.04, 0.08)]
+  const spd = 0.14 + life.breath * 0.26 + life.atria * 0.14
+  return (
+    <Pulses
+      poly={path}
+      count={atria && diaph ? 6 : 5}
+      speed={spd * (life.breath > 0.55 ? 1.1 : 0.9)}
+      size={0.013}
+      color="#b9ecff"
+      sys="air"
+      phase={0.2}
+    />
+  )
+}
+
 function AtriaVentricleFillLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1713,6 +1754,8 @@ export function Organs() {
       <AlveolarPulmonaryLink />
       <AtriaPulmonaryLink />
       <AtriaVentricleFillLink />
+      <ValveAtriaBackpressureLink />
+      <DiaphragmAtriaInhaleLink />
       <AtriaAirwayLink />
       <SignalsPacemakerLink />
       <SignalsVentricleLink />

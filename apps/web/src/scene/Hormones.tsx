@@ -6,6 +6,22 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ThyroidVentricleSqueezeLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const thy = part === 'hormones' && sub === 'thyroid'
+  const vent = part === 'heart' && sub === 'ventricles'
+  if (!thy && !vent) return null
+  const path = [V(0, 2.48, 0.02), V(0.03, 2.22, 0.07), V(0.06, 2.02, 0.11), V(0.06, 1.96, 0.14)]
+  const spd = 0.18 + life.vent * 0.3 + life.breath * 0.08
+  return (
+    <>
+      <Pulses poly={path} count={thy && vent ? 6 : 5} speed={spd} size={0.013} color="#ff9de2" sys="hormones" />
+      <Pulses poly={[V(0.06, 1.96, 0.14), V(0.08, 1.98, 0.12)]} count={4} speed={spd * 1.05} size={0.012} color="#ff5d7a" sys="heart" phase={0.25} />
+    </>
+  )
+}
+
 function ThyroidCirculationLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -226,6 +242,7 @@ export function Hormones() {
       <PituitaryAdhLink />
       <PituitaryGrowthLink />
       <ThyroidCirculationLink />
+      <ThyroidVentricleSqueezeLink />
       <mesh position={[0.1, 1.98, 0.2]} scale={0.025} material={thyMat} onClick={stressTap}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>

@@ -6,6 +6,28 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
 
+function ReflexZapsFastLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const reflex = part === 'nerves' && sub === 'reflex'
+  const zaps = part === 'brain' && sub === 'zaps'
+  if (!reflex && !zaps) return null
+  const arc = [V(0, 2.1, -0.08), V(0.04, 2.5, -0.07), V(0.1, 2.88, -0.06)]
+  const jump = excite && (reflex || zaps)
+  return (
+    <Pulses
+      poly={arc}
+      count={jump ? 6 : reflex || zaps ? 4 : 3}
+      speed={jump ? 1.35 + life.excite * 0.25 : reflex ? 0.88 : zaps ? 0.42 : 0.35}
+      size={jump ? 0.014 : 0.012}
+      color="#fff3bf"
+      sys="brain"
+      phase={0.15}
+    />
+  )
+}
+
 function ZapsMemoryMotorLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -154,6 +176,7 @@ export function Nerves() {
       </mesh>
       <ZapsSignalsStemLink />
       <ZapsMemoryMotorLink />
+      <ReflexZapsFastLink />
     </group>
   )
 }

@@ -28,6 +28,24 @@ function EnamelPlateletLink() {
   )
 }
 
+function PatrolChewShieldLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const chew = part === 'mouth' && (sub === 'chew' || sub === 'teeth')
+  const def = part === 'skin' && sub === 'defense'
+  const plate = part === 'blood' && sub === 'platelets'
+  if (!chew && !def && !plate) return null
+  const shield = [V(0.1, 2.35, 0.28), V(0.1, 2.48, 0.3), V(0.08, 2.62, 0.34)]
+  const jump = excite && (def || plate)
+  return (
+    <>
+      <Pulses poly={shield} count={jump ? 5 : chew || def ? 4 : 3} speed={chew ? 0.12 : 0.1} size={0.012} color="#d8f8ff" sys="mouth" />
+      <Pulses poly={shield} count={3} speed={jump ? 0.22 : 0.11} size={0.011} color="#8ce99a" sys="immune" phase={0.42} />
+    </>
+  )
+}
+
 function ChewSalivaWetLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -126,6 +144,7 @@ export function Mouth() {
   return (
     <>
     <EnamelPlateletLink />
+    <PatrolChewShieldLink />
     <ChewSalivaWetLink />
     <BolusToStomach />
     <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
