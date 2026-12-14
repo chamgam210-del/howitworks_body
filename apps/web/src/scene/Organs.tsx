@@ -96,11 +96,18 @@ function Skeleton() {
     marrowMat.emissiveIntensity = marrowJump
       ? 0.5 + 0.35 * life.excite + 0.2 * Math.sin(life.t * 5)
       : marrow || cellsLink ? 0.35 + 0.35 * Math.sin(life.t * 3) : 0.15
-    marrowMat.userData.mult = marrow || cellsLink ? 1 : 0.28
+    const platePrev = st.part === 'blood' && st.sub === 'platelets'
+    marrowMat.userData.mult = marrow || cellsLink || platePrev ? 1 : 0.28
+    if (platePrev && !marrow && !cellsLink) {
+      marrowMat.emissiveIntensity = 0.28 + 0.2 * Math.sin(life.t * 2.8)
+    }
     const joints = st.part === 'bones' && st.sub === 'joints'
     const smoothPrev = st.part === 'muscles' && st.sub === 'smooth'
-    synovMat.userData.mult = joints || smoothPrev ? 1 : 0.12
-    synovMat.emissiveIntensity = smoothPrev ? 0.35 + 0.15 * Math.sin(life.t * 2.5) : joints ? 0.4 : 0.12
+    const pitGrowth = st.part === 'hormones' && st.sub === 'pituitary'
+    synovMat.userData.mult = joints || smoothPrev || pitGrowth ? 1 : 0.12
+    synovMat.emissiveIntensity = pitGrowth && joints
+      ? 0.42 + 0.18 * Math.sin(life.t * 1.6)
+      : smoothPrev ? 0.35 + 0.15 * Math.sin(life.t * 2.5) : joints ? 0.4 : pitGrowth ? 0.22 + 0.12 * Math.sin(life.t * 1.4) : 0.12
     const spinalPrev = st.part === 'nerves' && (st.sub === 'spinal' || st.sub === 'myelin')
     if (spinalPrev) mat.emissiveIntensity = Math.max(mat.emissiveIntensity ?? 0, 0.1 + 0.08 * Math.sin(life.t * 2))
   })
@@ -472,6 +479,48 @@ function GlomerulusCapillaryLink() {
   const path = [V(-0.2, 1.58, -0.08), V(-0.05, 1.65, 0.05), V(0.15, 1.72, 0.1), V(0.28, 1.74, 0.12)]
   return (
     <Pulses poly={path} count={filterOn || capOn ? 4 : 2} speed={filterOn || capOn ? 0.18 : 0.1} size={0.012} color="#ffa8a8" sys="vessels" />
+  )
+}
+
+function NephronCapillaryNutrientLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const excite = useStore((s) => s.excite)
+  const capOn = part === 'blood' && sub === 'capillaries'
+  const nephOn = part === 'kidneys' && (sub === 'nephron' || sub === 'filter')
+  if (!capOn && !nephOn) return null
+  const wastePath = [V(0.28, 1.74, 0.12), V(0.08, 1.62, 0.06), V(-0.1, 1.6, -0.02), V(-0.2, 1.58, -0.08)]
+  const jump = excite && (capOn || nephOn)
+  return (
+    <Pulses
+      poly={wastePath}
+      count={jump ? 6 : 3}
+      speed={jump ? 0.42 + life.excite * 0.22 : 0.09}
+      size={jump ? 0.014 : 0.011}
+      color={jump ? '#69db7c' : '#8ce99a'}
+      sys="vessels"
+      phase={0.35}
+    />
+  )
+}
+
+function StomachBileLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const stomach = part === 'tummy' && sub === 'stomach'
+  const bile = part === 'tummy' && sub === 'bile'
+  const liver = part === 'tummy' && sub === 'liver'
+  if (!stomach && !bile && !liver) return null
+  const path = [V(-0.18, 1.68, 0.12), V(-0.1, 1.64, 0.1), V(-0.02, 1.58, 0.08), V(0.04, 1.56, 0.06)]
+  return (
+    <Pulses
+      poly={path}
+      count={bile ? 5 : stomach ? 4 : 2}
+      speed={bile ? 0.18 : stomach ? 0.12 : 0.08}
+      size={0.013}
+      color="#ffe066"
+      sys="gut"
+    />
   )
 }
 
@@ -901,21 +950,24 @@ function Gut() {
     }
     const bileOn = st.part === 'tummy' && st.sub === 'bile'
     const liverOn = st.part === 'tummy' && st.sub === 'liver'
-    bileMat.userData.mult = bileOn ? 1 : liverOn ? 0.5 : 0.1
-    gallMat.userData.mult = bileOn ? 1 : liverOn ? 0.7 : 0.35
-    liverMat.emissiveIntensity = liverOn ? 0.18 + 0.15 * Math.sin(life.t * 2) : bileOn ? 0.14 + 0.1 * Math.sin(life.t * 1.8) : 0
+    const stomachBile = st.part === 'tummy' && st.sub === 'stomach'
+    bileMat.userData.mult = bileOn ? 1 : liverOn ? 0.5 : stomachBile ? 0.55 : 0.1
+    gallMat.userData.mult = bileOn ? 1 : liverOn ? 0.7 : stomachBile ? 0.65 : 0.35
+    liverMat.emissiveIntensity = liverOn
+      ? 0.18 + 0.15 * Math.sin(life.t * 2)
+      : bileOn ? 0.14 + 0.1 * Math.sin(life.t * 1.8) : stomachBile ? 0.1 + 0.08 * Math.sin(life.t * 1.6) : 0
     if (gall.current) {
       const gs = bileOn ? 1 + 0.06 * Math.sin(life.t * 2) : liverOn ? 1 + 0.03 * Math.sin(life.t * 1.5) : 1
       gall.current.scale.set(0.06 * gs + 0.008 * Math.sin(life.t * 1.4), 0.09 * gs, 0.05 * gs)
     }
-    if (bileIM.current && (bileOn || liverOn)) {
-      const spd = bileOn ? 0.15 : 0.08
+    if (bileIM.current && (bileOn || liverOn || stomachBile)) {
+      const spd = bileOn ? 0.15 : stomachBile ? 0.1 : 0.08
       bileOff.current = (bileOff.current + dt * spd) % 1
       for (let i = 0; i < 8; i++) {
         const u = ((bileOff.current + i * 0.11) % 0.35) / 0.35
         curve.getPointAt(u * 0.35 + 0.05, pt)
         dummy.position.copy(pt)
-        dummy.scale.setScalar((bileOn ? 0.022 : 0.016) + 0.01 * Math.sin(i + life.t * 4))
+        dummy.scale.setScalar((bileOn ? 0.022 : stomachBile ? 0.018 : 0.016) + 0.01 * Math.sin(i + life.t * 4))
         dummy.updateMatrix()
         bileIM.current.setMatrixAt(i, dummy.matrix)
       }
@@ -1012,6 +1064,8 @@ export function Organs() {
       <Brain />
       <PancreasInsulinLink />
       <GlomerulusCapillaryLink />
+      <NephronCapillaryNutrientLink />
+      <StomachBileLink />
       <SkullBrainLink />
       <StressHeartLungLink />
       <AdrenalAirwayLink />

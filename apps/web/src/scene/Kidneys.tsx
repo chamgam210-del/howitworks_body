@@ -70,7 +70,7 @@ export function Kidneys() {
   )
 
   useFrame((_, dt) => {
-    const { part, sub } = useStore.getState()
+    const { part, sub, excite } = useStore.getState()
     const fill = life.bladder
     const s = 0.11 + 0.14 * fill
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
@@ -84,8 +84,10 @@ export function Kidneys() {
     nephronMat.userData.mult = nephOn ? 1 : 0.08
     const capLink = part === 'blood' && sub === 'capillaries'
     const filtOn = part === 'kidneys' && (sub === 'filter' || sub === 'nephron')
-    glomMat.emissiveIntensity =
-      nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
+    const capJump = excite && (capLink || filtOn || nephOn)
+    glomMat.emissiveIntensity = capJump
+      ? 0.45 + 0.25 * life.excite + 0.12 * Math.sin(life.t * 4)
+      : nephOn || filtOn ? 0.4 + 0.35 * Math.sin(life.t * 3) : capLink ? 0.28 + 0.15 * Math.sin(life.t * 2) : 0.15
     glomMat.userData.mult = nephOn || filtOn || capLink ? 1 : 0.12
     const spd = adh ? 0.35 : teach ? 0.55 : 0.22
     kidneyMat.emissiveIntensity = adh ? 0.15 + 0.2 * Math.sin(life.t * 2) : pitLink ? 0.1 + 0.12 * Math.sin(life.t * 1.8) : 0

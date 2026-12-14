@@ -48,22 +48,48 @@ function CochleaBrainLink() {
   )
 }
 
+function CochleaBalanceLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const cochlea = part === 'ears' && sub === 'cochlea'
+  const balance = part === 'ears' && sub === 'balance'
+  const brainBal = part === 'brain' && (sub === 'balance' || sub === 'cerebellum')
+  if (!cochlea && !balance && !brainBal) return null
+  const loopPath = [V(-0.33, 2.84, -0.05), V(-0.31, 2.86, -0.11), V(-0.3, 2.86, -0.08)]
+  return (
+    <>
+      <Pulses
+        poly={loopPath}
+        count={balance || brainBal ? 5 : 3}
+        speed={balance ? 0.22 + life.excite * 0.12 : 0.16}
+        size={0.013}
+        color="#b197fc"
+        sys="ears"
+      />
+      {cochlea || balance ? (
+        <Pulses poly={cochleaBrainPath} count={3} speed={0.26} size={0.012} color="#fff36b" sys="nerves" phase={0.45} />
+      ) : null}
+    </>
+  )
+}
+
 function CochleaAuditoryStem() {
   const sound = useStore((s) => s.sound)
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
   const cochlea = part === 'ears' && sub === 'cochlea'
   const earNerve = part === 'ears' && sub === 'brain'
+  const balanceEar = part === 'ears' && sub === 'balance'
   const brainAud =
     part === 'brain' && (sub === 'memory' || sub === 'zaps' || sub === 'hemispheres' || !sub)
   const show =
-    sound || cochlea || earNerve || brainAud || (part === 'ears' && sub === 'drum')
+    sound || cochlea || earNerve || brainAud || balanceEar || (part === 'ears' && sub === 'drum')
   if (!show) return null
   return (
     <Pulses
       poly={cochleaStemPath}
-      count={sound ? 6 : cochlea || earNerve ? 5 : brainAud ? 3 : 4}
-      speed={sound ? 0.75 : cochlea || earNerve ? 0.52 : brainAud ? 0.34 : 0.48}
+      count={sound ? 6 : cochlea || earNerve ? 5 : balanceEar ? 3 : brainAud ? 3 : 4}
+      speed={sound ? 0.75 : cochlea || earNerve ? 0.52 : balanceEar ? 0.28 : brainAud ? 0.34 : 0.48}
       size={0.015}
       color="#fff36b"
       sys="nerves"
@@ -106,9 +132,11 @@ export function Ears() {
     const st = useStore.getState()
     const brainBal = st.part === 'brain' && st.sub === 'balance'
     const cerePrev = st.part === 'brain' && st.sub === 'cerebellum'
+    const cochleaPrev = st.part === 'ears' && st.sub === 'cochlea'
+    const balanceChip = st.part === 'ears' && st.sub === 'balance'
     const balanceTeach =
-      st.part === 'ears' && (st.sub === 'balance' || life.excite > 0.35) || brainBal || cerePrev
-    const canalMatBoost = brainBal || cerePrev || st.part === 'ears' && st.sub === 'balance'
+      balanceChip || cochleaPrev || life.excite > 0.35 || brainBal || cerePrev
+    const canalMatBoost = brainBal || cerePrev || balanceChip || cochleaPrev
     mat.emissiveIntensity = canalMatBoost ? 0.22 + 0.12 * Math.sin(life.t * 2.5) : 0.15
     const wobble = balanceTeach ? (0.08 + life.excite * 0.12) * Math.sin(life.t * (3.5 + life.excite * 4)) : 0.02 * Math.sin(life.t * 1.4)
     if (canals.current) canals.current.rotation.z = wobble
@@ -148,7 +176,7 @@ export function Ears() {
   const cochleaGlow = useStore(
     (s) =>
       s.sound ||
-      (s.part === 'ears' && (s.sub === 'cochlea' || s.sub === 'brain')) ||
+      (s.part === 'ears' && (s.sub === 'cochlea' || s.sub === 'brain' || s.sub === 'balance')) ||
       (s.part === 'brain' && (s.sub === 'memory' || s.sub === 'zaps' || s.sub === 'hemispheres' || !s.sub)),
   )
 
@@ -190,6 +218,7 @@ export function Ears() {
       </mesh>
       <ValveDrumLink />
       <CochleaBrainLink />
+      <CochleaBalanceLink />
       <CochleaAuditoryStem />
       <mesh position={[0, 2.94, -0.06]} scale={0.04} material={nerveMat} onClick={brainTap}>
         <icosahedronGeometry args={[1, 0]} />
