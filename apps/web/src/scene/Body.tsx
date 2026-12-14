@@ -42,28 +42,28 @@ function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Ma
         <sphereGeometry args={[0.088, 22, 18]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, 0.18, 0]} scale={[1.02, 1.06, 0.94]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.084, 0.48, 20, 44]} />
+      <mesh position={[0, 0.16, 0]} scale={[1.03, 1.08, 0.95]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.083, 0.52, 22, 44]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, -0.02, 0.008]} scale={[1.02, 0.48, 0.94]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.078, 0.06, 14, 28]} />
+      <mesh position={[0, -0.1, 0.01]} scale={[0.98, 0.52, 0.92]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.076, 20, 16]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, -0.14, 0.01]} scale={[0.96, 0.55, 0.9]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.074, 18, 14]} />
+      <mesh position={[0, -0.3, 0.012]} scale={[0.94, 1.04, 0.9]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.064, 0.36, 20, 38]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, -0.28, 0.012]} scale={[0.96, 1.02, 0.92]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.066, 0.34, 18, 36]} />
+      <mesh position={[0, -0.46, 0.018]} scale={[0.9, 0.88, 0.88]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.068, 16, 12]} />
         <primitive object={skin} attach="material" />
       </mesh>
       <mesh position={[0, -0.48, 0.022]} scale={[1.02, 0.32, 0.92]} raycast={skinRaycast}>
         <capsuleGeometry args={[0.072, 0.035, 10, 18]} />
         <primitive object={sock} attach="material" />
       </mesh>
-      <mesh position={[0, -0.55, 0.05]} scale={[1.08, 0.48, 1.2]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.084, 0.07, 14, 24]} />
+      <mesh position={[0, -0.56, 0.045]} scale={[1.14, 0.42, 1.28]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.086, 0.08, 14, 26]} />
         <primitive object={shoes} attach="material" />
       </mesh>
     </group>
@@ -79,7 +79,7 @@ export function Body() {
 
   const m = useMemo(
     () => ({
-      skin: shellMat(SKIN, { sheen: 0.36, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.68, clearcoat: 0.12 }),
+      skin: shellMat(SKIN, { sheen: 0.4, sheenColor: new THREE.Color('#ffe8dc'), roughness: 0.64, clearcoat: 0.14 }),
       shirt: shellMat(SHIRT, { sheen: 0.22, roughness: 0.78, clearcoat: 0.05 }),
       shorts: shellMat(SHORTS, { sheen: 0.18, roughness: 0.82 }),
       shoes: shellMat(SHOES, { sheen: 0.14, roughness: 0.48, clearcoat: 0.15 }),
