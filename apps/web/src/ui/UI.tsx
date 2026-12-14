@@ -53,6 +53,7 @@ function PinLayer() {
   const peelTarget = useStore((s) => s.peelTarget)
   const side = useStore((s) => s.side)
   const unlockInsidePins = peeked || peelTarget > 0.45
+  const focused = part !== 'body'
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 640)
   useEffect(() => {
     const on = () => setNarrow(window.innerWidth <= 640)
@@ -93,7 +94,7 @@ function PinLayer() {
       outer: [-0.48, 2.82, 0.12], drum: [-0.38, 2.8, 0.02], cochlea: [-0.32, 2.84, -0.04], earsBalance: [-0.28, 2.88, -0.06], earsBrain: [0.05, 2.98, -0.05],
       teeth: [0.05, 2.7, 0.48], enamel: [0.06, 2.72, 0.52], tongue: [0.02, 2.65, 0.46], chew: [0.08, 2.66, 0.42], saliva: [0.12, 2.64, 0.44],
       layers: [0.12, 1.82, 0.42], sweat: [0.42, 1.72, 0.4], melanin: [0.02, 1.95, 0.38], touch: [0.28, 1.78, 0.36], defense: [-0.18, 1.88, 0.32],
-      arteries: [0.2, 2.05, 0.35], veins: [-0.25, 2.2, 0.25], pulmonary: [-0.15, 1.95, 0.3], cells: [0.05, 1.9, 0.4], platelets: [0.12, 1.96, 0.38], capillaries: [0.42, 1.82, 0.32],
+      arteries: [0.2, 2.05, 0.35], veins: [-0.25, 2.2, 0.25], pulmonary: [-0.15, 1.95, 0.3], cells: [0.05, 1.9, 0.4], platelets: [0.12, 1.96, 0.38], capillaries: [0.42, 1.82, 0.32], lymph: [0.32, 1.92, 0.3],
       spinal: [0, 2.25, -0.02], myelin: [0.04, 2.12, -0.1], signals: [0.15, 2.95, 0.05], reflex: [0.55, 1.7, 0.25],
       skeletal: [0.35, 1.85, 0.35], cardiac: [0.15, 1.98, 0.28], smooth: [0, 1.58, 0.32], fiber: [0.2, 1.75, 0.38],
       bones: [side * 0.95, 2.05, 0.1], armMuscles: [side * 0.95, 1.85, 0.1], armBlood: [side * 0.95, 1.65, 0.1], armNerves: [side * 0.95, 1.45, 0.1],
@@ -157,7 +158,7 @@ function PinLayer() {
               if (el) pinReg.set(part + p.id, { el, pos: new THREE.Vector3(...p.pos) })
               else pinReg.delete(part + p.id)
             }}
-            className={'pin' + (sub === p.id ? ' active' : '')}
+            className={'pin' + (sub === p.id ? ' active' : '') + (narrow && focused && (p.id === 'lymph' || p.id === 'joints' || p.id === 'defense') ? ' pin-mob-label' : '')}
             onClick={p.onTap}
             aria-label={p.label}
           >
@@ -320,6 +321,33 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
       onClick: () => {
         st().focusPart('arm', 1)
         st().setSub('bones')
+      },
+    })
+  }
+  if (part === 'blood' && sub === 'lymph') {
+    links.push({
+      key: 'skin-def',
+      label: '↗ Same patrol in Skin → Immune',
+      onClick: () => {
+        st().focusPart('skin')
+        st().setSub('defense')
+      },
+    })
+  }
+  if (part === 'blood' && sub === 'capillaries') {
+    links.push({
+      key: 'lymph-drain',
+      label: '↗ Leaked fluid? Blood → Lymph',
+      onClick: () => st().setSub('lymph'),
+    })
+  }
+  if (part === 'skin' && sub === 'defense') {
+    links.push({
+      key: 'blood-lymph',
+      label: '↗ Follow green motes in Blood → Lymph',
+      onClick: () => {
+        st().focusPart('blood')
+        st().setSub('lymph')
       },
     })
   }

@@ -123,7 +123,12 @@ export const useStore = create<State>((set, get) => ({
       lungs: { diaphragm: '⬇️ Diaphragm teams with belly smooth muscle — tap the link to Muscles → Smooth.' },
       muscles: { smooth: '🌊 Smooth muscle ripples the gut and helps push air out — pairs with Lungs → Diaphragm.' },
       mouth: { chew: '😋 Watch orange bolus dots — then jump to Tummy → Stomach to see food arrive.' },
-      bones: { joints: '🫧 Teal beads = synovial fluid at the knees — compare the Arm elbow hinge too.' },
+      bones: { joints: '🫧 Teal beads = synovial fluid at hips, shoulders, and knees — compare the Arm elbow hinge too.' },
+      blood: {
+        lymph: '💧 Green motes = lymph drainage after capillary leaks — peek Skin → Immune patrol too.',
+        capillaries: '🕸️ Capillaries leak a little fluid — open Lymph next for the return highway.',
+      },
+      skin: { defense: '🛡️ Press Jump! to speed immune cruisers — same green story as Blood → Lymph.' },
     }
     set((s) => {
       const tip = sub && (byPart[s.part]?.[sub] ?? common[sub])

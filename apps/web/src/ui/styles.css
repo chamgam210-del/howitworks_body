@@ -102,6 +102,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   .btn.big { padding: 0 16px; }
   .pin em { display: none; }
   .pin { padding: 4px; }
+  .pin.pin-mob-label { padding: 4px 10px 4px 4px; }
+  .pin.pin-mob-label em { display: inline; font-size: 11px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) { .pin span { animation: none !important; } }
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {

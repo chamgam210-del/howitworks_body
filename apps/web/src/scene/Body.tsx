@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { shellMat, skinRaycast } from '../materials'
+import { shellMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { Eye } from './Eye'
 import { Arm } from './Arm'
@@ -32,13 +32,15 @@ function childHeadGeo() {
 
 function Leg({ side, skin, shorts, shoes, sock }: { side: 1 | -1; skin: THREE.Material; shorts: THREE.Material; shoes: THREE.Material; sock: THREE.Material }) {
   const root = useRef<THREE.Group>(null!)
+  const sleeve = useRef<THREE.Mesh>(null!)
   useFrame(() => {
     const w = Math.sin(life.t * 1.05 + side * 0.8) * 0.035 * life.breath
     root.current.rotation.x = w
+    if (sleeve.current) sleeve.current.visible = world.peel <= 0.22
   })
   return (
     <group ref={root} position={[side * 0.19, 0.72, side * 0.02]} rotation={[0, -side * 0.03, side * 0.035]}>
-      <mesh position={[0, 0.02, 0.012]} scale={[0.96, 1.05, 0.9]} raycast={skinRaycast}>
+      <mesh ref={sleeve} position={[0, 0.02, 0.012]} scale={[0.96, 1.05, 0.9]} raycast={skinRaycast}>
         <capsuleGeometry args={[0.07, 0.72, 18, 36]} />
         <primitive object={skin} attach="material" />
       </mesh>

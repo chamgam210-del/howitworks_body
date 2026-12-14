@@ -42,6 +42,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const bicep = useRef<THREE.Mesh>(null!)
   const tricep = useRef<THREE.Mesh>(null!)
   const fore = useRef<THREE.Mesh>(null!)
+  const skinSleeve = useRef<THREE.Mesh>(null!)
 
   const m = useMemo(
     () => ({
@@ -93,6 +94,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
     for (const im of bloodRefs.current) {
       if (im) im.visible = peeled || st.part === 'arm'
     }
+    if (skinSleeve.current) skinSleeve.current.visible = world.peel <= 0.22
     const hinge = flexing && st.sub === 'bones'
     m.joint.userData.mult = hinge ? 1 : 0.15
     m.joint.emissiveIntensity = hinge ? 0.35 + 0.25 * Math.sin(life.t * 3) : 0.1
@@ -156,7 +158,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <sphereGeometry args={[0.095, 22, 16]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh position={[0, -0.36, 0.018]} scale={[0.96, 1.75, 0.9]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+      <mesh ref={skinSleeve} position={[0, -0.36, 0.018]} scale={[0.96, 1.75, 0.9]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
         <capsuleGeometry args={[0.076, 0.82, 16, 32]} />
         <primitive object={skin} attach="material" />
       </mesh>
