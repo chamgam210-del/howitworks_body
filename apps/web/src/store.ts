@@ -110,7 +110,8 @@ export const useStore = create<State>((set, get) => ({
   },
   setSub: (sub) => {
     const common: Record<string, string> = {
-      cornea: '💎 The cornea bends light first — tap Flashlight and watch the yellow rays sharpen!',
+      cornea: '💎 Cornea glows here — try **Pupil & iris** + Flashlight to see the pupil pin down.',
+      pupil: '⚫ Flashlight shrinks the pupil — cornea dome glows in the background too.',
       lens: '🔍 The lens fine-tunes focus — watch it gently pulse while this chip is open.',
       nephron: '🔬 Nephrons are tiny filter coils — peek inside kidneys to see the glomerulus glow.',
       hemispheres: '🌓 Pink and blue halves are our cartoon split — real brains are diverse; watch them glow when this chip is open.',
@@ -121,7 +122,8 @@ export const useStore = create<State>((set, get) => ({
       ears: { balance: '🌀 Inner-ear fluid sloshes harder when you Jump! — that is your tilt sense.' },
       tummy: {
         gut: '🌀 Gut waves speed up while Tummy is open — that squeeze is peristalsis.',
-        stomach: '🥣 Press Jump! for a silly burp bubble rising toward your mouth.',
+        stomach: '🥣 Green peristalsis ripples preview below — open Intestines for the full squeeze wave.',
+        gut: '🌀 Peristalsis wave is strongest here — you saw a preview on Stomach too.',
         pancreas: '🍬 Golden bridge = insulin heading to Hormones — press Jump! for a post-snack sugar rush.',
       },
       brain: { balance: '🎳 Brain + inner ear + vision team up for balance — try Jump! with Ears open too.' },

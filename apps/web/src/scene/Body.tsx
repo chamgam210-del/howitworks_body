@@ -9,7 +9,7 @@ import { hover, unhover, outsideTap } from './common'
 
 const SKIN = '#f4d0b8'
 const SHIRT = '#529af6'
-const SHORTS = '#3f6ec8'
+const SHORTS = '#406ec9'
 const SHOES = '#e85a72'
 const HAIR = '#3c2818'
 

@@ -109,12 +109,12 @@
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press Flashlight and watch the yellow rays sharpen; open this chip to see the dome glow."
+        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Press Flashlight and watch the yellow rays sharpen; open this chip to see the dome glow. The pupil stays a little wider here — switch to **Pupil & iris** and Flashlight to see it pin down."
       ],
       [
         "pupil",
         "Pupil & iris",
-        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight!"
+        "The iris is a muscle ring that widens or narrows the pupil — your built-in brightness slider. Bright light: small pupil protects the retina. Dim light: big pupil gathers more photons. Try the flashlight! The clear cornea dome glows in the background — same team as **Cornea**."
       ],
       [
         "lens",
@@ -337,12 +337,12 @@
       [
         "stomach",
         "Stomach",
-        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia)."
+        "Acid and pepsin begin protein digestion; churning turns food into chyme. The stomach lining protects itself with mucus — the wobble here is our cartoon mixer. Food arrives as a chewed bolus from the Mouth chew animation above. Press Jump! for a silly burp bubble riding back toward your mouth (gas escapes the cardia). Green **peristalsis** ripples preview on the intestines below."
       ],
       [
         "gut",
         "Intestines",
-        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil even before you open this chip. Large intestine pulls out water and hosts helpful bacteria."
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. The wave is faint on **Stomach** too. Large intestine pulls out water and hosts helpful bacteria."
       ],
       [
         "liver",

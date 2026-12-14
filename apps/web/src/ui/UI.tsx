@@ -10,6 +10,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🦵 Reflex on Arm', part: 'arm', sub: 'nerves', handoff: '🦵 Press Jump! — same reflex arc as Nerves → Reflex.', armSide: 1 },
   { label: '💧 Water budget', part: 'kidneys', sub: 'adh', handoff: '🏜️ ADH reclaims water — open Skin → Sweat to see the other side.' },
   { label: '🔁 Two loops', part: 'heart', sub: 'circulation', handoff: '🔁 Blue loop + airway bubbles — try Lungs → Airways next.' },
+  { label: '🥣 Stomach + gut wave', part: 'tummy', sub: 'stomach', handoff: '🌀 Peristalsis preview on the coil — open Intestines chip next.' },
 ]
 import { unlockAudio } from '../audio'
 import { canSpeak, speak, speakSampleFor, stopSpeaking, getVoice, setVoice, listVoices, preloadNarration, type VoiceId } from '../narration'
@@ -540,6 +541,48 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
         }),
     })
   }
+  if (part === 'eye' && sub === 'cornea') {
+    links.push(
+      {
+        key: 'pupil-team',
+        label: '↗ Pair: Pupil & iris',
+        onClick: () => st().setSub('pupil'),
+      },
+      {
+        key: 'flash-cornea',
+        label: useStore.getState().flash ? '↗ Flashlight on' : '↗ Try Flashlight',
+        onClick: () => useStore.setState({ flash: true, handoff: '🔦 Watch rays sharpen and pupil shrink on Pupil chip too.' }),
+      },
+    )
+  }
+  if (part === 'eye' && sub === 'pupil') {
+    links.push(
+      {
+        key: 'cornea-team',
+        label: '↗ Pair: Cornea dome',
+        onClick: () => st().setSub('cornea'),
+      },
+      {
+        key: 'flash-pupil',
+        label: useStore.getState().flash ? '↗ Flashlight on' : '↗ Try Flashlight',
+        onClick: () => useStore.setState({ flash: true, handoff: '🔦 Iris pins the pupil — cornea stays lit in back.' }),
+      },
+    )
+  }
+  if (part === 'tummy' && sub === 'stomach') {
+    links.push({
+      key: 'gut-wave',
+      label: '↗ Scroll: Intestines chip',
+      onClick: () => st().setSub('gut'),
+    })
+  }
+  if (part === 'tummy' && sub === 'gut') {
+    links.push({
+      key: 'stomach-prev',
+      label: '↗ Preview was on Stomach',
+      onClick: () => st().setSub('stomach'),
+    })
+  }
   if (part === 'ears' && (sub === 'cochlea' || sub === 'brain')) {
     links.push(
       {
@@ -573,7 +616,7 @@ function SubCrossLinks({ part, sub }: { part: Part; sub: string | null }) {
   )
 }
 
-function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, visited: Part[], next: Part | null): string | null {
+function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolean, soundOn: boolean, flashOn: boolean, visited: Part[], next: Part | null): string | null {
   if (part === 'body') {
     if (excite && !inside) return 'Whoa, faster! Press Look inside to see why. 🔍'
     if (excite && inside) return 'Tap the Heart to see it race! ❤️'
@@ -587,7 +630,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (!sub) return `Tap a part of the ${PARTS[part].title.toLowerCase()} to learn more. When you're ready, press Next! ➜`
   if (part === 'blood' && sub === 'platelets' && !excite) return 'Press Jump! to watch green defenders chase the red germ on the loop. 🩹'
   if (part === 'blood' && sub === 'capillaries') return 'Faint green motes preview lymph drainage — use the Lymph cross-link below. 💧'
-  if (part === 'tummy' && sub === 'stomach' && !excite) return 'Press Jump! for a silly burp bubble rising toward your mouth. 🥣'
+  if (part === 'tummy' && sub === 'stomach' && !excite) return 'Green peristalsis ripples below — Jump! for burp or open Intestines chip. 🥣'
   if (part === 'tummy' && sub === 'pancreas' && !excite) return 'Press Jump! to swell the pancreas — cartoon post-snack sugar rush. 🍬'
   if (part === 'blood' && sub === 'cells') return 'Gold motes preview hormones in plasma — use the Hormones cross-link. 💌'
   if (part === 'blood' && !sub) return 'Try the Capillaries + Lymph pair — delivery, leak, then drain-back. 🕸️'
@@ -603,6 +646,7 @@ function hintFor(part: Part, sub: string | null, inside: boolean, excite: boolea
   if (part === 'ears' && sub === 'cochlea' && !soundOn) return 'Turn Sounds on — watch the yellow stem to the brain. 🐚'
   if (part === 'blood' && sub === 'pulmonary') return 'Same loop previewed on Heart → Two loops — cells race blue to lungs. 🫁'
   if (part === 'ears' && sub === 'drum' && !soundOn) return 'Tap Sounds — drums and waves sync with heartbeat ripples. 🔔'
+  if (part === 'eye' && (sub === 'cornea' || sub === 'pupil') && !flashOn) return 'Tap Flashlight — rays sharpen; pupil pins on Pupil & iris. 🔦'
   return null
 }
 
@@ -636,7 +680,7 @@ export function UI() {
   const visited = useStore((s) => s.visited)
   const handoff = useStore((s) => s.handoff)
   const next = st.nextPart()
-  const hintRaw = hintFor(part, sub, inside, excite, sound, visited, next)
+  const hintRaw = hintFor(part, sub, inside, excite, sound, flash, visited, next)
   const [hintGone, setHintGone] = useState(false)
   const [handoffGone, setHandoffGone] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)

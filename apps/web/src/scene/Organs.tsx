@@ -414,6 +414,7 @@ function Gut() {
   const c2 = useMemo(() => new THREE.Color('#ffb4a2'), [])
   const tmpC = useMemo(() => new THREE.Color(), [])
   const burpOn = useStore((s) => s.part === 'tummy' && s.sub === 'stomach' && s.excite)
+  const periPreview = useStore((s) => s.part === 'tummy' && (s.sub === 'stomach' || s.sub === 'gut'))
   useFrame((_, dt) => {
     const st = useStore.getState()
     const burp = st.part === 'tummy' && st.sub === 'stomach' && st.excite
@@ -449,9 +450,13 @@ function Gut() {
       }
       bileIM.current.instanceMatrix.needsUpdate = true
     }
-    const tummy = useStore.getState().part === 'tummy'
-    const waveSpd = tummy ? 4.4 : 3.2
-    linkMat.emissiveIntensity = tummy ? 0.35 + 0.15 * Math.sin(life.t * 2) : 0.2
+    const gutFull = st.part === 'tummy' && st.sub === 'gut'
+    const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
+    const tummy = st.part === 'tummy'
+    const waveSpd = gutFull ? 4.65 : stomachPrev ? 3.95 : tummy ? 3.25 : 3.2
+    linkMat.emissiveIntensity = gutFull ? 0.45 + 0.18 * Math.sin(life.t * 2) : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) : tummy ? 0.3 : 0.2
+    linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : tummy ? 0.45 : 0.35
+    const sqDepth = stomachPrev ? 0.52 : gutFull ? 0.5 : 0.45
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
       curve.getPointAt(u, pt)
@@ -459,7 +464,7 @@ function Gut() {
       dummy.position.copy(pt)
       dummy.quaternion.setFromUnitVectors(V(0, 1, 0), tan)
       const squeeze = 0.5 + 0.5 * Math.sin(i * 0.55 - life.t * waveSpd)
-      const r = 0.032 * (1.15 - 0.45 * squeeze)
+      const r = 0.032 * (1.15 - sqDepth * squeeze)
       dummy.scale.set(r * 1.3, 0.0235 * (0.9 + 0.5 * squeeze), r * 1.3)
       dummy.updateMatrix()
       links.current.setMatrixAt(i, dummy.matrix)
@@ -498,7 +503,7 @@ function Gut() {
       <instancedMesh ref={links} args={[undefined, undefined, N]} material={linkMat} frustumCulled={false} onClick={tap} onPointerOver={hover} onPointerOut={unhover}>
         <icosahedronGeometry args={[1, 1]} />
       </instancedMesh>
-      <Pulses curve={curve} count={5} speed={0.08} size={0.02} color="#7bd34a" sys="gut" />
+      <Pulses curve={curve} count={periPreview ? 6 : 4} speed={periPreview ? 0.11 : 0.06} size={periPreview ? 0.021 : 0.016} color="#7bd34a" sys="gut" />
       {burpOn ? (
         <Pulses
           poly={[V(0.12, 1.64, 0.08), V(0.1, 1.92, 0.16), V(0.07, 2.28, 0.26), V(0.05, 2.55, 0.32)]}

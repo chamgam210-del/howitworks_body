@@ -56,15 +56,18 @@ export function Eye({ x }: { x: number }) {
     const g = life.gaze
     ball.current.rotation.set(-g[1] * 0.5, g[0] * 0.7, 0)
     lid.current.rotation.x = -1.1 + (1.1 + 0.5) * life.blink
-    const target = st.flash ? 0.32 : 0.82 + 0.04 * Math.sin(life.t * 1.2)
+    const corneaTeach = st.part === 'eye' && st.sub === 'cornea'
+    const pupilTeach = st.part === 'eye' && st.sub === 'pupil'
+    const target = st.flash ? 0.32 : pupilTeach ? 0.68 : corneaTeach ? 0.88 : 0.82 + 0.04 * Math.sin(life.t * 1.2)
     const s = pupil.current.scale.x + (target - pupil.current.scale.x) * (1 - Math.exp(-dt * 5))
     pupil.current.scale.setScalar(s)
     pupil.current.position.z = R * 1.022 * (1 - s)
     const teachRay = st.part === 'eye' && (!st.sub || st.sub === 'cornea' || st.sub === 'lens' || st.sub === 'pupil')
-    const rayOn = st.flash || teachRay
-    m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : 0.85) : 0.15
-    m.cornea.userData.mult = st.part === 'eye' && st.sub === 'cornea' ? 1 : 0.55
-    m.cornea.emissiveIntensity = st.flash ? 0.45 : 0.2
+    const rayOn = st.flash || teachRay || pupilTeach
+    m.ray.userData.mult = rayOn ? (st.flash ? 1.2 : pupilTeach ? 0.42 : 0.85) : 0.15
+    m.cornea.userData.mult = corneaTeach ? 1 : pupilTeach ? 0.78 : 0.55
+    m.cornea.emissiveIntensity = st.flash ? 0.45 : corneaTeach ? 0.38 : pupilTeach ? 0.3 : 0.2
+    m.iris.emissiveIntensity = pupilTeach ? 0.15 + 0.1 * Math.sin(life.t * 2) : 0.08
     lensRef.current.scale.z = 0.45 + (st.sub === 'lens' ? 0.12 * Math.sin(life.t * 1.5) : 0)
   })
 
