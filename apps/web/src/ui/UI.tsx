@@ -448,7 +448,7 @@ function Welcome({ onVoice }: { onVoice: () => void }) {
 }
 
 function HandoffBanner({ text }: { text: string }) {
-  return <div className="handoff" role="status">{text}</div>
+  return <div className="handoff" role="status">{richHint(text)}</div>
 }
 
 function richHint(text: string): ReactNode {
@@ -3559,8 +3559,8 @@ export function UI() {
   const [cardOpen, setCardOpen] = useState(false)
   const [voiceOpen, setVoiceOpen] = useState(false)
   useEffect(() => {
-    const hasSubs = PARTS[part].subs.length > 0
-    setCardOpen(!focused || hasSubs)
+    // Default expanded when switching parts so kids/parents see the blurb without an extra tap.
+    setCardOpen(true)
   }, [focused, part, sub])
   useEffect(() => {
     if (welcome) {
