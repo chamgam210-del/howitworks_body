@@ -47,7 +47,7 @@
       [
         "arteries",
         "Arteries",
-        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Heart → **Ventricles** or Muscles → **Cardiac** previews the squeeze. **Jump!** from Cardiac or here fires a red surge through the body loops — same beat as the ventricles."
+        "Arteries carry blood away from the heart under pressure. Systemic arteries (here in warm red) feed organs and muscles; the left ventricle does the heavy pushing. Blood → **Capillaries** extends a red+pink **mesh leg** into the hair-thin coil — HUD puff **mesh leg**. Heart → **Ventricles** still previews the squeeze. **Jump!** fires a red surge through the body loops."
       ],
       [
         "veins",
@@ -72,7 +72,7 @@
       [
         "capillaries",
         "Capillaries",
-        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Muscles → **Smooth** and Tummy → **Intestines** preview red+green belly delivery zips — HUD puff **mesh delivery**. Kidneys → **Nephron** still sends steady pink glomerulus pulses; press **Jump!** for green waste zips racing capillary mesh → nephron knob."
+        "Capillaries are hair-thin vessels where oxygen and nutrients leave the blood for cells, and waste hops back in. One cell is often only one capillary width away — open this chip to see the fuzzy mesh light up. Blood → **Arteries** feeds red **mesh leg** zips into the coil. Tummy → **Intestines** adds orange absorb + green **waste return** arcs — puff **waste return** on Gut. Kidneys → **Nephron** still sends pink glomerulus pulses; **Jump!** races green waste zips to the nephron knob."
       ],
       [
         "lymph",
@@ -124,7 +124,7 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **Flashlight** on this chip (or Brain → **Memory**) sends glare zips along the optic nerve — a cartoon afterimage into memory. Brain → **Memory** and **Two halves** still feed steady gold recall arcs."
+        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. Eye → **Cornea** adds a pale **ray trace out** back toward the front of the eye — pedagogy for the light path you already bent inward. **Flashlight** still sends glare zips into memory. Brain → **Memory** feeds steady gold recall arcs."
       ]
     ]
   },
@@ -150,7 +150,7 @@
       [
         "balance",
         "Semicircular canals",
-        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. **Cochlea** previews a slow yellow hearing stem beside the purple canal bridge — hearing and balance share the inner ear."
+        "Three fluid-filled loops detect rotation of your head. When you spin, fluid lags behind and bends hair cells — that is why the world keeps swirling after a merry-go-round. Open this chip or Jump! to see the loops sway and blue fluid slosh. Brain → **Cerebellum** adds purple **balance coach** zips from canal to coach knob — puff **spin coach** on Jump!. **Cochlea** still previews the yellow hearing stem."
       ],
       [
         "brain",
@@ -207,7 +207,7 @@
       [
         "smooth",
         "Smooth",
-        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Watch the belly band ripple with **breaths/min**. Blood → **Capillaries** brightens the belly nutrient mesh — puff **cap mesh preview**. Blood → **Veins** still previews sluggish blue return after digestion."
+        "Smooth muscle lines organs like the stomach and intestines. It squeezes in slow waves (peristalsis) without you thinking — pairs with the Lungs diaphragm for breathing out. Tummy → **Pancreas** sends gold hormone waves into the belly band after a meal — puff **post-meal wave**. Blood → **Capillaries** still brightens nutrient mesh preview. Blood → **Veins** previews sluggish blue return."
       ],
       [
         "fiber",
@@ -269,7 +269,7 @@
       [
         "cerebellum",
         "Cerebellum",
-        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! and works with your inner ear Balance chip. Nerves → **Reflex arc** sends faster purple timing zips down to the arm shortcut — open either chip to see the coach trail."
+        "The cerebellum at the back fine-tunes movement and balance — like a coach correcting your form. It wobbles when you Jump! Ears → **Semicircular canals** drives purple **canal coach** zips into this knob — puff **canal coach**. Nerves → **Reflex arc** still sends faster timing zips to the arm shortcut."
       ]
     ]
   },
@@ -311,7 +311,7 @@
       [
         "thyroid",
         "Thyroid",
-        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Hormones → **Chemical signals** adds gold→pink broadcast zips and HUD **throttle**. Heart → **Two loops** and Blood → **Cells** share warmer metabolic HUD tint. Skin → **Melanin** adds a golden sun-vitamin arc without Jump!."
+        "The thyroid in your neck releases thyroxine, which sets your metabolic throttle — how fast cells burn fuel. Too much feels jittery; too little feels sluggish. Iodine from food (and toothpaste!) feeds thyroid hormone — Mouth → **Teeth** still lights pink iodine. Skin → **Melanin** extends dual sun↔neck vitamin arcs — melanin granules swell on this chip too. Heart → **Two loops** and Blood → **Cells** share metabolic HUD tint. Hormones → **Chemical signals** adds broadcast zips."
       ],
       [
         "adrenal",
@@ -342,7 +342,7 @@
       [
         "gut",
         "Intestines",
-        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Mouth → **Chew** or **Teeth** sends orange bolus motes that chain into green peristalsis here and on **Stomach**. Blood → **Veins** catches slow blue return traffic after a meal. Large intestine pulls out water and hosts helpful bacteria."
+        "Small intestine: most nutrients absorb into capillaries. Smooth muscle peristalsis moves chyme along — watch the squeeze wave rip down the coil. Blood → **Capillaries** draws orange absorb zips plus green **waste return** — puff **waste return** on this chip. Tummy → **Pancreas** links gold **post-meal wave** into Muscles → **Smooth**. Blood → **Veins** still catches slow blue return after a meal."
       ],
       [
         "liver",
@@ -357,7 +357,7 @@
       [
         "pancreas",
         "Pancreas",
-        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast — Hormones → **Chemical signals** shows the steady golden bridge to mission control. Tummy → **Bile & gallbladder** extends duodenum drips + duct pulses — puff **enzyme meet**; yellow bile motes preview while you read enzymes."
+        "The pancreas squirts digestive enzymes into the small intestine and releases insulin when blood sugar rises after a meal. The gold pulses are our cartoon of insulin broadcast. Muscles → **Smooth** ripples faster with **post-meal wave** zips when this chip is open — no Jump! required. Tummy → **Bile & gallbladder** still teams at the duodenum — puff **enzyme meet**. Hormones → **Chemical signals** shows the steady bridge to mission control."
       ]
     ]
   },
@@ -424,7 +424,7 @@
       [
         "out",
         "Urethra",
-        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Open **Bladder** to see the balloon swell and ureter drips feeding it — same plumbing story from storage to exit. On this chip the HUD puff flips to **drain · %** while the cartoon bladder empties."
+        "The urethra carries urine out. Sphincter muscles control release — part learned control as you grow. Healthy pee means kidneys and plumbing did their job. Skin → **Sweat** pairs a cyan **water budget** arc — puff **cool budget** beside **drain · %** when the bladder empties. You lose water two ways: sweat and pee — simplified cartoon. **Bladder** still shows the swell and ureter drips."
       ]
     ]
   },
@@ -440,7 +440,7 @@
       [
         "sweat",
         "Sweat",
-        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** to heat up — watch the blue beads slide and the HUD puff read **cool**. Kidneys → **ADH & water** shows the other side of your water budget — breath icon dims and the puff says **conserve** while sweat says **budget**."
+        "Sweat glands dump water and salts to the surface; evaporation cools you. **Jump!** heats you up — puff **cool**. Kidneys → **Urethra** draws cyan budget zips toward the bladder exit — puff **water budget** vs pee **cool budget**. Kidneys → **ADH & water** still shows conserve **dry mouth** when you save water."
       ],
       [
         "melanin",

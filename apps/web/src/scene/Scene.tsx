@@ -180,11 +180,17 @@ function Driver() {
       else if (st.part === 'tummy' && st.sub === 'bile') puff.textContent = '🍋 emulsify team'
       else if (st.part === 'tummy' && st.sub === 'pancreas') puff.textContent = '⚗️ enzyme meet'
       else if (st.part === 'skin' && st.sub === 'melanin') puff.textContent = st.excite ? '☀️ UV shield' : '☀️ vitamin trail'
+      else if (st.part === 'tummy' && st.sub === 'gut') puff.textContent = '🔄 waste return'
+      else if (st.part === 'blood' && st.sub === 'arteries') puff.textContent = '🕸️ mesh leg'
+      else if (st.part === 'ears' && st.sub === 'balance') puff.textContent = st.excite ? '🤸 spin coach' : '🤸 balance coach'
+      else if (st.part === 'brain' && st.sub === 'cerebellum') puff.textContent = '🤸 canal coach'
+      else if (st.part === 'skin' && st.sub === 'sweat') puff.textContent = st.excite ? '💦 cool' : '💦 water budget'
+      else if (st.part === 'muscles' && st.sub === 'smooth') puff.textContent = '🌊 post-meal wave'
+      else if (st.part === 'eye' && st.sub === 'retina') puff.textContent = '↩️ ray trace out'
       else if (st.part === 'nerves' && st.sub === 'reflex')
         puff.textContent = life.blink > 0.35 ? '👁 blink arc' : st.excite ? '⚡ reflex zip' : '⚡ reflex ready'
       else if (st.part === 'blood' && st.sub === 'capillaries') puff.textContent = '🕸️ mesh delivery'
-      else if (st.part === 'muscles' && st.sub === 'smooth') puff.textContent = '🕸️ cap mesh preview'
-      else if (st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')) puff.textContent = '🕸️ nutrient mesh'
+      else if (st.part === 'tummy' && st.sub === 'stomach') puff.textContent = '🕸️ nutrient mesh'
       else if (st.part === 'blood' && st.sub === 'lymph') puff.textContent = '💧 tonsil patrol'
       else if (st.part === 'mouth' && st.sub === 'chew') puff.textContent = '🛡️ tonsil gate'
       else if (st.part === 'ears' && st.sub === 'cochlea' && !st.sound) puff.textContent = '🎹 pitch map'
@@ -196,7 +202,11 @@ function Driver() {
       else if (st.part === 'kidneys' && st.sub === 'out') {
         const draining = life.bladderT % 1 >= 0.55
         const fillPct = Math.round(32 + 63 * life.bladder)
-        puff.textContent = draining ? `🚽 drain · ${100 - fillPct}%` : `🫧 hold · ${fillPct}%`
+        puff.textContent = draining
+          ? `🚽 drain · ${100 - fillPct}%`
+          : st.excite
+            ? '💦 cool · drain'
+            : `💦 cool budget · ${fillPct}%`
       } else if (st.part === 'kidneys' && st.sub === 'bladder')
         puff.textContent = `🫧 ${Math.round(32 + 63 * life.bladder)}%`
       else if (adhHUD && st.part === 'kidneys' && st.sub === 'adh') {

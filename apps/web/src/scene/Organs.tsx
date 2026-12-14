@@ -1349,6 +1349,23 @@ function MotorMemoryLink() {
   )
 }
 
+function InsulinSmoothWaveLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const panc = part === 'tummy' && sub === 'pancreas'
+  const smooth = part === 'muscles' && sub === 'smooth'
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  if (!panc && !smooth && !gut) return null
+  const belly = [V(-0.1, 1.62, 0.2), V(0.04, 1.58, 0.14), V(0.14, 1.64, 0.1), V(0.24, 1.72, 0.1)]
+  const spd = 0.12 + life.breath * 0.1 + (gut ? 0.04 : 0)
+  return (
+    <>
+      <Pulses poly={belly} count={panc && (smooth || gut) ? 6 : 5} speed={spd} size={0.012} color="#ffd43b" sys="hormones" />
+      <Pulses poly={belly} count={4} speed={spd * 0.85} size={0.011} color="#ff8787" sys="muscles" phase={0.38} />
+    </>
+  )
+}
+
 function PancreasInsulinLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -1445,6 +1462,7 @@ function Gut() {
       bileIM.current.instanceMatrix.needsUpdate = true
     }
     const gutFull = st.part === 'tummy' && st.sub === 'gut'
+    const capGutPrev = st.part === 'blood' && st.sub === 'capillaries'
     const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
     const bolusPrev = st.part === 'mouth' && (st.sub === 'chew' || st.sub === 'teeth')
     const salivaPrev = st.part === 'mouth' && (st.sub === 'saliva' || st.sub === 'chew')
@@ -1457,10 +1475,15 @@ function Gut() {
     const waveSpd = gutFull ? 4.65 : stomachPrev ? 3.95 : tummy ? 3.25 : 3.2
     const chewGut = bolusPrev && (gutFull || stomachPrev)
     linkMat.emissiveIntensity = gutFull
-      ? 0.45 + 0.18 * Math.sin(life.t * 2) + (chewGut ? 0.1 * life.chew : 0)
-      : stomachPrev ? 0.38 + 0.12 * Math.sin(life.t * 2) + (bolusPrev ? 0.08 * life.chew : 0)
-      : tummy ? 0.3 : 0.2
-    linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : bolusPrev ? 0.55 : tummy ? 0.45 : 0.35
+      ? 0.45 + 0.18 * Math.sin(life.t * 2) + (chewGut ? 0.1 * life.chew : 0) + (capGutPrev ? 0.08 : 0)
+      : stomachPrev
+        ? 0.38 + 0.12 * Math.sin(life.t * 2) + (bolusPrev ? 0.08 * life.chew : 0) + (capGutPrev ? 0.06 : 0)
+        : tummy
+          ? 0.3
+          : capGutPrev
+            ? 0.22 + 0.1 * Math.sin(life.t * 1.8)
+            : 0.2
+    linkMat.userData.mult = gutFull ? 1 : stomachPrev ? 0.7 : capGutPrev ? 0.62 : bolusPrev ? 0.55 : tummy ? 0.45 : 0.35
     const sqDepth = stomachPrev ? 0.52 : gutFull ? 0.5 : 0.45
     for (let i = 0; i < N; i++) {
       const u = (i + 0.5) / N
@@ -1534,6 +1557,7 @@ export function Organs() {
       <Blood />
       <Brain />
       <PancreasInsulinLink />
+      <InsulinSmoothWaveLink />
       <GlomerulusCapillaryLink />
       <PlateletFilterLink />
       <NephronCapillaryNutrientLink />

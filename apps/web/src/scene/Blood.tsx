@@ -285,6 +285,39 @@ function ImmuneTraffic() {
   )
 }
 
+function GutCapillaryWasteLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const gut = part === 'tummy' && (sub === 'gut' || sub === 'stomach')
+  const cap = part === 'blood' && sub === 'capillaries'
+  const veins = part === 'blood' && sub === 'veins'
+  if (!gut && !cap && !veins) return null
+  const absorb = [V(0.14, 1.64, 0.1), V(0.22, 1.72, 0.1), V(0.28, 1.74, 0.12)]
+  const waste = [V(0.28, 1.74, 0.12), V(0.12, 1.66, 0.08), V(-0.04, 1.62, 0.06)]
+  const team = gut || cap
+  return (
+    <>
+      <Pulses poly={absorb} count={team ? 6 : 4} speed={gut ? 0.14 : 0.11} size={0.012} color="#ffa94d" sys="gut" />
+      <Pulses poly={waste} count={cap || veins || gut ? 5 : 3} speed={0.12} size={0.011} color="#69db7c" sys="vessels" phase={0.32} />
+    </>
+  )
+}
+
+function ArteryCapillaryMeshLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const art = part === 'blood' && sub === 'arteries'
+  const cap = part === 'blood' && sub === 'capillaries'
+  if (!art && !cap) return null
+  const leg = [V(0.14, 1.98, 0.02), V(0.18, 1.9, 0.05), V(0.24, 1.82, 0.09), V(0.28, 1.74, 0.12)]
+  return (
+    <>
+      <Pulses poly={leg} count={art || cap ? 6 : 4} speed={0.24 + life.vent * 0.2} size={0.014} color="#ff4a4a" sys="vessels" />
+      <Pulses poly={leg} count={5} speed={0.15 + life.vent * 0.1} size={0.011} color="#ffa8a8" sys="vessels" phase={0.28} />
+    </>
+  )
+}
+
 function CapillarySmoothLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -647,22 +680,23 @@ function CapillaryMesh() {
   useFrame(() => {
     const st = useStore.getState()
     const on = st.part === 'blood' && st.sub === 'capillaries'
+    const artPrev = st.part === 'blood' && st.sub === 'arteries'
     const smoothPrev = st.part === 'muscles' && st.sub === 'smooth'
     const gutPrev = st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')
     const filterLink = st.part === 'kidneys' && (st.sub === 'filter' || st.sub === 'nephron')
     const nephron = st.part === 'kidneys' && st.sub === 'nephron'
     const capJump = st.excite && (on || filterLink || nephron)
-    mat.userData.mult = on ? 1 : smoothPrev || gutPrev ? 0.68 : filterLink ? 0.52 : 0.12
+    mat.userData.mult = on ? 1 : artPrev ? 0.72 : smoothPrev || gutPrev ? 0.68 : filterLink ? 0.52 : 0.12
     mat.emissiveIntensity = capJump
       ? 0.34 + 0.2 * life.excite + 0.1 * Math.sin(life.t * 4)
-      : on && (smoothPrev || gutPrev)
-        ? 0.32 + 0.14 * Math.sin(life.t * 2.2)
+      : on && (artPrev || smoothPrev || gutPrev)
+        ? 0.34 + 0.14 * Math.sin(life.t * 2.2)
         : nephron || on
           ? 0.28 + 0.15 * Math.sin(life.t * 2.5)
           : filterLink
             ? 0.22
-            : smoothPrev || gutPrev
-              ? 0.2 + 0.1 * Math.sin(life.t * 1.8)
+            : artPrev || smoothPrev || gutPrev
+              ? 0.22 + 0.1 * Math.sin(life.t * 1.8)
               : 0.15
     if (!im.current) return
     const t = life.t
@@ -695,6 +729,8 @@ export function Blood() {
         <CircuitView key={i} c={c} />
       ))}
       <CapillaryMesh />
+      <ArteryCapillaryMeshLink />
+      <GutCapillaryWasteLink />
       <CapillarySmoothLink />
       <LymphSalivaLink />
       <HormonePlasmaPreview />

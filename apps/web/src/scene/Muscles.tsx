@@ -23,9 +23,13 @@ export function Muscles() {
   useFrame(() => {
     const st = useStore.getState()
     const flex = 0.85 + 0.2 * life.flex + (st.excite ? 0.15 * life.bounce : 0)
-  const breath = 1 + 0.12 * life.breath
+    const breath = 1 + 0.12 * life.breath
+    const pancPrev = st.part === 'tummy' && st.sub === 'pancreas'
+    const gutPrev = st.part === 'tummy' && (st.sub === 'gut' || st.sub === 'stomach')
     chest.current.scale.set(0.5 * flex, 0.35 * breath, 0.22)
-    const gutSqueeze = 0.5 + 0.5 * Math.sin(life.t * 3.2)
+    const mealWave = pancPrev || gutPrev
+    const waveSpd = mealWave ? 3.8 : 3.2
+    const gutSqueeze = 0.5 + 0.5 * Math.sin(life.t * waveSpd)
     abs.current.scale.set(0.42, 0.28 * (1.1 - 0.35 * gutSqueeze), 0.2)
     const stressCardiac =
       life.excite > 0.25 &&
@@ -39,7 +43,11 @@ export function Muscles() {
     heartMat.userData.mult = cardiacTeach ? 1 : 0.88
     const jointsPrev = st.part === 'bones' && st.sub === 'joints'
     const diaphLink =
-      (st.part === 'muscles' && st.sub === 'smooth') || (st.part === 'lungs' && st.sub === 'diaphragm') || jointsPrev
+      (st.part === 'muscles' && st.sub === 'smooth') ||
+      (st.part === 'lungs' && st.sub === 'diaphragm') ||
+      jointsPrev ||
+      pancPrev ||
+      gutPrev
     const diaphJump = st.excite && diaphLink
     gutMat.emissiveIntensity = diaphLink
       ? 0.3 + 0.25 * life.breath + (diaphJump ? 0.2 * life.excite : 0)

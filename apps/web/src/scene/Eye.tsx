@@ -114,6 +114,28 @@ function AdrenalPupilLink() {
   )
 }
 
+function RetinaCorneaRayLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const retina = part === 'eye' && sub === 'retina'
+  const cornea = part === 'eye' && sub === 'cornea'
+  const lens = part === 'eye' && sub === 'lens'
+  if (!retina && !cornea && !lens) return null
+  const backRay = [V(0, 0, -R * 0.93), V(0, 0, R * 0.05), V(0, 0, R * 0.44), V(0, 0, R + 0.38)]
+  const steady = retina || cornea || lens
+  return (
+    <Pulses
+      poly={backRay}
+      count={steady ? 5 : 3}
+      speed={retina ? 0.42 : 0.34}
+      size={0.01}
+      color="#fff9db"
+      sys="eyeOut"
+      phase={0.22}
+    />
+  )
+}
+
 function CorneaLensLink() {
   const part = useStore((s) => s.part)
   const sub = useStore((s) => s.sub)
@@ -340,6 +362,7 @@ export function Eye({ x }: { x: number }) {
           <primitive object={m.fovea} attach="material" />
         </mesh>
         <CorneaLensLink />
+        <RetinaCorneaRayLink />
         <AdrenalPupilLink />
         <ReflexPupilLink />
         <FlashRetinaMemoryLink />

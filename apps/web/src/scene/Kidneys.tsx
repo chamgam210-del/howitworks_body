@@ -6,6 +6,23 @@ import { life } from '../life'
 import { useStore } from '../store'
 import { V, hover, unhover, insideTap, Pulses } from './common'
 
+function UrethraSweatBudgetLink() {
+  const part = useStore((s) => s.part)
+  const sub = useStore((s) => s.sub)
+  const out = part === 'kidneys' && sub === 'out'
+  const sweat = part === 'skin' && sub === 'sweat'
+  const adh = part === 'kidneys' && sub === 'adh'
+  if (!out && !sweat && !adh) return null
+  const budget = [V(0, 1.12, 0.12), V(0.03, 1.45, 0.18), V(0.06, 1.72, 0.28), V(0.06, 1.82, 0.34)]
+  const team = out || sweat
+  return (
+    <>
+      <Pulses poly={budget} count={team ? 6 : adh ? 5 : 4} speed={out ? 0.17 : sweat ? 0.15 : 0.12} size={0.012} color="#9be7ff" sys="sweat" />
+      <Pulses poly={[V(0, 1.12, 0.12), V(0, 1.14, 0.14)]} count={out ? 4 : 2} speed={0.14} size={0.011} color="#e8b4f8" sys="kidneys" phase={0.45} />
+    </>
+  )
+}
+
 function Tube({ pts, r, mat, onClick }: { pts: THREE.Vector3[]; r: number; mat: THREE.Material; onClick?: (e: any) => void }) {
   const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, r, 5, false), [pts, r])
   return <mesh geometry={geo} material={mat} onClick={onClick} onPointerOver={hover} onPointerOut={unhover} />
@@ -76,11 +93,19 @@ export function Kidneys() {
     bladder.current.scale.set(s * 1.1, s, s * 0.85)
     const adh = part === 'kidneys' && sub === 'adh'
     const plumbing = part === 'kidneys' && (sub === 'bladder' || sub === 'out')
+    const sweatPrev = part === 'skin' && sub === 'sweat'
     const adhDim = adh && fill > 0.45
     bladderMat.emissiveIntensity = plumbing
       ? 0.15 + 0.45 * fill + (sub === 'out' ? 0.15 * Math.sin(life.t * 3) : 0)
       : adhDim ? 0.06 + 0.22 * fill : 0.08 + 0.35 * fill
-    tubeMat.emissiveIntensity = sub === 'out' ? 0.28 + 0.2 * Math.sin(life.t * 2.5) : plumbing ? 0.22 : 0.15
+    tubeMat.emissiveIntensity =
+      sub === 'out'
+        ? 0.28 + 0.2 * Math.sin(life.t * 2.5) + (sweatPrev ? 0.08 : 0)
+        : plumbing
+          ? 0.22
+          : sweatPrev
+            ? 0.18 + 0.1 * Math.sin(life.t * 2)
+            : 0.15
     const platePrev = part === 'blood' && sub === 'platelets'
     const lymphPrev = part === 'blood' && sub === 'lymph'
     const pitLink = part === 'hormones' && sub === 'pituitary'
@@ -145,6 +170,7 @@ export function Kidneys() {
       <mesh position={[0, 1.12, 0.12]} scale={[0.04, 0.06, 0.04]} material={tubeMat} onClick={peeTap}>
         <cylinderGeometry args={[1, 0.7, 1, 5]} />
       </mesh>
+      <UrethraSweatBudgetLink />
       {adhOn || sweatLink || pitPrev ? (
         <group onClick={adhTap} onPointerOver={hover} onPointerOut={unhover}>
           {adhOn || pitPrev ? (
