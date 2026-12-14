@@ -249,12 +249,17 @@
       [
         "lens",
         "Lens",
-        "The flexible lens changes shape (accommodation) so near and far objects both focus on the retina — like refocusing a magnifying glass. **Zonule fibers** **suspender web** tug the lens edge when **Ciliary body** squeezes — puff **focus fovea** / **fovea pin** with Flashlight."
+        "The flexible lens changes shape for near vs far focus. Peel the lens nest, then tap **Lens capsule** **clear bag** for the thin wrap — lens → capsule → zonules, one click each."
+      ],
+      [
+        "lenscapsule",
+        "Lens capsule",
+        "The lens capsule is a clear elastic bag around the lens — zonules clip onto its rim to tug focus. Peel the glassy **clear bag** shell; **Zonule fibers** **suspender web** still pull the edge — mesh nest, not a text dump."
       ],
       [
         "zonules",
         "Zonule fibers",
-        "Zonules are tiny ligaments from the ciliary body to the lens edge — they pull the lens into a fatter or flatter shape for near vs far focus. Peel the silver **suspender web** behind the iris; **Ciliary body** **focus crown** still pumps aqueous — puff **suspender web** / **aqueous drip**."
+        "Zonules are tiny ligaments from the ciliary body to the **Lens capsule** rim — they pull the lens fatter or flatter. Peel the silver **suspender web**; **Ciliary body** **focus crown** still pumps aqueous."
       ],
       [
         "fovea",
@@ -420,7 +425,12 @@
       [
         "basilar",
         "Basilar membrane",
-        "The basilar membrane is the spiral’s vibrating floor — stiff near the base for highs, floppy at the tip for lows. Peel the aqua **wave floor** under the **piano strip**; **Tectorial** **gel roof** shears above — one click per layer."
+        "The basilar membrane is the spiral’s vibrating floor — stiff near the base for highs, floppy at the tip for lows. Peel the aqua **wave floor**, then tap **Helicotrema** **tip vent** at the spiral tip — floor → tip vent, one nest."
+      ],
+      [
+        "helicotrema",
+        "Helicotrema",
+        "The helicotrema is the tiny tip opening where scala vestibuli meets scala tympani — perilymph turns the corner at the spiral’s end. Peel the mint **tip vent** bead at the cochlea apex; **Basilar** **wave floor** still carries the pitch map below."
       ],
       [
         "haircells",
@@ -531,7 +541,12 @@
       [
         "periodontal",
         "Periodontal ligament",
-        "The periodontal ligament is a springy fiber hammock that holds each tooth root in its socket — it cushions bite shock. Peel the tan **root hammock** threads under **Gingiva** **gum cuff**; **Pulp** still glows inside the tooth."
+        "The periodontal ligament is a springy fiber hammock that holds each tooth root in its socket. Peel tan **root hammock**, then tap **Cementum** **root coat** on the root surface — hammock → coat, one nest."
+      ],
+      [
+        "cementum",
+        "Cementum",
+        "Cementum is a thin mineral coat on tooth roots — periodontal fibers plug into it like anchors in plaster. Peel the ivory **root coat** under **Periodontal** **root hammock**; **Pulp** still glows deeper inside."
       ],
       [
         "enamel",
@@ -789,7 +804,12 @@
       [
         "brainstem",
         "Brainstem",
-        "Medulla, pons, and midbrain form the brainstem — breathing, heartbeat, swallow timing, and cranial-nerve exits. Peel the tan **stem trunk** at **Head senses** stem hub; **Vagus** / **Accessory** zips branch here — puff **stem split** / **wander calm**."
+        "Medulla, pons, and midbrain form the brainstem. Peel the tan **stem trunk**, then tap **Medulla** **breath knob** for the lowest auto-pilot slab — stem → medulla, one click."
+      ],
+      [
+        "medulla",
+        "Medulla oblongata",
+        "The medulla is the lowest brainstem slab — it keeps breathing and heart rhythm going without you thinking. Peel the coral **breath knob** under **Brainstem** **stem trunk**; **Vagus** **wander calm** still exits nearby."
       ]
     ]
   },
