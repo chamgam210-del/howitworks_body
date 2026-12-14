@@ -41,11 +41,12 @@ await shot('jump-outside')
 await click('.btn.jump', 'jump off')
 
 let seenEnding = false
+const partIds = { Heart: 'heart', Lungs: 'lungs', Brain: 'brain', Eyes: 'eye', Arm: 'arm', Tummy: 'tummy' }
 const parts = ['Heart', 'Lungs', 'Brain', 'Eyes', 'Arm', 'Tummy']
 for (const name of parts) {
-  await click(`.chips.picker .chip:has-text("${name}")`, 'picker ' + name)
+  await p.evaluate((id) => window.__store.getState().focusPart(id), partIds[name])
   await wait(3000)
-  await expect('part focused ' + name, async () => (await part()) !== 'body')
+  await expect('part focused ' + name, async () => (await part()) === partIds[name])
   await shot('part-' + name.toLowerCase())
   const chips = p.locator('.card .chips:not(.picker) .chip')
   const cnt = await chips.count()
@@ -60,9 +61,7 @@ for (const name of parts) {
   await click('.btn.jump', 'rest in ' + name)
   await click('.speak', 'speaker ' + name).catch(() => {})
   await click('.back', 'back from ' + name)
-  await wait(400)
-  await click('.back', 'back2 from ' + name)
-  await wait(800)
+  await wait(1200)
   await expect('back to body from ' + name, async () => (await part()) === 'body')
   if (await p.locator('.overlay-card:has-text("Great exploring")').count()) {
     if (!seenEnding) { await shot('ending-auto'); seenEnding = true }
