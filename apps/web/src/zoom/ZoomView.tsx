@@ -9,7 +9,7 @@ import { NoseFocus, NoseStage, SniffStage } from './NoseStage'
 import { ChewStage, MouthFocus, MouthStage } from './MouthStage'
 import { EarFocus, EarStage } from './EarStage'
 import { speak, stopSpeaking } from '../narration'
-import { ChestStage } from './ChestStage'
+import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
 import { ArmStage } from './ArmStage'
@@ -18,7 +18,10 @@ import { PinLabels, PinProjector } from './kit'
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
 
 const CAMS: Record<Stage, Cam> = {
-  chest: { pos: [0.45, 0.35, 5.0], target: [0, 0.1, 0] },
+  chest: { pos: [0.35, 1.5, 1.55], target: [0.02, 1.52, 0.12] },
+  breathe: { pos: [0.1, 0.12, 2.7], target: [0.0, 0.05, 0] },
+  ribs: { pos: [-0.35, 0.25, 1.45], target: [-0.2, 0.2, 0] },
+  lungs: { pos: [-0.25, 0.08, 1.35], target: [-0.25, 0.05, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
   eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
@@ -112,7 +115,12 @@ function StageModel({ stage }: { stage: Stage }) {
   const into = useZoom((s) => s.into)
   switch (stage) {
     case 'chest':
-      return <ChestStage onHeart={() => into('heart')} />
+      return <ChestStage onPart={(s) => into(s)} />
+    case 'breathe':
+      return <BreatheStage onPart={(s) => into(s)} />
+    case 'ribs':
+    case 'lungs':
+      return <ChestFocus part={stage} />
     case 'heart':
       return <HeartStage />
     case 'head':
@@ -195,6 +203,11 @@ export function ZoomView() {
   const into = useZoom((s) => s.into)
   const stage = path[path.length - 1]
   const narration: Partial<Record<Stage, [string, string | null]>> = {
+    chest: ['lungs', 'chest'],
+    breathe: ['lungs', 'breathe'],
+    ribs: ['lungs', 'ribs'],
+    lungs: ['lungs', 'fill'],
+    heart: ['heart', 'pump'],
     eye: ['eye', null],
     sight: ['eye', null],
     cornea: ['eye', 'cornea'],
@@ -290,7 +303,7 @@ export function ZoomView() {
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent' || stage === 'mouth' || stage === 'chew' || stage === 'teeth' || stage === 'tongue' || stage === 'spit' || stage === 'swallow'
+              {stage === 'chest' || stage === 'breathe' || stage === 'ribs' || stage === 'lungs' || stage === 'heart' || stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent' || stage === 'mouth' || stage === 'chew' || stage === 'teeth' || stage === 'tongue' || stage === 'spit' || stage === 'swallow'
                 ? '▶ Play'
                 : '🔊 Hear it'}
             </button>

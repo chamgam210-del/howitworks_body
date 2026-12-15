@@ -93,6 +93,11 @@
         "lymph",
         "Lymph",
         "Lymph vessels pick up fluid that leaks from capillaries and ferry it through lymph nodes (filters full of immune cells) before it rejoins the bloodstream. Pale green motes trace that blind-ended highway. Mouth → **Enamel** shares **tonsil gate** zips at the shields — puff **tonsil gate**. Mouth → **Saliva** / chew adds steady tonsil loop too. **Platelets** / **Immune patrol** still show **node loop**. Kidneys → **Filtration** green glomerulus zips."
+      ],
+      [
+        "pump",
+        "The heart",
+        "The heart pumps the blood. Blue blood goes to the lungs. Red blood goes out to your body."
       ]
     ]
   },
@@ -100,6 +105,26 @@
     "title": "Lungs",
     "text": "Your lungs are the gas-exchange hub: you pull in oxygen (O₂) and blow out carbon dioxide (CO₂) — about 12–20 breaths per minute at rest, way more when you run. Even before you open Alveoli, peek at the faint cyan and amber motes — that is gas swapping at the capillaries. The pale **airway** bubbles are always a hint; they glow brighter on Heart → Two loops too. Teaching tip: after **Heart**, open this tour and Jump! — compare beats/min HUD with breath rhythm (two-system toggle). New: **Nose & smell** links sniffing to the same airway tree.",
     "subs": [
+      [
+        "chest",
+        "Your chest",
+        "Your chest is in charge of breathing and of your heartbeat. It starts when you breathe in. The ribs lift. The lungs fill with air. The heart pumps the blood around."
+      ],
+      [
+        "breathe",
+        "Breathing",
+        "It starts when you breathe in. The ribs lift. The lungs fill with air. The heart pumps the blood around."
+      ],
+      [
+        "ribs",
+        "The ribs",
+        "The ribs lift when you breathe in, and they come back down when you breathe out."
+      ],
+      [
+        "fill",
+        "The lungs",
+        "The lungs fill with air, then they let it out."
+      ],
       [
         "smell",
         "Nose & smell",

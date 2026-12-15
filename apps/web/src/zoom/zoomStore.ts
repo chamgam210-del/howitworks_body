@@ -3,6 +3,9 @@ import { useStore, type Part } from '../store'
 
 export type Stage =
   | 'chest'
+  | 'breathe'
+  | 'ribs'
+  | 'lungs'
   | 'heart'
   | 'head'
   | 'eye'
@@ -45,20 +48,43 @@ export interface StageInfo {
 
 export const STAGES: Record<Stage, StageInfo> = {
   chest: {
-    title: 'Chest cutaway',
+    title: 'Your chest',
     crumb: 'Chest',
     emoji: '🫁',
-    fact: 'Your ribs make a bony cage that keeps your lungs and heart safe.',
-    prompt: 'Tap the heart to see inside!',
+    fact: 'Your chest is in charge of breathing and of your heartbeat. It starts when you breathe in. The ribs lift. The lungs fill with air. The heart pumps the blood around.',
+    prompt: 'Tap the heart, or look inside.',
     part: 'heart',
-    next: { stage: 'heart', label: 'Explore the heart' },
+  },
+  breathe: {
+    title: 'How breathing and the heartbeat work',
+    crumb: 'Inside',
+    emoji: '🫁',
+    fact: 'It starts when you breathe in. The ribs lift. The lungs fill with air. The heart pumps the blood around.',
+    prompt: 'Watch the air. Then tap a part.',
+    part: 'lungs',
+  },
+  ribs: {
+    title: 'The ribs',
+    crumb: 'The ribs',
+    emoji: '🫁',
+    fact: 'The ribs lift when you breathe in, and they come back down when you breathe out.',
+    prompt: 'Watch the ribs around the lungs.',
+    part: 'lungs',
+  },
+  lungs: {
+    title: 'The lungs',
+    crumb: 'The lungs',
+    emoji: '🫁',
+    fact: 'The lungs fill with air, then they let it out.',
+    prompt: 'Watch the lungs fill.',
+    part: 'lungs',
   },
   heart: {
-    title: 'Inside the heart',
+    title: 'The heart',
     crumb: 'Heart',
     emoji: '❤️',
-    fact: 'Four rooms and four little doors (valves). Blue blood goes to the lungs, red blood goes to your body.',
-    prompt: 'Watch the arrows follow the blood.',
+    fact: 'The heart pumps the blood. Blue blood goes to the lungs. Red blood goes out to your body.',
+    prompt: 'Watch the blood move through the rooms.',
     part: 'heart',
   },
   head: {
@@ -324,7 +350,7 @@ if (import.meta.env.DEV) (window as any).__zoom = useZoom
 export function zoomPathFor(part: Part): Stage[] | null {
   switch (part) {
     case 'heart':
-      return ['chest', 'heart']
+      return ['chest']
     case 'lungs':
       return ['chest']
     case 'brain':
@@ -342,7 +368,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
 }
 
 const BUILT = new Set<Stage>([
-  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+  'chest', 'breathe', 'ribs', 'lungs', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
 ])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 

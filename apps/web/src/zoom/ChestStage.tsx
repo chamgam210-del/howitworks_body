@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import { Clickable, Pin, Rod, Tube, toon } from './kit'
 import { ClosedHeart } from './HeartStage'
+import type { Stage } from './zoomStore'
 
 export const SKIN = '#f3c9a8'
 export const WALL = '#d4626a'
@@ -57,22 +59,6 @@ export function Ribs({ count = 6, top = 0.62, step = 0.2, color = BONE }: { coun
   )
 }
 
-function Lungs() {
-  const geo = useMemo(() => new THREE.IcosahedronGeometry(1, 1), [])
-  const g = useRef<THREE.Group>(null!)
-  useFrame(({ clock }) => {
-    const b = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.4)
-    g.current.scale.set(1 + 0.04 * b, 1 + 0.05 * b, 1 + 0.04 * b)
-  })
-  return (
-    <group ref={g}>
-      {([-1, 1] as const).map((s) => (
-        <mesh key={s} geometry={geo} position={[s * 0.44, 0.08, -0.02]} scale={[0.34, 0.62, 0.36]} rotation={[0, 0, s * -0.08]} material={toon(LUNG)} />
-      ))}
-    </group>
-  )
-}
-
 export function MannequinHead({ y = 1.62, skin = SKIN, hair = '#8a5a3c' }: { y?: number; skin?: string; hair?: string }) {
   return (
     <group position={[0, y, 0]}>
@@ -102,44 +88,136 @@ export function Shoulders({ y = 0.86, skin = SKIN }: { y?: number; skin?: string
   )
 }
 
-/** Stage 2: torso cutaway with ribs, lungs and the heart called out. */
-export function ChestStage({ onHeart }: { onHeart: () => void }) {
-  const heartAt: [number, number, number] = [0.1, -0.06, 0.26]
+const AIR: [number, number, number][] = [
+  [0, 0.82, 0.08],
+  [0, 0.48, 0.04],
+  [-0.28, 0.18, 0.02],
+]
+
+function AirRide() {
+  const groups = useRef<(THREE.Group | null)[]>([])
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(AIR.map((p) => new THREE.Vector3(...p))), [])
+  const mat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#d7f6ff',
+        emissive: new THREE.Color('#8ad8ff'),
+        emissiveIntensity: 0.7,
+        roughness: 0.35,
+      }),
+    [],
+  )
+  useFrame(({ clock }) => {
+    const tan = new THREE.Vector3()
+    groups.current.forEach((g, i) => {
+      if (!g) return
+      const u = (clock.elapsedTime * 0.18 + i / 3) % 1
+      curve.getPointAt(u, g.position)
+      curve.getTangentAt(Math.min(u, 0.999), tan)
+      g.rotation.z = Math.atan2(tan.y, tan.x)
+    })
+  })
   return (
-    <group position={[0, -0.05, 0]}>
-      <MannequinHead />
-      <Shoulders />
-      <TorsoShell />
-      <mesh position={[0, -0.62, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]} material={toon('#b84a57')}>
-        <circleGeometry args={[1.0, 16]} />
-      </mesh>
-      <Lungs />
-      <group>
-        {Array.from({ length: 6 }, (_, i) => (
-          <mesh key={i} position={[0, 0.88 - i * 0.075, 0.05]} material={toon('#8ec5e8')}>
-            <cylinderGeometry args={[0.075, 0.075, 0.05, 8]} />
+    <>
+      {Array.from({ length: 3 }, (_, i) => (
+        <group key={i} ref={(g) => (groups.current[i] = g)}>
+          <mesh material={mat}>
+            <boxGeometry args={[0.16, 0.012, 0.012]} />
           </mesh>
+        </group>
+      ))}
+    </>
+  )
+}
+
+function ribPts(y: number, reach: number): [number, number, number][] {
+  return [
+    [-0.08, y, -0.32],
+    [-reach, y - 0.04, 0.02],
+    [-0.16, y - 0.06, 0.36],
+    [0.16, y - 0.06, 0.36],
+    [reach * 0.92, y - 0.04, 0.02],
+    [0.08, y, -0.32],
+  ]
+}
+
+/** One chest, cut open. Ribs meet the spine and the breastbone. The airway runs into the lungs. */
+export function ChestCut({ onPart }: { onPart?: (s: Stage) => void }) {
+  const go = (s: Stage) => onPart?.(s)
+  const lungs = useRef<THREE.Group>(null!)
+  useFrame(({ clock }) => {
+    const b = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.3)
+    if (lungs.current) lungs.current.scale.setScalar(1 + 0.04 * b)
+  })
+  return (
+    <group>
+      <Tube pts={[[0, 0.78, -0.32], [0, 0.05, -0.36], [0, -0.62, -0.3]]} r={0.07} color={BONE} radial={6} seg={16} />
+      <Clickable onTap={() => go('ribs')}>
+        {[0.55, 0.28, 0.0, -0.28].map((y, i) => (
+          <Tube key={y} pts={ribPts(y, 0.62 - i * 0.04)} r={0.045} color={BONE} radial={5} seg={18} />
         ))}
-        <Rod a={[0, 0.48, 0.05]} b={[-0.22, 0.3, 0.04]} r={0.055} color="#8ec5e8" />
-        <Rod a={[0, 0.48, 0.05]} b={[0.22, 0.3, 0.04]} r={0.055} color="#8ec5e8" />
-      </group>
-      <Clickable onTap={onHeart}>
-        <group position={heartAt} scale={0.32}>
+        <Tube pts={[[0, 0.5, 0.38], [0, 0.05, 0.4], [0, -0.38, 0.34]]} r={0.05} color={BONE} radial={5} seg={12} />
+      </Clickable>
+      <Clickable onTap={() => go('lungs')}>
+        <Tube pts={AIR} r={0.07} color="#f7c3cf" radial={6} seg={14} />
+        <Tube pts={[[0, 0.48, 0.04], [0.26, 0.16, 0.04]]} r={0.055} color="#f7c3cf" radial={5} seg={8} />
+        <group ref={lungs}>
+          <mesh position={[-0.4, 0.02, 0.02]} scale={[0.32, 0.46, 0.26]} material={toon(LUNG)}>
+            <sphereGeometry args={[1, 16, 12]} />
+          </mesh>
+          <mesh position={[0.34, -0.02, 0.02]} scale={[0.26, 0.4, 0.22]} material={toon(LUNG)}>
+            <sphereGeometry args={[1, 16, 12]} />
+          </mesh>
+        </group>
+      </Clickable>
+      <Clickable onTap={() => go('heart')}>
+        <group position={[0.16, -0.08, 0.18]} scale={0.28}>
           <ClosedHeart />
         </group>
       </Clickable>
-      <Ribs />
-      <Rod a={[-0.08, 0.86, 0.5]} b={[-0.9, 0.82, 0.12]} r={0.05} color={BONE} radial={6} />
-      <Rod a={[0.08, 0.86, 0.5]} b={[0.9, 0.82, 0.12]} r={0.05} color={BONE} radial={6} />
-      <mesh position={[0, 0.76, 0.5]} material={toon(BONE)}>
-        <boxGeometry args={[0.2, 0.18, 0.08]} />
-      </mesh>
-      <mesh position={[0.02, -0.5, 0.48]} rotation={[0.2, 0, 0]} material={toon(BONE)}>
-        <coneGeometry args={[0.1, 0.22, 4]} />
-      </mesh>
-      <Pin at={[-0.72, 0.4, 0.3]} label="Rib cage" side="left" tone="teal" len={60} />
-      <Pin at={[0.48, 0.42, 0.25]} label="Lungs" side="right" tone="teal" len={60} />
-      <Pin at={[0.34, -0.02, 0.45]} label="Heart" hint="Tap to explore" side="right" tone="orange" onTap={onHeart} len={80} />
+      <AirRide />
     </group>
   )
+}
+
+/** The same kid, cropped to the chest. */
+export function ChestStage({ onPart }: { onPart: (s: Stage) => void }) {
+  const { scene } = useGLTF('/models/kid-shell.glb')
+  const fitted = useMemo(() => {
+    const root = scene.clone(true)
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.castShadow = true
+      mesh.frustumCulled = false
+    })
+    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
+    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
+    const box = new THREE.Box3().setFromObject(root)
+    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+    return root
+  }, [scene])
+  return (
+    <group>
+      <primitive object={fitted} />
+      <Pin at={[0.1, 1.64, 0.24]} label="The heart" side="right" tone="orange" len={36} onTap={() => onPart('heart')} />
+      <Pin at={[-0.02, 1.5, 0.22]} label="Look inside" side="left" tone="orange" len={28} onTap={() => onPart('breathe')} />
+    </group>
+  )
+}
+
+export function BreatheStage({ onPart }: { onPart: (s: Stage) => void }) {
+  return (
+    <group>
+      <ChestCut onPart={onPart} />
+      <Pin at={[-0.55, 0.3, 0.28]} label="The ribs" side="left" tone="orange" len={22} onTap={() => onPart('ribs')} />
+      <Pin at={[-0.4, 0.08, 0.28]} label="The lungs" side="left" tone="orange" len={24} onTap={() => onPart('lungs')} />
+      <Pin at={[0.22, -0.02, 0.36]} label="The heart" side="right" tone="orange" len={20} onTap={() => onPart('heart')} />
+    </group>
+  )
+}
+
+export function ChestFocus({ part }: { part: Extract<Stage, 'ribs' | 'lungs'> }) {
+  void part
+  return <ChestCut />
 }
