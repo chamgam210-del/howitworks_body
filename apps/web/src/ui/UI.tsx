@@ -818,7 +818,7 @@ function PinLayer() {
       return [
         { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.46, 1.62, 0.16], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.38, 2.84, 0.14], onTap: go('eye') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.5, 2.98, 0.08], onTap: go('eye') },
         { id: 'ears', emoji: '👂', label: 'Ears', pos: [0.51, 2.56, 0.11], onTap: go('ears') },
         { id: 'nose', emoji: '👃', label: 'Nose', pos: [-0.1, 2.56, 0.46], onTap: openNose },
         { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.16, 2.34, 0.4], onTap: go('mouth') },
