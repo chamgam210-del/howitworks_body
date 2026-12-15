@@ -43,26 +43,22 @@ function ride(
   })
 }
 
-/** A few open light streaks. The shine points along +X. Not a ring. */
+/** One thin ray of light. The shine points along +X. */
 function RayMark() {
   const mat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#ffd24a',
+        color: '#ffe14a',
         emissive: new THREE.Color('#ffb000'),
-        emissiveIntensity: 1,
-        roughness: 0.28,
+        emissiveIntensity: 0.85,
+        roughness: 0.3,
       }),
     [],
   )
   return (
-    <group>
-      {[-0.045, 0, 0.045].map((y) => (
-        <mesh key={y} position={[0, y, 0]} material={mat}>
-          <boxGeometry args={[0.26, 0.028, 0.02]} />
-        </mesh>
-      ))}
-    </group>
+    <mesh material={mat}>
+      <boxGeometry args={[0.32, 0.012, 0.012]} />
+    </mesh>
   )
 }
 
@@ -134,54 +130,102 @@ function SparkRide({ pts, count = 3, speed = 0.28 }: { pts: [number, number, num
   )
 }
 
-function Window({ scale = 1 }: { scale?: number }) {
-  return (
-    <group scale={scale}>
-      <mesh rotation={[0, 0, Math.PI]} material={toon(CLEAR, { side: THREE.DoubleSide })}>
-        <torusGeometry args={[0.36, 0.045, 8, 18, Math.PI * 0.85]} />
-      </mesh>
-    </group>
-  )
-}
+const skipRaycast = () => null
 
-function ColorPart({ pulse = false }: { pulse?: boolean }) {
-  const top = useRef<THREE.Mesh>(null!)
-  const bot = useRef<THREE.Mesh>(null!)
+/** One round eye, cut open. The same shape is used up close for each piece. */
+function Eyeball({ onPart }: { onPart?: (s: Stage) => void }) {
+  const planes = useMemo(
+    () => [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.04)],
+    [],
+  )
+  const white = useMemo(() => toon('#f7f2ea', { clippingPlanes: planes }), [planes])
+  const lining = useMemo(() => toon('#f08a6a', { clippingPlanes: planes, side: THREE.BackSide }), [planes])
+  const back = useMemo(() => toon(BACK, { clippingPlanes: planes, side: THREE.BackSide }), [planes])
+  const glass = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: CLEAR,
+        transparent: true,
+        opacity: 0.62,
+        roughness: 0.06,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    [],
+  )
+  const lensMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: LENS,
+        transparent: true,
+        opacity: 0.82,
+        roughness: 0.12,
+        side: THREE.DoubleSide,
+      }),
+    [],
+  )
+  const pupil = useRef<THREE.Mesh>(null!)
   useFrame(({ clock }) => {
-    if (!pulse) return
-    const w = 0.08 * Math.sin(clock.elapsedTime * 1.6)
-    if (top.current) top.current.position.y = 0.22 + w
-    if (bot.current) bot.current.position.y = -0.22 - w
+    if (!pupil.current) return
+    const s = 0.62 + 0.5 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.3))
+    pupil.current.scale.set(s, s, 1)
   })
+  const go = (s: Stage) => onPart?.(s)
   return (
     <group>
-      <mesh ref={top} position={[0, 0.22, 0]} material={toon(COLOR)}>
-        <boxGeometry args={[0.12, 0.28, 0.08]} />
+      <mesh material={white} raycast={skipRaycast}>
+        <sphereGeometry args={[0.86, 32, 22]} />
       </mesh>
-      <mesh ref={bot} position={[0, -0.22, 0]} material={toon('#2b7eb8')}>
-        <boxGeometry args={[0.12, 0.28, 0.08]} />
+      <mesh scale={0.94} material={lining} raycast={skipRaycast}>
+        <sphereGeometry args={[0.86, 32, 22]} />
       </mesh>
+      <mesh scale={0.88} material={back} raycast={skipRaycast}>
+        <sphereGeometry args={[0.86, 32, 22]} />
+      </mesh>
+
+      <Clickable onTap={() => go('cornea')}>
+        <mesh position={[-0.5, 0, 0]} rotation={[0, 0, -Math.PI / 2]} material={glass}>
+          <sphereGeometry args={[0.5, 28, 18, 0, Math.PI * 2, 0, 1.05]} />
+        </mesh>
+      </Clickable>
+
+      <Clickable onTap={() => go('iris')}>
+        <group position={[-0.22, 0, 0.02]}>
+          <mesh material={toon(COLOR)}>
+            <ringGeometry args={[0.1, 0.26, 28]} />
+          </mesh>
+          <mesh ref={pupil} position={[0, 0, 0.02]} material={toon('#1c1e24')}>
+            <circleGeometry args={[0.09, 22]} />
+          </mesh>
+        </group>
+      </Clickable>
+
+      <Clickable onTap={() => go('lens')}>
+        <mesh position={[-0.02, 0, -0.02]} scale={[0.2, 0.34, 0.34]} material={lensMat}>
+          <sphereGeometry args={[1, 22, 16]} />
+        </mesh>
+      </Clickable>
+
+      <Clickable onTap={() => go('retina')}>
+        <mesh position={[0.35, 0.05, -0.08]} material={toon('#ffd7a8', { transparent: true, opacity: 0 })}>
+          <sphereGeometry args={[0.28, 10, 8]} />
+        </mesh>
+      </Clickable>
+
+      <Clickable onTap={() => go('optic')}>
+        <Tube pts={[[0.74, 0.02, -0.02], [1.08, 0.1, 0], [1.42, 0.18, 0.02]]} r={0.075} color={NERVE} radial={6} seg={12} />
+      </Clickable>
+      <mesh position={[1.52, 0.24, 0]} material={toon('#f58c8c')}>
+        <boxGeometry args={[0.2, 0.15, 0.12]} />
+      </mesh>
+
+      <LightRide pts={LIGHT} count={3} speed={0.18} />
+      <SparkRide pts={SIGNAL} count={2} speed={0.26} />
     </group>
   )
 }
 
-function LensShape() {
-  return (
-    <mesh material={toon(LENS)}>
-      <boxGeometry args={[0.16, 0.42, 0.08]} />
-    </mesh>
-  )
-}
-
-function BackWall() {
-  return (
-    <mesh position={[0, 0, 0]} rotation={[0, 0, -Math.PI / 2]} material={toon(BACK, { side: THREE.DoubleSide })}>
-      <torusGeometry args={[0.48, 0.06, 8, 16, Math.PI * 0.7]} />
-    </mesh>
-  )
-}
-
-/** The same kid, cropped to the eye. Light streaks fly in. */
+/** The same kid, cropped so both eyes show. No light patch. */
 export function EyeStage({ onPart }: { onPart: (s: Stage) => void }) {
   const { scene } = useGLTF('/models/kid-shell.glb')
   const fitted = useMemo(() => {
@@ -201,110 +245,28 @@ export function EyeStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group position={[0, -HEAD_Y, 0]}>
       <primitive object={fitted} />
-      <LightRide pts={[[0.08, 2.32, 0.55], [0.02, 2.29, 0.42], [0.0, 2.28, 0.32]]} count={2} speed={0.22} size={0.22} />
-      <Pin at={[0.0, 2.29, 0.28]} label="The color" side="left" tone="orange" len={48} onTap={() => onPart('iris')} />
-      <Pin at={[0.1, 2.27, 0.18]} label="Look inside" side="right" tone="orange" len={18} onTap={() => onPart('sight')} />
+      <Pin at={[0.17, 2.275, 0.25]} label="The color" side="left" tone="orange" len={58} onTap={() => onPart('iris')} />
+      <Pin at={[0.17, 2.26, 0.24]} label="Look inside" side="right" tone="orange" len={16} onTap={() => onPart('sight')} />
     </group>
   )
 }
 
-/** How seeing works. Light comes in from the left and leaves as a zap. */
+/** The cutaway eyeball. Tap a piece to come closer to that part of this same eye. */
 export function SightStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group>
-      <Clickable onTap={() => onPart('cornea')}>
-        <group position={[-0.95, 0, 0.04]}>
-          <Window />
-        </group>
-      </Clickable>
-      <Clickable onTap={() => onPart('iris')}>
-        <group position={[-0.48, 0, 0.05]}>
-          <ColorPart pulse />
-        </group>
-      </Clickable>
-      <Clickable onTap={() => onPart('lens')}>
-        <group position={[-0.05, 0, 0.05]}>
-          <LensShape />
-        </group>
-      </Clickable>
-      <Clickable onTap={() => onPart('retina')}>
-        <group position={[0.55, 0, 0.02]}>
-          <BackWall />
-        </group>
-      </Clickable>
-      <Clickable onTap={() => onPart('optic')}>
-        <Tube pts={[[0.72, 0.02, 0.08], [1.05, 0.14, 0.08], [1.4, 0.26, 0.06]]} r={0.04} color={NERVE} radial={5} seg={10} />
-      </Clickable>
-      <mesh position={[1.5, 0.32, 0.04]} material={toon('#f58c8c')}>
-        <boxGeometry args={[0.18, 0.14, 0.1]} />
-      </mesh>
-
-      <LightRide pts={LIGHT} />
-      <SparkRide pts={SIGNAL} />
-
-      <Pin at={[-0.95, 0.42, 0.12]} label="Clear window" side="left" tone="orange" len={28} onTap={() => onPart('cornea')} />
-      <Pin at={[-0.48, 0.32, 0.14]} label="The color" side="left" tone="orange" len={24} onTap={() => onPart('iris')} />
-      <Pin at={[-0.05, 0.38, 0.12]} label="Lens" side="right" tone="orange" len={24} onTap={() => onPart('lens')} />
-      <Pin at={[0.55, -0.5, 0.1]} label="The back" side="left" tone="orange" len={32} onTap={() => onPart('retina')} />
-      <Pin at={[1.15, 0.38, 0.1]} label="Seeing nerve" side="right" tone="orange" len={20} onTap={() => onPart('optic')} />
+      <Eyeball onPart={onPart} />
+      <Pin at={[-0.62, 0.22, 0.28]} label="Clear window" side="left" tone="orange" len={20} onTap={() => onPart('cornea')} />
+      <Pin at={[-0.32, -0.02, 0.2]} label="The color" side="left" tone="orange" len={36} onTap={() => onPart('iris')} />
+      <Pin at={[0.02, 0.22, 0.16]} label="Lens" side="right" tone="orange" len={22} onTap={() => onPart('lens')} />
+      <Pin at={[0.28, 0.42, 0.16]} label="The back" side="right" tone="orange" len={22} onTap={() => onPart('retina')} />
+      <Pin at={[1.15, 0.32, 0.1]} label="Seeing nerve" side="right" tone="orange" len={16} onTap={() => onPart('optic')} />
     </group>
   )
 }
 
-/** One piece of seeing, filling the frame. */
+/** Closer on one piece of the same cutaway eyeball. */
 export function EyeFocus({ part }: { part: Extract<Stage, 'cornea' | 'iris' | 'lens' | 'retina' | 'optic'> }) {
-  if (part === 'cornea') {
-    return (
-      <group>
-        <Window scale={1.8} />
-        <LightRide pts={[[-1.1, 0.2, 0.3], [-0.2, 0.05, 0.2], [0.5, 0, 0.12]]} count={3} />
-      </group>
-    )
-  }
-  if (part === 'iris') {
-    return (
-      <group>
-        <ColorPart pulse />
-        <LightRide pts={[[-0.8, 0.05, 0.25], [0, 0, 0.18], [0.7, 0, 0.12]]} count={3} />
-      </group>
-    )
-  }
-  if (part === 'lens') {
-    return (
-      <group>
-        <group scale={1.6}>
-          <LensShape />
-        </group>
-        <LightRide pts={[[-0.9, 0.25, 0.25], [-0.2, 0.08, 0.18], [0.55, 0, 0.12]]} count={3} />
-      </group>
-    )
-  }
-  if (part === 'retina') {
-    return (
-      <group>
-        <group scale={1.5}>
-          <BackWall />
-        </group>
-        <group position={[0.05, 0, 0.16]}>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <mesh key={i} position={[(i - 2) * 0.12, 0, 0]} material={toon('#fff4b0')}>
-              <boxGeometry args={[0.02, 0.22, 0.02]} />
-            </mesh>
-          ))}
-        </group>
-        <LightRide pts={[[-1.05, 0.2, 0.35], [-0.15, 0.05, 0.28], [0.45, 0.0, 0.2]]} count={3} speed={0.14} />
-      </group>
-    )
-  }
-  return (
-    <group>
-      {[-0.12, 0, 0.12].map((y) => (
-        <Tube key={y} pts={[[-0.7, y * 0.4, 0], [0.15, y * 0.2, 0], [0.95, 0.18, 0]]} r={0.04} color={NERVE} radial={5} seg={12} />
-      ))}
-      <SparkRide pts={[[-0.55, 0, 0.1], [0.2, 0.08, 0.1], [0.9, 0.2, 0.1]]} />
-      <mesh position={[1.15, 0.28, 0]} material={toon('#f58c8c')}>
-        <boxGeometry args={[0.22, 0.16, 0.12]} />
-      </mesh>
-    </group>
-  )
+  void part
+  return <Eyeball />
 }

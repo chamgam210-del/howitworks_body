@@ -62,7 +62,7 @@ export const STAGES: Record<Stage, StageInfo> = {
     crumb: 'Eye',
     emoji: '👁️',
     fact: 'Your eyes are in charge of seeing. It starts when light comes in. The clear window lets the light through. The color makes the hole bigger or smaller. The lens aims the light. The back of the eye turns it into a signal. The nerve carries the signal to the brain.',
-    prompt: 'Watch the light go into the eye.',
+    prompt: 'Tap the color, or look inside.',
     part: 'eye',
   },
   sight: {

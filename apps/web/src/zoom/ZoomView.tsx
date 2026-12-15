@@ -20,12 +20,12 @@ const CAMS: Record<Stage, Cam> = {
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
   eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
-  sight: { pos: [0.1, 0.15, 4.4], target: [0.05, 0.0, 0] },
-  cornea: { pos: [0.0, 0.2, 2.5], target: [0.0, 0.0, 0] },
-  iris: { pos: [0.05, 0.15, 2.3], target: [0.0, 0.0, 0] },
-  lens: { pos: [0.05, 0.15, 2.4], target: [0.0, 0.0, 0] },
-  retina: { pos: [0.15, 0.2, 2.7], target: [0.05, 0.0, 0] },
-  optic: { pos: [0.2, 0.25, 2.9], target: [0.15, 0.08, 0] },
+  sight: { pos: [0.2, 0.22, 2.35], target: [0.05, 0.0, 0] },
+  cornea: { pos: [-0.7, 0.15, 1.15], target: [-0.45, 0.0, 0] },
+  iris: { pos: [-0.25, 0.12, 1.05], target: [-0.2, 0.0, 0] },
+  lens: { pos: [0.0, 0.12, 1.05], target: [0.0, 0.0, 0] },
+  retina: { pos: [0.25, 0.18, 1.2], target: [0.15, 0.0, 0] },
+  optic: { pos: [0.85, 0.2, 1.15], target: [1.0, 0.08, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
   canal: { pos: [-2.15, 0.72, 2.05], target: [0.2, 0.0, 0] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
@@ -246,7 +246,9 @@ export function ZoomView() {
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              🔊 Hear it
+              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic'
+                ? '▶ Play'
+                : '🔊 Hear it'}
             </button>
           ) : null}
           {info.next ? (
