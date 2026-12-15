@@ -91,7 +91,10 @@ export function ArmStage() {
         <mesh position={[0.02, -0.32, 0]} material={toon(BONE)}>
           <sphereGeometry args={[0.09, 8, 6]} />
         </mesh>
-        <group position={[0.08, -0.78, 0.02]} rotation={[0.12, 0, 0.18]}>
+        <group position={[0.02, -0.48, 0]}>
+          <mesh position={[0, 0.22, 0]} material={toon(FORE)}>
+            <cylinderGeometry args={[0.24, 0.18, 0.2, 8]} />
+          </mesh>
           <mesh material={toon(FORE)}>
             <capsuleGeometry args={[0.18, 0.48, 5, 8]} />
           </mesh>
@@ -100,7 +103,7 @@ export function ArmStage() {
           </mesh>
         </group>
         <Pin at={[-0.02, 0.28, 0.22]} label="Muscle" side="left" len={56} />
-        <Pin at={[0.06, -0.12, 0.08]} label="Bone" side="right" tone="plain" len={36} />
+        <Pin at={[0.05, 0.18, 0.1]} label="Bone" side="right" tone="plain" len={40} />
         <Pin at={[0.16, 0.42, 0.14]} label="Blood" side="right" tone="red" len={36} />
         <Pin at={[-0.18, 0.16, 0.14]} label="Nerve" side="left" tone="plain" len={44} />
       </group>

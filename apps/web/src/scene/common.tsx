@@ -61,6 +61,14 @@ export function outsideTap(part: Part, side?: 1 | -1) {
   }
 }
 
+/** Nose on the outside body: the smell layer, not the chest cutaway. */
+export function openNose() {
+  useZoom.getState().open([])
+  const st = useStore.getState()
+  st.focusPart('lungs')
+  st.setSub('smell')
+}
+
 export function peekHeadTap() {
   return (e: any) => {
     if (tap.moved) return

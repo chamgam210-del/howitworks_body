@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
 import { openZoomFor } from '../zoom/zoomStore'
+import { openNose } from '../scene/common'
 import { useStore, TOUR, FEED_FOODS, type Part, type FeedFood } from '../store'
 import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub, layerVisibleSubs, layerNextSub, layerBrief, zoomLadderFor } from '../data'
 
@@ -815,13 +816,13 @@ function PinLayer() {
     }
     if (part === 'body') {
       return [
-        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.4, 1.7, 0.18], onTap: go('arm', 1) },
+        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.46, 1.62, 0.16], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.1, 2.64, 0.36], onTap: go('eye') },
-        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.34, 2.64, 0.1], onTap: go('ears') },
-        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.0, 2.66, 0.42], onTap: () => { go('lungs')(); useStore.getState().setSub('smell') } },
-        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.0, 2.54, 0.4], onTap: go('mouth') },
-        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.82, 0.36], onTap: go('heart') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.18, 2.9, 0.5], onTap: go('eye') },
+        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.44, 2.7, 0.08], onTap: go('ears') },
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0, 2.56, 0.48], onTap: openNose },
+        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0, 2.3, 0.42], onTap: go('mouth') },
+        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.84, 0.36], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
         { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },
         { id: 'lungs', emoji: '🫁', label: 'Lungs', pos: [-0.5, 2.0, 0.3], inOnly: true, onTap: go('lungs') },
