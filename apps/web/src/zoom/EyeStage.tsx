@@ -245,7 +245,7 @@ export function EyeStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group position={[0, -HEAD_Y, 0]}>
       <primitive object={fitted} />
-      <Pin at={[0.122, 2.268, 0.255]} label="The color" side="left" tone="orange" len={58} onTap={() => onPart('iris')} />
+      <Pin at={[0.1, 2.286, 0.255]} label="The color" side="left" tone="orange" len={58} onTap={() => onPart('iris')} />
       <Pin at={[0.17, 2.26, 0.24]} label="Look inside" side="right" tone="orange" len={16} onTap={() => onPart('sight')} />
     </group>
   )

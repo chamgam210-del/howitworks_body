@@ -2,8 +2,6 @@ import * as THREE from 'three'
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Pin, toon } from './kit'
-import { useStore } from '../store'
-import { useZoom } from './zoomStore'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -20,18 +18,11 @@ function headWindow() {
   ]
 }
 
-function openFace(part: 'mouth') {
-  useZoom.getState().open([])
-  const st = useStore.getState()
-  st.focusPart(part)
-  useStore.setState({ inside: true })
-}
-
 /**
  * Close-up of the resting Mint kid. Same mesh as the whole-body shell,
  * with a small back window so a bright inside can show.
  */
-export function HeadStage({ onEye, onEar, onNose }: { onEye: () => void; onEar: () => void; onNose: () => void }) {
+export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void; onEar: () => void; onNose: () => void; onMouth: () => void }) {
   const { scene } = useGLTF('/models/kid-shell.glb')
   const planes = useMemo(headWindow, [])
   const fitted = useMemo(() => {
@@ -85,7 +76,7 @@ export function HeadStage({ onEye, onEar, onNose }: { onEye: () => void; onEar: 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />
       <Pin at={[0.2, 2.2, 0]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={40} onTap={onEar} />
       <Pin at={[0.0, 2.24, 0.32]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={48} onTap={onNose} />
-      <Pin at={[0.02, 2.22, 0.29]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={56} onTap={() => openFace('mouth')} />
+      <Pin at={[0.02, 2.22, 0.29]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={56} onTap={onMouth} />
     </group>
   )
 }

@@ -6,6 +6,7 @@ import { STAGES, useZoom, type Stage } from './zoomStore'
 import { HeadStage } from './HeadStage'
 import { EyeFocus, EyeStage, SightStage } from './EyeStage'
 import { NoseFocus, NoseStage, SniffStage } from './NoseStage'
+import { ChewStage, MouthFocus, MouthStage } from './MouthStage'
 import { EarFocus, EarStage } from './EarStage'
 import { speak, stopSpeaking } from '../narration'
 import { ChestStage } from './ChestStage'
@@ -28,11 +29,17 @@ const CAMS: Record<Stage, Cam> = {
   retina: { pos: [0.25, 0.18, 1.2], target: [0.15, 0.0, 0] },
   optic: { pos: [0.85, 0.2, 1.15], target: [1.0, 0.08, 0] },
   nose: { pos: [0.18, -0.02, 0.92], target: [0.02, -0.06, 0.26] },
-  sniff: { pos: [0.05, 0.15, 2.2], target: [0.0, 0.05, 0] },
+  sniff: { pos: [-0.02, 0.3, 3.45], target: [-0.05, 0.2, 0] },
   holes: { pos: [-0.55, -0.15, 1.15], target: [-0.5, -0.22, 0] },
   passage: { pos: [-0.05, 0.08, 1.2], target: [0.0, 0.05, 0] },
   smell: { pos: [0.05, 0.32, 1.05], target: [0.08, 0.32, 0] },
   scent: { pos: [0.2, 0.6, 1.05], target: [0.24, 0.65, 0] },
+  mouth: { pos: [0.16, -0.1, 0.86], target: [0.02, -0.1, 0.22] },
+  chew: { pos: [0.05, 0.05, 2.15], target: [0.0, 0.0, 0] },
+  teeth: { pos: [-0.3, 0.08, 1.2], target: [-0.28, 0.04, 0] },
+  tongue: { pos: [0.0, 0.02, 1.2], target: [0.05, 0.0, 0] },
+  spit: { pos: [0.05, 0.12, 1.1], target: [0.05, 0.06, 0] },
+  swallow: { pos: [0.45, -0.15, 1.25], target: [0.5, -0.28, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
   canal: { pos: [-2.15, 0.72, 2.05], target: [0.2, 0.0, 0] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
@@ -109,7 +116,7 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'heart':
       return <HeartStage />
     case 'head':
-      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} onNose={() => into('nose')} />
+      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} onNose={() => into('nose')} onMouth={() => into('mouth')} />
     case 'eye':
       return <EyeStage onPart={(s) => into(s)} />
     case 'sight':
@@ -129,6 +136,15 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'smell':
     case 'scent':
       return <NoseFocus part={stage} />
+    case 'mouth':
+      return <MouthStage onPart={(s) => into(s)} />
+    case 'chew':
+      return <ChewStage onPart={(s) => into(s)} />
+    case 'teeth':
+    case 'tongue':
+    case 'spit':
+    case 'swallow':
+      return <MouthFocus part={stage} />
     case 'ear':
       return <EarStage onPart={(s) => into(s)} />
     case 'canal':
@@ -192,6 +208,12 @@ export function ZoomView() {
     passage: ['nose', 'passage'],
     smell: ['nose', 'smell'],
     scent: ['nose', 'scent'],
+    mouth: ['mouth', null],
+    chew: ['mouth', null],
+    teeth: ['mouth', 'teeth'],
+    tongue: ['mouth', 'tongue'],
+    spit: ['mouth', 'saliva'],
+    swallow: ['mouth', 'swallow'],
     ear: ['ears', null],
     canal: ['ears', 'outer'],
     eardrum: ['ears', 'drum'],
@@ -268,7 +290,7 @@ export function ZoomView() {
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent'
+              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent' || stage === 'mouth' || stage === 'chew' || stage === 'teeth' || stage === 'tongue' || stage === 'spit' || stage === 'swallow'
                 ? '▶ Play'
                 : '🔊 Hear it'}
             </button>

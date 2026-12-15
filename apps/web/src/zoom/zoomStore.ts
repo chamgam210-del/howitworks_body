@@ -18,6 +18,12 @@ export type Stage =
   | 'passage'
   | 'smell'
   | 'scent'
+  | 'mouth'
+  | 'chew'
+  | 'teeth'
+  | 'tongue'
+  | 'spit'
+  | 'swallow'
   | 'ear'
   | 'canal'
   | 'eardrum'
@@ -167,6 +173,54 @@ export const STAGES: Record<Stage, StageInfo> = {
     prompt: 'Watch the zap go to the brain.',
     part: 'lungs',
   },
+  mouth: {
+    title: 'Your mouth',
+    crumb: 'Mouth',
+    emoji: '👄',
+    fact: 'Your mouth is in charge of tasting and of chewing. It starts when food comes in. The teeth chew it. The tongue tastes it and moves it. Spit makes it soft. Then you swallow, and it goes down.',
+    prompt: 'Tap the teeth, or look inside.',
+    part: 'mouth',
+  },
+  chew: {
+    title: 'How tasting and chewing work',
+    crumb: 'Inside',
+    emoji: '👄',
+    fact: 'It starts when food comes in. The teeth chew it. The tongue tastes it and moves it. Spit makes it soft. Then you swallow, and it goes down.',
+    prompt: 'Watch the bite. Then tap a part.',
+    part: 'mouth',
+  },
+  teeth: {
+    title: 'The teeth',
+    crumb: 'The teeth',
+    emoji: '👄',
+    fact: 'It starts when food comes in. The teeth chew it up.',
+    prompt: 'Watch the teeth chew.',
+    part: 'mouth',
+  },
+  tongue: {
+    title: 'The tongue',
+    crumb: 'The tongue',
+    emoji: '👄',
+    fact: 'The tongue tastes the food and moves it around.',
+    prompt: 'Watch the tongue move the bite.',
+    part: 'mouth',
+  },
+  spit: {
+    title: 'Spit',
+    crumb: 'Spit',
+    emoji: '👄',
+    fact: 'Spit makes the food soft so you can swallow.',
+    prompt: 'Watch the spit on the tongue.',
+    part: 'mouth',
+  },
+  swallow: {
+    title: 'Swallow',
+    crumb: 'Swallow',
+    emoji: '👄',
+    fact: 'You swallow, and the food goes down.',
+    prompt: 'Watch the bite go down.',
+    part: 'mouth',
+  },
   ear: {
     title: 'How hearing works',
     crumb: 'Ear',
@@ -288,7 +342,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
 }
 
 const BUILT = new Set<Stage>([
-  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
 ])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 

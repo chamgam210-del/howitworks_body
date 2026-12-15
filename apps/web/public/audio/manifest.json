@@ -110,7 +110,8 @@
       "nose__holes": "kokoro/nose__holes.wav",
       "nose__passage": "kokoro/nose__passage.wav",
       "nose__smell": "kokoro/nose__smell.wav",
-      "nose__scent": "kokoro/nose__scent.wav"
+      "nose__scent": "kokoro/nose__scent.wav",
+      "mouth__swallow": "kokoro/mouth__swallow.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -211,7 +212,8 @@
       "nose__holes": "warm/nose__holes.wav",
       "nose__passage": "warm/nose__passage.wav",
       "nose__smell": "warm/nose__smell.wav",
-      "nose__scent": "warm/nose__scent.wav"
+      "nose__scent": "warm/nose__scent.wav",
+      "mouth__swallow": "warm/mouth__swallow.wav"
     }
   }
 }

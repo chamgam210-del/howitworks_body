@@ -12,9 +12,9 @@ const PATCH = '#ffe08a'
 const NERVE = '#ffe9a0'
 
 const SIGNAL: [number, number, number][] = [
-  [0.12, 0.42, 0.1],
+  [0.1, 0.34, 0.1],
   [0.22, 0.62, 0.1],
-  [0.34, 0.82, 0.08],
+  [0.36, 0.88, 0.08],
 ]
 
 function ride(
@@ -130,12 +130,10 @@ function NoseCut({ onPart }: { onPart?: (s: Stage) => void }) {
         </mesh>
       </Clickable>
       <Clickable onTap={() => go('smell')}>
-        <mesh position={[0.12, 0.42, 0.12]} material={toon(PATCH)}>
-          <boxGeometry args={[0.28, 0.08, 0.08]} />
-        </mesh>
+        <Tube pts={[[-0.06, 0.12, 0.08], [0.14, 0.4, 0.08]]} r={0.125} color={PATCH} radial={6} seg={10} />
       </Clickable>
       <Clickable onTap={() => go('scent')}>
-        <Tube pts={[[0.16, 0.5, 0.08], [0.24, 0.7, 0.06], [0.34, 0.9, 0.04]]} r={0.04} color={NERVE} radial={5} seg={10} />
+        <Tube pts={[[0.12, 0.38, 0.08], [0.24, 0.64, 0.06], [0.36, 0.9, 0.04]]} r={0.04} color={NERVE} radial={5} seg={10} />
       </Clickable>
       <mesh position={[0.4, 0.98, 0]} material={toon('#f58c8c')}>
         <boxGeometry args={[0.16, 0.12, 0.1]} />
@@ -167,7 +165,7 @@ export function NoseStage({ onPart }: { onPart: (s: Stage) => void }) {
     <group position={[0, -HEAD_Y, 0]}>
       <primitive object={fitted} />
       <Pin at={[0.02, 2.22, 0.335]} label="The holes" side="left" tone="orange" len={48} onTap={() => onPart('holes')} />
-      <Pin at={[0.1, 2.18, 0.28]} label="Look inside" side="right" tone="orange" len={22} onTap={() => onPart('sniff')} />
+      <Pin at={[0.07, 2.235, 0.31]} label="Look inside" side="right" tone="orange" len={20} onTap={() => onPart('sniff')} />
     </group>
   )
 }
@@ -178,7 +176,7 @@ export function SniffStage({ onPart }: { onPart: (s: Stage) => void }) {
       <NoseCut onPart={onPart} />
       <Pin at={[-0.64, -0.4, 0.16]} label="The holes" side="left" tone="orange" len={24} onTap={() => onPart('holes')} />
       <Pin at={[-0.12, 0.02, 0.16]} label="The passage" side="left" tone="orange" len={28} onTap={() => onPart('passage')} />
-      <Pin at={[0.12, 0.52, 0.14]} label="Smell patch" side="right" tone="orange" len={18} onTap={() => onPart('smell')} />
+      <Pin at={[0.04, 0.26, 0.22]} label="Smell patch" side="right" tone="orange" len={18} onTap={() => onPart('smell')} />
       <Pin at={[0.3, 0.78, 0.1]} label="Smell nerve" side="right" tone="orange" len={16} onTap={() => onPart('scent')} />
     </group>
   )
