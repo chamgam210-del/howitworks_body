@@ -227,7 +227,7 @@ export function Body() {
         </mesh>
       </group>
 
-      <group ref={head} position={[0, 2.68, 0.01]} scale={0.96}>
+      <group ref={head} position={[0, 2.68, 0.01]} scale={0.96} onClick={peekHeadTap()}>
         <mesh geometry={headGeo} raycast={skinRaycast} onClick={peekHeadTap()} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.skin} attach="material" />
         </mesh>

@@ -135,36 +135,6 @@ export function PinLabels() {
   )
 }
 
-/** Soft dashed call-out ring that breathes gently; faces +z of its parent. */
-export function CalloutRing({ at, r, color = '#ffc94d' }: { at: [number, number, number]; r: number; color?: string }) {
-  const g = useRef<THREE.Group>(null!)
-  const dashes = 22
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    g.current.rotation.z = t * 0.25
-    g.current.scale.setScalar(1 + 0.035 * Math.sin(t * 2.4))
-  })
-  return (
-    <group position={at}>
-      <group ref={g}>
-        {Array.from({ length: dashes }, (_, i) => {
-          const a = (i / dashes) * Math.PI * 2
-          return (
-            <mesh key={i} position={[Math.cos(a) * r, Math.sin(a) * r, 0]} rotation={[0, 0, a + Math.PI / 2]}>
-              <boxGeometry args={[r * 0.15, r * 0.035, r * 0.02]} />
-              <meshBasicMaterial color={color} toneMapped={false} />
-            </mesh>
-          )
-        })}
-      </group>
-      <mesh position={[0, 0, -0.02]}>
-        <circleGeometry args={[r * 0.98, 32]} />
-        <meshBasicMaterial color={color} transparent opacity={0.13} depthWrite={false} toneMapped={false} />
-      </mesh>
-    </group>
-  )
-}
-
 /** Little arrows gliding along a path to show which way things flow. */
 export function FlowArrows({
   pts, color, count = 2, speed = 0.35, size = 0.07, phase = 0,

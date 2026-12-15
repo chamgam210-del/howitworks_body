@@ -129,12 +129,33 @@ export function zoomPathFor(part: Part): Stage[] | null {
   }
 }
 
-const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye'])
+const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye', 'ear', 'tummy'])
 export const isBuilt = (s: Stage) => BUILT.has(s)
+
+/** Longest leading run of stages that actually have a model. */
+export function builtPrefix(path: Stage[]): Stage[] {
+  const out: Stage[] = []
+  for (const s of path) {
+    if (!BUILT.has(s)) break
+    out.push(s)
+  }
+  return out
+}
+
+/**
+ * Parts that belong in the cutaway explorer.
+ * A tap on these never falls through to the legacy pin flood, even if a
+ * deeper stage is not built yet (we open the built prefix, or swallow the tap).
+ */
+const NO_LEGACY = new Set<Part>(['brain', 'ears', 'tummy', 'eye', 'heart', 'lungs'])
 
 export function openZoomFor(part: Part): boolean {
   const path = zoomPathFor(part)
-  if (!path || !path.every((s) => BUILT.has(s))) return false
-  useZoom.getState().open(path)
-  return true
+  if (!path) return false
+  const prefix = builtPrefix(path)
+  if (prefix.length) {
+    useZoom.getState().open(prefix)
+    return true
+  }
+  return NO_LEGACY.has(part)
 }

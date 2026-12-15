@@ -1098,6 +1098,7 @@ function richHint(text: string): ReactNode {
 }
 
 function openTourPart(p: Part) {
+  if (openZoomFor(p)) return
   const st = useStore.getState()
   st.focusPart(p)
   useStore.setState({

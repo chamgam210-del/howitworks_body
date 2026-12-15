@@ -5,8 +5,10 @@ import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { STAGES, isBuilt, useZoom, type Stage } from './zoomStore'
 import { HeadStage } from './HeadStage'
 import { EyeStage } from './EyeStage'
+import { EarStage } from './EarStage'
 import { ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
+import { TummyStage } from './TummyStage'
 import { PinLabels, PinProjector } from './kit'
 
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
@@ -16,8 +18,8 @@ const CAMS: Record<Stage, Cam> = {
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [2.5, 0.75, 2.6], target: [0.05, 0.1, 0] },
   eye: { pos: [1.2, 2.0, 6.3], target: [-0.15, -0.05, 0] },
-  ear: { pos: [0.6, 0.4, 3.6], target: [0, 0, 0] },
-  tummy: { pos: [0.35, 0.1, 4.1], target: [0, -0.05, 0] },
+  ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
+  tummy: { pos: [0.4, 0.12, 5.15], target: [0, -0.12, 0] },
   arm: { pos: [0.4, 0.2, 4.0], target: [0, 0, 0] },
 }
 
@@ -90,6 +92,10 @@ function StageModel({ stage }: { stage: Stage }) {
       return <HeadStage onEye={() => into('eye')} onEar={() => isBuilt('ear') && into('ear')} />
     case 'eye':
       return <EyeStage />
+    case 'ear':
+      return <EarStage />
+    case 'tummy':
+      return <TummyStage />
     default:
       return null
   }

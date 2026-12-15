@@ -18,15 +18,38 @@ function heartShape(n = 30) {
   return s
 }
 
-function ellipse(rx: number, ry: number, n = 11) {
-  const s = new THREE.Shape()
+function ellipsePath(cx: number, cy: number, rx: number, ry: number, rot: number, n = 14) {
+  const path = new THREE.Path()
+  const c = Math.cos(rot)
+  const s = Math.sin(rot)
   for (let i = 0; i <= n; i++) {
-    const a = (i / n) * Math.PI * 2
-    if (i === 0) s.moveTo(Math.cos(a) * rx, Math.sin(a) * ry)
-    else s.lineTo(Math.cos(a) * rx, Math.sin(a) * ry)
+    const a = -(i / n) * Math.PI * 2
+    const x = Math.cos(a) * rx
+    const y = Math.sin(a) * ry
+    const X = x * c - y * s + cx
+    const Y = x * s + y * c + cy
+    if (i === 0) path.moveTo(X, Y)
+    else path.lineTo(X, Y)
   }
-  return s
+  return path
 }
+
+interface Room {
+  at: [number, number]
+  rx: number
+  ry: number
+  rot: number
+  wall: string
+  floor: string
+}
+
+/** Four rooms, sized to sit inside the heart outline with a muscle wall between them. */
+const ROOMS: Room[] = [
+  { at: [-0.46, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#5aa6f2', floor: '#2a6ec8' },
+  { at: [-0.28, -0.3], rx: 0.22, ry: 0.3, rot: 0.28, wall: '#5aa6f2', floor: '#2a6ec8' },
+  { at: [0.48, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#ff746c', floor: '#d63b48' },
+  { at: [0.3, -0.32], rx: 0.24, ry: 0.32, rot: -0.26, wall: '#ff746c', floor: '#d63b48' },
+]
 
 function useHeartGeo() {
   return useMemo(() => {
@@ -37,6 +60,24 @@ function useHeartGeo() {
       bevelSize: 0.12,
       bevelSegments: 2,
       curveSegments: 6,
+    })
+    g.translate(0, 0, -DEPTH / 2)
+    return g
+  }, [])
+}
+
+/** Cut-open shell: the four rooms are real holes, so the front face is a thick rim. */
+function useOpenHeartGeo() {
+  return useMemo(() => {
+    const shape = heartShape()
+    for (const r of ROOMS) shape.holes.push(ellipsePath(r.at[0], r.at[1], r.rx, r.ry, r.rot))
+    const g = new THREE.ExtrudeGeometry(shape, {
+      depth: DEPTH,
+      bevelEnabled: true,
+      bevelThickness: 0.06,
+      bevelSize: 0.05,
+      bevelSegments: 1,
+      curveSegments: 8,
     })
     g.translate(0, 0, -DEPTH / 2)
     return g
@@ -83,13 +124,25 @@ export function ClosedHeart() {
   )
 }
 
-function Chamber({ at, rx, ry, rot = 0, outer, inner }: { at: [number, number]; rx: number; ry: number; rot?: number; outer: string; inner: string }) {
-  const z = DEPTH / 2 + BEVEL
-  const [go, gi] = useMemo(() => [new THREE.ShapeGeometry(ellipse(rx, ry)), new THREE.ShapeGeometry(ellipse(rx * 0.72, ry * 0.72))], [rx, ry])
+/** Front cap of the open heart (extrude depth/2 + small bevel). Rooms sink back from here. */
+const FRONT = DEPTH / 2 + 0.06
+const PIT = 0.36
+
+function Cavity({ room }: { room: Room }) {
+  const { at, rx, ry, rot, wall, floor } = room
   return (
-    <group position={[at[0], at[1], z]} rotation={[0, 0, rot]}>
-      <mesh geometry={go} position={[0, 0, 0.004]} material={toon(outer)} />
-      <mesh geometry={gi} position={[0, -ry * 0.08, 0.008]} material={toon(inner)} />
+    <group position={[at[0], at[1], 0]} rotation={[0, 0, rot]}>
+      <mesh
+        position={[0, 0, FRONT - 0.02 - PIT / 2]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[rx * 1.04, PIT, ry * 1.04]}
+        material={toon(wall, { side: THREE.BackSide })}
+      >
+        <cylinderGeometry args={[1, 0.62, 1, 14, 1, true]} />
+      </mesh>
+      <mesh position={[0, 0, FRONT - PIT + 0.01]} rotation={[0, 0, 0]} scale={[rx * 0.7, ry * 0.7, 1]} material={toon(floor)}>
+        <circleGeometry args={[1, 14]} />
+      </mesh>
     </group>
   )
 }
@@ -102,7 +155,7 @@ function Valve({ at, open }: { at: [number, number]; open: React.MutableRefObjec
     l.current.rotation.z = Math.PI - a
     r.current.rotation.z = Math.PI + a
   })
-  const z = DEPTH / 2 + BEVEL + 0.03
+  const z = FRONT - 0.06
   const m = toon('#ffd43b', { emissive: new THREE.Color('#ffb703'), emissiveIntensity: 0.3 })
   return (
     <group position={[at[0], at[1], z]}>
@@ -116,11 +169,12 @@ function Valve({ at, open }: { at: [number, number]; open: React.MutableRefObjec
   )
 }
 
-const FZ = DEPTH / 2 + BEVEL + 0.07
+const FLOW_Z = FRONT - 0.16
+const PIN_Z = FRONT + 0.04
 
-/** Cut-open heart: four rooms, valves and flow arrows (stage 3). */
+/** Cut-open heart: four recessed rooms, valves and flow arrows. */
 export function HeartStage() {
-  const geo = useHeartGeo()
+  const geo = useOpenHeartGeo()
   const g = useRef<THREE.Group>(null!)
   const open = useRef(0)
   useFrame(({ clock }) => {
@@ -128,27 +182,29 @@ export function HeartStage() {
     g.current.scale.setScalar(1 + 0.035 * b)
     open.current = 1 - Math.min(1, b)
   })
-  const mats = useMemo(() => [toon('#b9609f'), toon('#f0645f')], [])
+  const mats = useMemo(
+    () => [toon('#c96b90'), toon('#b84e68'), toon('#e87886', { side: THREE.DoubleSide })],
+    [],
+  )
   return (
     <group position={[0, -0.12, 0]}>
       <group ref={g}>
         <group rotation={[0, 0, 0.18]}>
           <mesh geometry={geo} material={mats} />
           <Vessels />
-          <Chamber at={[-0.5, 0.26]} rx={0.27} ry={0.22} outer="#66b6ff" inner="#3f8ee6" />
-          <Chamber at={[-0.3, -0.34]} rx={0.27} ry={0.38} rot={0.32} outer="#66b6ff" inner="#3f8ee6" />
-          <Chamber at={[0.5, 0.26]} rx={0.27} ry={0.22} outer="#ff7b72" inner="#e84a4f" />
-          <Chamber at={[0.32, -0.36]} rx={0.3} ry={0.42} rot={-0.3} outer="#ff7b72" inner="#e84a4f" />
-          <Valve at={[-0.42, 0.0]} open={open} />
-          <Valve at={[0.42, -0.02]} open={open} />
-          <FlowArrows color="#1c6fd1" pts={[[-0.56, 0.62, FZ], [-0.52, 0.28, FZ], [-0.4, -0.12, FZ], [-0.3, -0.5, FZ], [-0.12, -0.3, FZ], [-0.1, 0.2, FZ]]} count={3} speed={0.28} />
-          <FlowArrows color="#d6223a" pts={[[0.86, 0.42, FZ], [0.52, 0.28, FZ], [0.4, -0.12, FZ], [0.32, -0.56, FZ], [0.12, -0.3, FZ], [0.06, 0.2, FZ]]} count={3} speed={0.28} phase={0.5} />
+          {ROOMS.map((room) => (
+            <Cavity key={room.at.join()} room={room} />
+          ))}
+          <Valve at={[-0.4, 0.02]} open={open} />
+          <Valve at={[0.4, 0.0]} open={open} />
+          <FlowArrows color="#1c6fd1" pts={[[-0.5, 0.48, FLOW_Z], [-0.46, 0.22, FLOW_Z], [-0.34, -0.05, FLOW_Z], [-0.28, -0.42, FLOW_Z]]} count={3} speed={0.28} />
+          <FlowArrows color="#d6223a" pts={[[0.52, 0.48, FLOW_Z], [0.46, 0.18, FLOW_Z], [0.36, -0.08, FLOW_Z], [0.3, -0.46, FLOW_Z]]} count={3} speed={0.28} phase={0.5} />
         </group>
       </group>
-      <Pin at={[-0.42, 0.42, FZ]} label="Right atrium" side="left" tone="blue" len={70} />
-      <Pin at={[-0.2, -0.4, FZ]} label="Right ventricle" side="left" tone="blue" len={90} />
-      <Pin at={[0.52, 0.42, FZ]} label="Left atrium" side="right" tone="red" len={70} />
-      <Pin at={[0.42, -0.36, FZ]} label="Left ventricle" side="right" tone="red" len={80} />
+      <Pin at={[-0.42, 0.42, PIN_Z]} label="Right atrium" side="left" tone="blue" len={70} />
+      <Pin at={[-0.2, -0.4, PIN_Z]} label="Right ventricle" side="left" tone="blue" len={90} />
+      <Pin at={[0.52, 0.42, PIN_Z]} label="Left atrium" side="right" tone="red" len={70} />
+      <Pin at={[0.42, -0.36, PIN_Z]} label="Left ventricle" side="right" tone="red" len={80} />
     </group>
   )
 }

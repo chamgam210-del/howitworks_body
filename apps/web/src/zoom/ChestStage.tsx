@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { CalloutRing, Clickable, Pin, Rod, Tube, toon } from './kit'
+import { Clickable, Pin, Rod, Tube, toon } from './kit'
 import { ClosedHeart } from './HeartStage'
 
 export const SKIN = '#f3c9a8'
@@ -10,7 +10,9 @@ export const BONE = '#f4ead6'
 const LUNG = '#f39aa0'
 
 /** Torso shell with an open window in front (gap in radians, centred on +z). */
-export function TorsoShell({ gap = 1.9, top = 0.95, bottom = -0.95, rx = 1.05, rz = 0.64 }: { gap?: number; top?: number; bottom?: number; rx?: number; rz?: number }) {
+export function TorsoShell({
+  gap = 1.9, top = 0.95, bottom = -0.95, rx = 1.05, rz = 0.64, skin = SKIN, wall = WALL,
+}: { gap?: number; top?: number; bottom?: number; rx?: number; rz?: number; skin?: string; wall?: string }) {
   const h = top - bottom
   const [outer, inner] = useMemo(() => {
     const mk = (r: number, rTop: number) => {
@@ -23,13 +25,13 @@ export function TorsoShell({ gap = 1.9, top = 0.95, bottom = -0.95, rx = 1.05, r
   }, [gap, h, top, bottom, rx, rz])
   return (
     <group>
-      <mesh geometry={outer} material={toon(SKIN, { side: THREE.FrontSide })} />
-      <mesh geometry={inner} material={toon(WALL, { side: THREE.BackSide })} />
+      <mesh geometry={outer} material={toon(skin, { side: THREE.FrontSide })} />
+      <mesh geometry={inner} material={toon(wall, { side: THREE.BackSide })} />
     </group>
   )
 }
 
-function Rib({ y, r, rz, front, drop, side }: { y: number; r: number; rz: number; front: number; drop: number; side: 1 | -1 }) {
+function Rib({ y, r, rz, front, drop, side, color }: { y: number; r: number; rz: number; front: number; drop: number; side: 1 | -1; color: string }) {
   const pts = useMemo(() => {
     const out: [number, number, number][] = []
     const a0 = Math.PI * 0.9
@@ -39,17 +41,17 @@ function Rib({ y, r, rz, front, drop, side }: { y: number; r: number; rz: number
     }
     return out
   }, [y, r, rz, front, drop, side])
-  return <Tube pts={pts} r={0.045} color={BONE} radial={5} seg={16} />
+  return <Tube pts={pts} r={0.045} color={color} radial={5} seg={16} />
 }
 
-export function Ribs({ count = 6, top = 0.62, step = 0.2 }: { count?: number; top?: number; step?: number }) {
+export function Ribs({ count = 6, top = 0.62, step = 0.2, color = BONE }: { count?: number; top?: number; step?: number; color?: string }) {
   return (
     <group>
       {Array.from({ length: count }, (_, i) => {
         const y = top - i * step
         const r = 0.8 + Math.min(i, 3) * 0.05
         const front = 0.34 + i * 0.07
-        return ([-1, 1] as const).map((s) => <Rib key={i + '' + s} y={y} r={r} rz={r * 0.6} front={front} drop={0.12 + i * 0.03} side={s} />)
+        return ([-1, 1] as const).map((s) => <Rib key={i + '' + s} y={y} r={r} rz={r * 0.6} front={front} drop={0.12 + i * 0.03} side={s} color={color} />)
       })}
     </group>
   )
@@ -71,29 +73,29 @@ function Lungs() {
   )
 }
 
-export function MannequinHead({ y = 1.62 }: { y?: number }) {
+export function MannequinHead({ y = 1.62, skin = SKIN, hair = '#8a5a3c' }: { y?: number; skin?: string; hair?: string }) {
   return (
     <group position={[0, y, 0]}>
-      <mesh scale={[0.48, 0.58, 0.5]} material={toon(SKIN)}>
+      <mesh scale={[0.48, 0.58, 0.5]} material={toon(skin)}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <mesh position={[0, 0.16, -0.04]} scale={[0.52, 0.48, 0.54]} material={toon('#8a5a3c')}>
+      <mesh position={[0, 0.16, -0.04]} scale={[0.52, 0.48, 0.54]} material={toon(hair)}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
     </group>
   )
 }
 
-export function Shoulders({ y = 0.86 }: { y?: number }) {
+export function Shoulders({ y = 0.86, skin = SKIN }: { y?: number; skin?: string }) {
   return (
     <group>
-      <Rod a={[0, y - 0.05, 0]} b={[0, y + 0.4, 0]} r={0.22} color={SKIN} radial={8} />
+      <Rod a={[0, y - 0.05, 0]} b={[0, y + 0.4, 0]} r={0.22} color={skin} radial={8} />
       {([-1, 1] as const).map((s) => (
         <group key={s}>
-          <mesh position={[s * 1.0, y - 0.04, 0]} scale={[0.32, 0.26, 0.3]} material={toon(SKIN)}>
+          <mesh position={[s * 1.0, y - 0.04, 0]} scale={[0.32, 0.26, 0.3]} material={toon(skin)}>
             <icosahedronGeometry args={[1, 1]} />
           </mesh>
-          <Rod a={[s * 1.12, y - 0.08, 0]} b={[s * 1.28, y - 1.4, 0.02]} r={0.21} color={SKIN} radial={7} />
+          <Rod a={[s * 1.12, y - 0.08, 0]} b={[s * 1.28, y - 1.4, 0.02]} r={0.21} color={skin} radial={7} />
         </group>
       ))}
     </group>
@@ -126,7 +128,6 @@ export function ChestStage({ onHeart }: { onHeart: () => void }) {
           <ClosedHeart />
         </group>
       </Clickable>
-      <CalloutRing at={[heartAt[0], heartAt[1] + 0.03, heartAt[2] + 0.2]} r={0.4} />
       <Ribs />
       <Rod a={[-0.08, 0.86, 0.5]} b={[-0.9, 0.82, 0.12]} r={0.05} color={BONE} radial={6} />
       <Rod a={[0.08, 0.86, 0.5]} b={[0.9, 0.82, 0.12]} r={0.05} color={BONE} radial={6} />

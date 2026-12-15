@@ -5,7 +5,7 @@ import { cur, tap, world, type Sys } from '../materials'
 import { life } from '../life'
 import { useStore, type Part } from '../store'
 import { tourPeelDepth, HEAD_SUB_LADDER } from '../data'
-import { openZoomFor, useZoom, type Stage } from '../zoom/zoomStore'
+import { builtPrefix, openZoomFor, useZoom, type Stage } from '../zoom/zoomStore'
 
 const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
@@ -51,11 +51,11 @@ export function insideTap(sys: Sys, part: Part, extra?: () => void, sub?: string
 export function outsideTap(part: Part, side?: 1 | -1) {
   return (e: any) => {
     if (tap.moved) return
-    const st = useStore.getState()
-    if (world.peel > 0.62 && st.part === 'body') return
     e.stopPropagation()
     if (part === 'arm' && side) useStore.setState({ side })
     if (openZoomFor(part)) return
+    const st = useStore.getState()
+    if (world.peel > 0.62 && st.part === 'body') return
     st.focusPart(part, side)
     useStore.setState({ inside: true, peelTarget: tourPeelDepth(part, null) })
   }
@@ -65,7 +65,7 @@ export function peekHeadTap() {
   return (e: any) => {
     if (tap.moved) return
     e.stopPropagation()
-    useZoom.getState().open(['head'])
+    openZoomFor('brain')
   }
 }
 
@@ -73,7 +73,8 @@ export function zoomTap(path: Stage[]) {
   return (e: any) => {
     if (tap.moved) return
     e.stopPropagation()
-    useZoom.getState().open(path)
+    const prefix = builtPrefix(path)
+    if (prefix.length) useZoom.getState().open(prefix)
   }
 }
 
@@ -83,6 +84,10 @@ export function headPortalTap(part: Part, sub?: string, side?: 1 | -1) {
     if (tap.moved) return
     if (world.peel < 0.45) return
     e.stopPropagation()
+    if (part === 'brain' || part === 'ears' || part === 'tummy') {
+      openZoomFor(part)
+      return
+    }
     const st = useStore.getState()
     st.focusPart(part, side)
     if (sub) st.setSub(sub)
