@@ -816,13 +816,13 @@ function PinLayer() {
     }
     if (part === 'body') {
       return [
-        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.46, 1.62, 0.16], onTap: go('arm', 1) },
+        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.46, 1.48, 0.18], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.4, 2.86, 0.06], onTap: go('eye') },
-        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.55, 2.64, 0.02], onTap: go('ears') },
-        { id: 'nose', emoji: '👃', label: 'Nose', pos: [-0.18, 2.46, 0.24], onTap: openNose },
-        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.22, 2.32, 0.22], onTap: go('mouth') },
-        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.08, 1.92, 0.32], onTap: go('heart') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.42, 2.78, 0.08], onTap: go('eye') },
+        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.58, 2.68, 0.0], onTap: go('ears') },
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [-0.22, 2.34, 0.24], onTap: openNose },
+        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.24, 2.26, 0.2], onTap: go('mouth') },
+        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.08, 1.88, 0.3], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
         { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },
         { id: 'lungs', emoji: '🫁', label: 'Lungs', pos: [-0.5, 2.0, 0.3], inOnly: true, onTap: go('lungs') },

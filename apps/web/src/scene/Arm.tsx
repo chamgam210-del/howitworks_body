@@ -187,36 +187,41 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
 
   return (
     // Slight A-stance: arms hang outward so they don’t hide the legs.
-    <group position={[side * 0.42, -0.08, 0.02]} rotation={[0.04, -side * 0.08, -side * 0.14]}>
+    <group position={[side * 0.32, -0.02, 0.02]} rotation={[0.04, -side * 0.06, -side * 0.08]}>
       <group ref={exterior}>
-      <mesh raycast={skinRaycast}>
-        <sphereGeometry args={[0.1, 14, 12]} />
+      <mesh position={[0, 0.02, 0]} raycast={skinRaycast}>
+        <sphereGeometry args={[0.14, 16, 12]} />
         <primitive object={shirt} attach="material" />
       </mesh>
-      <mesh position={[0, -0.22, 0.01]} raycast={skinRaycast}>
-        <capsuleGeometry args={[0.08, 0.26, 5, 14]} />
+      <mesh position={[0, -0.18, 0.01]} raycast={skinRaycast}>
+        <capsuleGeometry args={[0.095, 0.38, 6, 14]} />
         <primitive object={shirt} attach="material" />
       </mesh>
       <mesh position={[0, -0.42, 0.02]} raycast={skinRaycast}>
-        <sphereGeometry args={[0.075, 14, 12]} />
+        <capsuleGeometry args={[0.125, 0.72, 6, 14]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <mesh ref={skinSleeve} position={[0, -0.66, 0.02]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
-        <capsuleGeometry args={[0.058, 0.3, 5, 12]} />
+      <mesh ref={skinSleeve} position={[0, -0.55, 0.025]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+        <capsuleGeometry args={[0.09, 0.48, 6, 12]} />
         <primitive object={skin} attach="material" />
       </mesh>
-      <group ref={outsideHand} position={[side * 0.06, -0.88, 0.12]} rotation={[0.35, side * 0.2, side * -0.35]} visible={false}>
-        <mesh position={[0, 0.02, 0.02]} scale={[1.25, 0.8, 0.4]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
+      <group ref={outsideHand} position={[side * 0.02, -0.86, 0.16]} rotation={[0.85, side * 0.35, side * -0.15]} visible={false}>
+        <mesh position={[0, 0.04, 0]} scale={[1.15, 0.55, 0.42]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[0.09, 12, 10]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        <mesh position={[side * 0.09, 0.02, 0.04]} rotation={[0.5, 0, side * 1.05]} raycast={skinRaycast} onClick={armTap}>
-          <capsuleGeometry args={[0.02, 0.05, 3, 6]} />
+        <mesh position={[side * 0.1, 0.02, 0.04]} rotation={[0.2, 0, side * 1.2]} raycast={skinRaycast} onClick={armTap}>
+          <capsuleGeometry args={[0.032, 0.1, 4, 6]} />
           <primitive object={skin} attach="material" />
         </mesh>
-        {[-0.055, -0.018, 0.018, 0.055].map((fx, i) => (
-          <mesh key={i} position={[fx, -0.12, 0.03]} raycast={skinRaycast} onClick={armTap}>
-            <capsuleGeometry args={[0.018, 0.08, 3, 6]} />
+        {([
+          [-0.09, 0.38],
+          [-0.03, 0.12],
+          [0.03, -0.12],
+          [0.09, -0.38],
+        ] as const).map(([fx, rz], i) => (
+          <mesh key={i} position={[fx, -0.16, 0.02]} rotation={[0.15, 0, rz]} raycast={skinRaycast} onClick={armTap}>
+            <capsuleGeometry args={[0.026, 0.16, 4, 6]} />
             <primitive object={skin} attach="material" />
           </mesh>
         ))}
