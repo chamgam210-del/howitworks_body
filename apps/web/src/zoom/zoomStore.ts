@@ -129,7 +129,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
   }
 }
 
-const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye', 'ear', 'tummy'])
+const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye', 'ear', 'tummy', 'arm'])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 
 /** Longest leading run of stages that actually have a model. */
@@ -147,7 +147,7 @@ export function builtPrefix(path: Stage[]): Stage[] {
  * A tap on these never falls through to the legacy pin flood, even if a
  * deeper stage is not built yet (we open the built prefix, or swallow the tap).
  */
-const NO_LEGACY = new Set<Part>(['brain', 'ears', 'tummy', 'eye', 'heart', 'lungs'])
+const NO_LEGACY = new Set<Part>(['brain', 'ears', 'tummy', 'eye', 'heart', 'lungs', 'arm'])
 
 export function openZoomFor(part: Part): boolean {
   const path = zoomPathFor(part)

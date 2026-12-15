@@ -759,6 +759,11 @@ function Driver() {
       })
       .sort((a, b) => a.y - b.y)
     for (const e of entries) {
+      const icon = e.el.classList.contains('pin-icon-only')
+      if (icon) {
+        placed.push(e)
+        continue
+      }
       for (const o of placed) {
         if (Math.abs(o.x - e.x) < (portrait ? 70 : 130) && Math.abs(o.y - e.y) < (portrait ? 54 : 46)) e.y = o.y + (portrait ? 54 : 46)
       }

@@ -45,10 +45,10 @@ interface Room {
 
 /** Four rooms, sized to sit inside the heart outline with a muscle wall between them. */
 const ROOMS: Room[] = [
-  { at: [-0.46, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#5aa6f2', floor: '#2a6ec8' },
-  { at: [-0.28, -0.3], rx: 0.22, ry: 0.3, rot: 0.28, wall: '#5aa6f2', floor: '#2a6ec8' },
-  { at: [0.48, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#ff746c', floor: '#d63b48' },
-  { at: [0.3, -0.32], rx: 0.24, ry: 0.32, rot: -0.26, wall: '#ff746c', floor: '#d63b48' },
+  { at: [-0.46, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#3d8eef', floor: '#0c2a66' },
+  { at: [-0.28, -0.3], rx: 0.22, ry: 0.3, rot: 0.28, wall: '#3d8eef', floor: '#0c2a66' },
+  { at: [0.48, 0.3], rx: 0.22, ry: 0.16, rot: 0, wall: '#ff5c54', floor: '#6a1020' },
+  { at: [0.3, -0.32], rx: 0.24, ry: 0.32, rot: -0.26, wall: '#ff5c54', floor: '#6a1020' },
 ]
 
 function useHeartGeo() {
@@ -126,7 +126,7 @@ export function ClosedHeart() {
 
 /** Front cap of the open heart (extrude depth/2 + small bevel). Rooms sink back from here. */
 const FRONT = DEPTH / 2 + 0.06
-const PIT = 0.36
+const PIT = 0.58
 
 function Cavity({ room }: { room: Room }) {
   const { at, rx, ry, rot, wall, floor } = room
@@ -135,13 +135,13 @@ function Cavity({ room }: { room: Room }) {
       <mesh
         position={[0, 0, FRONT - 0.02 - PIT / 2]}
         rotation={[Math.PI / 2, 0, 0]}
-        scale={[rx * 1.04, PIT, ry * 1.04]}
+        scale={[rx * 0.96, PIT, ry * 0.96]}
         material={toon(wall, { side: THREE.BackSide })}
       >
-        <cylinderGeometry args={[1, 0.62, 1, 14, 1, true]} />
+        <cylinderGeometry args={[1, 0.48, 1, 18, 1, true]} />
       </mesh>
-      <mesh position={[0, 0, FRONT - PIT + 0.01]} rotation={[0, 0, 0]} scale={[rx * 0.7, ry * 0.7, 1]} material={toon(floor)}>
-        <circleGeometry args={[1, 14]} />
+      <mesh position={[0, 0, FRONT - PIT + 0.01]} scale={[rx * 0.44, ry * 0.44, 1]} material={toon(floor)}>
+        <circleGeometry args={[1, 18]} />
       </mesh>
     </group>
   )
@@ -170,7 +170,6 @@ function Valve({ at, open }: { at: [number, number]; open: React.MutableRefObjec
 }
 
 const FLOW_Z = FRONT - 0.16
-const PIN_Z = FRONT + 0.04
 
 /** Cut-open heart: four recessed rooms, valves and flow arrows. */
 export function HeartStage() {
@@ -189,7 +188,7 @@ export function HeartStage() {
   return (
     <group position={[0, -0.12, 0]}>
       <group ref={g}>
-        <group rotation={[0, 0, 0.18]}>
+        <group rotation={[0.42, -0.18, 0.08]}>
           <mesh geometry={geo} material={mats} />
           <Vessels />
           {ROOMS.map((room) => (
@@ -199,12 +198,12 @@ export function HeartStage() {
           <Valve at={[0.4, 0.0]} open={open} />
           <FlowArrows color="#1c6fd1" pts={[[-0.5, 0.48, FLOW_Z], [-0.46, 0.22, FLOW_Z], [-0.34, -0.05, FLOW_Z], [-0.28, -0.42, FLOW_Z]]} count={3} speed={0.28} />
           <FlowArrows color="#d6223a" pts={[[0.52, 0.48, FLOW_Z], [0.46, 0.18, FLOW_Z], [0.36, -0.08, FLOW_Z], [0.3, -0.46, FLOW_Z]]} count={3} speed={0.28} phase={0.5} />
+          <Pin at={[-0.46, 0.3, FRONT - 0.06]} label="Right atrium" side="left" tone="blue" len={78} />
+          <Pin at={[-0.28, -0.3, FRONT - 0.08]} label="Right ventricle" side="left" tone="blue" len={86} />
+          <Pin at={[0.48, 0.3, FRONT - 0.06]} label="Left atrium" side="right" tone="red" len={72} />
+          <Pin at={[0.3, -0.32, FRONT - 0.08]} label="Left ventricle" side="right" tone="red" len={80} />
         </group>
       </group>
-      <Pin at={[-0.42, 0.42, PIN_Z]} label="Right atrium" side="left" tone="blue" len={70} />
-      <Pin at={[-0.2, -0.4, PIN_Z]} label="Right ventricle" side="left" tone="blue" len={90} />
-      <Pin at={[0.52, 0.42, PIN_Z]} label="Left atrium" side="right" tone="red" len={70} />
-      <Pin at={[0.42, -0.36, PIN_Z]} label="Left ventricle" side="right" tone="red" len={80} />
     </group>
   )
 }

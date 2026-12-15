@@ -9,6 +9,7 @@ import { EarStage } from './EarStage'
 import { ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
+import { ArmStage } from './ArmStage'
 import { PinLabels, PinProjector } from './kit'
 
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
@@ -19,8 +20,8 @@ const CAMS: Record<Stage, Cam> = {
   head: { pos: [2.5, 0.75, 2.6], target: [0.05, 0.1, 0] },
   eye: { pos: [1.2, 2.0, 6.3], target: [-0.15, -0.05, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
-  tummy: { pos: [0.4, 0.12, 5.15], target: [0, -0.12, 0] },
-  arm: { pos: [0.4, 0.2, 4.0], target: [0, 0, 0] },
+  tummy: { pos: [0.28, 0.42, 6.6], target: [0, 0.28, 0] },
+  arm: { pos: [0.35, 0.1, 4.7], target: [-0.05, 0.05, 0] },
 }
 
 function Rig({ stage }: { stage: Stage }) {
@@ -96,6 +97,8 @@ function StageModel({ stage }: { stage: Stage }) {
       return <EarStage />
     case 'tummy':
       return <TummyStage />
+    case 'arm':
+      return <ArmStage />
     default:
       return null
   }

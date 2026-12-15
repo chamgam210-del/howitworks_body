@@ -815,14 +815,13 @@ function PinLayer() {
     }
     if (part === 'body') {
       return [
-        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.78, 1.75, 0.2], onTap: go('arm', 1) },
+        { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.4, 1.7, 0.18], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.52, 2.82, 0.36], onTap: go('eye') },
-        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.48, 2.78, 0.02], onTap: go('ears') },
-        // Nose sits off-center so the disc does not cover Milo's face (R16).
-        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.16, 2.7, 0.38], onTap: () => { go('lungs')(); useStore.getState().setSub('smell') } },
-        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.05, 2.64, 0.42], onTap: go('mouth') },
-        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.98, 0.42], onTap: go('heart') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.1, 2.64, 0.36], onTap: go('eye') },
+        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.34, 2.64, 0.1], onTap: go('ears') },
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [0.0, 2.66, 0.42], onTap: () => { go('lungs')(); useStore.getState().setSub('smell') } },
+        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.0, 2.54, 0.4], onTap: go('mouth') },
+        { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.1, 1.82, 0.36], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
         { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },
         { id: 'lungs', emoji: '🫁', label: 'Lungs', pos: [-0.5, 2.0, 0.3], inOnly: true, onTap: go('lungs') },

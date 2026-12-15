@@ -6,13 +6,14 @@ import { BONE, MannequinHead, Ribs, Shoulders, TorsoShell } from './ChestStage'
 
 const DULL = '#e3d0c2'
 const DULL_HAIR = '#a08070'
-const PIPE = '#e7a3a8'
+const PIPE = '#f0c08a'
 const STOMACH = '#f0a0b4'
 const LIVER = '#c45348'
 const GUT = '#f3b27a'
 const FOOD = '#ff9a3c'
 
 const PIPE_PTS: [number, number, number][] = [
+  [0.0, 0.72, 0.1],
   [0.02, 0.42, 0.16],
   [0.08, 0.22, 0.2],
   [0.16, 0.02, 0.24],
@@ -78,7 +79,7 @@ export function TummyStage() {
       </mesh>
       <Rod a={[0, 0.55, -0.38]} b={[0, -1.0, -0.3]} r={0.07} color={BONE} radial={6} />
 
-      <Tube pts={PIPE_PTS} r={0.055} color={PIPE} radial={6} seg={10} />
+      <Tube pts={PIPE_PTS} r={0.072} color={PIPE} radial={6} seg={10} />
       <mesh position={[0.26, -0.02, 0.16]} scale={[0.28, 0.36, 0.22]} rotation={[0.25, -0.2, 0.35]} material={toon(STOMACH)}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
@@ -92,9 +93,9 @@ export function TummyStage() {
         <boxGeometry args={[0.7, 0.08, 0.28]} />
       </mesh>
 
-      <Pin at={[0.16, 0.4, 0.28]} label="Food pipe" side="right" len={56} />
-      <Pin at={[0.42, 0.02, 0.36]} label="Stomach" side="right" tone="teal" len={62} />
-      <Pin at={[-0.55, 0.12, 0.28]} label="Liver" side="left" tone="red" len={52} />
+      <Pin at={[0.01, 0.56, 0.2]} label="Food pipe" side="right" len={40} />
+      <Pin at={[0.26, 0.02, 0.34]} label="Stomach" side="right" tone="teal" len={52} />
+      <Pin at={[-0.36, 0.04, 0.28]} label="Liver" side="left" tone="red" len={48} />
       <Pin at={[-0.05, -0.62, 0.32]} label="Intestines" side="left" tone="plain" len={78} />
     </group>
   )

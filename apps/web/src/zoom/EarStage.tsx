@@ -90,8 +90,8 @@ export function EarStage() {
       <FlowArrows pts={SOUND} color="#49b6d6" count={3} speed={0.22} size={0.05} />
 
       <Pin at={[-0.55, 0.28, 0.14]} label="Ear canal" side="left" len={36} />
-      <Pin at={[-0.12, -0.24, 0.12]} label="Eardrum" side="left" tone="orange" len={32} />
-      <Pin at={[0.22, 0.26, 0.12]} label="Tiny bones" side="right" len={28} />
+      <Pin at={[-0.12, 0.0, 0.16]} label="Eardrum" side="left" tone="orange" len={40} />
+      <Pin at={[0.12, 0.08, 0.14]} label="Tiny bones" side="right" len={36} />
       <Pin at={[0.55, -0.38, 0.12]} label="Cochlea" side="left" len={28} />
       <Pin at={[1.12, 0.38, 0.12]} label="Hearing nerve" side="left" tone="plain" len={20} />
     </group>
