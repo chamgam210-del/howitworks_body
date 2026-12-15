@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { HeadStage } from './HeadStage'
-import { EyeStage } from './EyeStage'
+import { EyeFocus, EyeStage, SightStage } from './EyeStage'
 import { EarFocus, EarStage } from './EarStage'
 import { speak, stopSpeaking } from '../narration'
 import { ChestStage } from './ChestStage'
@@ -19,7 +19,13 @@ const CAMS: Record<Stage, Cam> = {
   chest: { pos: [0.45, 0.35, 5.0], target: [0, 0.1, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
-  eye: { pos: [1.2, 2.0, 6.3], target: [-0.15, -0.05, 0] },
+  eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
+  sight: { pos: [0.1, 0.15, 4.4], target: [0.05, 0.0, 0] },
+  cornea: { pos: [0.0, 0.2, 2.5], target: [0.0, 0.0, 0] },
+  iris: { pos: [0.05, 0.15, 2.3], target: [0.0, 0.0, 0] },
+  lens: { pos: [0.05, 0.15, 2.4], target: [0.0, 0.0, 0] },
+  retina: { pos: [0.15, 0.2, 2.7], target: [0.05, 0.0, 0] },
+  optic: { pos: [0.2, 0.25, 2.9], target: [0.15, 0.08, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
   canal: { pos: [-2.15, 0.72, 2.05], target: [0.2, 0.0, 0] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
@@ -98,7 +104,15 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'head':
       return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} />
     case 'eye':
-      return <EyeStage />
+      return <EyeStage onPart={(s) => into(s)} />
+    case 'sight':
+      return <SightStage onPart={(s) => into(s)} />
+    case 'cornea':
+    case 'iris':
+    case 'lens':
+    case 'retina':
+    case 'optic':
+      return <EyeFocus part={stage} />
     case 'ear':
       return <EarStage onPart={(s) => into(s)} />
     case 'canal':
@@ -147,10 +161,15 @@ export function ZoomView() {
   const path = useZoom((s) => s.path)
   const back = useZoom((s) => s.back)
   const into = useZoom((s) => s.into)
-  const exploded = useZoom((s) => s.exploded)
-  const toggleExploded = useZoom((s) => s.toggleExploded)
   const stage = path[path.length - 1]
   const narration: Partial<Record<Stage, [string, string | null]>> = {
+    eye: ['eye', null],
+    sight: ['eye', null],
+    cornea: ['eye', 'cornea'],
+    iris: ['eye', 'iris'],
+    lens: ['eye', 'lens'],
+    retina: ['eye', 'retina'],
+    optic: ['eye', 'opticnerve'],
     ear: ['ears', null],
     canal: ['ears', 'outer'],
     eardrum: ['ears', 'drum'],
@@ -228,11 +247,6 @@ export function ZoomView() {
               }}
             >
               🔊 Hear it
-            </button>
-          ) : null}
-          {stage === 'eye' ? (
-            <button type="button" className="zbtn" onClick={toggleExploded}>
-              {exploded ? '🧩 Put it back together' : '🧩 Pull it apart'}
             </button>
           ) : null}
           {info.next ? (

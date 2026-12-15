@@ -469,12 +469,12 @@
   },
   "eye": {
     "title": "Eyes",
-    "text": "Vision is light → focus → sensors → brain. Your eyes bend rays to form a sharp image, photoreceptors turn light into nerve signals, and the brain builds colour, depth, and motion. With skin peeled, tap the glowing **eye portals** on the face to jump straight to cornea depth; pair with **Brain → Head senses** for the full face team.",
+    "text": "Your eyes are in charge of seeing. It starts when light comes in. The clear window lets the light through. The color makes the hole bigger or smaller. The lens aims the light. The back of the eye turns it into a signal. The nerve carries the signal to the brain.",
     "subs": [
       [
         "cornea",
         "Cornea",
-        "The cornea is the clear dome out front — it does most of the bending (refraction) before light even hits the lens. Peel **Limbus** **rim seam** where clear cornea meets white sclera; **Sclera** wraps the rest — **Ciliary body** makes aqueous behind the iris."
+        "It starts when light comes in. This clear window lets the light through."
       ],
       [
         "limbus",
@@ -514,12 +514,12 @@
       [
         "iris",
         "Iris ring",
-        "The iris is pigmented muscle that controls pupil size — blue, brown, green is melanin amount, not magic. Peel the color **donut** around the pupil; **Oculomotor** **orbit steer** still aims the globe — puff **iris flare** / **arc blink** on bright Flashlight."
+        "The color makes the hole bigger or smaller."
       ],
       [
         "lens",
         "Lens",
-        "The flexible lens changes shape for near vs far focus. Peel the lens nest, then tap **Lens capsule** **clear bag** for the thin wrap — lens → capsule → zonules, one click each."
+        "The lens aims the light at the back of the eye."
       ],
       [
         "lenscapsule",
@@ -544,7 +544,7 @@
       [
         "retina",
         "Retina",
-        "Rods help in low light; cones give colour. The image is inverted on the retina, but optic-nerve signals reach the visual cortex, which builds the right-way-up world you experience. **RPE** **pigment shield** nourishes photoreceptors beneath — puff **nerve cable** / **chiasm trace**."
+        "The back of the eye turns the light into a signal."
       ],
       [
         "rpe",
@@ -564,7 +564,7 @@
       [
         "opticnerve",
         "Optic nerve",
-        "Cranial nerve II bundles ganglion cell axons from the retina — not a brain tract, but a cable out the back of each eye. Peel the gold **nerve cable** behind the globe; **Optic disc** **blind dot** is the exit hole — puff **nerve cable** toward **Thalamus** **relay flash**."
+        "The nerve carries the signal to the brain."
       ],
       [
         "chiasm",

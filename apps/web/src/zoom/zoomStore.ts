@@ -6,6 +6,12 @@ export type Stage =
   | 'heart'
   | 'head'
   | 'eye'
+  | 'sight'
+  | 'cornea'
+  | 'iris'
+  | 'lens'
+  | 'retina'
+  | 'optic'
   | 'ear'
   | 'canal'
   | 'eardrum'
@@ -52,11 +58,59 @@ export const STAGES: Record<Stage, StageInfo> = {
     part: 'brain',
   },
   eye: {
-    title: 'Inside the eye',
+    title: 'Your eye',
     crumb: 'Eye',
     emoji: '👁️',
-    fact: 'Light goes through the cornea and lens, then lands on the retina at the back.',
-    prompt: 'Pull it apart to see each piece!',
+    fact: 'Your eyes are in charge of seeing. It starts when light comes in. The clear window lets the light through. The color makes the hole bigger or smaller. The lens aims the light. The back of the eye turns it into a signal. The nerve carries the signal to the brain.',
+    prompt: 'Watch the light go into the eye.',
+    part: 'eye',
+  },
+  sight: {
+    title: 'How seeing works',
+    crumb: 'Inside',
+    emoji: '👁️',
+    fact: 'It starts when light comes in. The clear window lets the light through. The color makes the hole bigger or smaller. The lens aims the light. The back of the eye turns it into a signal. The nerve carries the signal to the brain.',
+    prompt: 'Watch the light. Then tap a part.',
+    part: 'eye',
+  },
+  cornea: {
+    title: 'Clear window',
+    crumb: 'Clear window',
+    emoji: '👁️',
+    fact: 'It starts when light comes in. This clear window lets the light through.',
+    prompt: 'Watch the light come in.',
+    part: 'eye',
+  },
+  iris: {
+    title: 'The color',
+    crumb: 'The color',
+    emoji: '👁️',
+    fact: 'The color makes the hole bigger or smaller.',
+    prompt: 'Watch the hole change.',
+    part: 'eye',
+  },
+  lens: {
+    title: 'Lens',
+    crumb: 'Lens',
+    emoji: '👁️',
+    fact: 'The lens aims the light at the back of the eye.',
+    prompt: 'Watch the light go through.',
+    part: 'eye',
+  },
+  retina: {
+    title: 'The back of the eye',
+    crumb: 'The back',
+    emoji: '👁️',
+    fact: 'The back of the eye turns the light into a signal.',
+    prompt: 'Watch the light land.',
+    part: 'eye',
+  },
+  optic: {
+    title: 'Seeing nerve',
+    crumb: 'Seeing nerve',
+    emoji: '⚡',
+    fact: 'The nerve carries the signal to the brain.',
+    prompt: 'Watch the zap go to the brain.',
     part: 'eye',
   },
   ear: {
@@ -180,7 +234,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
 }
 
 const BUILT = new Set<Stage>([
-  'chest', 'heart', 'head', 'eye', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
 ])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 
