@@ -12,6 +12,12 @@ export type Stage =
   | 'lens'
   | 'retina'
   | 'optic'
+  | 'nose'
+  | 'sniff'
+  | 'holes'
+  | 'passage'
+  | 'smell'
+  | 'scent'
   | 'ear'
   | 'canal'
   | 'eardrum'
@@ -112,6 +118,54 @@ export const STAGES: Record<Stage, StageInfo> = {
     fact: 'The nerve carries the signal to the brain.',
     prompt: 'Watch the zap go to the brain.',
     part: 'eye',
+  },
+  nose: {
+    title: 'Your nose',
+    crumb: 'Nose',
+    emoji: '👃',
+    fact: 'Your nose is in charge of smelling and of breathing. It starts when air comes in. The two holes let the air in. The passage warms it. The smell patch turns it into a signal. The nerve carries the signal to the brain.',
+    prompt: 'Tap the holes, or look inside.',
+    part: 'lungs',
+  },
+  sniff: {
+    title: 'How smelling works',
+    crumb: 'Inside',
+    emoji: '👃',
+    fact: 'It starts when air comes in. The two holes let the air in. The passage warms it. The smell patch turns it into a signal. The nerve carries the signal to the brain.',
+    prompt: 'Watch the air. Then tap a part.',
+    part: 'lungs',
+  },
+  holes: {
+    title: 'The holes',
+    crumb: 'The holes',
+    emoji: '👃',
+    fact: 'It starts when air comes in. The two holes let the air in.',
+    prompt: 'Watch the air come in.',
+    part: 'lungs',
+  },
+  passage: {
+    title: 'The passage',
+    crumb: 'The passage',
+    emoji: '👃',
+    fact: 'The passage warms the air on the way in.',
+    prompt: 'Watch the air go through.',
+    part: 'lungs',
+  },
+  smell: {
+    title: 'Smell patch',
+    crumb: 'Smell patch',
+    emoji: '👃',
+    fact: 'The smell patch turns the air into a signal.',
+    prompt: 'Watch the air reach the patch.',
+    part: 'lungs',
+  },
+  scent: {
+    title: 'Smell nerve',
+    crumb: 'Smell nerve',
+    emoji: '⚡',
+    fact: 'The nerve carries the signal to the brain.',
+    prompt: 'Watch the zap go to the brain.',
+    part: 'lungs',
   },
   ear: {
     title: 'How hearing works',
@@ -234,7 +288,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
 }
 
 const BUILT = new Set<Stage>([
-  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+  'chest', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
 ])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 

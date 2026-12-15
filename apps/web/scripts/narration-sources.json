@@ -2159,4 +2159,16 @@
       ]
     ]
   }
+,
+  "nose": {
+    "title": "Nose",
+    "text": "Your nose is in charge of smelling and of breathing. It starts when air comes in. The two holes let the air in. The passage warms it. The smell patch turns it into a signal. The nerve carries the signal to the brain.",
+    "subs": [
+      ["holes", "The holes", "It starts when air comes in. The two holes let the air in."],
+      ["passage", "The passage", "The passage warms the air on the way in."],
+      ["smell", "Smell patch", "The smell patch turns the air into a signal."],
+      ["scent", "Smell nerve", "The nerve carries the signal to the brain."]
+    ]
+  }
+
 }

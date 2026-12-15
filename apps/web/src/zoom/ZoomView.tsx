@@ -5,6 +5,7 @@ import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { HeadStage } from './HeadStage'
 import { EyeFocus, EyeStage, SightStage } from './EyeStage'
+import { NoseFocus, NoseStage, SniffStage } from './NoseStage'
 import { EarFocus, EarStage } from './EarStage'
 import { speak, stopSpeaking } from '../narration'
 import { ChestStage } from './ChestStage'
@@ -26,6 +27,12 @@ const CAMS: Record<Stage, Cam> = {
   lens: { pos: [0.0, 0.12, 1.05], target: [0.0, 0.0, 0] },
   retina: { pos: [0.25, 0.18, 1.2], target: [0.15, 0.0, 0] },
   optic: { pos: [0.85, 0.2, 1.15], target: [1.0, 0.08, 0] },
+  nose: { pos: [0.18, -0.02, 0.92], target: [0.02, -0.06, 0.26] },
+  sniff: { pos: [0.05, 0.15, 2.2], target: [0.0, 0.05, 0] },
+  holes: { pos: [-0.55, -0.15, 1.15], target: [-0.5, -0.22, 0] },
+  passage: { pos: [-0.05, 0.08, 1.2], target: [0.0, 0.05, 0] },
+  smell: { pos: [0.05, 0.32, 1.05], target: [0.08, 0.32, 0] },
+  scent: { pos: [0.2, 0.6, 1.05], target: [0.24, 0.65, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
   canal: { pos: [-2.15, 0.72, 2.05], target: [0.2, 0.0, 0] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
@@ -102,7 +109,7 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'heart':
       return <HeartStage />
     case 'head':
-      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} />
+      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} onNose={() => into('nose')} />
     case 'eye':
       return <EyeStage onPart={(s) => into(s)} />
     case 'sight':
@@ -113,6 +120,15 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'retina':
     case 'optic':
       return <EyeFocus part={stage} />
+    case 'nose':
+      return <NoseStage onPart={(s) => into(s)} />
+    case 'sniff':
+      return <SniffStage onPart={(s) => into(s)} />
+    case 'holes':
+    case 'passage':
+    case 'smell':
+    case 'scent':
+      return <NoseFocus part={stage} />
     case 'ear':
       return <EarStage onPart={(s) => into(s)} />
     case 'canal':
@@ -170,6 +186,12 @@ export function ZoomView() {
     lens: ['eye', 'lens'],
     retina: ['eye', 'retina'],
     optic: ['eye', 'opticnerve'],
+    nose: ['nose', null],
+    sniff: ['nose', null],
+    holes: ['nose', 'holes'],
+    passage: ['nose', 'passage'],
+    smell: ['nose', 'smell'],
+    scent: ['nose', 'scent'],
     ear: ['ears', null],
     canal: ['ears', 'outer'],
     eardrum: ['ears', 'drum'],
@@ -246,7 +268,7 @@ export function ZoomView() {
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic'
+              {stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent'
                 ? '▶ Play'
                 : '🔊 Hear it'}
             </button>

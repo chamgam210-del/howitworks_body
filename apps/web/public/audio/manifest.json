@@ -105,7 +105,12 @@
       "skin__defense": "kokoro/skin__defense.wav",
       "ears__ossicles": "kokoro/ears__ossicles.wav",
       "eye__iris": "kokoro/eye__iris.wav",
-      "eye__opticnerve": "kokoro/eye__opticnerve.wav"
+      "eye__opticnerve": "kokoro/eye__opticnerve.wav",
+      "nose": "kokoro/nose.wav",
+      "nose__holes": "kokoro/nose__holes.wav",
+      "nose__passage": "kokoro/nose__passage.wav",
+      "nose__smell": "kokoro/nose__smell.wav",
+      "nose__scent": "kokoro/nose__scent.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -201,7 +206,12 @@
       "skin__defense": "warm/skin__defense.wav",
       "ears__ossicles": "warm/ears__ossicles.wav",
       "eye__iris": "warm/eye__iris.wav",
-      "eye__opticnerve": "warm/eye__opticnerve.wav"
+      "eye__opticnerve": "warm/eye__opticnerve.wav",
+      "nose": "warm/nose.wav",
+      "nose__holes": "warm/nose__holes.wav",
+      "nose__passage": "warm/nose__passage.wav",
+      "nose__smell": "warm/nose__smell.wav",
+      "nose__scent": "warm/nose__scent.wav"
     }
   }
 }
