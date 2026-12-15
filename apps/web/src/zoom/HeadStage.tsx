@@ -85,8 +85,8 @@ export function HeadStage({ onEye, onEar }: { onEye: () => void; onEar: () => vo
 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />
       <Pin at={[0.2, 2.2, 0]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={40} onTap={onEar} />
-      <Pin at={[0.02, 2.22, 0.3]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={52} onTap={openNose} />
-      <Pin at={[0.04, 2.185, 0.27]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={58} onTap={() => openFace('mouth')} />
+      <Pin at={[0.0, 2.24, 0.32]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={48} onTap={openNose} />
+      <Pin at={[0.02, 2.22, 0.29]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={56} onTap={() => openFace('mouth')} />
     </group>
   )
 }

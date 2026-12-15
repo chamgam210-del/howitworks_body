@@ -190,10 +190,63 @@ function membraneGeo() {
   return g
 }
 
+/**
+ * Hammer, anvil, and stirrup. The pivot is where the hammer handle meets the eardrum.
+ * Each bone rocks a little more than the one before it, so the chain is obvious.
+ */
+function BoneChain({ named = false }: { named?: boolean }) {
+  const hammer = useRef<THREE.Group>(null!)
+  const anvil = useRef<THREE.Group>(null!)
+  const stirrup = useRef<THREE.Group>(null!)
+  useFrame(({ clock }) => {
+    const w = Math.sin(clock.elapsedTime * 2.2)
+    if (hammer.current) hammer.current.rotation.z = w * 0.42
+    if (anvil.current) anvil.current.rotation.z = w * 0.08
+    if (stirrup.current) stirrup.current.rotation.z = w * 0.14
+  })
+  return (
+    <group ref={hammer}>
+      <Rod a={[0.0, -0.02, 0.02]} b={[0.4, 0.16, 0]} r={0.04} color={GOLD} />
+      <mesh position={[0.46, 0.3, 0]} rotation={[0, 0, 0.5]} material={toon(GOLD)}>
+        <cylinderGeometry args={[0.11, 0.11, 0.36, 8]} />
+      </mesh>
+      {named ? <Pin at={[0.46, 0.3, 0.08]} label="Hammer" side="left" tone="orange" len={32} /> : null}
+
+      <group ref={anvil} position={[0.58, 0.24, 0]}>
+        <mesh position={[0.18, 0.1, 0]} material={toon('#f0c14a')}>
+          <boxGeometry args={[0.5, 0.1, 0.18]} />
+        </mesh>
+        <mesh position={[0.16, -0.06, 0]} material={toon('#e6b43e')}>
+          <boxGeometry args={[0.22, 0.16, 0.14]} />
+        </mesh>
+        <mesh position={[0.32, -0.12, 0]} material={toon('#f0c14a')}>
+          <boxGeometry args={[0.14, 0.18, 0.12]} />
+        </mesh>
+        <mesh position={[-0.04, 0.24, 0]} rotation={[0, 0, 0.65]} material={toon('#e6b43e')}>
+          <coneGeometry args={[0.075, 0.32, 6]} />
+        </mesh>
+        {named ? <Pin at={[0.18, 0.1, 0.1]} label="Anvil" side="right" tone="orange" len={28} /> : null}
+
+        <group ref={stirrup} position={[0.34, -0.08, 0]}>
+          <mesh position={[0.02, 0, 0]} material={toon('#fff6d4')}>
+            <sphereGeometry args={[0.05, 8, 6]} />
+          </mesh>
+          <mesh position={[0.18, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={toon('#fff1c2')}>
+            <torusGeometry args={[0.14, 0.03, 6, 18, Math.PI]} />
+          </mesh>
+          <mesh position={[0.2, 0, 0]} material={toon('#fff6d4')}>
+            <boxGeometry args={[0.05, 0.32, 0.16]} />
+          </mesh>
+          {named ? <Pin at={[0.16, 0.02, 0.08]} label="Stirrup" side="right" tone="orange" len={32} /> : null}
+        </group>
+      </group>
+    </group>
+  )
+}
+
 /** One ear part, filling the frame, with the pieces and motion that teach it. */
 export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 'ossicles' | 'cochlea' | 'nerve'> }) {
   const drum = useRef<THREE.Group>(null!)
-  const bones = useRef<THREE.Group>(null!)
   const hairs = useRef<THREE.Group>(null!)
   const sparks = useRef<(THREE.Mesh | null)[]>([])
   const skin = useMemo(membraneGeo, [])
@@ -205,7 +258,6 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
       drum.current.rotation.x = w * 0.12
       drum.current.rotation.y = w * 0.08
     }
-    if (bones.current) bones.current.rotation.z = w * 0.16
     if (hairs.current) {
       hairs.current.children.forEach((h, i) => {
         h.rotation.z = Math.sin(t * 6 - i * 0.4) * 0.45
@@ -265,19 +317,8 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
             </mesh>
           ))}
         </group>
-        <group ref={bones} position={[0.05, 0.0, -0.06]}>
-          <Rod a={[0.0, 0.0, 0.08]} b={[0.42, 0.16, 0]} r={0.05} color={GOLD} />
-          <mesh position={[0.46, 0.18, 0]} material={toon(GOLD)}>
-            <sphereGeometry args={[0.1, 8, 6]} />
-          </mesh>
-          <mesh position={[0.72, 0.06, 0]} material={toon('#ffe08a')}>
-            <boxGeometry args={[0.32, 0.22, 0.12]} />
-          </mesh>
-          <Rod a={[0.86, 0.02, 0.05]} b={[1.2, -0.06, 0.02]} r={0.032} color="#fff1c2" />
-          <Rod a={[0.86, 0.02, -0.05]} b={[1.2, -0.06, -0.02]} r={0.032} color="#fff1c2" />
-          <mesh position={[1.26, -0.06, 0]} material={toon('#fff6d4')}>
-            <boxGeometry args={[0.05, 0.16, 0.14]} />
-          </mesh>
+        <group position={[0.02, -0.04, -0.05]}>
+          <BoneChain />
         </group>
         <FlowArrows pts={[[-1.15, 0.28, 0.55], [-0.35, 0.08, 0.22], [0.02, 0, 0.08]]} color="#1ec8ff" count={3} speed={0.32} size={0.11} />
       </group>
@@ -285,31 +326,14 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
   }
   if (part === 'ossicles') {
     return (
-      <group ref={bones}>
-        <mesh position={[-0.95, 0.0, 0.04]} material={toon(DRUM)}>
-          <circleGeometry args={[0.34, 16]} />
+      <group>
+        <mesh position={[-0.22, 0.0, 0.04]} material={toon(DRUM)}>
+          <circleGeometry args={[0.32, 16]} />
         </mesh>
-        <mesh position={[-0.95, 0.0, 0.03]} material={toon('#e89aa0')}>
-          <ringGeometry args={[0.28, 0.36, 16]} />
+        <mesh position={[-0.22, 0.0, 0.03]} material={toon('#e89aa0')}>
+          <ringGeometry args={[0.26, 0.34, 16]} />
         </mesh>
-        <Rod a={[-0.78, -0.02, 0.02]} b={[-0.22, 0.16, 0]} r={0.055} color={GOLD} />
-        <mesh position={[-0.16, 0.18, 0]} material={toon(GOLD)}>
-          <sphereGeometry args={[0.12, 8, 6]} />
-        </mesh>
-        <mesh position={[0.12, 0.08, 0]} material={toon('#ffe08a')}>
-          <boxGeometry args={[0.38, 0.24, 0.14]} />
-        </mesh>
-        <mesh position={[0.22, -0.08, 0]} material={toon('#ffe08a')}>
-          <boxGeometry args={[0.12, 0.16, 0.1]} />
-        </mesh>
-        <Rod a={[0.28, 0.04, 0.06]} b={[0.72, -0.04, 0.03]} r={0.035} color="#fff1c2" />
-        <Rod a={[0.28, 0.04, -0.06]} b={[0.72, -0.04, -0.03]} r={0.035} color="#fff1c2" />
-        <mesh position={[0.78, -0.04, 0]} material={toon('#fff6d4')}>
-          <boxGeometry args={[0.06, 0.2, 0.16]} />
-        </mesh>
-        <mesh position={[0.98, -0.04, -0.02]} material={toon('#f4ead6')}>
-          <circleGeometry args={[0.2, 14]} />
-        </mesh>
+        <BoneChain named />
       </group>
     )
   }
