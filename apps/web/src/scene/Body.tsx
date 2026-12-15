@@ -134,6 +134,8 @@ export function Body() {
   const cheekL = useRef<THREE.Mesh>(null!)
   const cheekR = useRef<THREE.Mesh>(null!)
   const armpits = useRef<THREE.Group>(null!)
+  const cuteEyes = useRef<THREE.Group>(null!)
+  const detailEyes = useRef<THREE.Group>(null!)
   const headGeo = useMemo(() => childHeadGeo(), [])
 
   const m = useMemo(
@@ -151,6 +153,9 @@ export function Body() {
       sock: shellMat('#f6f6f6', { roughness: 0.92, sheen: 0.06 }),
       fold: shellMat('#3d7eb5', { roughness: 0.78, sheen: 0.12 }),
       sole: shellMat('#f4f1ee', { roughness: 0.7, sheen: 0.08 }),
+      eyeWhite: shellMat('#f4f7fb', { roughness: 0.4 }),
+      iris: shellMat('#3c78d4', { roughness: 0.35 }),
+      pupil: shellMat('#1c1430', { roughness: 0.3 }),
     }),
     []
   )
@@ -177,6 +182,9 @@ export function Body() {
     // Lift chin off the collar so the neck column reads between shirt and face.
     head.current.position.y = 2.68 + 0.012 * b
     if (armpits.current) armpits.current.visible = world.peel > 0.55
+    const faceShell = world.peel <= 0.55
+    if (cuteEyes.current) cuteEyes.current.visible = faceShell
+    if (detailEyes.current) detailEyes.current.visible = !faceShell
     const hot = st.hotTrail > 0 ? Math.min(1, st.hotTrail * 1.2) : 0
     const cold = st.coldTrail > 0 ? Math.min(1, st.coldTrail * 1.2) : 0
     const blush = 1 + 0.06 * b + life.excite * 0.08 + hot * 0.18
@@ -260,35 +268,41 @@ export function Body() {
         <mesh geometry={headGeo} raycast={skinRaycast} onClick={peekHeadTap()} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.skin} attach="material" />
         </mesh>
-        <mesh position={[0, 0.14, -0.02]} scale={[1.15, 0.72, 1.05]} raycast={skinRaycast}>
-          <icosahedronGeometry args={[0.32, 1]} />
+        <mesh position={[0, 0.3, -0.02]} scale={[1.15, 0.65, 1]} raycast={skinRaycast}>
+          <icosahedronGeometry args={[0.14, 0]} />
           <primitive object={m.hair} attach="material" />
         </mesh>
-        <mesh position={[0, 0.08, -0.12]} scale={[1.1, 0.85, 0.7]} raycast={skinRaycast}>
-          <icosahedronGeometry args={[0.26, 0]} />
+        <mesh position={[0, 0.2, -0.04]} scale={[1.18, 0.5, 0.95]} raycast={skinRaycast}>
+          <icosahedronGeometry args={[0.3, 1]} />
+          <primitive object={m.hair} attach="material" />
+        </mesh>
+        <mesh position={[0, 0.06, -0.16]} scale={[1.1, 0.7, 0.55]} raycast={skinRaycast}>
+          <icosahedronGeometry args={[0.24, 0]} />
           <primitive object={m.hair} attach="material" />
         </mesh>
         {([-1, 1] as const).map((s) => (
-          <mesh key={'lock' + s} position={[s * 0.24, -0.06, -0.02]} raycast={skinRaycast}>
-            <cylinderGeometry args={[0.07, 0.09, 0.32, 6]} />
-            <primitive object={m.hair} attach="material" />
-          </mesh>
+          <group key={'lock' + s}>
+            <mesh position={[s * 0.24, 0.12, -0.04]} raycast={skinRaycast}>
+              <icosahedronGeometry args={[0.1, 0]} />
+              <primitive object={m.hair} attach="material" />
+            </mesh>
+            <mesh position={[s * 0.27, -0.02, -0.08]} raycast={skinRaycast}>
+              <cylinderGeometry args={[0.05, 0.065, 0.2, 6]} />
+              <primitive object={m.hair} attach="material" />
+            </mesh>
+          </group>
         ))}
         {[-1, 1].map((s) => (
-          <mesh key={'bang' + s} position={[s * 0.1, 0.2, 0.2]} rotation={[0.5, 0, s * 0.15]} raycast={skinRaycast}>
-            <boxGeometry args={[0.1, 0.05, 0.06]} />
+          <mesh key={'bang' + s} position={[s * 0.08, 0.18, 0.12]} rotation={[0.3, 0, s * 0.15]} raycast={skinRaycast}>
+            <boxGeometry args={[0.09, 0.03, 0.04]} />
             <primitive object={m.hair} attach="material" />
           </mesh>
         ))}
         {[-1, 1].map((s) => (
           <group key={s}>
-            <mesh position={[s * 0.36, 0.0, -0.02]} rotation={[0, s * 0.5, 0]} scale={[0.42, 0.72, 0.22]} raycast={skinRaycast} onClick={outsideTap('ears')}>
-              <sphereGeometry args={[0.11, 8, 6]} />
+            <mesh position={[s * 0.32, 0.0, 0]} rotation={[0, s * 0.4, 0]} scale={[0.32, 0.5, 0.16]} raycast={skinRaycast} onClick={outsideTap('ears')}>
+              <sphereGeometry args={[0.1, 7, 5]} />
               <primitive object={m.skin} attach="material" />
-            </mesh>
-            <mesh position={[s * 0.38, 0.0, -0.01]} scale={[0.18, 0.32, 0.08]} raycast={skinRaycast}>
-              <sphereGeometry args={[0.08, 6, 5]} />
-              <primitive object={m.lips} attach="material" />
             </mesh>
             <mesh
               ref={s < 0 ? cheekL : cheekR}
@@ -303,8 +317,8 @@ export function Body() {
               <sphereGeometry args={[0.05, 10, 8]} />
               <primitive object={m.skin} attach="material" />
             </mesh>
-            <mesh position={[s * 0.13, 0.05, 0.37]} rotation={[0, 0, -s * 0.09]} raycast={skinRaycast}>
-              <capsuleGeometry args={[0.014, 0.08, 4, 8]} />
+            <mesh position={[s * 0.11, 0.1, 0.3]} rotation={[0.2, 0, Math.PI / 2]} raycast={skinRaycast}>
+              <capsuleGeometry args={[0.012, 0.06, 3, 6]} />
               <primitive object={m.brow} attach="material" />
             </mesh>
             <mesh position={[s * 0.11, 0.14, 0.34]} scale={[0.55, 0.35, 0.28]} raycast={skinRaycast}>
@@ -314,7 +328,7 @@ export function Body() {
           </group>
         ))}
         <mesh
-          position={[0, -0.1, 0.34]}
+          position={[0, -0.05, 0.31]}
           raycast={skinRaycast}
           onClick={(e) => {
             e.stopPropagation()
@@ -323,18 +337,32 @@ export function Body() {
           onPointerOver={hover}
           onPointerOut={unhover}
         >
-          <icosahedronGeometry args={[0.055, 0]} />
+          <icosahedronGeometry args={[0.028, 0]} />
           <primitive object={m.nose} attach="material" />
         </mesh>
-        <mesh position={[0, -0.3, 0.3]} rotation={[0.2, 0, 0]} raycast={skinRaycast} onClick={outsideTap('mouth')}>
-          <boxGeometry args={[0.14, 0.035, 0.04]} />
+        <mesh position={[0, -0.13, 0.32]} rotation={[0.15, 0, 0]} raycast={skinRaycast} onClick={outsideTap('mouth')}>
+          <boxGeometry args={[0.11, 0.032, 0.035]} />
           <primitive object={m.lips} attach="material" />
         </mesh>
-        <mesh position={[0, -0.32, 0.29]} raycast={skinRaycast} onClick={outsideTap('mouth')}>
-          <boxGeometry args={[0.1, 0.02, 0.03]} />
-          <primitive object={m.mouth} attach="material" />
-        </mesh>
-        <group position={[0, 0.18, 0.0]} scale={[1.55, 1.55, 1.05]}>
+        <group ref={cuteEyes}>
+          {([-1, 1] as const).map((s) => (
+            <group key={s} position={[s * 0.11, 0.04, 0.28]}>
+              <mesh raycast={skinRaycast} onClick={outsideTap('eye')} onPointerOver={hover} onPointerOut={unhover}>
+                <sphereGeometry args={[0.042, 8, 6]} />
+                <primitive object={m.eyeWhite} attach="material" />
+              </mesh>
+              <mesh position={[0, 0, 0.028]} raycast={skinRaycast} onClick={outsideTap('eye')}>
+                <sphereGeometry args={[0.02, 6, 5]} />
+                <primitive object={m.iris} attach="material" />
+              </mesh>
+              <mesh position={[0, 0, 0.04]}>
+                <sphereGeometry args={[0.01, 5, 4]} />
+                <primitive object={m.pupil} attach="material" />
+              </mesh>
+            </group>
+          ))}
+        </group>
+        <group ref={detailEyes} visible={false}>
           <Eye x={-0.092} />
           <Eye x={0.092} />
         </group>
