@@ -137,7 +137,7 @@ export function PinLabels() {
 
 /** Little arrows gliding along a path to show which way things flow. */
 export function FlowArrows({
-  pts, color, count = 2, speed = 0.35, size = 0.07, phase = 0,
+  pts, color, count = 2, speed = 0.35, size = 0.07, phase = 0, fade = true,
 }: {
   pts: [number, number, number][]
   color: string
@@ -145,6 +145,8 @@ export function FlowArrows({
   speed?: number
   size?: number
   phase?: number
+  /** When false, arrows stay full size for the whole path, including the far end. */
+  fade?: boolean
 }) {
   const c = useMemo(() => curve(pts), [pts])
   const refs = useRef<(THREE.Group | null)[]>([])
@@ -158,7 +160,7 @@ export function FlowArrows({
       c.getPointAt(u, g.position)
       c.getTangentAt(u, tan)
       g.quaternion.setFromUnitVectors(up, tan)
-      g.scale.setScalar(Math.sin(u * Math.PI) * 1.1)
+      g.scale.setScalar(fade ? Math.sin(u * Math.PI) * 1.1 : 1)
     })
   })
   const m = toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.35 })

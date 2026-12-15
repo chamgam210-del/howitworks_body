@@ -9,12 +9,15 @@ import { useZoom } from './zoomStore'
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
 
-/** Opens a window in the upper back of the skull. Face, hair, and ears stay. */
+/**
+ * Window on the camera-side of the skull, above the ear and off the face.
+ * Planes are world-space. The head group is shifted down by HEAD_Y.
+ */
 function headWindow() {
   return [
-    new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.02),
-    new THREE.Plane(new THREE.Vector3(0, -1, 0), -0.08),
-    new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.02),
+    new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.06),
+    new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.0),
+    new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.14),
   ]
 }
 
@@ -73,17 +76,17 @@ export function HeadStage({ onEye, onEar }: { onEye: () => void; onEar: () => vo
   return (
     <group position={[0, -HEAD_Y, 0]}>
       <primitive object={fitted} />
-      <mesh position={[0.06, 2.32, -0.16]} scale={[0.09, 0.07, 0.07]} material={toon('#f58c8c')}>
+      <mesh position={[0.14, 2.38, 0.02]} scale={[0.11, 0.08, 0.08]} material={toon('#f58c8c')}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <mesh position={[0.04, 2.26, -0.18]} scale={[0.055, 0.045, 0.045]} material={toon('#7ad7c8')}>
+      <mesh position={[0.1, 2.32, -0.02]} scale={[0.07, 0.05, 0.05]} material={toon('#7ad7c8')}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>
 
-      <Pin at={[0.02, 2.23, 0.2]} label="Eyes" hint="Tap to explore" side="right" tone="orange" len={28} onTap={onEye} />
-      <Pin at={[0.13, 2.18, 0.1]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={52} onTap={onEar} />
-      <Pin at={[-0.14, 2.12, 0.2]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={58} onTap={openNose} />
-      <Pin at={[0.05, 2.115, 0.23]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={64} onTap={() => openFace('mouth')} />
+      <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />
+      <Pin at={[0.2, 2.2, 0]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={40} onTap={onEar} />
+      <Pin at={[0.02, 2.22, 0.3]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={52} onTap={openNose} />
+      <Pin at={[0.04, 2.185, 0.27]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={58} onTap={() => openFace('mouth')} />
     </group>
   )
 }

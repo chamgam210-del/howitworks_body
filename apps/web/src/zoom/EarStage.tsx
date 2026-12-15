@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { Mesh } from 'three'
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Clickable, FlowArrows, Pin, Rod, Tube, toon } from './kit'
 import { SKIN } from './ChestStage'
@@ -27,20 +27,30 @@ const CANAL_PTS: [number, number, number][] = [
   [-0.4, 0.02, 0.1],
   [-0.2, 0.0, 0.08],
 ]
-const SOUND: [number, number, number][] = [
-  [-1.35, 0.16, 0.32],
-  [-0.9, 0.1, 0.2],
-  [-0.5, 0.04, 0.14],
-  [-0.18, 0.0, 0.1],
-  [0.12, 0.04, 0.08],
-  [0.4, -0.02, 0.08],
-]
 const COCHLEA: [number, number, number][] = Array.from({ length: 28 }, (_, i) => {
   const t = i / 27
   const a = t * Math.PI * 2 * 2.25
   const rad = 0.05 + t * 0.28
   return [0.72 + Math.cos(a) * rad, -0.02 + Math.sin(a) * rad * 0.9, 0.1] as [number, number, number]
 })
+/** Outer coil first, then inward, so sound winds through the snail and leaves on the nerve. */
+const SNAIL: [number, number, number][] = COCHLEA.filter((_, i) => i % 2 === 0)
+  .reverse()
+  .map(([x, y, z]) => [x, y, z + 0.1])
+/** Canal, eardrum, three bones, through the cochlea, then along the hearing nerve. */
+const SOUND: [number, number, number][] = [
+  [-1.45, 0.2, 0.42],
+  [-0.9, 0.1, 0.28],
+  [-0.45, 0.03, 0.22],
+  [-0.14, 0.02, 0.24],
+  [0.1, 0.1, 0.22],
+  [0.34, 0.06, 0.22],
+  [0.52, 0.18, 0.22],
+  ...SNAIL,
+  [0.92, 0.14, 0.24],
+  [1.14, 0.3, 0.24],
+  [1.36, 0.42, 0.22],
+]
 
 /** Stage: ear cross-section. Sound comes in from the left, through the drum and tiny bones, into the snail. */
 export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
@@ -49,10 +59,10 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
   useFrame(({ clock }) => {
     const w = Math.sin(clock.elapsedTime * 4.5)
     if (drum.current) {
-      drum.current.position.z = 0.07 + w * 0.012
-      drum.current.rotation.y = 0.4 + w * 0.06
+      drum.current.position.z = 0.07 + w * 0.04
+      drum.current.rotation.y = 0.4 + w * 0.18
     }
-    if (bones.current) bones.current.rotation.z = w * 0.08
+    if (bones.current) bones.current.rotation.z = w * 0.22
   })
   return (
     <group position={[0.05, 0.02, 0]}>
@@ -105,7 +115,8 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
         <Tube pts={[[0.78, 0.02, 0.12], [1.0, 0.22, 0.12], [1.28, 0.36, 0.1]]} r={0.038} color={NERVE} radial={5} seg={12} />
       </Clickable>
 
-      <FlowArrows pts={SOUND} color="#49b6d6" count={3} speed={0.22} size={0.05} />
+      <FlowArrows pts={SOUND} color="#1ec8ff" count={8} speed={0.12} size={0.07} fade={false} />
+      <SoundRide pts={SOUND} />
 
       <Pin at={[-0.55, 0.28, 0.14]} label="Ear canal" side="left" tone="orange" len={36} onTap={() => onPart('canal')} />
       <Pin at={[-0.12, 0.0, 0.16]} label="Eardrum" side="left" tone="orange" len={40} onTap={() => onPart('eardrum')} />
@@ -116,83 +127,234 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
   )
 }
 
-/** One ear part, filling the frame, with the motion that teaches it. */
-export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 'ossicles' | 'cochlea' | 'nerve'> }) {
-  const drum = useRef<Mesh>(null!)
-  const bones = useRef<THREE.Group>(null!)
-  const nerve = useRef<THREE.Mesh>(null!)
+/** Big sound dots that travel the whole hearing path as soon as the ear is open. */
+function SoundRide({ pts }: { pts: [number, number, number][] }) {
+  const c = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
+  const dots = useRef<(THREE.Mesh | null)[]>([])
+  const mat = useMemo(() => toon('#7af0ff', { emissive: new THREE.Color('#1ec8ff'), emissiveIntensity: 0.8 }), [])
+  useFrame(({ clock }) => {
+    dots.current.forEach((m, i) => {
+      if (!m) return
+      const u = (clock.elapsedTime * 0.12 + i / 5) % 1
+      c.getPointAt(u, m.position)
+    })
+  })
+  return (
+    <>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh key={i} ref={(m) => (dots.current[i] = m)} material={mat}>
+          <sphereGeometry args={[0.07, 10, 8]} />
+        </mesh>
+      ))}
+    </>
+  )
+}
+
+/** A bulge that travels a path, so a wave is obvious in a still and in motion. */
+function Wave({ pts, color, n = 8 }: { pts: [number, number, number][]; color: string; n?: number }) {
+  const c = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
+  const dots = useRef<(THREE.Mesh | null)[]>([])
+  const mat = useMemo(() => toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.45 }), [color])
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
-    const w = Math.sin(t * 4.5)
+    dots.current.forEach((m, i) => {
+      if (!m) return
+      const u = i / (n - 1)
+      c.getPointAt(u, m.position)
+      m.position.z += 0.16
+      m.scale.setScalar(0.7 + 0.9 * (0.5 + 0.5 * Math.sin(t * 3.2 - u * 9)))
+    })
+  })
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => (
+        <mesh key={i} ref={(m) => (dots.current[i] = m)} material={mat}>
+          <sphereGeometry args={[0.08, 8, 6]} />
+        </mesh>
+      ))}
+    </>
+  )
+}
+
+function membraneGeo() {
+  const g = new THREE.CircleGeometry(0.4, 28)
+  const p = g.attributes.position
+  const v = new THREE.Vector3()
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i)
+    const r = Math.hypot(v.x, v.y) / 0.4
+    v.z = (1 - r) * 0.08
+    p.setXYZ(i, v.x, v.y, v.z)
+  }
+  g.computeVertexNormals()
+  return g
+}
+
+/** One ear part, filling the frame, with the pieces and motion that teach it. */
+export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 'ossicles' | 'cochlea' | 'nerve'> }) {
+  const drum = useRef<THREE.Group>(null!)
+  const bones = useRef<THREE.Group>(null!)
+  const hairs = useRef<THREE.Group>(null!)
+  const sparks = useRef<(THREE.Mesh | null)[]>([])
+  const skin = useMemo(membraneGeo, [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    const w = Math.sin(t * 5)
     if (drum.current) {
-      drum.current.position.z = w * 0.04
-      drum.current.scale.setScalar(1 + w * 0.03)
+      drum.current.position.z = w * 0.06
+      drum.current.rotation.x = w * 0.12
+      drum.current.rotation.y = w * 0.08
     }
-    if (bones.current) bones.current.rotation.z = w * 0.18
-    if (nerve.current) {
-      const m = nerve.current.material as THREE.MeshStandardMaterial
-      m.emissiveIntensity = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(t * 5))
+    if (bones.current) bones.current.rotation.z = w * 0.16
+    if (hairs.current) {
+      hairs.current.children.forEach((h, i) => {
+        h.rotation.z = Math.sin(t * 6 - i * 0.4) * 0.45
+      })
     }
+    sparks.current.forEach((m, i) => {
+      if (!m) return
+      const u = (t * 0.35 + i / 3) % 1
+      m.position.set(-0.5 + u * 1.45, -0.02 + u * 0.32 + (i - 1) * 0.12, 0.06)
+      m.scale.setScalar(1)
+    })
   })
   if (part === 'canal') {
+    const rings = [-0.55, -0.28, -0.02, 0.24, 0.5]
     return (
       <group>
-        <Tube pts={[[-1.1, 0.05, 0], [-0.4, 0, 0], [0.35, -0.02, 0]]} r={0.22} color={CANAL} radial={8} seg={16} />
-        <FlowArrows pts={[[-1.3, 0.12, 0.2], [-0.6, 0.04, 0.1], [0.2, 0, 0.05]]} color="#49b6d6" count={4} speed={0.28} size={0.08} />
+        <Tube pts={[[-1.15, -0.55, 0.05], [-1.45, -0.1, 0.08], [-1.2, 0.38, 0.06], [-0.85, 0.22, 0.04]]} r={0.09} color={SKIN} radial={6} seg={16} />
+        <mesh position={[-0.95, -0.62, 0.04]} material={toon('#f0b89a')}>
+          <sphereGeometry args={[0.12, 8, 6]} />
+        </mesh>
+        {rings.map((x) => (
+          <group key={x} position={[x, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <mesh material={toon(CANAL)}>
+              <torusGeometry args={[0.34, 0.055, 6, 18]} />
+            </mesh>
+            <mesh material={toon('#c97b78')}>
+              <torusGeometry args={[0.22, 0.03, 5, 16]} />
+            </mesh>
+          </group>
+        ))}
+        <group position={[0.82, 0, 0]}>
+          <group ref={drum}>
+            <mesh material={toon(DRUM)}>
+              <circleGeometry args={[0.2, 16]} />
+            </mesh>
+            <mesh material={toon('#e89aa0')}>
+              <ringGeometry args={[0.16, 0.23, 16]} />
+            </mesh>
+          </group>
+        </group>
+        <FlowArrows pts={[[-0.85, 0.04, 0.12], [-0.15, 0.02, 0.08], [0.45, 0.0, 0.06], [0.72, 0.0, 0.04]]} color="#1ec8ff" count={4} speed={0.32} size={0.08} fade={false} />
+        <SoundRide pts={[[-0.85, 0.04, 0.16], [-0.15, 0.02, 0.1], [0.45, 0.0, 0.08], [0.72, 0.0, 0.05]]} />
       </group>
     )
   }
   if (part === 'eardrum') {
     return (
       <group>
-        <mesh ref={drum} material={toon(DRUM)}>
-          <circleGeometry args={[0.7, 20]} />
-        </mesh>
-        <mesh material={toon('#e89aa0')}>
-          <ringGeometry args={[0.62, 0.78, 20]} />
-        </mesh>
-        <FlowArrows pts={[[-1.2, 0.2, 0.4], [-0.4, 0.05, 0.2], [0, 0, 0.05]]} color="#49b6d6" count={3} speed={0.3} size={0.08} />
+        <group ref={drum}>
+          <mesh geometry={skin} material={toon(DRUM, { side: THREE.DoubleSide })} />
+          <mesh material={toon('#e07d88')}>
+            <ringGeometry args={[0.34, 0.44, 24]} />
+          </mesh>
+          {[0, 1, 2, 3].map((i) => (
+            <mesh key={i} position={[0, 0, 0.04]} rotation={[0, 0, (i * Math.PI) / 4]} material={toon('#f7d5d8')}>
+              <boxGeometry args={[0.7, 0.03, 0.018]} />
+            </mesh>
+          ))}
+        </group>
+        <group ref={bones} position={[0.05, 0.0, -0.06]}>
+          <Rod a={[0.0, 0.0, 0.08]} b={[0.42, 0.16, 0]} r={0.05} color={GOLD} />
+          <mesh position={[0.46, 0.18, 0]} material={toon(GOLD)}>
+            <sphereGeometry args={[0.1, 8, 6]} />
+          </mesh>
+          <mesh position={[0.72, 0.06, 0]} material={toon('#ffe08a')}>
+            <boxGeometry args={[0.32, 0.22, 0.12]} />
+          </mesh>
+          <Rod a={[0.86, 0.02, 0.05]} b={[1.2, -0.06, 0.02]} r={0.032} color="#fff1c2" />
+          <Rod a={[0.86, 0.02, -0.05]} b={[1.2, -0.06, -0.02]} r={0.032} color="#fff1c2" />
+          <mesh position={[1.26, -0.06, 0]} material={toon('#fff6d4')}>
+            <boxGeometry args={[0.05, 0.16, 0.14]} />
+          </mesh>
+        </group>
+        <FlowArrows pts={[[-1.15, 0.28, 0.55], [-0.35, 0.08, 0.22], [0.02, 0, 0.08]]} color="#1ec8ff" count={3} speed={0.32} size={0.11} />
       </group>
     )
   }
   if (part === 'ossicles') {
     return (
-      <group ref={bones} position={[-0.15, -0.05, 0]}>
-        <Rod a={[-0.55, 0.05, 0]} b={[0.05, 0.28, 0]} r={0.07} color={GOLD} radial={6} />
-        <mesh position={[0.08, 0.32, 0]} material={toon(GOLD)}>
-          <icosahedronGeometry args={[0.1, 0]} />
+      <group ref={bones}>
+        <mesh position={[-0.95, 0.0, 0.04]} material={toon(DRUM)}>
+          <circleGeometry args={[0.34, 16]} />
         </mesh>
-        <Rod a={[0.05, 0.28, 0]} b={[0.45, 0.02, 0]} r={0.055} color={GOLD} radial={6} />
-        <Rod a={[0.4, -0.02, 0.08]} b={[0.85, 0.16, 0]} r={0.035} color="#ffe08a" radial={5} />
-        <Rod a={[0.4, -0.02, -0.08]} b={[0.85, 0.16, 0]} r={0.035} color="#ffe08a" radial={5} />
-        <mesh position={[0.88, 0.16, 0]} material={toon('#ffe08a')}>
-          <boxGeometry args={[0.05, 0.16, 0.14]} />
+        <mesh position={[-0.95, 0.0, 0.03]} material={toon('#e89aa0')}>
+          <ringGeometry args={[0.28, 0.36, 16]} />
+        </mesh>
+        <Rod a={[-0.78, -0.02, 0.02]} b={[-0.22, 0.16, 0]} r={0.055} color={GOLD} />
+        <mesh position={[-0.16, 0.18, 0]} material={toon(GOLD)}>
+          <sphereGeometry args={[0.12, 8, 6]} />
+        </mesh>
+        <mesh position={[0.12, 0.08, 0]} material={toon('#ffe08a')}>
+          <boxGeometry args={[0.38, 0.24, 0.14]} />
+        </mesh>
+        <mesh position={[0.22, -0.08, 0]} material={toon('#ffe08a')}>
+          <boxGeometry args={[0.12, 0.16, 0.1]} />
+        </mesh>
+        <Rod a={[0.28, 0.04, 0.06]} b={[0.72, -0.04, 0.03]} r={0.035} color="#fff1c2" />
+        <Rod a={[0.28, 0.04, -0.06]} b={[0.72, -0.04, -0.03]} r={0.035} color="#fff1c2" />
+        <mesh position={[0.78, -0.04, 0]} material={toon('#fff6d4')}>
+          <boxGeometry args={[0.06, 0.2, 0.16]} />
+        </mesh>
+        <mesh position={[0.98, -0.04, -0.02]} material={toon('#f4ead6')}>
+          <circleGeometry args={[0.2, 14]} />
         </mesh>
       </group>
     )
   }
   if (part === 'cochlea') {
-    const spiral: [number, number, number][] = Array.from({ length: 36 }, (_, i) => {
-      const t = i / 35
-      const a = t * Math.PI * 2 * 2.4
-      const rad = 0.12 + t * 0.62
-      return [Math.cos(a) * rad, Math.sin(a) * rad * 0.86, 0] as [number, number, number]
+    const spiral: [number, number, number][] = Array.from({ length: 40 }, (_, i) => {
+      const u = i / 39
+      const a = u * Math.PI * 2 * 2.6
+      const rad = 0.16 + u * 0.7
+      return [Math.cos(a) * rad, Math.sin(a) * rad * 0.82, Math.sin(u * 6) * 0.04] as [number, number, number]
     })
     return (
       <group>
-        <Tube pts={spiral} r={0.09} color={COCH} radial={6} seg={70} />
-        <FlowArrows pts={spiral.filter((_, i) => i % 6 === 0)} color="#fff1a8" count={3} speed={0.16} size={0.07} />
+        <mesh position={[0, 0, -0.06]} material={toon(SKULL)}>
+          <circleGeometry args={[0.38, 16]} />
+        </mesh>
+        <Tube pts={spiral} r={0.11} color={COCH} radial={7} seg={80} />
+        <Tube pts={spiral} r={0.045} color="#ffd0e0" radial={5} seg={80} />
+        <group ref={hairs} position={[0.15, 0.05, 0.1]}>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <mesh key={i} position={[i * 0.07 - 0.18, 0, 0]} material={toon('#fff4b0')}>
+              <boxGeometry args={[0.02, 0.2, 0.02]} />
+            </mesh>
+          ))}
+        </group>
+        <Wave pts={spiral.filter((_, i) => i % 4 === 0)} color="#fff1a8" n={7} />
       </group>
     )
   }
-  const glow = toon(NERVE, { emissive: new THREE.Color(NERVE), emissiveIntensity: 0.4 })
+  const glow = toon('#ffe27a', { emissive: new THREE.Color('#ffc94d'), emissiveIntensity: 0.6 })
   return (
     <group>
-      <Tube pts={[[-0.7, -0.15, 0], [0.05, 0.05, 0], [0.8, 0.35, 0]]} r={0.08} color={NERVE} radial={6} seg={14} />
-      <mesh ref={nerve} position={[0.85, 0.38, 0]} material={glow}>
-        <icosahedronGeometry args={[0.12, 1]} />
+      <mesh position={[-0.85, -0.1, 0]} scale={[0.35, 0.3, 0.12]} material={toon(COCH)}>
+        <torusGeometry args={[1, 0.35, 6, 12, Math.PI * 1.2]} />
       </mesh>
-      <FlowArrows pts={[[-0.85, -0.2, 0.1], [0.1, 0.08, 0.08], [0.95, 0.42, 0.05]]} color="#ffe08a" count={3} speed={0.32} size={0.08} />
+      {[-0.14, 0, 0.14].map((y) => (
+        <Tube key={y} pts={[[-0.55, -0.06 + y, 0], [0.2, 0.06 + y * 0.45, 0], [0.9, 0.26, 0]]} r={0.038} color={NERVE} radial={5} seg={12} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} ref={(m) => (sparks.current[i] = m)} material={glow}>
+          <sphereGeometry args={[0.045, 8, 6]} />
+        </mesh>
+      ))}
+      <mesh position={[1.05, 0.4, 0]} material={toon('#f58c8c')}>
+        <icosahedronGeometry args={[0.16, 1]} />
+      </mesh>
     </group>
   )
 }
