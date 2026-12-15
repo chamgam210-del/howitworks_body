@@ -7,7 +7,6 @@ import { HeadStage } from './HeadStage'
 import { EyeStage } from './EyeStage'
 import { EarFocus, EarStage } from './EarStage'
 import { speak, stopSpeaking } from '../narration'
-import { useStore } from '../store'
 import { ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
@@ -155,12 +154,13 @@ export function ZoomView() {
     ear: ['ears', null],
     canal: ['ears', 'outer'],
     eardrum: ['ears', 'drum'],
+    ossicles: ['ears', 'ossicles'],
     cochlea: ['ears', 'cochlea'],
     nerve: ['ears', 'brain'],
   }
   useEffect(() => {
     const clip = stage ? narration[stage] : undefined
-    if (!clip || !useStore.getState().sound) return
+    if (!clip) return
     void speak(clip[0], clip[1])
     return () => stopSpeaking()
   }, [stage])

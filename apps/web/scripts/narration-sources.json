@@ -605,12 +605,12 @@
   },
   "ears": {
     "title": "Ears",
-    "text": "Ears do hearing and balance. Sound is vibration in air; your ear converts it to nerve signals. The same inner-ear plumbing also tells your brain how your head is tilted or spinning. Peeled view: tap the **ear portals** on the cheeks to open outer-ear depth without leaving the head.",
+    "text": "It hears, and it helps you balance. Sound ripples in through the canal, wobbles the eardrum, and the hammer, anvil, and stirrup pass that wobble along. A little snail turns the wobble into a signal, and the hearing nerve takes it to your brain. That is how you hear!",
     "subs": [
       [
         "outer",
-        "Outer ear",
-        "The pinna collects sound and helps your brain tell left from right. Peel **Pinna** folds on the auricle — **Ear canal** **canal boost** funnels waves inward. Brain → **Head senses** links **eye-ear map** when you tour face features together."
+        "Ear canal",
+        "It is a short tunnel. Watch the ripple slide through, all the way to the eardrum."
       ],
       [
         "pinna",
@@ -635,7 +635,7 @@
       [
         "drum",
         "Eardrum",
-        "The tympanic membrane vibrates with the sound wave. Peel the pearl **membrane shimmer** at the canal end — **Ear canal** **wave drum** zips and **Malleus** **hammer amp** follow. Puff **wave drum** / **membrane shimmer** on Sounds."
+        "This thin skin wobbles when sound hits it, just like a tiny drum. The hammer on the inside starts to move with that wobble."
       ],
       [
         "tympanic",
@@ -644,8 +644,8 @@
       ],
       [
         "ossicles",
-        "Middle ear bones",
-        "The malleus, incus, and stapes (hammer, anvil, stirrup) are the smallest bones in your body. They lever drum vibrations into the oval window with a pressure gain — like a bicycle pedal amplifying your foot. Peel **Malleus** **hammer amp** and **Stapes** **stirrup tap** on the chain; **Round window** vents cochlear fluid — puff **oval tap** / **round vent**."
+        "Three bones",
+        "The hammer, the anvil, and the stirrup are the smallest bones you have. Watch them rock. They pass the wobble from the eardrum to the snail."
       ],
       [
         "malleus",
@@ -690,7 +690,7 @@
       [
         "cochlea",
         "Cochlea",
-        "The cochlea is a spiral filled with fluid. Peel the pink **spiral nest**, then tap **Basilar membrane** **wave floor** for the pitch carpet under **Organ of Corti** — spiral → floor → piano → gel roof."
+        "This snail holds a wave. Tiny hairs feel the wave and turn it into a signal your brain can use."
       ],
       [
         "basilar",
@@ -1054,8 +1054,8 @@
       ],
       [
         "brain",
-        "Vestibulocochlear nerve",
-        "Cranial nerve VIII carries hearing (cochlea) and balance (vestibule) info to the brainstem and cortex — so you hear a shout and stay upright on one foot. HeadDepth **stem hub** (peel) jumps here; **live map** when **Sounds** on. **Vestibule** **stem sway** zips."
+        "Hearing nerve",
+        "It carries the signal up to your brain. Your brain says, hey, I hear that!"
       ],
       [
         "eustachian",

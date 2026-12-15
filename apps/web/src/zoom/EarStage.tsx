@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { Mesh } from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Clickable, FlowArrows, Pin, Rod, Tube, toon } from './kit'
+import { Clickable, Pin, Rod, Tube, toon } from './kit'
 import { SKIN } from './ChestStage'
 import type { Stage } from './zoomStore'
 
@@ -115,7 +115,6 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
         <Tube pts={[[0.78, 0.02, 0.12], [1.0, 0.22, 0.12], [1.28, 0.36, 0.1]]} r={0.038} color={NERVE} radial={5} seg={12} />
       </Clickable>
 
-      <FlowArrows pts={SOUND} color="#1ec8ff" count={8} speed={0.12} size={0.07} fade={false} />
       <SoundRide pts={SOUND} />
 
       <Pin at={[-0.55, 0.28, 0.14]} label="Ear canal" side="left" tone="orange" len={36} onTap={() => onPart('canal')} />
@@ -127,49 +126,83 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
   )
 }
 
-/** Big sound dots that travel the whole hearing path as soon as the ear is open. */
+/** A ripple that travels the hearing path. Cyan is sound. Gold is the wobble. Yellow is the signal. */
 function SoundRide({ pts }: { pts: [number, number, number][] }) {
+  const count = 5
   const c = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  const dots = useRef<(THREE.Mesh | null)[]>([])
-  const mat = useMemo(() => toon('#7af0ff', { emissive: new THREE.Color('#1ec8ff'), emissiveIntensity: 0.8 }), [])
+  const rings = useRef<(THREE.Mesh | null)[]>([])
+  const mats = useMemo(
+    () =>
+      Array.from({ length: count }, () =>
+        new THREE.MeshStandardMaterial({
+          color: '#7af0ff',
+          emissive: new THREE.Color('#7af0ff'),
+          emissiveIntensity: 0.9,
+          roughness: 0.4,
+          metalness: 0,
+          side: THREE.DoubleSide,
+        }),
+      ),
+    [],
+  )
+  const axis = useMemo(() => new THREE.Vector3(0, 0, 1), [])
+  const tan = useMemo(() => new THREE.Vector3(), [])
   useFrame(({ clock }) => {
-    dots.current.forEach((m, i) => {
+    const t = clock.elapsedTime
+    rings.current.forEach((m, i) => {
       if (!m) return
-      const u = (clock.elapsedTime * 0.12 + i / 5) % 1
+      const u = (t * 0.13 + i / count) % 1
       c.getPointAt(u, m.position)
+      c.getTangentAt(Math.min(u, 0.999), tan)
+      if (tan.lengthSq() > 1e-8) m.quaternion.setFromUnitVectors(axis, tan.normalize())
+      m.scale.setScalar(0.85 + 0.45 * (0.5 + 0.5 * Math.sin(t * 5 - u * 8)))
+      const hex = u < 0.4 ? '#7af0ff' : u < 0.72 ? '#ffd36a' : '#ffe56a'
+      const mat = m.material as THREE.MeshStandardMaterial
+      mat.color.set(hex)
+      mat.emissive.set(hex)
     })
   })
   return (
     <>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <mesh key={i} ref={(m) => (dots.current[i] = m)} material={mat}>
-          <sphereGeometry args={[0.07, 10, 8]} />
+      {mats.map((mat, i) => (
+        <mesh key={i} ref={(m) => (rings.current[i] = m)} material={mat}>
+          <torusGeometry args={[0.11, 0.02, 6, 20]} />
         </mesh>
       ))}
     </>
   )
 }
 
-/** A bulge that travels a path, so a wave is obvious in a still and in motion. */
-function Wave({ pts, color, n = 8 }: { pts: [number, number, number][]; color: string; n?: number }) {
+/** Ripples sitting on a path. They swell in a wave, so the snail does not fill with drops. */
+function Wave({ pts, n = 8 }: { pts: [number, number, number][]; color?: string; n?: number }) {
   const c = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  const dots = useRef<(THREE.Mesh | null)[]>([])
-  const mat = useMemo(() => toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.45 }), [color])
+  const rings = useRef<(THREE.Mesh | null)[]>([])
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
-    dots.current.forEach((m, i) => {
+    rings.current.forEach((m, i) => {
       if (!m) return
       const u = i / (n - 1)
       c.getPointAt(u, m.position)
-      m.position.z += 0.16
-      m.scale.setScalar(0.7 + 0.9 * (0.5 + 0.5 * Math.sin(t * 3.2 - u * 9)))
+      m.position.z += 0.08
+      m.scale.setScalar(0.35 + 1.05 * (0.5 + 0.5 * Math.sin(t * 3.2 - u * 9)))
     })
   })
+  const mat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#fff1a8',
+        emissive: new THREE.Color('#ffd36a'),
+        emissiveIntensity: 0.55,
+        roughness: 0.45,
+        side: THREE.DoubleSide,
+      }),
+    [],
+  )
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <mesh key={i} ref={(m) => (dots.current[i] = m)} material={mat}>
-          <sphereGeometry args={[0.08, 8, 6]} />
+        <mesh key={i} ref={(m) => (rings.current[i] = m)} material={mat}>
+          <torusGeometry args={[0.07, 0.012, 5, 14]} />
         </mesh>
       ))}
     </>
@@ -298,7 +331,6 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
             </mesh>
           </group>
         </group>
-        <FlowArrows pts={[[-0.85, 0.04, 0.12], [-0.15, 0.02, 0.08], [0.45, 0.0, 0.06], [0.72, 0.0, 0.04]]} color="#1ec8ff" count={4} speed={0.32} size={0.08} fade={false} />
         <SoundRide pts={[[-0.85, 0.04, 0.16], [-0.15, 0.02, 0.1], [0.45, 0.0, 0.08], [0.72, 0.0, 0.05]]} />
       </group>
     )
@@ -320,7 +352,7 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
         <group position={[0.02, -0.04, -0.05]}>
           <BoneChain />
         </group>
-        <FlowArrows pts={[[-1.15, 0.28, 0.55], [-0.35, 0.08, 0.22], [0.02, 0, 0.08]]} color="#1ec8ff" count={3} speed={0.32} size={0.11} />
+        <SoundRide pts={[[-1.05, 0.22, 0.4], [-0.35, 0.06, 0.16], [0.02, 0, 0.06]]} />
       </group>
     )
   }
@@ -373,7 +405,7 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
       ))}
       {[0, 1, 2].map((i) => (
         <mesh key={i} ref={(m) => (sparks.current[i] = m)} material={glow}>
-          <sphereGeometry args={[0.045, 8, 6]} />
+          <torusGeometry args={[0.045, 0.012, 5, 12]} />
         </mesh>
       ))}
       <mesh position={[1.05, 0.4, 0]} material={toon('#f58c8c')}>
