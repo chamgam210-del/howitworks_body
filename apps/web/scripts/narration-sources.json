@@ -605,12 +605,12 @@
   },
   "ears": {
     "title": "Ears",
-    "text": "It hears, and it helps you balance. Sound ripples in through the canal, wobbles the eardrum, and the hammer, anvil, and stirrup pass that wobble along. A little snail turns the wobble into a signal, and the hearing nerve takes it to your brain. That is how you hear!",
+    "text": "Your ear is in charge of hearing and of balance. It starts when sound comes in. The eardrum wobbles. The hammer, the anvil, and the stirrup pass that wobble on. The snail turns it into a signal. The nerve carries the signal to the brain.",
     "subs": [
       [
         "outer",
         "Ear canal",
-        "It is a short tunnel. Watch the ripple slide through, all the way to the eardrum."
+        "It starts when sound comes in. This tunnel carries the sound wave to the eardrum."
       ],
       [
         "pinna",
@@ -635,7 +635,7 @@
       [
         "drum",
         "Eardrum",
-        "This thin skin wobbles when sound hits it, just like a tiny drum. The hammer on the inside starts to move with that wobble."
+        "The eardrum wobbles when the sound wave hits it."
       ],
       [
         "tympanic",
@@ -645,7 +645,7 @@
       [
         "ossicles",
         "Three bones",
-        "The hammer, the anvil, and the stirrup are the smallest bones you have. Watch them rock. They pass the wobble from the eardrum to the snail."
+        "The hammer, the anvil, and the stirrup pass that wobble on."
       ],
       [
         "malleus",
@@ -690,7 +690,7 @@
       [
         "cochlea",
         "Cochlea",
-        "This snail holds a wave. Tiny hairs feel the wave and turn it into a signal your brain can use."
+        "The snail turns the wobble into a signal."
       ],
       [
         "basilar",
@@ -1055,7 +1055,7 @@
       [
         "brain",
         "Hearing nerve",
-        "It carries the signal up to your brain. Your brain says, hey, I hear that!"
+        "The nerve carries the signal to the brain."
       ],
       [
         "eustachian",
