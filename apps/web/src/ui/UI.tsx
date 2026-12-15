@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { pinReg } from '../pins'
-import { openZoomFor } from '../zoom/zoomStore'
-import { openNose } from '../scene/common'
+import { openZoomFor, useZoom } from '../zoom/zoomStore'
 import { useStore, TOUR, FEED_FOODS, type Part, type FeedFood } from '../store'
 import { PARTS, ARM_ZOOM_LADDER, HEAD_SUB_LADDER, armNextSub, headNextSub, layerVisibleSubs, layerNextSub, layerBrief, zoomLadderFor } from '../data'
 
@@ -818,10 +817,10 @@ function PinLayer() {
       return [
         { id: 'arm', emoji: '💪', label: 'Arm', pos: [0.42, 1.28, 0.12], onTap: go('arm', 1) },
         { id: 'muscles', emoji: '🏋️', label: 'Muscles', pos: [-0.45, 1.72, 0.32], inOnly: true, onTap: go('muscles') },
-        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.34, 2.22, 0.14], onTap: go('eye') },
-        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.16, 2.45, 0.16], onTap: go('ears') },
-        { id: 'nose', emoji: '👃', label: 'Nose', pos: [-0.12, 2.18, 0.28], onTap: openNose },
-        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.16, 1.97, 0.26], onTap: go('mouth') },
+        { id: 'eye', emoji: '👁️', label: 'Eyes', pos: [0.34, 2.22, 0.14], onTap: () => useZoom.getState().open(['head']) },
+        { id: 'ears', emoji: '👂', label: 'Ears', pos: [-0.16, 2.45, 0.16], onTap: () => useZoom.getState().open(['head']) },
+        { id: 'nose', emoji: '👃', label: 'Nose', pos: [-0.12, 2.18, 0.28], onTap: () => useZoom.getState().open(['head']) },
+        { id: 'mouth', emoji: '👄', label: 'Mouth', pos: [0.16, 1.97, 0.26], onTap: () => useZoom.getState().open(['head']) },
         { id: 'heart', emoji: '❤️', label: 'Heart', pos: [0.02, 1.62, 0.22], onTap: go('heart') },
         { id: 'blood', emoji: '🩸', label: 'Blood', pos: [0.35, 2.15, 0.35], inOnly: true, onTap: go('blood') },
         { id: 'nerves', emoji: '⚡', label: 'Nerves', pos: [-0.2, 2.35, 0.15], inOnly: true, onTap: go('nerves') },

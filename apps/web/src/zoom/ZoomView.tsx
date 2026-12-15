@@ -2,10 +2,12 @@ import * as THREE from 'three'
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
-import { STAGES, isBuilt, useZoom, type Stage } from './zoomStore'
+import { STAGES, useZoom, type Stage } from './zoomStore'
 import { HeadStage } from './HeadStage'
 import { EyeStage } from './EyeStage'
-import { EarStage } from './EarStage'
+import { EarFocus, EarStage } from './EarStage'
+import { speak, stopSpeaking } from '../narration'
+import { useStore } from '../store'
 import { ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
@@ -17,9 +19,14 @@ interface Cam { pos: [number, number, number]; target: [number, number, number] 
 const CAMS: Record<Stage, Cam> = {
   chest: { pos: [0.45, 0.35, 5.0], target: [0, 0.1, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
-  head: { pos: [2.5, 0.75, 2.6], target: [0.05, 0.1, 0] },
+  head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
   eye: { pos: [1.2, 2.0, 6.3], target: [-0.15, -0.05, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
+  canal: { pos: [0.05, 0.15, 2.4], target: [-0.2, 0.0, 0] },
+  eardrum: { pos: [0.15, 0.1, 2.6], target: [0, 0, 0] },
+  ossicles: { pos: [0.2, 0.25, 2.5], target: [0.15, 0.08, 0] },
+  cochlea: { pos: [0.15, 0.2, 2.6], target: [0, 0, 0] },
+  nerve: { pos: [0.1, 0.25, 2.5], target: [0.1, 0.1, 0] },
   tummy: { pos: [0.28, 0.42, 6.6], target: [0, 0.28, 0] },
   arm: { pos: [0.35, 0.1, 4.7], target: [-0.05, 0.05, 0] },
 }
@@ -90,11 +97,17 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'heart':
       return <HeartStage />
     case 'head':
-      return <HeadStage onEye={() => into('eye')} onEar={() => isBuilt('ear') && into('ear')} />
+      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} />
     case 'eye':
       return <EyeStage />
     case 'ear':
-      return <EarStage />
+      return <EarStage onPart={(s) => into(s)} />
+    case 'canal':
+    case 'eardrum':
+    case 'ossicles':
+    case 'cochlea':
+    case 'nerve':
+      return <EarFocus part={stage} />
     case 'tummy':
       return <TummyStage />
     case 'arm':
@@ -138,6 +151,19 @@ export function ZoomView() {
   const exploded = useZoom((s) => s.exploded)
   const toggleExploded = useZoom((s) => s.toggleExploded)
   const stage = path[path.length - 1]
+  const narration: Partial<Record<Stage, [string, string | null]>> = {
+    ear: ['ears', null],
+    canal: ['ears', 'outer'],
+    eardrum: ['ears', 'drum'],
+    cochlea: ['ears', 'cochlea'],
+    nerve: ['ears', 'brain'],
+  }
+  useEffect(() => {
+    const clip = stage ? narration[stage] : undefined
+    if (!clip || !useStore.getState().sound) return
+    void speak(clip[0], clip[1])
+    return () => stopSpeaking()
+  }, [stage])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Backspace') back()
@@ -192,6 +218,18 @@ export function ZoomView() {
           <b>Did you know?</b> {info.fact}
         </p>
         <div className="zcard-actions">
+          {narration[stage] ? (
+            <button
+              type="button"
+              className="zbtn"
+              onClick={() => {
+                const clip = narration[stage]
+                if (clip) void speak(clip[0], clip[1])
+              }}
+            >
+              🔊 Hear it
+            </button>
+          ) : null}
           {stage === 'eye' ? (
             <button type="button" className="zbtn" onClick={toggleExploded}>
               {exploded ? '🧩 Put it back together' : '🧩 Pull it apart'}

@@ -1,135 +1,89 @@
 import * as THREE from 'three'
-import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import { Clickable, Pin, Tube, toon, V3 } from './kit'
-import { SKIN } from './ChestStage'
+import { useMemo } from 'react'
+import { useGLTF } from '@react-three/drei'
+import { Pin, toon } from './kit'
+import { useStore } from '../store'
+import { openNose } from '../scene/common'
+import { useZoom } from './zoomStore'
 
-/** Removes only the box where x > 0.04, y > -0.02 and z < 0.7 (the top-right-back of the head). */
-function headCut() {
+/** Body-space height where the head is centered in this zoom. */
+const HEAD_Y = 2.28
+
+/** Opens a window in the upper back of the skull. Face, hair, and ears stay. */
+function headWindow() {
   return [
-    new THREE.Plane(V3(-1, 0, 0), 0.04),
-    new THREE.Plane(V3(0, -1, 0), -0.02),
-    new THREE.Plane(V3(0, 0, 1), -0.7),
+    new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.02),
+    new THREE.Plane(new THREE.Vector3(0, -1, 0), -0.08),
+    new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.02),
   ]
 }
 
-function lumpy(detail: number, amp: number, seed: number) {
-  const g = new THREE.IcosahedronGeometry(1, detail)
-  const p = g.attributes.position
-  const v = new THREE.Vector3()
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i)
-    const n = Math.sin(v.x * 7 + seed) * Math.cos(v.y * 6 - seed) * Math.sin(v.z * 8 + seed * 2)
-    v.multiplyScalar(1 + amp * n)
-    p.setXYZ(i, v.x, v.y, v.z)
-  }
-  g.computeVertexNormals()
-  return g
+function openFace(part: 'mouth') {
+  useZoom.getState().open([])
+  const st = useStore.getState()
+  st.focusPart(part)
+  useStore.setState({ inside: true })
 }
 
-export function Eyeball({ at, r = 0.16, look = [0, 0, 1] }: { at: [number, number, number]; r?: number; look?: [number, number, number] }) {
-  const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(V3(0, 0, 1), V3(...look).normalize()), [look])
-  return (
-    <group position={at} quaternion={q}>
-      <mesh material={toon('#fbfbff')}>
-        <icosahedronGeometry args={[r, 2]} />
-      </mesh>
-      <mesh position={[0, 0, r * 0.86]} material={toon('#3d8ee8')}>
-        <cylinderGeometry args={[r * 0.5, r * 0.5, r * 0.12, 12]} />
-      </mesh>
-      <mesh position={[0, 0, r * 0.86]} rotation={[Math.PI / 2, 0, 0]} material={toon('#3d8ee8')}>
-        <cylinderGeometry args={[r * 0.5, r * 0.5, r * 0.12, 12]} />
-      </mesh>
-      <mesh position={[0, 0, r * 0.93]} rotation={[Math.PI / 2, 0, 0]} material={toon('#1d2433')}>
-        <cylinderGeometry args={[r * 0.24, r * 0.24, r * 0.06, 10]} />
-      </mesh>
-      <mesh position={[r * 0.18, r * 0.2, r * 0.97]} material={toon('#ffffff', { emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.6 })}>
-        <icosahedronGeometry args={[r * 0.09, 0]} />
-      </mesh>
-    </group>
-  )
-}
-
-function Brain() {
-  const g = useMemo(() => ({ big: lumpy(2, 0.07, 1.3), small: lumpy(2, 0.06, 4.1) }), [])
-  const glow = useRef<THREE.Group>(null!)
-  useFrame(({ clock }) => {
-    glow.current.scale.setScalar(1 + 0.012 * Math.sin(clock.elapsedTime * 3))
-  })
-  return (
-    <group ref={glow}>
-      <mesh geometry={g.big} position={[0.02, 0.3, 0.12]} scale={[0.62, 0.42, 0.42]} material={toon('#f58c8c')} />
-      <mesh geometry={g.big} position={[0.04, 0.34, -0.3]} scale={[0.6, 0.42, 0.36]} material={toon('#5fcfc0')} />
-      <mesh geometry={g.small} position={[0.2, 0.02, -0.02]} scale={[0.4, 0.2, 0.42]} material={toon('#ffd35c')} />
-      <mesh geometry={g.small} position={[0.08, -0.14, -0.5]} scale={[0.38, 0.22, 0.26]} material={toon('#a58bf0')} />
-      <Tube pts={[[0.05, 0.0, -0.22], [0.06, -0.3, -0.25], [0.05, -0.75, -0.24]]} r={0.08} color="#f2a65a" />
-    </group>
-  )
-}
-
-/** Stage: head shell kept as a frame, one quarter cut away to show brain, eye and nerves. */
+/**
+ * Close-up of the resting Mint kid. Same mesh as the whole-body shell,
+ * with a small back window so a bright inside can show.
+ */
 export function HeadStage({ onEye, onEar }: { onEye: () => void; onEar: () => void }) {
-  const planes = useMemo(headCut, [])
-  const geo = useMemo(() => {
-    const g = new THREE.IcosahedronGeometry(1, 2)
-    const p = g.attributes.position
-    const v = new THREE.Vector3()
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i)
-      v.set(v.x * 0.86, v.y * 1.0, v.z * 0.92)
-      if (v.y < -0.3) v.z += 0.1 * (-v.y - 0.3) * 2
-      p.setXYZ(i, v.x, v.y, v.z)
+  const { scene } = useGLTF('/models/kid-shell.glb')
+  const planes = useMemo(headWindow, [])
+  const fitted = useMemo(() => {
+    const root = scene.clone(true)
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.castShadow = true
+      mesh.frustumCulled = false
+    })
+    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
+    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
+    const box = new THREE.Box3().setFromObject(root)
+    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+
+    const shell = root.children.find((o) => (o as THREE.Mesh).isMesh) as THREE.Mesh | undefined
+    const mesh = shell ?? (root as unknown as THREE.Mesh)
+    if (mesh.isMesh) {
+      const src = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial
+      const face = src.clone()
+      face.clippingPlanes = planes
+      face.clipIntersection = true
+      mesh.material = face
+      const wall = new THREE.Mesh(
+        mesh.geometry,
+        new THREE.MeshStandardMaterial({
+          color: '#ffb7ae',
+          roughness: 0.55,
+          metalness: 0,
+          side: THREE.BackSide,
+          clippingPlanes: planes,
+          clipIntersection: true,
+        }),
+      )
+      wall.frustumCulled = false
+      mesh.add(wall)
     }
-    g.computeVertexNormals()
-    return g
-  }, [])
-  const mats = useMemo(
-    () => ({
-      skin: toon(SKIN, { clippingPlanes: planes, clipIntersection: true, side: THREE.FrontSide }),
-      wall: toon('#e2766c', { clippingPlanes: planes, clipIntersection: true, side: THREE.BackSide }),
-      hair: toon('#8a5534', { clippingPlanes: planes, clipIntersection: true, side: THREE.DoubleSide }),
-    }),
-    [planes]
-  )
-  const eyeR: [number, number, number] = [0.3, -0.02, 0.72]
+    return root
+  }, [scene, planes])
+
   return (
-    <group position={[0, 0.05, 0]}>
-      <mesh geometry={geo} material={mats.skin} />
-      <mesh geometry={geo} scale={0.965} material={mats.wall} />
-      <mesh position={[0, 0.2, -0.04]} rotation={[-0.3, 0, 0]} scale={[0.92, 0.88, 0.98]} material={mats.hair}>
-        <sphereGeometry args={[1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.45]} />
+    <group position={[0, -HEAD_Y, 0]}>
+      <primitive object={fitted} />
+      <mesh position={[0.06, 2.32, -0.16]} scale={[0.09, 0.07, 0.07]} material={toon('#f58c8c')}>
+        <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <mesh position={[0, -1.15, -0.05]} material={toon(SKIN)}>
-        <cylinderGeometry args={[0.36, 0.42, 0.5, 9]} />
+      <mesh position={[0.04, 2.26, -0.18]} scale={[0.055, 0.045, 0.045]} material={toon('#7ad7c8')}>
+        <icosahedronGeometry args={[1, 1]} />
       </mesh>
-      <Brain />
-      <Eyeball at={[-0.3, -0.02, 0.72]} />
-      <Clickable onTap={onEye}>
-        <Eyeball at={eyeR} />
-      </Clickable>
-      <Tube pts={[[0.3, -0.02, 0.5], [0.24, -0.05, 0.3], [0.1, -0.05, 0.05], [0.05, -0.05, -0.15]]} r={0.035} color="#ffb84d" />
-      <mesh position={[0, -0.24, 0.92]} material={toon('#efb08f')}>
-        <coneGeometry args={[0.1, 0.22, 5]} />
-      </mesh>
-      <mesh position={[0, -0.44, 0.8]} rotation={[0, 0, Math.PI / 2]} material={toon('#c8455a')}>
-        <capsuleGeometry args={[0.04, 0.2, 3, 8]} />
-      </mesh>
-      {([-1, 1] as const).map((s) => (
-        <group key={s}>
-          <mesh position={[s * 0.3, 0.25, 0.83]} rotation={[0, 0, -s * 0.15]} material={toon('#6a3f26')}>
-            <boxGeometry args={[0.2, 0.04, 0.04]} />
-          </mesh>
-          <Clickable onTap={onEar}>
-            <mesh position={[s * 0.87, -0.2, 0.02]} rotation={[0, s * 0.35, 0]} scale={[0.1, 0.24, 0.17]} material={toon('#efb894')}>
-              <icosahedronGeometry args={[1, 1]} />
-            </mesh>
-          </Clickable>
-        </group>
-      ))}
-      <Pin at={[0.12, 0.62, -0.25]} label="Brain" side="right" len={70} />
-      <Pin at={[0.38, 0.06, 0.78]} label="Eye" hint="Tap to explore" side="left" tone="orange" onTap={onEye} len={60} />
-      <Pin at={[0.1, -0.1, -0.1]} label="Nerves" side="right" tone="plain" len={90} />
-      <Pin at={[0.9, -0.2, 0.05]} label="Ear" hint="Tap to explore" side="right" tone="orange" onTap={onEar} len={40} />
+
+      <Pin at={[0.02, 2.23, 0.2]} label="Eyes" hint="Tap to explore" side="right" tone="orange" len={28} onTap={onEye} />
+      <Pin at={[0.13, 2.18, 0.1]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={52} onTap={onEar} />
+      <Pin at={[-0.14, 2.12, 0.2]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={58} onTap={openNose} />
+      <Pin at={[0.05, 2.115, 0.23]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={64} onTap={() => openFace('mouth')} />
     </group>
   )
 }

@@ -1,7 +1,19 @@
 import { create } from 'zustand'
 import { useStore, type Part } from '../store'
 
-export type Stage = 'chest' | 'heart' | 'head' | 'eye' | 'ear' | 'tummy' | 'arm'
+export type Stage =
+  | 'chest'
+  | 'heart'
+  | 'head'
+  | 'eye'
+  | 'ear'
+  | 'canal'
+  | 'eardrum'
+  | 'ossicles'
+  | 'cochlea'
+  | 'nerve'
+  | 'tummy'
+  | 'arm'
 
 export interface StageInfo {
   title: string
@@ -32,13 +44,12 @@ export const STAGES: Record<Stage, StageInfo> = {
     part: 'heart',
   },
   head: {
-    title: 'Head cutaway',
+    title: "Milo's head",
     crumb: 'Head',
-    emoji: '🧠',
-    fact: 'Your brain is the boss. Nerves carry messages from your eyes and ears to it.',
-    prompt: 'Tap the eye or the ear to zoom in!',
+    emoji: '🧒',
+    fact: 'This is the same boy. His hair, face, and ears stay his — a little window shows the bright inside.',
+    prompt: 'Tap ear, eyes, nose, or mouth.',
     part: 'brain',
-    next: { stage: 'eye', label: 'Explore the eye' },
   },
   eye: {
     title: 'Inside the eye',
@@ -49,11 +60,51 @@ export const STAGES: Record<Stage, StageInfo> = {
     part: 'eye',
   },
   ear: {
-    title: 'Inside the ear',
+    title: 'How hearing works',
     crumb: 'Ear',
     emoji: '👂',
-    fact: 'Sound wiggles your eardrum, three tiny bones pass it on, and the snail-shaped cochlea turns it into nerve messages.',
-    prompt: 'Watch the sound waves travel in.',
+    fact: 'Sound slips into the ear canal, wiggles the eardrum, and three tiny bones pass the wiggle to a snail-shaped cochlea. The cochlea turns it into a message the hearing nerve carries to the brain.',
+    prompt: 'Watch the sound travel in, then tap a part.',
+    part: 'ears',
+  },
+  canal: {
+    title: 'Ear canal',
+    crumb: 'Canal',
+    emoji: '👂',
+    fact: 'The canal is a short tunnel. It guides sound from the outside air to the eardrum.',
+    prompt: 'Watch the sound dots slide in.',
+    part: 'ears',
+  },
+  eardrum: {
+    title: 'Eardrum',
+    crumb: 'Eardrum',
+    emoji: '🥁',
+    fact: 'The eardrum is a thin skin stretched tight. When sound hits it, it wobbles like a tiny drum.',
+    prompt: 'Watch it wobble.',
+    part: 'ears',
+  },
+  ossicles: {
+    title: 'Three tiny bones',
+    crumb: 'Three bones',
+    emoji: '🦴',
+    fact: 'These three bones — hammer, anvil, and stirrup — pass the wobble from the eardrum to the inner ear.',
+    prompt: 'Watch them rock together.',
+    part: 'ears',
+  },
+  cochlea: {
+    title: 'Cochlea',
+    crumb: 'Cochlea',
+    emoji: '🐌',
+    fact: 'The cochlea is a snail of liquid. The wobble becomes a wave, and tiny hairs inside turn that wave into a nerve signal.',
+    prompt: 'Watch the wave curl through the snail.',
+    part: 'ears',
+  },
+  nerve: {
+    title: 'Hearing nerve',
+    crumb: 'Hearing nerve',
+    emoji: '⚡',
+    fact: 'The hearing nerve carries the sound message from the cochlea up to the brain, and that is how you hear.',
+    prompt: 'Watch the message zip along.',
     part: 'ears',
   },
   tummy: {
@@ -117,9 +168,8 @@ export function zoomPathFor(part: Part): Stage[] | null {
     case 'brain':
       return ['head']
     case 'eye':
-      return ['head', 'eye']
     case 'ears':
-      return ['head', 'ear']
+      return ['head']
     case 'tummy':
       return ['tummy']
     case 'arm':
@@ -129,7 +179,9 @@ export function zoomPathFor(part: Part): Stage[] | null {
   }
 }
 
-const BUILT = new Set<Stage>(['chest', 'heart', 'head', 'eye', 'ear', 'tummy', 'arm'])
+const BUILT = new Set<Stage>([
+  'chest', 'heart', 'head', 'eye', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 
 /** Longest leading run of stages that actually have a model. */
