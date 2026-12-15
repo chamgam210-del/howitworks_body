@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import { shellMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { Eye } from './Eye'
@@ -150,6 +151,46 @@ function Leg({ side, skin, shorts, shoes, sock, sole }: { side: 1 | -1; skin: TH
   )
 }
 
+/** CC0 Young Boy Character (mint.gg). Resting shell only; peel shows the built body. */
+function KidFigure() {
+  const { scene } = useGLTF('/models/kid-shell.glb')
+  const wrap = useRef<THREE.Group>(null!)
+  const fitted = useMemo(() => {
+    const root = scene.clone(true)
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.castShadow = true
+      mesh.frustumCulled = false
+    })
+    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
+    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
+    const box = new THREE.Box3().setFromObject(root)
+    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+    return root
+  }, [scene])
+  useFrame(() => {
+    if (wrap.current) wrap.current.visible = world.peel <= 0.55
+  })
+  return (
+    <group ref={wrap}>
+      <primitive
+        object={fitted}
+        onClick={(e: { point: THREE.Vector3; stopPropagation: () => void }) => {
+          e.stopPropagation()
+          const y = e.point.y
+          if (y > 2.05) peekHeadTap()(e)
+          else if (y < 1.2) zoomTap(['tummy'])(e)
+          else zoomTap(['chest'])(e)
+        }}
+        onPointerOver={hover}
+        onPointerOut={unhover}
+      />
+    </group>
+  )
+}
+useGLTF.preload('/models/kid-shell.glb')
+
 export function Body() {
   const root = useRef<THREE.Group>(null!)
   const torso = useRef<THREE.Group>(null!)
@@ -160,6 +201,7 @@ export function Body() {
   const armpits = useRef<THREE.Group>(null!)
   const cuteEyes = useRef<THREE.Group>(null!)
   const detailEyes = useRef<THREE.Group>(null!)
+  const built = useRef<THREE.Group>(null!)
   const headGeo = useMemo(() => childHeadGeo(), [])
   const hairGeo = useMemo(() => shortHairGeo(), [])
   const shirtGeo = useMemo(() => torsoGeo(), [])
@@ -208,6 +250,7 @@ export function Body() {
     // Lift chin off the collar so the neck column reads between shirt and face.
     head.current.position.y = 2.58 + 0.012 * b
     if (armpits.current) armpits.current.visible = world.peel > 0.55
+    if (built.current) built.current.visible = world.peel > 0.55
     const faceShell = world.peel <= 0.55
     if (cuteEyes.current) cuteEyes.current.visible = faceShell
     if (detailEyes.current) detailEyes.current.visible = !faceShell
@@ -231,6 +274,8 @@ export function Body() {
 
   return (
     <group ref={root}>
+      <KidFigure />
+      <group ref={built} visible={false}>
       <group ref={torso} position={[0, 1.68, 0]}>
         <mesh geometry={shirtGeo} scale={[1, 1, 0.7]} raycast={skinRaycast} onClick={(e) => zoomTap(e.point.y < 1.62 ? ['tummy'] : ['chest'])(e)} onPointerOver={hover} onPointerOut={unhover}>
           <primitive object={m.shirt} attach="material" />
@@ -340,6 +385,7 @@ export function Body() {
           <Eye x={-0.092} />
           <Eye x={0.092} />
         </group>
+      </group>
       </group>
     </group>
   )
