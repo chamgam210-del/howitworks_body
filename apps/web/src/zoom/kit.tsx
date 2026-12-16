@@ -5,13 +5,25 @@ import { create } from 'zustand'
 
 const matCache = new Map<string, THREE.MeshStandardMaterial>()
 
-/** Flat-shaded cartoon material, shared per colour/options combo. */
+/** Glossy cartoon material. Smooth shading keeps the low-poly shapes round instead of faceted. */
+function cartoonMat(color: string, o: THREE.MeshStandardMaterialParameters) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    flatShading: false,
+    roughness: 0.38,
+    metalness: 0.05,
+    emissive: new THREE.Color(color),
+    emissiveIntensity: 0.07,
+    ...o,
+  })
+}
+
 export function toon(color: string, o: THREE.MeshStandardMaterialParameters = {}) {
-  if (o.clippingPlanes) return new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.62, metalness: 0, ...o })
+  if (o.clippingPlanes) return cartoonMat(color, o)
   const key = color + JSON.stringify(o)
   let m = matCache.get(key)
   if (!m) {
-    m = new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.62, metalness: 0, ...o })
+    m = cartoonMat(color, o)
     matCache.set(key, m)
   }
   return m

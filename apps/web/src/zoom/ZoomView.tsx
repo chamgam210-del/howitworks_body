@@ -259,13 +259,13 @@ export function ZoomView() {
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true
           gl.toneMapping = THREE.ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.05
+          gl.toneMappingExposure = 1.1
         }}
       >
-        <hemisphereLight args={['#fffaf0', '#b9d4ff', 1.5]} />
-        <directionalLight position={[3, 5, 6]} intensity={2.1} color="#fff2e2" />
-        <directionalLight position={[-4, 2, 3]} intensity={0.9} color="#d6e6ff" />
-        <directionalLight position={[0, 3, -5]} intensity={0.6} color="#ffd9ef" />
+        <hemisphereLight args={['#fffaf0', '#b9d4ff', 1.55]} />
+        <directionalLight position={[3, 5, 6]} intensity={2.15} color="#fff4e6" />
+        <directionalLight position={[-4, 2.4, 3]} intensity={1.05} color="#d5e4ff" />
+        <directionalLight position={[-1.2, 3.2, -4.2]} intensity={1.15} color="#ffe6cf" />
         <Rig stage={stage} />
         <Suspense fallback={null}>
           <Enter key={stage}>
