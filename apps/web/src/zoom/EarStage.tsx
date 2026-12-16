@@ -1,8 +1,7 @@
 import * as THREE from 'three'
-import type { Mesh } from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Clickable, Pin, Rod, Tube, toon } from './kit'
+import { Clickable, NerveZap, Pin, Rod, Tube, WaveRibbon, brainGeo, toon } from './kit'
 import { SKIN } from './ChestStage'
 import type { Stage } from './zoomStore'
 
@@ -11,225 +10,157 @@ const DRUM = '#f7c8cc'
 const GOLD = '#ffd15a'
 const COCH = '#e25d86'
 const NERVE = '#ffc94d'
-const CAVE = '#f4b7b4'
 const SKULL = '#f4ead6'
 
-const HELIX: [number, number, number][] = [
-  [-0.72, -0.48, 0.1],
-  [-1.02, -0.28, 0.12],
-  [-1.18, 0.05, 0.12],
-  [-1.02, 0.36, 0.1],
-  [-0.7, 0.42, 0.08],
-  [-0.52, 0.16, 0.1],
-]
-const CANAL_PTS: [number, number, number][] = [
-  [-0.62, 0.06, 0.12],
-  [-0.4, 0.02, 0.1],
-  [-0.2, 0.0, 0.08],
-]
-const COCHLEA: [number, number, number][] = Array.from({ length: 28 }, (_, i) => {
-  const t = i / 27
+const COCHLEA: [number, number, number][] = Array.from({ length: 40 }, (_, i) => {
+  const t = i / 39
   const a = t * Math.PI * 2 * 2.25
   const rad = 0.05 + t * 0.28
   return [0.72 + Math.cos(a) * rad, -0.02 + Math.sin(a) * rad * 0.9, 0.1] as [number, number, number]
 })
-/** Outer coil first, then inward, so sound winds through the snail and leaves on the nerve. */
-const SNAIL: [number, number, number][] = COCHLEA.filter((_, i) => i % 2 === 0)
-  .reverse()
-  .map(([x, y, z]) => [x, y, z + 0.1])
-/** Canal, eardrum, three bones, through the cochlea, then along the hearing nerve. */
-const SOUND: [number, number, number][] = [
-  [-1.45, 0.2, 0.42],
-  [-0.9, 0.1, 0.28],
-  [-0.45, 0.03, 0.22],
-  [-0.14, 0.02, 0.24],
-  [0.1, 0.1, 0.22],
-  [0.34, 0.06, 0.22],
-  [0.52, 0.18, 0.22],
-  ...SNAIL,
-  [0.92, 0.14, 0.24],
-  [1.14, 0.3, 0.24],
-  [1.36, 0.42, 0.22],
-]
+/** From the stirrup, around the snail from the outside in. */
+const SNAIL_WAVE: [number, number, number][] = [[0.38, 0.06, 0.16], [0.52, 0.12, 0.16], ...COCHLEA.slice().reverse().filter((_, i) => i % 2 === 0).map(([x, y, z]) => [x, y, z + 0.06] as [number, number, number])]
+const AIR_WAVE: [number, number, number][] = [[-1.55, 0.22, 0.26], [-1.1, 0.1, 0.18], [-0.75, 0.02, 0.12], [-0.45, 0.0, 0.1], [-0.2, 0.0, 0.1]]
+const NERVE_PTS: [number, number, number][] = [[0.74, -0.02, 0.12], [0.95, 0.16, 0.12], [1.15, 0.3, 0.11], [1.36, 0.42, 0.1]]
 
-/** Stage: ear cross-section. Sound comes in from the left, through the drum and tiny bones, into the snail. */
-export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
-  const drum = useRef<Mesh>(null!)
-  const bones = useRef<THREE.Group>(null!)
-  useFrame(({ clock }) => {
-    const w = Math.sin(clock.elapsedTime * 4.5)
-    if (drum.current) {
-      drum.current.position.z = 0.07 + w * 0.04
-      drum.current.rotation.y = 0.4 + w * 0.18
+/** Rounded outer ear: a soft bean with a hollow bowl and a rolled rim. */
+function OuterEarShape() {
+  const geo = useMemo(() => {
+    const sh = new THREE.Shape()
+    sh.absellipse(0, 0, 0.3, 0.5, 0, Math.PI * 2, false, 0)
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 5, curveSegments: 40 })
+    g.computeVertexNormals()
+    return g
+  }, [])
+  const rim = useMemo(() => {
+    const pts: [number, number, number][] = []
+    for (let i = 0; i <= 24; i++) {
+      const a = Math.PI * 0.55 + (i / 24) * Math.PI * 1.25
+      pts.push([Math.cos(a) * 0.22, Math.sin(a) * 0.38 + 0.04, 0.1])
     }
-    if (bones.current) bones.current.rotation.z = w * 0.22
+    return pts
+  }, [])
+  return (
+    <group>
+      <mesh geometry={geo} material={toon(SKIN, { roughness: 0.45 })} />
+      <Tube pts={rim} r={0.035} color="#f8cdb2" radial={10} seg={30} />
+      <mesh position={[0.08, -0.06, 0.08]} scale={[0.13, 0.17, 0.04]} material={toon('#dc8d7c', { roughness: 0.6 })}>
+        <sphereGeometry args={[1, 20, 14]} />
+      </mesh>
+      <mesh position={[0.04, -0.47, 0.04]} scale={[0.12, 0.1, 0.07]} material={toon(SKIN)}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
+    </group>
+  )
+}
+
+/** Hammer, anvil, stirrup as rounded little bones. */
+function TinyBones() {
+  return (
+    <group>
+      <mesh position={[-0.05, 0.05, 0.1]} rotation={[0, 0, -1.0]} scale={[0.022, 0.06, 0.022]} material={toon(GOLD)}>
+        <capsuleGeometry args={[1, 1.4, 6, 10]} />
+      </mesh>
+      <mesh position={[0.05, 0.12, 0.1]} scale={0.045} material={toon(GOLD)}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
+      <mesh position={[0.15, 0.1, 0.1]} rotation={[0, 0, 0.3]} scale={[0.06, 0.035, 0.035]} material={toon('#f3c24a')}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
+      <mesh position={[0.21, 0.04, 0.1]} rotation={[0, 0, 0.6]} scale={[0.016, 0.05, 0.016]} material={toon('#f3c24a')}>
+        <capsuleGeometry args={[1, 1.2, 6, 10]} />
+      </mesh>
+      <mesh position={[0.29, 0.05, 0.1]} rotation={[0, 0, -Math.PI / 2]} material={toon('#ffe9a8')}>
+        <torusGeometry args={[0.045, 0.011, 8, 20, Math.PI]} />
+      </mesh>
+      <mesh position={[0.34, 0.05, 0.1]} scale={[0.012, 0.05, 0.035]} material={toon('#ffe9a8')}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+    </group>
+  )
+}
+
+/** Balance loops on top of the snail. */
+function BalanceLoops() {
+  const m = toon('#b9a2ff', { roughness: 0.3 })
+  return (
+    <group position={[0.5, 0.3, 0.02]} rotation={[0.5, -0.6, 0.2]}>
+      <mesh position={[0, 0.1, 0]} material={m}>
+        <torusGeometry args={[0.09, 0.02, 10, 28]} />
+      </mesh>
+      <mesh position={[0.1, 0.06, 0]} rotation={[0, Math.PI / 2, 0]} material={m}>
+        <torusGeometry args={[0.085, 0.02, 10, 28]} />
+      </mesh>
+      <mesh position={[0.02, 0, 0.06]} rotation={[Math.PI / 2, 0, 0]} material={m}>
+        <torusGeometry args={[0.08, 0.02, 10, 28]} />
+      </mesh>
+    </group>
+  )
+}
+
+/** Stage: ear cross-section. A sound wave rolls into the canal, wobbles the drum and the tiny bones, rolls round the snail, then zaps up the nerve. */
+export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
+  const drum = useRef<THREE.Group>(null!)
+  const bones = useRef<THREE.Group>(null!)
+  const brain = useMemo(brainGeo, [])
+  useFrame(({ clock }) => {
+    const w = Math.sin(clock.elapsedTime * 9)
+    if (drum.current) drum.current.scale.x = 1 + w * 0.6
+    if (bones.current) bones.current.rotation.z = w * 0.06
   })
   return (
     <group position={[0.05, 0.02, 0]}>
-      <Tube pts={HELIX} r={0.08} color={SKIN} radial={5} seg={18} />
-      <mesh position={[-0.74, -0.52, 0.08]} material={toon('#f0b89a')}>
-        <icosahedronGeometry args={[0.12, 1]} />
-      </mesh>
+      <group position={[-0.98, 0.0, 0.0]} rotation={[0, 0.35, -0.12]}>
+        <OuterEarShape />
+      </group>
       <Clickable onTap={() => onPart('canal')}>
-        <Tube pts={CANAL_PTS} r={0.09} color={CANAL} radial={6} seg={10} />
+        <Tube pts={[[-0.86, 0.0, 0.08], [-0.55, 0.0, 0.08], [-0.2, 0.0, 0.08]]} r={0.085} color={CANAL} radial={16} seg={16} />
       </Clickable>
-
       <Clickable onTap={() => onPart('eardrum')}>
-        <mesh ref={drum} position={[-0.12, 0.0, 0.1]} material={toon(DRUM)}>
-          <circleGeometry args={[0.15, 14]} />
-        </mesh>
-        <mesh position={[-0.12, 0.0, 0.09]} material={toon('#e89aa0')}>
-          <ringGeometry args={[0.12, 0.16, 14]} />
-        </mesh>
+        <group ref={drum} position={[-0.17, 0.0, 0.08]}>
+          <mesh scale={[0.02, 0.15, 0.15]} material={toon(DRUM, { roughness: 0.25 })}>
+            <sphereGeometry args={[1, 20, 16]} />
+          </mesh>
+        </group>
       </Clickable>
-
-      <mesh position={[0.16, 0.16, 0.02]} material={toon(CAVE)}>
-        <boxGeometry args={[0.42, 0.05, 0.18]} />
+      <mesh position={[0.17, 0.04, -0.06]} scale={[0.3, 0.22, 1]} material={CAVE_MAT}>
+        <circleGeometry args={[1, 40]} />
       </mesh>
-      <mesh position={[0.16, -0.16, 0.02]} material={toon(CAVE)}>
-        <boxGeometry args={[0.42, 0.05, 0.18]} />
-      </mesh>
-
       <Clickable onTap={() => onPart('ossicles')}>
         <group ref={bones}>
-          <Rod a={[-0.06, 0.02, 0.1]} b={[0.08, 0.1, 0.1]} r={0.026} color={GOLD} radial={5} />
-          <mesh position={[0.09, 0.12, 0.1]} material={toon(GOLD)}>
-            <icosahedronGeometry args={[0.042, 0]} />
-          </mesh>
-          <Rod a={[0.08, 0.1, 0.1]} b={[0.22, 0.02, 0.09]} r={0.022} color={GOLD} radial={5} />
-          <Rod a={[0.2, 0.0, 0.12]} b={[0.34, 0.06, 0.1]} r={0.014} color="#ffe08a" radial={4} />
-          <Rod a={[0.2, 0.0, 0.06]} b={[0.34, 0.06, 0.1]} r={0.014} color="#ffe08a" radial={4} />
-          <mesh position={[0.35, 0.06, 0.1]} material={toon('#ffe08a')}>
-            <boxGeometry args={[0.02, 0.06, 0.06]} />
-          </mesh>
+          <TinyBones />
         </group>
       </Clickable>
-
-      <mesh position={[0.72, -0.02, -0.08]} scale={[0.46, 0.4, 0.08]} material={toon(SKULL)}>
-        <circleGeometry args={[1, 14]} />
+      <mesh position={[0.72, -0.02, -0.06]} scale={[0.44, 0.4, 0.05]} material={toon(SKULL, { roughness: 0.5 })}>
+        <sphereGeometry args={[1, 28, 16]} />
       </mesh>
+      <BalanceLoops />
       <Clickable onTap={() => onPart('cochlea')}>
-        <Tube pts={COCHLEA} r={0.05} color={COCH} radial={5} seg={56} />
+        <Tube pts={COCHLEA} r={0.055} color={COCH} radial={14} seg={120} />
       </Clickable>
       <Clickable onTap={() => onPart('nerve')}>
-        <Tube pts={[[0.78, 0.02, 0.12], [1.0, 0.22, 0.12], [1.28, 0.36, 0.1]]} r={0.038} color={NERVE} radial={5} seg={12} />
+        <Tube pts={NERVE_PTS} r={0.036} color={NERVE} radial={12} seg={24} />
+        <mesh geometry={brain} position={[1.46, 0.48, 0.06]} scale={[0.12, 0.1, 0.1]} material={toon('#ff93b0')} />
       </Clickable>
 
-      <SoundWave pts={SOUND.slice(0, -2)} />
-      <SparkRide pts={SOUND.slice(-4)} />
+      <WaveRibbon pts={AIR_WAVE} amp={0.06} waves={4.5} speed={1.1} />
+      <WaveRibbon pts={SNAIL_WAVE} amp={0.022} waves={8} speed={1.1} color="#22c3ff" core="#ffffff" width={0.01} />
+      <NerveZap pts={NERVE_PTS.concat([[1.44, 0.46, 0.1]])} r={0.04} />
 
-      <Pin at={[-0.55, 0.28, 0.14]} label="Ear canal" side="left" tone="orange" len={36} onTap={() => onPart('canal')} />
-      <Pin at={[-0.12, 0.0, 0.16]} label="Eardrum" side="left" tone="orange" len={40} onTap={() => onPart('eardrum')} />
-      <Pin at={[0.12, 0.08, 0.14]} label="Three bones" side="right" tone="orange" len={36} onTap={() => onPart('ossicles')} />
-      <Pin at={[0.55, -0.38, 0.12]} label="Cochlea" side="left" tone="orange" len={28} onTap={() => onPart('cochlea')} />
-      <Pin at={[1.12, 0.38, 0.12]} label="Hearing nerve" side="left" tone="orange" len={20} onTap={() => onPart('nerve')} />
+      <Pin at={[-0.6, 0.08, 0.14]} label="Ear canal" side="left" tone="orange" len={60} onTap={() => onPart('canal')} />
+      <Pin at={[-0.17, -0.12, 0.16]} label="Eardrum" side="left" tone="orange" len={50} onTap={() => onPart('eardrum')} />
+      <Pin at={[0.15, 0.12, 0.14]} label="Three bones" side="right" tone="orange" len={36} onTap={() => onPart('ossicles')} />
+      <Pin at={[0.6, -0.32, 0.12]} label="Cochlea" side="left" tone="orange" len={40} onTap={() => onPart('cochlea')} />
+      <Pin at={[1.1, 0.27, 0.12]} label="Hearing nerve" side="right" tone="orange" len={24} onTap={() => onPart('nerve')} />
     </group>
   )
 }
 
-const ARC_SCALES = [1, 1.7, 2.45]
-const SPEAKER_ARCS: [number, number, number][][] = ARC_SCALES.map((s) => [
-  [-0.02 * s, 0.055 * s, 0],
-  [0.045 * s, 0, 0],
-  [-0.02 * s, -0.055 * s, 0],
-])
-
-/** Three open arcs, like the mark on a speaker. The bulge points along +X. */
-function SpeakerMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#3ad7ff',
-        emissive: new THREE.Color('#14c4ff'),
-        emissiveIntensity: 0.85,
-        roughness: 0.3,
-      }),
-    [],
-  )
-  return (
-    <>
-      {SPEAKER_ARCS.map((pts, i) => (
-        <Tube key={i} pts={pts} r={0.012} mat={mat} radial={5} seg={10} />
-      ))}
-    </>
-  )
-}
-
-/** A little lightning zap. The point aims along +X. */
-function ZapMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#ffe56a',
-        emissive: new THREE.Color('#ffd000'),
-        emissiveIntensity: 0.9,
-        roughness: 0.35,
-      }),
-    [],
-  )
-  return (
-    <group>
-      <mesh position={[-0.03, 0.02, 0]} rotation={[0, 0, 0.7]} material={mat}>
-        <boxGeometry args={[0.14, 0.018, 0.018]} />
-      </mesh>
-      <mesh position={[0.04, 0.016, 0]} rotation={[0, 0, -0.75]} material={mat}>
-        <boxGeometry args={[0.13, 0.018, 0.018]} />
-      </mesh>
-      <mesh position={[0.1, -0.012, 0]} rotation={[0, 0, 0.45]} material={mat}>
-        <boxGeometry args={[0.1, 0.018, 0.018]} />
-      </mesh>
-    </group>
-  )
-}
-
-function ride(
-  curve: THREE.CatmullRomCurve3,
-  groups: { current: (THREE.Group | null)[] },
-  count: number,
-  speed: number,
-  clock: number,
-) {
-  const tan = new THREE.Vector3()
-  groups.current.forEach((g, i) => {
-    if (!g) return
-    const u = (clock * speed + i / count) % 1
-    curve.getPointAt(u, g.position)
-    curve.getTangentAt(Math.min(u, 0.999), tan)
-    g.rotation.z = Math.atan2(tan.y, tan.x)
-  })
-}
-
-/** Speaker arcs traveling a path. Not a closed ring. */
-function SoundWave({ pts, count = 4, speed = 0.16 }: { pts: [number, number, number][]; count?: number; speed?: number }) {
-  const groups = useRef<(THREE.Group | null)[]>([])
-  const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, count, speed, clock.elapsedTime))
-  return (
-    <>
-      {Array.from({ length: count }, (_, i) => (
-        <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <SpeakerMark />
-        </group>
-      ))}
-    </>
-  )
-}
-
-/** Zaps traveling a path, once the wobble has become a signal. */
-function SparkRide({ pts, count = 3, speed = 0.28 }: { pts: [number, number, number][]; count?: number; speed?: number }) {
-  const groups = useRef<(THREE.Group | null)[]>([])
-  const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, count, speed, clock.elapsedTime))
-  return (
-    <>
-      {Array.from({ length: count }, (_, i) => (
-        <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <ZapMark />
-        </group>
-      ))}
-    </>
-  )
-}
+const CAVE_MAT = new THREE.MeshBasicMaterial({ color: '#ffd9dd' })
+const COCH_NERVE: [number, number, number][] = [[0.0, 0.0, 0.14], [0.45, 0.1, 0.3], [1.0, 0.35, 0.3], [1.5, 0.5, 0.25]]
+const CANAL_CUT = [new THREE.Plane(new THREE.Vector3(0, 0, -1), -0.02)]
+const CANAL_OUT = toon(CANAL, { clippingPlanes: CANAL_CUT, side: THREE.FrontSide })
+const CANAL_IN = toon('#f2b3a8', { clippingPlanes: CANAL_CUT, side: THREE.BackSide, roughness: 0.55 })
 
 function membraneGeo() {
   const g = new THREE.CircleGeometry(0.4, 28)
@@ -261,36 +192,33 @@ function BoneChain({ named = false }: { named?: boolean }) {
   })
   return (
     <group ref={hammer}>
-      <Rod a={[0.0, -0.02, 0.02]} b={[0.4, 0.16, 0]} r={0.04} color={GOLD} />
-      <mesh position={[0.46, 0.3, 0]} rotation={[0, 0, 0.5]} material={toon(GOLD)}>
-        <cylinderGeometry args={[0.11, 0.11, 0.36, 8]} />
+      <Rod a={[0.0, -0.02, 0.02]} b={[0.38, 0.2, 0]} r={0.045} color={GOLD} />
+      <mesh position={[0.46, 0.3, 0]} scale={[0.13, 0.15, 0.12]} material={toon(GOLD, { roughness: 0.3 })}>
+        <sphereGeometry args={[1, 24, 16]} />
       </mesh>
       {named ? <Pin at={[0.46, 0.3, 0.08]} label="Hammer" side="left" tone="orange" len={32} /> : null}
 
       <group ref={anvil} position={[0.58, 0.24, 0]}>
-        <mesh position={[0.18, 0.1, 0]} material={toon('#f0c14a')}>
-          <boxGeometry args={[0.5, 0.1, 0.18]} />
+        <mesh position={[0.14, 0.04, 0]} rotation={[0, 0, 0.15]} scale={[0.2, 0.13, 0.12]} material={toon('#f0c14a', { roughness: 0.3 })}>
+          <sphereGeometry args={[1, 24, 16]} />
         </mesh>
-        <mesh position={[0.16, -0.06, 0]} material={toon('#e6b43e')}>
-          <boxGeometry args={[0.22, 0.16, 0.14]} />
+        <mesh position={[0.3, -0.12, 0]} rotation={[0, 0, 0.35]} scale={[0.035, 0.09, 0.035]} material={toon('#f0c14a')}>
+          <capsuleGeometry args={[1, 1.2, 6, 12]} />
         </mesh>
-        <mesh position={[0.32, -0.12, 0]} material={toon('#f0c14a')}>
-          <boxGeometry args={[0.14, 0.18, 0.12]} />
+        <mesh position={[0.02, 0.2, 0]} rotation={[0, 0, 0.65]} scale={[0.035, 0.08, 0.035]} material={toon('#e6b43e')}>
+          <capsuleGeometry args={[1, 1.2, 6, 12]} />
         </mesh>
-        <mesh position={[-0.04, 0.24, 0]} rotation={[0, 0, 0.65]} material={toon('#e6b43e')}>
-          <coneGeometry args={[0.075, 0.32, 6]} />
-        </mesh>
-        {named ? <Pin at={[0.18, 0.1, 0.1]} label="Anvil" side="right" tone="orange" len={28} /> : null}
+        {named ? <Pin at={[0.16, 0.06, 0.1]} label="Anvil" side="right" tone="orange" len={28} /> : null}
 
-        <group ref={stirrup} position={[0.34, -0.08, 0]}>
+        <group ref={stirrup} position={[0.36, -0.2, 0]}>
           <mesh position={[0.02, 0, 0]} material={toon('#fff6d4')}>
-            <sphereGeometry args={[0.05, 8, 6]} />
+            <sphereGeometry args={[0.05, 16, 12]} />
           </mesh>
-          <mesh position={[0.18, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={toon('#fff1c2')}>
-            <torusGeometry args={[0.14, 0.03, 6, 18, Math.PI]} />
+          <mesh position={[0.2, 0, 0]} rotation={[0, 0, -Math.PI / 2]} material={toon('#fff1c2', { roughness: 0.3 })}>
+            <torusGeometry args={[0.14, 0.03, 12, 28, Math.PI]} />
           </mesh>
-          <mesh position={[0.2, 0, 0]} material={toon('#fff6d4')}>
-            <boxGeometry args={[0.05, 0.32, 0.16]} />
+          <mesh position={[0.2, 0, 0]} scale={[0.04, 0.17, 0.1]} material={toon('#fff6d4')}>
+            <sphereGeometry args={[1, 20, 14]} />
           </mesh>
           {named ? <Pin at={[0.16, 0.02, 0.08]} label="Stirrup" side="right" tone="orange" len={32} /> : null}
         </group>
@@ -302,8 +230,8 @@ function BoneChain({ named = false }: { named?: boolean }) {
 /** One ear part, filling the frame, with the pieces and motion that teach it. */
 export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 'ossicles' | 'cochlea' | 'nerve'> }) {
   const drum = useRef<THREE.Group>(null!)
-  const hairs = useRef<THREE.Group>(null!)
   const skin = useMemo(membraneGeo, [])
+  const brain = useMemo(brainGeo, [])
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
     const w = Math.sin(t * 5)
@@ -312,41 +240,30 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
       drum.current.rotation.x = w * 0.12
       drum.current.rotation.y = w * 0.08
     }
-    if (hairs.current) {
-      hairs.current.children.forEach((h, i) => {
-        h.rotation.z = Math.sin(t * 6 - i * 0.4) * 0.45
-      })
-    }
   })
   if (part === 'canal') {
-    const rings = [-0.55, -0.28, -0.02, 0.24, 0.5]
     return (
       <group>
-        <Tube pts={[[-1.15, -0.55, 0.05], [-1.45, -0.1, 0.08], [-1.2, 0.38, 0.06], [-0.85, 0.22, 0.04]]} r={0.09} color={SKIN} radial={6} seg={16} />
-        <mesh position={[-0.95, -0.62, 0.04]} material={toon('#f0b89a')}>
-          <boxGeometry args={[0.18, 0.14, 0.12]} />
-        </mesh>
-        {rings.map((x) => (
-          <group key={x} position={[x, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
-            <mesh material={toon(CANAL)}>
-              <torusGeometry args={[0.34, 0.055, 6, 18]} />
-            </mesh>
-            <mesh material={toon('#c97b78')}>
-              <torusGeometry args={[0.22, 0.03, 5, 16]} />
-            </mesh>
-          </group>
+        <group position={[-1.32, 0.05, -0.12]} rotation={[0, 0.6, -0.1]} scale={0.95}>
+          <OuterEarShape />
+        </group>
+        <Tube pts={[[-1.0, 0, -0.02], [-0.2, 0, -0.02], [0.82, 0, -0.02]]} r={0.3} mat={CANAL_OUT} radial={28} seg={24} />
+        <Tube pts={[[-1.0, 0, -0.02], [-0.2, 0, -0.02], [0.82, 0, -0.02]]} r={0.3} mat={CANAL_IN} radial={28} seg={24} />
+        <Tube pts={[[-1.0, 0.3, -0.02], [0.82, 0.3, -0.02]]} r={0.022} color="#f6c0b2" radial={10} seg={4} />
+        <Tube pts={[[-1.0, -0.3, -0.02], [0.82, -0.3, -0.02]]} r={0.022} color="#f6c0b2" radial={10} seg={4} />
+        {[-0.7, -0.35, 0.0, 0.35].map((x, i) => (
+          <mesh key={x} position={[x, 0.24 - (i % 2) * 0.5, -0.17]} rotation={[0, 0, (i % 2 ? Math.PI : 0) + 0.25]} scale={[0.008, 0.04, 0.008]} material={toon('#a85d55')}>
+            <capsuleGeometry args={[1, 2, 4, 8]} />
+          </mesh>
         ))}
-        <group position={[0.82, 0, 0]}>
+        <group position={[0.82, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
           <group ref={drum}>
-            <mesh material={toon(DRUM)}>
-              <circleGeometry args={[0.2, 16]} />
-            </mesh>
-            <mesh material={toon('#e89aa0')}>
-              <ringGeometry args={[0.16, 0.23, 16]} />
+            <mesh scale={[0.3, 0.3, 0.05]} material={toon(DRUM, { roughness: 0.25 })}>
+              <sphereGeometry args={[1, 28, 16]} />
             </mesh>
           </group>
         </group>
-        <SoundWave pts={[[-0.95, 0.46, 0.4], [-0.2, 0.42, 0.4], [0.45, 0.4, 0.4], [0.85, 0.38, 0.4]]} count={3} />
+        <WaveRibbon pts={[[-1.6, 0.05, 0.4], [-0.9, 0.0, 0.36], [0.0, 0.0, 0.34], [0.8, 0.0, 0.32]]} amp={0.12} waves={5} speed={1.1} width={0.018} />
       </group>
     )
   }
@@ -354,34 +271,26 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
     return (
       <group>
         <group ref={drum}>
-          <mesh geometry={skin} material={toon(DRUM, { side: THREE.DoubleSide })} />
+          <mesh geometry={skin} material={toon(DRUM, { side: THREE.DoubleSide, roughness: 0.25 })} />
           <mesh material={toon('#e07d88')}>
-            <ringGeometry args={[0.34, 0.44, 24]} />
+            <torusGeometry args={[0.4, 0.05, 12, 40]} />
           </mesh>
-          {[0, 1, 2, 3].map((i) => (
-            <mesh key={i} position={[0, 0, 0.04]} rotation={[0, 0, (i * Math.PI) / 4]} material={toon('#f7d5d8')}>
-              <boxGeometry args={[0.7, 0.03, 0.018]} />
-            </mesh>
-          ))}
         </group>
         <group position={[0.02, -0.04, -0.05]}>
           <BoneChain />
         </group>
-        <SoundWave pts={[[-1.05, 0.22, 0.4], [-0.35, 0.06, 0.16], [0.02, 0, 0.06]]} count={3} />
+        <WaveRibbon pts={[[-1.9, 0.35, 0.4], [-1.0, 0.16, 0.3], [-0.02, 0.0, 0.12]]} amp={0.08} waves={4.5} speed={1.1} width={0.016} />
       </group>
     )
   }
   if (part === 'ossicles') {
     return (
       <group>
-        <mesh position={[-0.22, 0.0, 0.04]} material={toon(DRUM)}>
-          <circleGeometry args={[0.32, 16]} />
-        </mesh>
-        <mesh position={[-0.22, 0.0, 0.03]} material={toon('#e89aa0')}>
-          <ringGeometry args={[0.26, 0.34, 16]} />
+        <mesh position={[-0.22, 0.0, 0.0]} scale={[0.32, 0.32, 0.04]} material={toon(DRUM, { roughness: 0.25 })}>
+          <sphereGeometry args={[1, 28, 16]} />
         </mesh>
         <BoneChain named />
-        <SoundWave pts={[[-0.05, 0.02, 0.14], [0.42, 0.28, 0.14], [0.78, 0.34, 0.14], [1.05, 0.16, 0.14]]} count={3} speed={0.18} />
+        <WaveRibbon pts={[[-1.1, 0.1, 0.3], [-0.3, 0.02, 0.2], [0.1, 0.05, 0.2], [0.5, 0.3, 0.2], [0.95, 0.15, 0.2], [1.3, 0.0, 0.2]]} amp={0.05} waves={6} speed={1.1} width={0.014} />
       </group>
     )
   }
@@ -393,42 +302,35 @@ export function EarFocus({ part }: { part: Extract<Stage, 'canal' | 'eardrum' | 
       return [Math.cos(a) * rad, Math.sin(a) * rad * 0.82, Math.sin(u * 6) * 0.04] as [number, number, number]
     })
     return (
-      <group>
-        <mesh position={[0, 0, -0.06]} material={toon(SKULL)}>
-          <circleGeometry args={[0.38, 16]} />
+      <group scale={0.78} position={[-0.15, 0, 0]}>
+        <mesh position={[0, 0, -0.2]} scale={[1.0, 0.85, 0.08]} material={toon(SKULL, { roughness: 0.5 })}>
+          <sphereGeometry args={[1, 32, 18]} />
         </mesh>
-        <Tube pts={spiral} r={0.11} color={COCH} radial={7} seg={80} />
-        <Tube pts={spiral} r={0.045} color="#ffd0e0" radial={5} seg={80} />
-        <group ref={hairs} position={[0.15, 0.05, 0.1]}>
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <mesh key={i} position={[i * 0.07 - 0.18, 0, 0]} material={toon('#fff4b0')}>
-              <boxGeometry args={[0.02, 0.2, 0.02]} />
-            </mesh>
-          ))}
-        </group>
-        <SoundWave
-          pts={spiral.filter((_, i) => i % 5 === 0).map((p) => [p[0], p[1], p[2] + 0.24])}
-          count={4}
-          speed={0.1}
-        />
+        <Tube pts={spiral} r={0.12} color={COCH} radial={18} seg={140} />
+        <Tube pts={COCH_NERVE} r={0.07} color={NERVE} radial={14} seg={24} />
+        <NerveZap pts={COCH_NERVE} r={0.07} speed={0.45} />
+        <WaveRibbon pts={spiral.slice().reverse().filter((_, i) => i % 2 === 0).map((p) => [p[0], p[1], p[2] + 0.16])} amp={0.04} waves={10} speed={0.9} color="#22c3ff" core="#ffffff" width={0.016} />
       </group>
     )
   }
+  const nerve: [number, number, number][] = [[-0.6, -0.08, 0], [0.0, 0.0, 0], [0.55, 0.16, 0], [0.92, 0.3, 0]]
   return (
     <group>
-      <mesh position={[-0.85, -0.1, 0]} scale={[0.35, 0.3, 0.12]} material={toon(COCH)}>
-        <torusGeometry args={[1, 0.35, 6, 12, Math.PI * 1.2]} />
-      </mesh>
-      {[-0.14, 0, 0.14].map((y) => (
-        <Tube key={y} pts={[[-0.55, -0.06 + y, 0], [0.2, 0.06 + y * 0.45, 0], [0.9, 0.26, 0]]} r={0.038} color={NERVE} radial={5} seg={12} />
-      ))}
-      <SparkRide pts={[[-0.5, -0.02, 0.08], [0.2, 0.1, 0.08], [0.95, 0.32, 0.08]]} count={3} />
-      <mesh position={[1.02, 0.38, 0]} material={toon('#f58c8c')}>
-        <boxGeometry args={[0.22, 0.16, 0.12]} />
-      </mesh>
-      <mesh position={[1.16, 0.46, 0]} material={toon('#ffb0b0')}>
-        <boxGeometry args={[0.16, 0.12, 0.1]} />
-      </mesh>
+      <Tube
+        pts={Array.from({ length: 24 }, (_, i) => {
+          const u = i / 23
+          const a = u * Math.PI * 2 * 1.6
+          const rad = 0.08 + u * 0.24
+          return [-0.86 + Math.cos(a) * rad, -0.1 + Math.sin(a) * rad, 0] as [number, number, number]
+        })}
+        r={0.07}
+        color={COCH}
+        radial={14}
+        seg={80}
+      />
+      <Tube pts={nerve} r={0.07} color={NERVE} radial={14} seg={24} />
+      <NerveZap pts={nerve.concat([[1.08, 0.38, 0.02]])} r={0.075} speed={0.5} />
+      <mesh geometry={brain} position={[1.3, 0.5, -0.05]} scale={[0.36, 0.3, 0.28]} material={toon('#ff93b0')} />
     </group>
   )
 }

@@ -385,6 +385,259 @@ export function Trail({
   return <mesh geometry={geo} material={mat} renderOrder={5} userData={{ noInk: true }} />
 }
 
+/** A flat strip along a path, in the plane facing +z; shaders push it sideways with `side` and `edge`. */
+function ribbonGeo(pts: [number, number, number][], seg: number, pad: number) {
+  const c = curve(pts)
+  const pos: number[] = []
+  const sides: number[] = []
+  const us: number[] = []
+  const edges: number[] = []
+  const idx: number[] = []
+  const t = new THREE.Vector3()
+  const s = new THREE.Vector3()
+  const z = new THREE.Vector3(0, 0, 1)
+  const p = new THREE.Vector3()
+  for (let i = 0; i <= seg; i++) {
+    const u = i / seg
+    c.getPointAt(u, p)
+    c.getTangentAt(u, t)
+    s.crossVectors(z, t).normalize()
+    for (const e of [-1, 1]) {
+      pos.push(p.x, p.y, p.z)
+      sides.push(s.x, s.y, s.z)
+      us.push(u)
+      edges.push(e)
+    }
+    if (i < seg) {
+      const a = i * 2
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
+    }
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setAttribute('side', new THREE.Float32BufferAttribute(sides, 3))
+  g.setAttribute('u', new THREE.Float32BufferAttribute(us, 1))
+  g.setAttribute('edge', new THREE.Float32BufferAttribute(edges, 1))
+  g.setIndex(idx)
+  g.computeBoundingSphere()
+  g.boundingSphere!.radius += pad
+  return g
+}
+
+const waveVert = /* glsl */ `
+  attribute vec3 side;
+  attribute float u;
+  attribute float edge;
+  uniform float uTime;
+  uniform float uLen;
+  uniform float uAmp;
+  uniform float uWaves;
+  uniform float uSpeed;
+  uniform float uWidth;
+  varying float vU;
+  varying float vCrest;
+  void main() {
+    float ph = u * uWaves * 6.2831 - uTime * uSpeed * 6.2831;
+    float env = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.85, u);
+    float y = sin(ph) * uAmp * env;
+    vec3 p = position + side * (y + edge * uWidth);
+    vU = u;
+    vCrest = 0.5 + 0.5 * cos(ph);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+  }
+`
+const waveFrag = /* glsl */ `
+  uniform vec3 uColor;
+  uniform vec3 uCore;
+  uniform float uOn;
+  varying float vU;
+  varying float vCrest;
+  void main() {
+    float ends = smoothstep(0.0, 0.06, vU) * smoothstep(1.0, 0.94, vU);
+    vec3 c = mix(uColor, uCore, vCrest * 0.6);
+    gl_FragColor = vec4(c, 0.92 * ends * uOn);
+  }
+`
+
+/**
+ * Sound as a wave: a smooth wavy ribbon whose bumps roll forward along the path.
+ * The ribbon lies in the plane facing +z, so it reads cleanly from the front.
+ */
+export function WaveRibbon({
+  pts, color = '#22c3ff', core = '#d8f6ff', amp = 0.05, waves = 4, speed = 0.9, width = 0.012, seg = 160, on = 1,
+}: {
+  pts: [number, number, number][]
+  color?: string
+  core?: string
+  amp?: number
+  /** How many full waves fit along the path. */
+  waves?: number
+  speed?: number
+  width?: number
+  seg?: number
+  on?: number | { current: number }
+}) {
+  const geo = useMemo(() => ribbonGeo(pts, seg, amp + width), [pts, seg, amp, width])
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: waveVert,
+        fragmentShader: waveFrag,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTime: { value: 0 },
+          uLen: { value: 1 },
+          uAmp: { value: amp },
+          uWaves: { value: waves },
+          uSpeed: { value: speed },
+          uWidth: { value: width },
+          uOn: { value: 1 },
+          uColor: { value: new THREE.Color(color) },
+          uCore: { value: new THREE.Color(core) },
+        },
+      }),
+    [amp, waves, speed, width, color, core],
+  )
+  useFrame(({ clock }) => {
+    mat.uniforms.uTime.value = clock.elapsedTime
+    mat.uniforms.uOn.value = typeof on === 'number' ? on : on.current
+  })
+  return <mesh geometry={geo} material={mat} renderOrder={6} userData={{ noInk: true }} />
+}
+
+const zapVert = /* glsl */ `
+  attribute vec3 side;
+  attribute float u;
+  attribute float edge;
+  uniform float uTime;
+  uniform float uSpeed;
+  uniform float uCount;
+  uniform float uAmp;
+  uniform float uWidth;
+  varying float vA;
+  float hash(float n) { return fract(sin(n) * 43758.5453); }
+  void main() {
+    float k = u * uCount - uTime * uSpeed * uCount;
+    float lead = 1.0 - fract(k);
+    float win = exp(-pow(lead / 0.05, 2.0)) + exp(-pow((1.0 - lead) / 0.12, 2.0)) * 0.9;
+    float step = floor(uTime * 18.0);
+    float n = u * 70.0;
+    float i0 = floor(n);
+    float zig = mix(hash(i0 + step * 13.1), hash(i0 + 1.0 + step * 13.1), fract(n)) * 2.0 - 1.0;
+    float ends = smoothstep(0.0, 0.03, u) * smoothstep(1.0, 0.97, u);
+    vA = win * ends;
+    vec3 p = position + side * (zig * uAmp * win + edge * uWidth);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+  }
+`
+const zapFrag = /* glsl */ `
+  uniform vec3 uColor;
+  varying float vA;
+  void main() {
+    gl_FragColor = vec4(mix(uColor, vec3(1.0), 0.5 * vA), clamp(vA * 1.4, 0.0, 1.0));
+  }
+`
+
+function useZapHeads(pts: [number, number, number][], speed: number, count: number) {
+  const c = useMemo(() => curve(pts), [pts])
+  const heads = useRef<(THREE.Object3D | null)[]>([])
+  useFrame(({ clock }) => {
+    heads.current.forEach((h, i) => {
+      if (!h) return
+      const u = (clock.elapsedTime * speed + i / count) % 1
+      c.getPointAt(u, h.position)
+      const fade = Math.min(1, u / 0.05, (1 - u) / 0.05)
+      h.scale.setScalar(Math.max(0.001, fade * (0.9 + 0.2 * Math.sin(clock.elapsedTime * 40 + i))))
+    })
+  })
+  return heads
+}
+
+let glowTex: THREE.Texture | null = null
+/** Soft round glow: white-hot centre fading to clear. */
+export function glowTexture() {
+  if (glowTex) return glowTex
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const g = c.getContext('2d')!
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+  r.addColorStop(0, 'rgba(255,255,255,1)')
+  r.addColorStop(0.22, 'rgba(255,255,255,0.95)')
+  r.addColorStop(0.45, 'rgba(255,255,255,0.35)')
+  r.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = r
+  g.fillRect(0, 0, 64, 64)
+  glowTex = new THREE.CanvasTexture(c)
+  return glowTex
+}
+const zapSprites: Record<string, THREE.SpriteMaterial> = {}
+function zapSpriteMat(color: string, opacity = 1) {
+  return (zapSprites[color + opacity] ??= new THREE.SpriteMaterial({ map: glowTexture(), color, opacity, depthTest: false, depthWrite: false, toneMapped: false }))
+}
+
+/** A nerve signal: a glowing spark racing along the nerve, crackling with a little lightning, always one way. */
+export function NerveZap({ pts, r = 0.04, speed = 0.55, count = 2 }: { pts: [number, number, number][]; r?: number; speed?: number; count?: number }) {
+  const geo = useMemo(() => ribbonGeo(pts, 220, r * 3), [pts, r])
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: zapVert,
+        fragmentShader: zapFrag,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        toneMapped: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTime: { value: 0 },
+          uSpeed: { value: speed },
+          uCount: { value: count },
+          uAmp: { value: r * 2.4 },
+          uWidth: { value: r * 0.32 },
+          uColor: { value: new THREE.Color('#ffd000') },
+        },
+      }),
+    [speed, count, r],
+  )
+  useFrame(({ clock }) => {
+    mat.uniforms.uTime.value = clock.elapsedTime
+  })
+  const heads = useZapHeads(pts, speed, count)
+  return (
+    <>
+      <Trail pts={pts} r={r * 0.55} color="#ff9d00" core="#fff6c0" speed={speed} count={count} tail={4} base={0.0} xray />
+      <mesh geometry={geo} material={mat} renderOrder={7} userData={{ noInk: true }} />
+      {Array.from({ length: count }, (_, i) => (
+        <group key={i} ref={(g) => { heads.current[i] = g }}>
+          <sprite material={zapSpriteMat('#ff9d00', 0.75)} renderOrder={8} userData={{ noInk: true }} scale={r * 6} />
+          <sprite material={zapSpriteMat('#ffffff')} renderOrder={9} userData={{ noInk: true }} scale={r * 2.4} />
+        </group>
+      ))}
+    </>
+  )
+}
+
+/** Soft cartoon folds: a smooth bumpy field, plus the deep side groove kids recognise. */
+export function brainGeo() {
+  const g = new THREE.SphereGeometry(1, 64, 44)
+  const p = g.attributes.position
+  const v = new THREE.Vector3()
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i)
+    const { x, y, z } = v
+    const folds = Math.sin(7 * x + 2.1 * y) * Math.sin(6.5 * y - 3 * z) * Math.sin(7.5 * z + 1.7 * x)
+    const groove = -0.09 * Math.exp(-(((y + 0.15 - 0.35 * z) / 0.09) ** 2)) * (z > -0.2 ? 1 : 0.3)
+    const flat = y < -0.4 ? 1 - 0.35 * (-0.4 - y) : 1
+    v.multiplyScalar((1 + 0.05 * folds + groove) * flat)
+    p.setXYZ(i, v.x, v.y, v.z)
+  }
+  g.computeVertexNormals()
+  return g
+}
+
 /** Heartbeat 0..1 pulse shared by stages (lub + softer dub, ~80 bpm). */
 export function beat(t: number) {
   const p = (t * 1.3) % 1

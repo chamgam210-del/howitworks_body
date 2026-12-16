@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
-import { Pin, toon } from './kit'
+import { Pin, brainGeo, toon } from './kit'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -16,26 +16,6 @@ function headWindow() {
     new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.0),
     new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.14),
   ]
-}
-
-/** Soft cartoon folds: a smooth bumpy field, plus the deep side groove kids recognise. */
-function useBrainGeo() {
-  return useMemo(() => {
-    const g = new THREE.SphereGeometry(1, 64, 44)
-    const p = g.attributes.position
-    const v = new THREE.Vector3()
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i)
-      const { x, y, z } = v
-      const folds = Math.sin(7 * x + 2.1 * y) * Math.sin(6.5 * y - 3 * z) * Math.sin(7.5 * z + 1.7 * x)
-      const groove = -0.09 * Math.exp(-(((y + 0.15 - 0.35 * z) / 0.09) ** 2)) * (z > -0.2 ? 1 : 0.3)
-      const flat = y < -0.4 ? 1 - 0.35 * (-0.4 - y) : 1
-      v.multiplyScalar((1 + 0.05 * folds + groove) * flat)
-      p.setXYZ(i, v.x, v.y, v.z)
-    }
-    g.computeVertexNormals()
-    return g
-  }, [])
 }
 
 function useCerebellumGeo() {
@@ -54,7 +34,7 @@ function useCerebellumGeo() {
 }
 
 function Brain() {
-  const brain = useBrainGeo()
+  const brain = useMemo(brainGeo, [])
   const little = useCerebellumGeo()
   return (
     <group position={[0.11, 2.37, -0.005]}>

@@ -44,7 +44,7 @@ const CAMS: Record<Stage, Cam> = {
   spit: { pos: [0.05, 0.12, 1.1], target: [0.05, 0.06, 0] },
   swallow: { pos: [0.45, -0.15, 1.25], target: [0.5, -0.28, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
-  canal: { pos: [-2.15, 0.72, 2.05], target: [0.2, 0.0, 0] },
+  canal: { pos: [-0.45, 0.95, 3.7], target: [0.0, -0.05, -0.1] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
   ossicles: { pos: [0.55, 0.45, 3.35], target: [0.55, 0.14, 0] },
   cochlea: { pos: [0.05, 0.35, 2.9], target: [0.05, 0.0, 0] },
