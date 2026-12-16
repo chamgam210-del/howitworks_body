@@ -170,7 +170,14 @@ function KidFigure() {
     return root
   }, [scene])
   useFrame(() => {
-    if (wrap.current) wrap.current.visible = world.peel <= 0.55
+    const g = wrap.current
+    if (!g) return
+    g.visible = world.peel <= 0.55
+    if (!g.visible) return
+    // Gentle inhale around the resting size. Feet stay put, so the pins barely drift.
+    const s = 1 + 0.02 * (life.breath - 0.5)
+    g.scale.setScalar(s)
+    g.rotation.y = Math.sin(life.t * 0.55) * 0.018
   })
   return (
     <group ref={wrap}>
