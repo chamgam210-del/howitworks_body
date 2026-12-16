@@ -316,6 +316,8 @@ export const STAGES: Record<Stage, StageInfo> = {
 interface ZoomState {
   path: Stage[]
   exploded: boolean
+  /** The zoom canvas has drawn its first frame; until then the body stays on screen underneath. */
+  painted: boolean
   open: (path: Stage[]) => void
   into: (s: Stage) => void
   back: () => void
@@ -331,9 +333,10 @@ function markVisited(stage: Stage) {
 export const useZoom = create<ZoomState>((set, get) => ({
   path: [],
   exploded: false,
+  painted: false,
   open: (path) => {
     path.forEach(markVisited)
-    set({ path, exploded: false })
+    set({ path, exploded: false, ...(get().path.length ? {} : { painted: false }) })
   },
   into: (s) => {
     markVisited(s)

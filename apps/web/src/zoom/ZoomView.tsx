@@ -147,6 +147,16 @@ function Enter({ children, leaving }: { children: ReactNode; leaving: boolean })
   return <group ref={g} scale={0.94}>{children}</group>
 }
 
+/** Flags the first frame that actually drew the stage, so the body can hand over without a blank gap. */
+function FirstPaint() {
+  const n = useRef(0)
+  useFrame(() => {
+    if (n.current > 2) return
+    if (++n.current === 2 && !useZoom.getState().painted) useZoom.setState({ painted: true })
+  })
+  return null
+}
+
 function StageModel({ stage }: { stage: Stage }) {
   const into = useZoom((s) => s.into)
   switch (stage) {
@@ -235,6 +245,7 @@ function Trail({ path }: { path: Stage[] }) {
 
 export function ZoomView() {
   const path = useZoom((s) => s.path)
+  const painted = useZoom((s) => s.painted)
   const back = useZoom((s) => s.back)
   const into = useZoom((s) => s.into)
   const stage = path[path.length - 1]
@@ -303,7 +314,7 @@ export function ZoomView() {
   if (!shown) return null
   const info = STAGES[shown]
   return (
-    <div className={'zoom' + (leaving ? ' zoom-out' : '')} data-stage={shown}>
+    <div className={'zoom' + (leaving ? ' zoom-out' : '') + (painted ? '' : ' zoom-wait')} data-stage={shown}>
       <Canvas
         className="zoom-canvas"
         dpr={[1, 2]}
@@ -324,6 +335,7 @@ export function ZoomView() {
           <Enter key={shown} leaving={leaving}>
             <StageModel stage={shown} />
           </Enter>
+          <FirstPaint />
         </Suspense>
         <PinProjector />
         <ContactShadows position={[0, -1.45, 0]} opacity={0.25} scale={6} blur={2.8} far={2} color="#4a6a8a" />

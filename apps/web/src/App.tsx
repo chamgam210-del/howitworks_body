@@ -5,7 +5,7 @@ import { ZoomView } from './zoom/ZoomView'
 import { useZoom } from './zoom/zoomStore'
 
 export default function App() {
-  const zoomed = useZoom((s) => s.path.length > 0)
+  const zoomed = useZoom((s) => s.path.length > 0 && s.painted)
   return (
     <div className="app">
       <div className="stage" style={zoomed ? { visibility: 'hidden' } : undefined}>
