@@ -512,11 +512,30 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 }
 
 /* ---------- Cutaway zoom explorer ---------- */
-.zoom { position: absolute; inset: 0; z-index: 40; background:
-  radial-gradient(circle at 18% 12%, #fffbe6 0, rgba(255,251,230,0) 32%),
-  radial-gradient(circle at 88% 20%, #ffe3f3 0, rgba(255,227,243,0) 30%),
-  linear-gradient(180deg, #dff3fb 0%, #eef8fb 60%, #fff4e4 100%);
+.zoom { position: absolute; inset: 0; z-index: 40; overflow: hidden;
+  --g-glow: #ffffff; --g-top: #bfe6ff; --g-mid: #e4f4ff; --g-bot: #fff1dc; --g-dot: #ffffff; --g-ring: rgba(120,170,230,.16);
+  background:
+    radial-gradient(ellipse 80% 75% at 45% 50%, transparent 60%, rgba(70,40,110,.10) 100%),
+    radial-gradient(ellipse 46% 56% at 40% 52%, var(--g-glow) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 40% 52%, transparent 0 31%, var(--g-ring) 31.2% 31.8%, transparent 32% 45%, var(--g-ring) 45.2% 45.6%, transparent 45.8%),
+    linear-gradient(170deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
   animation: zoom-in .48s cubic-bezier(.2, .7, .2, 1); }
+.zoom[data-theme="peach"] { --g-glow: #fff6ec; --g-top: #ffc9b0; --g-mid: #ffe6d6; --g-bot: #fff4d6; --g-dot: #fff2e8; --g-ring: rgba(240,140,110,.16); }
+.zoom[data-theme="rose"] { --g-glow: #fff4f7; --g-top: #ffc2d6; --g-mid: #ffe4ee; --g-bot: #fff0e0; --g-dot: #fff0f6; --g-ring: rgba(230,100,140,.15); }
+.zoom[data-theme="mint"] { --g-glow: #f6fffb; --g-top: #b6efdc; --g-mid: #def8ef; --g-bot: #fff6dc; --g-dot: #f0fff9; --g-ring: rgba(60,180,150,.15); }
+.zoom[data-theme="lilac"] { --g-glow: #fbf7ff; --g-top: #d6c8ff; --g-mid: #ece6ff; --g-bot: #ffeedf; --g-dot: #f8f4ff; --g-ring: rgba(140,110,220,.15); }
+.zoom[data-theme="lemon"] { --g-glow: #fffdf0; --g-top: #fff0a8; --g-mid: #fff8d8; --g-bot: #e2f7e4; --g-dot: #fffbe8; --g-ring: rgba(220,180,60,.17); }
+.zbokeh { position: absolute; inset: 0; pointer-events: none; }
+.zbokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--g-dot), rgba(255,255,255,0) 70%); opacity: .55; }
+.zbokeh i:nth-child(1) { left: 6%; top: 14%; width: 120px; height: 120px; }
+.zbokeh i:nth-child(2) { left: 22%; top: 72%; width: 70px; height: 70px; animation-delay: -3s; }
+.zbokeh i:nth-child(3) { left: 58%; top: 8%; width: 90px; height: 90px; animation-delay: -6s; }
+.zbokeh i:nth-child(4) { left: 64%; top: 78%; width: 150px; height: 150px; animation-delay: -2s; opacity: .4; }
+.zbokeh i:nth-child(5) { left: 3%; top: 48%; width: 46px; height: 46px; animation-delay: -8s; }
+.zbokeh i:nth-child(6) { left: 46%; top: 88%; width: 40px; height: 40px; animation-delay: -5s; }
+.zbokeh i:nth-child(7) { left: 36%; top: 4%; width: 54px; height: 54px; animation-delay: -10s; }
+.zbokeh i:nth-child(8) { left: 88%; top: 6%; width: 110px; height: 110px; animation-delay: -7s; }
+.zbokeh i:nth-child(9) { left: 90%; top: 86%; width: 64px; height: 64px; animation-delay: -1s; }
 @keyframes zoom-in { from { opacity: 0.45; } to { opacity: 1; } }
 .zoom.zoom-wait { opacity: 0; animation: none; pointer-events: none; }
 .zoom.zoom-out { animation: zoom-out .38s ease-in forwards; }

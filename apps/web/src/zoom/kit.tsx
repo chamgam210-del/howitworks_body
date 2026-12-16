@@ -2,23 +2,73 @@ import * as THREE from 'three'
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { create } from 'zustand'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
-const matCache = new Map<string, THREE.MeshStandardMaterial>()
+type CartoonMat = THREE.MeshPhongMaterial
+type CartoonParams = THREE.MeshPhongMaterialParameters & { roughness?: number; metalness?: number }
+const matCache = new Map<string, CartoonMat>()
 
-/** Glossy cartoon material. Smooth shading keeps the low-poly shapes round instead of faceted. */
-function cartoonMat(color: string, o: THREE.MeshStandardMaterialParameters) {
-  return new THREE.MeshStandardMaterial({
-    color,
-    flatShading: false,
-    roughness: 0.38,
-    metalness: 0.05,
-    emissive: new THREE.Color(color),
-    emissiveIntensity: 0.07,
-    ...o,
+/**
+ * Soft cartoon edge: silhouettes fade to a deep tinted ink and a cool rim catches the light,
+ * so shapes read like a drawn cartoon without a second outline pass.
+ */
+export function inkify(m: THREE.Material, ink = 1) {
+  const mat = m as THREE.MeshStandardMaterial
+  if (!((mat as any).isMeshStandardMaterial || (mat as any).isMeshPhongMaterial) || mat.userData.inked || mat.map) return m
+  mat.userData.inked = true
+  const k = mat.transparent ? 0 : ink
+  const prev = mat.onBeforeCompile
+  mat.onBeforeCompile = (sh, r) => {
+    prev?.call(mat, sh, r)
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `{
+        float nv = clamp(dot(normal, geometryViewDir), 0.0, 1.0);
+        float edge = 1.0 - smoothstep(0.1, 0.42, nv);
+        outgoingLight = mix(outgoingLight, outgoingLight * vec3(0.34, 0.24, 0.46), edge * ${k.toFixed(2)});
+        float rim = smoothstep(0.62, 0.3, nv) * (1.0 - edge);
+        outgoingLight += vec3(1.0, 0.93, 0.86) * rim * 0.16;
+      }
+      #include <opaque_fragment>`,
+    )
+  }
+  mat.customProgramCacheKey = () => 'ink' + k.toFixed(2)
+  mat.needsUpdate = true
+  return m
+}
+
+/**
+ * Glossy cartoon material. Phong keeps a crisp candy highlight and is far cheaper per pixel
+ * than the physical shader; roughness only sets how tight that highlight is.
+ */
+function cartoonMat(color: string, o: CartoonParams) {
+  const { roughness = 0.3, metalness, ...rest } = o
+  void metalness
+  const gloss = 1 - roughness
+  return inkify(
+    new THREE.MeshPhongMaterial({
+      color,
+      flatShading: false,
+      shininess: 8 + gloss * gloss * 90,
+      specular: new THREE.Color(0.12 + 0.3 * gloss, 0.12 + 0.3 * gloss, 0.12 + 0.3 * gloss),
+      emissive: new THREE.Color(color),
+      emissiveIntensity: 0.14,
+      ...rest,
+    }),
+  ) as CartoonMat
+}
+
+/** Patches every standard material under a root once, including inline ones and the kid's GLB skin. */
+export function inkTree(root: THREE.Object3D) {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (!mesh.isMesh || mesh.userData.noInk) return
+    const ms = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+    ms.forEach((m) => inkify(m))
   })
 }
 
-export function toon(color: string, o: THREE.MeshStandardMaterialParameters = {}) {
+export function toon(color: string, o: CartoonParams = {}) {
   if (o.clippingPlanes) return cartoonMat(color, o)
   const key = color + JSON.stringify(o)
   let m = matCache.get(key)
@@ -30,6 +80,32 @@ export function toon(color: string, o: THREE.MeshStandardMaterialParameters = {}
 }
 
 export const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
+
+/** One draw call for many same-material parts. Each part keeps only position, normal and uv. */
+export function mergeParts(parts: THREE.BufferGeometry[]) {
+  const indexed = parts.every((g) => g.index)
+  const clean = parts.map((g) => {
+    const n = indexed || !g.index ? g.clone() : g.toNonIndexed()
+    for (const k of Object.keys(n.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') n.deleteAttribute(k)
+    n.clearGroups()
+    return n
+  })
+  const out = mergeGeometries(clean, false)
+  clean.forEach((g) => g.dispose())
+  return out
+}
+
+export function tubeGeo(pts: [number, number, number][], r: number, seg = 24, radial = 10) {
+  return new THREE.TubeGeometry(curve(pts), seg, r, radial, false)
+}
+
+export function ballGeo(at: [number, number, number], s: number | [number, number, number], detail: [number, number] = [14, 10]) {
+  const g = new THREE.SphereGeometry(1, detail[0], detail[1])
+  const k = typeof s === 'number' ? [s, s, s] : s
+  g.scale(k[0], k[1], k[2])
+  g.translate(...at)
+  return g
+}
 
 export function curve(pts: [number, number, number][]) {
   return new THREE.CatmullRomCurve3(pts.map((p) => V3(...p)))
@@ -190,6 +266,105 @@ export function FlowArrows({
       ))}
     </>
   )
+}
+
+const trailVert = /* glsl */ `
+  varying float vU;
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    vU = uv.x;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vN = normalize(normalMatrix * normal);
+    vV = normalize(-mv.xyz);
+    gl_Position = projectionMatrix * mv;
+  }
+`
+const trailFrag = /* glsl */ `
+  uniform float uTime;
+  uniform float uSpeed;
+  uniform float uCount;
+  uniform float uTail;
+  uniform float uBase;
+  uniform float uOn;
+  uniform float uDir;
+  uniform vec3 uColor;
+  uniform vec3 uCore;
+  varying float vU;
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    float u = uDir > 0.0 ? vU : 1.0 - vU;
+    float h = u * uCount - uTime * uSpeed * uCount;
+    float d = fract(h);
+    float comet = pow(d, uTail);
+    float ends = smoothstep(0.0, 0.04, vU) * smoothstep(1.0, 0.96, vU);
+    float face = 0.55 + 0.45 * abs(dot(vN, vV));
+    float a = (uBase + comet * uOn) * ends;
+    vec3 c = mix(uColor, uCore, comet * comet) * face;
+    gl_FragColor = vec4(c, a);
+  }
+`
+
+/**
+ * A glowing path with bright comets racing one way along it, fading out behind.
+ * Reads as direction at a glance: nerve zaps, blood flow, spit running.
+ */
+export function Trail({
+  pts, r = 0.02, color, core = '#ffffff', speed = 0.6, count = 2, tail = 6, base = 0.18, seg = 64, on = 1, dir = 1, phase = 0, closed = false, xray = false,
+}: {
+  pts: [number, number, number][]
+  r?: number
+  color: string
+  core?: string
+  speed?: number
+  count?: number
+  /** Higher = shorter, sharper tail. */
+  tail?: number
+  /** Opacity of the dim track the comets run on. */
+  base?: number
+  seg?: number
+  /** 0..1 strength of the comets, for fading the flow in and out. */
+  on?: number | { current: number }
+  /** 1 runs start → end, -1 runs end → start. */
+  dir?: number | { current: number }
+  phase?: number
+  closed?: boolean
+  /** Draw through whatever it runs inside, like air in a windpipe. */
+  xray?: boolean
+}) {
+  const geo = useMemo(() => {
+    const c = new THREE.CatmullRomCurve3(pts.map((p) => V3(...p)), closed)
+    return new THREE.TubeGeometry(c, seg, r, 8, closed)
+  }, [pts, r, seg, closed])
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: trailVert,
+        fragmentShader: trailFrag,
+        transparent: true,
+        depthWrite: false,
+        depthTest: !xray,
+        uniforms: {
+          uTime: { value: phase },
+          uSpeed: { value: speed },
+          uCount: { value: count },
+          uTail: { value: tail },
+          uBase: { value: base },
+          uOn: { value: 1 },
+          uDir: { value: 1 },
+          uColor: { value: new THREE.Color(color) },
+          uCore: { value: new THREE.Color(core) },
+        },
+      }),
+    [color, core, speed, count, tail, base, phase, xray],
+  )
+  useFrame(({ clock }) => {
+    mat.uniforms.uTime.value = clock.elapsedTime + phase
+    mat.uniforms.uOn.value = typeof on === 'number' ? on : on.current
+    mat.uniforms.uDir.value = typeof dir === 'number' ? dir : dir.current
+  })
+  return <mesh geometry={geo} material={mat} renderOrder={5} userData={{ noInk: true }} />
 }
 
 /** Heartbeat 0..1 pulse shared by stages (lub + softer dub, ~80 bpm). */

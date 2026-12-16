@@ -13,7 +13,7 @@ import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
 import { ArmStage } from './ArmStage'
-import { PinLabels, PinProjector } from './kit'
+import { inkTree, PinLabels, PinProjector } from './kit'
 
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
 
@@ -147,6 +147,22 @@ function Enter({ children, leaving }: { children: ReactNode; leaving: boolean })
   return <group ref={g} scale={0.94}>{children}</group>
 }
 
+/** Gives every material in the stage the soft ink edge, once, before it is seen. */
+function Inker({ stage }: { stage: Stage }) {
+  const { scene } = useThree()
+  const done = useRef<{ stage: Stage | null; n: number }>({ stage: null, n: 0 })
+  useFrame(() => {
+    const d = done.current
+    if (d.stage !== stage) {
+      d.stage = stage
+      d.n = 0
+    }
+    if (d.n === 0 || d.n === 30) inkTree(scene)
+    d.n++
+  }, -1)
+  return null
+}
+
 /** Flags the first frame that actually drew the stage, so the body can hand over without a blank gap. */
 function FirstPaint() {
   const n = useRef(0)
@@ -214,6 +230,17 @@ function StageModel({ stage }: { stage: Stage }) {
     default:
       return null
   }
+}
+
+function themeOf(s: Stage) {
+  if (s === 'mouth' || s === 'chew' || s === 'teeth' || s === 'tongue' || s === 'spit' || s === 'swallow') return 'peach'
+  if (s === 'nose' || s === 'sniff' || s === 'holes' || s === 'passage' || s === 'smell' || s === 'scent') return 'mint'
+  if (s === 'eye' || s === 'sight' || s === 'cornea' || s === 'iris' || s === 'lens' || s === 'retina' || s === 'optic') return 'lilac'
+  const p = STAGES[s].part
+  if (p === 'heart' || p === 'lungs') return 'rose'
+  if (p === 'tummy') return 'lemon'
+  if (p === 'arm') return 'lilac'
+  return 'sky'
 }
 
 function Trail({ path }: { path: Stage[] }) {
@@ -314,22 +341,29 @@ export function ZoomView() {
   if (!shown) return null
   const info = STAGES[shown]
   return (
-    <div className={'zoom' + (leaving ? ' zoom-out' : '') + (painted ? '' : ' zoom-wait')} data-stage={shown}>
+    <div className={'zoom' + (leaving ? ' zoom-out' : '') + (painted ? '' : ' zoom-wait')} data-stage={shown} data-theme={themeOf(shown)}>
+      <div className="zbokeh" aria-hidden>
+        {Array.from({ length: 9 }, (_, i) => (
+          <i key={i} />
+        ))}
+      </div>
       <Canvas
         className="zoom-canvas"
         dpr={[1, 2]}
         camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
         gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, scene }) => {
+          if (import.meta.env.DEV) (window as any).__zscene = scene
           gl.localClippingEnabled = true
+          if (import.meta.env.DEV) (window as any).__zgl = gl
           gl.toneMapping = THREE.ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.1
+          gl.toneMappingExposure = 1.0
         }}
       >
-        <hemisphereLight args={['#fffaf0', '#b9d4ff', 1.55]} />
-        <directionalLight position={[3, 5, 6]} intensity={2.15} color="#fff4e6" />
-        <directionalLight position={[-4, 2.4, 3]} intensity={1.05} color="#d5e4ff" />
-        <directionalLight position={[-1.2, 3.2, -4.2]} intensity={1.15} color="#ffe6cf" />
+        <hemisphereLight args={['#fff6ea', '#b4c8ff', 1.45]} />
+        <directionalLight position={[3, 5, 6]} intensity={2.3} color="#fff1e0" />
+        <directionalLight position={[-4, 2.4, 3]} intensity={1.0} color="#d6e2ff" />
+        <Inker stage={shown} />
         <Rig stage={shown} leaving={leaving} />
         <Suspense fallback={null}>
           <Enter key={shown} leaving={leaving}>
@@ -338,7 +372,7 @@ export function ZoomView() {
           <FirstPaint />
         </Suspense>
         <PinProjector />
-        <ContactShadows position={[0, -1.45, 0]} opacity={0.25} scale={6} blur={2.8} far={2} color="#4a6a8a" />
+        <ContactShadows key={shown} frames={6} position={[0, -1.45, 0]} opacity={0.25} scale={6} blur={2.8} far={2} color="#4a6a8a" />
       </Canvas>
       <PinLabels />
 

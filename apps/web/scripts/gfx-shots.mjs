@@ -25,7 +25,9 @@ const rows = []
 for (const p of paths) {
   const name = p.join('-')
   await page.evaluate((p) => window.__zoom.getState().open(p[0] === 'body' ? [] : p), p)
-  await page.waitForTimeout(3200)
+  if (p[0] !== 'body') await page.waitForFunction(() => window.__zoom.getState().painted, null, { timeout: 60000 })
+  await page.waitForTimeout(2800)
+  if (process.env.DBG) console.log(await page.evaluate(() => { const z = document.querySelector('.zoom'); return z ? z.className + ' ' + getComputedStyle(z).opacity + ' ' + z.getAnimations().map((a) => a.animationName + ':' + a.playState + ':' + Math.round(a.currentTime)).join(',') : 'nozoom' }))
   await page.screenshot({ path: `${out}/${prefix}${name}.png` })
   const f = process.env.FPS === '0' ? '-' : await fps()
   rows.push(`${name}\t${f}`)
