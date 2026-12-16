@@ -265,7 +265,7 @@ export function ChestCut({ onPart }: { onPart?: (s: Stage) => void }) {
         </group>
         <Airway />
         {BRONCHI.map((b, i) => (
-          <Trail key={i} pts={[...TRACHEA, ...b.slice(1)]} r={0.03} seg={32} color="#57c8ff" core="#e8f9ff" speed={0.45} count={2} tail={4} base={0.0} dir={airDir} xray />
+          <Trail key={i} pts={[...TRACHEA, ...b.slice(1)]} r={0.022} seg={32} color="#8fdcff" core="#ffffff" speed={0.45} count={3} tail={5} base={0.0} dir={airDir} xray />
         ))}
       </Clickable>
       <Diaphragm breath={breath} />
