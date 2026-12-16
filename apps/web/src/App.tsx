@@ -16,7 +16,7 @@ export default function App() {
       <div style={zoomed ? { visibility: 'hidden' } : undefined}>
         <UI />
       </div>
-      {zoomed ? <ZoomView /> : null}
+      <ZoomView />
     </div>
   )
 }

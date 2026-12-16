@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
@@ -53,30 +53,56 @@ const CAMS: Record<Stage, Cam> = {
   arm: { pos: [0.35, 0.1, 4.7], target: [-0.05, 0.05, 0] },
 }
 
-function Rig({ stage }: { stage: Stage }) {
+/** Ease that arrives, leans a little past the rest pose, then settles. */
+function easeOutBack(u: number) {
+  const c1 = 2.2
+  const c3 = c1 + 1
+  return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
+}
+
+const PULL = 1.2
+
+function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
   const controls = useRef<any>(null)
   const { camera } = useThree()
-  const goal = useRef({ t: 0 })
+  const goal = useRef({ t: 0, mode: 'in' as 'in' | 'out' })
+  const ride = useRef(new THREE.Vector3())
   const cam = CAMS[stage]
   const pos = useMemo(() => new THREE.Vector3(...cam.pos), [cam])
   const target = useMemo(() => new THREE.Vector3(...cam.target), [cam])
   const az0 = Math.atan2(cam.pos[0] - cam.target[0], cam.pos[2] - cam.target[2])
-  useEffect(() => {
+  const placeIn = (distK: number) => {
+    camera.position.copy(pos).sub(target).multiplyScalar(distK).add(target)
+  }
+  useLayoutEffect(() => {
     goal.current.t = 0
-    camera.position.copy(pos).sub(target).multiplyScalar(1.35).add(target)
+    goal.current.mode = 'in'
+    placeIn(PULL)
     controls.current?.target.copy(target)
   }, [stage, camera, pos, target])
+  useEffect(() => {
+    if (!leaving) return
+    goal.current.t = 0
+    goal.current.mode = 'out'
+    ride.current.copy(camera.position).sub(target)
+  }, [leaving, camera, target])
   useFrame((state, dt) => {
     const c = controls.current
     if (!c) return
     const { width: w, height: h } = state.size
     const side = w > 760 && w > h
     camera.setViewOffset(w, h, side ? Math.min(180, w * 0.13) : 0, side ? 0 : h * 0.14, w, h)
-    if (goal.current.t < 1.4) {
-      goal.current.t += Math.min(dt, 0.05)
-      const k = 1 - Math.exp(-Math.min(dt, 0.05) * 4.5)
-      camera.position.lerp(pos, k)
-      c.target.lerp(target, k)
+    const step = Math.min(dt, 0.05)
+    if (goal.current.mode === 'in' && goal.current.t < 1) {
+      goal.current.t = Math.min(1, goal.current.t + step / 0.72)
+      const distK = PULL + (1 - PULL) * easeOutBack(goal.current.t)
+      placeIn(distK)
+      c.target.copy(target)
+    } else if (goal.current.mode === 'out' && goal.current.t < 1) {
+      goal.current.t = Math.min(1, goal.current.t + step / 0.36)
+      const u = goal.current.t * goal.current.t
+      camera.position.copy(target).addScaledVector(ride.current, 1 + 0.22 * u)
+      c.target.copy(target)
     }
     c.update()
   })
@@ -99,16 +125,26 @@ function Rig({ stage }: { stage: Stage }) {
   )
 }
 
-/** Pops a stage in so each click reads as a new, single layer. */
-function Enter({ children }: { children: ReactNode }) {
+/** Each click settles the same piece in: a small start, a soft overshoot, then rest. */
+function Enter({ children, leaving }: { children: ReactNode; leaving: boolean }) {
   const g = useRef<THREE.Group>(null!)
   const t = useRef(0)
+  const outT = useRef(0)
   useFrame((_, dt) => {
-    t.current = Math.min(1, t.current + dt * 2.4)
-    const e = 1 - (1 - t.current) ** 3
-    g.current.scale.setScalar(0.86 + 0.14 * e)
+    const step = Math.min(dt, 0.05)
+    if (leaving) {
+      outT.current = Math.min(1, outT.current + step / 0.36)
+      g.current.scale.setScalar(1 - 0.05 * outT.current * outT.current)
+      return
+    }
+    if (outT.current > 0) {
+      outT.current = 0
+      t.current = 0
+    }
+    t.current = Math.min(1, t.current + step / 0.62)
+    g.current.scale.setScalar(0.94 + 0.06 * easeOutBack(t.current))
   })
-  return <group ref={g}>{children}</group>
+  return <group ref={g} scale={0.94}>{children}</group>
 }
 
 function StageModel({ stage }: { stage: Stage }) {
@@ -202,6 +238,22 @@ export function ZoomView() {
   const back = useZoom((s) => s.back)
   const into = useZoom((s) => s.into)
   const stage = path[path.length - 1]
+  const [held, setHeld] = useState<Stage | undefined>(stage)
+  const [leaving, setLeaving] = useState(false)
+  useEffect(() => {
+    if (stage) {
+      setHeld(stage)
+      setLeaving(false)
+      return
+    }
+    if (!held) return
+    setLeaving(true)
+    const id = window.setTimeout(() => {
+      setHeld(undefined)
+      setLeaving(false)
+    }, 380)
+    return () => window.clearTimeout(id)
+  }, [stage, held])
   const narration: Partial<Record<Stage, [string, string | null]>> = {
     chest: ['lungs', 'chest'],
     breathe: ['lungs', 'breathe'],
@@ -247,14 +299,15 @@ export function ZoomView() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [back])
-  if (!stage) return null
-  const info = STAGES[stage]
+  const shown = stage ?? held
+  if (!shown) return null
+  const info = STAGES[shown]
   return (
-    <div className="zoom" data-stage={stage}>
+    <div className={'zoom' + (leaving ? ' zoom-out' : '')} data-stage={shown}>
       <Canvas
         className="zoom-canvas"
         dpr={[1, 2]}
-        camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[stage].pos }}
+        camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
         gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true
@@ -266,10 +319,10 @@ export function ZoomView() {
         <directionalLight position={[3, 5, 6]} intensity={2.15} color="#fff4e6" />
         <directionalLight position={[-4, 2.4, 3]} intensity={1.05} color="#d5e4ff" />
         <directionalLight position={[-1.2, 3.2, -4.2]} intensity={1.15} color="#ffe6cf" />
-        <Rig stage={stage} />
+        <Rig stage={shown} leaving={leaving} />
         <Suspense fallback={null}>
-          <Enter key={stage}>
-            <StageModel stage={stage} />
+          <Enter key={shown} leaving={leaving}>
+            <StageModel stage={shown} />
           </Enter>
         </Suspense>
         <PinProjector />
@@ -284,7 +337,7 @@ export function ZoomView() {
         <Trail path={path} />
       </div>
 
-      <aside className="zcard" key={stage}>
+      <aside className="zcard" key={shown}>
         <span className="zcard-step">Step {path.length + 1}</span>
         <h2>
           <span aria-hidden>{info.emoji}</span> {info.title}
@@ -294,16 +347,16 @@ export function ZoomView() {
           <b>Did you know?</b> {info.fact}
         </p>
         <div className="zcard-actions">
-          {narration[stage] ? (
+          {narration[shown] ? (
             <button
               type="button"
               className="zbtn"
               onClick={() => {
-                const clip = narration[stage]
+                const clip = narration[shown]
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              {stage === 'chest' || stage === 'breathe' || stage === 'ribs' || stage === 'lungs' || stage === 'heart' || stage === 'eye' || stage === 'sight' || stage === 'cornea' || stage === 'iris' || stage === 'lens' || stage === 'retina' || stage === 'optic' || stage === 'nose' || stage === 'sniff' || stage === 'holes' || stage === 'passage' || stage === 'smell' || stage === 'scent' || stage === 'mouth' || stage === 'chew' || stage === 'teeth' || stage === 'tongue' || stage === 'spit' || stage === 'swallow'
+              {shown === 'chest' || shown === 'breathe' || shown === 'ribs' || shown === 'lungs' || shown === 'heart' || shown === 'eye' || shown === 'sight' || shown === 'cornea' || shown === 'iris' || shown === 'lens' || shown === 'retina' || shown === 'optic' || shown === 'nose' || shown === 'sniff' || shown === 'holes' || shown === 'passage' || shown === 'smell' || shown === 'scent' || shown === 'mouth' || shown === 'chew' || shown === 'teeth' || shown === 'tongue' || shown === 'spit' || shown === 'swallow'
                 ? '▶ Play'
                 : '🔊 Hear it'}
             </button>

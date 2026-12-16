@@ -516,8 +516,10 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
   radial-gradient(circle at 18% 12%, #fffbe6 0, rgba(255,251,230,0) 32%),
   radial-gradient(circle at 88% 20%, #ffe3f3 0, rgba(255,227,243,0) 30%),
   linear-gradient(180deg, #dff3fb 0%, #eef8fb 60%, #fff4e4 100%);
-  animation: zoom-in .35s ease-out; }
-@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+  animation: zoom-in .48s cubic-bezier(.2, .7, .2, 1); }
+@keyframes zoom-in { from { opacity: 0.45; } to { opacity: 1; } }
+.zoom.zoom-out { animation: zoom-out .38s ease-in forwards; }
+@keyframes zoom-out { to { opacity: 0; } }
 .zoom-canvas { position: absolute !important; inset: 0; touch-action: none; }
 .zoom-top { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; gap: 12px; pointer-events: none; z-index: 50; }
 .zoom-top > * { pointer-events: auto; }
