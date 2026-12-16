@@ -62,6 +62,9 @@ function easeOutBack(u: number) {
 
 const PULL = 1.2
 
+/** How far each view slides left to clear the card (1 = full). Faces need room for labels on their left. */
+const SHIFT: Partial<Record<Stage, number>> = { head: 0.05 }
+
 function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
   const controls = useRef<any>(null)
   const { camera } = useThree()
@@ -91,7 +94,7 @@ function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
     if (!c) return
     const { width: w, height: h } = state.size
     const side = w > 760 && w > h
-    camera.setViewOffset(w, h, side ? Math.min(180, w * 0.13) : 0, side ? 0 : h * 0.14, w, h)
+    camera.setViewOffset(w, h, side ? Math.min(180, w * 0.13) * (SHIFT[stage] ?? 1) : 0, side ? 0 : h * 0.14, w, h)
     const step = Math.min(dt, 0.05)
     if (goal.current.mode === 'in' && goal.current.t < 1) {
       goal.current.t = Math.min(1, goal.current.t + step / 0.72)

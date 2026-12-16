@@ -176,9 +176,17 @@ export function Pin({ at, ...def }: PinDef & { at: [number, number, number] }) {
   return <group ref={obj} position={at} />
 }
 
+/** Left edge of the side card on wide screens; labels must not slide under it. */
+function cardLeft(w: number) {
+  const card = document.querySelector('.zcard') as HTMLElement | null
+  if (!card || w <= 760) return w - 8
+  return card.getBoundingClientRect().left - 10
+}
+
 export function PinProjector() {
   const v = useMemo(() => new THREE.Vector3(), [])
   useFrame(({ camera, size }) => {
+    const wall = cardLeft(size.width)
     for (const [key, { obj }] of pinAnchors) {
       const el = pinEls.get(key)
       if (!el) continue
@@ -187,6 +195,16 @@ export function PinProjector() {
       const y = (-v.y * 0.5 + 0.5) * size.height
       el.style.transform = `translate(${x}px, ${y}px)`
       el.style.opacity = v.z < 1 ? '1' : '0'
+      const def = pinAnchors.get(key)!.def
+      const want = def.side ?? 'right'
+      const reach = (def.len ?? 46) + 7 + ((el.lastElementChild as HTMLElement | null)?.offsetWidth ?? 120)
+      let side = want
+      if (want === 'left' && x - reach < 8) side = 'right'
+      else if (want === 'right' && x + reach > wall) side = 'left'
+      if (!el.classList.contains('zpin-' + side)) {
+        el.classList.remove('zpin-left', 'zpin-right')
+        el.classList.add('zpin-' + side)
+      }
     }
   })
   return null

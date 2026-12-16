@@ -18,6 +18,55 @@ function headWindow() {
   ]
 }
 
+/** Soft cartoon folds: a smooth bumpy field, plus the deep side groove kids recognise. */
+function useBrainGeo() {
+  return useMemo(() => {
+    const g = new THREE.SphereGeometry(1, 64, 44)
+    const p = g.attributes.position
+    const v = new THREE.Vector3()
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i)
+      const { x, y, z } = v
+      const folds = Math.sin(7 * x + 2.1 * y) * Math.sin(6.5 * y - 3 * z) * Math.sin(7.5 * z + 1.7 * x)
+      const groove = -0.09 * Math.exp(-(((y + 0.15 - 0.35 * z) / 0.09) ** 2)) * (z > -0.2 ? 1 : 0.3)
+      const flat = y < -0.4 ? 1 - 0.35 * (-0.4 - y) : 1
+      v.multiplyScalar((1 + 0.05 * folds + groove) * flat)
+      p.setXYZ(i, v.x, v.y, v.z)
+    }
+    g.computeVertexNormals()
+    return g
+  }, [])
+}
+
+function useCerebellumGeo() {
+  return useMemo(() => {
+    const g = new THREE.SphereGeometry(1, 40, 28)
+    const p = g.attributes.position
+    const v = new THREE.Vector3()
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i)
+      v.multiplyScalar(1 + 0.045 * Math.sin(v.y * 22))
+      p.setXYZ(i, v.x, v.y, v.z)
+    }
+    g.computeVertexNormals()
+    return g
+  }, [])
+}
+
+function Brain() {
+  const brain = useBrainGeo()
+  const little = useCerebellumGeo()
+  return (
+    <group position={[0.11, 2.37, -0.005]}>
+      <mesh geometry={brain} scale={[0.105, 0.085, 0.118]} material={toon('#ff93b0', { roughness: 0.35 })} />
+      <mesh geometry={little} position={[-0.005, -0.06, -0.07]} scale={[0.07, 0.035, 0.045]} material={toon('#d96ea6', { roughness: 0.4 })} />
+      <mesh position={[0.0, -0.085, -0.03]} rotation={[0.35, 0, 0]} scale={[0.022, 0.05, 0.022]} material={toon('#f6a3bd')}>
+        <capsuleGeometry args={[1, 1, 6, 12]} />
+      </mesh>
+    </group>
+  )
+}
+
 /**
  * Close-up of the resting Mint kid. Same mesh as the whole-body shell,
  * with a small back window so a bright inside can show.
@@ -66,17 +115,12 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
   return (
     <group position={[0, -HEAD_Y, 0]}>
       <primitive object={fitted} />
-      <mesh position={[0.14, 2.38, 0.02]} scale={[0.11, 0.08, 0.08]} material={toon('#f58c8c')}>
-        <icosahedronGeometry args={[1, 1]} />
-      </mesh>
-      <mesh position={[0.1, 2.32, -0.02]} scale={[0.07, 0.05, 0.05]} material={toon('#7ad7c8')}>
-        <icosahedronGeometry args={[1, 1]} />
-      </mesh>
+      <Brain />
 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />
       <Pin at={[0.2, 2.2, 0]} label="Ear" hint="Tap to explore" side="right" tone="orange" len={40} onTap={onEar} />
-      <Pin at={[0.0, 2.24, 0.32]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={48} onTap={onNose} />
-      <Pin at={[0.02, 2.22, 0.29]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={56} onTap={onMouth} />
+      <Pin at={[0.03, 2.236, 0.252]} label="Nose" hint="Tap to explore" side="left" tone="teal" len={48} onTap={onNose} />
+      <Pin at={[0.036, 2.2, 0.24]} label="Mouth" hint="Tap to explore" side="left" tone="teal" len={56} onTap={onMouth} />
     </group>
   )
 }
