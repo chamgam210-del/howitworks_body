@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=How It Works Body
+Comment=Start the How It Works Body web app
+Exec=bash -c "cd \\"\\$(dirname \\"\\$(readlink -f \\"\\$1\\")\\")\\" && exec \\"./How It Works Body.sh\\"" _ %k
+Terminal=true
+Categories=Education;
+StartupNotify=true
