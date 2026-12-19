@@ -308,6 +308,7 @@ const trailFrag = /* glsl */ `
   uniform float uDir;
   uniform vec3 uColor;
   uniform vec3 uCore;
+  uniform float uFadeEnds;
   varying float vU;
   varying vec3 vN;
   varying vec3 vV;
@@ -316,7 +317,7 @@ const trailFrag = /* glsl */ `
     float h = u * uCount - uTime * uSpeed * uCount;
     float d = fract(h);
     float comet = pow(d, uTail);
-    float ends = smoothstep(0.0, 0.04, vU) * smoothstep(1.0, 0.96, vU);
+    float ends = mix(1.0, smoothstep(0.0, 0.04, vU) * smoothstep(1.0, 0.96, vU), uFadeEnds);
     float face = 0.55 + 0.45 * abs(dot(vN, vV));
     float a = (uBase + comet * uOn) * ends;
     vec3 c = mix(uColor, uCore, comet * comet) * face;
@@ -329,7 +330,7 @@ const trailFrag = /* glsl */ `
  * Reads as direction at a glance: nerve zaps, blood flow, spit running.
  */
 export function Trail({
-  pts, r = 0.02, color, core = '#ffffff', speed = 0.6, count = 2, tail = 6, base = 0.18, seg = 64, on = 1, dir = 1, phase = 0, closed = false, xray = false,
+  pts, r = 0.02, color, core = '#ffffff', speed = 0.6, count = 2, tail = 6, base = 0.18, seg = 64, on = 1, dir = 1, phase = 0, closed = false, xray = false, fadeEnds = true,
 }: {
   pts: [number, number, number][]
   r?: number
@@ -350,6 +351,8 @@ export function Trail({
   closed?: boolean
   /** Draw through whatever it runs inside, like air in a windpipe. */
   xray?: boolean
+  /** Soft fade at the path ends. Off when the trail must fill a vessel tip. */
+  fadeEnds?: boolean
 }) {
   const geo = useMemo(() => {
     const c = new THREE.CatmullRomCurve3(pts.map((p) => V3(...p)), closed)
@@ -373,9 +376,10 @@ export function Trail({
           uDir: { value: 1 },
           uColor: { value: new THREE.Color(color) },
           uCore: { value: new THREE.Color(core) },
+          uFadeEnds: { value: fadeEnds ? 1 : 0 },
         },
       }),
-    [color, core, speed, count, tail, base, phase, xray],
+    [color, core, speed, count, tail, base, phase, xray, fadeEnds],
   )
   useFrame(({ clock }) => {
     mat.uniforms.uTime.value = clock.elapsedTime + phase

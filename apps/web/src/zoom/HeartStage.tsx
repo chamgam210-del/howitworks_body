@@ -7,7 +7,7 @@ const RED = '#f04a5c'
 const MUSCLE = '#e2566e'
 const CUT = '#e9637c'
 const BLUE = '#4f9cf0'
-const LUNG_ART = '#6f7cf0'
+const LUNG_ART = '#3d6ad8'
 const VALVE = '#ffd43b'
 
 /** Plump cartoon heart: inside where < 0. Y is up, z is front-to-back (flatter). */
@@ -121,7 +121,7 @@ function useCapGeo() {
 }
 
 /** Big vessels on top, tubes with round ends. Blue in, blue-violet to the lungs, red out to the body. */
-function Vessels() {
+function Vessels({ open = false }: { open?: boolean }) {
   const geos = useMemo(() => {
     const cap = (p: [number, number, number], r: number) => ballGeo(p, r, [12, 8])
     const blue = mergeParts([
@@ -130,29 +130,36 @@ function Vessels() {
       tubeGeo([[-0.62, -0.25, -0.2], [-0.7, -0.75, -0.22], [-0.74, -1.2, -0.22]], 0.12, 16, 14),
       cap([-0.74, -1.2, -0.22], 0.12),
     ])
-    const red = mergeParts([
+    const redParts = [
       tubeGeo([[0.06, 0.55, -0.05], [0.04, 1.05, -0.05], [0.28, 1.38, -0.12], [0.62, 1.22, -0.2], [0.72, 0.8, -0.32]], 0.15, 32, 14),
       cap([0.72, 0.8, -0.32], 0.15),
       ...[[[0.14, 1.28, -0.08], [0.1, 1.6, -0.08]], [[0.32, 1.36, -0.12], [0.34, 1.66, -0.12]], [[0.5, 1.3, -0.16], [0.6, 1.58, -0.16]]].flatMap((ab) => [
         tubeGeo(ab as [number, number, number][], 0.06, 4, 10),
         cap(ab[1] as [number, number, number], 0.06),
       ]),
-      tubeGeo([[0.8, 0.55, -0.2], [1.25, 0.62, -0.22]], 0.07, 4, 10),
-      cap([1.25, 0.62, -0.22], 0.07),
-      tubeGeo([[0.82, 0.36, -0.22], [1.26, 0.34, -0.24]], 0.07, 4, 10),
-      cap([1.26, 0.34, -0.24], 0.07),
-    ])
-    const lung = mergeParts([
-      tubeGeo([[-0.12, 0.5, 0.22], [-0.08, 0.92, 0.24], [0.2, 1.12, 0.18], [0.78, 1.08, 0.0]], 0.1, 28, 12),
-      cap([0.78, 1.08, 0.0], 0.1),
-    ])
+    ]
+    if (!open) {
+      redParts.push(
+        tubeGeo([[0.8, 0.55, -0.2], [1.25, 0.62, -0.22]], 0.07, 4, 10),
+        cap([1.25, 0.62, -0.22], 0.07),
+        tubeGeo([[0.82, 0.36, -0.22], [1.26, 0.34, -0.24]], 0.07, 4, 10),
+        cap([1.26, 0.34, -0.24], 0.07),
+      )
+    }
+    const red = mergeParts(redParts)
+    const lung = open
+      ? null
+      : mergeParts([
+          tubeGeo([[-0.12, 0.5, 0.22], [-0.08, 0.92, 0.24], [0.2, 1.12, 0.18], [0.78, 1.08, 0.0]], 0.1, 28, 12),
+          cap([0.78, 1.08, 0.0], 0.1),
+        ])
     return { blue, red, lung }
-  }, [])
+  }, [open])
   return (
     <group>
       <mesh geometry={geos.blue} material={toon(BLUE)} />
       <mesh geometry={geos.red} material={toon(RED)} />
-      <mesh geometry={geos.lung} material={toon(LUNG_ART)} />
+      {geos.lung && <mesh geometry={geos.lung} material={toon(LUNG_ART)} />}
     </group>
   )
 }
@@ -231,13 +238,13 @@ const BLUE_PATH: [number, number, number][] = [
   [-0.04, 0.42, 0.18],
   [-0.02, 0.9, 0.24],
   [0.28, 1.1, 0.16],
-  [0.74, 1.06, 0.04],
+  [0.52, 1.12, 0.1],
+  [0.78, 1.08, 0.04],
+  [0.86, 1.06, 0.02],
 ]
 /** Red blood: in from the lungs, down through the left rooms, up and out the big arch to the body. */
 const RED_PATH: [number, number, number][] = [
-  [1.18, 0.46, -0.06],
-  [0.78, 0.42, 0.1],
-  [0.48, 0.36, FZ],
+  [0.5, 0.38, FZ],
   [0.38, 0.1, FZ],
   [0.3, -0.22, FZ],
   [0.24, -0.44, FZ],
@@ -248,14 +255,41 @@ const RED_PATH: [number, number, number][] = [
   [0.62, 1.2, -0.1],
   [0.72, 0.8, -0.2],
 ]
+/** Upper lung vein, running into the left atrium. Sit on the vessel centre so the tube fills. */
+const RED_VEIN_TOP: [number, number, number][] = [
+  [1.32, 0.63, -0.2],
+  [1.25, 0.62, -0.22],
+  [1.02, 0.58, -0.2],
+  [0.8, 0.55, -0.18],
+  [0.62, 0.44, 0.02],
+  [0.48, 0.36, FZ],
+]
+/** Lower lung vein, running into the left atrium. */
+const RED_VEIN_LOW: [number, number, number][] = [
+  [1.33, 0.34, -0.22],
+  [1.26, 0.34, -0.24],
+  [1.04, 0.35, -0.22],
+  [0.82, 0.36, -0.2],
+  [0.64, 0.36, 0.02],
+  [0.48, 0.36, FZ],
+]
+/** Pulmonary trunk and far arch, out to the lungs. This trail is the vessel on the open heart. */
+const BLUE_ARCH: [number, number, number][] = [
+  [-0.12, 0.5, 0.22],
+  [-0.08, 0.92, 0.24],
+  [0.2, 1.12, 0.18],
+  [0.5, 1.12, 0.1],
+  [0.78, 1.08, 0.0],
+]
 
 const cometGlow: Record<string, THREE.SpriteMaterial> = {}
-function cometMat(color: string, opacity: number) {
-  return (cometGlow[color + opacity] ??= new THREE.SpriteMaterial({
+function cometMat(color: string, opacity: number, xray = false) {
+  const key = color + opacity + (xray ? 'x' : '')
+  return (cometGlow[key] ??= new THREE.SpriteMaterial({
     map: glowTexture(),
     color,
     opacity,
-    depthTest: true,
+    depthTest: !xray,
     depthWrite: false,
     toneMapped: false,
   }))
@@ -263,7 +297,7 @@ function cometMat(color: string, opacity: number) {
 
 /** Bright comet heads with short tails, racing along a blood path. Not beads or bubbles. */
 function BloodComets({
-  pts, color, core, count = 3, speed = 0.38, phase = 0, on,
+  pts, color, core, count = 3, speed = 0.38, phase = 0, on, xray = false,
 }: {
   pts: [number, number, number][]
   color: string
@@ -272,6 +306,7 @@ function BloodComets({
   speed?: number
   phase?: number
   on: { current: number }
+  xray?: boolean
 }) {
   const c = useMemo(() => curve(pts), [pts])
   const heads = useRef<(THREE.Group | null)[]>([])
@@ -294,16 +329,9 @@ function BloodComets({
     <>
       {Array.from({ length: count }, (_, i) => (
         <group key={i} ref={(g) => { heads.current[i] = g }}>
-          <mesh position={[0, 0.02, 0]} scale={[0.055, 0.11, 0.055]} material={toon(core, { emissive: new THREE.Color(core), emissiveIntensity: 0.7, roughness: 0.18 })}>
-            <sphereGeometry args={[1, 12, 8]} />
-          </mesh>
-          <mesh position={[0, -0.08, 0]} scale={[0.038, 0.1, 0.038]} material={toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.45, roughness: 0.22 })}>
-            <sphereGeometry args={[1, 10, 8]} />
-          </mesh>
-          <mesh position={[0, -0.18, 0]} scale={[0.022, 0.08, 0.022]} material={toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.3, roughness: 0.28 })}>
-            <sphereGeometry args={[1, 8, 6]} />
-          </mesh>
-          <sprite material={cometMat(core, 0.9)} renderOrder={8} userData={{ noInk: true }} scale={0.2} />
+          <sprite material={cometMat(core, 0.95, xray)} renderOrder={8} userData={{ noInk: true }} scale={0.22} />
+          <sprite position={[0, -0.1, 0]} material={cometMat(color, 0.7, xray)} renderOrder={8} userData={{ noInk: true }} scale={0.16} />
+          <sprite position={[0, -0.2, 0]} material={cometMat(color, 0.4, xray)} renderOrder={8} userData={{ noInk: true }} scale={0.12} />
         </group>
       ))}
     </>
@@ -333,16 +361,31 @@ export function HeartStage() {
           <mesh geometry={geo} material={toon(MUSCLE, { clippingPlanes: HEART_CUT, roughness: 0.32 })} />
           <mesh geometry={geo} material={toon('#b23a55', { clippingPlanes: HEART_CUT, side: THREE.BackSide })} />
           <mesh geometry={cap} material={toon(CUT, { roughness: 0.75, emissiveIntensity: 0.05 })} />
-          <Vessels />
+          <Vessels open />
           {ROOMS.map((room) => (
             <Pocket key={room.at.join()} room={room} />
           ))}
           <Valve at={[-0.38, 0.12]} rot={0.2} open={open} />
           <Valve at={[0.39, 0.1]} rot={-0.2} open={open} />
           <Trail pts={BLUE_PATH} r={0.072} seg={80} color="#1560d8" core="#e8f6ff" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} />
+          <Trail pts={BLUE_ARCH} r={0.1} seg={40} color="#1560d8" core="#e8f6ff" speed={0.38} count={3} tail={1.2} base={1} on={pump} fadeEnds={false} />
           <Trail pts={RED_PATH} r={0.072} seg={80} color="#e01838" core="#ffe8ec" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} phase={1.1} />
+          <Trail pts={RED_VEIN_TOP} r={0.07} seg={36} color="#c41028" core="#ffe8ec" speed={0.42} count={2} tail={1.2} base={1} on={pump} phase={0.2} fadeEnds={false} />
+          <Trail pts={RED_VEIN_LOW} r={0.07} seg={36} color="#c41028" core="#ffe8ec" speed={0.42} count={2} tail={1.2} base={1} on={pump} phase={0.7} fadeEnds={false} />
+          <mesh position={[1.25, 0.62, -0.22]} material={toon('#c41028')}>
+            <sphereGeometry args={[0.07, 12, 8]} />
+          </mesh>
+          <mesh position={[1.26, 0.34, -0.24]} material={toon('#c41028')}>
+            <sphereGeometry args={[0.07, 12, 8]} />
+          </mesh>
+          <mesh position={[0.78, 1.08, 0.0]} material={toon('#1560d8')}>
+            <sphereGeometry args={[0.1, 12, 8]} />
+          </mesh>
           <BloodComets pts={BLUE_PATH} color="#1560d8" core="#f4fbff" count={3} speed={0.38} on={pump} />
+          <BloodComets pts={BLUE_ARCH} color="#1560d8" core="#f4fbff" count={2} speed={0.38} phase={0.4} on={pump} />
           <BloodComets pts={RED_PATH} color="#e01838" core="#fff4f6" count={3} speed={0.38} phase={0.33} on={pump} />
+          <BloodComets pts={RED_VEIN_TOP} color="#e01838" core="#fff4f6" count={2} speed={0.42} phase={0.15} on={pump} />
+          <BloodComets pts={RED_VEIN_LOW} color="#e01838" core="#fff4f6" count={2} speed={0.42} phase={0.55} on={pump} />
           <Pin at={[-0.46, 0.36, CUT_Z]} label="Right atrium" side="left" tone="blue" len={78} />
           <Pin at={[-0.28, -0.22, CUT_Z]} label="Right ventricle" side="left" tone="blue" len={86} />
           <Pin at={[0.48, 0.36, CUT_Z]} label="Left atrium" side="right" tone="red" len={72} />
