@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Pin, Trail, ballGeo, beat, mergeParts, toon, tubeGeo } from './kit'
+import { Pin, Trail, ballGeo, beat, curve, glowTexture, mergeParts, toon, tubeGeo } from './kit'
 
 const RED = '#f04a5c'
 const MUSCLE = '#e2566e'
@@ -216,16 +216,99 @@ function Valve({ at, rot, open }: { at: [number, number]; rot: number; open: { c
 const LOCAL_CUT = new THREE.Plane(new THREE.Vector3(0, 0, -1), CUT_Z)
 /** World-space copy of the cut, refreshed from the heart's pose every frame. */
 const HEART_CUT = [LOCAL_CUT.clone()]
-const FZ = CUT_Z - 0.06
+/** Sit just in front of the cut so the trails stay in the open rooms, not behind the muscle face. */
+const FZ = CUT_Z + 0.07
 
 /** Blue blood: in from the body, down through the right rooms, up and out to the lungs. */
 const BLUE_PATH: [number, number, number][] = [
-  [-0.62, 1.3, -0.1], [-0.56, 0.7, -0.02], [-0.48, 0.4, FZ], [-0.36, 0.1, FZ], [-0.28, -0.2, FZ], [-0.24, -0.42, FZ], [-0.1, -0.2, FZ], [-0.06, 0.4, 0.06], [-0.04, 0.92, 0.24], [0.22, 1.1, 0.18], [0.74, 1.06, 0.02],
+  [-0.62, 1.32, 0.02],
+  [-0.58, 0.82, 0.06],
+  [-0.46, 0.38, FZ],
+  [-0.38, 0.12, FZ],
+  [-0.28, -0.18, FZ],
+  [-0.22, -0.4, FZ],
+  [-0.08, -0.08, FZ],
+  [-0.04, 0.42, 0.18],
+  [-0.02, 0.9, 0.24],
+  [0.28, 1.1, 0.16],
+  [0.74, 1.06, 0.04],
 ]
 /** Red blood: in from the lungs, down through the left rooms, up and out the big arch to the body. */
 const RED_PATH: [number, number, number][] = [
-  [1.2, 0.45, -0.2], [0.72, 0.42, FZ], [0.48, 0.36, FZ], [0.36, 0.08, FZ], [0.3, -0.24, FZ], [0.26, -0.46, FZ], [0.12, -0.2, FZ], [0.08, 0.5, -0.02], [0.06, 1.02, -0.05], [0.3, 1.36, -0.12], [0.64, 1.2, -0.2], [0.72, 0.78, -0.32],
+  [1.18, 0.46, -0.06],
+  [0.78, 0.42, 0.1],
+  [0.48, 0.36, FZ],
+  [0.38, 0.1, FZ],
+  [0.3, -0.22, FZ],
+  [0.24, -0.44, FZ],
+  [0.12, -0.08, FZ],
+  [0.08, 0.5, 0.08],
+  [0.06, 1.02, 0.02],
+  [0.3, 1.36, -0.04],
+  [0.62, 1.2, -0.1],
+  [0.72, 0.8, -0.2],
 ]
+
+const cometGlow: Record<string, THREE.SpriteMaterial> = {}
+function cometMat(color: string, opacity: number) {
+  return (cometGlow[color + opacity] ??= new THREE.SpriteMaterial({
+    map: glowTexture(),
+    color,
+    opacity,
+    depthTest: true,
+    depthWrite: false,
+    toneMapped: false,
+  }))
+}
+
+/** Bright comet heads with short tails, racing along a blood path. Not beads or bubbles. */
+function BloodComets({
+  pts, color, core, count = 3, speed = 0.38, phase = 0, on,
+}: {
+  pts: [number, number, number][]
+  color: string
+  core: string
+  count?: number
+  speed?: number
+  phase?: number
+  on: { current: number }
+}) {
+  const c = useMemo(() => curve(pts), [pts])
+  const heads = useRef<(THREE.Group | null)[]>([])
+  const tan = useMemo(() => new THREE.Vector3(), [])
+  const up = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    const k = 0.55 + 0.45 * on.current
+    heads.current.forEach((g, i) => {
+      if (!g) return
+      const u = (t * speed + phase + i / count) % 1
+      c.getPointAt(u, g.position)
+      c.getTangentAt(Math.min(u, 0.999), tan)
+      g.quaternion.setFromUnitVectors(up, tan)
+      const fade = Math.min(1, u / 0.04, (1 - u) / 0.04)
+      g.scale.setScalar(Math.max(0.001, fade * k))
+    })
+  })
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => (
+        <group key={i} ref={(g) => { heads.current[i] = g }}>
+          <mesh position={[0, 0.02, 0]} scale={[0.055, 0.11, 0.055]} material={toon(core, { emissive: new THREE.Color(core), emissiveIntensity: 0.7, roughness: 0.18 })}>
+            <sphereGeometry args={[1, 12, 8]} />
+          </mesh>
+          <mesh position={[0, -0.08, 0]} scale={[0.038, 0.1, 0.038]} material={toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.45, roughness: 0.22 })}>
+            <sphereGeometry args={[1, 10, 8]} />
+          </mesh>
+          <mesh position={[0, -0.18, 0]} scale={[0.022, 0.08, 0.022]} material={toon(color, { emissive: new THREE.Color(color), emissiveIntensity: 0.3, roughness: 0.28 })}>
+            <sphereGeometry args={[1, 8, 6]} />
+          </mesh>
+          <sprite material={cometMat(core, 0.9)} renderOrder={8} userData={{ noInk: true }} scale={0.2} />
+        </group>
+      ))}
+    </>
+  )
+}
 
 /** Cut-open heart: a solid muscle face with four hollow rooms, flapping valves, and blood flowing through. */
 export function HeartStage() {
@@ -256,8 +339,10 @@ export function HeartStage() {
           ))}
           <Valve at={[-0.38, 0.12]} rot={0.2} open={open} />
           <Valve at={[0.39, 0.1]} rot={-0.2} open={open} />
-          <Trail pts={BLUE_PATH} r={0.05} seg={96} color="#1f6fe0" core="#d6ecff" speed={0.2} count={4} tail={2.5} base={0.16} on={pump} />
-          <Trail pts={RED_PATH} r={0.05} seg={96} color="#d81b36" core="#ffe0e4" speed={0.2} count={4} tail={2.5} base={0.16} on={pump} phase={1.1} />
+          <Trail pts={BLUE_PATH} r={0.072} seg={80} color="#1560d8" core="#e8f6ff" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} />
+          <Trail pts={RED_PATH} r={0.072} seg={80} color="#e01838" core="#ffe8ec" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} phase={1.1} />
+          <BloodComets pts={BLUE_PATH} color="#1560d8" core="#f4fbff" count={3} speed={0.38} on={pump} />
+          <BloodComets pts={RED_PATH} color="#e01838" core="#fff4f6" count={3} speed={0.38} phase={0.33} on={pump} />
           <Pin at={[-0.46, 0.36, CUT_Z]} label="Right atrium" side="left" tone="blue" len={78} />
           <Pin at={[-0.28, -0.22, CUT_Z]} label="Right ventricle" side="left" tone="blue" len={86} />
           <Pin at={[0.48, 0.36, CUT_Z]} label="Left atrium" side="right" tone="red" len={72} />
