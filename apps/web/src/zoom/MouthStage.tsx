@@ -155,23 +155,68 @@ function Tongue({ phase, onTap }: { phase: { current: number }; onTap: () => voi
   )
 }
 
-/** Apple bite → crumbs → wet ball → pushed back → squeezed down the throat. */
+/** Cream apple flesh cut as a wedge, with a thick red peel on the round side. */
+function appleWedgeGeo() {
+  const s = new THREE.Shape()
+  s.moveTo(-0.02, -0.07)
+  s.bezierCurveTo(0.1, -0.09, 0.13, 0.0, 0.08, 0.08)
+  s.quadraticCurveTo(0.0, 0.12, -0.08, 0.04)
+  s.lineTo(-0.06, -0.03)
+  s.closePath()
+  const g = new THREE.ExtrudeGeometry(s, {
+    depth: 0.07,
+    bevelEnabled: true,
+    bevelThickness: 0.01,
+    bevelSize: 0.008,
+    bevelSegments: 2,
+    curveSegments: 12,
+  })
+  g.translate(0, 0, -0.035)
+  return g
+}
+
+function applePeelGeo() {
+  const pts = [
+    new THREE.Vector3(-0.02, -0.07, 0),
+    new THREE.Vector3(0.06, -0.085, 0),
+    new THREE.Vector3(0.125, -0.02, 0),
+    new THREE.Vector3(0.1, 0.05, 0),
+    new THREE.Vector3(0.07, 0.085, 0),
+  ]
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.016, 8, false)
+}
+
+function AppleChunk({ flesh, peel, seed }: { flesh: THREE.BufferGeometry; peel: THREE.BufferGeometry; seed?: boolean }) {
+  return (
+    <group>
+      <mesh geometry={flesh} material={toon('#fff4d2', { roughness: 0.38 })} />
+      <mesh geometry={peel} material={toon('#e3263a', { roughness: 0.2 })} />
+      {seed && (
+        <mesh position={[0.01, -0.01, 0.04]} scale={[0.012, 0.022, 0.008]} material={toon('#5b3a24')}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      )}
+    </group>
+  )
+}
+
+/** Apple bite → chunks → wet ball → pushed back → squeezed down the throat. */
 function Bite({ phase }: { phase: { current: number } }) {
   const chunk = useRef<THREE.Group>(null!)
-  const crumbs = useRef<(THREE.Mesh | null)[]>([])
+  const crumbs = useRef<(THREE.Group | null)[]>([])
   const ball = useRef<THREE.Group>(null!)
-  const wet = useRef<THREE.Mesh>(null!)
   const ring = useRef<THREE.Mesh>(null!)
   const throat = useMemo(() => curve(THROAT_PTS), [])
-  const flesh = useMemo(() => new RoundedBoxGeometry(0.15, 0.1, 0.11, 2, 0.035), [])
-  const skin = useMemo(() => new RoundedBoxGeometry(0.15, 0.03, 0.115, 2, 0.014), [])
+  const flesh = useMemo(() => appleWedgeGeo(), [])
+  const peel = useMemo(() => applePeelGeo(), [])
   const up = useMemo(() => new THREE.Vector3(0, 1, 0), [])
   const tan = useMemo(() => new THREE.Vector3(), [])
   const crumbHome: [number, number, number][] = [
-    [-0.06, 0.02, 0.0],
-    [0.04, 0.04, 0.03],
-    [0.0, -0.02, -0.04],
-    [0.08, 0.0, -0.02],
+    [-0.1, 0.04, 0.04],
+    [0.08, 0.06, 0.05],
+    [-0.04, -0.04, 0.02],
+    [0.12, -0.02, 0.03],
+    [0.02, 0.08, 0.01],
   ]
   useFrame(() => {
     const p = phase.current
@@ -183,38 +228,37 @@ function Bite({ phase }: { phase: { current: number } }) {
     const fade = 1 - smooth(0.96, 1, p)
 
     const chewAt = CHEW_AT
-    const start = new THREE.Vector3(-1.0, 0.15, 0.08)
+    const start = new THREE.Vector3(-1.0, 0.15, 0.12)
     if (chunk.current) {
       chunk.current.position.lerpVectors(start, chewAt, enter)
-      const s = Math.max(0, 1 - bites * 1.4)
+      const s = Math.max(0, 1 - bites * 1.15)
       chunk.current.scale.setScalar(s)
       chunk.current.visible = s > 0.01
-      chunk.current.rotation.z = -0.3 + enter * 0.3
+      chunk.current.rotation.z = -0.45 + enter * 0.25
+      chunk.current.rotation.y = 0.35
     }
     crumbs.current.forEach((m, i) => {
       if (!m) return
-      const show = smooth(BEAT.in + 0.05 + i * 0.04, BEAT.in + 0.12 + i * 0.04, p) * (1 - gather)
+      const show = smooth(BEAT.in + 0.04 + i * 0.035, BEAT.in + 0.1 + i * 0.035, p) * (1 - gather)
       m.visible = show > 0.01
       const h = crumbHome[i]
-      const jig = Math.sin(p * 80 + i * 2) * 0.012 * (1 - gather)
-      m.position.set(chewAt.x + h[0] * (1 + bites), chewAt.y + h[1] + jig, chewAt.z + h[2])
-      const k = 0.032 * show + 0.001
-      m.scale.set(k * 1.35, k * 0.8, k)
+      const jig = Math.sin(p * 80 + i * 2) * 0.014 * (1 - gather)
+      m.position.set(chewAt.x + h[0] * (1 + bites * 0.6), chewAt.y + h[1] + jig, chewAt.z + h[2] + 0.04)
+      m.scale.setScalar(0.48 * show + 0.001)
+      m.rotation.set(0.15 * i, 0.15, i * 0.9 + bites * 0.5)
     })
     if (ball.current) {
       const b = ball.current
       b.visible = gather > 0.01 && fade > 0.01
-      b.scale.setScalar(gather * fade * 0.065 + 0.0001)
+      b.scale.setScalar(gather * fade)
       if (down <= 0) {
         b.position.lerpVectors(chewAt, THROAT_START, push)
         b.position.y += Math.sin(push * Math.PI) * 0.05
+        b.position.z = 0.1
       } else {
         throat.getPointAt(Math.min(0.999, down), b.position)
+        b.position.z = 0.04
       }
-    }
-    if (wet.current) {
-      const mat = wet.current.material as THREE.MeshStandardMaterial
-      mat.opacity = 0.42 * gather * fade
     }
     if (ring.current) {
       ring.current.visible = down > 0.02 && down < 0.98
@@ -224,34 +268,30 @@ function Bite({ phase }: { phase: { current: number } }) {
       ring.current.quaternion.setFromUnitVectors(up, tan)
     }
   })
-  const fleshMat = toon('#fff1c9', { roughness: 0.4 })
-  const skinMat = toon('#ef3b4a', { roughness: 0.22 })
   return (
     <group>
       <group ref={chunk}>
-        <mesh geometry={flesh} material={fleshMat} />
-        <mesh geometry={skin} position={[0, 0.06, 0]} material={skinMat} />
-        <mesh position={[0.01, -0.01, 0.056]} scale={[0.012, 0.02, 0.006]} material={toon('#5b3a24')}>
-          <sphereGeometry args={[1, 8, 6]} />
-        </mesh>
+        <AppleChunk flesh={flesh} peel={peel} seed />
       </group>
       {crumbHome.map((_, i) => (
-        <mesh key={i} ref={(m) => (crumbs.current[i] = m)} material={i % 2 ? skinMat : fleshMat} rotation={[i, i * 2, i * 0.7]}>
-          <icosahedronGeometry args={[1, 1]} />
-        </mesh>
+        <group key={i} ref={(g) => (crumbs.current[i] = g)}>
+          <AppleChunk flesh={flesh} peel={peel} />
+        </group>
       ))}
       <group ref={ball}>
-        <mesh material={toon('#f5c77a', { roughness: 0.25 })}>
-          <icosahedronGeometry args={[1, 2]} />
-        </mesh>
-        {[[0.55, 0.4, 0.6], [-0.45, 0.5, 0.55], [0.1, -0.4, 0.8]].map((d, i) => (
-          <mesh key={i} position={d as [number, number, number]} scale={[0.32, 0.12, 0.22]} rotation={[0.4 * i, 0.9 * i, 0.3]} material={i === 1 ? skinMat : toon('#fff1c9')}>
-            <icosahedronGeometry args={[1, 1]} />
-          </mesh>
+        {[
+          [0.0, 0.0, 0.0, 0.2, 0.32],
+          [0.028, 0.012, 0.012, -0.7, 0.28],
+          [-0.026, 0.01, 0.01, 0.9, 0.27],
+          [0.01, -0.022, 0.014, 1.4, 0.26],
+          [-0.012, 0.024, -0.008, -1.2, 0.25],
+        ].map(([x, y, z, r, s], i) => (
+          <group key={i} position={[x, y, z]} rotation={[0.3 * i, 0.2, r]} scale={s}>
+            <AppleChunk flesh={flesh} peel={peel} />
+          </group>
         ))}
-        <mesh ref={wet} scale={1.18}>
-          <icosahedronGeometry args={[1, 2]} />
-          <meshStandardMaterial color="#bfeaff" transparent opacity={0} roughness={0.05} metalness={0} depthWrite={false} />
+        <mesh position={[0.006, -0.004, 0.01]} scale={[0.038, 0.028, 0.03]} material={toon('#f0c878', { roughness: 0.5 })}>
+          <sphereGeometry args={[1, 10, 8]} />
         </mesh>
       </group>
       <mesh ref={ring} material={toon('#e0607f', { roughness: 0.3 })}>
