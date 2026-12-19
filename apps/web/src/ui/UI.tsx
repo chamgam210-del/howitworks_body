@@ -223,7 +223,7 @@ const PAIRED_TOURS: { label: string; part: Part; sub: string; handoff: string; a
   { label: '🥁 Dub phase valves', part: 'heart', sub: 'valves', handoff: '🥁 **dub phase** — Pacemaker SA outlet timing.' },
   { label: '💧 Hold drain bladder', part: 'kidneys', sub: 'bladder', handoff: '💧 **hold drain** — Urethra when very full.' },
   { label: '💧 Wet foam saliva', part: 'mouth', sub: 'saliva', handoff: '💧 **wet foam** — Chew chip while jaws work.' },
-  { label: '⛑️ Helmet split skull', part: 'bones', sub: 'skull', handoff: '⛑️ **helmet split** — Two halves pink/blue.' },
+  { label: '⛑️ Helmet split halves', part: 'bones', sub: 'skull', handoff: '⛑️ **helmet split** — Two halves pink/blue.' },
   { label: '⚡ Sprint dub signals', part: 'nerves', sub: 'signals', handoff: '⚡ **sprint dub** — Pupil Jump! cranial path.' },
   { label: '💧 Fill wave ventricles', part: 'heart', sub: 'ventricles', handoff: '💧 **fill wave** — Atria tops up diastole.' },
   { label: '🥁 Dub wiggle cochlea', part: 'ears', sub: 'cochlea', handoff: '🥁 **dub wiggle** — Heart → Valves outlet snap.' },

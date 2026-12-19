@@ -27,8 +27,9 @@ const SIGNAL: [number, number, number][] = [
 
 const airGlow = new THREE.SpriteMaterial({
   map: glowTexture(),
-  color: '#9ae4ff',
-  opacity: 0.95,
+  color: '#5ad4ff',
+  opacity: 0.98,
+  depthTest: false,
   depthWrite: false,
   toneMapped: false,
 })
@@ -87,7 +88,7 @@ function AirRide({ pts }: { pts: [number, number, number][] }) {
     <>
       {Array.from({ length: 3 }, (_, i) => (
         <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <sprite material={airGlow} renderOrder={7} userData={{ noInk: true }} scale={0.15} />
+          <sprite material={airGlow} renderOrder={9} userData={{ noInk: true }} scale={0.24} />
         </group>
       ))}
     </>
@@ -124,8 +125,8 @@ function NoseCut({ onPart }: { onPart?: (s: Stage) => void }) {
       </Clickable>
 
       <Clickable onTap={() => go('smell')}>
-        <mesh position={[0.08, 0.34, 0.16]} scale={[0.22, 0.05, 0.03]} rotation={[0, 0, 0.7]} material={toon(PATCH, { roughness: 0.32, emissiveIntensity: 0.24 })}>
-          <sphereGeometry args={[1, 16, 12]} />
+        <mesh position={[-0.02, 0.2, 0.175]} scale={[0.26, 0.032, 0.018]} rotation={[0, 0, 0.55]} material={toon(PATCH, { roughness: 0.32, emissiveIntensity: 0.28 })}>
+          <sphereGeometry args={[1, 16, 10]} />
         </mesh>
       </Clickable>
 
@@ -172,8 +173,8 @@ export function SniffStage({ onPart }: { onPart: (s: Stage) => void }) {
       <NoseCut onPart={onPart} />
       <Pin at={[-0.58, -0.26, 0.2]} label="The holes" side="left" tone="orange" len={26} onTap={() => onPart('holes')} />
       <Pin at={[-0.12, 0.04, 0.2]} label="The passage" side="left" tone="orange" len={30} onTap={() => onPart('passage')} />
-      <Pin at={[0.16, 0.36, 0.2]} label="Smell patch" side="right" tone="orange" len={20} onTap={() => onPart('smell')} />
-      <Pin at={[0.32, 0.84, 0.12]} label="Smell nerve" side="left" tone="orange" len={20} onTap={() => onPart('scent')} />
+      <Pin at={[0.1, -0.06, 0.22]} label="Smell patch" side="right" tone="orange" len={22} onTap={() => onPart('smell')} />
+      <Pin at={[0.44, 0.56, 0.12]} label="Smell nerve" side="left" tone="orange" len={20} onTap={() => onPart('scent')} />
     </group>
   )
 }
