@@ -84,26 +84,11 @@ function Eyeball({ onPart }: { onPart?: (s: Stage) => void }) {
   const lining = useMemo(() => toon('#f08a6a', { clippingPlanes: planes, side: THREE.BackSide }), [planes])
   const back = useMemo(() => toon(BACK, { clippingPlanes: planes, side: THREE.BackSide }), [planes])
   const glass = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: CLEAR,
-        transparent: true,
-        opacity: 0.62,
-        roughness: 0.06,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
+    () => toon(CLEAR, { transparent: true, opacity: 0.55, roughness: 0.06, side: THREE.DoubleSide, depthWrite: false }),
     [],
   )
   const lensMat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: LENS,
-        transparent: true,
-        opacity: 0.82,
-        roughness: 0.12,
-        side: THREE.DoubleSide,
-      }),
+    () => toon(LENS, { transparent: true, opacity: 0.78, roughness: 0.12, side: THREE.DoubleSide }),
     [],
   )
   const pupil = useRef<THREE.Mesh>(null!)
