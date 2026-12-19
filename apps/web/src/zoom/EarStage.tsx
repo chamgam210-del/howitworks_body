@@ -54,27 +54,33 @@ function OuterEarShape() {
   )
 }
 
-/** Hammer, anvil, stirrup as rounded little bones. */
+/** Hammer, anvil, stirrup as small shaped bones, not blobs. */
 function TinyBones() {
   return (
     <group>
-      <mesh position={[-0.05, 0.05, 0.1]} rotation={[0, 0, -1.0]} scale={[0.022, 0.06, 0.022]} material={toon(GOLD)}>
-        <capsuleGeometry args={[1, 1.4, 6, 10]} />
+      <mesh position={[-0.06, 0.02, 0.12]} rotation={[0, 0, -0.95]} material={toon(GOLD, { roughness: 0.28 })}>
+        <capsuleGeometry args={[0.022, 0.15, 6, 12]} />
       </mesh>
-      <mesh position={[0.05, 0.12, 0.1]} scale={0.045} material={toon(GOLD)}>
-        <sphereGeometry args={[1, 16, 12]} />
+      <mesh position={[0.06, 0.14, 0.12]} scale={[0.058, 0.062, 0.05]} material={toon(GOLD, { roughness: 0.28 })}>
+        <sphereGeometry args={[1, 18, 14]} />
       </mesh>
-      <mesh position={[0.15, 0.1, 0.1]} rotation={[0, 0, 0.3]} scale={[0.06, 0.035, 0.035]} material={toon('#f3c24a')}>
-        <sphereGeometry args={[1, 16, 12]} />
+      <mesh position={[0.16, 0.13, 0.12]} rotation={[0, 0, 0.2]} scale={[0.074, 0.05, 0.044]} material={toon('#f0c14a', { roughness: 0.28 })}>
+        <sphereGeometry args={[1, 18, 14]} />
       </mesh>
-      <mesh position={[0.21, 0.04, 0.1]} rotation={[0, 0, 0.6]} scale={[0.016, 0.05, 0.016]} material={toon('#f3c24a')}>
-        <capsuleGeometry args={[1, 1.2, 6, 10]} />
+      <mesh position={[0.22, 0.05, 0.12]} rotation={[0, 0, 0.45]} material={toon('#f0c14a')}>
+        <capsuleGeometry args={[0.016, 0.07, 6, 10]} />
       </mesh>
-      <mesh position={[0.29, 0.05, 0.1]} rotation={[0, 0, -Math.PI / 2]} material={toon('#ffe9a8')}>
-        <torusGeometry args={[0.045, 0.011, 8, 20, Math.PI]} />
+      <mesh position={[0.14, 0.2, 0.12]} rotation={[0, 0, 0.7]} material={toon('#e6b43e')}>
+        <capsuleGeometry args={[0.014, 0.06, 6, 10]} />
       </mesh>
-      <mesh position={[0.34, 0.05, 0.1]} scale={[0.012, 0.05, 0.035]} material={toon('#ffe9a8')}>
-        <sphereGeometry args={[1, 12, 10]} />
+      <mesh position={[0.3, 0.04, 0.12]} material={toon('#fff6d4')}>
+        <sphereGeometry args={[0.024, 14, 10]} />
+      </mesh>
+      <mesh position={[0.38, 0.04, 0.12]} rotation={[0, 0, -Math.PI / 2]} material={toon('#fff1c2', { roughness: 0.28 })}>
+        <torusGeometry args={[0.058, 0.014, 10, 22, Math.PI]} />
+      </mesh>
+      <mesh position={[0.38, 0.04, 0.12]} scale={[0.018, 0.062, 0.04]} material={toon('#fff6d4')}>
+        <sphereGeometry args={[1, 14, 10]} />
       </mesh>
     </group>
   )
