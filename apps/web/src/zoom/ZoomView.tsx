@@ -49,8 +49,8 @@ const CAMS: Record<Stage, Cam> = {
   ossicles: { pos: [0.55, 0.45, 3.35], target: [0.55, 0.14, 0] },
   cochlea: { pos: [0.05, 0.35, 2.9], target: [0.05, 0.0, 0] },
   nerve: { pos: [0.2, 0.55, 3.15], target: [0.15, 0.1, 0] },
-  tummy: { pos: [0.28, 0.42, 6.6], target: [0, 0.28, 0] },
-  arm: { pos: [0.35, 0.1, 4.7], target: [-0.05, 0.05, 0] },
+  tummy: { pos: [0.12, 1.18, 2.55], target: [0.0, 1.12, 0.1] },
+  arm: { pos: [0.95, 1.35, 1.7], target: [0.55, 1.28, 0.05] },
 }
 
 /** Ease that arrives, leans a little past the rest pose, then settles. */
@@ -326,6 +326,8 @@ export function ZoomView() {
     ossicles: ['ears', 'ossicles'],
     cochlea: ['ears', 'cochlea'],
     nerve: ['ears', 'brain'],
+    tummy: ['tummy', null],
+    arm: ['arm', null],
   }
   useEffect(() => {
     const clip = stage ? narration[stage] : undefined
@@ -405,9 +407,7 @@ export function ZoomView() {
                 if (clip) void speak(clip[0], clip[1])
               }}
             >
-              {shown === 'chest' || shown === 'breathe' || shown === 'ribs' || shown === 'lungs' || shown === 'heart' || shown === 'eye' || shown === 'sight' || shown === 'cornea' || shown === 'iris' || shown === 'lens' || shown === 'retina' || shown === 'optic' || shown === 'nose' || shown === 'sniff' || shown === 'holes' || shown === 'passage' || shown === 'smell' || shown === 'scent' || shown === 'mouth' || shown === 'chew' || shown === 'teeth' || shown === 'tongue' || shown === 'spit' || shown === 'swallow'
-                ? '▶ Play'
-                : '🔊 Hear it'}
+              ▶ Play
             </button>
           ) : null}
           {info.next ? (

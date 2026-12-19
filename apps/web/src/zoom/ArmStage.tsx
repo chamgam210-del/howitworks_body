@@ -1,112 +1,88 @@
-import type { Mesh } from 'three'
+import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Pin, Rod, Tube, curve, toon } from './kit'
-import { BONE, MannequinHead, SKIN, TorsoShell } from './ChestStage'
+import { useGLTF } from '@react-three/drei'
+import { NerveZap, Pin, Trail, Tube, toon } from './kit'
 
-const DULL = '#dcc9ba'
-const DULL_HAIR = '#a08070'
-const MUSCLE = '#f07a86'
+const MUSCLE = '#ff7a8a'
+const BONE = '#f4ead6'
 const BLOOD = '#e23b4a'
 const NERVE = '#f0c84a'
-const FORE = '#e4cbb8'
+const WALL = '#f0a0ae'
 
-const ARTERY: [number, number, number][] = [
-  [0.1, 0.52, 0.08],
-  [0.14, 0.22, 0.12],
-  [0.1, -0.08, 0.08],
+const BLOOD_PTS: [number, number, number][] = [
+  [0.42, 1.38, 0.22],
+  [0.4, 1.22, 0.24],
+  [0.38, 1.06, 0.24],
+  [0.36, 0.9, 0.22],
 ]
 const NERVE_PTS: [number, number, number][] = [
-  [-0.16, 0.5, 0.1],
-  [-0.18, 0.26, 0.12],
-  [-0.12, 0.02, 0.1],
-  [-0.16, -0.16, 0.08],
+  [0.28, 1.38, 0.22],
+  [0.27, 1.22, 0.24],
+  [0.28, 1.06, 0.24],
+  [0.3, 0.9, 0.22],
 ]
 
 function Biceps() {
-  const m = useRef<Mesh>(null!)
+  const m = useRef<THREE.Mesh>(null!)
+  const pull = useRef<THREE.Group>(null!)
   useFrame(({ clock }) => {
     const s = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 2.1)
-    m.current.scale.set(1 + 0.22 * s, 1 - 0.14 * s, 1 + 0.16 * s)
+    m.current.scale.set(1 + 0.32 * s, 1 - 0.22 * s, 1 + 0.2 * s)
+    pull.current.rotation.z = -0.34 * s
   })
   return (
-    <mesh ref={m} position={[0.02, 0.22, 0.1]} material={toon(MUSCLE)}>
-      <capsuleGeometry args={[0.1, 0.26, 5, 8]} />
-    </mesh>
-  )
-}
-
-function BloodDots() {
-  const path = useMemo(() => curve(ARTERY), [])
-  const refs = useRef<(Mesh | null)[]>([])
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    refs.current.forEach((m, i) => {
-      if (!m) return
-      path.getPointAt((t * 0.22 + i / 3) % 1, m.position)
-    })
-  })
-  const mat = toon('#ff8a92')
-  return (
-    <>
-      {Array.from({ length: 3 }, (_, i) => (
-        <mesh key={i} ref={(m) => (refs.current[i] = m)} material={mat}>
-          <icosahedronGeometry args={[0.028, 0]} />
-        </mesh>
-      ))}
-    </>
-  )
-}
-
-/** Quiet body beside the open arm — no pins, duller than the cutaway. */
-function MutedBody() {
-  return (
-    <group position={[-1.35, 0.12, -0.2]} scale={0.62}>
-      <MannequinHead y={1.35} skin={DULL} hair={DULL_HAIR} />
-      <mesh position={[0, 0.42, 0]} material={toon(DULL)}>
-        <capsuleGeometry args={[0.42, 0.55, 6, 10]} />
+    <group ref={pull} position={[0.36, 1.28, 0.16]}>
+      <mesh ref={m} position={[0, -0.12, 0.08]} material={toon(MUSCLE, { roughness: 0.32 })}>
+        <capsuleGeometry args={[0.07, 0.2, 6, 12]} />
       </mesh>
-      <mesh position={[-0.46, 0.22, 0.04]} rotation={[0, 0, 0.15]} material={toon(DULL)}>
-        <capsuleGeometry args={[0.13, 0.72, 4, 8]} />
+      <mesh position={[0.01, -0.28, 0.02]} material={toon(BONE, { roughness: 0.28 })}>
+        <capsuleGeometry args={[0.028, 0.28, 4, 8]} />
       </mesh>
     </group>
   )
 }
 
-/** Stage: one arm, cut open. Muscle, bone, a vessel, and a nerve. */
-export function ArmStage() {
+function ArmCut() {
   return (
     <group>
-      <MutedBody />
-      <group position={[0.18, 0.02, 0]}>
-        <mesh position={[0, 0.68, 0]} material={toon(SKIN)}>
-          <sphereGeometry args={[0.2, 10, 8]} />
-        </mesh>
-        <TorsoShell gap={2.05} top={0.58} bottom={-0.28} rx={0.34} rz={0.3} />
-        <Rod a={[0.06, 0.52, 0.02]} b={[0.04, -0.2, 0.02]} r={0.07} color={BONE} radial={6} />
-        <Biceps />
-        <Tube pts={ARTERY} r={0.032} color={BLOOD} radial={6} seg={12} />
-        <Tube pts={NERVE_PTS} r={0.026} color={NERVE} radial={5} seg={14} />
-        <BloodDots />
-        <mesh position={[0.02, -0.32, 0]} material={toon(BONE)}>
-          <sphereGeometry args={[0.09, 8, 6]} />
-        </mesh>
-        <group position={[0.02, -0.48, 0]}>
-          <mesh position={[0, 0.22, 0]} material={toon(FORE)}>
-            <cylinderGeometry args={[0.24, 0.18, 0.2, 8]} />
-          </mesh>
-          <mesh material={toon(FORE)}>
-            <capsuleGeometry args={[0.18, 0.48, 5, 8]} />
-          </mesh>
-          <mesh position={[0.02, -0.42, 0.04]} material={toon(FORE)}>
-            <sphereGeometry args={[0.2, 8, 6]} />
-          </mesh>
-        </group>
-        <Pin at={[-0.02, 0.28, 0.22]} label="Muscle" side="left" len={56} />
-        <Pin at={[0.05, 0.18, 0.1]} label="Bone" side="right" tone="plain" len={40} />
-        <Pin at={[0.16, 0.42, 0.14]} label="Blood" side="right" tone="red" len={36} />
-        <Pin at={[-0.18, 0.16, 0.14]} label="Nerve" side="left" tone="plain" len={44} />
-      </group>
+      <mesh position={[0.36, 1.14, 0.16]} scale={[0.16, 0.28, 0.08]} material={toon(WALL, { roughness: 0.46 })}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
+      <Biceps />
+      <Tube pts={BLOOD_PTS} r={0.018} color={BLOOD} radial={8} seg={14} />
+      <Trail pts={BLOOD_PTS} r={0.016} seg={24} color="#e01838" core="#ffe8ec" speed={0.45} count={2} tail={1.4} base={0.7} />
+      <Tube pts={NERVE_PTS} r={0.014} color={NERVE} radial={8} seg={14} />
+      <NerveZap pts={NERVE_PTS} r={0.016} speed={0.5} count={2} />
+    </group>
+  )
+}
+
+/** The same kid, cropped to one arm, cut open to show muscle, bone, blood, and nerve. */
+export function ArmStage() {
+  const { scene } = useGLTF('/models/kid-shell.glb')
+  const fitted = useMemo(() => {
+    const root = scene.clone(true)
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.castShadow = true
+      mesh.frustumCulled = false
+    })
+    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
+    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
+    const box = new THREE.Box3().setFromObject(root)
+    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+    return root
+  }, [scene])
+  return (
+    <group>
+      <primitive object={fitted} />
+      <ArmCut />
+      <Pin at={[0.36, 1.22, 0.28]} label="Muscle" side="left" tone="orange" len={40} />
+      <Pin at={[0.38, 1.02, 0.26]} label="Bone" side="right" tone="orange" len={32} />
+      <Pin at={[0.42, 1.3, 0.28]} label="Blood" side="right" tone="orange" len={28} />
+      <Pin at={[0.26, 1.16, 0.28]} label="Nerve" side="left" tone="orange" len={32} />
     </group>
   )
 }
