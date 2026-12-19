@@ -25,7 +25,7 @@ const CAMS: Record<Stage, Cam> = {
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
   head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
   eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
-  sight: { pos: [0.2, 0.22, 2.35], target: [0.05, 0.0, 0] },
+  sight: { pos: [0.05, 0.18, 2.55], target: [-0.08, 0.0, 0] },
   cornea: { pos: [-0.7, 0.15, 1.15], target: [-0.45, 0.0, 0] },
   iris: { pos: [-0.25, 0.12, 1.05], target: [-0.2, 0.0, 0] },
   lens: { pos: [0.0, 0.12, 1.05], target: [0.0, 0.0, 0] },
@@ -63,7 +63,7 @@ function easeOutBack(u: number) {
 const PULL = 1.2
 
 /** How far each view slides left to clear the card (1 = full). Faces need room for labels on their left. */
-const SHIFT: Partial<Record<Stage, number>> = { head: 0.05 }
+const SHIFT: Partial<Record<Stage, number>> = { head: 0.05, sight: 1.45, optic: 1.35, retina: 1.2 }
 
 function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
   const controls = useRef<any>(null)

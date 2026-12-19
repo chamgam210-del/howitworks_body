@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { Clickable, Pin, Tube, toon } from './kit'
+import { Clickable, NerveZap, Pin, Tube, brainGeo, glowTexture, toon } from './kit'
 import type { Stage } from './zoomStore'
 
 const HEAD_Y = 2.28
@@ -26,104 +26,46 @@ const SIGNAL: [number, number, number][] = [
   [1.28, 0.22, 0.14],
 ]
 
-function ride(
-  curve: THREE.CatmullRomCurve3,
-  groups: { current: (THREE.Group | null)[] },
-  count: number,
-  speed: number,
-  clock: number,
-) {
-  const tan = new THREE.Vector3()
-  groups.current.forEach((g, i) => {
-    if (!g) return
-    const u = (clock * speed + i / count) % 1
-    curve.getPointAt(u, g.position)
-    curve.getTangentAt(Math.min(u, 0.999), tan)
-    g.rotation.z = Math.atan2(tan.y, tan.x)
-  })
-}
+const lightGlow = new THREE.SpriteMaterial({
+  map: glowTexture(),
+  color: '#ffe566',
+  opacity: 0.95,
+  depthTest: false,
+  depthWrite: false,
+  toneMapped: false,
+})
 
-/** One thin ray of light. The shine points along +X. */
-function RayMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#ffe14a',
-        emissive: new THREE.Color('#ffb000'),
-        emissiveIntensity: 0.85,
-        roughness: 0.3,
-      }),
-    [],
-  )
-  return (
-    <mesh material={mat}>
-      <boxGeometry args={[0.32, 0.012, 0.012]} />
-    </mesh>
-  )
-}
-
-function ZapMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#ffe56a',
-        emissive: new THREE.Color('#ffd000'),
-        emissiveIntensity: 0.9,
-        roughness: 0.35,
-      }),
-    [],
-  )
-  return (
-    <group>
-      <mesh position={[-0.03, 0.02, 0]} rotation={[0, 0, 0.7]} material={mat}>
-        <boxGeometry args={[0.12, 0.016, 0.016]} />
-      </mesh>
-      <mesh position={[0.035, 0.014, 0]} rotation={[0, 0, -0.75]} material={mat}>
-        <boxGeometry args={[0.11, 0.016, 0.016]} />
-      </mesh>
-      <mesh position={[0.09, -0.01, 0]} rotation={[0, 0, 0.45]} material={mat}>
-        <boxGeometry args={[0.09, 0.016, 0.016]} />
-      </mesh>
-    </group>
-  )
-}
-
+/** Light as traveling rays: bright glow heads with a short shine, not a stick across the eye. */
 function LightRide({
   pts,
-  count = 3,
-  speed = 0.18,
-  size = 1,
+  count = 4,
+  speed = 0.28,
 }: {
   pts: [number, number, number][]
   count?: number
   speed?: number
-  size?: number
 }) {
   const groups = useRef<(THREE.Group | null)[]>([])
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, count, speed, clock.elapsedTime))
+  const tan = useMemo(() => new THREE.Vector3(), [])
+  const up = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  useFrame(({ clock }) => {
+    groups.current.forEach((g, i) => {
+      if (!g) return
+      const u = (clock.elapsedTime * speed + i / count) % 1
+      curve.getPointAt(u, g.position)
+      curve.getTangentAt(Math.min(u, 0.999), tan)
+      g.quaternion.setFromUnitVectors(up, tan)
+      const fade = Math.min(1, u / 0.06, (1 - u) / 0.06)
+      g.scale.setScalar(Math.max(0.001, fade))
+    })
+  })
   return (
     <>
       {Array.from({ length: count }, (_, i) => (
         <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <group scale={size}>
-            <RayMark />
-          </group>
-        </group>
-      ))}
-    </>
-  )
-}
-
-function SparkRide({ pts, count = 3, speed = 0.28 }: { pts: [number, number, number][]; count?: number; speed?: number }) {
-  const groups = useRef<(THREE.Group | null)[]>([])
-  const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, count, speed, clock.elapsedTime))
-  return (
-    <>
-      {Array.from({ length: count }, (_, i) => (
-        <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <ZapMark />
+          <sprite material={lightGlow} renderOrder={8} userData={{ noInk: true }} scale={0.2} />
+          <sprite material={lightGlow} position={[0, -0.08, 0]} renderOrder={7} userData={{ noInk: true }} scale={0.1} />
         </group>
       ))}
     </>
@@ -213,14 +155,12 @@ function Eyeball({ onPart }: { onPart?: (s: Stage) => void }) {
       </Clickable>
 
       <Clickable onTap={() => go('optic')}>
-        <Tube pts={[[0.74, 0.02, -0.02], [1.08, 0.1, 0], [1.42, 0.18, 0.02]]} r={0.075} color={NERVE} radial={6} seg={12} />
+        <Tube pts={[[0.74, 0.02, -0.02], [1.08, 0.1, 0], [1.42, 0.18, 0.02]]} r={0.075} color={NERVE} radial={12} seg={16} />
       </Clickable>
-      <mesh position={[1.52, 0.24, 0]} material={toon('#f58c8c')}>
-        <boxGeometry args={[0.2, 0.15, 0.12]} />
-      </mesh>
+      <mesh geometry={useMemo(brainGeo, [])} position={[1.52, 0.26, 0]} scale={[0.16, 0.13, 0.13]} material={toon('#ff93b0')} />
 
-      <LightRide pts={LIGHT} count={3} speed={0.18} />
-      <SparkRide pts={SIGNAL} count={2} speed={0.26} />
+      <LightRide pts={LIGHT} count={3} speed={0.22} />
+      <NerveZap pts={SIGNAL} r={0.035} speed={0.42} count={2} />
     </group>
   )
 }
@@ -260,7 +200,7 @@ export function SightStage({ onPart }: { onPart: (s: Stage) => void }) {
       <Pin at={[-0.32, -0.02, 0.2]} label="The color" side="left" tone="orange" len={36} onTap={() => onPart('iris')} />
       <Pin at={[0.02, 0.22, 0.16]} label="Lens" side="right" tone="orange" len={22} onTap={() => onPart('lens')} />
       <Pin at={[0.28, 0.42, 0.16]} label="The back" side="right" tone="orange" len={22} onTap={() => onPart('retina')} />
-      <Pin at={[1.15, 0.32, 0.1]} label="Seeing nerve" side="right" tone="orange" len={16} onTap={() => onPart('optic')} />
+      <Pin at={[0.92, 0.14, 0.12]} label="Seeing nerve" side="left" tone="orange" len={28} onTap={() => onPart('optic')} />
     </group>
   )
 }
