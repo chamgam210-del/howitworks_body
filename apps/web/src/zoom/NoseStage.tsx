@@ -2,144 +2,140 @@ import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { Clickable, Pin, Tube, toon } from './kit'
+import { Clickable, NerveZap, Pin, Tube, brainGeo, glowTexture, toon } from './kit'
 import type { Stage } from './zoomStore'
 
 const HEAD_Y = 2.28
-const SKIN = '#f0b89a'
-const LINING = '#f29aa8'
+const SKIN = '#f3c2a6'
+const CUT = '#f7b0a4'
+const LINING = '#f4a0ae'
 const PATCH = '#ffe08a'
 const NERVE = '#ffe9a0'
 
+const AIRWAY: [number, number, number][] = [
+  [-0.58, -0.16, 0.17],
+  [-0.32, -0.02, 0.17],
+  [-0.06, 0.16, 0.17],
+  [0.08, 0.32, 0.17],
+  [0.14, 0.42, 0.17],
+]
 const SIGNAL: [number, number, number][] = [
-  [0.1, 0.34, 0.1],
-  [0.22, 0.62, 0.1],
-  [0.36, 0.88, 0.08],
+  [0.16, 0.5, 0.14],
+  [0.24, 0.78, 0.1],
+  [0.32, 1.06, 0.06],
 ]
 
-function ride(
-  curve: THREE.CatmullRomCurve3,
-  groups: { current: (THREE.Group | null)[] },
-  count: number,
-  speed: number,
-  clock: number,
-) {
-  const tan = new THREE.Vector3()
-  groups.current.forEach((g, i) => {
-    if (!g) return
-    const u = (clock * speed + i / count) % 1
-    curve.getPointAt(u, g.position)
-    curve.getTangentAt(Math.min(u, 0.999), tan)
-    g.rotation.z = Math.atan2(tan.y, tan.x)
-  })
+const airGlow = new THREE.SpriteMaterial({
+  map: glowTexture(),
+  color: '#9ae4ff',
+  opacity: 0.95,
+  depthWrite: false,
+  toneMapped: false,
+})
+
+/** Side-view cartoon nose: round tip on the left, bridge climbing to the right. */
+function noseOutline() {
+  const sh = new THREE.Shape()
+  sh.moveTo(-0.78, -0.18)
+  sh.bezierCurveTo(-0.98, -0.02, -0.92, 0.22, -0.62, 0.28)
+  sh.bezierCurveTo(-0.28, 0.36, -0.02, 0.58, 0.08, 0.86)
+  sh.bezierCurveTo(0.16, 1.04, 0.28, 0.92, 0.22, 0.7)
+  sh.bezierCurveTo(0.16, 0.42, 0.22, 0.12, 0.08, -0.16)
+  sh.bezierCurveTo(-0.08, -0.4, -0.42, -0.42, -0.62, -0.32)
+  sh.bezierCurveTo(-0.78, -0.24, -0.82, -0.22, -0.78, -0.18)
+  return sh
 }
 
-function AirMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#d7f6ff',
-        emissive: new THREE.Color('#8ad8ff'),
-        emissiveIntensity: 0.7,
-        roughness: 0.35,
-      }),
-    [],
-  )
-  return (
-    <mesh material={mat}>
-      <boxGeometry args={[0.22, 0.012, 0.012]} />
-    </mesh>
-  )
+function useNoseBody() {
+  return useMemo(() => {
+    const g = new THREE.ExtrudeGeometry(noseOutline(), {
+      depth: 0.38,
+      bevelEnabled: true,
+      bevelThickness: 0.07,
+      bevelSize: 0.06,
+      bevelSegments: 4,
+      curveSegments: 20,
+    })
+    g.translate(0, 0, -0.28)
+    g.computeVertexNormals()
+    return g
+  }, [])
 }
 
-function ZapMark() {
-  const mat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#ffe56a',
-        emissive: new THREE.Color('#ffd000'),
-        emissiveIntensity: 0.9,
-        roughness: 0.35,
-      }),
-    [],
-  )
-  return (
-    <group>
-      <mesh position={[-0.02, 0.016, 0]} rotation={[0, 0, 0.7]} material={mat}>
-        <boxGeometry args={[0.1, 0.014, 0.014]} />
-      </mesh>
-      <mesh position={[0.03, 0.01, 0]} rotation={[0, 0, -0.7]} material={mat}>
-        <boxGeometry args={[0.09, 0.014, 0.014]} />
-      </mesh>
-    </group>
-  )
+function useCutFace() {
+  return useMemo(() => {
+    const g = new THREE.ShapeGeometry(noseOutline(), 20)
+    g.scale(0.9, 0.9, 1)
+    g.translate(-0.02, 0.02, 0.12)
+    return g
+  }, [])
 }
 
 function AirRide({ pts }: { pts: [number, number, number][] }) {
   const groups = useRef<(THREE.Group | null)[]>([])
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, 3, 0.2, clock.elapsedTime))
+  useFrame(({ clock }) => {
+    groups.current.forEach((g, i) => {
+      if (!g) return
+      const u = (clock.elapsedTime * 0.28 + i / 3) % 1
+      curve.getPointAt(u, g.position)
+      const fade = Math.min(1, u / 0.06, (1 - u) / 0.06)
+      g.scale.setScalar(Math.max(0.001, fade))
+    })
+  })
   return (
     <>
       {Array.from({ length: 3 }, (_, i) => (
         <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <AirMark />
+          <sprite material={airGlow} renderOrder={7} userData={{ noInk: true }} scale={0.15} />
         </group>
       ))}
     </>
   )
 }
-
-function SparkRide({ pts }: { pts: [number, number, number][] }) {
-  const groups = useRef<(THREE.Group | null)[]>([])
-  const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), [pts])
-  useFrame(({ clock }) => ride(curve, groups, 2, 0.28, clock.elapsedTime))
-  return (
-    <>
-      {Array.from({ length: 2 }, (_, i) => (
-        <group key={i} ref={(g) => (groups.current[i] = g)}>
-          <ZapMark />
-        </group>
-      ))}
-    </>
-  )
-}
-
-const AIRWAY: [number, number, number][] = [
-  [-0.62, -0.38, 0.08],
-  [-0.28, -0.08, 0.08],
-  [0.02, 0.2, 0.08],
-  [0.14, 0.4, 0.08],
-]
 
 /** One nose, cut open. The same shape is used up close for each piece. */
 function NoseCut({ onPart }: { onPart?: (s: Stage) => void }) {
   const go = (s: Stage) => onPart?.(s)
+  const body = useNoseBody()
+  const face = useCutFace()
+  const brain = useMemo(brainGeo, [])
   return (
-    <group>
-      <Tube pts={[[0.12, 0.62, 0], [-0.08, 0.28, 0], [-0.32, 0.0, 0], [-0.46, -0.28, 0]]} r={0.16} color={SKIN} radial={7} seg={18} />
-      <mesh position={[-0.5, -0.36, 0]} scale={[0.26, 0.2, 0.18]} material={toon(SKIN)}>
-        <sphereGeometry args={[1, 14, 10]} />
-      </mesh>
+    <group position={[0.12, -0.28, 0]}>
+      <mesh geometry={body} material={toon(SKIN, { roughness: 0.36 })} />
+      <mesh geometry={face} material={toon(CUT, { roughness: 0.5 })} />
+
       <Clickable onTap={() => go('passage')}>
-        <Tube pts={AIRWAY} r={0.1} color={LINING} radial={6} seg={16} />
-      </Clickable>
-      <Clickable onTap={() => go('holes')}>
-        <mesh position={[-0.64, -0.4, 0.12]} material={toon('#2a2428')}>
-          <circleGeometry args={[0.1, 16]} />
+        <mesh position={[-0.16, 0.1, 0.14]} scale={[0.5, 0.14, 0.05]} rotation={[0, 0, 0.55]} material={toon(LINING, { roughness: 0.42 })}>
+          <sphereGeometry args={[1, 20, 12]} />
+        </mesh>
+        <mesh position={[-0.16, 0.1, 0.16]} scale={[0.42, 0.075, 0.03]} rotation={[0, 0, 0.55]} material={toon('#ffd0d8', { roughness: 0.4 })}>
+          <sphereGeometry args={[1, 16, 10]} />
         </mesh>
       </Clickable>
+
+      <Clickable onTap={() => go('holes')}>
+        <mesh position={[-0.7, -0.2, 0.16]} scale={[0.09, 0.055, 0.03]} material={toon('#3a2830')}>
+          <sphereGeometry args={[1, 14, 10]} />
+        </mesh>
+        <mesh position={[-0.6, -0.28, 0.15]} scale={[0.07, 0.045, 0.028]} material={toon('#3a2830')}>
+          <sphereGeometry args={[1, 12, 8]} />
+        </mesh>
+      </Clickable>
+
       <Clickable onTap={() => go('smell')}>
-        <Tube pts={[[-0.06, 0.12, 0.08], [0.14, 0.4, 0.08]]} r={0.125} color={PATCH} radial={6} seg={10} />
+        <mesh position={[0.08, 0.34, 0.16]} scale={[0.22, 0.05, 0.03]} rotation={[0, 0, 0.7]} material={toon(PATCH, { roughness: 0.32, emissiveIntensity: 0.24 })}>
+          <sphereGeometry args={[1, 16, 12]} />
+        </mesh>
       </Clickable>
+
       <Clickable onTap={() => go('scent')}>
-        <Tube pts={[[0.12, 0.38, 0.08], [0.24, 0.64, 0.06], [0.36, 0.9, 0.04]]} r={0.04} color={NERVE} radial={5} seg={10} />
+        <Tube pts={SIGNAL} r={0.032} color={NERVE} radial={10} seg={14} />
+        <mesh geometry={brain} position={[0.42, 1.22, 0.04]} scale={[0.15, 0.12, 0.12]} material={toon('#ff93b0')} />
       </Clickable>
-      <mesh position={[0.4, 0.98, 0]} material={toon('#f58c8c')}>
-        <boxGeometry args={[0.16, 0.12, 0.1]} />
-      </mesh>
+
       <AirRide pts={AIRWAY} />
-      <SparkRide pts={SIGNAL} />
+      <NerveZap pts={SIGNAL} r={0.03} speed={0.4} count={2} />
     </group>
   )
 }
@@ -174,10 +170,10 @@ export function SniffStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group>
       <NoseCut onPart={onPart} />
-      <Pin at={[-0.64, -0.4, 0.16]} label="The holes" side="left" tone="orange" len={24} onTap={() => onPart('holes')} />
-      <Pin at={[-0.12, 0.02, 0.16]} label="The passage" side="left" tone="orange" len={28} onTap={() => onPart('passage')} />
-      <Pin at={[0.04, 0.26, 0.22]} label="Smell patch" side="right" tone="orange" len={18} onTap={() => onPart('smell')} />
-      <Pin at={[0.3, 0.78, 0.1]} label="Smell nerve" side="right" tone="orange" len={16} onTap={() => onPart('scent')} />
+      <Pin at={[-0.58, -0.26, 0.2]} label="The holes" side="left" tone="orange" len={26} onTap={() => onPart('holes')} />
+      <Pin at={[-0.12, 0.04, 0.2]} label="The passage" side="left" tone="orange" len={30} onTap={() => onPart('passage')} />
+      <Pin at={[0.16, 0.36, 0.2]} label="Smell patch" side="right" tone="orange" len={20} onTap={() => onPart('smell')} />
+      <Pin at={[0.32, 0.84, 0.12]} label="Smell nerve" side="left" tone="orange" len={20} onTap={() => onPart('scent')} />
     </group>
   )
 }
