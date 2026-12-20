@@ -169,7 +169,14 @@ export function EyeStage({ onPart }: { onPart: (s: Stage) => void }) {
   }, [scene])
   return (
     <group position={[0, -HEAD_Y, 0]}>
-      <primitive object={fitted} />
+      <primitive
+        object={fitted}
+        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0) return
+          e.stopPropagation()
+          onPart('sight')
+        }}
+      />
       <Pin at={[0.1, 2.294, 0.255]} label="The color" side="left" tone="orange" len={58} onTap={() => onPart('iris')} />
       <Pin at={[0.17, 2.26, 0.24]} label="Look inside" side="right" tone="orange" len={16} onTap={() => onPart('sight')} />
     </group>

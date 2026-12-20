@@ -8,6 +8,10 @@ import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { useStore } from '../store'
 import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell, zoomTap, openNose } from './common'
+import { bodyPath } from '../zoom/bodyPick'
+import { FaceHits } from '../zoom/FaceHits'
+import { tap } from '../materials'
+import { useZoom } from '../zoom/zoomStore'
 
 const SKIN = '#f9e6e0'
 const SHIRT = '#5a9fd6'
@@ -183,16 +187,15 @@ function KidFigure() {
     <group ref={wrap}>
       <primitive
         object={fitted}
-        onClick={(e: { point: THREE.Vector3; stopPropagation: () => void }) => {
+        onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0 || tap.moved) return
           e.stopPropagation()
-          const y = e.point.y
-          if (y > 2.05) peekHeadTap()(e)
-          else if (y < 1.2) zoomTap(['tummy'])(e)
-          else zoomTap(['chest'])(e)
+          zoomTap(bodyPath(e.point.x, e.point.y, e.point.z))(e)
         }}
         onPointerOver={hover}
         onPointerOut={unhover}
       />
+      <FaceHits tight onPart={(path) => useZoom.getState().open(path)} />
     </group>
   )
 }

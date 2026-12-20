@@ -13,6 +13,7 @@ import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { TummyStage } from './TummyStage'
 import { ArmStage } from './ArmStage'
+import { LegsStage } from './LegsStage'
 import { inkTree, PinLabels, PinProjector } from './kit'
 
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
@@ -51,6 +52,7 @@ const CAMS: Record<Stage, Cam> = {
   nerve: { pos: [0.2, 0.55, 3.15], target: [0.15, 0.1, 0] },
   tummy: { pos: [0.12, 1.18, 2.55], target: [0.0, 1.12, 0.1] },
   arm: { pos: [0.95, 1.35, 1.7], target: [0.55, 1.28, 0.05] },
+  legs: { pos: [0.35, 0.62, 2.15], target: [0.0, 0.55, 0.02] },
 }
 
 /** Ease that arrives, leans a little past the rest pose, then settles. */
@@ -230,6 +232,8 @@ function StageModel({ stage }: { stage: Stage }) {
       return <TummyStage />
     case 'arm':
       return <ArmStage />
+    case 'legs':
+      return <LegsStage />
     default:
       return null
   }
@@ -243,6 +247,7 @@ function themeOf(s: Stage) {
   if (p === 'heart' || p === 'lungs') return 'rose'
   if (p === 'tummy') return 'lemon'
   if (p === 'arm') return 'lilac'
+  if (s === 'legs') return 'sky'
   return 'sky'
 }
 
@@ -337,7 +342,7 @@ export function ZoomView() {
   }, [stage])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Backspace') back()
+      if (e.key === 'Escape') back()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

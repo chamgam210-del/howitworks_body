@@ -35,6 +35,7 @@ export type Stage =
   | 'nerve'
   | 'tummy'
   | 'arm'
+  | 'legs'
 
 export interface StageInfo {
   title: string
@@ -311,6 +312,14 @@ export const STAGES: Record<Stage, StageInfo> = {
     prompt: 'Watch the muscle squeeze!',
     part: 'arm',
   },
+  legs: {
+    title: 'Your legs and feet',
+    crumb: 'Legs',
+    emoji: '🦵',
+    fact: 'Your legs hold you up and help you walk, run, and jump. Your feet keep you steady on the ground.',
+    prompt: 'Tap a leg or a foot.',
+    part: 'bones',
+  },
 }
 
 interface ZoomState {
@@ -359,8 +368,11 @@ export function zoomPathFor(part: Part): Stage[] | null {
     case 'brain':
       return ['head']
     case 'eye':
+      return ['head', 'eye']
     case 'ears':
-      return ['head']
+      return ['head', 'ear']
+    case 'mouth':
+      return ['head', 'mouth']
     case 'tummy':
       return ['tummy']
     case 'arm':
@@ -371,7 +383,7 @@ export function zoomPathFor(part: Part): Stage[] | null {
 }
 
 const BUILT = new Set<Stage>([
-  'chest', 'breathe', 'ribs', 'lungs', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve', 'tummy', 'arm',
+  'chest', 'breathe', 'ribs', 'lungs', 'heart', 'head', 'eye', 'sight', 'cornea', 'iris', 'lens', 'retina', 'optic', 'nose', 'sniff', 'holes', 'passage', 'smell', 'scent', 'mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'ear', 'canal', 'eardrum', 'ossicles', 'cochlea', 'nerve',   'tummy', 'arm', 'legs',
 ])
 export const isBuilt = (s: Stage) => BUILT.has(s)
 
@@ -390,7 +402,7 @@ export function builtPrefix(path: Stage[]): Stage[] {
  * A tap on these never falls through to the legacy pin flood, even if a
  * deeper stage is not built yet (we open the built prefix, or swallow the tap).
  */
-const NO_LEGACY = new Set<Part>(['brain', 'ears', 'tummy', 'eye', 'heart', 'lungs', 'arm'])
+const NO_LEGACY = new Set<Part>(['brain', 'ears', 'tummy', 'eye', 'heart', 'lungs', 'arm', 'mouth'])
 
 export function openZoomFor(part: Part): boolean {
   const path = zoomPathFor(part)

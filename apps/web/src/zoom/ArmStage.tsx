@@ -39,6 +39,7 @@ function Biceps() {
       <mesh position={[0.01, -0.28, 0.02]} material={toon(BONE, { roughness: 0.28 })}>
         <capsuleGeometry args={[0.028, 0.28, 4, 8]} />
       </mesh>
+      <Pin at={[0.02, -0.42, 0.04]} label="Bone" side="left" tone="orange" len={36} />
     </group>
   )
 }
@@ -80,7 +81,6 @@ export function ArmStage() {
       <primitive object={fitted} />
       <ArmCut />
       <Pin at={[0.36, 1.22, 0.28]} label="Muscle" side="left" tone="orange" len={40} />
-      <Pin at={[0.38, 1.02, 0.26]} label="Bone" side="right" tone="orange" len={32} />
       <Pin at={[0.42, 1.3, 0.28]} label="Blood" side="right" tone="orange" len={28} />
       <Pin at={[0.26, 1.16, 0.28]} label="Nerve" side="left" tone="orange" len={32} />
     </group>

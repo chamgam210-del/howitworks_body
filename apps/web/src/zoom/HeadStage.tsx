@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Pin, Tube, brainGeo, toon } from './kit'
+import { headFacePath } from './bodyPick'
+import { FaceHits } from './FaceHits'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -106,8 +108,29 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
 
   return (
     <group position={[0, -HEAD_Y, 0]}>
-      <primitive object={fitted} />
+      <primitive
+        object={fitted}
+        onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0) return
+          e.stopPropagation()
+          const path = headFacePath(e.point.x, e.point.y + HEAD_Y, e.point.z)
+          const next = path[path.length - 1]
+          if (next === 'eye') onEye()
+          else if (next === 'ear') onEar()
+          else if (next === 'nose') onNose()
+          else if (next === 'mouth') onMouth()
+        }}
+      />
       <Tube pts={SKULL_RIM} r={0.022} color="#e8b898" radial={14} seg={64} />
+      <FaceHits
+        onPart={(path) => {
+          const next = path[path.length - 1]
+          if (next === 'eye') onEye()
+          else if (next === 'ear') onEar()
+          else if (next === 'nose') onNose()
+          else if (next === 'mouth') onMouth()
+        }}
+      />
       <Brain />
 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />

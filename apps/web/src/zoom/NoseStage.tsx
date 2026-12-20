@@ -160,7 +160,14 @@ export function NoseStage({ onPart }: { onPart: (s: Stage) => void }) {
   }, [scene])
   return (
     <group position={[0, -HEAD_Y, 0]}>
-      <primitive object={fitted} />
+      <primitive
+        object={fitted}
+        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0) return
+          e.stopPropagation()
+          onPart('sniff')
+        }}
+      />
       <Pin at={[0.02, 2.22, 0.335]} label="The holes" side="left" tone="orange" len={48} onTap={() => onPart('holes')} />
       <Pin at={[0.07, 2.235, 0.31]} label="Look inside" side="right" tone="orange" len={20} onTap={() => onPart('sniff')} />
     </group>

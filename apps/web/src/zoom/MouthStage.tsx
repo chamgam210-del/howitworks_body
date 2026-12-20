@@ -239,12 +239,13 @@ function Bite({ phase }: { phase: { current: number } }) {
     }
     crumbs.current.forEach((m, i) => {
       if (!m) return
-      const show = smooth(BEAT.in + 0.04 + i * 0.035, BEAT.in + 0.1 + i * 0.035, p) * (1 - gather)
-      m.visible = show > 0.01
+      const born = smooth(BEAT.in + 0.04 + i * 0.035, BEAT.in + 0.1 + i * 0.035, p)
+      const show = born * (1 - gather)
+      m.visible = show > 0.35
       const h = crumbHome[i]
       const jig = Math.sin(p * 80 + i * 2) * 0.014 * (1 - gather)
       m.position.set(chewAt.x + h[0] * (1 + bites * 0.6), chewAt.y + h[1] + jig, chewAt.z + h[2] + 0.04)
-      m.scale.setScalar(0.48 * show + 0.001)
+      m.scale.setScalar(0.58)
       m.rotation.set(0.15 * i, 0.15, i * 0.9 + bites * 0.5)
     })
     if (ball.current) {
@@ -290,8 +291,8 @@ function Bite({ phase }: { phase: { current: number } }) {
             <AppleChunk flesh={flesh} peel={peel} />
           </group>
         ))}
-        <mesh position={[0.006, -0.004, 0.01]} scale={[0.038, 0.028, 0.03]} material={toon('#f0c878', { roughness: 0.5 })}>
-          <sphereGeometry args={[1, 10, 8]} />
+        <mesh position={[0.006, -0.004, 0.01]} scale={[0.042, 0.03, 0.032]} rotation={[0.2, 0.4, 0.3]} material={toon('#f0c878', { roughness: 0.5 })}>
+          <sphereGeometry args={[1, 8, 6]} />
         </mesh>
       </group>
       <mesh ref={ring} material={toon('#e0607f', { roughness: 0.3 })}>
@@ -381,7 +382,14 @@ export function MouthStage({ onPart }: { onPart: (s: Stage) => void }) {
   }, [scene])
   return (
     <group position={[0, -HEAD_Y, 0]}>
-      <primitive object={fitted} />
+      <primitive
+        object={fitted}
+        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0) return
+          e.stopPropagation()
+          onPart('chew')
+        }}
+      />
       <Pin at={[0.02, 2.175, 0.28]} label="The teeth" side="left" tone="orange" len={48} onTap={() => onPart('teeth')} />
       <Pin at={[0.06, 2.17, 0.26]} label="Look inside" side="right" tone="orange" len={18} onTap={() => onPart('chew')} />
     </group>

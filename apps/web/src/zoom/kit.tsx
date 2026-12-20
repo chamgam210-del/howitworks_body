@@ -653,6 +653,7 @@ export function Clickable({ onTap, children }: { onTap: () => void; children: Re
   return (
     <group
       onClick={(e) => {
+        if (e.nativeEvent.button !== 0) return
         e.stopPropagation()
         onTap()
       }}

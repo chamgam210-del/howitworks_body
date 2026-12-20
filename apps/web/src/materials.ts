@@ -91,7 +91,8 @@ export function applyShell(a: number) {
 }
 
 export function skinRaycast(this: THREE.Mesh, rc: THREE.Raycaster, hits: THREE.Intersection[]) {
-  if (world.peel > 0.3) return
+  // Shell showing: hidden built skin must not steal clicks. Peeled open: insides own the clicks.
+  if (world.peel <= 0.55 || world.peel > 0.3) return
   THREE.Mesh.prototype.raycast.call(this, rc, hits)
 }
 

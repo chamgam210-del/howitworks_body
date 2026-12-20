@@ -249,7 +249,14 @@ export function ChestStage({ onPart }: { onPart: (s: Stage) => void }) {
   }, [scene])
   return (
     <group>
-      <primitive object={fitted} />
+      <primitive
+        object={fitted}
+        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
+          if (e.nativeEvent.button !== 0) return
+          e.stopPropagation()
+          onPart('breathe')
+        }}
+      />
       <Pin at={[0.1, 1.64, 0.24]} label="The heart" side="right" tone="orange" len={36} onTap={() => onPart('heart')} />
       <Pin at={[-0.02, 1.5, 0.22]} label="Look inside" side="left" tone="orange" len={28} onTap={() => onPart('breathe')} />
     </group>
