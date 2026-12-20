@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Clickable, NerveZap, Pin, Tube, brainGeo, glowTexture, toon } from './kit'
+import { LivingFace } from './LivingFace'
 import type { Stage } from './zoomStore'
 
 const HEAD_Y = 2.28
@@ -168,6 +169,7 @@ export function NoseStage({ onPart }: { onPart: (s: Stage) => void }) {
           onPart('sniff')
         }}
       />
+      <LivingFace close />
       <Pin at={[0.02, 2.22, 0.335]} label="The holes" side="left" tone="orange" len={48} onTap={() => onPart('holes')} />
       <Pin at={[0.07, 2.235, 0.31]} label="Look inside" side="right" tone="orange" len={20} onTap={() => onPart('sniff')} />
     </group>

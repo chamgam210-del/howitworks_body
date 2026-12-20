@@ -14,9 +14,13 @@ const EYES: {
   white: number
   iris: number
   rim: [number, number, number]
+  /** Mouth and nose cameras are more frontal, so the painted eye reads wider than on the head. */
+  close: number
+  closeAt: [number, number, number]
+  closeRim: [number, number, number]
 }[] = [
-  { at: [-0.0615, 2.2796, 0.1490], normal: [-0.016, -0.129, 0.992], cover: 0.0146, white: 0.0122, iris: 0.0056, rim: [1.16, 0.84, 0.22] },
-  { at: [0.067, 2.2796, 0.1486], normal: [0.25, -0.471, 0.846], cover: 0.0164, white: 0.0142, iris: 0.0066, rim: [1.10, 0.76, 0.22] },
+  { at: [-0.0615, 2.2796, 0.1490], normal: [-0.016, -0.129, 0.992], cover: 0.0146, white: 0.0122, iris: 0.0056, rim: [1.16, 0.84, 0.22], close: 1.34, closeAt: [-0.0675, 2.2796, 0.1490], closeRim: [1.52, 0.96, 0.34] },
+  { at: [0.067, 2.2796, 0.1486], normal: [0.25, -0.471, 0.846], cover: 0.0164, white: 0.0142, iris: 0.0066, rim: [1.10, 0.76, 0.22], close: 1.32, closeAt: [0.0735, 2.2796, 0.1486], closeRim: [1.46, 0.90, 0.34] },
 ]
 
 const SKIN = '#d4a48c'
@@ -28,6 +32,7 @@ function Eye({
   white,
   iris,
   rim,
+  boost,
 }: {
   at: [number, number, number]
   normal: [number, number, number]
@@ -35,6 +40,7 @@ function Eye({
   white: number
   iris: number
   rim: [number, number, number]
+  boost: number
 }) {
   const lid = useRef<THREE.Group>(null!)
   const open = useRef<THREE.Group>(null!)
@@ -56,9 +62,9 @@ function Eye({
     if (open.current) open.current.visible = shut < 0.55
   })
   return (
-    <group position={pos} quaternion={quat}>
+    <group position={pos} quaternion={quat} scale={boost}>
       {/* Skin rim hides only the painted eye. */}
-      <mesh raycast={skip} position={[0, 0, 0]} scale={rim}>
+      <mesh raycast={skip} position={[0, 0, boost > 1 ? -0.0014 : 0]} scale={rim}>
         <sphereGeometry args={[cover, 16, 12]} />
         <meshBasicMaterial color={SKIN} />
       </mesh>
@@ -88,7 +94,7 @@ function Eye({
 }
 
 /** Soft cheek blush, almond eyes, and a blink on the same kid. Hits are skipped so clicks still land on the face. */
-export function LivingFace() {
+export function LivingFace({ close = false }: { close?: boolean }) {
   return (
     <group>
       {([-1, 1] as const).map((side) => (
@@ -98,7 +104,7 @@ export function LivingFace() {
         </mesh>
       ))}
       {EYES.map((eye) => (
-        <Eye key={eye.at.join(',')} at={eye.at} normal={eye.normal} cover={eye.cover} white={eye.white} iris={eye.iris} rim={eye.rim} />
+        <Eye key={eye.at.join(',')} at={close ? eye.closeAt : eye.at} normal={eye.normal} cover={eye.cover} white={eye.white} iris={eye.iris} rim={close ? eye.closeRim : eye.rim} boost={close ? eye.close : 1} />
       ))}
     </group>
   )

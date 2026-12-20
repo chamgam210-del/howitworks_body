@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { Clickable, Pin, Trail, Tube, ballGeo, curve, mergeParts, toon } from './kit'
+import { LivingFace } from './LivingFace'
 import type { Stage } from './zoomStore'
 
 const HEAD_Y = 2.28
@@ -390,6 +391,7 @@ export function MouthStage({ onPart }: { onPart: (s: Stage) => void }) {
           onPart('chew')
         }}
       />
+      <LivingFace close />
       <Pin at={[0.02, 2.175, 0.28]} label="The teeth" side="left" tone="orange" len={48} onTap={() => onPart('teeth')} />
       <Pin at={[0.06, 2.17, 0.26]} label="Look inside" side="right" tone="orange" len={18} onTap={() => onPart('chew')} />
     </group>
