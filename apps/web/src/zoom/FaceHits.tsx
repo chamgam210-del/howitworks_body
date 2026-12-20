@@ -13,10 +13,10 @@ export function FaceHits({ onPart, tight = false }: { onPart: (path: Stage[]) =>
   const eyes: [number, number, number][] = tight
     ? [[-0.055, 2.29, 0.16], [0.07, 2.29, 0.16]]
     : [[-0.06, 2.275, 0.15], [0.068, 2.278, 0.15]]
-  const noseAt: [number, number, number] = tight ? [0.0, 2.216, 0.203] : [0.008, 2.224, 0.21]
+  const noseAt: [number, number, number] = tight ? [0.0, 2.216, 0.203] : [-0.055, 2.214, 0.162]
   const mouthAt: [number, number, number] = tight ? [0.0, 2.174, 0.192] : [0.016, 2.211, 0.197]
   const eyeR = tight ? 0.02 : 0.024
-  const noseR = tight ? 0.016 : 0.007
+  const noseR = tight ? 0.016 : 0.028
   const mouthR = tight ? 0.012 : 0.006
   const earR = tight ? 0.04 : 0.05
   return (

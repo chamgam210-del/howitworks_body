@@ -23,8 +23,11 @@ export function facePath(x: number, y: number, z: number): Stage[] {
  */
 export function headFacePath(x: number, y: number, z: number): Stage[] {
   if (y >= 2.255 && y <= 2.37 && Math.abs(x) <= 0.14 && z > 0.08) return ['head', 'eye']
-  // The nose and its underside stick forward. The cheek beside the mouth stays on the head.
-  if (y >= 2.216 && y < 2.26 && z > 0.202 && Math.abs(x) <= 0.05) return ['head', 'nose']
+  // The nose front sticks forward. On this 3/4 close-up the visible tip and
+  // underside sit further left and back, about x -0.09 to -0.04 and z 0.14 to 0.18.
+  const noseFront = y >= 2.216 && y < 2.26 && z > 0.202 && Math.abs(x) <= 0.05
+  const noseSide = x <= -0.04 && x >= -0.10 && y >= 2.2 && y < 2.232 && z > 0.135 && z < 0.195
+  if (noseFront || noseSide) return ['head', 'nose']
   // Painted lips sit near y≈2.211. The chin sits near y≈2.200 and stays on the head.
   if (y >= 2.205 && y < 2.216 && z > 0.19 && Math.abs(x) <= 0.07) return ['head', 'mouth']
   if (Math.abs(x) >= 0.14 && y >= 2.14 && y <= 2.32 && z < 0.08) return ['head', 'ear']
