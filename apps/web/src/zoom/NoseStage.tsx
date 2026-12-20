@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Clickable, NerveZap, Pin, Tube, brainGeo, glowTexture, toon } from './kit'
 import { LivingFace } from './LivingFace'
+import { dressFace, syncFaceLook } from './faceLook'
 import type { Stage } from './zoomStore'
 
 const HEAD_Y = 2.28
@@ -157,10 +158,15 @@ export function NoseStage({ onPart }: { onPart: (s: Stage) => void }) {
     root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
     const box = new THREE.Box3().setFromObject(root)
     root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+    dressFace(root)
     return root
   }, [scene])
+  const live = useRef<THREE.Group>(null!)
+  useFrame(() => {
+    if (live.current) syncFaceLook(live.current)
+  })
   return (
-    <group position={[0, -HEAD_Y, 0]}>
+    <group ref={live} position={[0, -HEAD_Y, 0]}>
       <primitive
         object={fitted}
         onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {

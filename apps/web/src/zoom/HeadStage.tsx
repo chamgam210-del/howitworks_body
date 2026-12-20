@@ -148,7 +148,7 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
           else if (next === 'mouth') onMouth()
         }}
       />
-      <LivingFace />
+      <LivingFace head />
       <Brain />
 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />
