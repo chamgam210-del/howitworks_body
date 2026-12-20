@@ -2,22 +2,26 @@ import type { Stage } from './zoomStore'
 
 /**
  * Body-space hit on the resting kid. Feet sit at y=0 and the head top is about 2.55.
- * Measured clicks: eye y≈2.26, nose y≈2.18–2.23, mouth y≈2.10–2.16, ear x≈0.15 and back.
+ * Measured clicks: eye y≈2.28–2.29, nose y≈2.16–2.23, lip y≈2.09, ear x≈0.15 and back.
+ * The under-eye cheek sits near y≈2.26 and stays on the head.
  */
 export function facePath(x: number, y: number, z: number): Stage[] {
-  const front = z > 0.1
-  if (front && y >= 2.24 && y <= 2.37 && Math.abs(x) <= 0.09) return ['head', 'eye']
-  if (front && y >= 2.17 && y < 2.24 && Math.abs(x) <= 0.1 && z > 0.14) return ['head', 'nose']
-  if (front && y >= 2.06 && y < 2.17 && Math.abs(x) <= 0.13 && z > 0.1) return ['head', 'mouth']
+  const leftEye = x > -0.095 && x < -0.028
+  const rightEye = x > 0.028 && x < 0.098
+  if (z > 0.08 && y >= 2.275 && y <= 2.345 && (leftEye || rightEye)) return ['head', 'eye']
+  if (z > 0.14 && y >= 2.145 && y < 2.255 && Math.abs(x) <= 0.055) return ['head', 'nose']
+  if (z > 0.05 && y >= 2.05 && y < 2.145 && Math.abs(x) <= 0.075) return ['head', 'mouth']
   if (Math.abs(x) >= 0.14 && y >= 2.14 && y <= 2.32 && z < 0.08) return ['head', 'ear']
   return ['head']
 }
 
-/** Head close-up. The profile lip sits higher than the nose does on the full body. */
+/**
+ * Head close-up. The lower nose underside sits near y≈2.219 and the lip near y≈2.213.
+ */
 export function headFacePath(x: number, y: number, z: number): Stage[] {
   if (y >= 2.25 && y <= 2.37 && Math.abs(x) <= 0.12 && z > 0.08) return ['head', 'eye']
-  if (y >= 2.224 && y < 2.28 && z > 0.16) return ['head', 'nose']
-  if (y >= 2.12 && y < 2.224 && z > 0.15 && Math.abs(x) <= 0.08) return ['head', 'mouth']
+  if (y >= 2.218 && y < 2.26 && z > 0.198 && Math.abs(x) <= 0.04) return ['head', 'nose']
+  if (y >= 2.16 && y < 2.218 && z > 0.185 && Math.abs(x) <= 0.08) return ['head', 'mouth']
   if (Math.abs(x) >= 0.14 && y >= 2.14 && y <= 2.32 && z < 0.08) return ['head', 'ear']
   return ['head']
 }

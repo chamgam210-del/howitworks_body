@@ -3,26 +3,30 @@ import type { Stage } from './zoomStore'
 const HIT = { transparent: true, opacity: 0, depthWrite: false }
 
 /** Invisible targets on the visible eyes, nose, mouth, and ears.
- *  Body hits stay tight so a cheek click does not open an eye. */
+ *  Nose and mouth stay apart so a lower-nose click does not open the mouth. */
 export function FaceHits({ onPart, tight = false }: { onPart: (path: Stage[]) => void; tight?: boolean }) {
   const tap = (path: Stage[]) => (e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
     if (e.nativeEvent.button !== 0) return
     e.stopPropagation()
     onPart(path)
   }
-  const eyeAt: [number, number, number] = tight ? [0.05, 2.261, 0.2] : [0.0, 2.29, 0.2]
-  const noseAt: [number, number, number] = tight ? [0.04, 2.179, 0.24] : [0.0, 2.231, 0.23]
-  const mouthAt: [number, number, number] = tight ? [0.04, 2.1, 0.22] : [0.0, 2.2, 0.19]
-  const eyeR = tight ? 0.022 : 0.04
-  const noseR = tight ? 0.018 : 0.016
-  const mouthR = tight ? 0.022 : 0.04
+  const eyes: [number, number, number][] = tight
+    ? [[-0.055, 2.29, 0.18], [0.07, 2.29, 0.18]]
+    : [[0.0, 2.29, 0.2]]
+  const noseAt: [number, number, number] = tight ? [0.0, 2.195, 0.21] : [0.01, 2.232, 0.21]
+  const mouthAt: [number, number, number] = tight ? [0.0, 2.095, 0.14] : [0.016, 2.208, 0.19]
+  const eyeR = tight ? 0.02 : 0.036
+  const noseR = tight ? 0.026 : 0.01
+  const mouthR = tight ? 0.02 : 0.008
   const earR = tight ? 0.04 : 0.05
   return (
     <group>
-      <mesh position={eyeAt} onClick={tap(['head', 'eye'])}>
-        <sphereGeometry args={[eyeR, 10, 8]} />
-        <meshBasicMaterial {...HIT} />
-      </mesh>
+      {eyes.map((at) => (
+        <mesh key={at.join(',')} position={at} onClick={tap(['head', 'eye'])}>
+          <sphereGeometry args={[eyeR, 10, 8]} />
+          <meshBasicMaterial {...HIT} />
+        </mesh>
+      ))}
       <mesh position={noseAt} onClick={tap(['head', 'nose'])}>
         <sphereGeometry args={[noseR, 10, 8]} />
         <meshBasicMaterial {...HIT} />
