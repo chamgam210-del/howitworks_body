@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat } from '../materials'
+import { sysMat, world } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
 import { Heart } from './Heart'
@@ -47,6 +47,15 @@ function Ribcage() {
     mat.emissiveIntensity = circPrev
       ? 0.12 + 0.18 * life.vent + 0.06 * life.breath
       : cageInhale ? 0.08 + 0.14 * life.breath + (airPrev && !ribsOn ? 0.04 : 0) : 0
+    // The sternum sits in front of the resting face. Skip it until the chest is peeled.
+    const pick = world.peel > 0.35
+    if (g.current.userData.pick !== pick) {
+      g.current.userData.pick = pick
+      g.current.traverse((o) => {
+        const mesh = o as THREE.Mesh
+        if (mesh.isMesh) mesh.raycast = pick ? THREE.Mesh.prototype.raycast : () => {}
+      })
+    }
   })
   const tap = insideTap('ribs', 'bones', undefined, 'ribs')
   return (

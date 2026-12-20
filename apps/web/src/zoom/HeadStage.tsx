@@ -6,7 +6,6 @@ import { Pin, Tube, brainGeo, toon } from './kit'
 import { headFacePath } from './bodyPick'
 import { FaceHits } from './FaceHits'
 import { LivingFace } from './LivingFace'
-import { life } from '../life'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -75,10 +74,9 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
   useFrame(() => {
     const g = live.current
     if (!g) return
-    // Soft breath and a tiny sway so the close-up face stays alive.
-    const s = 1 + 0.012 * (life.breath - 0.5)
-    g.scale.setScalar(s)
-    g.rotation.y = Math.sin(life.t * 0.45) * 0.012
+    // Hold the close-up still. Idle sway slid the painted lip into the nose hit.
+    g.scale.setScalar(1)
+    g.rotation.y = 0
   })
   const fitted = useMemo(() => {
     const root = scene.clone(true)
@@ -126,7 +124,9 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
         onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
           if (e.nativeEvent.button !== 0) return
           e.stopPropagation()
-          const path = headFacePath(e.point.x, e.point.y + HEAD_Y, e.point.z)
+          // Local y is already body height: this group is shifted down by HEAD_Y.
+          const p = live.current.worldToLocal(e.point.clone())
+          const path = headFacePath(p.x, p.y, p.z)
           const next = path[path.length - 1]
           if (next === 'eye') onEye()
           else if (next === 'ear') onEar()

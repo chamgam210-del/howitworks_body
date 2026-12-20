@@ -191,7 +191,9 @@ function KidFigure() {
         onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
           if (e.nativeEvent.button !== 0 || tap.moved) return
           e.stopPropagation()
-          zoomTap(bodyPath(e.point.x, e.point.y, e.point.z))(e)
+          // Bands are in the kid's own space, so breath scale does not slide the lip off the mouth.
+          const p = wrap.current.worldToLocal(e.point.clone())
+          zoomTap(bodyPath(p.x, p.y, p.z))(e)
         }}
         onPointerOver={hover}
         onPointerOut={unhover}

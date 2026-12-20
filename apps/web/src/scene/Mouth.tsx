@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { sysMat } from '../materials'
+import { sysMat, world } from '../materials'
 import { life } from '../life'
 import { useStore } from '../store'
 import { Pulses, V, hover, unhover, insideTap } from './common'
@@ -423,6 +423,7 @@ export function Mouth() {
   const tongueMat = useMemo(() => sysMat('mouth', '#ff6b8a', { emissiveIntensity: 0.18 }), [])
   const spitMat = useMemo(() => sysMat('mouth', '#b8f0ff', { emissiveIntensity: 0.5, opacity: 0.85 }), [])
   const spitIM = useRef<THREE.InstancedMesh>(null!)
+  const mouthRoot = useRef<THREE.Group>(null!)
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const M = 10
 
@@ -441,7 +442,17 @@ export function Mouth() {
     const open = 0.04 + c * 0.08
     jaw.current.position.y = -0.06 - open
     jaw.current.rotation.x = c * 0.22
-    tongue.current.scale.set(1 + c * 0.15, 1 + c * 0.1, 1)
+    // Keep the authored tongue size. A unit scale turns the hidden tongue into a face-sized hit.
+    tongue.current.scale.set(0.07 * (1 + c * 0.15), 0.025 * (1 + c * 0.1), 0.05)
+    // Hidden mouth insides must not steal clicks on the resting face.
+    const pick = world.peel > 0.35
+    if (mouthRoot.current && mouthRoot.current.userData.pick !== pick) {
+      mouthRoot.current.userData.pick = pick
+      mouthRoot.current.traverse((o) => {
+        const mesh = o as THREE.Mesh
+        if (mesh.isMesh) mesh.raycast = pick ? THREE.Mesh.prototype.raycast : () => {}
+      })
+    }
     teethBot.current.position.y = -open * 0.35
     teethTop.current.position.y = open * 0.12
     const stomachPrev = st.part === 'tummy' && st.sub === 'stomach'
@@ -500,7 +511,7 @@ export function Mouth() {
     <ChewTongueGateFoamLink />
     <ChewSalivaBubbleGateLink />
     <BolusToStomach />
-    <group position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
+    <group ref={mouthRoot} position={[0, 2.68, 0.36]} rotation={[0.35, 0, 0]}>
       <mesh scale={[0.2, 0.12, 0.1]} material={gumMat} onClick={chewTap}>
         <icosahedronGeometry args={[1, 1]} />
       </mesh>

@@ -99,10 +99,14 @@ export function Skin() {
     if (nodes.current) {
       const show = st.part === 'skin' && st.sub === 'defense'
       const lymphNodes = st.part === 'blood' && st.sub === 'lymph'
-      nodes.current.visible = show || lymphNodes || st.part === 'skin'
+      const shown = show || lymphNodes || st.part === 'skin'
+      nodes.current.visible = shown
       nodes.current.children.forEach((c, i) => {
         const patrol = show || lymphNodes || (st.part === 'blood' && st.sub === 'platelets')
-        c.scale.setScalar(patrol ? 1 + 0.2 * Math.sin(life.t * 3 + i) : 0.85)
+        // Keep the authored node size. A unit scale covers the resting face.
+        c.scale.setScalar(patrol ? 0.04 * (1 + 0.2 * Math.sin(life.t * 3 + i)) : 0.04)
+        const mesh = c as THREE.Mesh
+        mesh.raycast = shown ? THREE.Mesh.prototype.raycast : () => {}
       })
     }
     const lymphPrev = st.part === 'blood' && st.sub === 'lymph'

@@ -584,8 +584,9 @@ export function Ears() {
     const lubDub = valvePrev || drumTeach ? 0.06 * life.vent + 0.05 * life.atria : 0
     const wiggle = valveDrumTeam ? 0.08 * life.vent * Math.sin(life.t * 8) : 0
     const drum = 0.85 + 0.2 * ripple + wiggle + (soundOn ? lubDub : listen ? lubDub * 1.35 : 0)
-    drumL.current?.scale.setScalar(drum)
-    drumR.current?.scale.setScalar(drum * 0.98)
+    // Keep the authored drum size. A unit scale covers the resting face.
+    drumL.current?.scale.setScalar(0.045 * drum)
+    drumR.current?.scale.setScalar(0.045 * drum * 0.98)
     waveMat.opacity = 0.35 + 0.4 * ripple
     drumMat.emissiveIntensity = listen
       ? 0.25 + 0.35 * ripple + ((valvePrev || pacePrev) && !soundOn ? 0.15 * life.vent : 0)
