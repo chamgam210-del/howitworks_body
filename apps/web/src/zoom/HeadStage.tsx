@@ -6,6 +6,7 @@ import { Pin, Tube, brainGeo, toon } from './kit'
 import { headFacePath } from './bodyPick'
 import { FaceHits } from './FaceHits'
 import { LivingFace } from './LivingFace'
+import { dressFace, syncFaceLook } from './faceLook'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -77,6 +78,8 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
     // Hold the close-up still. Idle sway slid the painted lip into the nose hit.
     g.scale.setScalar(1)
     g.rotation.y = 0
+    g.updateWorldMatrix(true, true)
+    syncFaceLook(g)
   })
   const fitted = useMemo(() => {
     const root = scene.clone(true)
@@ -113,6 +116,7 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
       wall.frustumCulled = false
       mesh.add(wall)
     }
+    dressFace(root)
     return root
   }, [scene, planes])
 

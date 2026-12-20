@@ -11,6 +11,7 @@ import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell, zoomTap, ope
 import { bodyPath } from '../zoom/bodyPick'
 import { FaceHits } from '../zoom/FaceHits'
 import { LivingFace } from '../zoom/LivingFace'
+import { dressFace, syncFaceLook } from '../zoom/faceLook'
 import { tap } from '../materials'
 import { useZoom } from '../zoom/zoomStore'
 
@@ -172,6 +173,7 @@ function KidFigure() {
     root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
     const box = new THREE.Box3().setFromObject(root)
     root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+    dressFace(root)
     return root
   }, [scene])
   useFrame(() => {
@@ -183,6 +185,8 @@ function KidFigure() {
     const s = 1 + 0.02 * (life.breath - 0.5)
     g.scale.setScalar(s)
     g.rotation.y = Math.sin(life.t * 0.55) * 0.018
+    g.updateWorldMatrix(true, true)
+    syncFaceLook(g)
   })
   return (
     <group ref={wrap}>
