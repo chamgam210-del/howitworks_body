@@ -15,7 +15,7 @@ export function FaceHits({ onPart, tight = false }: { onPart: (path: Stage[]) =>
     : [[0.0, 2.29, 0.2]]
   const noseAt: [number, number, number] = tight ? [0.0, 2.195, 0.21] : [0.01, 2.232, 0.21]
   const mouthAt: [number, number, number] = tight ? [0.0, 2.095, 0.14] : [0.016, 2.208, 0.19]
-  const eyeR = tight ? 0.02 : 0.036
+  const eyeR = tight ? 0.02 : 0.026
   const noseR = tight ? 0.026 : 0.01
   const mouthR = tight ? 0.02 : 0.008
   const earR = tight ? 0.04 : 0.05

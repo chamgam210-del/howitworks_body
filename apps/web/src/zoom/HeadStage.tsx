@@ -1,9 +1,12 @@
 import * as THREE from 'three'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Pin, Tube, brainGeo, toon } from './kit'
 import { headFacePath } from './bodyPick'
 import { FaceHits } from './FaceHits'
+import { LivingFace } from './LivingFace'
+import { life } from '../life'
 
 /** Body-space height where the head is centered in this zoom. */
 const HEAD_Y = 2.28
@@ -67,7 +70,16 @@ function Brain() {
  */
 export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void; onEar: () => void; onNose: () => void; onMouth: () => void }) {
   const { scene } = useGLTF('/models/kid-shell.glb')
+  const live = useRef<THREE.Group>(null!)
   const planes = useMemo(headWindow, [])
+  useFrame(() => {
+    const g = live.current
+    if (!g) return
+    // Soft breath and a tiny sway so the close-up face stays alive.
+    const s = 1 + 0.012 * (life.breath - 0.5)
+    g.scale.setScalar(s)
+    g.rotation.y = Math.sin(life.t * 0.45) * 0.012
+  })
   const fitted = useMemo(() => {
     const root = scene.clone(true)
     root.traverse((o) => {
@@ -107,7 +119,8 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
   }, [scene, planes])
 
   return (
-    <group position={[0, -HEAD_Y, 0]}>
+    <group ref={live} position={[0, -HEAD_Y, 0]}>
+      <directionalLight position={[0.35, 0.45, 1.1]} intensity={0.85} color="#ffe4cc" />
       <primitive
         object={fitted}
         onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
@@ -131,6 +144,7 @@ export function HeadStage({ onEye, onEar, onNose, onMouth }: { onEye: () => void
           else if (next === 'mouth') onMouth()
         }}
       />
+      <LivingFace />
       <Brain />
 
       <Pin at={[0.0, 2.29, 0.22]} label="Eyes" hint="Tap to explore" side="left" tone="orange" len={36} onTap={onEye} />

@@ -2185,6 +2185,17 @@
     ]
   }
 ,
+  "head": {
+    "title": "Milo's head",
+    "text": "His hair, eyes, nose, mouth, and ears are the same boy. A little window shows the bright brain inside.",
+    "subs": [
+      ["eyes", "Eyes", "His eyes blink and look around. Light goes in, and his brain helps him see."],
+      ["nose", "Nose", "His nose sits in the middle of his face. Air goes in, and he can smell."],
+      ["mouth", "Mouth", "His mouth smiles, talks, and chews food."],
+      ["ears", "Ears", "His ears sit on the sides of his head. They catch sounds."],
+      ["brain", "Brain window", "Inside the little window, the brain is bright and busy. It helps him see, hear, smell, and think."]
+    ]
+  },
   "nose": {
     "title": "Nose",
     "text": "Your nose is in charge of smelling and of breathing. It starts when air comes in. The two holes let the air in. The passage warms it. The smell patch turns it into a signal. The nerve carries the signal to the brain.",

@@ -3,6 +3,7 @@ import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type R
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
+import { updateLife } from '../life'
 import { HeadStage } from './HeadStage'
 import { EyeFocus, EyeStage, SightStage } from './EyeStage'
 import { NoseFocus, NoseStage, SniffStage } from './NoseStage'
@@ -24,7 +25,7 @@ const CAMS: Record<Stage, Cam> = {
   ribs: { pos: [-0.35, 0.25, 1.45], target: [-0.2, 0.2, 0] },
   lungs: { pos: [-0.25, 0.08, 1.35], target: [-0.25, 0.05, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
-  head: { pos: [0.72, 0.1, 0.72], target: [0.0, 0.02, 0.0] },
+  head: { pos: [0.58, 0.09, 0.84], target: [0.0, 0.02, 0.02] },
   eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
   sight: { pos: [0.05, 0.18, 2.55], target: [-0.08, 0.0, 0] },
   cornea: { pos: [-0.7, 0.15, 1.15], target: [-0.45, 0.0, 0] },
@@ -150,6 +151,14 @@ function Enter({ children, leaving }: { children: ReactNode; leaving: boolean })
     g.current.scale.setScalar(0.94 + 0.06 * easeOutBack(t.current))
   })
   return <group ref={g} scale={0.94}>{children}</group>
+}
+
+/** The body clock pauses while a zoom is open, so the close-up keeps blink and breath going. */
+function LifeClock() {
+  useFrame((_, dt) => {
+    updateLife(Math.min(dt, 0.05), false)
+  })
+  return null
 }
 
 /** Gives every material in the stage the soft ink edge, once, before it is seen. */
@@ -286,6 +295,7 @@ export function ZoomView() {
   const stage = path[path.length - 1]
   const [held, setHeld] = useState<Stage | undefined>(stage)
   const [leaving, setLeaving] = useState(false)
+  const [tourStep, setTourStep] = useState<number | null>(null)
   useEffect(() => {
     if (stage) {
       setHeld(stage)
@@ -301,6 +311,7 @@ export function ZoomView() {
     return () => window.clearTimeout(id)
   }, [stage, held])
   const narration: Partial<Record<Stage, [string, string | null]>> = {
+    head: ['head', null],
     chest: ['lungs', 'chest'],
     breathe: ['lungs', 'breathe'],
     ribs: ['lungs', 'ribs'],
@@ -334,12 +345,31 @@ export function ZoomView() {
     tummy: ['tummy', null],
     arm: ['arm', null],
   }
+  const headTour: { line: string; clip: [string, string | null] }[] = [
+    { line: 'This is the same boy. Watch his face.', clip: ['head', null] },
+    { line: 'His eyes blink and look around.', clip: ['head', 'eyes'] },
+    { line: 'His nose lets air in, and he can smell.', clip: ['head', 'nose'] },
+    { line: 'His mouth smiles, talks, and chews.', clip: ['head', 'mouth'] },
+    { line: 'His ears catch sounds on both sides.', clip: ['head', 'ears'] },
+    { line: 'The little window shows his bright brain.', clip: ['head', 'brain'] },
+  ]
   useEffect(() => {
+    setTourStep(null)
+  }, [stage])
+  useEffect(() => {
+    if (tourStep != null) return
     const clip = stage ? narration[stage] : undefined
     if (!clip) return
     void speak(clip[0], clip[1])
     return () => stopSpeaking()
-  }, [stage])
+  }, [stage, tourStep])
+  useEffect(() => {
+    if (tourStep == null) return
+    const step = headTour[tourStep]
+    if (!step) return
+    void speak(step.clip[0], step.clip[1])
+    return () => stopSpeaking()
+  }, [tourStep])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') back()
@@ -362,8 +392,9 @@ export function ZoomView() {
         dpr={[1, 2]}
         camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
         gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        onCreated={({ gl, scene }) => {
+        onCreated={({ gl, scene, camera }) => {
           if (import.meta.env.DEV) (window as any).__zscene = scene
+          if (import.meta.env.DEV) (window as any).__zcam = camera
           gl.localClippingEnabled = true
           if (import.meta.env.DEV) (window as any).__zgl = gl
           gl.toneMapping = THREE.ACESFilmicToneMapping
@@ -373,6 +404,7 @@ export function ZoomView() {
         <hemisphereLight args={['#fff6ea', '#b4c8ff', 1.45]} />
         <directionalLight position={[3, 5, 6]} intensity={2.3} color="#fff1e0" />
         <directionalLight position={[-4, 2.4, 3]} intensity={1.0} color="#d6e2ff" />
+        <LifeClock />
         <Inker stage={shown} />
         <Rig stage={shown} leaving={leaving} />
         <Suspense fallback={null}>
@@ -399,9 +431,13 @@ export function ZoomView() {
           <span aria-hidden>{info.emoji}</span> {info.title}
         </h2>
         <p className="zcard-prompt">{info.prompt}</p>
-        <p className="zcard-fact">
-          <b>Did you know?</b> {info.fact}
-        </p>
+        {shown === 'head' && tourStep != null ? (
+          <p className="ztour-line">{headTour[tourStep]?.line}</p>
+        ) : (
+          <p className="zcard-fact">
+            <b>Did you know?</b> {info.fact}
+          </p>
+        )}
         <div className="zcard-actions">
           {narration[shown] ? (
             <button
@@ -414,6 +450,21 @@ export function ZoomView() {
             >
               ▶ Play
             </button>
+          ) : null}
+          {shown === 'head' ? (
+            tourStep == null ? (
+              <button type="button" className="zbtn zbtn-tour" onClick={() => setTourStep(0)}>
+                🎬 Tour
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="zbtn zbtn-tour"
+                onClick={() => setTourStep(tourStep + 1 >= headTour.length ? null : tourStep + 1)}
+              >
+                {tourStep + 1 >= headTour.length ? 'Done' : 'Next'}
+              </button>
+            )
           ) : null}
           {info.next ? (
             <button type="button" className="zbtn zbtn-go" onClick={() => into(info.next!.stage)}>

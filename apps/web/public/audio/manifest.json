@@ -116,7 +116,13 @@
       "lungs__breathe": "kokoro/lungs__breathe.wav",
       "lungs__ribs": "kokoro/lungs__ribs.wav",
       "lungs__fill": "kokoro/lungs__fill.wav",
-      "heart__pump": "kokoro/heart__pump.wav"
+      "heart__pump": "kokoro/heart__pump.wav",
+      "head": "kokoro/head.wav",
+      "head__eyes": "kokoro/head__eyes.wav",
+      "head__nose": "kokoro/head__nose.wav",
+      "head__mouth": "kokoro/head__mouth.wav",
+      "head__ears": "kokoro/head__ears.wav",
+      "head__brain": "kokoro/head__brain.wav"
     },
     "warm": {
       "welcome": "warm/welcome.wav",
@@ -223,7 +229,13 @@
       "lungs__breathe": "warm/lungs__breathe.wav",
       "lungs__ribs": "warm/lungs__ribs.wav",
       "lungs__fill": "warm/lungs__fill.wav",
-      "heart__pump": "warm/heart__pump.wav"
+      "heart__pump": "warm/heart__pump.wav",
+      "head": "warm/head.wav",
+      "head__eyes": "warm/head__eyes.wav",
+      "head__nose": "warm/head__nose.wav",
+      "head__mouth": "warm/head__mouth.wav",
+      "head__ears": "warm/head__ears.wav",
+      "head__brain": "warm/head__brain.wav"
     }
   }
 }

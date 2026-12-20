@@ -19,7 +19,7 @@ export function facePath(x: number, y: number, z: number): Stage[] {
  * Head close-up. The lower nose underside sits near y≈2.219 and the lip near y≈2.213.
  */
 export function headFacePath(x: number, y: number, z: number): Stage[] {
-  if (y >= 2.25 && y <= 2.37 && Math.abs(x) <= 0.12 && z > 0.08) return ['head', 'eye']
+  if (y >= 2.268 && y <= 2.37 && Math.abs(x) <= 0.12 && z > 0.08) return ['head', 'eye']
   if (y >= 2.218 && y < 2.26 && z > 0.198 && Math.abs(x) <= 0.04) return ['head', 'nose']
   if (y >= 2.16 && y < 2.218 && z > 0.185 && Math.abs(x) <= 0.08) return ['head', 'mouth']
   if (Math.abs(x) >= 0.14 && y >= 2.14 && y <= 2.32 && z < 0.08) return ['head', 'ear']

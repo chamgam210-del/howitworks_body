@@ -562,6 +562,8 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .zcard-actions { display: flex; flex-direction: column; gap: 10px; }
 .zbtn { font: inherit; font-weight: 600; font-size: 17px; border: 0; cursor: pointer; border-radius: 999px; min-height: 52px; padding: 0 18px; color: var(--ink); background: #eef4ff; box-shadow: 0 4px 0 #c9d6f0; }
 .zbtn-go { background: #ff9f43; color: #fff; box-shadow: 0 4px 0 #e07b1f; }
+.zbtn-tour { background: #2fb3a6; color: #fff; box-shadow: 0 4px 0 #1f8d82; }
+.ztour-line { margin: 0 0 12px; font-size: 16px; line-height: 1.35; color: #24586a; }
 .zbtn:active { transform: translateY(2px); box-shadow: none; }
 
 .zpins { position: absolute; inset: 0; pointer-events: none; z-index: 42; overflow: hidden; }

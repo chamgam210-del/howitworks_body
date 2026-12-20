@@ -10,6 +10,7 @@ import { useStore } from '../store'
 import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell, zoomTap, openNose } from './common'
 import { bodyPath } from '../zoom/bodyPick'
 import { FaceHits } from '../zoom/FaceHits'
+import { LivingFace } from '../zoom/LivingFace'
 import { tap } from '../materials'
 import { useZoom } from '../zoom/zoomStore'
 
@@ -196,6 +197,7 @@ function KidFigure() {
         onPointerOut={unhover}
       />
       <FaceHits tight onPart={(path) => useZoom.getState().open(path)} />
+      <LivingFace />
     </group>
   )
 }

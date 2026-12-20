@@ -92,8 +92,8 @@ export const STAGES: Record<Stage, StageInfo> = {
     title: "Milo's head",
     crumb: 'Head',
     emoji: '🧒',
-    fact: 'This is the same boy. His hair, face, and ears stay his — a little window shows the bright inside.',
-    prompt: 'Tap ear, eyes, nose, or mouth.',
+    fact: 'This is the same boy. His hair, eyes, nose, mouth, and ears stay his. A little window shows the bright brain inside.',
+    prompt: 'Watch him blink. Tap ear, eyes, nose, or mouth.',
     part: 'brain',
   },
   eye: {
