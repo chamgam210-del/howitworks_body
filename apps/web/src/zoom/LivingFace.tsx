@@ -13,9 +13,10 @@ const EYES: {
   cover: number
   white: number
   iris: number
+  rim: [number, number, number]
 }[] = [
-  { at: [-0.0615, 2.2796, 0.1490], normal: [-0.016, -0.129, 0.992], cover: 0.0146, white: 0.0122, iris: 0.0056 },
-  { at: [0.067, 2.2796, 0.1486], normal: [0.25, -0.471, 0.846], cover: 0.0164, white: 0.0142, iris: 0.0066 },
+  { at: [-0.0615, 2.2796, 0.1490], normal: [-0.016, -0.129, 0.992], cover: 0.0146, white: 0.0122, iris: 0.0056, rim: [1.16, 0.84, 0.22] },
+  { at: [0.067, 2.2796, 0.1486], normal: [0.25, -0.471, 0.846], cover: 0.0164, white: 0.0142, iris: 0.0066, rim: [1.10, 0.76, 0.22] },
 ]
 
 const SKIN = '#d4a48c'
@@ -26,12 +27,14 @@ function Eye({
   cover,
   white,
   iris,
+  rim,
 }: {
   at: [number, number, number]
   normal: [number, number, number]
   cover: number
   white: number
   iris: number
+  rim: [number, number, number]
 }) {
   const lid = useRef<THREE.Group>(null!)
   const open = useRef<THREE.Group>(null!)
@@ -47,15 +50,15 @@ function Eye({
     const shut = Math.min(1, life.blink)
     const g = lid.current
     if (g) {
-      g.scale.y = 0.16 + 1.02 * shut
+      g.scale.y = 0.18 + 0.82 * shut
       g.visible = shut > 0.04
     }
     if (open.current) open.current.visible = shut < 0.55
   })
   return (
     <group position={pos} quaternion={quat}>
-      {/* Skin cover hides only the painted eye. */}
-      <mesh raycast={skip} position={[0, 0, 0]} scale={[1.22, 0.92, 0.22]}>
+      {/* Skin rim hides only the painted eye. */}
+      <mesh raycast={skip} position={[0, 0, 0]} scale={rim}>
         <sphereGeometry args={[cover, 16, 12]} />
         <meshBasicMaterial color={SKIN} />
       </mesh>
@@ -75,8 +78,8 @@ function Eye({
         </mesh>
       </group>
       <group ref={lid}>
-        <mesh raycast={skip} position={[0, 0, 0.0084]} scale={[1.26, 1.02, 0.24]}>
-          <sphereGeometry args={[cover * 1.04, 14, 10]} />
+        <mesh raycast={skip} position={[0, 0, 0.0036]} scale={rim}>
+          <sphereGeometry args={[cover, 14, 10]} />
           <meshBasicMaterial color={SKIN} />
         </mesh>
       </group>
@@ -95,7 +98,7 @@ export function LivingFace() {
         </mesh>
       ))}
       {EYES.map((eye) => (
-        <Eye key={eye.at.join(',')} at={eye.at} normal={eye.normal} cover={eye.cover} white={eye.white} iris={eye.iris} />
+        <Eye key={eye.at.join(',')} at={eye.at} normal={eye.normal} cover={eye.cover} white={eye.white} iris={eye.iris} rim={eye.rim} />
       ))}
     </group>
   )
