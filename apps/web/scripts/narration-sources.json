@@ -463,7 +463,27 @@
       [
         "breathok",
         "Breath OK",
-        "Breath OK is the cycle clear after O₂ ready — the breath cycle cleared for the next inhale. Peel the pale **cycle clear** on **O₂ ready** **oxygen arm** — mesh nest."
+        "Breath OK is the cycle clear after O₂ ready — the breath cycle cleared for the next inhale. Peel **cycle clear**, then tap **inhale go** **inhale cue** that cues the inhale — clear → cue, one nest."
+      ],
+      [
+        "inhalego",
+        "Inhale go",
+        "Inhale go is the inhale cue after breath OK — the next inhale cued on a cleared cycle. Peel **inhale cue**, then tap **fill ready** **fill arm** that arms the fill — cue → arm, one nest."
+      ],
+      [
+        "fillready",
+        "Fill ready",
+        "Fill ready is the fill arm after inhale go — lung fill armed for the cued inhale. Peel **fill arm**, then tap **air in** **air inflow** that lets air in — arm → inflow, one nest."
+      ],
+      [
+        "airin",
+        "Air in",
+        "Air in is the air inflow after fill ready — air entering the armed fill. Peel **air inflow**, then tap **cycle arm** **cycle arm** that arms the next cycle — inflow → arm, one nest."
+      ],
+      [
+        "cyclearm",
+        "Cycle arm",
+        "Cycle arm is the cycle arm after air in — the breath cycle armed after inflow. Peel the pale **cycle arm** on **Air in** **air inflow** — mesh nest."
       ],
       [
         "macrophage",
@@ -980,7 +1000,27 @@
       [
         "nerveok",
         "Nerve OK",
-        "Nerve OK is the axon clear after spike OK — the axon cleared for the next spike train. Peel the bright **axon clear** on **Spike OK** **nerve ready** — mesh nest."
+        "Nerve OK is the axon clear after spike OK — the axon cleared for the next spike train. Peel **axon clear**, then tap **train go** **spike train** that launches the train — clear → train, one nest."
+      ],
+      [
+        "traingo",
+        "Train go",
+        "Train go is the spike train after nerve OK — spikes queued down the cleared axon. Peel **spike train**, then tap **axon run** **train run** that runs the train — train → run, one nest."
+      ],
+      [
+        "axonrun",
+        "Axon run",
+        "Axon run is the train run after train go — the spike train running along the axon. Peel **train run**, then tap **hear ready** **hear arm** that arms hearing — run → arm, one nest."
+      ],
+      [
+        "hearready",
+        "Hear ready",
+        "Hear ready is the hear arm after axon run — hearing armed from the running train. Peel **hear arm**, then tap **hear OK** **hear clear** that clears hearing — arm → clear, one nest."
+      ],
+      [
+        "hearok",
+        "Hear OK",
+        "Hear OK is the hear clear after hear ready — hearing cleared for the next train. Peel the bright **hear clear** on **Hear ready** **hear arm** — mesh nest."
       ],
       [
         "organofcorti",
@@ -1366,7 +1406,27 @@
       [
         "enamelgo",
         "Enamel go",
-        "Enamel go is the surface go after force OK — healed enamel greenlit for the next load. Peel the green **surface go** on **Force OK** **load clear** — mesh nest."
+        "Enamel go is the surface go after force OK — healed enamel greenlit for the next load. Peel **surface go**, then tap **surface OK** **surface clear** that clears the surface — go → clear, one nest."
+      ],
+      [
+        "surfaceok",
+        "Surface OK",
+        "Surface OK is the surface clear after enamel go — healed enamel cleared for the next bite. Peel **surface clear**, then tap **bite next** **bite cue** that cues the bite — clear → cue, one nest."
+      ],
+      [
+        "bitenext",
+        "Bite next",
+        "Bite next is the bite cue after surface OK — the next bite cued on cleared enamel. Peel **bite cue**, then tap **chew next** **chew cue** that cues the chew — bite → chew, one nest."
+      ],
+      [
+        "chewnext",
+        "Chew next",
+        "Chew next is the chew cue after bite next — the chew cued from the next bite. Peel **chew cue**, then tap **mouth OK** **mouth clear** that clears the mouth cycle — chew → clear, one nest."
+      ],
+      [
+        "mouthok",
+        "Mouth OK",
+        "Mouth OK is the mouth clear after chew next — the mouth cycle cleared for the next bite. Peel the green **mouth clear** on **Chew next** **chew cue** — mesh nest."
       ],
       [
         "tongue",
@@ -1894,7 +1954,27 @@
       [
         "audok",
         "Aud OK",
-        "Aud OK is the space done after place go — auditory space coding finished for this where. Peel the deep **space done** on **Place go** **where cue** — mesh nest."
+        "Aud OK is the space done after place go — auditory space coding finished for this where. Peel **space done**, then tap **loc go** **location cue** that cues the location — done → cue, one nest."
+      ],
+      [
+        "locgo",
+        "Loc go",
+        "Loc go is the location cue after aud OK — a location cued from finished space coding. Peel **location cue**, then tap **map done** **map finish** that finishes the map — cue → finish, one nest."
+      ],
+      [
+        "mapdone",
+        "Map done",
+        "Map done is the map finish after loc go — the auditory map finished for this location. Peel **map finish**, then tap **where done** **where finish** that finishes the where — finish → where, one nest."
+      ],
+      [
+        "wheredone",
+        "Where done",
+        "Where done is the where finish after map done — the where finished on the completed map. Peel **where finish**, then tap **loc OK** **loc clear** that clears the location — finish → clear, one nest."
+      ],
+      [
+        "locok",
+        "Loc OK",
+        "Loc OK is the loc clear after where done — the location cleared for the next where. Peel the deep **loc clear** on **Where done** **where finish** — mesh nest."
       ],
       [
         "nigra",

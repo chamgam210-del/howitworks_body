@@ -71,6 +71,7 @@ function SenseTrail({
     if (next >= 1) {
       const before = useStore.getState()
       const wasBoobooOrHot = before.boobooTrail > 0 || before.hotTrail > 0
+      const wasCold = before.coldTrail > 0
       const finishingPlaylist = !!before.playlist
       onClear()
       const st = useStore.getState()
@@ -80,7 +81,9 @@ function SenseTrail({
         inside: true,
         peelTarget: 1,
         handoff: doneHandoff,
-        ...(finishingPlaylist ? { playlist: null } : {}),
+        ...(finishingPlaylist && before.playlist
+          ? { playlist: { queue: [], done: before.playlist.total, total: before.playlist.total } }
+          : {}),
       })
       setHudPuff('✦ done')
       if (wasBoobooOrHot) {
@@ -89,9 +92,21 @@ function SenseTrail({
           if (cur.boobooTrail <= 0 && cur.hotTrail <= 0) cur.startFeverHelper()
         }, 500)
       }
+      if (wasCold) {
+        window.setTimeout(() => {
+          const cur = useStore.getState()
+          if (cur.coldTrail <= 0) cur.startGoosebumpHelper()
+        }, 500)
+      }
       window.setTimeout(() => {
         if (document.getElementById('hud-breath-puff')?.textContent === '✦ done') setHudPuff('')
       }, 1800)
+      if (finishingPlaylist) {
+        window.setTimeout(() => {
+          const cur = useStore.getState()
+          if (cur.playlist && cur.playlist.queue.length === 0) useStore.setState({ playlist: null })
+        }, 1200)
+      }
       return
     }
     onClear(next)
