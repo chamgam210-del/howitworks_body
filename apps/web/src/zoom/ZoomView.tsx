@@ -16,6 +16,7 @@ import { ZoomHeader, ZoomPanel } from './ZoomPanel'
 import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { WaterStage } from './WaterStage'
+import { DigestHelpers } from './DigestHelpers'
 import { TummyStage } from './TummyStage'
 import { BloodStage } from './BloodStage'
 import { SkinStage } from './SkinStage'
@@ -81,6 +82,10 @@ const CAMS: Record<Stage, Cam> = {
   tummy: { pos: [0.14, 0.12, 4.28], target: [0, 0, 0] },
   pipe: { pos: [-0.15, 0.78, 1.53], target: [0.04, 0.89, 0] },
   stomach: { pos: [0.2, 0.32, 2.65], target: [0.16, 0.52, 0] },
+  gallbladder: { pos: [0.22, 0.12, 3.6], target: [0, -0.05, 0] },
+  bile: { pos: [0, 0, 3.68], target: [0, 0, 0] },
+  pancreas: { pos: [0, 0.25, 4.03], target: [0, 0, 0] },
+  villi: { pos: [0.08, 0.24, 4.1], target: [0, 0, 0] },
   liver: { pos: [-0.23, 0.72, 2.38], target: [-0.3, 0.56, 0] },
   gut: { pos: [0, -0.08, 2.56], target: [0, -0.26, 0] },
   colon: { pos: [0.14, 0, 3.1], target: [0, -0.33, 0] },
@@ -131,6 +136,7 @@ const PULL = 1.2
 const ASPECT: Partial<Record<Stage, number>> = {
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
   ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  pancreas: 1.43, villi: 1.45, gallbladder: 1.24, bile: 1.21,
   sniff: 1.18, breathe: 1.12, chest: 1.13, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
 
@@ -343,6 +349,11 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'ureters':
     case 'bladder':
       return <WaterStage focus={stage} />
+    case 'gallbladder':
+    case 'bile':
+    case 'pancreas':
+    case 'villi':
+      return <DigestHelpers focus={stage} />
     case 'pipe':
     case 'stomach':
     case 'liver':

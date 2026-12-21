@@ -222,6 +222,33 @@ async function experiments() {
   await home()
 }
 
+async function helpers() {
+  await click('Tummy')
+  await stage('tummy')
+  await click('Liver')
+  await stage('liver')
+  await click('Gallbladder')
+  await stage('gallbladder')
+  await click('Squeeze!')
+  await click('Bile')
+  await stage('bile')
+  await click('Split!')
+  await click('Tummy')
+  await stage('tummy')
+  await click('Small intestine')
+  await stage('gut')
+  await click('Pancreas')
+  await stage('pancreas')
+  await click('Send juice')
+  await click('Back one step')
+  await stage('gut')
+  await click('Villi')
+  await stage('villi')
+  await click('Absorb!')
+  await click('Whole body')
+  await home()
+}
+
 async function stride() {
   await click('Legs & feet')
   await stage('legs')
@@ -297,6 +324,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--helpers')) await helpers()
   else if (process.argv.includes('--stride')) await stride()
   else if (process.argv.includes('--blood')) await blood()
   else if (process.argv.includes('--tours')) await tours()
