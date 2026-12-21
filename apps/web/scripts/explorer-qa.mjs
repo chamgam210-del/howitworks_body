@@ -211,6 +211,38 @@ async function experiments() {
   await home()
 }
 
+async function stride() {
+  await click('Legs & feet')
+  await stage('legs')
+  await click('Knee')
+  await stage('knee')
+  await click('Kneecap')
+  await stage('kneecap')
+  await click('Bend')
+  await settled()
+  await click('Stretch')
+  await click('Back one step')
+  await stage('knee')
+  await click('Back one step')
+  await stage('legs')
+  await click('Foot')
+  for (const [key, label, action] of [
+    ['ankle', 'Ankle', 'Point'], ['heel', 'Heel', 'Land'],
+    ['arch', 'Arch', 'Press'], ['toes', 'Toes', 'Wiggle!'],
+  ]) {
+    await stage('foot')
+    await click(label)
+    await stage(key)
+    await click(action)
+    await settled()
+    await page.keyboard.press('Escape')
+    console.log('Foot →', key)
+  }
+  await stage('foot')
+  await click('Whole body')
+  await home()
+}
+
 async function blood() {
   await click('Arms')
   await stage('arm')
@@ -254,6 +286,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--stride')) await stride()
   else if (process.argv.includes('--blood')) await blood()
   else if (process.argv.includes('--tours')) await tours()
   else if (process.argv.includes('--experiments')) await experiments()

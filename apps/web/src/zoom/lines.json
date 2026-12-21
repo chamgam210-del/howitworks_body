@@ -80,5 +80,10 @@
   "whiteCell": "See that germ? Some white blood cells stretch around germs and swallow them to help protect me.",
   "platelet": "Oops, a tiny leak! Platelets stick to the damaged spot and to each other. They help plug the hole.",
   "plasma": "The pale yellow liquid is plasma. It carries blood cells, nutrients and waste around my body.",
-  "marrow": "Inside some of my bones, soft red marrow makes new blood cells. Watch them join the bloodstream!"
+  "marrow": "Inside some of my bones, soft red marrow makes new blood cells. Watch them join the bloodstream!",
+  "heel": "Feel the back of your foot. That's your heel. A squishy pad under the heel bone softens each landing.",
+  "toes": "Wiggle your toes! When I take a step, my big toe presses down to help push me forward.",
+  "arch": "See the curve under my foot? That's my arch. It flattens a little under my weight, then springs back.",
+  "ankle": "My ankle is where my leg meets my foot. It lets me point my toes down and pull them back up.",
+  "kneecap": "My kneecap slides as I bend my knee. It protects the joint and helps my thigh muscles straighten my leg."
 }

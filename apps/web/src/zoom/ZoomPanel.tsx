@@ -53,6 +53,8 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   airSacs: ['Breathe in', 'Breathe out'], capillary: ['Slow down', 'Normal speed'],
   lungs: ['Breathe in', 'Breathe out'], ribs: ['Breathe in', 'Breathe out'], breathe: ['Breathe in', 'Breathe out'],
   arm: ['Flex', 'Stretch'], muscle: ['Flex', 'Stretch'], bone: ['Bend', 'Stretch'],
+  kneecap: ['Bend', 'Stretch'], toes: ['Wiggle!'], ankle: ['Point', 'Lift'],
+  heel: ['Land', 'Lift'], arch: ['Press', 'Release'],
   knee: ['Bend', 'Stretch'], foot: ['Step!'], chew: ['Bite!'], swallow: ['Gulp!'], teeth: ['Chomp!'],
   sniff: ['Sniff!'], smell: ['Sniff!'], poop: ['Again!'], stomach: ['Churn!'],
 }

@@ -109,6 +109,11 @@ const CAMS: Record<Stage, Cam> = {
   armBlood: { pos: [-0.12, 0.3, 3.2], target: [-0.3, 0.28, 0] },
   legs: { pos: [0.35, 0.62, 2.72], target: [0, 0.57, 0.02] },
   knee: { pos: [0.2, 0.06, 3.7], target: [0, 0, 0] },
+  kneecap: { pos: [0.38, 0.11, 2.48], target: [0.13, 0.04, 0] },
+  ankle: { pos: [0.28, 0.24, 3.87], target: [0, 0, 0] },
+  heel: { pos: [0.22, 0.18, 3.74], target: [0, 0, 0] },
+  toes: { pos: [0.11, 3.28, 0.72], target: [0, 0, 0] },
+  arch: { pos: [0.11, 0.47, 3.66], target: [0, 0, 0] },
   foot: { pos: [0.14, 0.18, 3.55], target: [0, 0, 0] },
 }
 
@@ -125,7 +130,7 @@ const PULL = 1.2
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
-  skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
   sniff: 1.18, breathe: 1.12, chest: 1.13, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
 
@@ -373,6 +378,11 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'arm':
       return <ArmStage focus={stage} />
     case 'knee':
+    case 'ankle':
+    case 'heel':
+    case 'arch':
+    case 'toes':
+    case 'kneecap':
     case 'foot':
     case 'legs':
       return <LegsStage focus={stage} />

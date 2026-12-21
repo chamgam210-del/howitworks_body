@@ -25,6 +25,7 @@ export const TOURS = {
   skinTour: { title: 'Skin and hair', icon: 'grip', steps: ['skin', 'barrier', 'hair', 'goosebumps', 'sweat', 'fat', 'touch', 'nail'] },
   hands: { title: 'High five!', icon: 'arm', steps: ['hand', 'finger', 'thumb', 'touch'] },
   signals: { title: 'Brain messages', icon: 'head', steps: ['brain', 'cerebrum', 'neuron', 'spine', 'balance'] },
+  stride: { title: 'Take a step', icon: 'legs', steps: ['knee', 'kneecap', 'foot', 'ankle', 'heel', 'arch', 'toes'] },
   move: { title: 'Bend and jump', icon: 'jump', steps: ['arm', 'armNerve', 'muscle', 'bone', 'armBlood', 'legs', 'knee', 'foot'] },
 } as const satisfies Record<string, { title: string; icon: IconName; steps: readonly Stage[] }>
 export type TourId = keyof typeof TOURS
@@ -123,7 +124,12 @@ export const STAGES: Record<Stage, StageInfo> = {
   armNerve: arm('Arm nerve', 'Nerve', 'Watch the message travel.'),
   legs: layer('bones', 'move')('Legs and feet', 'Legs', 'Tap a knee or a foot.'),
   knee: leg('Knee', 'Knee', 'Bend your knee with mine.'),
-  foot: leg('Foot', 'Foot', 'Watch the heel lift.'),
+  foot: layer('bones', 'stride', 'legs')('Foot', 'Foot', 'Tap the heel, arch, ankle or toes.'),
+  kneecap: layer('bones', 'stride', 'knee')('Kneecap', 'Kneecap', 'Follow the orange bone.'),
+  heel: layer('bones', 'stride', 'foot')('Heel pad', 'Heel', 'Land on the soft pink pad.'),
+  arch: layer('bones', 'stride', 'foot')('Foot arch', 'Arch', 'Watch the curved bridge lower.'),
+  toes: layer('bones', 'stride', 'foot')('Five toes', 'Toes', 'Can you wiggle yours too?'),
+  ankle: layer('bones', 'stride', 'foot')('Ankle joint', 'Ankle', 'Point your toes with me.'),
 }
 
 export function pathTo(s: Stage): Stage[] {
