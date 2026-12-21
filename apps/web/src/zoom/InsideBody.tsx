@@ -34,11 +34,11 @@ export function InsideBody() {
         <group position={[0, -0.209, 0.092]} scale={0.206}>
           <TummyStage focus="tummy" compact />
         </group>
-        <Pin at={[-0.14, 0.235, 0.21]} label="Lungs" side="left" railY={0.36} onTap={() => into('lungs')} />
+        <Pin at={[-0.102, 0.288, 0.21]} label="Lungs" side="left" railY={0.36} onTap={() => into('lungs')} />
         <Pin at={[0.04, 0.166, 0.245]} label="Heart" side="right" railY={0.42} tone="red" onTap={() => into('heart')} />
-        <Pin at={[-0.186, 0.126, 0.17]} label="Ribs" side="left" railY={0.55} tone="blue" onTap={() => into('ribs')} />
+        <Pin at={[-0.184, 0.074, 0.17]} label="Ribs" side="left" railY={0.55} tone="blue" onTap={() => into('ribs')} />
         <Pin at={[0.069, -0.091, 0.13]} label="Stomach" side="right" railY={0.65} tone="orange" onTap={() => into('stomach')} />
-        <Pin at={[-0.069, -0.282, 0.14]} label="Tummy" side="left" railY={0.8} onTap={() => into('tummy')} />
+        <Pin at={[-0.069, -0.282, 0.14]} label="Food trail" side="left" railY={0.8} onTap={() => into('tummy')} />
       </group>
     </group>
   )

@@ -48,6 +48,7 @@
   min-height: 48px; background: #e7f1ff; box-shadow: 0 4px 0 #c5dafa;
   color: #1f509e; padding: 0 13px; white-space: nowrap;
 }
+.zoom .experiment { background: #fff0bb; box-shadow: 0 4px 0 #edbf52; color: #714014; }
 .zoom .zprimary { color: white; background: var(--tool-blue); box-shadow: 0 4px #123e99; }
 .zoom button:disabled { cursor: default; opacity: .46; }
 .tour-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; color: #205bcf; font-size: 17px; font-weight: 600; gap: 8px; }
@@ -76,6 +77,10 @@
   transition: background .14s;
   position: absolute; top: 0; left: 0; padding: 0 18px; min-height: 46px;
   white-space: nowrap; box-shadow: 0 3px 0 #789cb433, 0 5px 15px #14396a1c; transform: translateY(-50%); cursor: default;
+}
+.zoom .zpin:not(.zpin-tap) .zpin-tag {
+  min-height: 30px; padding: 5px 9px; border-radius: 8px; background: #ffffffca;
+  font-size: 15px; box-shadow: none; color: #284564;
 }
 .zpin-left .zpin-tag { transform: translate(-100%, -50%); }
 .zpin-tag b { font-weight: 600; }

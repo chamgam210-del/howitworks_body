@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type lines from './zoom/lines.json'
 
-export type VoiceId = 'kokoro' | 'warm'
+export type VoiceId = 'kid' | 'kokoro' | 'warm'
 export type Line = keyof typeof lines
 
 type Manifest = {
@@ -47,11 +47,12 @@ function loadManifest() {
 
 export async function listVoices(): Promise<{ id: VoiceId; label: string }[]> {
   const m = await loadManifest()
-  return Object.entries(m.voices).map(([id, v]) => ({ id: id as VoiceId, label: v.label }))
+  return [{ id: 'kid', label: 'Milo (kid)' }, ...Object.entries(m.voices).map(([id, v]) => ({ id: id as VoiceId, label: v.label }))]
 }
 
 export function getVoice(): VoiceId {
-  return localStorage.getItem(LS_VOICE) === 'warm' ? 'warm' : 'kokoro'
+  const saved = localStorage.getItem(LS_VOICE)
+  return saved === 'warm' || saved === 'kokoro' ? saved : 'kid'
 }
 
 export function setVoice(id: VoiceId) {
@@ -71,10 +72,15 @@ function play(el: HTMLAudioElement) {
   })
 }
 
-function start(path: string, onEnd?: () => void, onError = onEnd) {
+function start(path: string, onEnd?: () => void, onError = onEnd, classicKid = false) {
   const el = new Audio(path)
   audio = el
   el.muted = useVoice.getState().muted
+  if (classicKid) {
+    // Classic peel has its own WAV library predating the explorer voice.
+    el.preservesPitch = false
+    el.playbackRate = 1.13
+  }
   const finish = (done?: () => void) => {
     if (el !== audio) return
     stopSpeaking()
@@ -95,7 +101,7 @@ async function playKey(key: string, voice: VoiceId, onEnd?: () => void) {
   const m = await loadManifest().catch(() => null)
   if (id !== generation) return
   const path = m?.clips[voice]?.[key] ?? m?.clips.kokoro?.[key]
-  if (path) start('/audio/' + path, onEnd)
+  if (path) start('/audio/' + path, onEnd, onEnd, voice === 'kid')
   else onEnd?.()
 }
 

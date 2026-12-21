@@ -140,9 +140,9 @@ function Settings({ labels, toggleLabels, classic }: { classic: () => void; labe
     <>
       <h3>Milo’s voice</h3>
       <div className="voice-choices">
-        {(['kokoro', 'warm'] as const).map(id => (
+        {(['kid', 'kokoro', 'warm'] as const).map(id => (
           <button key={id} aria-pressed={voice === id} onClick={() => choose(id)}>
-            <Icon name="sound" size={20} /> {id === 'kokoro' ? 'Bright' : 'Warm'}
+            <Icon name="sound" size={20} /> {id === 'kid' ? 'Kid' : id === 'kokoro' ? 'Bright' : 'Warm'}
           </button>
         ))}
       </div>

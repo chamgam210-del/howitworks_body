@@ -50,7 +50,7 @@ export const useZoom = create<ZoomState>((set, get) => {
     tryIt: () => {
       const { tour, path, action } = get()
       const stage = path.at(-1)
-      if (tour || !stage) return
+      if (!stage || tour?.paused || (tour && stage !== 'hand')) return
       set({ action: action + 1 })
       if (useVoice.getState().muted) return
       if (stage === 'heart') lubDub()

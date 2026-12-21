@@ -118,8 +118,8 @@ body[data-pointing="legs"] .body-label[data-part="legs"] .part-chip,
 .dialog-body .round-tool { background: #eef6ff; width: 44px; height: 44px; }
 .dialog-body label { display: flex; align-items: center; justify-content: space-between; min-height: 57px; font-size: 20px; font-weight: 600; border-top: 2px solid #eef5f9; }
 .dialog-body input { accent-color: #235cde; width: 25px; height: 25px; }
-.voice-choices { display: flex; gap: 12px; margin-bottom: 18px; }
-.voice-choices button { flex: 1; padding: 14px; font-size: 18px; background: #e8f5ff; }
+.voice-choices { display: flex; gap: 7px; margin-bottom: 18px; }
+.voice-choices button { flex: 1; padding: 12px 4px; min-height: 48px; font-size: clamp(15px, 4vw, 18px); background: #e8f5ff; }
 .voice-choices button[aria-pressed="true"] { color: white; background: #245ed4; }
 @media (max-width: 830px), (orientation: portrait) {
   .explorer-header { top: max(15px, env(safe-area-inset-top)); left: 5%; right: 5%; }

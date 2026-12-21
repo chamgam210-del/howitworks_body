@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Icon } from '../ui/Icon'
+import { Icon, type IconName } from '../ui/Icon'
 import { SoundButton } from '../ui/BodyExplorer'
 import { speakLine, stopSpeaking, useVoice } from '../narration'
 import { triggerTeachBlink } from '../life'
@@ -7,6 +7,7 @@ import { lines, STAGES, TOURS, type Stage } from './explorer'
 import { useZoom } from './zoomStore'
 
 export function ZoomHeader({ path }: { path: Stage[] }) {
+  const guiding = useZoom(s => !!s.tour)
   const jump = useZoom(s => s.jump)
   const back = useZoom(s => s.back)
   const nav = useRef<HTMLElement>(null!)
@@ -15,8 +16,8 @@ export function ZoomHeader({ path }: { path: Stage[] }) {
   }, [path])
   return (
     <div className="zoom-top">
-      <button type="button" className="round-tool zback" onClick={back} aria-label="Back one step">
-        <Icon name="back" size={22} /> Back
+      <button type="button" className="round-tool zback" onClick={back} aria-label={guiding ? 'Zoom out and leave tour' : 'Back one step'}>
+        <Icon name="back" size={22} /> {guiding ? 'Zoom out' : 'Back'}
       </button>
       <button className="round-tool" aria-label="Whole body" onClick={() => jump(0)}>
         <Icon name="home" size={23} />
@@ -54,18 +55,34 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   sniff: ['Sniff!'], smell: ['Sniff!'], poop: ['Again!'], stomach: ['Churn!'],
 }
 
-function ExploreButtons({ stage }: { stage: Stage }) {
-  const { startTour, into, tryIt } = useZoom.getState()
+const experimentIcons: Partial<Record<Stage, IconName>> = {
+  head: 'blink', neuron: 'spark', spine: 'spark', balance: 'jump', hand: 'grip',
+  finger: 'grip', thumb: 'grip', touch: 'grip', bladder: 'water', ureters: 'water',
+  iris: 'light', lens: 'blink', heart: 'heart', ear: 'sound', eardrum: 'sound', canal: 'sound',
+  lungs: 'chest', diaphragm: 'chest', breathe: 'chest', airway: 'chest', airSacs: 'chest',
+  arm: 'arm', muscle: 'arm', bone: 'arm', knee: 'legs', foot: 'legs', chew: 'feed', teeth: 'feed',
+}
+
+function Experiment({ stage }: { stage: Stage }) {
   const action = useZoom(s => s.action)
   const labels = tryLabels[stage]
-  const button = labels && (labels[action % 2] ?? labels[0])
+  const button = stage === 'head' ? 'Blink!' : labels && (labels[action % 2] ?? labels[0])
+  if (!button) return null
+  return (
+    <button className="zbtn experiment" onClick={stage === 'head' ? triggerTeachBlink : useZoom.getState().tryIt}>
+      <Icon name={experimentIcons[stage] ?? 'replay'} size={21} /> {button}
+    </button>
+  )
+}
+
+function ExploreButtons({ stage }: { stage: Stage }) {
+  const { startTour, into } = useZoom.getState()
   const tourId = STAGES[stage].tour
   const child = inside[stage]
   return (
     <div className="zcard-actions">
-      {stage === 'head' && <button className="zbtn" onClick={triggerTeachBlink}>Blink!</button>}
+      <Experiment stage={stage} />
       {stage === 'tummy' && <button className="zbtn" onClick={() => into('water')}><Icon name="water" size={19} /> Pee trail</button>}
-      {button && <button className="zbtn" onClick={tryIt}>{button}</button>}
       {child && <button className="zbtn" onClick={() => into(child)}><Icon name="inside" size={21} /> Look inside</button>}
       <button className="zbtn zprimary" onClick={() => startTour(tourId)}>
         <Icon name="tour" size={23} /> {tourId === 'feed' ? 'Feed tour' : 'Tour'}
@@ -81,7 +98,7 @@ function TourControls() {
   return (
     <div className="tour-controls">
       <button className="zbtn" disabled={!tour.index} onClick={() => stepTour(-1)} aria-label="Previous tour stop">
-        <Icon name="back" size={18} /> Back
+        <Icon name="back" size={18} /> Previous
       </button>
       <button className="zbtn zprimary" onClick={() => stepTour(1)}>
         {last ? 'Done' : 'Next'} <Icon name={last ? 'check' : 'next'} size={18} />
@@ -157,6 +174,7 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
         <p className="zcard-fact">{lines[stage]}</p>
         {!tour && <p className="zcard-prompt">{info.prompt}</p>}
       </div>
+      {tour && !paused && (stage === 'head' || stage === 'hand') && <Experiment stage={stage} />}
       {tour ? <TourControls /> : <ExploreButtons stage={stage} />}
     </aside>
   )

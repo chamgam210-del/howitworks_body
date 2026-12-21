@@ -23,6 +23,10 @@ const symbols = {
   head: <><path d="M5 16C0 13 1 22 5 21Q6 29 16 29t11-8q5-8 0-5V8H5Z" fill="#ffbf83" stroke="#e87f4c" strokeWidth="1.4"/><path d="M5 16Q0 8 6 7L4 4q4 1 8-1 15-5 16 8l-1 5-5-8q-6 5-15 4Z" fill="#854323" stroke="#703521" strokeWidth="1.6"/><path d="M11 17v1m10-1v1m-8 4q3 3 6 0" stroke="#522b31" strokeWidth="2.2" /></>,
   chest: <><path d="M16 3v9l-6 7m6-7 6 7" stroke="#43a2cc" strokeWidth="4"/><path d="M12 9C6 6-1 27 5 27l6-2q3-1 2-8ZM20 9c6-3 13 18 7 18l-6-2q-3-1-2-8Z" stroke="#eb6379" fill="#ff91a1" strokeWidth="2" /></>,
   tummy: <path d="M12 3v6c0 6 5 4 5 10s-11-2-13 7l4 3c2-8 13 4 19-9C31 7 20 6 19 8c-2 1-2-2-2-5Z" fill="#ff9380" stroke="#ed614c" strokeWidth="2" />,
+  blink: <><path d="M2 16q14-19 28 0-14 19-28 0Z" fill="white"/><circle cx="16" cy="16" r="5" fill="#804122"/><circle cx="15" cy="15" r="1.3" fill="white" stroke="none"/></>,
+  grip: <><path d="M6 15V9q0-4 5-3 3-6 8-1 5-2 6 4 5 1 4 7l-2 8-5 5H11L4 20q-3-6 2-5Z" fill="#ffbf7f" stroke="#a95525" strokeWidth="2"/><path d="M6 15h10q3 5-4 5m0-13v6m6-7v7m6-4v5" stroke="#a95525" strokeWidth="2"/></>,
+  light: <><circle cx="16" cy="16" r="7" fill="#ffcc40" stroke="#d98512"/><path d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2" stroke="#e29010"/></>,
+  spark: <path d="M18 2 5 18h9l-2 12 15-18H17Z" fill="#ffda56" stroke="#d7830a" strokeWidth="2"/>,
   arm: <path d="m4 22 3-15 6-3 5 5-3 4-4-1v6c5-5 11-5 15-1q6 8-5 10Q4 30 4 22Z" stroke="#d97d29" strokeWidth="2" fill="#ffce65"/>,
   legs: <><path d="M6 4h10v14L24 22l-15 2Z" fill="#ffcb92" stroke="#ec9054" strokeWidth="2"/><path d="M6 20q5 3 10-2l12 5v5H6Z" fill="#67c7ff" stroke="#318bd0" strokeWidth="2"/><path d="M6 27h22" stroke="white" strokeWidth="2" /></>,
 } satisfies Record<string, ReactNode>

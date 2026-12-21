@@ -5,17 +5,17 @@ import { launchBrowser, url } from './browser.mjs'
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8').replace(/^\uFEFF/, ''))
 const lines = json('../src/zoom/lines.json')
-for (const voice of ['kokoro', 'warm']) {
+for (const voice of ['kid', 'kokoro', 'warm']) {
   const dir = '../public/audio/zoom/' + voice + '/'
   const cues = json(dir + 'mouth.json')
   for (const key of Object.keys(lines)) {
     assert.ok(statSync(new URL(dir + key + '.mp3', import.meta.url)).size > 1000, key + ' audio')
   }
-  for (const key of ['hello', 'head', 'eye', 'nose', 'mouth', 'chest']) {
+  for (const key of ['hello', 'insideBody', 'head', 'eye', 'nose', 'mouth', 'chest']) {
     assert.ok(cues[key]?.length > 10 && cues[key].some(n => n > 35), key + ' mouth cues')
   }
 }
-console.log('Checked both voices for', Object.keys(lines).length, 'lines')
+console.log('Checked three voices for', Object.keys(lines).length, 'lines')
 const browser = await launchBrowser()
 const page = await browser.newPage({ viewport: { width: 1000, height: 680 } })
 page.setDefaultTimeout(14000)
