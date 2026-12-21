@@ -13,7 +13,7 @@ import './explorer.css'
 const parts = [
   { id: 'head', title: 'Head', x: -0.32, y: 2.44, color: '#9162e8' },
   { id: 'chest', title: 'Chest', x: 0.12, y: 1.79, color: '#f25b70' },
-  { id: 'arm', title: 'Arms', x: -0.42, y: 1.46, color: '#f6982b' },
+  { id: 'arm', title: 'Arms', x: -0.337, y: 1.8, color: '#f6982b' },
   { id: 'tummy', title: 'Tummy', x: 0.11, y: 1.34, color: '#10af8d' },
   { id: 'legs', title: 'Legs & feet', x: -0.18, y: 0.51, color: '#4285ea' },
 ] as const
@@ -219,7 +219,7 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
           <directionalLight position={[-3, 4, -4]} intensity={2.1} color="#ffecbf" />
           <RestingKid />
         </Canvas>
-        {labels && !turning && !talking && !jumping && <PartLabels />}
+        {labels && !turning && !jumping && <PartLabels />}
       </div>
       {jumping ? <JumpMeter /> : (
         <button className="milo-hello" onClick={() => {

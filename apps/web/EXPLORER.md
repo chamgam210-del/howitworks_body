@@ -19,6 +19,8 @@ Run these in apps/web while Vite is serving the application. Set the URL environ
 - `npm run typecheck` and `npm run build` verify TypeScript and production bundling.
 - `npm run test:explorer` checks all three voices, visible face cues, drag, direct model hits, all four back actions, light controls and tour navigation.
 - `npm run test:experiments` exercises the hand, urinary system and breathing layers through their labels and action buttons.
+- `node scripts/explorer-qa.mjs --blood` and `node scripts/explorer-qa.mjs --stride` exercise blood cells, marrow, kneecap, foot details and their controls.
+- `node scripts/blink-qa.mjs` checks blink timing from 10 to 120 frames per second on Node 22.18 or later.
 - `npm run test:feed` waits for the whole bean tour to advance on its own and checks its clips.
 - `npm run test:tours` requires the development server. It walks every tour through the UI and opens any remaining stages directly. Set SHOTS to a directory to capture each layer. Review the frames for occlusion and misplaced labels. This test checks that the app requests audio. It cannot assess intelligibility.
 - `node scripts/zoom-shots.mjs previews 390 844` uses the development server. Set PATHS to a semicolon-separated list of comma-separated paths such as `head;head,eye;tummy,water,bladder`.

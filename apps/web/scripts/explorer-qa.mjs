@@ -60,6 +60,17 @@ async function faceTap(label, id, dx, dy) {
 }
 async function explore() {
   await settled()
+  // Milo invites a tap while he speaks. Keep every route available then.
+  await page.locator('.milo-hello').click()
+  await page.waitForTimeout(350)
+  assert.equal(await page.locator('.part-chip:visible').count(), 5)
+  await click('Head')
+  await stage('head')
+  await click('Blink!')
+  await settled()
+  await click('Whole body')
+  await home()
+  await settled()
   // A deliberate drag turns Milo without entering a part.
   await page.mouse.move(500, 310)
   await page.mouse.down()

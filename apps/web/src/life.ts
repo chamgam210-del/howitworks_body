@@ -21,6 +21,7 @@ export const life = {
   nextBlink: 2,
   blinkT: -1,
   doubleBlink: false,
+  teachingBlink: false,
   gaze: [0, 0] as [number, number],
   gazeGoal: [0, 0] as [number, number],
   nextGaze: 3,
@@ -33,10 +34,11 @@ export const life = {
   soundRipple: 0,
 }
 
-/** R19: one teaching blink (lid tug) when Eyes first focus. */
+/** Deliberately linger with the lids shut so a child can see the blink. */
 export function triggerTeachBlink() {
   life.blinkT = 0
-  life.doubleBlink = true
+  life.teachingBlink = true
+  life.doubleBlink = false
   life.nextBlink = 0
 }
 
@@ -75,9 +77,14 @@ export function updateLife(dt: number, excited: boolean) {
     life.doubleBlink = Math.random() < 0.25
   }
   if (life.blinkT >= 0) {
-    life.blinkT += Math.min(dt, 0.105) / 0.24
-    life.blink = Math.sin(Math.min(life.blinkT, 1) * Math.PI)
+    life.blinkT += Math.min(dt, 0.105) / (life.teachingBlink ? 0.72 : 0.27)
+    const close = life.teachingBlink ? 0.26 : 0.35
+    const open = life.teachingBlink ? 0.63 : 0.47
+    const p = life.blinkT
+    const a = Math.max(0, Math.min(1, p < close ? p / close : (1 - p) / (1 - open)))
+    life.blink = a * a * (3 - 2 * a)
     if (life.blinkT >= 1) {
+      life.teachingBlink = false
       life.blinkT = -1
       life.blink = 0
       life.nextBlink = life.doubleBlink ? 0.12 : 2.5 + Math.random() * 3

@@ -203,18 +203,34 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
   const head = useRef<THREE.Group>(null!)
   const skin = useMemo(skinGeometry, [])
   const greeting = useRef(0)
-  const aim = useRef<[number, number, number]>([0, 0, 0])
+  const aim = useRef({ x: 0, y: 0, until: 0, moved: false })
+  const center = useMemo(() => new THREE.Vector3(), [])
   useEffect(() => {
     const look = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      aim.current = [(e.clientX / innerWidth - 0.5) * 0.58, (0.5 - e.clientY / innerHeight) * 0.36, life.t + 1.6]
+      if (e.pointerType === 'touch' && e.type !== 'pointerdown') return
+      aim.current = { x: e.clientX, y: e.clientY, until: life.t + 1.6, moved: true }
     }
     window.addEventListener('pointermove', look)
-    return () => window.removeEventListener('pointermove', look)
+    window.addEventListener('pointerdown', look)
+    return () => {
+      window.removeEventListener('pointermove', look)
+      window.removeEventListener('pointerdown', look)
+    }
   }, [])
-  useFrame((_, dt) => {
+  useFrame(({ camera, size }, dt) => {
     const calm = useStore.getState().reducedMotion
-    const [x, y, until] = aim.current
+    const target = aim.current
+    if (target.moved) {
+      // The eye line sits high on the home screen and left of the lesson card.
+      // Use the projected face, not the window midpoint, as the gaze origin.
+      head.current.localToWorld(center.set(0, -0.017, 0.26)).project(camera)
+      const dx = (target.x - size.left) / size.width - (1 + center.x) / 2
+      const dy = (1 - center.y) / 2 - (target.y - size.top) / size.height
+      target.x = 0.315 * Math.tanh(dx * 3)
+      target.y = 0.21 * Math.tanh(dy * 3)
+      target.moved = false
+    }
+    const { x, y, until } = target
     if (!calm && until > life.t) {
       life.gazeGoal[0] = x
       life.gazeGoal[1] = y
