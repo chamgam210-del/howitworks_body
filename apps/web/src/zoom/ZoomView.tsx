@@ -17,6 +17,7 @@ import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { WaterStage } from './WaterStage'
 import { TummyStage } from './TummyStage'
+import { SkinStage } from './SkinStage'
 import { HandStage } from './HandStage'
 import { AirSacs } from './AirSacs'
 import { ArmStage } from './ArmStage'
@@ -84,6 +85,13 @@ const CAMS: Record<Stage, Cam> = {
   colon: { pos: [0.14, 0, 3.1], target: [0, -0.33, 0] },
   poop: { pos: [0.06, -0.67, 2.43], target: [0, -1.38, 0] },
   arm: { pos: [0.08, 0.25, 4.45], target: [0, 0, 0] },
+  skin: { pos: [0.22, 0.12, 3.85], target: [0, 0.09, 0] },
+  barrier: { pos: [0, 0.88, 2.65], target: [0, 0.5, 0.02] },
+  hair: { pos: [-0.4, 0.35, 3.15], target: [-0.45, 0.34, 0.09] },
+  goosebumps: { pos: [-0.4, 0.35, 3.15], target: [-0.45, 0.34, 0.09] },
+  sweat: { pos: [0.5, 0.32, 2.98], target: [0.45, 0.29, 0.03] },
+  fat: { pos: [0, -0.29, 2.74], target: [0, -0.65, 0.08] },
+  nail: { pos: [0.2, 0, 3.78], target: [0, 0, 0] },
   hand: { pos: [0.38, 0.06, 4.01], target: [-0.11, 0.02, 0] },
   thumb: { pos: [-1.37, 0.53, 3.81], target: [-0.16, 0.02, 0.11] },
   finger: { pos: [1.86, 0.26, 0.84], target: [0, 0.01, 0.074] },
@@ -109,7 +117,7 @@ const PULL = 1.2
 // Each camera fits its own drawing area. Wide paths need extra horizontal
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
-  insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
   sniff: 1.18, breathe: 1.12, chest: 1.13, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
 
@@ -330,6 +338,14 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'poop':
     case 'tummy':
       return <TummyStage focus={stage} />
+    case 'skin':
+    case 'barrier':
+    case 'sweat':
+    case 'hair':
+    case 'fat':
+    case 'nail':
+    case 'goosebumps':
+      return <SkinStage focus={stage} />
     case 'hand':
     case 'finger':
     case 'thumb':

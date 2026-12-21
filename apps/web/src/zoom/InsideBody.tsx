@@ -18,7 +18,8 @@ export function InsideBody() {
   })
   return (
     <group>
-      <Milo onTap={into} />
+      <Milo onTap={s => into(s === 'arm' ? 'skin' : s)} />
+      <Pin at={[0.44, 1.36, 0.03]} label="Skin" side="right" railY={0.86} onTap={() => into('skin')} />
       <group ref={window} position={[0, 1.49, 0.192]}>
         <mesh position-z={-0.027} scale={[0.292, 0.512, 0.101]}>
           <sphereGeometry args={[1, 36, 28]} />
