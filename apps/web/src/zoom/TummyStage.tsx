@@ -212,11 +212,11 @@ function Bowl() {
   )
 }
 
-export function TummyStage({ focus }: { focus: Digest }) {
+export function TummyStage({ focus, compact = false }: { focus: Digest; compact?: boolean }) {
   const into = useZoom(s => s.into)
   const all = focus === 'tummy'
   const show = (part: Digest) => all || focus === part
-  const go = (part: Digest) => () => { if (all) into(part); else useZoom.getState().tryIt() }
+  const go = (part: Digest) => () => { if (all) into(compact && (part === 'gut' || part === 'colon' || part === 'poop') ? 'tummy' : part); else useZoom.getState().tryIt() }
   return (
     <group>
       {(show('pipe') || focus === 'stomach') && (
@@ -240,7 +240,7 @@ export function TummyStage({ focus }: { focus: Digest }) {
       {focus === 'poop' && <Bowl />}
       {focus === 'gut' && <Droplets kind="nutrients" />}
       {focus === 'colon' && <Droplets kind="water" />}
-      {all && <>
+      {all && !compact && <>
         <Pin at={[0, 0.94, 0.09]} label="Food pipe" side="left" onTap={go('pipe')} />
         <Pin at={[-0.47, 0.55, 0.13]} label="Liver" side="left" onTap={go('liver')} />
         <Pin at={[0.41, 0.58, 0.2]} label="Stomach" side="right" tone="orange" onTap={go('stomach')} />

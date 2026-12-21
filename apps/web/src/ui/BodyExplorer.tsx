@@ -126,7 +126,7 @@ export function SoundButton() {
   )
 }
 
-function Settings({ labels, toggleLabels }: { labels: boolean; toggleLabels: () => void }) {
+function Settings({ labels, toggleLabels, classic }: { classic: () => void; labels: boolean; toggleLabels: () => void }) {
   const [voice, pick] = useState(getVoice)
   const reduced = useStore(s => s.reducedMotion)
   const toggleMotion = useStore(s => s.toggleReducedMotion)
@@ -147,6 +147,7 @@ function Settings({ labels, toggleLabels }: { labels: boolean; toggleLabels: () 
         ))}
       </div>
       <label>Body labels <input type="checkbox" checked={labels} onChange={toggleLabels} /></label>
+      <button className="tour-choice" onClick={classic}><Icon name="inside" /> Classic peel view</button>
       <label>Less motion <input type="checkbox" checked={reduced} onChange={toggleMotion} /></label>
     </>
   )
@@ -186,7 +187,7 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
     stopSpeaking()
     setPanel(null)
   }
-  const inside = () => {
+  const classic = () => {
     close()
     useStore.getState().toggleInside()
   }
@@ -237,11 +238,11 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
         <button className="start-tours" onClick={() => setPanel('tours')}><Icon name="tour" /> Tours</button>
         <button onClick={() => setPanel('feed')}><Icon name="feed" /> Feed</button>
         <button onClick={toggleJump} aria-pressed={jumping}><Icon name="jump" /> {jumping ? 'Rest' : 'Jump!'}</button>
-        <button onClick={inside}><Icon name="inside" /> Inside</button>
+        <button onClick={() => open('insideBody')}><Icon name="inside" /> Inside</button>
       </nav>
       {panel && (
         <ExplorerDialog title={panel === 'settings' ? 'Settings' : panel === 'tours' ? 'Pick a tour' : 'Feed Milo'} onClose={close}>
-          {panel === 'settings' ? <Settings labels={labels} toggleLabels={() => showLabels(!labels)} /> :
+          {panel === 'settings' ? <Settings classic={classic} labels={labels} toggleLabels={() => showLabels(!labels)} /> :
             <TourPicker feed={panel === 'feed'} onClose={close} />}
         </ExplorerDialog>
       )}

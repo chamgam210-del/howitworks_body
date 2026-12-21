@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { updateLife } from '../life'
+import { InsideBody } from './InsideBody'
 import { HeadStage, FaceDetail } from './HeadStage'
 import { EyeFocus, SightStage } from './EyeStage'
 import { NoseFocus, SniffStage } from './NoseStage'
@@ -30,6 +31,7 @@ const CAMS: Record<Stage, Cam> = {
   kidneys: { pos: [0, 0.57, 2.32], target: [0, 0.57, 0] },
   ureters: { pos: [0.12, 0.09, 2.57], target: [0, 0, 0] },
   bladder: { pos: [0.12, -0.65, 2.28], target: [0, -0.78, 0] },
+  insideBody: { pos: [0.02, 1.73, 3.98], target: [0, 1.725, 0] },
   chest: { pos: [0.35, 1.5, 1.55], target: [0.02, 1.52, 0.12] },
   breathe: { pos: [0.1, 0.12, 3.45], target: [0.0, 0.05, 0] },
   airway: { pos: [0.1, 0.36, 2.91], target: [0, 0.36, 0] },
@@ -107,7 +109,7 @@ const PULL = 1.2
 // Each camera fits its own drawing area. Wide paths need extra horizontal
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
-  brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
   sniff: 1.18, breathe: 1.12, chest: 1.13, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
 
@@ -251,6 +253,8 @@ function FirstPaint() {
 function StageModel({ stage }: { stage: Stage }) {
   const into = useZoom((s) => s.into)
   switch (stage) {
+    case 'insideBody':
+      return <InsideBody />
     case 'chest':
       return <ChestStage onPart={(s) => into(s)} />
     case 'breathe':

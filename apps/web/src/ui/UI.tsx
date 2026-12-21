@@ -1245,7 +1245,7 @@ function BodyGhostLandmark({ deep }: { deep: boolean }) {
       className="body-ghost"
       onClick={() => {
         useStore.getState().focusPart('body')
-        useStore.setState({ inside: false, peelTarget: 0.2, handoff: '🧒 Whole body — zoom back anytime.' })
+        useStore.setState({ inside: false, peelTarget: 0, handoff: '🧒 Whole body — zoom back anytime.' })
       }}
       aria-label="Back to whole body"
       title="Whole body landmark"

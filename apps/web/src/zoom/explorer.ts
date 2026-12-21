@@ -45,6 +45,7 @@ export const STAGES: Record<Stage, StageInfo> = {
   kidneys: layer('kidneys', 'water', 'water')('Kidneys', 'Kidneys', 'Watch blood flow in and out.'),
   ureters: layer('kidneys', 'water', 'water')('Ureters', 'Ureters', 'Follow the yellow drops.'),
   bladder: layer('kidneys', 'water', 'water')('Bladder', 'Bladder', 'Try filling and emptying the bladder.'),
+  insideBody: layer('body', 'breathe')('Inside Milo', 'Inside', 'Tap an organ to see what it does.'),
   head: layer('brain', 'head')('Milo’s head', 'Head', 'Tap my face or a label.'),
   brain: layer('brain', 'signals', 'head')('Your brain', 'Brain', 'Pick a part to follow its signals.'),
   cerebrum: layer('brain', 'signals', 'brain')('Cerebrum', 'Cerebrum', 'Tap a fold to find a nerve cell.'),
