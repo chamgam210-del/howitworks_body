@@ -240,6 +240,29 @@ body { background: #bfe9ff; touch-action: none; user-select: none; }
 .ui[data-fever="1"] .hud-item:first-child {
   box-shadow: 0 3px 0 rgba(255, 146, 43, 0.35), 0 0 0 2px rgba(255, 146, 43, 0.35);
 }
+.ui[data-goosebump="1"]::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 48%, rgba(116, 192, 252, 0.18), transparent 64%);
+  animation: goosePulse 1.1s ease-in-out infinite;
+}
+@keyframes goosePulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+.fullday-dots {
+  position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%);
+  display: flex; gap: 6px; pointer-events: none; z-index: 4;
+}
+.fullday-dots i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #dee2e6; border: 2px solid #adb5bd; display: block;
+}
+.fullday-dots i.on { background: #74c0fc; border-color: #339af0; }
+.fullday-dots i.now { background: #ffe066; border-color: #fab005; box-shadow: 0 0 0 2px rgba(250, 176, 5, 0.25); }
 .pin.pin-fav { box-shadow: 0 0 0 3px #ffd43b, 0 4px 0 rgba(0,0,0,.18); }
 .pin.pin-fav::after {
   content: '⭐'; position: absolute; top: -6px; right: -4px; font-size: 14px; line-height: 1;

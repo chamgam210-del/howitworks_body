@@ -44,10 +44,14 @@ function Driver() {
     const st = useStore.getState()
     const prevBeat = life.beatT % 1
     const prevBreath = life.breathT % 1
-    updateLife(dt, st.excite || st.feverWarm > 0.15)
+    updateLife(dt, st.excite || st.feverWarm > 0.15 || st.goosebump > 0.2)
     if (st.feverWarm > 0) {
       const nextWarm = Math.max(0, st.feverWarm - dt * 0.12)
       if (nextWarm !== st.feverWarm) useStore.setState({ feverWarm: nextWarm })
+    }
+    if (st.goosebump > 0) {
+      const nextBump = Math.max(0, st.goosebump - dt * 0.18)
+      if (nextBump !== st.goosebump) useStore.setState({ goosebump: nextBump })
     }
     if (st.sound) {
       const nb = life.beatT % 1

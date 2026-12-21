@@ -48,6 +48,7 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
   const hand = useRef<THREE.Group>(null!)
   const outsideHand = useRef<THREE.Group>(null!)
   const exterior = useRef<THREE.Group>(null!)
+  const gooseGroup = useRef<THREE.Group>(null!)
 
   const m = useMemo(
     () => ({
@@ -152,6 +153,15 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
       hand.current.rotation.x = outHand ? 0.08 + 0.04 * Math.sin(t * 1.2 + side) : f * 0.35
       hand.current.rotation.z = side * (outHand ? 0.06 : -0.04 * f)
     }
+    if (gooseGroup.current) {
+      const g = st.goosebump
+      gooseGroup.current.visible = g > 0.06
+      if (g > 0.06) {
+        const shiver = 1 + 0.04 * Math.sin(t * 14 + side)
+        gooseGroup.current.scale.setScalar(0.85 + 0.35 * g * shiver)
+        gooseGroup.current.position.y = 0.004 * Math.sin(t * 18 + side)
+      }
+    }
 
     const bloodTeach = flexing && st.sub === 'blood'
     const artLink = st.part === 'blood' && st.sub === 'arteries'
@@ -205,6 +215,22 @@ export function Arm({ side, skin, shirt }: { side: 1 | -1; skin: THREE.Material;
         <capsuleGeometry args={[0.09, 0.48, 6, 12]} />
         <primitive object={skin} attach="material" />
       </mesh>
+      {/* R21: cartoon goosebump pebbles after Cold (visible on outside arms). */}
+      <group ref={gooseGroup} visible={false}>
+        {[
+          [0.07, -0.38, 0.1],
+          [-0.06, -0.48, 0.11],
+          [0.05, -0.58, 0.1],
+          [-0.055, -0.68, 0.09],
+          [0.065, -0.44, -0.06],
+          [-0.05, -0.62, -0.05],
+        ].map((p, i) => (
+          <mesh key={'gb' + i} position={p as [number, number, number]} scale={0.55 + (i % 3) * 0.08}>
+            <sphereGeometry args={[0.014, 8, 6]} />
+            <meshStandardMaterial color="#d8e7f5" roughness={0.85} emissive="#a5d8ff" emissiveIntensity={0.18} />
+          </mesh>
+        ))}
+      </group>
       <group ref={outsideHand} position={[side * 0.02, -0.86, 0.16]} rotation={[0.85, side * 0.35, side * -0.15]} visible={false}>
         <mesh position={[0, 0.04, 0]} scale={[1.15, 0.55, 0.42]} raycast={skinRaycast} onClick={armTap} onPointerOver={hover} onPointerOut={unhover}>
           <sphereGeometry args={[0.09, 12, 10]} />

@@ -288,11 +288,8 @@ const TOUR_STAMP: Record<string, string> = {
 }
 
 function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () => void; onFeedPick: () => void }) {
-  const seenJump = useStore((s) => s.seenJump)
-  const seenRest = useStore((s) => s.seenRest)
   const sparkReady = useStore((s) => s.sparkReady)
   const tourHistory = useStore((s) => s.tourHistory)
-  const compareReady = seenJump && seenRest
   if (!open) return null
   const cards: TourCard[] = [
     { id: 'fullday', emoji: '🌅', name: 'Full day', ready: true, onPlay: () => useStore.getState().startFullDayTour() },
@@ -304,7 +301,7 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
       id: 'compare',
       emoji: '⚖️',
       name: 'Compare',
-      ready: compareReady,
+      ready: true,
       onPlay: () => useStore.getState().startCompareTour(),
     },
     {
@@ -4749,6 +4746,7 @@ export function UI() {
   const favoritePart = useStore((s) => s.favoritePart)
   const playlist = useStore((s) => s.playlist)
   const feverWarm = useStore((s) => s.feverWarm)
+  const goosebump = useStore((s) => s.goosebump)
   const tummyFull = useStore((s) => s.tummyFull)
   const actionCoach = useStore((s) => s.actionCoach)
   const tourBusy = useStore(
@@ -4842,6 +4840,7 @@ export function UI() {
       data-chest-coach={chestCoach ? '1' : '0'}
       data-body-outside={!focused && peelTarget < DEEP_PEEL_BODY ? '1' : '0'}
       data-fever={feverWarm > 0.08 ? '1' : '0'}
+      data-goosebump={goosebump > 0.08 ? '1' : '0'}
       data-tummy-full={tummyFull ? '1' : '0'}
       data-deep-zoom={deepZoomLandmark ? '1' : '0'}
       data-celebrate={celebrateBurst ? '1' : '0'}
@@ -5067,6 +5066,17 @@ export function UI() {
               >
                 🎮 <b>Tours</b>
               </button>
+              {playlist ? (
+                <span
+                  className="fullday-dots"
+                  role="status"
+                  aria-label={`Full day ${playlist.done} of ${playlist.total} done`}
+                >
+                  {Array.from({ length: playlist.total }, (_, i) => (
+                    <i key={i} className={i < playlist.done ? 'on' : i === playlist.done ? 'now' : ''} />
+                  ))}
+                </span>
+              ) : null}
               {actionCoach?.near === 'tours' || actionCoach?.near === 'feed' ? (
                 <span className="action-coach" role="status">{actionCoach.text}</span>
               ) : null}

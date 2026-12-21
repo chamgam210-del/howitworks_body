@@ -179,12 +179,15 @@ interface State {
   /** R19: last 3 tours for Tours hub stamp strip. */
   tourHistory: TourKind[]
   /** Full-day playlist: non-null while Combo runs; queue holds upcoming legs. */
-  playlist: { queue: TourKind[] } | null
+  playlist: { queue: TourKind[]; done: number; total: number } | null
   startFullDayTour: () => void
   stopPlaylist: () => void
   /** Mild cartoon warm after Booboo/Hot (decays in Scene). */
   feverWarm: number
   startFeverHelper: () => void
+  /** Mild cartoon arm pebbles after Cold (decays in Scene). */
+  goosebump: number
+  startGoosebumpHelper: () => void
   /** Last tour that focused each part — stamp long-press replay. */
   lastTourByPart: Partial<Record<Part, TourKind>>
   replayTourKind: (kind: TourKind) => void
@@ -310,6 +313,7 @@ export const useStore = create<State>((set, get) => ({
   tourHistory: [],
   playlist: null,
   feverWarm: 0,
+  goosebump: 0,
   lastTourByPart: {},
   actionCoach: null,
   feedCount: 0,
@@ -397,7 +401,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       ...clearOtherTrails({ swallowTrail: 0.02 }),
       feedFood: 'apple',
-      playlist: { queue: ['sip'] },
+      playlist: { queue: ['sip'], done: 0, total: 2 },
       lastTour: 'feed',
       tourHistory: pushTourHistory('feed', get().tourHistory),
       part: 'body',
@@ -418,6 +422,7 @@ export const useStore = create<State>((set, get) => ({
       ...clearOtherTrails({}),
       playlist: null,
       feverWarm: 0,
+      goosebump: 0,
       excite: false,
       handoff: '⏹ Tours stopped — pick another anytime.',
     })
@@ -431,6 +436,16 @@ export const useStore = create<State>((set, get) => ({
       peelTarget: Math.max(get().peelTarget, 0.88),
       // Kid-friendly only — never clinical fever framing.
       handoff: '🧡 Soft warm glow — skin helpers give a gentle hug. Heart ticks a little faster, still cozy.',
+    })
+  },
+  startGoosebumpHelper: () => {
+    get().focusPart('skin')
+    get().setSub('touch')
+    set({
+      goosebump: 1,
+      inside: false,
+      peelTarget: 0.22,
+      handoff: '🧊 Tiny goosebumps — soft pebbles on the arms after cold!',
     })
   },
   replayTourKind: (kind) => {

@@ -101,7 +101,14 @@ export function FeedTrail() {
         peelTarget: tourPeelDepth('kidneys', 'out'),
         inside: true,
         excite: false,
-        playlist: nextLeg && st.playlist ? { queue: q!.slice(1) } : null,
+        playlist:
+          nextLeg && st.playlist
+            ? {
+                queue: q!.slice(1),
+                done: (st.playlist.done ?? 0) + 1,
+                total: st.playlist.total ?? 2,
+              }
+            : null,
       })
       st.focusPart('kidneys')
       st.setSub('out')
