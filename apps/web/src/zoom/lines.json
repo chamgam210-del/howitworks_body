@@ -74,5 +74,11 @@
   "armNerve": "A message zips down my nerve. It tells my muscle to squeeze!",
   "legs": "My legs can bend and spring me up. Watch how my feet help me land.",
   "knee": "My knee bends to cushion a landing. My thigh muscles help me stand up again.",
-  "foot": "Heel first, then toes. My feet roll forward and push off for the next step."
+  "foot": "Heel first, then toes. My feet roll forward and push off for the next step.",
+  "bloodstream": "Let's shrink down and ride in my blood! Tap a red cell, a white cell, or a tiny platelet.",
+  "redCell": "Red blood cells carry oxygen. Watch one pick it up in my lungs and drop it off at a muscle.",
+  "whiteCell": "See that germ? Some white blood cells stretch around germs and swallow them to help protect me.",
+  "platelet": "Oops, a tiny leak! Platelets stick to the damaged spot and to each other. They help plug the hole.",
+  "plasma": "The pale yellow liquid is plasma. It carries blood cells, nutrients and waste around my body.",
+  "marrow": "Inside some of my bones, soft red marrow makes new blood cells. Watch them join the bloodstream!"
 }

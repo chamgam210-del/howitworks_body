@@ -211,6 +211,31 @@ async function experiments() {
   await home()
 }
 
+async function blood() {
+  await click('Arms')
+  await stage('arm')
+  await click('Blood')
+  await stage('armBlood')
+  await click('Blood cells')
+  for (const [part, label, action] of [
+    ['redCell', 'Red cell', 'Deliver!'], ['whiteCell', 'White cell', 'Catch!'],
+    ['platelet', 'Platelet', 'Patch!'], ['plasma', 'Plasma', 'Slow down'],
+    ['marrow', 'Bone marrow', 'Make cells'],
+  ]) {
+    await stage('bloodstream')
+    await click(label)
+    await stage(part)
+    await click(action)
+    await settled()
+    if (part === 'plasma') await click('Speed up')
+    await click('Back one step')
+    console.log('Blood →', part)
+  }
+  await stage('bloodstream')
+  await click('Whole body')
+  await home()
+}
+
 async function feed() {
   await click('Feed')
   await click(/Bean/)
@@ -229,6 +254,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--blood')) await blood()
   else if (process.argv.includes('--tours')) await tours()
   else if (process.argv.includes('--experiments')) await experiments()
   else await explore()

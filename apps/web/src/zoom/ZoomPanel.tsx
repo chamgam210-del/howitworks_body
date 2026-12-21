@@ -42,6 +42,7 @@ const inside: Partial<Record<Stage, Stage>> = {
 }
 
 const tryLabels: Partial<Record<Stage, [string, string?]>> = {
+  redCell: ['Deliver!'], whiteCell: ['Catch!'], platelet: ['Patch!'], plasma: ['Slow down', 'Speed up'], marrow: ['Make cells'],
   balance: ['Wobble!'], neuron: ['Send spark'], spine: ['Send signal'],
   goosebumps: ['Cold', 'Warm'], sweat: ['Sweat!'], hair: ['Grow!'], nail: ['Grow!'], fat: ['Squish!'],
   hand: ['Grip', 'Open'], finger: ['Curl', 'Stretch'], thumb: ['Pinch', 'Open'], touch: ['Press', 'Release'],
@@ -83,6 +84,8 @@ function ExploreButtons({ stage }: { stage: Stage }) {
   return (
     <div className="zcard-actions">
       <Experiment stage={stage} />
+      {(stage === 'armBlood' || stage === 'capillary') && <button className="zbtn" onClick={() => into('bloodstream')}>Blood cells</button>}
+      {(stage === 'bone' || stage === 'bloodstream') && <button className="zbtn" onClick={() => into('marrow')}>Bone marrow</button>}
       {stage === 'hand' && <button className="zbtn" onClick={() => into('nail')}>Fingernail</button>}
       {stage === 'tummy' && <button className="zbtn" onClick={() => into('water')}><Icon name="water" size={19} /> Pee trail</button>}
       {child && <button className="zbtn" onClick={() => into(child)}><Icon name="inside" size={21} /> Look inside</button>}
