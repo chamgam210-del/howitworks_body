@@ -12,6 +12,16 @@ This comparison uses the publishers’ public feature descriptions. It does not 
 | [Learny Land, The Human Body](https://apps.apple.com/us/app/the-human-body-learn-anatomy/id1453160339) follows digestion to waste and zooms into the heart | Can children follow a complete journey and interrupt it? | Feed → Apple or Bean follows 12 stops through poop. Pause and step back mid-tour. Stop returns to the starting layer. Heart has four selectable chambers. |
 | Both use animated systems | Can a child explore without reading a menu first? | No intro screen. One tap to Milo’s head, two to a face feature. A label and the painted part should lead to the same destination. |
 
+## Places to start
+
+| Start here | Try this |
+| --- | --- |
+| Inside → Skin | Select Goosebumps. Switch from cold to warm and watch the tiny muscle pull the hair upright and relax. |
+| Arms → Blood → Blood cells | Tap the red cell to follow oxygen. Follow the green germ into a white cell, then tap Platelet to close a leak. |
+| Legs & feet → Foot | Point the ankle, press the arch, land on the heel pad and wiggle five toes. Open Knee → Kneecap to track a moving bone. |
+| Tummy → Liver → Gallbladder | Follow bile to the small intestine. Select Bile to see a fat drop split. |
+| Tummy → Small intestine | Tap Pancreas to trace digestive juice. Tap Villi to follow sugar into tiny blood vessels. |
+
 ## Regression checks
 
 Run these in apps/web while Vite is serving the application. Set the URL environment variable to its actual address if different from http://localhost:5173/. Set CHROME_PATH to a local Chrome or Chromium executable if needed. Playwright uses software WebGL for repeatable checks.
@@ -20,6 +30,7 @@ Run these in apps/web while Vite is serving the application. Set the URL environ
 - `npm run test:explorer` checks all three voices, visible face cues, drag, direct model hits, all four back actions, light controls and tour navigation.
 - `npm run test:experiments` exercises the hand, urinary system and breathing layers through their labels and action buttons.
 - `node scripts/explorer-qa.mjs --blood` and `node scripts/explorer-qa.mjs --stride` exercise blood cells, marrow, kneecap, foot details and their controls.
+- `node scripts/explorer-qa.mjs --helpers` checks the digestive branches. `node scripts/tour-picker-qa.mjs` checks four screen sizes, including the More tours control and the gallbladder lesson.
 - `node scripts/blink-qa.mjs` checks blink timing from 10 to 120 frames per second on Node 22.18 or later.
 - `npm run test:feed` waits for the whole bean tour to advance on its own and checks its clips.
 - `npm run test:tours` requires the development server. It walks every tour through the UI and opens any remaining stages directly. Set SHOTS to a directory to capture each layer. Review the frames for occlusion and misplaced labels. This test checks that the app requests audio. It cannot assess intelligibility.

@@ -1,11 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { TOURS, type TourId } from '../zoom/explorer'
 import { useZoom } from '../zoom/zoomStore'
 import { Icon } from './Icon'
 
+const family: Partial<Record<TourId, 'senses' | 'food' | 'heart' | 'move'>> = {
+  head: 'senses', smell: 'senses', hear: 'senses', see: 'senses', signals: 'senses',
+  feed: 'food', digestion: 'food', heart: 'heart', bloodTour: 'heart',
+  hands: 'move', stride: 'move', move: 'move',
+}
+
 export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose: () => void }) {
   const [chooseFood, setChooseFood] = useState(feed)
   const start = useZoom(s => s.startTour)
+  const grid = useRef<HTMLDivElement>(null)
+  const [more, setMore] = useState(false)
+  const header = grid.current?.closest('dialog')?.querySelector('header')
+  useEffect(() => {
+    const dialog = grid.current?.closest('dialog')
+    if (!dialog) {
+      setMore(false)
+      return
+    }
+    const check = () => setMore(dialog.scrollTop + dialog.clientHeight < dialog.scrollHeight - 8)
+    const observer = new ResizeObserver(check)
+    observer.observe(dialog)
+    observer.observe(grid.current!)
+    dialog.addEventListener('scroll', check)
+    return () => {
+      observer.disconnect()
+      dialog.removeEventListener('scroll', check)
+    }
+  }, [chooseFood])
   if (chooseFood) {
     return (
       <div className="feed-choice">
@@ -28,11 +54,11 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
     )
   }
   return (
-    <div className="tour-grid">
+    <div ref={grid} className="tour-grid">
       {(Object.keys(TOURS) as TourId[]).map(id => {
         const { icon, title, steps } = TOURS[id]
         return (
-          <button key={id} className="tour-choice" onClick={() => {
+          <button key={id} data-family={family[id]} className="tour-choice" onClick={() => {
             if (id === 'feed') return setChooseFood(true)
             onClose()
             start(id)
@@ -43,6 +69,10 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
           </button>
         )
       })}
+      {more && header && createPortal(<button type="button" className="more-tours" onClick={() => {
+        const dialog = grid.current?.closest('dialog')
+        if (dialog) dialog.scrollBy(0, Math.max(120, dialog.clientHeight - 160))
+      }}>More tours <Icon name="next" size={18} /></button>, header)}
     </div>
   )
 }

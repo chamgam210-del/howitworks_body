@@ -112,6 +112,14 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
   .tour-progress-row { font-size: 15px; gap: 4px; }
   .tour-progress-row progress { height: 6px; }
 }
+@media (max-width: 420px) and (orientation: portrait) {
+  /* The lesson heading already names the part. Leave room for navigation. */
+  .zoom-top .ztrail { display: none; }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .zcard { padding: 10px 12px 14px; font-size: 16px; gap: 7px; max-height: 51dvh; }
+  .zcard h2 { font-size: 21px; }
+}
 @media (max-width: 980px) {
   .zoom .zpin-tag { min-height: 42px; padding: 0 11px; font-size: 15px; }
 }

@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 
 const symbols = {
+  nose: <><path d="M16 4C16 15 6 17 6 23c0 6 10 2 13 4 8 3 12-8 4-9l-2-9" stroke="#cc6f43" fill="#ffbf92" strokeWidth="2" /><path d="M15 25q4-5 7-2" stroke="#9d5039" strokeWidth="2" /><path d="M2 11q6-4 8 0M2 16h4" stroke="#42aacf" strokeWidth="2" /></>,
+  blood: <><ellipse cx="12" cy="13" rx="10" ry="8" fill="#fc5368" stroke="#ba233f" strokeWidth="2"/><ellipse cx="12" cy="13" rx="5" ry="3" fill="#b61b3c" stroke="none"/><circle cx="22" cy="21" r="8" fill="white" stroke="#9866d8" strokeWidth="2"/><path d="M19 19q1 8 6 2" stroke="#9866d8" strokeWidth="4"/></>,
+  brain: <><path d="M16 5Q8 1 7 9 1 11 4 17 0 24 8 25 11 31 16 27 22 31 24 25 32 24 28 17 31 11 25 9 23 1 16 5Z" fill="#ff99bb" stroke="#cf507e" strokeWidth="2"/><path d="M16 5v22M8 10q5 1 3 5m-7 2q4-2 5 2m16-9q-5 1-4 5m7 2q-5-2-6 3" stroke="#cf507e" strokeWidth="2"/></>,
+  skin: <><path d="M3 15h26v13H3Z" fill="#fc9e92" stroke="#df6c63" strokeWidth="2"/><path d="M4 15h24" stroke="#ffc081" strokeWidth="5"/><path d="M12 22Q11 8 6 4m15 17q0-11 5-17" stroke="#824c35" strokeWidth="2.5"/></>,
   water: <><path d="M16 2Q5 16 5 20a11 11 0 0 0 22 0Q27 16 16 2Z" fill="#43bcff" stroke="#1766cb" /><path d="M10 19q-1 4 3 6" stroke="white" /></>,
   back: <path d="M19 6 9 16l10 10M9 16h18" />,
   next: <path d="m13 6 10 10-10 10M5 16h18" />,

@@ -46,7 +46,7 @@ function Gland({ pancreas }: { pancreas: boolean }) {
           <icosahedronGeometry args={[1,3]} />
         </mesh>
       </group>
-      <Pin at={[-0.59,0.08,0.22]} label="Bile store" side="left" />
+      <Pin at={[-0.59,0.08,0.22]} label="Gallbladder" side="left" railY={0.17} />
       <Pin at={[0,0,0.09]} label="Bile duct" side="right" railY={0.28}/>
       <Pin at={[0.55,-0.49,0.15]} label="Intestine" side="right" railY={0.8}/>
     </>}
