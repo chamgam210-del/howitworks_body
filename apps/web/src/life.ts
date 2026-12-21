@@ -7,6 +7,8 @@ const g = (p: number, c: number, w: number) => {
 
 export const life = {
   t: 0,
+  greetAt: 0.28,
+  reactAt: -10,
   breath: 0,
   flow: 0,
   beat: 0,
@@ -38,6 +40,12 @@ export function triggerTeachBlink() {
   life.nextBlink = 0
 }
 
+// A quick squint and grin in response to a tap on the cheek.
+export function delight() {
+  const t = life.t - life.reactAt
+  return t >= 1.2 ? 0 : Math.sin(Math.PI * Math.pow(t / 1.2, 0.6))
+}
+
 export function updateLife(dt: number, excited: boolean) {
   const fr = (globalThis as any).__freeze
   if (fr) {
@@ -67,7 +75,7 @@ export function updateLife(dt: number, excited: boolean) {
     life.doubleBlink = Math.random() < 0.25
   }
   if (life.blinkT >= 0) {
-    life.blinkT += dt / 0.2
+    life.blinkT += Math.min(dt, 0.105) / 0.24
     life.blink = Math.sin(Math.min(life.blinkT, 1) * Math.PI)
     if (life.blinkT >= 1) {
       life.blinkT = -1
@@ -79,8 +87,9 @@ export function updateLife(dt: number, excited: boolean) {
 
   life.nextGaze -= dt
   if (life.nextGaze <= 0) {
-    life.nextGaze = 1.8 + Math.random() * 2.5
-    life.gazeGoal = [(Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.3]
+    const center = Math.abs(life.gazeGoal[0]) > 0.04
+    life.nextGaze = center ? 1.5 + Math.random() : 0.6 + Math.random() * 0.5
+    life.gazeGoal = center ? [0, 0] : [(Math.random() > 0.5 ? 1 : -1) * (0.14 + 0.1 * Math.random()), (Math.random() - 0.5) * 0.3]
   }
   const k = 1 - Math.exp(-dt * 10)
   life.gaze[0] += (life.gazeGoal[0] - life.gaze[0]) * k

@@ -274,20 +274,18 @@ interface State {
   setReading: (r: boolean) => void
 }
 
-const skipWelcome = navigator.webdriver && !location.search.includes('welcome=1')
-
 export const useStore = create<State>((set, get) => ({
-  welcome: !skipWelcome,
+  welcome: location.search.includes('welcome=1'),
   startPlay: () =>
     set({
       welcome: false,
-      faceIntro: true,
-      headCoach: true,
+      faceIntro: false,
+      headCoach: false,
       part: 'body',
       sub: null,
       inside: false,
       peelTarget: 0,
-      handoff: 'Start at the head — tap an eye.',
+      handoff: null,
     }),
   faceIntro: false,
   headCoach: false,

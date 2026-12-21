@@ -1,0 +1,243 @@
+// Exercise the shipping UI, including actual mesh hit tests. No dev globals.
+import assert from 'node:assert/strict'
+import { readFileSync, statSync } from 'node:fs'
+import { launchBrowser, url } from './browser.mjs'
+
+const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8').replace(/^\uFEFF/, ''))
+const lines = json('../src/zoom/lines.json')
+for (const voice of ['kokoro', 'warm']) {
+  const dir = '../public/audio/zoom/' + voice + '/'
+  const cues = json(dir + 'mouth.json')
+  for (const key of Object.keys(lines)) {
+    assert.ok(statSync(new URL(dir + key + '.mp3', import.meta.url)).size > 1000, key + ' audio')
+  }
+  for (const key of ['hello', 'head', 'eye', 'nose', 'mouth', 'chest']) {
+    assert.ok(cues[key]?.length > 10 && cues[key].some(n => n > 35), key + ' mouth cues')
+  }
+}
+console.log('Checked both voices for', Object.keys(lines).length, 'lines')
+const browser = await launchBrowser()
+const page = await browser.newPage({ viewport: { width: 1000, height: 680 } })
+page.setDefaultTimeout(14000)
+const errors = []
+const clips = new Set()
+page.on('pageerror', e => errors.push(e.message))
+page.on('response', r => {
+  if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
+  if (r.url().includes('/audio/zoom/') && r.url().endsWith('.mp3')) clips.add(r.url().split('/').at(-1))
+})
+const btn = name => page.getByRole('button', { name, exact: typeof name === 'string' })
+const click = name => btn(name).click()
+const settled = () => page.waitForTimeout(1220)
+const home = async () => {
+  await page.waitForSelector('.zoom', { state: 'detached' })
+  await page.waitForSelector('.play-space canvas[data-ready]')
+}
+const stage = async id => {
+  await page.waitForSelector('.zoom[data-stage="' + id + '"]:not(.zoom-wait):not(.zoom-out)')
+  assert.equal(await page.locator('.zcard-fact').innerText(), lines[id])
+}
+async function bodyTap(x, y, id) {
+  const b = await page.locator('.play-space').boundingBox()
+  const k = b.height / 3.28
+  await page.mouse.click(b.x + b.width / 2 + k * x, b.y + 0.93 * b.height - k * y)
+  await stage(id)
+  console.log('Body →', id)
+}
+async function faceTap(label, id, dx, dy) {
+  await settled()
+  // Use the moving marker as a landmark, then aim off it at the feature.
+  // A head turning toward the cursor can move an eye by over 30 pixels.
+  const b = await page.locator('.zoom-area').boundingBox()
+  const pin = await page.locator('[data-pin="' + label + '"] .zpin-dot').boundingBox()
+  const x = pin.x + pin.width / 2 + dx * b.height
+  const y = pin.y + pin.height / 2 + dy * b.height
+  const target = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [x, y])
+  assert.equal(target, 'CANVAS', label + ' covered by UI')
+  await page.mouse.click(x, y, { delay: 125 })
+  await stage(id)
+  console.log('Head →', id)
+}
+async function explore() {
+  await settled()
+  // A deliberate drag turns Milo without entering a part.
+  await page.mouse.move(500, 310)
+  await page.mouse.down()
+  await page.mouse.move(627, 310, { steps: 5 })
+  await page.mouse.up()
+  await settled()
+  assert.equal(await page.locator('.zoom').count(), 0)
+  await bodyTap(0, 2.33, 'head')
+  await faceTap('Eyes', 'eye', 0.051, 0.026)
+  await page.locator('.zcard').getByRole('button', { name: 'Look inside' }).click()
+  await stage('sight')
+  await click('Iris')
+  await stage('iris')
+  await click('Dim light')
+  await click('Bright light')
+  await page.keyboard.press('Backspace')
+  await stage('sight')
+  await page.keyboard.press('Escape')
+  await stage('eye')
+  await click('Back one step')
+  await stage('head')
+  await faceTap('Ear', 'ear', -0.019, 0.008)
+  await page.mouse.click(189, 179, { button: 'right' })
+  await stage('head')
+  await faceTap('Nose', 'nose', 0.04, -0.004)
+  await click('Back one step')
+  await stage('head')
+  await faceTap('Mouth', 'mouth', 0.064, 0.002)
+  await click('Whole body')
+  await home()
+  for (const [x, y, part] of [[-0.08, 1.78, 'chest'], [0, 1.38, 'tummy'], [0.415, 1.37, 'arm'], [0.16, 0.37, 'legs']]) {
+    await bodyTap(x, y, part)
+    await click('Back one step')
+    await home()
+  }
+  await click('Head')
+  await stage('head')
+  await click('Ear')
+  await stage('ear')
+  await click('Tour')
+  await click('Pause')
+  await page.waitForTimeout(6100)
+  await stage('ear')
+  await click('Resume')
+  await click('Next')
+  await stage('canal')
+  await click('Previous tour stop')
+  await stage('ear')
+  await click('Stop')
+  await stage('ear')
+  assert.equal(await page.locator('.tour-controls').count(), 0)
+  await click('Whole body')
+  await home()
+}
+
+// Read the route list from the Vite dev server. Enter every stop using the
+// public controls, checking actual narration requests and visible controls.
+async function tours() {
+  const { TOURS, STAGES } = await page.evaluate(async () => {
+    const { TOURS, STAGES } = await import('/src/zoom/explorer.ts')
+    return { TOURS, STAGES }
+  })
+  const seen = new Set()
+  for (const [id, tour] of Object.entries(TOURS)) {
+    await click('Tours')
+    await page.locator('dialog .tour-choice').filter({ hasText: tour.title }).click()
+    if (id === 'feed') await click(/Apple/)
+    for (const [i, key] of tour.steps.entries()) {
+      await stage(key)
+      await settled()
+      seen.add(key)
+      const button = i === tour.steps.length - 1 ? 'Done' : 'Next'
+      const box = await btn(button).boundingBox()
+      assert.ok(box && box.y + box.height <= page.viewportSize().height + 1, key + ' controls offscreen')
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + key + '.png' })
+      await click(button)
+    }
+    await home()
+    console.log(tour.title, 'passed', tour.steps.length)
+  }
+  // Free exploration may include parts outside the guided paths.
+  for (const key of Object.keys(STAGES)) {
+    if (seen.has(key)) continue
+    console.log('Free exploration only:', key)
+    await page.evaluate(async key => {
+      const { pathTo } = await import('/src/zoom/explorer.ts')
+      window.__zoom.getState().open(pathTo(key))
+    }, key)
+    await stage(key)
+    await settled()
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + key + '.png' })
+    await click('Whole body')
+    await home()
+  }
+  for (const key of Object.keys(STAGES)) assert.ok(clips.has(key + '.mp3'), 'Missing audio request for ' + key)
+}
+
+async function experiments() {
+  const check = async (part, label, first, second) => {
+    await click(label)
+    await stage(part)
+    await click(first)
+    await settled()
+    await click(second)
+    await settled()
+    await click('Back one step')
+  }
+  await click('Arms')
+  await stage('arm')
+  await click('Hand')
+  await stage('hand')
+  await click('Grip')
+  await settled()
+  await click('Open')
+  await check('finger', 'Fingers', 'Curl', 'Stretch')
+  await check('thumb', 'Thumb', 'Pinch', 'Open')
+  await check('touch', 'Touch', 'Press', 'Release')
+  await stage('hand')
+  await click('Whole body')
+  await home()
+  await click('Tummy')
+  await stage('tummy')
+  await click('Pee trail')
+  await stage('water')
+  await click('Kidneys')
+  await stage('kidneys')
+  await click('Back one step')
+  await click('Ureters')
+  await stage('ureters')
+  await click('Send drops')
+  await click('Back one step')
+  await check('bladder', 'Bladder', 'Fill', 'Empty')
+  await stage('water')
+  await click('Whole body')
+  await home()
+  await click('Chest')
+  await stage('chest')
+  await page.locator('.zcard').getByRole('button', { name: 'Look inside' }).click()
+  await stage('breathe')
+  await check('diaphragm', 'Diaphragm', 'Breathe in', 'Breathe out')
+  await click('The lungs')
+  await stage('lungs')
+  await check('airway', 'Windpipe', 'Breathe in', 'Breathe out')
+  await click('Air sacs')
+  await stage('airSacs')
+  await check('capillary', 'Capillary', 'Slow down', 'Normal speed')
+  await stage('airSacs')
+  await click('Whole body')
+  await home()
+}
+
+async function feed() {
+  await click('Feed')
+  await click(/Bean/)
+  const steps = ['mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'tummy', 'pipe', 'stomach', 'gut', 'colon', 'poop']
+  for (const id of steps) {
+    await stage(id)
+    console.log('Feed →', id)
+  }
+  await page.waitForTimeout(1100)
+  for (const id of steps) assert.ok(clips.has(id + '.mp3'), id + ' clip was never served')
+  await click('Done')
+  await home()
+}
+
+try {
+  await page.goto(url)
+  await home()
+  if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--tours')) await tours()
+  else if (process.argv.includes('--experiments')) await experiments()
+  else await explore()
+  assert.deepEqual(errors, [])
+  console.log('Passed with', clips.size, 'different narration clips')
+} catch (error) {
+  console.error('Current stage:', await page.locator('.zoom').first().evaluate(el => el.dataset.stage, null, { timeout: 500 }).catch(() => 'body'), errors)
+  if (process.env.ERROR_SHOT) await page.screenshot({ path: process.env.ERROR_SHOT })
+  throw error
+} finally {
+  await browser.close()
+}

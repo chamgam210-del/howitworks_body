@@ -1,59 +1,98 @@
+import './zoom.css'
 import * as THREE from 'three'
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, OrbitControls } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { updateLife } from '../life'
-import { HeadStage } from './HeadStage'
-import { EyeFocus, EyeStage, SightStage } from './EyeStage'
-import { NoseFocus, NoseStage, SniffStage } from './NoseStage'
-import { ChewStage, MouthFocus, MouthStage } from './MouthStage'
+import { HeadStage, FaceDetail } from './HeadStage'
+import { EyeFocus, SightStage } from './EyeStage'
+import { NoseFocus, SniffStage } from './NoseStage'
+import { ChewStage, MouthFocus } from './MouthStage'
 import { EarFocus, EarStage } from './EarStage'
-import { speak, stopSpeaking } from '../narration'
+import { useStore } from '../store'
+import { ZoomHeader, ZoomPanel } from './ZoomPanel'
 import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
+import { WaterStage } from './WaterStage'
 import { TummyStage } from './TummyStage'
+import { HandStage } from './HandStage'
+import { AirSacs } from './AirSacs'
 import { ArmStage } from './ArmStage'
 import { LegsStage } from './LegsStage'
+import { BrainStage } from './BrainStage'
 import { inkTree, PinLabels, PinProjector } from './kit'
 
 interface Cam { pos: [number, number, number]; target: [number, number, number] }
 
 const CAMS: Record<Stage, Cam> = {
+  water: { pos: [0.12, 0, 4.52], target: [0, -0.1, 0] },
+  kidneys: { pos: [0, 0.57, 2.32], target: [0, 0.57, 0] },
+  ureters: { pos: [0.12, 0.09, 2.57], target: [0, 0, 0] },
+  bladder: { pos: [0.12, -0.65, 2.28], target: [0, -0.78, 0] },
   chest: { pos: [0.35, 1.5, 1.55], target: [0.02, 1.52, 0.12] },
-  breathe: { pos: [0.1, 0.12, 2.7], target: [0.0, 0.05, 0] },
-  ribs: { pos: [-0.35, 0.25, 1.45], target: [-0.2, 0.2, 0] },
-  lungs: { pos: [-0.25, 0.08, 1.35], target: [-0.25, 0.05, 0] },
+  breathe: { pos: [0.1, 0.12, 3.45], target: [0.0, 0.05, 0] },
+  airway: { pos: [0.1, 0.36, 2.91], target: [0, 0.36, 0] },
+  airSacs: { pos: [0.12, 0.14, 3.58], target: [0, 0.12, 0] },
+  capillary: { pos: [0.2, -0.25, 2.31], target: [0, -0.34, 0.19] },
+  diaphragm: { pos: [0.16, -0.45, 3.16], target: [0, -0.19, 0] },
+  ribs: { pos: [-1.26, 0.32, 3.12], target: [0, 0.06, 0] },
+  lungs: { pos: [-0.25, 0.08, 3.31], target: [0, 0.06, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
-  head: { pos: [0.58, 0.09, 0.84], target: [0.0, 0.02, 0.02] },
-  eye: { pos: [0.28, 0.1, 1.05], target: [0.02, 0.03, 0.16] },
-  sight: { pos: [0.05, 0.18, 2.55], target: [-0.08, 0.0, 0] },
-  cornea: { pos: [-0.7, 0.15, 1.15], target: [-0.45, 0.0, 0] },
-  iris: { pos: [-0.25, 0.12, 1.05], target: [-0.2, 0.0, 0] },
-  lens: { pos: [0.0, 0.12, 1.05], target: [0.0, 0.0, 0] },
-  retina: { pos: [0.25, 0.18, 1.2], target: [0.15, 0.0, 0] },
-  optic: { pos: [0.85, 0.2, 1.15], target: [1.0, 0.08, 0] },
-  nose: { pos: [0.18, -0.02, 0.92], target: [0.02, -0.06, 0.26] },
-  sniff: { pos: [0.16, 0.28, 3.15], target: [0.02, 0.22, 0] },
+  head: { pos: [0.15, 0.035, 2.14], target: [0, -0.055, 0] },
+  brain: { pos: [0.42, 0.3, 4.15], target: [0, -0.12, 0] },
+  cerebrum: { pos: [0.83, 0.49, 3.28], target: [0, 0.11, 0] },
+  balance: { pos: [0.06, 0.09, 3.45], target: [0, -0.03, 0] },
+  spine: { pos: [0.53, 0.59, 4.12], target: [0, 0.08, 0] },
+  neuron: { pos: [0.05, 0.16, 3.34], target: [-0.07, 0, 0] },
+  eye: { pos: [0.05, 0.03, 1.12], target: [0, -0.01, 0.24] },
+  sight: { pos: [0.26, 0.18, 4.23], target: [0.07, 0.0, 0] },
+  cornea: { pos: [-0.93, 0.13, 2.34], target: [-0.69, 0, 0] },
+  iris: { pos: [0.0, 0.0, 2.95], target: [0, 0, 0] },
+  lens: { pos: [-0.06, 0.16, 2.2], target: [-0.24, 0, 0] },
+  retina: { pos: [0.52, 0.18, 2.52], target: [0.58, 0, 0] },
+  optic: { pos: [0.85, 0.2, 2.26], target: [1.0, 0.08, 0] },
+  nose: { pos: [0.15, -0.04, 1.03], target: [0, -0.07, 0.25] },
+  sniff: { pos: [0.16, 0.42, 3.84], target: [0.02, 0.4, 0] },
   holes: { pos: [-0.35, -0.15, 1.35], target: [-0.42, -0.28, 0] },
   passage: { pos: [0.05, 0.08, 1.35], target: [-0.08, 0.02, 0] },
   smell: { pos: [0.08, 0.02, 1.35], target: [0.02, -0.04, 0] },
   scent: { pos: [0.32, 0.62, 2.35], target: [0.28, 0.48, 0] },
-  mouth: { pos: [0.16, -0.1, 0.86], target: [0.02, -0.1, 0.22] },
-  chew: { pos: [0.05, 0.05, 2.15], target: [0.0, 0.0, 0] },
-  teeth: { pos: [-0.3, 0.08, 1.2], target: [-0.28, 0.04, 0] },
+  mouth: { pos: [0.09, -0.23, 0.92], target: [0, -0.16, 0.23] },
+  chew: { pos: [0.05, 0.05, 2.84], target: [0.0, 0.0, 0] },
+  teeth: { pos: [-0.3, 0.08, 1.5], target: [-0.28, 0.04, 0] },
   tongue: { pos: [0.0, 0.02, 1.2], target: [0.05, 0.0, 0] },
-  spit: { pos: [0.05, 0.12, 1.1], target: [0.05, 0.06, 0] },
-  swallow: { pos: [0.45, -0.15, 1.25], target: [0.5, -0.28, 0] },
+  spit: { pos: [-0.32, 0.13, 1.42], target: [-0.33, 0.058, 0.13] },
+  swallow: { pos: [0.45, -0.15, 1.93], target: [0.5, -0.28, 0] },
   ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
   canal: { pos: [-0.45, 0.95, 3.7], target: [0.0, -0.05, -0.1] },
   eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
   ossicles: { pos: [0.55, 0.45, 3.35], target: [0.55, 0.14, 0] },
   cochlea: { pos: [0.05, 0.35, 2.9], target: [0.05, 0.0, 0] },
   nerve: { pos: [0.2, 0.55, 3.15], target: [0.15, 0.1, 0] },
-  tummy: { pos: [0.12, 1.18, 2.55], target: [0.0, 1.12, 0.1] },
-  arm: { pos: [0.95, 1.35, 1.7], target: [0.55, 1.28, 0.05] },
-  legs: { pos: [0.35, 0.62, 2.15], target: [0.0, 0.55, 0.02] },
+  rightAtrium: { pos: [-0.35, 0.15, 2.95], target: [-0.39, -0.03, 0.46] },
+  rightVentricle: { pos: [-0.12, -0.26, 2.86], target: [-0.32, -0.53, 0.44] },
+  leftAtrium: { pos: [0.53, 0.17, 2.94], target: [0.32, 0.04, 0.44] },
+  leftVentricle: { pos: [0.33, -0.3, 2.86], target: [0.21, -0.52, 0.44] },
+  tummy: { pos: [0.14, 0.12, 4.28], target: [0, 0, 0] },
+  pipe: { pos: [-0.15, 0.78, 1.53], target: [0.04, 0.89, 0] },
+  stomach: { pos: [0.2, 0.32, 2.65], target: [0.16, 0.52, 0] },
+  liver: { pos: [-0.23, 0.72, 2.38], target: [-0.3, 0.56, 0] },
+  gut: { pos: [0, -0.08, 2.56], target: [0, -0.26, 0] },
+  colon: { pos: [0.14, 0, 3.1], target: [0, -0.33, 0] },
+  poop: { pos: [0.06, -0.67, 2.43], target: [0, -1.38, 0] },
+  arm: { pos: [0.08, 0.25, 4.45], target: [0, 0, 0] },
+  hand: { pos: [0.38, 0.06, 4.01], target: [-0.11, 0.02, 0] },
+  thumb: { pos: [-1.37, 0.53, 3.81], target: [-0.16, 0.02, 0.11] },
+  finger: { pos: [1.86, 0.26, 0.84], target: [0, 0.01, 0.074] },
+  touch: { pos: [0.1, 0.38, 3.36], target: [0, 0.21, 0] },
+  muscle: { pos: [-0.2, 0.2, 2.85], target: [-0.3, 0.32, 0] },
+  bone: { pos: [-0.3, 0.06, 2.75], target: [-0.18, -0.35, 0] },
+  armNerve: { pos: [-0.36, 0.3, 3.2], target: [-0.3, 0.28, 0] },
+  armBlood: { pos: [-0.12, 0.3, 3.2], target: [-0.3, 0.28, 0] },
+  legs: { pos: [0.35, 0.62, 2.72], target: [0, 0.57, 0.02] },
+  knee: { pos: [0.2, 0.06, 3.7], target: [0, 0, 0] },
+  foot: { pos: [0.14, 0.18, 3.55], target: [0, 0, 0] },
 }
 
 /** Ease that arrives, leans a little past the rest pose, then settles. */
@@ -65,8 +104,12 @@ function easeOutBack(u: number) {
 
 const PULL = 1.2
 
-/** How far each view slides left to clear the card (1 = full). Faces need room for labels on their left. */
-const SHIFT: Partial<Record<Stage, number>> = { head: 0.05, sight: 1.45, optic: 1.35, retina: 1.2 }
+// Each camera fits its own drawing area. Wide paths need extra horizontal
+// room on phones, while the cards and navigation live outside this viewport.
+const ASPECT: Partial<Record<Stage, number>> = {
+  brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  sniff: 1.18, breathe: 1.12, chest: 1.13, arm: 1.2, tummy: 1.08, legs: 1.03,
+}
 
 function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
   const controls = useRef<any>(null)
@@ -96,9 +139,12 @@ function Rig({ stage, leaving }: { stage: Stage; leaving: boolean }) {
     const c = controls.current
     if (!c) return
     const { width: w, height: h } = state.size
-    const side = w > 760 && w > h
-    camera.setViewOffset(w, h, side ? Math.min(180, w * 0.13) * (SHIFT[stage] ?? 1) : 0, side ? 0 : h * 0.14, w, h)
-    const step = Math.min(dt, 0.05)
+    const zoom = Math.min(1, w / h / (ASPECT[stage] ?? 0.93))
+    if (camera.zoom !== zoom) {
+      camera.zoom = zoom
+      camera.updateProjectionMatrix()
+    }
+    const step = useStore.getState().reducedMotion ? 1 : Math.min(dt, 0.12)
     if (goal.current.mode === 'in' && goal.current.t < 1) {
       goal.current.t = Math.min(1, goal.current.t + step / 0.72)
       const distK = PULL + (1 - PULL) * easeOutBack(goal.current.t)
@@ -137,7 +183,7 @@ function Enter({ children, leaving }: { children: ReactNode; leaving: boolean })
   const t = useRef(0)
   const outT = useRef(0)
   useFrame((_, dt) => {
-    const step = Math.min(dt, 0.05)
+    const step = useStore.getState().reducedMotion ? 1 : Math.min(dt, 0.12)
     if (leaving) {
       outT.current = Math.min(1, outT.current + step / 0.36)
       g.current.scale.setScalar(1 - 0.05 * outT.current * outT.current)
@@ -154,10 +200,25 @@ function Enter({ children, leaving }: { children: ReactNode; leaving: boolean })
 }
 
 /** The body clock pauses while a zoom is open, so the close-up keeps blink and breath going. */
-function LifeClock() {
-  useFrame((_, dt) => {
-    updateLife(Math.min(dt, 0.05), false)
-  })
+function LifeClock({ stage, onSlow }: { stage: Stage; onSlow: () => void }) {
+  const last = useRef(0)
+  const t = useRef(0)
+  const samples = useRef({ n: 0, slow: 0 })
+  useFrame(({ clock }, dt) => {
+    const step = Math.min(dt, 0.2)
+    const action = useZoom.getState().action
+    if (action !== last.current) {
+      last.current = action
+      if (stage !== 'capillary' && stage !== 'airSacs') t.current = 0
+    }
+    // Keep gas exchange continuous when switching between normal and slow motion.
+    t.current += step * (stage === 'capillary' && action % 2 ? 0.37 : 1)
+    clock.elapsedTime = t.current
+    updateLife(step, false)
+    const s = samples.current
+    if (s.n >= 5 && dt > 0.055) s.slow++
+    if (++s.n === 23 && s.slow >= 12) onSlow()
+  }, -100)
   return null
 }
 
@@ -194,15 +255,30 @@ function StageModel({ stage }: { stage: Stage }) {
       return <ChestStage onPart={(s) => into(s)} />
     case 'breathe':
       return <BreatheStage onPart={(s) => into(s)} />
+    case 'airSacs':
+    case 'capillary':
+      return <AirSacs detail={stage === 'capillary'} />
+    case 'airway':
+    case 'diaphragm':
     case 'ribs':
     case 'lungs':
       return <ChestFocus part={stage} />
+    case 'rightAtrium':
+    case 'rightVentricle':
+    case 'leftAtrium':
+    case 'leftVentricle':
     case 'heart':
-      return <HeartStage />
+      return <HeartStage focus={stage} />
     case 'head':
-      return <HeadStage onEye={() => into('eye')} onEar={() => into('ear')} onNose={() => into('nose')} onMouth={() => into('mouth')} />
+      return <HeadStage onPart={into} />
+    case 'brain':
+    case 'cerebrum':
+    case 'spine':
+    case 'neuron':
+    case 'balance':
+      return <BrainStage focus={stage} />
     case 'eye':
-      return <EyeStage onPart={(s) => into(s)} />
+      return <FaceDetail part={stage} onPart={into} />
     case 'sight':
       return <SightStage onPart={(s) => into(s)} />
     case 'cornea':
@@ -212,7 +288,7 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'optic':
       return <EyeFocus part={stage} />
     case 'nose':
-      return <NoseStage onPart={(s) => into(s)} />
+      return <FaceDetail part={stage} onPart={into} />
     case 'sniff':
       return <SniffStage onPart={(s) => into(s)} />
     case 'holes':
@@ -221,7 +297,7 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'scent':
       return <NoseFocus part={stage} />
     case 'mouth':
-      return <MouthStage onPart={(s) => into(s)} />
+      return <FaceDetail part={stage} onPart={into} />
     case 'chew':
       return <ChewStage onPart={(s) => into(s)} />
     case 'teeth':
@@ -237,12 +313,34 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'cochlea':
     case 'nerve':
       return <EarFocus part={stage} />
+    case 'water':
+    case 'kidneys':
+    case 'ureters':
+    case 'bladder':
+      return <WaterStage focus={stage} />
+    case 'pipe':
+    case 'stomach':
+    case 'liver':
+    case 'gut':
+    case 'colon':
+    case 'poop':
     case 'tummy':
-      return <TummyStage />
+      return <TummyStage focus={stage} />
+    case 'hand':
+    case 'finger':
+    case 'thumb':
+    case 'touch':
+      return <HandStage focus={stage} />
+    case 'muscle':
+    case 'bone':
+    case 'armBlood':
+    case 'armNerve':
     case 'arm':
-      return <ArmStage />
+      return <ArmStage focus={stage} />
+    case 'knee':
+    case 'foot':
     case 'legs':
-      return <LegsStage />
+      return <LegsStage focus={stage} />
     default:
       return null
   }
@@ -253,226 +351,67 @@ function themeOf(s: Stage) {
   if (s === 'nose' || s === 'sniff' || s === 'holes' || s === 'passage' || s === 'smell' || s === 'scent') return 'mint'
   if (s === 'eye' || s === 'sight' || s === 'cornea' || s === 'iris' || s === 'lens' || s === 'retina' || s === 'optic') return 'lilac'
   const p = STAGES[s].part
-  if (p === 'heart' || p === 'lungs') return 'rose'
+  if (p === 'blood' || p === 'heart' || p === 'lungs') return 'rose'
   if (p === 'tummy') return 'lemon'
   if (p === 'arm') return 'lilac'
   if (s === 'legs') return 'sky'
   return 'sky'
 }
 
-function Trail({ path }: { path: Stage[] }) {
-  const jump = useZoom((s) => s.jump)
-  return (
-    <nav className="ztrail" aria-label="Zoom steps">
-      <button type="button" className="ztrail-step done" onClick={() => jump(0)}>
-        <span>🧒</span> Whole body
-      </button>
-      {path.map((s, i) => {
-        const last = i === path.length - 1
-        return (
-          <span key={s} className="ztrail-pair">
-            <i className="ztrail-arrow" aria-hidden>›</i>
-            <button
-              type="button"
-              className={'ztrail-step' + (last ? ' current' : ' done')}
-              onClick={() => !last && jump(i + 1)}
-              aria-current={last ? 'step' : undefined}
-            >
-              <span>{STAGES[s].emoji}</span> {STAGES[s].crumb}
-            </button>
-          </span>
-        )
-      })}
-    </nav>
-  )
-}
-
 export function ZoomView() {
-  const path = useZoom((s) => s.path)
-  const painted = useZoom((s) => s.painted)
-  const back = useZoom((s) => s.back)
-  const into = useZoom((s) => s.into)
-  const stage = path[path.length - 1]
+  const path = useZoom(s => s.path)
+  const painted = useZoom(s => s.painted)
+  const paused = useZoom(s => !!s.tour?.paused)
+  const stage = path.at(-1)
   const [held, setHeld] = useState<Stage | undefined>(stage)
-  const [leaving, setLeaving] = useState(false)
-  const [tourStep, setTourStep] = useState<number | null>(null)
+  const reduced = useStore(s => s.reducedMotion)
+  const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.6))
   useEffect(() => {
     if (stage) {
       setHeld(stage)
-      setLeaving(false)
       return
     }
     if (!held) return
-    setLeaving(true)
-    const id = window.setTimeout(() => {
-      setHeld(undefined)
-      setLeaving(false)
-    }, 380)
+    const id = window.setTimeout(() => setHeld(undefined), reduced ? 0 : 270)
     return () => window.clearTimeout(id)
-  }, [stage, held])
-  const narration: Partial<Record<Stage, [string, string | null]>> = {
-    head: ['head', null],
-    chest: ['lungs', 'chest'],
-    breathe: ['lungs', 'breathe'],
-    ribs: ['lungs', 'ribs'],
-    lungs: ['lungs', 'fill'],
-    heart: ['heart', 'pump'],
-    eye: ['eye', null],
-    sight: ['eye', null],
-    cornea: ['eye', 'cornea'],
-    iris: ['eye', 'iris'],
-    lens: ['eye', 'lens'],
-    retina: ['eye', 'retina'],
-    optic: ['eye', 'opticnerve'],
-    nose: ['nose', null],
-    sniff: ['nose', null],
-    holes: ['nose', 'holes'],
-    passage: ['nose', 'passage'],
-    smell: ['nose', 'smell'],
-    scent: ['nose', 'scent'],
-    mouth: ['mouth', null],
-    chew: ['mouth', null],
-    teeth: ['mouth', 'teeth'],
-    tongue: ['mouth', 'tongue'],
-    spit: ['mouth', 'saliva'],
-    swallow: ['mouth', 'swallow'],
-    ear: ['ears', null],
-    canal: ['ears', 'outer'],
-    eardrum: ['ears', 'drum'],
-    ossicles: ['ears', 'ossicles'],
-    cochlea: ['ears', 'cochlea'],
-    nerve: ['ears', 'brain'],
-    tummy: ['tummy', null],
-    arm: ['arm', null],
-  }
-  const headTour: { line: string; clip: [string, string | null] }[] = [
-    { line: 'This is the same boy. Watch his face.', clip: ['head', null] },
-    { line: 'His eyes blink and look around.', clip: ['head', 'eyes'] },
-    { line: 'His nose lets air in, and he can smell.', clip: ['head', 'nose'] },
-    { line: 'His mouth smiles, talks, and chews.', clip: ['head', 'mouth'] },
-    { line: 'His ears catch sounds on both sides.', clip: ['head', 'ears'] },
-    { line: 'The little window shows his bright brain.', clip: ['head', 'brain'] },
-  ]
-  useEffect(() => {
-    setTourStep(null)
-  }, [stage])
-  useEffect(() => {
-    if (tourStep != null) return
-    const clip = stage ? narration[stage] : undefined
-    if (!clip) return
-    void speak(clip[0], clip[1])
-    return () => stopSpeaking()
-  }, [stage, tourStep])
-  useEffect(() => {
-    if (tourStep == null) return
-    const step = headTour[tourStep]
-    if (!step) return
-    void speak(step.clip[0], step.clip[1])
-    return () => stopSpeaking()
-  }, [tourStep])
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') back()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [back])
+  }, [stage, held, reduced])
   const shown = stage ?? held
   if (!shown) return null
-  const info = STAGES[shown]
   return (
-    <div className={'zoom' + (leaving ? ' zoom-out' : '') + (painted ? '' : ' zoom-wait')} data-stage={shown} data-theme={themeOf(shown)}>
-      <div className="zbokeh" aria-hidden>
-        {Array.from({ length: 9 }, (_, i) => (
-          <i key={i} />
-        ))}
+    <div className={'zoom' + (!stage ? ' zoom-out' : painted ? '' : ' zoom-wait')}
+      data-stage={shown} data-paused={paused} data-reduced={reduced} data-theme={themeOf(shown)}>
+      <ZoomHeader path={path} />
+      <div className="zoom-area">
+        <Canvas
+          className="zoom-canvas"
+          dpr={dpr}
+          frameloop={paused && painted ? 'never' : 'always'}
+          camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
+          gl={{ antialias: true, alpha: true }}
+          onCreated={({ gl, scene, camera }) => {
+            if (import.meta.env.DEV) Object.assign(window, { __zscene: scene, __zcam: camera, __zgl: gl })
+            gl.localClippingEnabled = true
+            gl.toneMapping = THREE.ACESFilmicToneMapping
+            gl.toneMappingExposure = 1
+          }}
+        >
+          <hemisphereLight args={['#fff6ea', '#cbd7ff', 1.68]} />
+          <directionalLight position={[3, 5, 6]} intensity={2.2} color="#fff1e0" />
+          <directionalLight position={[-4, 2.4, 3]} intensity={0.9} color="#d6e2ff" />
+          <LifeClock key={shown} stage={shown} onSlow={() => setDpr(d => Math.max(0.83, d * 0.77))} />
+          <Inker stage={shown} />
+          <Rig stage={shown} leaving={!stage} />
+          <Suspense fallback={null}>
+            <Enter key={shown} leaving={!stage}>
+              <StageModel stage={shown} />
+            </Enter>
+            <FirstPaint />
+          </Suspense>
+          <PinProjector />
+        </Canvas>
+        <PinLabels />
       </div>
-      <Canvas
-        className="zoom-canvas"
-        dpr={[1, 2]}
-        camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        onCreated={({ gl, scene, camera }) => {
-          if (import.meta.env.DEV) (window as any).__zscene = scene
-          if (import.meta.env.DEV) (window as any).__zcam = camera
-          gl.localClippingEnabled = true
-          if (import.meta.env.DEV) (window as any).__zgl = gl
-          gl.toneMapping = THREE.ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.0
-        }}
-      >
-        <hemisphereLight args={['#fff6ea', '#b4c8ff', 1.45]} />
-        <directionalLight position={[3, 5, 6]} intensity={2.3} color="#fff1e0" />
-        <directionalLight position={[-4, 2.4, 3]} intensity={1.0} color="#d6e2ff" />
-        <LifeClock />
-        <Inker stage={shown} />
-        <Rig stage={shown} leaving={leaving} />
-        <Suspense fallback={null}>
-          <Enter key={shown} leaving={leaving}>
-            <StageModel stage={shown} />
-          </Enter>
-          <FirstPaint />
-        </Suspense>
-        <PinProjector />
-        <ContactShadows key={shown} frames={6} position={[0, -1.45, 0]} opacity={0.25} scale={6} blur={2.8} far={2} color="#4a6a8a" />
-      </Canvas>
-      <PinLabels />
-
-      <div className="zoom-top">
-        <button type="button" className="zback" onClick={back} aria-label="Back one step">
-          ◀ <b>Back</b>
-        </button>
-        <Trail path={path} />
-      </div>
-
-      <aside className="zcard" key={shown}>
-        <span className="zcard-step">Step {path.length + 1}</span>
-        <h2>
-          <span aria-hidden>{info.emoji}</span> {info.title}
-        </h2>
-        <p className="zcard-prompt">{info.prompt}</p>
-        {shown === 'head' && tourStep != null ? (
-          <p className="ztour-line">{headTour[tourStep]?.line}</p>
-        ) : (
-          <p className="zcard-fact">
-            <b>Did you know?</b> {info.fact}
-          </p>
-        )}
-        <div className="zcard-actions">
-          {narration[shown] ? (
-            <button
-              type="button"
-              className="zbtn"
-              onClick={() => {
-                const clip = narration[shown]
-                if (clip) void speak(clip[0], clip[1])
-              }}
-            >
-              ▶ Play
-            </button>
-          ) : null}
-          {shown === 'head' ? (
-            tourStep == null ? (
-              <button type="button" className="zbtn zbtn-tour" onClick={() => setTourStep(0)}>
-                🎬 Tour
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="zbtn zbtn-tour"
-                onClick={() => setTourStep(tourStep + 1 >= headTour.length ? null : tourStep + 1)}
-              >
-                {tourStep + 1 >= headTour.length ? 'Done' : 'Next'}
-              </button>
-            )
-          ) : null}
-          {info.next ? (
-            <button type="button" className="zbtn zbtn-go" onClick={() => into(info.next!.stage)}>
-              🔍 {info.next.label} ➜
-            </button>
-          ) : null}
-        </div>
-      </aside>
+      <ZoomPanel key={shown} stage={shown} />
     </div>
   )
 }

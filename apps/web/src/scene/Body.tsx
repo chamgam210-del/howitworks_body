@@ -1,19 +1,13 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
 import { shellMat, skinRaycast, world } from '../materials'
 import { life } from '../life'
 import { Eye } from './Eye'
 import { Arm } from './Arm'
 import { useStore } from '../store'
 import { hover, unhover, outsideTap, peekHeadTap, legExteriorShell, zoomTap, openNose } from './common'
-import { bodyPath } from '../zoom/bodyPick'
-import { FaceHits } from '../zoom/FaceHits'
-import { LivingFace } from '../zoom/LivingFace'
-import { dressFace, syncFaceLook } from '../zoom/faceLook'
-import { tap } from '../materials'
-import { useZoom } from '../zoom/zoomStore'
+import { Milo } from './Milo'
 
 const SKIN = '#f9e6e0'
 const SHIRT = '#5a9fd6'
@@ -157,58 +151,6 @@ function Leg({ side, skin, shorts, shoes, sock, sole }: { side: 1 | -1; skin: TH
   )
 }
 
-/** CC0 Young Boy Character (mint.gg). Resting shell only; peel shows the built body. */
-function KidFigure() {
-  const { scene } = useGLTF('/models/kid-shell.glb')
-  const wrap = useRef<THREE.Group>(null!)
-  const fitted = useMemo(() => {
-    const root = scene.clone(true)
-    root.traverse((o) => {
-      const mesh = o as THREE.Mesh
-      if (!mesh.isMesh) return
-      mesh.castShadow = true
-      mesh.frustumCulled = false
-    })
-    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
-    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
-    const box = new THREE.Box3().setFromObject(root)
-    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
-    dressFace(root)
-    return root
-  }, [scene])
-  useFrame(() => {
-    const g = wrap.current
-    if (!g) return
-    g.visible = world.peel <= 0.55
-    if (!g.visible) return
-    // Gentle inhale around the resting size. Feet stay put, so the pins barely drift.
-    const s = 1 + 0.02 * (life.breath - 0.5)
-    g.scale.setScalar(s)
-    g.rotation.y = Math.sin(life.t * 0.55) * 0.018
-    g.updateWorldMatrix(true, true)
-    syncFaceLook(g)
-  })
-  return (
-    <group ref={wrap}>
-      <primitive
-        object={fitted}
-        onClick={(e: { point: THREE.Vector3; stopPropagation: () => void; nativeEvent: MouseEvent }) => {
-          if (e.nativeEvent.button !== 0 || tap.moved) return
-          e.stopPropagation()
-          // Bands are in the kid's own space, so breath scale does not slide the lip off the mouth.
-          const p = wrap.current.worldToLocal(e.point.clone())
-          zoomTap(bodyPath(p.x, p.y, p.z))(e)
-        }}
-        onPointerOver={hover}
-        onPointerOut={unhover}
-      />
-      <FaceHits tight onPart={(path) => useZoom.getState().open(path)} />
-      <LivingFace />
-    </group>
-  )
-}
-useGLTF.preload('/models/kid-shell.glb')
-
 export function Body() {
   const root = useRef<THREE.Group>(null!)
   const torso = useRef<THREE.Group>(null!)
@@ -292,7 +234,7 @@ export function Body() {
 
   return (
     <group ref={root}>
-      <KidFigure />
+      <Milo exterior />
       <group ref={built} visible={false}>
       <group ref={torso} position={[0, 1.68, 0]}>
         <mesh geometry={shirtGeo} scale={[1, 1, 0.7]} raycast={skinRaycast} onClick={(e) => zoomTap(e.point.y < 1.62 ? ['tummy'] : ['chest'])(e)} onPointerOver={hover} onPointerOut={unhover}>

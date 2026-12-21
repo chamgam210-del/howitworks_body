@@ -151,6 +151,7 @@ export interface PinDef {
   hint?: string
   onTap?: () => void
   len?: number
+  railY?: number
 }
 
 /** 3D anchors registered by <Pin>; the DOM labels live outside the canvas. */
@@ -176,35 +177,48 @@ export function Pin({ at, ...def }: PinDef & { at: [number, number, number] }) {
   return <group ref={obj} position={at} />
 }
 
-/** Left edge of the side card on wide screens; labels must not slide under it. */
-function cardLeft(w: number) {
-  const card = document.querySelector('.zcard') as HTMLElement | null
-  if (!card || w <= 760) return w - 8
-  return card.getBoundingClientRect().left - 10
-}
-
+// Project each dot from the moving mesh. Lay out the labels in two rails,
+// spreading close neighbours vertically and angling their leader lines.
 export function PinProjector() {
   const v = useMemo(() => new THREE.Vector3(), [])
   useFrame(({ camera, size }) => {
-    const wall = cardLeft(size.width)
-    for (const [key, { obj }] of pinAnchors) {
+    const { width, height } = size
+    if (!width || !height) return
+    const rows: { el: HTMLElement; x: number; y: number; end: number; ty: number; left: boolean; visible: boolean }[] = []
+    for (const [key, { obj, def }] of pinAnchors) {
       const el = pinEls.get(key)
       if (!el) continue
       obj.getWorldPosition(v).project(camera)
-      const x = (v.x * 0.5 + 0.5) * size.width
-      const y = (-v.y * 0.5 + 0.5) * size.height
-      el.style.transform = `translate(${x}px, ${y}px)`
-      el.style.opacity = v.z < 1 ? '1' : '0'
-      const def = pinAnchors.get(key)!.def
-      const want = def.side ?? 'right'
-      const reach = (def.len ?? 46) + 7 + ((el.lastElementChild as HTMLElement | null)?.offsetWidth ?? 120)
-      let side = want
-      if (want === 'left' && x - reach < 8) side = 'right'
-      else if (want === 'right' && x + reach > wall) side = 'left'
-      if (!el.classList.contains('zpin-' + side)) {
-        el.classList.remove('zpin-left', 'zpin-right')
-        el.classList.add('zpin-' + side)
+      const x = (v.x + 1) * width / 2
+      const y = (1 - v.y) * height / 2
+      const left = def.side === 'left'
+      const tag = el.lastElementChild as HTMLElement
+      const inset = Math.max(9, Math.min(width * 0.085, (width - height * 1.05) / 2))
+      const end = left ? inset + tag.offsetWidth : width - inset - tag.offsetWidth
+      rows.push({ el, left, x, y, end, ty: def.railY === undefined ? y : def.railY * height, visible: v.z < 1 })
+    }
+    for (const left of [true, false]) {
+      const rail = rows.filter(r => r.left === left).sort((a, b) => a.ty - b.ty)
+      const gap = Math.min(width < 520 ? 52 : 62, (height - 12) / rail.length)
+      let min = 0.55 * gap
+      for (const r of rail) {
+        r.ty = Math.max(r.ty, min)
+        min = r.ty + gap
       }
+      let max = height - 0.55 * gap
+      for (const r of rail.reverse()) {
+        r.ty = Math.min(r.ty, max)
+        max = r.ty - gap
+      }
+    }
+    for (const { el, x, y, end, ty, visible } of rows) {
+      const dx = end - x, dy = ty - y
+      const line = el.querySelector<HTMLElement>('.zpin-line')!
+      el.style.transform = `translate3d(${x}px,${y}px,0)`
+      el.style.visibility = visible ? 'visible' : 'hidden'
+      line.style.transform = `rotate(${Math.atan2(dy, dx)}rad) scaleX(${Math.hypot(dx, dy)})`
+      const label = el.lastElementChild as HTMLElement
+      label.style.translate = `${dx}px ${dy}px`
     }
   })
   return null
@@ -217,18 +231,18 @@ export function PinLabels() {
       {keys.map((key) => {
         const a = pinAnchors.get(key)
         if (!a) return null
-        const { label, side = 'right', tone = 'teal', hint, onTap, len = 46 } = a.def
+        const { label, side = 'right', tone = 'teal', hint, onTap } = a.def
         return (
           <div
             key={key}
+            data-pin={label}
             ref={(el) => {
               if (el) pinEls.set(key, el)
               else pinEls.delete(key)
             }}
             className={`zpin zpin-${side} zpin-${tone}` + (onTap ? ' zpin-tap' : '')}
-            style={{ ['--len' as any]: `${len}px` }}
           >
-            <i className="zpin-dot" />
+            <i className="zpin-dot" aria-hidden onClick={onTap} />
             <i className="zpin-line" />
             <button type="button" className="zpin-tag" tabIndex={onTap ? 0 : -1} onClick={onTap} style={{ pointerEvents: onTap ? 'auto' : 'none' }}>
               <b>{label}</b>
@@ -653,7 +667,7 @@ export function Clickable({ onTap, children }: { onTap: () => void; children: Re
   return (
     <group
       onClick={(e) => {
-        if (e.nativeEvent.button !== 0) return
+        if (e.nativeEvent.button !== 0 || e.delta > 7) return
         e.stopPropagation()
         onTap()
       }}

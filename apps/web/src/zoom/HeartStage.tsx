@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Pin, Trail, ballGeo, beat, curve, glowTexture, mergeParts, toon, tubeGeo } from './kit'
+import { useZoom } from './zoomStore'
+import { Clickable, Pin, Trail, ballGeo, beat, curve, glowTexture, mergeParts, toon, tubeGeo } from './kit'
 
 const RED = '#f04a5c'
 const MUSCLE = '#e2566e'
@@ -339,7 +340,12 @@ function BloodComets({
 }
 
 /** Cut-open heart: a solid muscle face with four hollow rooms, flapping valves, and blood flowing through. */
-export function HeartStage() {
+const chamberIds = ['rightAtrium', 'rightVentricle', 'leftAtrium', 'leftVentricle'] as const
+type Chamber = typeof chamberIds[number]
+const chamberNames = ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle']
+
+export function HeartStage({ focus }: { focus: 'heart' | Chamber }) {
+  const into = useZoom(s => s.into)
   const geo = useHeartGeo()
   const cap = useCapGeo()
   const g = useRef<THREE.Group>(null!)
@@ -386,10 +392,30 @@ export function HeartStage() {
           <BloodComets pts={RED_PATH} color="#e01838" core="#fff4f6" count={3} speed={0.38} phase={0.33} on={pump} />
           <BloodComets pts={RED_VEIN_TOP} color="#e01838" core="#fff4f6" count={2} speed={0.42} phase={0.15} on={pump} />
           <BloodComets pts={RED_VEIN_LOW} color="#e01838" core="#fff4f6" count={2} speed={0.42} phase={0.55} on={pump} />
-          <Pin at={[-0.46, 0.36, CUT_Z]} label="Right atrium" side="left" tone="blue" len={78} />
-          <Pin at={[-0.28, -0.22, CUT_Z]} label="Right ventricle" side="left" tone="blue" len={86} />
-          <Pin at={[0.48, 0.36, CUT_Z]} label="Left atrium" side="right" tone="red" len={72} />
-          <Pin at={[0.3, -0.24, CUT_Z]} label="Left ventricle" side="right" tone="red" len={80} />
+          {ROOMS.map(({ at, rx, ry, rot }, i) => {
+            const id = chamberIds[i]
+            const choose = () => into(id)
+            if (focus !== 'heart') {
+              return focus === id ? (
+                <mesh key={id} position={[...at, CUT_Z + 0.025]} scale={[rx, ry, 1]} rotation-z={rot}>
+                  <ringGeometry args={[1.02, 1.1, 48]} />
+                  <meshBasicMaterial color="#ffdb58" toneMapped={false} />
+                </mesh>
+              ) : null
+            }
+            return (
+              <group key={id}>
+                <Clickable onTap={choose}>
+                  <mesh position={[...at, CUT_Z + 0.12]} scale={[rx * 1.32, ry * 1.28, 0.12]} rotation-z={rot}>
+                    <sphereGeometry args={[1, 16, 12]} />
+                    <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+                  </mesh>
+                </Clickable>
+                <Pin at={[...at, CUT_Z]} label={chamberNames[i]} side={i < 2 ? 'left' : 'right'}
+                  tone={i < 2 ? 'blue' : 'red'} onTap={choose} />
+              </group>
+            )
+          })}
         </group>
       </group>
     </group>

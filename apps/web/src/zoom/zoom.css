@@ -1,0 +1,128 @@
+.zoom {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) clamp(306px, 27vw, 400px);
+  padding: max(16px, env(safe-area-inset-top)) clamp(14px, 2vw, 36px) 0 0;
+  column-gap: clamp(12px, 2vw, 28px);
+  --tool-blue: #205bcf;
+}
+@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+.zoom.zoom-wait { opacity: 0; animation: none; pointer-events: none; }
+.zoom.zoom-out { animation: zoom-out .27s ease-in forwards; pointer-events: none; }
+@keyframes zoom-out { to { opacity: 0; } }
+.zoom-area { position: relative; overflow: hidden; min-height: 0; min-width: 0; }
+.zoom-canvas { position: absolute !important; inset: 0; touch-action: none; }
+.zoom-top {
+  display: flex; align-items: center; gap: 10px; grid-column: 1/-1;
+  margin-left: clamp(14px, 2vw, 36px); margin-bottom: 8px; min-width: 0;
+}
+.zoom button {
+  font: inherit; color: inherit; font-weight: 600; font-size: 17px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: white; border: 0; cursor: pointer; border-radius: 999px; transition: translate .12s, background .14s;
+}
+.zoom .zback { width: auto; padding-inline: 19px; color: #1a4fa6; }
+.zoom-top > button:last-child { margin-left: auto; }
+.ztrail { display: flex; min-width: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.ztrail-pair { display: flex; align-items: center; gap: 4px; flex: none; color: #38628a; }
+.ztrail-pair b, .ztrail-pair button {
+  padding: 11px 12px; min-height: 44px; white-space: nowrap; border-radius: 99px; font-weight: 600; font-size: 17px;
+}
+.ztrail-pair b { color: white; background: #215ace; padding-inline: 19px; }
+.ztrail-pair button { background: #ffffff88; }
+.ztrail-pair button:hover { background: #fff; }
+.zcard {
+  width: 100%; border-radius: 30px; background: #fffffff5;
+  padding: clamp(18px, 2.2vw, 32px); align-self: center; margin-bottom: min(9vh, 64px);
+  box-shadow: 0 7px 0 #495d7c19, 0 15px 36px #34396018;
+  max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y;
+  display: grid; gap: 20px; font-size: clamp(18px, 1.5vw, 22px);
+}
+.stage-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zcard h2 { font-size: clamp(25px, 2.25vw, 36px); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+.zcard .round-tool { background: #ebf4ff; width: 44px; height: 44px; color: #205bcf; box-shadow: none; }
+.zcard-fact { margin: 12px 0 0; line-height: 1.36; color: #2b4669; }
+.zcard-prompt { margin: 12px 0 0; color: #116e79; font-size: .91em; font-weight: 600; }
+.zcard-actions, .tour-controls { display: flex; align-items: stretch; gap: 10px; }
+.zcard-actions:has(button:nth-child(2)) { flex-wrap: wrap; }
+.zcard-actions button { flex: 1 0 auto; }
+.zoom .zbtn {
+  min-height: 48px; background: #e7f1ff; box-shadow: 0 4px 0 #c5dafa;
+  color: #1f509e; padding: 0 13px; white-space: nowrap;
+}
+.zoom .zprimary { color: white; background: var(--tool-blue); box-shadow: 0 4px #123e99; }
+.zoom button:disabled { cursor: default; opacity: .46; }
+.tour-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; color: #205bcf; font-size: 17px; font-weight: 600; gap: 8px; }
+.tour-progress-row progress { appearance: none; width: 100%; height: 9px; border: 0; border-radius: 9px; overflow: hidden; background: #dceafa; }
+.tour-progress-row progress::-webkit-progress-bar { background: #dceafa; }
+.tour-progress-row progress::-webkit-progress-value { background: #18bfa1; border-radius: 9px; }
+.tour-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tour-controls .zbtn:nth-child(n+3) { background: white; color: #37567a; box-shadow: inset 0 0 0 2px #d8e6f2; }
+
+.zpins { position: absolute; inset: 0; pointer-events: none; }
+.zpin { position: absolute; left: 0; top: 0; --zc: #069d9a; visibility: hidden; }
+.zpin-orange { --zc: #ee8122; }
+.zpin-blue { --zc: #2879d7; }
+.zpin-red { --zc: #ed455e; }
+.zpin-dot { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; display: grid; place-items: center; z-index: 1; }
+.zpin-dot::before {
+  content: ''; width: 10px; height: 10px; border: 3px solid white; background: var(--zc); border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--zc), transparent 68%);
+}
+.zpin-tap .zpin-dot { pointer-events: auto; cursor: pointer; }
+/* On the moving head, let the mesh receive the whole pointer gesture. */
+.zoom[data-stage="head"] .zpin-dot { pointer-events: none; }
+.zpin-tap:hover .zpin-dot::before { scale: 1.2; }
+.zpin-line { position: absolute; left: 0; top: -1px; height: 2px; width: 1px; transform-origin: left center; background: var(--zc); pointer-events: none; }
+.zoom .zpin-tag {
+  transition: background .14s;
+  position: absolute; top: 0; left: 0; padding: 0 18px; min-height: 46px;
+  white-space: nowrap; box-shadow: 0 3px 0 #789cb433, 0 5px 15px #14396a1c; transform: translateY(-50%); cursor: default;
+}
+.zpin-left .zpin-tag { transform: translate(-100%, -50%); }
+.zpin-tag b { font-weight: 600; }
+.zoom .zpin-tap .zpin-tag { cursor: pointer; box-shadow: 0 3px 0 var(--zc), 0 6px 16px #14396a1c; }
+body[data-pointing="eye"] .zoom[data-stage="head"] [data-pin="Eyes"] .zpin-tag,
+body[data-pointing="nose"] .zoom[data-stage="head"] [data-pin="Nose"] .zpin-tag,
+body[data-pointing="mouth"] .zoom[data-stage="head"] [data-pin="Mouth"] .zpin-tag,
+body[data-pointing="brain"] .zoom[data-stage="head"] [data-pin="Brain"] .zpin-tag,
+body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
+.zoom .zpin-tap .zpin-tag:hover { transform-origin: center; background: #fffcf3; outline: 2px solid var(--zc); }
+.zoom[data-paused="true"] .zoom-area { pointer-events: none; }
+.zoom[data-reduced="true"] { animation: none; }
+@media (max-width: 760px) and (orientation: portrait), (min-height: 680px) and (max-aspect-ratio: 1/1) {
+  .zoom { grid-template-columns: 100%; grid-template-rows: auto minmax(0, 1fr) auto; padding: max(12px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom)); }
+  .zoom-top { margin-inline: 12px; gap: 6px; }
+  .zoom-top .round-tool { height: 44px; min-width: 44px; width: auto; }
+  .zoom-top .zback { padding: 0 12px; font-size: 16px; gap: 3px; }
+  .ztrail-pair button, .ztrail-pair b { padding-inline: 10px; font-size: 15px; }
+  .ztrail-pair, .ztrail { gap: 0; }
+  .ztrail-pair:not(:last-child), .ztrail-pair > svg { display: none; }
+  .zcard {
+    margin: 0 10px; width: auto; font-size: 17px; padding: 14px 18px 18px; border-radius: 24px;
+    max-height: 46dvh; gap: 12px;
+  }
+  .zcard h2 { font-size: 24px; }
+  .zcard-fact, .zcard-prompt { margin-top: 4px; }
+  .tour-controls { gap: 8px; }
+  .zoom .zbtn { font-size: 16px; min-height: 44px; padding: 0 9px; }
+  .tour-progress-row { font-size: 15px; gap: 4px; }
+  .tour-progress-row progress { height: 6px; }
+}
+@media (max-width: 980px) {
+  .zoom .zpin-tag { min-height: 42px; padding: 0 11px; font-size: 15px; }
+}
+@media (max-width: 540px) {
+  .zoom .zpin-tag { padding: 0 8px; font-size: 14px; }
+  .zpin-dot::before { width: 8px; height: 8px; border-width: 2px; }
+}
+@media (max-height: 575px) and (orientation: landscape) {
+  .zoom { grid-template-columns: minmax(0, 1fr) min(38vw, 320px); column-gap: 8px; padding: 7px 10px 0 0; }
+  .zoom-top { margin: 0 0 4px 10px; gap: 6px; }
+  .zoom .round-tool { height: 42px; width: 42px; }
+  .zoom .zback { width: auto; padding: 0 12px; }
+  .zcard { gap: 8px; padding: 11px 13px 14px; margin-bottom: 8px; font-size: 15px; border-radius: 20px; }
+  .zcard h2 { font-size: 21px; }
+  .zcard-fact, .zcard-prompt { margin-top: 3px; }
+  .zoom .zbtn { font-size: 15px; min-height: 39px; padding: 0 8px; gap: 4px; }
+  .tour-controls { gap: 8px; }
+  .tour-progress-row { font-size: 14px; gap: 4px; }
+}

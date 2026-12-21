@@ -1,28 +1,46 @@
+import { create } from 'zustand'
+import type lines from './zoom/lines.json'
+
 export type VoiceId = 'kokoro' | 'warm'
+export type Line = keyof typeof lines
 
 type Manifest = {
   voices: Record<VoiceId, { label: string; kokoroVoice: string }>
   clips: Record<VoiceId, Record<string, string>>
 }
-
+type Cues = Partial<Record<Line, number[]>>
 const LS_VOICE = 'milo-voice'
-
-let manifest: Manifest | null = null
 let manifestP: Promise<Manifest> | null = null
 let audio: HTMLAudioElement | null = null
+let generation = 0
+let paused = false
+let currentLine: Line | null = null
+const cues: Partial<Record<VoiceId, Cues>> = {}
 
-async function loadManifest(): Promise<Manifest> {
-  if (manifest) return manifest
+export const useVoice = create<{
+  muted: boolean
+  playing: boolean
+  toggle: () => void
+}>((set, get) => ({
+  muted: localStorage.getItem('milo-muted') === 'true',
+  playing: false,
+  toggle() {
+    const muted = !get().muted
+    localStorage.setItem('milo-muted', String(muted))
+    if (audio) audio.muted = muted
+    set({ muted })
+  },
+}))
+
+function loadManifest() {
   if (!manifestP) {
-    manifestP = fetch('/audio/manifest.json')
-      .then((r) => {
-        if (!r.ok) throw new Error('manifest')
-        return r.json()
-      })
-      .then((m) => {
-        manifest = m
-        return m
-      })
+    manifestP = fetch('/audio/manifest.json').then(r => {
+      if (!r.ok) throw Error('Missing narration manifest')
+      return r.json()
+    }).catch(error => {
+      manifestP = null
+      throw error
+    })
   }
   return manifestP
 }
@@ -33,87 +51,107 @@ export async function listVoices(): Promise<{ id: VoiceId; label: string }[]> {
 }
 
 export function getVoice(): VoiceId {
-  const v = localStorage.getItem(LS_VOICE)
-  if (v === 'kokoro' || v === 'warm') return v
-  return 'kokoro'
+  return localStorage.getItem(LS_VOICE) === 'warm' ? 'warm' : 'kokoro'
 }
 
 export function setVoice(id: VoiceId) {
   localStorage.setItem(LS_VOICE, id)
+  preloadNarration()
 }
 
 export function clipKey(part: string, sub: string | null) {
   return sub ? `${part}__${sub}` : part
 }
 
-function clipPath(m: Manifest, key: string): string | null {
-  const voice = getVoice()
-  const rel = m.clips[voice]?.[key] ?? m.clips.kokoro?.[key]
-  return rel ? `/audio/${rel}` : null
-}
-
 export const canSpeak = true
 
-export async function speak(part: string, sub: string | null, onEnd?: () => void) {
-  stopSpeaking()
-  const m = await loadManifest()
-  const path = clipPath(m, clipKey(part, sub))
-  if (!path) {
-    onEnd?.()
-    return
-  }
+function play(el: HTMLAudioElement) {
+  void el.play().catch(() => {
+    if (audio === el && !paused) el.dispatchEvent(new Event('error'))
+  })
+}
+
+function start(path: string, onEnd?: () => void, onError = onEnd) {
   const el = new Audio(path)
   audio = el
-  el.onended = () => {
-    if (audio === el) audio = null
-    onEnd?.()
+  el.muted = useVoice.getState().muted
+  const finish = (done?: () => void) => {
+    if (el !== audio) return
+    stopSpeaking()
+    done?.()
   }
-  el.onerror = () => {
-    if (audio === el) audio = null
-    onEnd?.()
+  el.onended = () => finish(onEnd)
+  el.onerror = () => finish(onError)
+  el.onplaying = () => {
+    if (audio === el) useVoice.setState({ playing: true })
   }
-  void el.play()
+  if (!paused) play(el)
 }
 
-export async function speakSampleFor(id: VoiceId, onEnd?: () => void) {
+// Keep legacy inside views working. Ignore late manifest responses after navigation.
+async function playKey(key: string, voice: VoiceId, onEnd?: () => void) {
   stopSpeaking()
-  const m = await loadManifest()
-  const rel = m.clips[id]?.sample ?? m.clips.kokoro?.sample
-  if (!rel) return onEnd?.()
-  const el = new Audio(`/audio/${rel}`)
-  audio = el
-  el.onended = () => {
-    if (audio === el) audio = null
-    onEnd?.()
-  }
-  el.onerror = () => onEnd?.()
-  void el.play()
+  const id = generation
+  const m = await loadManifest().catch(() => null)
+  if (id !== generation) return
+  const path = m?.clips[voice]?.[key] ?? m?.clips.kokoro?.[key]
+  if (path) start('/audio/' + path, onEnd)
+  else onEnd?.()
 }
 
-export async function speakSample(onEnd?: () => void) {
+export function speak(part: string, sub: string | null, onEnd?: () => void) {
+  return playKey(clipKey(part, sub), getVoice(), onEnd)
+}
+
+export function speakSampleFor(id: VoiceId, onEnd?: () => void) {
+  return playKey('sample', id, onEnd)
+}
+
+export function speakSample(onEnd?: () => void) {
+  return speakSampleFor(getVoice(), onEnd)
+}
+
+let voice: VoiceId = getVoice()
+export function speakLine(line: Line, onEnd?: () => void, onError?: () => void) {
   stopSpeaking()
-  const m = await loadManifest()
-  const voice = getVoice()
-  const rel = m.clips[voice]?.sample ?? m.clips.kokoro?.sample
-  if (!rel) return onEnd?.()
-  const el = new Audio(`/audio/${rel}`)
-  audio = el
-  el.onended = () => {
-    if (audio === el) audio = null
-    onEnd?.()
-  }
-  el.onerror = () => onEnd?.()
-  void el.play()
+  voice = getVoice()
+  currentLine = line
+  start(`/audio/zoom/${voice}/${line}.mp3`, onEnd, onError)
+}
+
+export function pauseSpeaking(pause: boolean) {
+  paused = pause
+  if (!audio) return
+  if (pause) audio.pause()
+  else play(audio)
+}
+
+// Sample the rendered clip's amplitude at its actual playback time. Silence
+// and pauses immediately close the mouth, including on a slow renderer.
+export function mouthOpening() {
+  if (!audio || !currentLine || audio.paused) return 0
+  const a = cues[voice]?.[currentLine]
+  if (!a) return 0
+  const t = audio.currentTime * 20
+  const i = Math.floor(t)
+  return ((a[i] ?? 0) * (1 - t + i) + (a[i + 1] ?? 0) * (t - i)) / 100
 }
 
 export function stopSpeaking() {
+  generation++
+  paused = false
+  currentLine = null
   if (audio) {
+    audio.onended = audio.onerror = audio.onplaying = null
     audio.pause()
-    audio.currentTime = 0
     audio = null
   }
+  if (useVoice.getState().playing) useVoice.setState({ playing: false })
 }
 
 export function preloadNarration() {
-  void loadManifest()
+  const v = getVoice()
+  if (cues[v]) return
+  void fetch(`/audio/zoom/${v}/mouth.json`).then(r => r.json())
+    .then(data => { cues[v] = data }).catch(() => {})
 }

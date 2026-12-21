@@ -5,7 +5,7 @@ import { cur, tap, world, type Sys } from '../materials'
 import { life } from '../life'
 import { useStore, type Part } from '../store'
 import { tourPeelDepth, HEAD_SUB_LADDER } from '../data'
-import { builtPrefix, openZoomFor, useZoom, type Stage } from '../zoom/zoomStore'
+import { openZoomFor, useZoom, type Stage } from '../zoom/zoomStore'
 
 const HEAD_FOCUS = Object.keys(HEAD_SUB_LADDER) as Part[]
 
@@ -81,8 +81,7 @@ export function zoomTap(path: Stage[]) {
   return (e: any) => {
     if (tap.moved) return
     e.stopPropagation()
-    const prefix = builtPrefix(path)
-    if (prefix.length) useZoom.getState().open(prefix)
+    useZoom.getState().open(path)
   }
 }
 

@@ -5,7 +5,11 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:explorer": "node scripts/explorer-qa.mjs",
+    "test:tours": "node scripts/explorer-qa.mjs --tours",
+    "test:experiments": "node scripts/explorer-qa.mjs --experiments",
+    "test:feed": "node scripts/explorer-qa.mjs --feed"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.1",

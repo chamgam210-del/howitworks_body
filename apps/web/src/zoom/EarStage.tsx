@@ -156,7 +156,7 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
       <Pin at={[-0.6, 0.08, 0.14]} label="Ear canal" side="left" tone="orange" len={60} onTap={() => onPart('canal')} />
       <Pin at={[-0.17, -0.12, 0.16]} label="Eardrum" side="left" tone="orange" len={50} onTap={() => onPart('eardrum')} />
       <Pin at={[0.15, 0.12, 0.14]} label="Three bones" side="right" tone="orange" len={36} onTap={() => onPart('ossicles')} />
-      <Pin at={[0.6, -0.32, 0.12]} label="Cochlea" side="left" tone="orange" len={40} onTap={() => onPart('cochlea')} />
+      <Pin at={[0.6, -0.32, 0.12]} label="Cochlea" side="right" tone="orange" len={40} onTap={() => onPart('cochlea')} />
       <Pin at={[1.1, 0.27, 0.12]} label="Hearing nerve" side="right" tone="orange" len={24} onTap={() => onPart('nerve')} />
     </group>
   )

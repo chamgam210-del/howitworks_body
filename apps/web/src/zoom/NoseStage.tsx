@@ -1,13 +1,9 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
 import { Clickable, NerveZap, Pin, Tube, brainGeo, glowTexture, toon } from './kit'
-import { LivingFace } from './LivingFace'
-import { dressFace, syncFaceLook } from './faceLook'
 import type { Stage } from './zoomStore'
 
-const HEAD_Y = 2.28
 const SKIN = '#f3c2a6'
 const CUT = '#f7b0a4'
 const LINING = '#f4a0ae'
@@ -143,53 +139,14 @@ function NoseCut({ onPart }: { onPart?: (s: Stage) => void }) {
   )
 }
 
-/** The same kid, cropped to the nose. */
-export function NoseStage({ onPart }: { onPart: (s: Stage) => void }) {
-  const { scene } = useGLTF('/models/kid-shell.glb')
-  const fitted = useMemo(() => {
-    const root = scene.clone(true)
-    root.traverse((o) => {
-      const mesh = o as THREE.Mesh
-      if (!mesh.isMesh) return
-      mesh.castShadow = true
-      mesh.frustumCulled = false
-    })
-    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
-    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
-    const box = new THREE.Box3().setFromObject(root)
-    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
-    dressFace(root)
-    return root
-  }, [scene])
-  const live = useRef<THREE.Group>(null!)
-  useFrame(() => {
-    if (live.current) syncFaceLook(live.current)
-  })
-  return (
-    <group ref={live} position={[0, -HEAD_Y, 0]}>
-      <primitive
-        object={fitted}
-        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
-          if (e.nativeEvent.button !== 0) return
-          e.stopPropagation()
-          onPart('sniff')
-        }}
-      />
-      <LivingFace close />
-      <Pin at={[0.02, 2.22, 0.335]} label="The holes" side="left" tone="orange" len={48} onTap={() => onPart('holes')} />
-      <Pin at={[0.07, 2.235, 0.31]} label="Look inside" side="right" tone="orange" len={20} onTap={() => onPart('sniff')} />
-    </group>
-  )
-}
-
 export function SniffStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group>
       <NoseCut onPart={onPart} />
-      <Pin at={[-0.58, -0.26, 0.2]} label="The holes" side="left" tone="orange" len={26} onTap={() => onPart('holes')} />
-      <Pin at={[-0.12, 0.04, 0.2]} label="The passage" side="left" tone="orange" len={30} onTap={() => onPart('passage')} />
+      <Pin at={[-0.58, -0.26, 0.2]} label="Nostrils" side="left" tone="orange" len={26} onTap={() => onPart('holes')} />
+      <Pin at={[-0.12, 0.04, 0.2]} label="Passage" side="left" tone="orange" len={30} onTap={() => onPart('passage')} />
       <Pin at={[0.1, -0.06, 0.22]} label="Smell patch" side="right" tone="orange" len={22} onTap={() => onPart('smell')} />
-      <Pin at={[0.44, 0.56, 0.12]} label="Smell nerve" side="left" tone="orange" len={20} onTap={() => onPart('scent')} />
+      <Pin at={[0.44, 0.56, 0.12]} label="Smell nerve" side="right" tone="orange" len={20} onTap={() => onPart('scent')} />
     </group>
   )
 }

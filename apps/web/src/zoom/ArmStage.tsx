@@ -1,88 +1,136 @@
 import * as THREE from 'three'
-import { useMemo, useRef } from 'react'
+import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
-import { NerveZap, Pin, Trail, Tube, toon } from './kit'
+import { Clickable, NerveZap, Pin, Trail, Tube, toon } from './kit'
+import { useZoom, type Stage } from './zoomStore'
 
-const MUSCLE = '#ff7a8a'
-const BONE = '#f4ead6'
-const BLOOD = '#e23b4a'
-const NERVE = '#f0c84a'
-const WALL = '#f0a0ae'
+type ArmPart = Extract<Stage, 'arm' | 'muscle' | 'bone' | 'armNerve' | 'armBlood'>
+type Point = [number, number, number]
+const nerve: Point[] = [[-0.49, 0.93, 0.14], [-0.61, 0.66, 0.14], [-0.58, 0.12, 0.12], [-0.44, -0.3, 0.12]]
+const vessels: Point[] = [[-0.26, 0.93, 0.19], [-0.1, 0.78, 0.21], [-0.048, 0.43, 0.266], [-0.12, 0.05, 0.26], [-0.23, -0.28, 0.2]]
+const BONE = '#fff4d6'
+const CARTILAGE = '#91dadc'
 
-const BLOOD_PTS: [number, number, number][] = [
-  [0.42, 1.38, 0.22],
-  [0.4, 1.22, 0.24],
-  [0.38, 1.06, 0.24],
-  [0.36, 0.9, 0.22],
-]
-const NERVE_PTS: [number, number, number][] = [
-  [0.28, 1.38, 0.22],
-  [0.27, 1.22, 0.24],
-  [0.28, 1.06, 0.24],
-  [0.3, 0.9, 0.22],
-]
+/** Ends are wider than the shaft, with a blue layer of cartilage at the joint. */
+export function LongBone({ length, radius }: { length: number; radius: number }) {
+  return (
+    <group>
+      <mesh position={[0, length / 2, 0]} material={toon(BONE)}>
+        <capsuleGeometry args={[radius, length - radius, 5, 12]} />
+      </mesh>
+      {[0, length].map(y => (
+        <mesh key={y} position={[0, y, 0]} scale={[1.52, 1.14, 1.23]} material={toon(BONE)}>
+          <sphereGeometry args={[radius, 16, 10]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
 
-function Biceps() {
-  const m = useRef<THREE.Mesh>(null!)
-  const pull = useRef<THREE.Group>(null!)
-  useFrame(({ clock }) => {
-    const s = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 2.1)
-    m.current.scale.set(1 + 0.32 * s, 1 - 0.22 * s, 1 + 0.2 * s)
-    pull.current.rotation.z = -0.34 * s
+function Hand() {
+  return (
+    <group position={[0, 0.89, 0]}>
+      <mesh position={[0, 0.17, 0]} scale={[0.144, 0.189, 0.115]} material={toon('#ffbc8e')}>
+        <sphereGeometry args={[1, 18, 14]} />
+      </mesh>
+      {[-1, 0, 1, 2].map(i => (
+        <mesh key={i} position={[(i - 0.5) * 0.075, 0.255 - 0.015 * i, 0.063]} rotation-x={0.22} material={toon('#ffbf92')}>
+          <capsuleGeometry args={[0.042, 0.122, 4, 10]} />
+        </mesh>
+      ))}
+      <mesh position={[-0.089, 0.176, 0.129]} rotation-z={-0.55} material={toon('#ffb58a')}>
+        <capsuleGeometry args={[0.057, 0.126, 4, 10]} />
+      </mesh>
+    </group>
+  )
+}
+
+function Elbow({ explore }: { explore: boolean }) {
+  const lower = useRef<THREE.Group>(null!)
+  const biceps = useRef<THREE.Group>(null!)
+  const flesh = useRef<THREE.Mesh>(null!)
+  const amount = useRef(0)
+  useFrame(({ clock }, dt) => {
+    // Solve both ends from the same joint angle. The lower tendon attaches
+    // to the forearm, so the muscle really shortens as the wrist rises.
+    const phase = (clock.elapsedTime % 3.6) / 3.6
+    const action = useZoom.getState().action
+    const flex = action ? THREE.MathUtils.damp(amount.current, action % 2, 6, dt) : 0.5 - 0.5 * Math.cos(2 * Math.PI * phase)
+    amount.current = flex
+    const angle = -0.85 + flex * 1.77
+    lower.current.rotation.z = angle - Math.PI / 2
+    const x = 0.3 * Math.cos(angle) - 0.06
+    const y = 0.3 * Math.sin(angle) - 1.24
+    const len = Math.hypot(x, y)
+    biceps.current.rotation.z = Math.atan2(x, -y)
+    biceps.current.scale.y = len
+    flesh.current.scale.set(0.157 + 0.075 * flex, 0.437, 0.147 + 0.05 * flex)
   })
   return (
-    <group ref={pull} position={[0.36, 1.28, 0.16]}>
-      <mesh ref={m} position={[0, -0.12, 0.08]} material={toon(MUSCLE, { roughness: 0.32 })}>
-        <capsuleGeometry args={[0.07, 0.2, 6, 12]} />
-      </mesh>
-      <mesh position={[0.01, -0.28, 0.02]} material={toon(BONE, { roughness: 0.28 })}>
-        <capsuleGeometry args={[0.028, 0.28, 4, 8]} />
-      </mesh>
-      <Pin at={[0.02, -0.42, 0.04]} label="Bone" side="left" tone="orange" len={36} />
+    <group position={[-0.4, -0.4, 0]}>
+      <LongBone length={1.28} radius={0.107} />
+      <mesh material={toon(CARTILAGE)}><sphereGeometry args={[0.159, 22, 14]} /></mesh>
+      <group ref={lower}>
+        {[-1, 1].map(side => (
+          <group key={side} position={[side * 0.073, 0.065, 0]}>
+            <LongBone length={0.85} radius={0.054} />
+          </group>
+        ))}
+        {explore ? (
+          <Clickable onTap={() => useZoom.getState().into('hand')}>
+            <Hand />
+            <Pin at={[0, 1.08, 0.15]} label="Hand" side="right" railY={0.79} tone="orange"
+              onTap={() => useZoom.getState().into('hand')} />
+          </Clickable>
+        ) : <Hand />}
+      </group>
+      <group ref={biceps} position={[0.06, 1.24, 0.075]}>
+        <mesh position={[0, -0.5, 0]} material={toon('#f3ca8d')}>
+          <cylinderGeometry args={[0.043, 0.033, 1, 10]} />
+        </mesh>
+        <mesh position={[0, -0.45, 0]} ref={flesh} material={toon('#ef4b6c', { roughness: 0.48 })}>
+          <sphereGeometry args={[1, 24, 24]} />
+        </mesh>
+      </group>
     </group>
   )
 }
 
-function ArmCut() {
+export function ArmStage({ focus }: { focus: ArmPart }) {
+  const into = useZoom(s => s.into)
+  const all = focus === 'arm'
+  const go = (s: ArmPart) => () => { if (all) into(s); else useZoom.getState().tryIt() }
   return (
     <group>
-      <mesh position={[0.36, 1.14, 0.16]} scale={[0.16, 0.28, 0.08]} material={toon(WALL, { roughness: 0.46 })}>
-        <sphereGeometry args={[1, 16, 12]} />
-      </mesh>
-      <Biceps />
-      <Tube pts={BLOOD_PTS} r={0.018} color={BLOOD} radial={8} seg={14} />
-      <Trail pts={BLOOD_PTS} r={0.016} seg={24} color="#e01838" core="#ffe8ec" speed={0.45} count={2} tail={1.4} base={0.7} />
-      <Tube pts={NERVE_PTS} r={0.014} color={NERVE} radial={8} seg={14} />
-      <NerveZap pts={NERVE_PTS} r={0.016} speed={0.5} count={2} />
-    </group>
-  )
-}
-
-/** The same kid, cropped to one arm, cut open to show muscle, bone, blood, and nerve. */
-export function ArmStage() {
-  const { scene } = useGLTF('/models/kid-shell.glb')
-  const fitted = useMemo(() => {
-    const root = scene.clone(true)
-    root.traverse((o) => {
-      const mesh = o as THREE.Mesh
-      if (!mesh.isMesh) return
-      mesh.castShadow = true
-      mesh.frustumCulled = false
-    })
-    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
-    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
-    const box = new THREE.Box3().setFromObject(root)
-    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
-    return root
-  }, [scene])
-  return (
-    <group>
-      <primitive object={fitted} />
-      <ArmCut />
-      <Pin at={[0.36, 1.22, 0.28]} label="Muscle" side="left" tone="orange" len={40} />
-      <Pin at={[0.42, 1.3, 0.28]} label="Blood" side="right" tone="orange" len={28} />
-      <Pin at={[0.26, 1.16, 0.28]} label="Nerve" side="left" tone="orange" len={32} />
+      <Clickable onTap={go('bone')}>
+        <Elbow explore={all} />
+      </Clickable>
+      {all && (
+        <Clickable onTap={go('muscle')}>
+          <mesh position={[-0.261, 0.3, 0.215]} scale={[0.205, 0.473, 0.105]}>
+            <sphereGeometry args={[1, 16, 12]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+        </Clickable>
+      )}
+      {(all || focus === 'armNerve') && (
+        <Clickable onTap={go('armNerve')}>
+          <Tube pts={nerve} r={0.038} color="#ffad14" />
+          <NerveZap pts={nerve} r={0.042} speed={0.47} count={2} />
+        </Clickable>
+      )}
+      {(all || focus === 'armBlood') && (
+        <Clickable onTap={go('armBlood')}>
+          <Tube pts={vessels} r={0.045} color="#bf183c" />
+          <Trail pts={vessels} r={0.047} color="#ed193d" core="#ffb3ae" speed={0.46} seg={42} count={3} tail={2.4} />
+        </Clickable>
+      )}
+      {all && <>
+        <Pin at={[-0.583, 0.54, 0.14]} label="Nerve" side="left" tone="orange" onTap={go('armNerve')} />
+        <Pin at={[-0.116, 0.774, 0.203]} label="Blood" side="right" tone="red" onTap={go('armBlood')} />
+        <Pin at={[-0.276, 0.278, 0.256]} label="Muscle" side="right" onTap={go('muscle')} />
+        <Pin at={[-0.415, -0.41, 0.13]} label="Elbow" side="left" tone="blue" onTap={go('bone')} />
+      </>}
     </group>
   )
 }

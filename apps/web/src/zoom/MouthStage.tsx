@@ -1,14 +1,10 @@
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { Clickable, Pin, Trail, Tube, ballGeo, curve, mergeParts, toon } from './kit'
-import { LivingFace } from './LivingFace'
-import { dressFace, syncFaceLook } from './faceLook'
-import type { Stage } from './zoomStore'
+import { useZoom, type Stage } from './zoomStore'
 
-const HEAD_Y = 2.28
 const GUM = '#ff8fab'
 const LIP = '#f2687e'
 const TONGUE = '#ff6f91'
@@ -189,6 +185,17 @@ function applePeelGeo() {
 }
 
 function AppleChunk({ flesh, peel, seed }: { flesh: THREE.BufferGeometry; peel: THREE.BufferGeometry; seed?: boolean }) {
+  const bean = useZoom(s => s.food === 'bean')
+  if (bean) return (
+    <group>
+      <mesh scale={[0.1, 0.082, 0.077]} material={toon('#9e452e')}>
+        <dodecahedronGeometry args={[1, 1]} />
+      </mesh>
+      <mesh position={[0.014, 0.03, 0.066]} scale={[0.036, 0.016, 0.01]} material={toon('#fac896')}>
+        <sphereGeometry args={[1, 12, 8]} />
+      </mesh>
+    </group>
+  )
   return (
     <group>
       <mesh geometry={flesh} material={toon('#fff4d2', { roughness: 0.38 })} />
@@ -211,7 +218,7 @@ function Bite({ phase }: { phase: { current: number } }) {
   const throat = useMemo(() => curve(THROAT_PTS), [])
   const flesh = useMemo(() => appleWedgeGeo(), [])
   const peel = useMemo(() => applePeelGeo(), [])
-  const up = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  const up = useMemo(() => new THREE.Vector3(0, 0, 1), [])
   const tan = useMemo(() => new THREE.Vector3(), [])
   const crumbHome: [number, number, number][] = [
     [-0.1, 0.04, 0.04],
@@ -260,7 +267,7 @@ function Bite({ phase }: { phase: { current: number } }) {
         b.position.z = 0.1
       } else {
         throat.getPointAt(Math.min(0.999, down), b.position)
-        b.position.z = 0.04
+        b.position.z = 0.073
       }
     }
     if (ring.current) {
@@ -313,14 +320,28 @@ function Lip({ lower }: { lower?: boolean }) {
 }
 
 /** One mouth, cut open from the side: lips, teeth on pink gums, the tongue, spit, and the throat. */
-function MouthCut({ onPart }: { onPart?: (s: Stage) => void }) {
-  const go = (s: Stage) => onPart?.(s)
+function MouthCut({ onPart, part }: { onPart?: (s: Stage) => void; part?: Stage }) {
+  const go = (s: Stage) => onPart ? onPart(s) : useZoom.getState().tryIt()
   const jaw = useRef<THREE.Group>(null!)
   const phase = useRef(0)
   const spitOn = useRef(0)
+  const drops = useRef<THREE.Group>(null!)
   useFrame(({ clock }) => {
-    const p = (clock.elapsedTime / LOOP) % 1
+    // Start each close-up just before its action. The child sees the swallow
+    // before the tour moves on, even with a short clip.
+    const start = part === 'tongue' ? 0.34 : 0
+    const p = part === 'swallow'
+      ? 0.68 + (clock.elapsedTime % 3.2) * 0.1
+      : part === 'spit' ? 0.46 + (clock.elapsedTime % 3.2) * 0.044
+      : (start + clock.elapsedTime / LOOP) % 1
     phase.current = p
+    if (drops.current) {
+      drops.current.children.forEach((drop, i) => {
+        const u = (clock.elapsedTime * 0.78 + i / 3) % 1
+        drop.position.set(-0.41 + u * 0.203, -0.05 + 0.20 * u + 0.062 * Math.sin(Math.PI * u), 0.25)
+        drop.scale.setScalar(0.027 * Math.sin(u * Math.PI) ** 0.46)
+      })
+    }
     if (jaw.current) jaw.current.rotation.z = jawOpen(p)
     spitOn.current = smooth(BEAT.chewEnd - 0.12, BEAT.chewEnd, p) * (1 - smooth(BEAT.wetEnd, BEAT.wetEnd + 0.05, p))
   })
@@ -344,6 +365,15 @@ function MouthCut({ onPart }: { onPart?: (s: Stage) => void }) {
             <mesh position={SPIT_PTS[0]} scale={[0.035, 0.025, 0.03]} material={toon('#8fd8ff', { roughness: 0.1 })}>
               <sphereGeometry args={[1, 14, 10]} />
             </mesh>
+            {part === 'spit' && (
+              <group ref={drops}>
+                {[0, 1, 2].map(i => (
+                  <mesh key={i} material={toon('#37beff', { roughness: 0.1 })}>
+                    <sphereGeometry args={[1, 16, 10]} />
+                  </mesh>
+                ))}
+              </group>
+            )}
             <Trail pts={SPIT_PTS} r={0.014} seg={24} color="#5cc4ff" core="#e6f7ff" speed={0.9} count={3} tail={3} base={0.12} on={spitOn} />
           </Clickable>
         </group>
@@ -365,45 +395,6 @@ const THROAT_CUT = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0)]
 const THROAT_OUT = toon(THROAT, { clippingPlanes: THROAT_CUT, side: THREE.FrontSide })
 const THROAT_IN = toon('#c94f72', { clippingPlanes: THROAT_CUT, side: THREE.BackSide, roughness: 0.5 })
 
-/** The same kid, cropped to the smile. */
-export function MouthStage({ onPart }: { onPart: (s: Stage) => void }) {
-  const { scene } = useGLTF('/models/kid-shell.glb')
-  const fitted = useMemo(() => {
-    const root = scene.clone(true)
-    root.traverse((o) => {
-      const mesh = o as THREE.Mesh
-      if (!mesh.isMesh) return
-      mesh.castShadow = true
-      mesh.frustumCulled = false
-    })
-    const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
-    root.scale.setScalar(2.55 / Math.max(size.y, 0.001))
-    const box = new THREE.Box3().setFromObject(root)
-    root.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
-    dressFace(root)
-    return root
-  }, [scene])
-  const live = useRef<THREE.Group>(null!)
-  useFrame(() => {
-    if (live.current) syncFaceLook(live.current)
-  })
-  return (
-    <group ref={live} position={[0, -HEAD_Y, 0]}>
-      <primitive
-        object={fitted}
-        onClick={(e: { stopPropagation: () => void; nativeEvent: MouseEvent }) => {
-          if (e.nativeEvent.button !== 0) return
-          e.stopPropagation()
-          onPart('chew')
-        }}
-      />
-      <LivingFace close />
-      <Pin at={[0.02, 2.175, 0.28]} label="The teeth" side="left" tone="orange" len={48} onTap={() => onPart('teeth')} />
-      <Pin at={[0.06, 2.17, 0.26]} label="Look inside" side="right" tone="orange" len={18} onTap={() => onPart('chew')} />
-    </group>
-  )
-}
-
 export function ChewStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group>
@@ -417,6 +408,5 @@ export function ChewStage({ onPart }: { onPart: (s: Stage) => void }) {
 }
 
 export function MouthFocus({ part }: { part: Extract<Stage, 'teeth' | 'tongue' | 'spit' | 'swallow'> }) {
-  void part
-  return <MouthCut />
+  return <MouthCut part={part} />
 }
