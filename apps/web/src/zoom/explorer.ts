@@ -81,7 +81,7 @@ export const STAGES: Record<Stage, StageInfo> = {
   ossicles: ear('Three tiny bones', 'Bones', 'Can you count all three?'),
   cochlea: ear('The cochlea', 'Cochlea', 'Follow the spiral.'),
   nerve: ear('Hearing nerve', 'Nerve', 'Follow the message.'),
-  chest: layer('lungs', 'breathe')('Your chest', 'Chest', 'Tap my shirt to look inside.'),
+  chest: layer('lungs', 'breathe')('Your chest', 'Chest', 'Tap my chest to look inside, or pick a label.'),
   breathe: layer('lungs', 'breathe', 'chest')('How we breathe', 'Inside', 'Pick a part to zoom in.'),
   ribs: chest('Ribs', 'Ribs', 'Breathe in with me.'),
   lungs: chest('Lungs', 'Lungs', 'Tap a lung to see the tiny air sacs.'),

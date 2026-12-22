@@ -270,12 +270,26 @@ export function ChestCut({ onPart, focus }: { onPart?: (s: Stage) => void; focus
 }
 
 /** The same kid, cropped to the chest. */
-export function ChestStage({ onPart }: { onPart: (s: Stage) => void }) {
+export function ChestStage() {
+  const { into, open } = useZoom.getState()
+  // A neighbouring region replaces Chest. Organ details go one layer deeper.
+  const switchRegion = (part: Stage) => {
+    const parent = useZoom.getState().path.slice(0, -1)
+    open([...parent, part])
+  }
+  const pick = (part: Stage) => {
+    if (part === 'chest') into('breathe')
+    else switchRegion(part)
+  }
   return (
     <group>
-      <Milo onTap={() => onPart('breathe')} />
-      <Pin at={[0.1, 1.64, 0.24]} label="The heart" side="right" tone="orange" len={36} onTap={() => onPart('heart')} />
-      <Pin at={[-0.02, 1.5, 0.22]} label="Look inside" side="left" tone="orange" len={28} onTap={() => onPart('breathe')} />
+      <Milo onTap={pick} />
+      <Pin at={[-0.26, 2.35, 0.15]} label="Head" icon="head" side="left" railY={0.21} onTap={() => pick('head')} />
+      <Pin at={[0.313, 1.836, 0.06]} label="Arms" icon="arm" side="right" railY={0.4} tone="orange" onTap={() => pick('arm')} />
+      <Pin at={[-0.12, 1.81, 0.2]} label="Lungs" icon="chest" side="left" railY={0.47} onTap={() => into('lungs')} />
+      <Pin at={[0.076, 1.72, 0.23]} label="Heart" icon="heart" side="right" railY={0.61} tone="red" onTap={() => into('heart')} />
+      <Pin at={[-0.18, 1.61, 0.16]} label="Ribs" side="left" railY={0.66} tone="blue" onTap={() => into('ribs')} />
+      <Pin at={[0.06, 1.33, 0.19]} label="Tummy" icon="tummy" side="right" railY={0.85} tone="orange" onTap={() => pick('tummy')} />
     </group>
   )
 }

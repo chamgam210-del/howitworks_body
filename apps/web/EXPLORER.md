@@ -29,6 +29,7 @@ Run these in apps/web while Vite is serving the application. Set the URL environ
 - `npm run typecheck` and `npm run build` verify TypeScript and production bundling.
 - `npm run test:explorer` checks all three voices, visible face cues, drag, direct model hits, all four back actions, light controls and tour navigation.
 - `npm run test:experiments` exercises the hand, urinary system and breathing layers through their labels and action buttons.
+- `node scripts/explorer-qa.mjs --shirt` checks both sleeves and forearms, the face, collar, chest, tummy, organ labels and Back navigation.
 - `node scripts/explorer-qa.mjs --blood` and `node scripts/explorer-qa.mjs --stride` exercise blood cells, marrow, kneecap, foot details and their controls.
 - `node scripts/explorer-qa.mjs --helpers` checks the digestive branches. `node scripts/tour-picker-qa.mjs` checks four screen sizes, including the More tours control and the gallbladder lesson.
 - `node scripts/blink-qa.mjs` checks blink timing from 10 to 120 frames per second on Node 22.18 or later.

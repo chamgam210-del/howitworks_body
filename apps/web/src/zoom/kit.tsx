@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { create } from 'zustand'
+import { Icon, type IconName } from '../ui/Icon'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 type CartoonMat = THREE.MeshPhongMaterial
@@ -152,6 +153,7 @@ export interface PinDef {
   onTap?: () => void
   len?: number
   railY?: number
+  icon?: IconName
 }
 
 /** 3D anchors registered by <Pin>; the DOM labels live outside the canvas. */
@@ -231,7 +233,7 @@ export function PinLabels() {
       {keys.map((key) => {
         const a = pinAnchors.get(key)
         if (!a) return null
-        const { label, side = 'right', tone = 'teal', hint, onTap } = a.def
+        const { label, side = 'right', tone = 'teal', hint, onTap, icon } = a.def
         return (
           <div
             key={key}
@@ -245,6 +247,7 @@ export function PinLabels() {
             <i className="zpin-dot" aria-hidden onClick={onTap} />
             <i className="zpin-line" />
             <button type="button" className="zpin-tag" tabIndex={onTap ? 0 : -1} onClick={onTap} style={{ pointerEvents: onTap ? 'auto' : 'none' }}>
+              {icon && <Icon name={icon} size={22} />}
               <b>{label}</b>
               {hint ? <small>{hint}</small> : null}
             </button>

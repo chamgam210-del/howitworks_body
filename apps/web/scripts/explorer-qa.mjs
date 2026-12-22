@@ -222,6 +222,47 @@ async function experiments() {
   await home()
 }
 
+async function shirt() {
+  const enter = async () => {
+    await click('Chest')
+    await stage('chest')
+    await settled()
+  }
+  // Scale the reference taps with the vertical field of view. Both sleeves
+  // and both forearms should navigate even where there is no label.
+  for (const [x, y, id] of [
+    [0.353, 0.72, 'arm'], [0.646, 0.72, 'arm'],
+    [0.38, 0.59, 'arm'], [0.62, 0.59, 'arm'],
+    [0.5, 0.24, 'head'], [0.5, 0.45, 'head'],
+    [0.5, 0.525, 'breathe'], [0.49, 0.802, 'tummy'],
+  ]) {
+    await enter()
+    const box = await page.locator('.zoom-area').boundingBox()
+    const point = { x: box.x + box.width / 2 + (x - 0.5) * 1.47 * box.height, y: box.y + y * box.height }
+    console.log('Shirt tap', x, y, id)
+    assert.equal(await page.evaluate(p => document.elementFromPoint(p.x, p.y)?.tagName, point), 'CANVAS')
+    await page.mouse.click(point.x, point.y)
+    await stage(id)
+    await click('Back one step')
+    if (id === 'breathe') {
+      await stage('chest')
+      await click('Whole body')
+    }
+    await home()
+  }
+  await enter()
+  for (const [label, id] of [['Lungs','lungs'], ['Ribs','ribs'], ['Heart','heart']]) {
+    await click(label)
+    await stage(id)
+    await click('Back one step')
+    await stage('chest')
+  }
+  await click('Arms')
+  await stage('arm')
+  await click('Back one step')
+  await home()
+}
+
 async function helpers() {
   await click('Tummy')
   await stage('tummy')
@@ -324,6 +365,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--shirt')) await shirt()
   else if (process.argv.includes('--helpers')) await helpers()
   else if (process.argv.includes('--stride')) await stride()
   else if (process.argv.includes('--blood')) await blood()
