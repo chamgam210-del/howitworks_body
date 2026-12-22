@@ -406,6 +406,50 @@ async function blood() {
   await home()
 }
 
+async function hearing() {
+  await click('Head')
+  await stage('head')
+  await click('Ear')
+  await stage('ear')
+  await click('Ring bell')
+  for (const [label, id] of [
+    ['Ear canal', 'canal'], ['Eardrum', 'eardrum'], ['Hammer', 'ossicles'],
+    ['Oval window', 'cochlea'], ['Hair cells', 'hairCells'], ['To the nerve', 'nerve'], ['Brain', 'soundBrain'],
+  ]) {
+    await click(label)
+    await stage(id)
+    console.log('Follow sound →', id)
+    if (id === 'cochlea') {
+      await click('High note')
+      await settled()
+      await click('Low note')
+    }
+    if (id === 'hairCells') await click('Move bristles')
+  }
+  await click('Play a sound')
+  await click('Replay')
+  await click('Bell')
+  if (await btn('Drum').isVisible()) await click('Drum')
+  await click('Play again')
+  await click('Whole body')
+  await home()
+  await click('Head')
+  await stage('head')
+  await click('Ear')
+  await stage('ear')
+  await click('How it works')
+  for (const id of Object.keys(stories.hear)) {
+    await stage(id, 'hear')
+    console.log('Hearing story →', id)
+  }
+  await settled()
+  for (const id of Object.keys(stories.hear)) assert.ok(clips.has('hear-' + id + '.mp3'), id)
+  await click('Done')
+  await stage('ear')
+  await click('Whole body')
+  await home()
+}
+
 async function feed() {
   await click('Feed')
   await click(/Bean/)
@@ -424,6 +468,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--hearing')) await hearing()
   else if (process.argv.includes('--features')) await features()
   else if (process.argv.includes('--shirt')) await shirt()
   else if (process.argv.includes('--helpers')) await helpers()

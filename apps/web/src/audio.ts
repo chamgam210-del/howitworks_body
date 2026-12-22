@@ -71,3 +71,46 @@ export function stampChime() {
   ding(660, 0, 0.12)
   ding(880, 0.08, 0.09)
 }
+
+// Sound experiments are short and user-triggered. A single bus lets a
+// second tap or the mute button silence the previous note immediately.
+let example: GainNode | undefined
+export function silenceExample() {
+  example?.disconnect()
+  example = undefined
+}
+
+export function playExample(kind: 'bell' | 'drum' | 'high' | 'low') {
+  silenceExample()
+  const c = ac()
+  const output = c.createGain()
+  output.connect(c.destination)
+  example = output
+  const note = (frequency: number, end: number, level: number, decay: number, delay=0) => {
+    const o = c.createOscillator()
+    const g = c.createGain()
+    const t = c.currentTime + delay
+    o.frequency.setValueAtTime(frequency, t)
+    o.frequency.exponentialRampToValueAtTime(end, t + 0.09)
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(level, t + 0.007)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay)
+    o.connect(g).connect(output)
+    o.start(t)
+    o.stop(t + decay + 0.02)
+  }
+  if (kind === 'drum') {
+    for (const delay of [0,0.24]) {
+      note(234,110,0.36,0.32,delay)
+      note(431,197,0.19,0.2,delay)
+      note(1110,365,0.06,0.063,delay)
+    }
+  } else if (kind === 'bell') {
+    note(740,740,0.19,1.4)
+    note(1481,1481,0.065,0.85)
+    note(2079,2079,0.033,0.53)
+  } else {
+    const f = kind === 'high' ? 990 : 220
+    note(f,f,kind === 'high' ? 0.14 : 0.25,1.13)
+  }
+}

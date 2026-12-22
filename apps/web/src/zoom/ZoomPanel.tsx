@@ -52,6 +52,7 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   hand: ['Grip', 'Open'], finger: ['Curl', 'Stretch'], thumb: ['Pinch', 'Open'], touch: ['Press', 'Release'],
   bladder: ['Fill', 'Empty'], ureters: ['Send drops'],
   iris: ['Dim light', 'Bright light'], lens: ['See near', 'See far'],
+  ossicles: ['Ring bell'], cochlea: ['High note', 'Low note'], hairCells: ['Move bristles'], nerve: ['Send signal'],
   heart: ['Lub dub!'], ear: ['Ring bell'], eardrum: ['Ring bell'], canal: ['Ring bell'],
   diaphragm: ['Breathe in', 'Breathe out'], airway: ['Breathe in', 'Breathe out'],
   airSacs: ['Breathe in', 'Breathe out'], capillary: ['Slow down', 'Normal speed'],
@@ -66,7 +67,7 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
 const experimentIcons: Partial<Record<Stage, IconName>> = {
   head: 'blink', neuron: 'spark', spine: 'spark', balance: 'jump', hand: 'grip',
   finger: 'grip', thumb: 'grip', touch: 'grip', bladder: 'water', ureters: 'water',
-  iris: 'light', lens: 'blink', heart: 'heart', ear: 'sound', eardrum: 'sound', canal: 'sound',
+  iris: 'light', lens: 'blink', heart: 'heart', ear: 'sound', cochlea: 'sound', ossicles: 'sound', eardrum: 'sound', canal: 'sound',
   lungs: 'chest', diaphragm: 'chest', breathe: 'chest', airway: 'chest', airSacs: 'chest',
   arm: 'arm', muscle: 'arm', bone: 'arm', knee: 'legs', foot: 'legs', chew: 'feed', teeth: 'feed',
 }

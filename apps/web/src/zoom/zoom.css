@@ -147,3 +147,28 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
   .tour-controls { gap: 8px; }
   .tour-progress-row { font-size: 14px; gap: 4px; }
 }
+
+.hearing-caption, .listening-game {
+  position: absolute; z-index: 3; bottom: 4%; left: 50%; translate: -50%;
+  background: #ffffffef; color: #193e69; border-radius: 24px; font-size: clamp(15px,1.4vw,21px);
+  width: max-content; max-width: 95%; text-align: center; font-weight: 600;
+  box-shadow: 0 4px 0 #184c771c, 0 8px 22px #2e598717;
+}
+.hearing-caption { display: flex; align-items: center; gap: 10px; padding: 7px 17px 7px 8px; pointer-events: none; }
+.hearing-caption b {
+  background: #205bcf; color: white; border-radius: 50%; width: 32px; height: 32px;
+  display: grid; place-items: center; flex: none;
+}
+.listening-game { padding: 12px 15px; }
+.listening-game > div:last-child { display: flex; gap: 8px; margin-top: 8px; justify-content: center; }
+.listening-game button { background: #e4f2ff; min-height: 44px; padding: 0 16px; font-size: 16px; }
+.listening-game button:first-child { color: white; background: #205bcf; }
+.zoom[data-stage="soundBrain"] [data-pin="Signals"] { pointer-events: none; }
+@media (max-width: 480px), (max-height: 475px) {
+  .hearing-caption, .listening-game { bottom: 2.5%; font-size: 14px; }
+  .hearing-caption { padding: 5px 12px 5px 6px; gap: 6px; }
+  .hearing-caption b { width: 24px; height: 24px; }
+  .listening-game { padding: 6px 10px; border-radius: 19px; }
+  .listening-game > div:last-child { margin-top: 4px; }
+  .listening-game button { min-height: 40px; font-size: 14px; padding: 0 10px; }
+}

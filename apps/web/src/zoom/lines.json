@@ -47,12 +47,12 @@
   "tongue": "My tongue helps me taste. It also pushes food between my teeth.",
   "spit": "My mouth makes a liquid called saliva. It softens my food and starts breaking down the starch in it.",
   "swallow": "My tongue pushes the food to the back of my mouth. When I swallow, it slides into my food pipe.",
-  "ear": "Sound waves enter my ear canal and make my eardrum vibrate. Follow the sound to see how my brain recognizes it.",
-  "canal": "My outer ear catches sound. This little tunnel guides it to my eardrum.",
-  "eardrum": "Sound waves make my eardrum wiggle, just like the top of a drum!",
-  "ossicles": "The hammer, anvil and stirrup are three tiny bones. They pass vibrations from my eardrum to my inner ear.",
-  "cochlea": "Inside the spiral of my cochlea, moving fluid bends tiny hairs. This turns vibrations into signals.",
-  "nerve": "The hearing nerve carries the signals to my brain. Now I hear the sound!",
+  "ear": "When a bell shakes, it makes sound waves in the air. My outer ear catches those waves and guides them into my ear canal.",
+  "canal": "My ear canal is a tunnel filled with air. The sound waves travel down the tunnel until they reach my eardrum.",
+  "eardrum": "My eardrum is a thin sheet stretched across the end of the canal. Sound waves make it vibrate. That means it moves back and forth.",
+  "ossicles": "The hammer touches my eardrum. It rocks the anvil, and the anvil moves the stirrup. Together, these bones push on a tiny window into my inner ear.",
+  "cochlea": "My cochlea is a little spiral filled with liquid. Each push from the stirrup makes a wave inside it. High and low sounds move different parts of the spiral.",
+  "nerve": "My hearing nerve carries electrical signals from the hair cells to my brain. Different sounds make different patterns of signals.",
   "chest": "Watch my shirt rise when I breathe in. Can you find my heartbeat?",
   "breathe": "As my chest gets bigger, air rushes into my lungs. Then it flows back out.",
   "ribs": "My ribs protect my heart and lungs. They lift as I breathe in.",
@@ -95,5 +95,7 @@
   "gallbladder": "That little green bag is my gallbladder. It stores bile from my liver. When I eat fat, it squeezes bile into my small intestine.",
   "bile": "Watch what bile does! One big drop of fat splits into tiny drops. Now digestive juices can reach more of the fat.",
   "pancreas": "Behind my stomach is my pancreas. It sends juices through a little tube. They help break food into tiny pieces in my small intestine.",
-  "villi": "These tiny fingers are called villi. They give my small intestine more room to pick up nutrients. Watch the sugar dots enter my blood!"
+  "villi": "These tiny fingers are called villi. They give my small intestine more room to pick up nutrients. Watch the sugar dots enter my blood!",
+  "hairCells": "Inside my cochlea are tiny sensors called hair cells. As the wave moves them, little bristles bend on top. That's how a sound starts a message.",
+  "soundBrain": "My brain uses those patterns to tell sounds apart. That's how I know if I'm hearing a bell or a drum. Can you tell which one is playing?"
 }

@@ -10,7 +10,8 @@ import { HeadStage, FaceDetail } from './HeadStage'
 import { EyeFocus, SightStage } from './EyeStage'
 import { NoseFocus, SniffStage } from './NoseStage'
 import { ChewStage, MouthFocus } from './MouthStage'
-import { EarFocus, EarStage } from './EarStage'
+import { EarFocus, EarStage, HearingCaption } from './EarStage'
+import { ListeningGame } from './ListeningGame'
 import { useStore } from '../store'
 import { ZoomHeader, ZoomPanel } from './ZoomPanel'
 import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
@@ -77,12 +78,14 @@ const CAMS: Record<Stage, Cam> = {
   tongue: { pos: [0.0, 0.02, 1.2], target: [0.05, 0.0, 0] },
   spit: { pos: [-0.32, 0.13, 1.42], target: [-0.33, 0.058, 0.13] },
   swallow: { pos: [0.45, -0.15, 1.93], target: [0.5, -0.28, 0] },
-  ear: { pos: [0.15, 0.18, 5.1], target: [0.05, 0.0, 0] },
-  canal: { pos: [-0.45, 0.95, 3.7], target: [0.0, -0.05, -0.1] },
-  eardrum: { pos: [0.7, 0.55, 2.7], target: [0.5, 0.12, 0] },
-  ossicles: { pos: [0.55, 0.45, 3.35], target: [0.55, 0.14, 0] },
-  cochlea: { pos: [0.05, 0.35, 2.9], target: [0.05, 0.0, 0] },
-  nerve: { pos: [0.2, 0.55, 3.15], target: [0.15, 0.1, 0] },
+  ear: { pos: [0.04, 0.2, 5.1], target: [0.02, -0.025, 0] },
+  canal: { pos: [-0.08, 0.24, 3.6], target: [-0.12, 0, 0] },
+  eardrum: { pos: [0.04, 0.1, 2.53], target: [-0.1, 0.04, 0] },
+  ossicles: { pos: [0.5, 0.22, 2.15], target: [0.5, 0.11, 0] },
+  cochlea: { pos: [0, 0.18, 3.23], target: [0, -0.038, 0] },
+  hairCells: { pos: [0,0.26,3.1], target: [0,0,0] },
+  nerve: { pos: [0,0.24,3.16], target: [0,0.04,0] },
+  soundBrain: { pos: [0,0.03,3.5], target: [0,-0.2,0] },
   rightAtrium: { pos: [-0.35, 0.15, 2.95], target: [-0.39, -0.03, 0.46] },
   rightVentricle: { pos: [-0.12, -0.26, 2.86], target: [-0.32, -0.53, 0.44] },
   leftAtrium: { pos: [0.53, 0.17, 2.94], target: [0.32, 0.04, 0.44] },
@@ -143,7 +146,8 @@ const PULL = 1.2
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
-  ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
+  ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.41, canal: 1.22, eardrum: 1.42, ossicles: 1.32, cochlea: 1.11,
+  hairCells: 1.17, nerve: 1.4, soundBrain: 1.08, chew: 1.24,
   liver: 1.37, pancreas: 1.43, villi: 1.45, gallbladder: 1.24, bile: 1.21,
   sniff: 1.18, breathe: 1.12, chest: 0.91, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
@@ -359,6 +363,8 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'ossicles':
     case 'cochlea':
     case 'nerve':
+    case 'hairCells':
+    case 'soundBrain':
       return <EarFocus part={stage} />
     case 'water':
     case 'kidneys':
@@ -483,6 +489,8 @@ export function ZoomView() {
           <PinProjector />
         </Canvas>
         <PinLabels />
+        {shown === 'ear' && <HearingCaption />}
+        {shown === 'soundBrain' && <ListeningGame />}
       </div>
       <ZoomPanel key={shown} stage={shown} />
     </div>

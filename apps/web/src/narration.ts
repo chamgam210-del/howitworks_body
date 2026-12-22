@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { silenceExample } from './audio'
 import type lines from './zoom/lines.json'
 import type { TourId } from './zoom/explorer'
 
@@ -29,6 +30,7 @@ export const useVoice = create<{
   toggle() {
     const muted = !get().muted
     localStorage.setItem('milo-muted', String(muted))
+    if (muted) silenceExample()
     if (audio) audio.muted = muted
     set({ muted })
   },
@@ -154,6 +156,7 @@ export function mouthOpening() {
 }
 
 export function stopSpeaking() {
+  silenceExample()
   generation++
   paused = false
   currentLine = null

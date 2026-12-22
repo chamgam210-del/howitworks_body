@@ -1,11 +1,13 @@
 {
   "hear": {
-    "ear": "A bell rings. Your outer ear catches the sound waves and guides them into your ear canal.",
-    "canal": "The waves travel through this narrow tunnel. At the far end, they meet your eardrum.",
-    "eardrum": "The eardrum is a thin sheet of skin. Each wave makes it move back and forth.",
-    "ossicles": "Three tiny bones pass the movement along. First the hammer, then the anvil, then the stirrup.",
-    "cochlea": "The stirrup pushes on the inner ear. Fluid moves inside the spiral, bending tiny hairs. This creates signals.",
-    "nerve": "The hearing nerve carries those signals to your brain. Now you recognize the sound of a bell."
+    "ear": "Listen to the bell. Its metal shakes, making waves in the air. The curved part of your outer ear catches those sound waves.",
+    "canal": "Now the waves travel down your ear canal. It's a short tunnel with a thin sheet stretched across the far end.",
+    "eardrum": "That sheet is your eardrum. Each wave pushes it in, then it springs back. This quick back and forth movement is called a vibration.",
+    "ossicles": "On the other side, the eardrum moves three tiny bones. The hammer rocks the anvil. The anvil pushes the stirrup.",
+    "cochlea": "The stirrup presses on a little window. Behind it is a spiral called the cochlea. Each push makes a wave in the liquid inside.",
+    "hairCells": "Look closer. The wave lifts tiny sensors called hair cells. The bristles on top bend, and the cells send a message to a nerve.",
+    "nerve": "The hearing nerve carries the message to your brain as a pattern of electrical signals. A drum would make a different pattern.",
+    "soundBrain": "Your brain compares the pattern with sounds you remember. Now you know what you heard. It was the bell!"
   },
   "see": {
     "eye": "Imagine a red apple in the sunshine. Light bounces off the apple and reaches your eyes.",

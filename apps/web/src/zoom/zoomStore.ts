@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { useStore, type FeedFood, type Part } from '../store'
-import { breathSound, lubDub, stampChime } from '../audio'
+import { breathSound, lubDub, playExample } from '../audio'
 import { pauseSpeaking, stopSpeaking, useVoice } from '../narration'
 import { pathTo, STAGES, TOURS, type TourId, type Stage } from './explorer'
 
@@ -54,7 +54,8 @@ export const useZoom = create<ZoomState>((set, get) => {
       set({ action: action + 1 })
       if (useVoice.getState().muted) return
       if (stage === 'heart') lubDub()
-      if (stage === 'ear' || stage === 'eardrum' || stage === 'canal') stampChime()
+      if (stage === 'ear' || stage === 'eardrum' || stage === 'canal' || stage === 'ossicles') playExample('bell')
+      if (stage === 'cochlea') playExample(action % 2 === 0 ? 'high' : 'low')
       if (['lungs', 'ribs', 'breathe', 'airway', 'diaphragm', 'airSacs'].includes(stage)) breathSound(action % 2 === 0)
     },
     open: path => show(path),
