@@ -138,7 +138,7 @@ function Eye({ side, iris, onBrow }: { side: number; onBrow?: () => void; iris?:
         <Puff at={[0, 0.006, -0.003]} size={[0.077, 0.073, 0.027]} color="#54242a" />
         <Puff at={[0, 0, 0.001]} size={[0.076, 0.072, 0.032]} color="#fffcf7" />
         <group ref={pupil}>
-          {iris && <Pin at={side < 0 ? [-0.039, -0.007, 0.037] : [0, 0.005, 0.052]}
+          {iris && <Pin at={side < 0 ? [-0.016, -0.045, 0.039] : [0, 0.005, 0.052]}
             label={side < 0 ? 'Iris' : 'Pupil'} side={side < 0 ? 'left' : 'right'}
             tone={side < 0 ? 'teal' : 'blue'} railY={side < 0 ? 0.4 : 0.38} onTap={iris} />}
           <Puff at={[0, 0, 0.023]} size={[0.048, 0.059, 0.02]} color="#371931" />
@@ -163,7 +163,8 @@ const mouthBands = [
   [0.74, 0.96, 0.004, '#ff8198'],
 ] as const
 
-function Smile() {
+function Smile({ teeth }: { teeth?: () => void }) {
+  const tooth = useRef<THREE.Group>(null!)
   const bands = useMemo(() => mouthBands.map(() => new THREE.PlaneGeometry(1, 1, 28, 4)), [])
   const jaw = useRef(0)
   useFrame((_, dt) => {
@@ -188,10 +189,15 @@ function Smile() {
         p.setXYZ(i, x, y, front(x, y) + offset)
       }
       p.needsUpdate = true
+      // Row two is the middle of the tooth strip. Track it as Milo speaks.
+      if (b === 2 && tooth.current) tooth.current.position.fromBufferAttribute(p, 2 * 29 + 9)
     }
   })
   return (
     <group>
+      {teeth && <group ref={tooth}>
+        <Pin at={[0,0,0]} label="Teeth" side="left" railY={0.82} onTap={teeth} />
+      </group>}
       {bands.map((g, i) => (
         <mesh key={i} geometry={g} frustumCulled={false}>
           <meshBasicMaterial color={mouthBands[i][3]} toneMapped={false} />
@@ -210,7 +216,7 @@ function Hit({ at, size }: { at: XYZ; size: XYZ }) {
   )
 }
 
-export function LivingFace({ onPick, children, iris, home, highlight, onHighlight }: { highlight?: string; onHighlight?: (part?: 'head' | 'hair') => void; onPick: Pick; children?: React.ReactNode; iris?: () => void; home?: boolean }) {
+export function LivingFace({ onPick, children, iris, teeth, home, highlight, onHighlight }: { highlight?: string; onHighlight?: (part?: 'head' | 'hair') => void; onPick: Pick; children?: React.ReactNode; iris?: () => void; teeth?: () => void; home?: boolean }) {
   const head = useRef<THREE.Group>(null!)
   const skin = useMemo(skinGeometry, [])
   const hair = useRef<THREE.Group>(null!)
@@ -350,7 +356,7 @@ export function LivingFace({ onPick, children, iris, home, highlight, onHighligh
         <Hit at={[0, -0.079, 0.286]}  size={[0.069, 0.052, 0.048]} />
       </group>
       <group userData={{ feature: 'mouth' }}>
-        <Smile />
+        <Smile teeth={teeth} />
         <Hit at={[0, -0.165, 0.242]} size={[0.117, 0.055, 0.042]} />
       </group>
     </group>

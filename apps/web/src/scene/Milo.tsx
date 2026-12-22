@@ -48,7 +48,7 @@ function fitShell(source: THREE.BufferGeometry) {
   return g
 }
 
-export function Milo({ exterior = false, onTap, onFace, home = false, walk = false, children, iris, highlight, onHighlight }: { highlight?: Stage; onHighlight?: (part?: Stage) => void; iris?: () => void; children?: React.ReactNode; home?: boolean; walk?: boolean; exterior?: boolean; onTap?: (stage: Stage) => void; onFace?: (s: Feature | null) => void }) {
+export function Milo({ exterior = false, onTap, onFace, home = false, walk = false, children, iris, teeth, highlight, onHighlight }: { highlight?: Stage; onHighlight?: (part?: Stage) => void; iris?: () => void; teeth?: () => void; children?: React.ReactNode; home?: boolean; walk?: boolean; exterior?: boolean; onTap?: (stage: Stage) => void; onFace?: (s: Feature | null) => void }) {
   const { scene } = useGLTF('/models/kid-shell.glb')
   const source = scene.children[0] as THREE.Mesh
   const geometry = useMemo(() => fitShell(source.geometry), [source])
@@ -123,7 +123,7 @@ export function Milo({ exterior = false, onTap, onFace, home = false, walk = fal
           <capsuleGeometry args={[0.084, 0.082, 8, 24]} />
           <meshStandardMaterial color="#f9a77e" emissive={highlight === 'neck' ? '#be8500' : '#000'} />
         </mesh>
-        <LivingFace home={home} iris={iris} highlight={highlight} onHighlight={onHighlight}
+        <LivingFace home={home} iris={iris} teeth={teeth} highlight={highlight} onHighlight={onHighlight}
           onPick={onFace ?? (feature => pick(home && feature === 'hair' ? 'hair' : 'head'))}>{children}</LivingFace>
       </group>
     </group>

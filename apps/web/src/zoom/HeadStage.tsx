@@ -40,7 +40,7 @@ export function FaceDetail({ part, onPart }: { part: keyof typeof inside | 'eyeb
   }
   return (
     <group position={[0, -HEAD_Y - 0.016, 0]}>
-      <Milo onFace={pick} iris={part === 'eye' ? () => onPart('iris') : undefined}>
+      <Milo onFace={pick} teeth={part === 'mouth' ? () => onPart('teeth') : undefined} iris={part === 'eye' ? () => onPart('iris') : undefined}>
         <Pin at={[0.155, 0.156, 0.267]} label="Hair" side="right" railY={0.12} onTap={() => pick('hair')} />
         {part !== 'eye' && <Pin at={[-0.153, -0.019, 0.26]} label="Eyes" side="left" railY={0.38} onTap={() => pick('eye')} />}
         <Pin at={[0.327, -0.046, 0.039]} label="Ear" side="right" railY={part === 'eye' ? 0.6 : 0.34} onTap={() => pick('ear')} />
@@ -49,7 +49,6 @@ export function FaceDetail({ part, onPart }: { part: keyof typeof inside | 'eyeb
           <Pin at={noseTip} label="Look inside" side="right" tone="orange" railY={0.52} onTap={() => onPart('sniff')} />
         </> : <Pin at={noseTip} label="Nose" side="left" tone="orange" railY={0.61} onTap={() => pick('nose')} />}
         {part === 'mouth' ? <>
-          <Pin at={[-0.025, -0.16, 0.254]} label="Teeth" side="left" railY={0.82} onTap={() => onPart('teeth')} />
           <Pin at={[0.048, -0.173, 0.251]} label="Look inside" side="right" tone="orange" railY={0.75} onTap={() => onPart('chew')} />
         </> : <Pin at={[0.05, -0.168, 0.254]} label="Mouth" side="right" tone="red" railY={0.81} onTap={() => pick('mouth')} />}
       </Milo>

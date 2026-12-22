@@ -56,6 +56,7 @@ function Column({ neck }: { neck: boolean }) {
 function Joint({ part }: { part: 'shoulder' | 'calf' | 'thigh' }) {
   const pivot = useRef<THREE.Group>(null!)
   const belly = useRef<THREE.Mesh>(null!)
+  const tendon = useRef<THREE.Mesh>(null!)
   const calf = part === 'calf'
   const shoulder = part === 'shoulder'
   useFrame(({ clock }, dt) => {
@@ -63,7 +64,21 @@ function Joint({ part }: { part: 'shoulder' | 'calf' | 'thigh' }) {
     const angle = shoulder ? Math.PI+1.83*k : calf ? -0.48*k : Math.PI-1.19*(1-k)
     pivot.current.rotation.z = THREE.MathUtils.damp(pivot.current.rotation.z, angle, 8, dt)
     belly.current.scale.set(0.128+0.045*k,0.37-0.07*k,0.13)
-    if (calf) pivot.current.parent!.position.y = -0.59+0.3*k
+    if (calf) {
+      // Pivot around the toes. Keep the cord joined to both the moving
+      // heel and the shortening calf, including between button presses.
+      const a = pivot.current.rotation.z
+      const sin = Math.sin(a), cos = Math.cos(a)
+      const leg = pivot.current.parent!
+      leg.position.x = -0.16 + 0.56 * (1 - cos) - 0.13 * sin
+      leg.position.y = -0.59 - 0.56 * sin - 0.13 * (1 - cos)
+      const x = -0.245 * cos + 0.07 * sin
+      const y = -0.245 * sin - 0.07 * cos
+      const dx = -0.179 - x, dy = 0.51 - 0.85 * belly.current.scale.y - y
+      tendon.current.position.set(x + dx / 2, y + dy / 2, 0.084)
+      tendon.current.rotation.z = -Math.atan2(dx, dy)
+      tendon.current.scale.y = Math.hypot(dx, dy)
+    }
   })
   return <group position={[shoulder ? -0.32 : calf ? -0.16 : 0.34,shoulder ? 0.28 : calf ? -0.59 : -0.02,0]}>
     {shoulder ? <mesh position={[-0.24,-0.08,0]} scale={[0.26,0.43,0.14]} rotation-z={-0.48} material={toon(bone)}>
@@ -83,13 +98,13 @@ function Joint({ part }: { part: 'shoulder' | 'calf' | 'thigh' }) {
       <sphereGeometry args={[1,20,16]}/>
     </mesh>
     {shoulder ? <Pin at={[-0.18,0,0.13]} label="Socket" side="left" railY={0.34}/> : <>
-      <Tube pts={calf ? [[-0.18,0.4,0.08],[-0.2,0.17,0.05],[-0.23,-0.06,0.06]] : [[0.15,0.35,0.08],[0.16,0.09,0.11],[0.06,-0.09,0.07]]} color="#ffe5a9" r={0.039}/>
-      <Pin at={[0,0.64,0.11]} side="left" label={calf ? 'Shin bone' : 'Femur'} railY={0.21}/>
-      <Pin at={[calf ? -0.179 : 0.15,0.49,0.19]} side={calf ? 'left' : 'right'} railY={0.41} label={calf ? 'Calf' : 'Thigh muscle'}/>
-      {calf && <>
-        <Pin at={[-0.2,0.17,0.09]} side="left" label="Achilles tendon" railY={0.64} onTap={useZoom.getState().tryIt}/>
-        <Pin at={[0,0,0.17]} side="right" label="Ankle" railY={0.7} onTap={() => useZoom.getState().into('ankle')}/>
-      </>}
+      {calf ? <mesh ref={tendon} material={toon('#ffe5a9')}>
+        <cylinderGeometry args={[0.044,0.035,1,12]}/>
+        <Pin at={[0,0,0.04]} side="left" label="Achilles tendon" railY={0.44} onTap={useZoom.getState().tryIt}/>
+      </mesh> : <Tube pts={[[0.15,0.35,0.08],[0.16,0.09,0.11],[0.06,-0.09,0.07]]} color="#ffe5a9" r={0.039}/>}
+      <Pin at={[0,0.64,0.11]} side={calf ? 'right' : 'left'} label={calf ? 'Shin bone' : 'Femur'} railY={0.21}/>
+      <Pin at={[calf ? -0.179 : 0.15,0.49,0.19]} side={calf ? 'left' : 'right'} railY={calf ? 0.28 : 0.41} label={calf ? 'Calf' : 'Thigh muscle'}/>
+      {calf && <Pin at={[0,0,0.17]} side="right" label="Ankle" railY={0.7} onTap={() => useZoom.getState().into('ankle')}/>}
       {!calf && <Pin at={[0,0,0.17]} side="right" label="Knee" railY={0.73} onTap={() => useZoom.getState().into('knee')}/>}
     </>}
   </group>

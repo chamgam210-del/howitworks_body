@@ -180,6 +180,46 @@ async function tours() {
   for (const key of Object.keys(STAGES)) if (!seen.has(key)) assert.ok(clips.has(key + '.mp3'), 'Missing audio request for ' + key)
 }
 
+async function features() {
+  await click('Head')
+  await stage('head')
+  await click('Eyes')
+  await stage('eye')
+  for (const [label, id] of [['Iris','iris'], ['Pupil','iris'], ['Hair','hair']]) {
+    await click(label)
+    await stage(id)
+    await click('Back one step')
+    if (id === 'hair') {
+      await stage('head')
+      await click('Eyes')
+    }
+    await stage('eye')
+  }
+  await click('Eyebrow')
+  await stage('eyebrow')
+  await click('Eyebrow')
+  await click('Lower')
+  await click('Raise')
+  await click('Nose')
+  await stage('nose')
+  await click('Nostrils')
+  await stage('holes')
+  await click('Back one step')
+  await stage('nose')
+  await click('Mouth')
+  await stage('mouth')
+  await click('Teeth')
+  await stage('teeth')
+  await click('Back one step')
+  await stage('mouth')
+  await click('Ear')
+  await stage('ear')
+  await click('Back one step')
+  await stage('head')
+  await click('Whole body')
+  await home()
+}
+
 async function experiments() {
   const check = async (part, label, first, second) => {
     await click(label)
@@ -384,6 +424,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--features')) await features()
   else if (process.argv.includes('--shirt')) await shirt()
   else if (process.argv.includes('--helpers')) await helpers()
   else if (process.argv.includes('--stride')) await stride()

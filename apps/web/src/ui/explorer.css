@@ -141,7 +141,8 @@ body[data-pointing="legs"] .body-label[data-part="legs"] .part-chip,
 @media (max-width: 500px) {
   .body-label { --end: 18vw; }
   .body-label .part-chip { padding: 4px 8px; }
-  .body-label:last-child svg { display: none; }
+  .body-label:last-child svg, .body-label[data-part="back"] svg, .body-label[data-part="shoulder"] svg { display: none; }
+  .body-label:is([data-part="arm"], [data-part="tummy"], [data-part="hand"]) { --end: min(22vw, 50vw - 99px); }
 }
 @media (max-height: 690px) {
   .explorer-header h1 { font-size: 32px; }
@@ -231,6 +232,11 @@ body[data-pointing="legs"] .body-label[data-part="legs"] .part-chip,
   .body-explorer .turn-milo { right: 3%; bottom: 14%; font-size: 15px; padding: 7px 10px; }
   .part-name { left: 4%; transform: none; top: auto; bottom: 14%; font-size: 15px; }
   .explore-dock button.start-tours { white-space: normal; width: 24vw; line-height: 1; }
+}
+@media (max-width: 360px) {
+  .body-label .part-chip { font-size: 14px; padding-inline: 6px; }
+  .body-label[data-part="tummy"] svg { display: none; }
+  .body-explorer .turn-milo { padding: 5px 8px; gap: 4px; font-size: 14px; bottom: 16%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .body-explorer .turn-milo { bottom: 24%; }

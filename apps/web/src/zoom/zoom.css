@@ -74,6 +74,7 @@
 /* On the moving head, let the mesh receive the whole pointer gesture. */
 .zoom[data-stage="head"] .zpin-dot { pointer-events: none; }
 .zoom[data-stage="eye"] :is([data-pin="Pupil"], [data-pin="Iris"]) .zpin-dot::before,
+.zoom[data-stage="mouth"] [data-pin="Teeth"] .zpin-dot::before,
 .zoom[data-stage="nose"] :is([data-pin="Nostrils"], [data-pin="Look inside"]) .zpin-dot::before {
   width: 9px; height: 9px; border: 2px solid white; background: transparent;
   box-shadow: 0 0 0 2px var(--zc);

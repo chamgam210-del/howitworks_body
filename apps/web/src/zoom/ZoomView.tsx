@@ -51,7 +51,7 @@ const CAMS: Record<Stage, Cam> = {
   back: { pos: [0, 0.06, 3.74], target: [0, 0.06, 0] },
   neck: { pos: [0.47, 0.08, 3.83], target: [0, 0.04, 0] },
   thigh: { pos: [0, 0, 3.81], target: [0, 0, 0] },
-  calf: { pos: [0, 0, 3.31], target: [0, -0.15, 0] },
+  calf: { pos: [-0.1, 0, 3.31], target: [-0.1, -0.15, 0] },
   head: { pos: [0.15, 0.035, 2.14], target: [0, -0.055, 0] },
   brain: { pos: [0.42, 0.3, 4.15], target: [0, -0.12, 0] },
   cerebrum: { pos: [0.83, 0.49, 3.28], target: [0, 0.11, 0] },
