@@ -3,12 +3,17 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { mouthOpening } from '../narration'
 import { delight, life } from '../life'
+import { Pin } from './kit'
+import { useZoom } from './zoomStore'
 import { useStore } from '../store'
 
-export type Feature = 'eye' | 'nose' | 'mouth' | 'ear' | 'brain'
+export type Feature = 'eye' | 'nose' | 'mouth' | 'ear' | 'brain' | 'hair' | 'eyebrow'
 type XYZ = [number, number, number]
 type Pick = (feature: Feature | null) => void
 export const faceted = !new URLSearchParams(location.search).has('smooth')
+// Model and callouts share these points in the moving head's local space.
+export const nostril: XYZ = [-0.016, -0.096, 0.305]
+export const noseTip: XYZ = [0.012, -0.075, 0.314]
 const SKIN = '#ffb68e'
 const HAIR = '#673119'
 const DARK = '#412135'
@@ -108,7 +113,7 @@ function Hair() {
   )
 }
 
-function Eye({ side }: { side: number }) {
+function Eye({ side, iris, onBrow }: { side: number; onBrow?: () => void; iris?: () => void }) {
   const open = useRef<THREE.Group>(null!)
   const pupil = useRef<THREE.Group>(null!)
   const brow = useRef<THREE.Group>(null!)
@@ -118,18 +123,24 @@ function Eye({ side }: { side: number }) {
     open.current.scale.y = 0.025 + (0.74 + Math.sin(life.t * 1.84) * 0.049 - 0.32 * delight()) * amount
     open.current.visible = amount > 0.08
     lid.current.visible = amount < 0.18
-    brow.current.position.y = life.blink * -0.009 + Math.sin(life.t * 2.2 + side) * 0.005 + 0.012 * mouthOpening() + delight() * 0.016
+    const { path, action } = useZoom.getState()
+    const lift = path.at(-1) === 'eyebrow' ? (action ? action % 2 : 0.5 - 0.5 * Math.cos(life.t*2.8)) * 0.022 : 0
+    brow.current.position.y = lift + life.blink * -0.009 + Math.sin(life.t * 2.2 + side) * 0.005 + 0.012 * mouthOpening() + delight() * 0.016
     pupil.current.position.set(-side * 0.005 + life.gaze[0] * 0.043, 0.002 + life.gaze[1] * 0.043, 0)
   })
   return (
     <group scale={[0.91, 0.89, 0.90]} position={[side * 0.116, -0.017, front(0.116, -0.017)]} rotation-y={side * 0.365}>
-      <group ref={brow}>
+      <group ref={brow} userData={{ feature: 'eyebrow' }}>
+        {onBrow && <Pin at={[0, 0.114, -0.006]} label="Eyebrow" side="left" railY={0.22} onTap={onBrow} />}
         <Lock points={[[-side * 0.055, 0.101, -0.007], [-side * 0.017, 0.117, -0.014], [side * 0.028, 0.113, -0.017], [side * 0.06, 0.097, -0.017]]} radius={0.012} thickness={0.01} color="#592617" />
       </group>
       <group ref={open} scale-x={0.92}>
         <Puff at={[0, 0.006, -0.003]} size={[0.077, 0.073, 0.027]} color="#54242a" />
         <Puff at={[0, 0, 0.001]} size={[0.076, 0.072, 0.032]} color="#fffcf7" />
         <group ref={pupil}>
+          {iris && <Pin at={side < 0 ? [-0.039, -0.007, 0.037] : [0, 0.005, 0.052]}
+            label={side < 0 ? 'Iris' : 'Pupil'} side={side < 0 ? 'left' : 'right'}
+            tone={side < 0 ? 'teal' : 'blue'} railY={side < 0 ? 0.4 : 0.38} onTap={iris} />}
           <Puff at={[0, 0, 0.023]} size={[0.048, 0.059, 0.02]} color="#371931" />
           <Puff at={[0, -0.002, 0.028]} size={[0.047, 0.053, 0.018]} color="#9e502b" />
           <Puff at={[0, 0.005, 0.035]} size={[0.034, 0.042, 0.016]} color="#241324" shine={0.53} />
@@ -199,9 +210,18 @@ function Hit({ at, size }: { at: XYZ; size: XYZ }) {
   )
 }
 
-export function LivingFace({ onPick, children }: { onPick: Pick; children?: React.ReactNode }) {
+export function LivingFace({ onPick, children, iris, home, highlight, onHighlight }: { highlight?: string; onHighlight?: (part?: 'head' | 'hair') => void; onPick: Pick; children?: React.ReactNode; iris?: () => void; home?: boolean }) {
   const head = useRef<THREE.Group>(null!)
   const skin = useMemo(skinGeometry, [])
+  const hair = useRef<THREE.Group>(null!)
+  useEffect(() => {
+    if (!home) return
+    hair.current.traverse(obj => {
+      if (obj instanceof THREE.Mesh && obj.material.emissive) {
+        obj.material.emissive.set(highlight === 'hair' ? '#b27800' : '#000')
+      }
+    })
+  }, [home, highlight])
   const greeting = useRef(0)
   const aim = useRef({ x: 0, y: 0, until: 0, moved: false })
   const center = useMemo(() => new THREE.Vector3(), [])
@@ -262,6 +282,7 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
     // Include the skin bordering the small features in their hit areas.
     const { x, y } = head.current.worldToLocal(e.point.clone())
     const side = Math.abs(x)
+    if (side > 0.048 && side < 0.19 && y > 0.056 && y < 0.105) return 'eyebrow'
     if (side > 0.244 && y < 0.063 && y > -0.16) return 'ear'
     if (side < 0.076 && y < -0.032 && y >= -0.122) return 'nose'
     if (side < 0.122 && y < -0.122 && y > -0.234) return 'mouth'
@@ -272,9 +293,14 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
   const over = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     document.body.style.cursor = 'pointer'
+    if (home) {
+      onHighlight?.(featureAt(e) === 'hair' ? 'hair' : 'head')
+      return
+    }
     document.body.dataset.pointing = children ? featureAt(e) ?? '' : 'head'
   }
   const leave = () => {
+    onHighlight?.()
     document.body.style.cursor = ''
     delete document.body.dataset.pointing
   }
@@ -293,9 +319,9 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
       onPointerOver={over} onPointerMove={over} onPointerOut={leave}>
       {children}
       <mesh geometry={skin} userData={{ noInk: true }}>
-        <meshStandardMaterial flatShading={faceted} vertexColors roughness={0.8} />
+        <meshStandardMaterial emissive={highlight === 'head' ? '#b27800' : '#000'} flatShading={faceted} vertexColors roughness={0.8} />
       </mesh>
-      <group userData={{ feature: 'brain' }}><Hair /></group>
+      <group ref={hair} userData={{ feature: 'hair' }}><Hair /></group>
       {[-1, 1].map(s => (
         <group key={s}>
           <group userData={{ feature: 'ear' }} position={[s * 0.306, -0.05, -0.007]} rotation-y={s * 0.42}>
@@ -305,7 +331,7 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
             <Hit at={[0, 0, 0]} size={[0.112, 0.128, 0.098]} />
           </group>
           <group userData={{ feature: 'eye' }}>
-            <Eye side={s} />
+            <Eye side={s} iris={iris} onBrow={children && s < 0 ? () => onPick('eyebrow') : undefined} />
             <Hit at={[s * 0.116, -0.008, 0.254]} size={[0.101, 0.093, 0.046]} />
           </group>
           {[[0.137, -0.105], [0.166, -0.093], [0.19, -0.112]].map(([x, y]) => (
@@ -315,7 +341,13 @@ export function LivingFace({ onPick, children }: { onPick: Pick; children?: Reac
       ))}
       <group userData={{ feature: 'nose' }}>
         <Puff at={[0, -0.079, 0.271]} size={[0.044, 0.033, 0.044]} color="#ff9d74" />
-        <Hit at={[0, -0.079, 0.286]} size={[0.069, 0.052, 0.048]} />
+        {[-1, 1].map(side => (
+          <group key={side} position={[-side * nostril[0], nostril[1], nostril[2]]} rotation={[0.52, side * 0.35, side * -0.18]}>
+            <Puff at={[0, 0, 0]} size={[0.009, 0.006, 0.003]} color="#b96548" />
+            <Puff at={[0, 0, 0.001]} size={[0.0078, 0.0047, 0.003]} color="#7a3a2a" />
+          </group>
+        ))}
+        <Hit at={[0, -0.079, 0.286]}  size={[0.069, 0.052, 0.048]} />
       </group>
       <group userData={{ feature: 'mouth' }}>
         <Smile />

@@ -79,8 +79,7 @@ function Stomach() {
   )
 }
 
-function Liver({ detail }: { detail: boolean }) {
-  const into = useZoom(s => s.into)
+function Liver() {
   const geo = useMemo(() => {
     const g = new THREE.SphereGeometry(1, 32, 20)
     const p = g.attributes.position
@@ -95,12 +94,9 @@ function Liver({ detail }: { detail: boolean }) {
     <group>
       <mesh position={[-0.36, 0.64, -0.012]} geometry={geo} scale={[0.345, 0.222, 0.166]} material={toon('#ba4355')} />
       <Tube pts={bile} r={0.022} color="#65b26b" />
-      <Clickable onTap={() => into(detail ? 'gallbladder' : 'liver')}>
-        <mesh position={[-0.34, 0.51, 0.13]} scale={[0.056, 0.083, 0.045]} material={toon('#80c947')}>
-          <sphereGeometry args={[1, 16, 12]} />
-        </mesh>
-      </Clickable>
-      {detail && <Pin at={[-0.34,0.51,0.17]} side="left" railY={0.64} label="Gallbladder" onTap={() => into('gallbladder')} />}
+      <mesh position={[-0.34, 0.51, 0.13]} scale={[0.056, 0.083, 0.045]} material={toon('#80c947')}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
     </group>
   )
 }
@@ -216,7 +212,7 @@ function Bowl() {
   )
 }
 
-export function TummyStage({ focus, compact = false }: { focus: Digest; compact?: boolean }) {
+export function TummyStage({ focus, compact = false }: { focus: Exclude<Digest, 'liver'>; compact?: boolean }) {
   const into = useZoom(s => s.into)
   const all = focus === 'tummy'
   const show = (part: Digest) => all || focus === part
@@ -227,10 +223,9 @@ export function TummyStage({ focus, compact = false }: { focus: Digest; compact?
         <Clickable onTap={go('pipe')}><TubeWall points={pipe} radius={0.078} color="#ff9d83" /></Clickable>
       )}
       {show('stomach') && <Clickable onTap={go('stomach')}><Stomach /></Clickable>}
-      {show('liver') && (
-        <Clickable onTap={go('liver')}><Liver detail={!all} /><Droplets kind="bile" /></Clickable>
+      {all && (
+        <Clickable onTap={go('liver')}><Liver /><Droplets kind="bile" /></Clickable>
       )}
-      {focus === 'liver' && <TubeWall points={gut.slice(0, 4)} radius={0.067} color="#ffad83" />}
       {show('gut') && (
         <Clickable onTap={all ? go('gut') : () => into('villi')}><TubeWall points={gut} radius={0.067} color="#ffad83" /></Clickable>
       )}
@@ -240,7 +235,7 @@ export function TummyStage({ focus, compact = false }: { focus: Digest; compact?
       {show('poop') && (
         <Clickable onTap={go('poop')}><TubeWall points={exit} radius={0.091} color="#db6b83" /></Clickable>
       )}
-      {focus !== 'liver' && <Bite focus={focus} />}
+      <Bite focus={focus} />
       {focus === 'poop' && <Bowl />}
       {focus === 'gut' && <>
         <Droplets kind="nutrients" />

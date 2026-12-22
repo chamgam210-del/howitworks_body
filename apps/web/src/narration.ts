@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type lines from './zoom/lines.json'
+import type { TourId } from './zoom/explorer'
 
 export type VoiceId = 'kid' | 'kokoro' | 'warm'
 export type Line = keyof typeof lines
@@ -15,6 +16,7 @@ let audio: HTMLAudioElement | null = null
 let generation = 0
 let paused = false
 let currentLine: Line | null = null
+let storyCues: number[] | undefined
 const cues: Partial<Record<VoiceId, Cues>> = {}
 
 export const useVoice = create<{
@@ -118,11 +120,19 @@ export function speakSample(onEnd?: () => void) {
 }
 
 let voice: VoiceId = getVoice()
-export function speakLine(line: Line, onEnd?: () => void, onError?: () => void) {
+export function speakLine(line: Line, onEnd?: () => void, onError?: () => void, story?: TourId) {
   stopSpeaking()
   voice = getVoice()
   currentLine = line
-  start(`/audio/zoom/${voice}/${line}.mp3`, onEnd, onError)
+  if (!story) return start(`/audio/zoom/${voice}/${line}.mp3`, onEnd, onError)
+  const clip = `/audio/zoom/stories/${voice}/${story}-${line}`
+  const id = generation
+  if (['head', 'eye', 'nose', 'mouth', 'chest'].includes(line)) {
+    void fetch(clip + '.json').then(r => r.json()).then(data => {
+      if (generation === id) storyCues = data
+    }).catch(() => {})
+  }
+  start(clip + '.mp3', onEnd, onError)
 }
 
 export function pauseSpeaking(pause: boolean) {
@@ -136,7 +146,7 @@ export function pauseSpeaking(pause: boolean) {
 // and pauses immediately close the mouth, including on a slow renderer.
 export function mouthOpening() {
   if (!audio || !currentLine || audio.paused) return 0
-  const a = cues[voice]?.[currentLine]
+  const a = storyCues ?? cues[voice]?.[currentLine]
   if (!a) return 0
   const t = audio.currentTime * 20
   const i = Math.floor(t)
@@ -147,6 +157,7 @@ export function stopSpeaking() {
   generation++
   paused = false
   currentLine = null
+  storyCues = undefined
   if (audio) {
     audio.onended = audio.onerror = audio.onplaying = null
     audio.pause()

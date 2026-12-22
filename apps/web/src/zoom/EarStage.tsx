@@ -153,10 +153,10 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
       <WaveRibbon pts={SNAIL_WAVE} amp={0.022} waves={8} speed={1.1} color="#22c3ff" core="#ffffff" width={0.01} />
       <NerveZap pts={NERVE_PTS.concat([[1.44, 0.46, 0.1]])} r={0.04} />
 
-      <Pin at={[-0.6, 0.08, 0.14]} label="Ear canal" side="left" tone="orange" len={60} onTap={() => onPart('canal')} />
-      <Pin at={[-0.17, -0.12, 0.16]} label="Eardrum" side="left" tone="orange" len={50} onTap={() => onPart('eardrum')} />
+      <Pin at={[-0.58, 0, 0.165]} label="Ear canal" side="left" railY={0.42} tone="orange" len={60} onTap={() => onPart('canal')} />
+      <Pin at={[-0.17, -0.044, 0.14]} label="Eardrum" side="left" railY={0.65} tone="orange" len={50} onTap={() => onPart('eardrum')} />
       <Pin at={[0.15, 0.12, 0.14]} label="Three bones" side="right" tone="orange" len={36} onTap={() => onPart('ossicles')} />
-      <Pin at={[0.6, -0.32, 0.12]} label="Cochlea" side="right" tone="orange" len={40} onTap={() => onPart('cochlea')} />
+      <Pin at={COCHLEA[30]} label="Cochlea" side="right" tone="orange" len={40} onTap={() => onPart('cochlea')} />
       <Pin at={[1.1, 0.27, 0.12]} label="Hearing nerve" side="right" tone="orange" len={24} onTap={() => onPart('nerve')} />
     </group>
   )

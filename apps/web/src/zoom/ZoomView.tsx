@@ -17,12 +17,14 @@ import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
 import { WaterStage } from './WaterStage'
 import { DigestHelpers } from './DigestHelpers'
+import { LiverStage } from './LiverStage'
 import { TummyStage } from './TummyStage'
 import { BloodStage } from './BloodStage'
 import { SkinStage } from './SkinStage'
 import { HandStage } from './HandStage'
 import { AirSacs } from './AirSacs'
 import { ArmStage } from './ArmStage'
+import { MovementStage } from './MovementStage'
 import { LegsStage } from './LegsStage'
 import { BrainStage } from './BrainStage'
 import { inkTree, PinLabels, PinProjector } from './kit'
@@ -44,26 +46,32 @@ const CAMS: Record<Stage, Cam> = {
   ribs: { pos: [-1.26, 0.32, 3.12], target: [0, 0.06, 0] },
   lungs: { pos: [-0.25, 0.08, 3.31], target: [0, 0.06, 0] },
   heart: { pos: [0.5, 0.35, 6.0], target: [0, 0.1, 0] },
+  eyebrow: { pos: [0.01, 0.12, 1.22], target: [0, 0.064, 0.246] },
+  shoulder: { pos: [0.1, 0, 3.55], target: [0, 0, 0] },
+  back: { pos: [0, 0.06, 3.74], target: [0, 0.06, 0] },
+  neck: { pos: [0.47, 0.08, 3.83], target: [0, 0.04, 0] },
+  thigh: { pos: [0, 0, 3.81], target: [0, 0, 0] },
+  calf: { pos: [0, 0, 3.31], target: [0, -0.15, 0] },
   head: { pos: [0.15, 0.035, 2.14], target: [0, -0.055, 0] },
   brain: { pos: [0.42, 0.3, 4.15], target: [0, -0.12, 0] },
   cerebrum: { pos: [0.83, 0.49, 3.28], target: [0, 0.11, 0] },
   balance: { pos: [0.06, 0.09, 3.45], target: [0, -0.03, 0] },
   spine: { pos: [0.53, 0.59, 4.12], target: [0, 0.08, 0] },
   neuron: { pos: [0.05, 0.16, 3.34], target: [-0.07, 0, 0] },
-  eye: { pos: [0.05, 0.03, 1.12], target: [0, -0.01, 0.24] },
+  eye: { pos: [0.026, 0.01, 1.295], target: [0, -0.025, 0.24] },
   sight: { pos: [0.26, 0.18, 4.23], target: [0.07, 0.0, 0] },
   cornea: { pos: [-0.93, 0.13, 2.34], target: [-0.69, 0, 0] },
   iris: { pos: [0.0, 0.0, 2.95], target: [0, 0, 0] },
   lens: { pos: [-0.06, 0.16, 2.2], target: [-0.24, 0, 0] },
   retina: { pos: [0.52, 0.18, 2.52], target: [0.58, 0, 0] },
   optic: { pos: [0.85, 0.2, 2.26], target: [1.0, 0.08, 0] },
-  nose: { pos: [0.15, -0.04, 1.03], target: [0, -0.07, 0.25] },
+  nose: { pos: [0, -0.136, 1.27], target: [0, -0.064, 0.245] },
   sniff: { pos: [0.16, 0.42, 3.84], target: [0.02, 0.4, 0] },
   holes: { pos: [-0.35, -0.15, 1.35], target: [-0.42, -0.28, 0] },
   passage: { pos: [0.05, 0.08, 1.35], target: [-0.08, 0.02, 0] },
   smell: { pos: [0.08, 0.02, 1.35], target: [0.02, -0.04, 0] },
   scent: { pos: [0.32, 0.62, 2.35], target: [0.28, 0.48, 0] },
-  mouth: { pos: [0.09, -0.23, 0.92], target: [0, -0.16, 0.23] },
+  mouth: { pos: [0.01, -0.19, 1.28], target: [0, -0.11, 0.24] },
   chew: { pos: [0.05, 0.05, 2.84], target: [0.0, 0.0, 0] },
   teeth: { pos: [-0.3, 0.08, 1.5], target: [-0.28, 0.04, 0] },
   tongue: { pos: [0.0, 0.02, 1.2], target: [0.05, 0.0, 0] },
@@ -86,7 +94,7 @@ const CAMS: Record<Stage, Cam> = {
   bile: { pos: [0, 0, 3.68], target: [0, 0, 0] },
   pancreas: { pos: [0, 0.25, 4.03], target: [0, 0, 0] },
   villi: { pos: [0.08, 0.24, 4.1], target: [0, 0, 0] },
-  liver: { pos: [-0.23, 0.72, 2.38], target: [-0.3, 0.56, 0] },
+  liver: { pos: [0.06, 0.13, 4.36], target: [0, -0.02, 0] },
   gut: { pos: [0, -0.08, 2.56], target: [0, -0.26, 0] },
   colon: { pos: [0.14, 0, 3.1], target: [0, -0.33, 0] },
   poop: { pos: [0.06, -0.67, 2.43], target: [0, -1.38, 0] },
@@ -136,7 +144,7 @@ const PULL = 1.2
 const ASPECT: Partial<Record<Stage, number>> = {
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
   ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.58, chew: 1.24,
-  pancreas: 1.43, villi: 1.45, gallbladder: 1.24, bile: 1.21,
+  liver: 1.37, pancreas: 1.43, villi: 1.45, gallbladder: 1.24, bile: 1.21,
   sniff: 1.18, breathe: 1.12, chest: 0.91, arm: 1.2, tummy: 1.08, legs: 1.03,
 }
 
@@ -300,6 +308,14 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'leftVentricle':
     case 'heart':
       return <HeartStage focus={stage} />
+    case 'shoulder':
+    case 'neck':
+    case 'back':
+    case 'thigh':
+    case 'calf':
+      return <MovementStage part={stage} />
+    case 'eyebrow':
+      return <FaceDetail part="eyebrow" onPart={into} />
     case 'head':
       return <HeadStage onPart={into} />
     case 'brain':
@@ -354,9 +370,10 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'pancreas':
     case 'villi':
       return <DigestHelpers focus={stage} />
+    case 'liver':
+      return <LiverStage />
     case 'pipe':
     case 'stomach':
-    case 'liver':
     case 'gut':
     case 'colon':
     case 'poop':

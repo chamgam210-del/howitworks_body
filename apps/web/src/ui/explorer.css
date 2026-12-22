@@ -218,3 +218,21 @@ body[data-pointing="legs"] .body-label[data-part="legs"] .part-chip,
 .feed-choice .tour-choice { margin-bottom: 12px; }
 .feed-choice .other-tours { min-height: 46px; font-size: 17px; color: #245ed4; }
 .loading-body { display: grid; place-items: center; height: 100dvh; font-size: 25px; font-weight: 600; }
+.body-explorer .turn-milo, .part-name {
+  position: absolute; font-size: 18px; font-weight: 600; padding: 10px 16px;
+  color: #174888; background: white; box-shadow: var(--lift); border-radius: 40px;
+}
+.body-explorer .turn-milo { right: 4%; bottom: 17%; min-height: 46px; }
+.part-name { left: 50%; transform: translateX(-50%); top: 1.5%; pointer-events: none; }
+.body-label[data-active="true"] .part-chip { border-color: var(--accent); }
+.play-space canvas { touch-action: none; }
+.explore-dock button { white-space: nowrap; }
+@media (max-width: 830px), (orientation: portrait) {
+  .body-explorer .turn-milo { right: 3%; bottom: 14%; font-size: 15px; padding: 7px 10px; }
+  .part-name { left: 4%; transform: none; top: auto; bottom: 14%; font-size: 15px; }
+  .explore-dock button.start-tours { white-space: normal; width: 24vw; line-height: 1; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .body-explorer .turn-milo { bottom: 24%; }
+  .explore-dock button.start-tours { width: auto; white-space: nowrap; }
+}

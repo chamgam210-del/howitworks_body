@@ -38,7 +38,7 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
         <p>Pick a snack. Follow it from the first bite all the way to poop!</p>
         <button className="tour-choice" onClick={() => { onClose(); start('feed', 'apple') }}>
           <Icon name="feed" size={46} />
-          <span>Apple <small>Crunch and chew</small></span>
+          <span>Apple <small>Follow the first bite</small></span>
           <Icon name="play" size={20} />
         </button>
         <button className="tour-choice" onClick={() => { onClose(); start('feed', 'bean') }}>
@@ -49,7 +49,7 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
           <span>Bean <small>Mash it up</small></span>
           <Icon name="play" size={20} />
         </button>
-        {!feed && <button className="other-tours" onClick={() => setChooseFood(false)}><Icon name="back" size={19} /> All tours</button>}
+        {!feed && <button className="other-tours" onClick={() => setChooseFood(false)}><Icon name="back" size={19} /> All stories</button>}
       </div>
     )
   }
@@ -64,7 +64,7 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
             start(id)
           }}>
             <Icon name={icon} size={32} />
-            <span>{title}<small>{steps.length} stops</small></span>
+            <span>{title}<small>{steps.length} steps</small></span>
             <Icon name="play" size={15} />
           </button>
         )
@@ -72,7 +72,7 @@ export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose:
       {more && header && createPortal(<button type="button" className="more-tours" onClick={() => {
         const dialog = grid.current?.closest('dialog')
         if (dialog) dialog.scrollBy(0, Math.max(120, dialog.clientHeight - 160))
-      }}>More tours <Icon name="next" size={18} /></button>, header)}
+      }}>More stories <Icon name="next" size={18} /></button>, header)}
     </div>
   )
 }

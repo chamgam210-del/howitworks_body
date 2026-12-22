@@ -60,6 +60,8 @@
 
 .zpins { position: absolute; inset: 0; pointer-events: none; }
 .zpin { position: absolute; left: 0; top: 0; --zc: #069d9a; visibility: hidden; }
+.zpin-lime { --zc: #7fa919; }
+.zpin-lime .zpin-dot::before { background: #d4fd5e; }
 .zpin-orange { --zc: #ee8122; }
 .zpin-blue { --zc: #2879d7; }
 .zpin-red { --zc: #ed455e; }
@@ -71,6 +73,11 @@
 .zpin-tap .zpin-dot { pointer-events: auto; cursor: pointer; }
 /* On the moving head, let the mesh receive the whole pointer gesture. */
 .zoom[data-stage="head"] .zpin-dot { pointer-events: none; }
+.zoom[data-stage="eye"] :is([data-pin="Pupil"], [data-pin="Iris"]) .zpin-dot::before,
+.zoom[data-stage="nose"] :is([data-pin="Nostrils"], [data-pin="Look inside"]) .zpin-dot::before {
+  width: 9px; height: 9px; border: 2px solid white; background: transparent;
+  box-shadow: 0 0 0 2px var(--zc);
+}
 .zpin-tap:hover .zpin-dot::before { scale: 1.2; }
 .zpin-line { position: absolute; left: 0; top: -1px; height: 2px; width: 1px; transform-origin: left center; background: var(--zc); pointer-events: none; }
 .zoom .zpin-tag {

@@ -6,6 +6,7 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
+    "test:body": "node scripts/body-qa.mjs",
     "test:explorer": "node scripts/explorer-qa.mjs",
     "test:tours": "node scripts/explorer-qa.mjs --tours",
     "test:experiments": "node scripts/explorer-qa.mjs --experiments",

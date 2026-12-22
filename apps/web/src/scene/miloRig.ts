@@ -77,5 +77,5 @@ export function rigMilo(geometry: THREE.BufferGeometry, material: THREE.Material
     // Keep the soles on the ground as the knee angles shorten the leg.
     return lift * 0.254 - 0.928 * (1 - Math.cos(crouch))
   }
-  return { mesh, pose }
+  return { mesh, pose, limbs }
 }

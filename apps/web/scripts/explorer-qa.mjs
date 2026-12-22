@@ -5,9 +5,17 @@ import { launchBrowser, url } from './browser.mjs'
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8').replace(/^\uFEFF/, ''))
 const lines = json('../src/zoom/lines.json')
+const stories = json('../src/zoom/stories.json')
 for (const voice of ['kid', 'kokoro', 'warm']) {
   const dir = '../public/audio/zoom/' + voice + '/'
   const cues = json(dir + 'mouth.json')
+  for (const [story, steps] of Object.entries(stories)) {
+    for (const step of Object.keys(steps)) {
+      const path = '../public/audio/zoom/stories/' + voice + '/' + story + '-' + step
+      assert.ok(statSync(new URL(path + '.mp3', import.meta.url)).size > 1000, path)
+      if (cues[step]) assert.ok(json(path + '.json').some(n => n > 35), path)
+    }
+  }
   for (const key of Object.keys(lines)) {
     assert.ok(statSync(new URL(dir + key + '.mp3', import.meta.url)).size > 1000, key + ' audio')
   }
@@ -33,9 +41,9 @@ const home = async () => {
   await page.waitForSelector('.zoom', { state: 'detached' })
   await page.waitForSelector('.play-space canvas[data-ready]')
 }
-const stage = async id => {
+const stage = async (id, story) => {
   await page.waitForSelector('.zoom[data-stage="' + id + '"]:not(.zoom-wait):not(.zoom-out)')
-  assert.equal(await page.locator('.zcard-fact').innerText(), lines[id])
+  assert.equal(await page.locator('.zcard-fact').innerText(), story ? stories[story][id] : lines[id])
 }
 async function bodyTap(x, y, id) {
   const b = await page.locator('.play-space').boundingBox()
@@ -78,6 +86,8 @@ async function explore() {
   await page.mouse.up()
   await settled()
   assert.equal(await page.locator('.zoom').count(), 0)
+  await click('Face front')
+  await settled()
   await bodyTap(0, 2.33, 'head')
   await faceTap('Eyes', 'eye', 0.051, 0.026)
   await page.locator('.zcard').getByRole('button', { name: 'Look inside' }).click()
@@ -101,7 +111,7 @@ async function explore() {
   await faceTap('Mouth', 'mouth', 0.064, 0.002)
   await click('Whole body')
   await home()
-  for (const [x, y, part] of [[-0.08, 1.78, 'chest'], [0, 1.38, 'tummy'], [0.415, 1.37, 'arm'], [0.16, 0.37, 'legs']]) {
+  for (const [x, y, part] of [[-0.08, 1.78, 'chest'], [0, 1.38, 'stomach'], [0.415, 1.37, 'arm'], [0.16, 0.37, 'legs']]) {
     await bodyTap(x, y, part)
     await click('Back one step')
     await home()
@@ -110,15 +120,15 @@ async function explore() {
   await stage('head')
   await click('Ear')
   await stage('ear')
-  await click('Tour')
+  await click('How it works')
   await click('Pause')
   await page.waitForTimeout(6100)
-  await stage('ear')
+  await stage('ear', 'hear')
   await click('Resume')
   await click('Next')
-  await stage('canal')
-  await click('Previous tour stop')
-  await stage('ear')
+  await stage('canal', 'hear')
+  await click('Previous step')
+  await stage('ear', 'hear')
   await click('Stop')
   await stage('ear')
   assert.equal(await page.locator('.tour-controls').count(), 0)
@@ -135,12 +145,14 @@ async function tours() {
   })
   const seen = new Set()
   for (const [id, tour] of Object.entries(TOURS)) {
-    await click('Tours')
+    assert.deepEqual(Object.keys(stories[id]), tour.steps)
+    await click('How it works')
     await page.locator('dialog .tour-choice').filter({ hasText: tour.title }).click()
     if (id === 'feed') await click(/Apple/)
     for (const [i, key] of tour.steps.entries()) {
-      await stage(key)
+      await stage(key, id)
       await settled()
+      assert.ok(clips.has(id + '-' + key + '.mp3'), id + ' missing ' + key)
       seen.add(key)
       const button = i === tour.steps.length - 1 ? 'Done' : 'Next'
       const box = await btn(button).boundingBox()
@@ -165,7 +177,7 @@ async function tours() {
     await click('Whole body')
     await home()
   }
-  for (const key of Object.keys(STAGES)) assert.ok(clips.has(key + '.mp3'), 'Missing audio request for ' + key)
+  for (const key of Object.keys(STAGES)) if (!seen.has(key)) assert.ok(clips.has(key + '.mp3'), 'Missing audio request for ' + key)
 }
 
 async function experiments() {
@@ -268,6 +280,13 @@ async function helpers() {
   await stage('tummy')
   await click('Liver')
   await stage('liver')
+  await click('Follow bile')
+  await click('Bile duct')
+  await stage('liver')
+  await click('Bile drops')
+  await stage('bile')
+  await click('Back one step')
+  await stage('liver')
   await click('Gallbladder')
   await stage('gallbladder')
   await click('Squeeze!')
@@ -352,11 +371,11 @@ async function feed() {
   await click(/Bean/)
   const steps = ['mouth', 'chew', 'teeth', 'tongue', 'spit', 'swallow', 'tummy', 'pipe', 'stomach', 'gut', 'colon', 'poop']
   for (const id of steps) {
-    await stage(id)
+    await stage(id, 'feed')
     console.log('Feed →', id)
   }
   await page.waitForTimeout(1100)
-  for (const id of steps) assert.ok(clips.has(id + '.mp3'), id + ' clip was never served')
+  for (const id of steps) assert.ok(clips.has('feed-' + id + '.mp3'), id + ' clip was never served')
   await click('Done')
   await home()
 }

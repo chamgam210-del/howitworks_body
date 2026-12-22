@@ -322,16 +322,16 @@ function ToursHub({ open, onClose, onFeedPick }: { open: boolean; onClose: () =>
   ]
   return (
     <div className="sheet-backdrop" role="presentation" onClick={onClose}>
-      <div className="sheet tours-sheet" role="dialog" aria-label="Tours" onClick={(e) => e.stopPropagation()}>
+      <div className="sheet tours-sheet" role="dialog" aria-label="How it works" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
-          <h3>🎮 Tours</h3>
-          <button type="button" className="btn round" onClick={onClose} aria-label="Close tours">✕</button>
+          <h3>🎮 How it works</h3>
+          <button type="button" className="btn round" onClick={onClose} aria-label="Close stories">✕</button>
         </div>
         <p className="sheet-sub">Pick a trip — Full day plays Feed then Sip.</p>
-        <div className="tour-history" aria-label="Recent tours">
+        <div className="tour-history" aria-label="Recent stories">
           <span className="tour-history-label">Recent</span>
           {tourHistory.length === 0 ? (
-            <span className="tour-history-empty">Play a tour to stamp it here</span>
+            <span className="tour-history-empty">Play a story to see it here</span>
           ) : (
             tourHistory.map((kind) => (
               <button
@@ -677,7 +677,7 @@ function BodyPartExplorer({
         ))}
       </div>
       <details className="paired-lessons">
-        <summary>Paired tours</summary>
+        <summary>Paired stories</summary>
         <div className="chips paired">
           {PAIRED_TOURS.map((pair) => (
             <button
@@ -5064,7 +5064,7 @@ export function UI() {
                   useStore.getState().setActionCoach('tours', 'Pick a trip — watch the path')
                 }}
               >
-                🎮 <b>Tours</b>
+                🎮 <b>How it works</b>
               </button>
               {playlist ? (
                 <span
@@ -5095,7 +5095,7 @@ export function UI() {
             <button
               className="btn big again-btn"
               onClick={() => useStore.getState().replayLastTour()}
-              aria-label="Play last tour again"
+              aria-label="Play last story again"
             >
               🔁 <b>Again</b>
             </button>
@@ -5193,7 +5193,7 @@ export function UI() {
                   const now = Date.now()
                   if (now - insideGuardAt.current > 1600) {
                     insideGuardAt.current = now
-                    useStore.getState().setActionCoach('tours', 'Tour playing — tap again to peel')
+                    useStore.getState().setActionCoach('tours', 'Story playing — tap again to peel')
                     return
                   }
                 }

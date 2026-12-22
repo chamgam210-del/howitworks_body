@@ -148,7 +148,7 @@ export function Rod({ a, b, r, color, radial = 7 }: { a: [number, number, number
 export interface PinDef {
   label: string
   side?: 'left' | 'right'
-  tone?: 'teal' | 'orange' | 'blue' | 'red' | 'plain'
+  tone?: 'teal' | 'lime' | 'orange' | 'blue' | 'red' | 'plain'
   hint?: string
   onTap?: () => void
   len?: number

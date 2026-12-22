@@ -3,6 +3,7 @@ import { Icon, type IconName } from '../ui/Icon'
 import { SoundButton } from '../ui/BodyExplorer'
 import { speakLine, stopSpeaking, useVoice } from '../narration'
 import { triggerTeachBlink } from '../life'
+import stories from './stories.json'
 import { lines, STAGES, TOURS, type Stage } from './explorer'
 import { useZoom } from './zoomStore'
 
@@ -16,7 +17,7 @@ export function ZoomHeader({ path }: { path: Stage[] }) {
   }, [path])
   return (
     <div className="zoom-top">
-      <button type="button" className="round-tool zback" onClick={back} aria-label={guiding ? 'Zoom out and leave tour' : 'Back one step'}>
+      <button type="button" className="round-tool zback" onClick={back} aria-label={guiding ? 'Zoom out and leave story' : 'Back one step'}>
         <Icon name="back" size={22} /> {guiding ? 'Zoom out' : 'Back'}
       </button>
       <button className="round-tool" aria-label="Whole body" onClick={() => jump(0)}>
@@ -43,7 +44,9 @@ const inside: Partial<Record<Stage, Stage>> = {
 
 const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   redCell: ['Deliver!'], whiteCell: ['Catch!'], platelet: ['Patch!'], plasma: ['Slow down', 'Speed up'], marrow: ['Make cells'],
-  gallbladder: ['Squeeze!'], pancreas: ['Send juice'], villi: ['Absorb!'], bile: ['Split!'],
+  liver: ['Follow bile'], gallbladder: ['Squeeze!'], pancreas: ['Send juice'], villi: ['Absorb!'], bile: ['Split!'],
+  neck: ['Nod', 'Look up'], back: ['Bend', 'Straighten'], shoulder: ['Raise', 'Lower'],
+  calf: ['Tiptoe', 'Relax'], thigh: ['Straighten', 'Bend'], eyebrow: ['Raise', 'Lower'],
   balance: ['Wobble!'], neuron: ['Send spark'], spine: ['Send signal'],
   goosebumps: ['Cold', 'Warm'], sweat: ['Sweat!'], hair: ['Grow!'], nail: ['Grow!'], fat: ['Squish!'],
   hand: ['Grip', 'Open'], finger: ['Curl', 'Stretch'], thumb: ['Pinch', 'Open'], touch: ['Press', 'Release'],
@@ -84,17 +87,19 @@ function ExploreButtons({ stage }: { stage: Stage }) {
   const { startTour, into } = useZoom.getState()
   const tourId = STAGES[stage].tour
   const child = inside[stage]
+  const directStomach = useZoom(s => stage === 'stomach' && s.path.length === 1)
   return (
     <div className="zcard-actions">
       <Experiment stage={stage} />
       {(stage === 'armBlood' || stage === 'capillary') && <button className="zbtn" onClick={() => into('bloodstream')}>Blood cells</button>}
       {(stage === 'bone' || stage === 'bloodstream') && <button className="zbtn" onClick={() => into('marrow')}>Bone marrow</button>}
+      {directStomach && <button className="zbtn" onClick={() => useZoom.getState().open(['tummy'])}>Tummy</button>}
       {stage === 'gallbladder' && <button className="zbtn" onClick={() => into('bile')}>Bile</button>}
       {stage === 'hand' && <button className="zbtn" onClick={() => into('nail')}>Fingernail</button>}
       {stage === 'tummy' && <button className="zbtn" onClick={() => into('water')}><Icon name="water" size={19} /> Pee trail</button>}
       {child && <button className="zbtn" onClick={() => into(child)}><Icon name="inside" size={21} /> Look inside</button>}
       <button className="zbtn zprimary" onClick={() => startTour(tourId)}>
-        <Icon name="tour" size={23} /> {tourId === 'feed' ? 'Feed tour' : 'Tour'}
+        <Icon name="tour" size={23} /> How it works
       </button>
     </div>
   )
@@ -106,7 +111,7 @@ function TourControls() {
   const last = tour.index === TOURS[tour.id].steps.length - 1
   return (
     <div className="tour-controls">
-      <button className="zbtn" disabled={!tour.index} onClick={() => stepTour(-1)} aria-label="Previous tour stop">
+      <button className="zbtn" disabled={!tour.index} onClick={() => stepTour(-1)} aria-label="Previous step">
         <Icon name="back" size={18} /> Previous
       </button>
       <button className="zbtn zprimary" onClick={() => stepTour(1)}>
@@ -128,6 +133,8 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
   const [finished, setFinished] = useState(false)
   const info = STAGES[stage]
   const guide = tour && TOURS[tour.id]
+  const story = tour?.id
+  const chapters: Partial<Record<Stage, string>> | undefined = story && stories[story]
   const last = !!tour && tour.index === guide!.steps.length - 1
   const paused = !!tour?.paused
 
@@ -136,9 +143,9 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
     setFinished(false)
     speakLine(stage, () => setFinished(true), () => {
       if (useZoom.getState().tour) pauseTour(true)
-    })
+    }, story)
     return stopSpeaking
-  }, [stage, path, painted, replay, pauseTour])
+  }, [stage, path, painted, replay, pauseTour, story])
 
   useEffect(() => {
     if (!tour || !finished || paused || last) return
@@ -165,11 +172,11 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
   }
 
   return (
-    <aside className="zcard" aria-label={tour ? 'Guided tour' : 'Explore'}>
+    <aside className="zcard" aria-label={tour ? 'How it works' : 'Explore'}>
       {tour && guide && (
         <div className="tour-progress-row">
           <span>{guide.title}</span><b>{tour.index + 1} / {guide.steps.length}</b>
-          <progress max={guide.steps.length} value={tour.index + 1} aria-label="Tour progress" />
+          <progress max={guide.steps.length} value={tour.index + 1} aria-label="Story progress" />
         </div>
       )}
       <div className="stage-copy" aria-live="polite" aria-atomic="true">
@@ -180,7 +187,7 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
             <Icon name={!tour && playing && !muted ? 'stop' : 'replay'} size={21} />
           </button>
         </div>
-        <p className="zcard-fact">{lines[stage]}</p>
+        <p className="zcard-fact">{chapters?.[stage] ?? lines[stage]}</p>
         {!tour && <p className="zcard-prompt">{info.prompt}</p>}
       </div>
       {tour && !paused && (stage === 'head' || stage === 'hand') && <Experiment stage={stage} />}

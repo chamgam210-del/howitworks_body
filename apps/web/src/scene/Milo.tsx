@@ -8,6 +8,7 @@ import { tap, world } from '../materials'
 import { useZoom, type Stage } from '../zoom/zoomStore'
 import { bodyPath } from '../zoom/bodyPick'
 import { faceted, HEAD_Y, LivingFace, type Feature } from '../zoom/LivingFace'
+import { extendArmHits, paintSurface, pickSurface } from './surface'
 import { rigMilo } from './miloRig'
 import { hover, unhover } from './common'
 
@@ -47,7 +48,7 @@ function fitShell(source: THREE.BufferGeometry) {
   return g
 }
 
-export function Milo({ exterior = false, onTap, onFace, home = false, walk = false, children }: { children?: React.ReactNode; home?: boolean; walk?: boolean; exterior?: boolean; onTap?: (stage: Stage) => void; onFace?: (s: Feature | null) => void }) {
+export function Milo({ exterior = false, onTap, onFace, home = false, walk = false, children, iris, highlight, onHighlight }: { highlight?: Stage; onHighlight?: (part?: Stage) => void; iris?: () => void; children?: React.ReactNode; home?: boolean; walk?: boolean; exterior?: boolean; onTap?: (stage: Stage) => void; onFace?: (s: Feature | null) => void }) {
   const { scene } = useGLTF('/models/kid-shell.glb')
   const source = scene.children[0] as THREE.Mesh
   const geometry = useMemo(() => fitShell(source.geometry), [source])
@@ -57,8 +58,14 @@ export function Milo({ exterior = false, onTap, onFace, home = false, walk = fal
     m.roughness = 0.86
     return m
   }, [source])
+  const paint = useMemo(() => home ? paintSurface(geometry, clothes) : undefined, [home, geometry, clothes])
+  useEffect(() => { paint?.(highlight) }, [paint, highlight])
   const wrap = useRef<THREE.Group>(null!)
-  const rig = useMemo(() => rigMilo(geometry, clothes), [geometry, clothes])
+  const rig = useMemo(() => {
+    const rig = rigMilo(geometry, clothes)
+    if (home) extendArmHits(rig)
+    return rig
+  }, [geometry, clothes, home])
   // A primitive owns its skeleton, but the renderer shares the GLB texture.
   useEffect(() => () => {
     rig.mesh.skeleton.dispose()
@@ -90,6 +97,10 @@ export function Milo({ exterior = false, onTap, onFace, home = false, walk = fal
     if (e.nativeEvent.button !== 0 || e.delta > 7 || !wrap.current.visible) return
     e.stopPropagation()
     const p = wrap.current.worldToLocal(e.point.clone())
+    if (home) {
+      pick(e.object === rig.mesh ? pickSurface(e) : 'neck')
+      return
+    }
     pick(walk ? p.y < 0.26 ? 'foot' : 'knee' : bodyPath(p.x, p.y, p.z)[0])
   }
   return (
@@ -97,19 +108,23 @@ export function Milo({ exterior = false, onTap, onFace, home = false, walk = fal
       <primitive object={rig.mesh}
         onClick={onClick} onPointerOver={hover}
         onPointerMove={home ? e => {
-          const p = wrap.current.worldToLocal(e.point.clone())
-          document.body.dataset.pointing = bodyPath(p.x, p.y, p.z)[0]
+          e.stopPropagation()
+          onHighlight?.(pickSurface(e))
         } : undefined}
         onPointerOut={() => {
           unhover()
+          onHighlight?.()
           delete document.body.dataset.pointing
         }} />
       <group ref={neck} position={[0, HEAD_Y, 0]}>
-        <mesh position={[0, -0.249, -0.04]} onClick={onClick}>
+        <mesh position={[0, -0.249, -0.04]} onClick={onClick}
+          onPointerMove={home ? e => { e.stopPropagation(); onHighlight?.('neck') } : undefined}
+          onPointerOut={() => onHighlight?.()}>
           <capsuleGeometry args={[0.084, 0.082, 8, 24]} />
-          <meshStandardMaterial color="#f9a77e" />
+          <meshStandardMaterial color="#f9a77e" emissive={highlight === 'neck' ? '#be8500' : '#000'} />
         </mesh>
-        <LivingFace onPick={onFace ?? (() => pick('head'))}>{children}</LivingFace>
+        <LivingFace home={home} iris={iris} highlight={highlight} onHighlight={onHighlight}
+          onPick={onFace ?? (feature => pick(home && feature === 'hair' ? 'hair' : 'head'))}>{children}</LivingFace>
       </group>
     </group>
   )
