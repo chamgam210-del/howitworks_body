@@ -39,6 +39,7 @@ node scripts/explorer-qa.mjs --helpers
 node scripts/tour-picker-qa.mjs
 npm run test:tours
 npm run test:feed
+npm run test:bites
 npm run test:hearing
 npm run test:systems
 npm run test:lessons

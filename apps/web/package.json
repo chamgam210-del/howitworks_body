@@ -13,6 +13,7 @@
     "test:lessons": "node scripts/lesson-layout-qa.mjs",
     "test:systems": "node scripts/explorer-qa.mjs --systems",
     "test:hearing": "node scripts/explorer-qa.mjs --hearing",
+    "test:bites": "node scripts/explorer-qa.mjs --bites",
     "test:feed": "node scripts/explorer-qa.mjs --feed"
   },
   "dependencies": {

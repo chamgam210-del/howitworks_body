@@ -502,6 +502,53 @@ async function hearing() {
   await home()
 }
 
+async function bites() {
+  // Voice clips use HTML audio. Count the separate Web Audio effects at
+  // playback time, without relying on a particular sample rate or duration.
+  let effects = 0
+  await page.exposeFunction('countBiteEffect', () => { effects++ })
+  await page.evaluate(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const result = start.apply(this, args)
+      window.countBiteEffect()
+      return result
+    }
+  })
+  const openMouth = async () => {
+    await click('Head')
+    await stage('head')
+    await click('Mouth')
+    await stage('mouth')
+    await page.locator('.zcard').getByRole('button', { name: 'Look inside' }).click()
+    await stage('chew')
+    await settled()
+    if (await btn('Stop voice').isVisible()) await click('Stop voice')
+  }
+  const bite = async (expected, description) => {
+    const before = effects
+    await click('Bite!')
+    // Let the jaw close several times. Only the first contact makes a sound.
+    await page.waitForTimeout(3400)
+    assert.equal(effects - before, expected, description)
+    console.log(description)
+  }
+  await openMouth()
+  await bite(1, 'One apple crackle')
+  await click('Mute voice')
+  await bite(0, 'Muted apple stays quiet')
+  await click('Unmute voice')
+  await click('Whole body')
+  await home()
+  await click('Feed')
+  await click(/Bean/)
+  await stage('mouth', 'feed')
+  await click('Stop')
+  await home()
+  await openMouth()
+  await bite(0, 'No apple sound for a bean')
+}
+
 async function feed() {
   await click('Feed')
   await click(/Bean/)
@@ -520,6 +567,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--bites')) await bites()
   else if (process.argv.includes('--systems')) await systems()
   else if (process.argv.includes('--hearing')) await hearing()
   else if (process.argv.includes('--features')) await features()
