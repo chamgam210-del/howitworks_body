@@ -257,7 +257,12 @@ export function LivingFace({ onPick, children, iris, teeth, home, highlight, onH
       target.moved = false
     }
     const { x, y, until } = target
-    if (!calm && until > life.t) {
+    const { tour, path } = useZoom.getState()
+    if (!calm && tour?.id === 'feed' && path.at(-1) === 'mouth' && greeting.current < 1.85) {
+      life.gazeGoal[0] = -0.21
+      life.gazeGoal[1] = -0.2
+      life.nextGaze = 0.06
+    } else if (!calm && until > life.t) {
       life.gazeGoal[0] = x
       life.gazeGoal[1] = y
       life.nextGaze = 0.06

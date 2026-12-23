@@ -1,3 +1,4 @@
+import { SnackIntro } from './Food'
 import { life } from '../life'
 import { Pin } from './kit'
 import { Milo } from '../scene/Milo'
@@ -26,6 +27,13 @@ export function HeadStage({ onPart }: { onPart: (s: Stage) => void }) {
 const inside = { eye: 'sight', mouth: 'chew', nose: 'sniff' } as const
 
 export function FaceDetail({ part, onPart }: { part: keyof typeof inside | 'eyebrow'; onPart: (s: Stage) => void }) {
+  const feeding = useZoom(s => part === 'mouth' && s.tour?.id === 'feed')
+  if (feeding) return <>
+    <group position={[0, -HEAD_Y - 0.016, 0]}>
+      <Milo onFace={() => { life.reactAt = life.t }}/>
+    </group>
+    <SnackIntro/>
+  </>
   const pick = (feature: Feature | null) => {
     if (!feature) {
       life.reactAt = life.t

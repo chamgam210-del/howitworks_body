@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { Clickable, Pin, Trail, Tube, ballGeo, curve, mergeParts, toon } from './kit'
+import { Crumb, FreshBite, SoftBite } from './Food'
 import { useZoom, type Stage } from './zoomStore'
 
 const GUM = '#ff8fab'
@@ -30,7 +31,7 @@ const SPIT_PTS: [number, number, number][] = [
   [-0.29, 0.11, 0.15],
   [-0.24, 0.14, 0.1],
 ]
-const CHEW_AT = new THREE.Vector3(-0.22, 0.15, 0.07)
+const CHEW_AT = new THREE.Vector3(-0.245, 0.104, 0.173)
 const THROAT_START = new THREE.Vector3(...THROAT_PTS[0])
 
 /** Story beats, 0..1 over the loop. */
@@ -46,7 +47,7 @@ function jawOpen(p: number) {
     const c = (p - BEAT.in) / (BEAT.chewEnd - BEAT.in)
     return OPEN * (0.5 + 0.5 * Math.cos(c * Math.PI * 6))
   }
-  return OPEN * (0.35 * smooth(BEAT.chewEnd, BEAT.chewEnd + 0.06, p))
+  return OPEN * (1 - 0.65 * smooth(BEAT.chewEnd, BEAT.chewEnd + 0.06, p))
 }
 
 const TOOTH_SIZE = { front: [0.085, 0.15, 0.07], side: [0.1, 0.14, 0.1], back: [0.13, 0.13, 0.12] } as const
@@ -67,9 +68,9 @@ function ToothRow({ y, flip, onTap }: { y: number; flip: boolean; onTap: () => v
     for (const t of TEETH) {
       const [w, h, d] = TOOTH_SIZE[t.kind]
       const tooth = [new RoundedBoxGeometry(w, h, d, 3, Math.min(w, d) * 0.42) as THREE.BufferGeometry]
-      if (t.kind === 'back') for (const s of [-1, 1]) tooth.push(ballGeo([s * 0.03, -0.062, 0], [0.034, 0.022, 0.045], [10, 6]))
+      if (t.kind === 'back') for (const s of [-1, 1]) tooth.push(ballGeo([s * 0.03, -0.052, 0], [0.037, 0.023, 0.048], [10, 6]))
       for (const g of tooth) {
-        if (flip) g.rotateZ(Math.PI)
+        if (!flip) g.rotateZ(Math.PI)
         g.translate(t.x, y, 0)
         parts.push(g)
       }
@@ -130,7 +131,7 @@ function Tongue({ phase, onTap }: { phase: { current: number }; onTap: () => voi
     const p = phase.current
     const lift = smooth(BEAT.wetEnd - 0.06, BEAT.wetEnd + 0.04, p) * (1 - smooth(BEAT.pushEnd, BEAT.pushEnd + 0.08, p))
     const roll = smooth(BEAT.wetEnd, BEAT.pushEnd, p)
-    const chew = p > BEAT.in && p < BEAT.chewEnd ? Math.sin(p * 90) * 0.06 : 0
+    const chew = p > BEAT.in && p < BEAT.chewEnd ? Math.sin((p-0.19)*Math.PI*16) * 0.21 : 0
     const pos = geo.attributes.position as THREE.BufferAttribute
     const arr = pos.array as Float32Array
     for (let i = 0; i < pos.count; i++) {
@@ -153,162 +154,78 @@ function Tongue({ phase, onTap }: { phase: { current: number }; onTap: () => voi
   )
 }
 
-/** Cream apple flesh cut as a wedge, with a thick red peel on the round side. */
-function appleWedgeGeo() {
-  const s = new THREE.Shape()
-  s.moveTo(-0.02, -0.07)
-  s.bezierCurveTo(0.1, -0.09, 0.13, 0.0, 0.08, 0.08)
-  s.quadraticCurveTo(0.0, 0.12, -0.08, 0.04)
-  s.lineTo(-0.06, -0.03)
-  s.closePath()
-  const g = new THREE.ExtrudeGeometry(s, {
-    depth: 0.07,
-    bevelEnabled: true,
-    bevelThickness: 0.01,
-    bevelSize: 0.008,
-    bevelSegments: 2,
-    curveSegments: 12,
-  })
-  g.translate(0, 0, -0.035)
-  return g
-}
-
-function applePeelGeo() {
-  const pts = [
-    new THREE.Vector3(-0.02, -0.07, 0),
-    new THREE.Vector3(0.06, -0.085, 0),
-    new THREE.Vector3(0.125, -0.02, 0),
-    new THREE.Vector3(0.1, 0.05, 0),
-    new THREE.Vector3(0.07, 0.085, 0),
-  ]
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.016, 8, false)
-}
-
-function AppleChunk({ flesh, peel, seed }: { flesh: THREE.BufferGeometry; peel: THREE.BufferGeometry; seed?: boolean }) {
-  const bean = useZoom(s => s.food === 'bean')
-  if (bean) return (
-    <group>
-      <mesh scale={[0.1, 0.082, 0.077]} material={toon('#9e452e')}>
-        <dodecahedronGeometry args={[1, 1]} />
-      </mesh>
-      <mesh position={[0.014, 0.03, 0.066]} scale={[0.036, 0.016, 0.01]} material={toon('#fac896')}>
-        <sphereGeometry args={[1, 12, 8]} />
-      </mesh>
-    </group>
-  )
-  return (
-    <group>
-      <mesh geometry={flesh} material={toon('#fff4d2', { roughness: 0.38 })} />
-      <mesh geometry={peel} material={toon('#e3263a', { roughness: 0.2 })} />
-      {seed && (
-        <mesh position={[0.01, -0.01, 0.04]} scale={[0.012, 0.022, 0.008]} material={toon('#5b3a24')}>
-          <sphereGeometry args={[1, 8, 6]} />
-        </mesh>
-      )}
-    </group>
-  )
-}
-
-/** Apple bite → chunks → wet ball → pushed back → squeezed down the throat. */
+// The jaw closes on a single piece. The first closing stroke splits it.
+// Later strokes leave smaller fragments which collect into one soft bite.
+const fragments: [number,number,number,number][] = [
+  [-0.117,0.014,0.038,-0.32],[-0.044,0.007,0.046,0.45],
+  [0.03,0.018,0.041,-0.26],[0.1,0.012,0.034,0.83],
+  [-0.083,-0.009,0.021,0.41],[0.056,-0.012,0.022,0.55],
+  [0.002,-0.016,0.018,0.1],
+]
 function Bite({ phase }: { phase: { current: number } }) {
-  const chunk = useRef<THREE.Group>(null!)
-  const crumbs = useRef<(THREE.Group | null)[]>([])
-  const ball = useRef<THREE.Group>(null!)
+  const isBean = useZoom(s => s.food === 'bean')
+  const fresh = useRef<THREE.Group>(null!)
+  const crumbs = useRef<THREE.Group>(null!)
+  const soft = useRef<THREE.Group>(null!)
   const ring = useRef<THREE.Mesh>(null!)
   const throat = useMemo(() => curve(THROAT_PTS), [])
-  const flesh = useMemo(() => appleWedgeGeo(), [])
-  const peel = useMemo(() => applePeelGeo(), [])
-  const up = useMemo(() => new THREE.Vector3(0, 0, 1), [])
-  const tan = useMemo(() => new THREE.Vector3(), [])
-  const crumbHome: [number, number, number][] = [
-    [-0.1, 0.04, 0.04],
-    [0.08, 0.06, 0.05],
-    [-0.04, -0.04, 0.02],
-    [0.12, -0.02, 0.03],
-    [0.02, 0.08, 0.01],
-  ]
+  const front = useMemo(() => new THREE.Vector3(0,0,1), [])
+  const tangent = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
     const p = phase.current
-    const enter = smooth(0, BEAT.in, p)
-    const bites = smooth(BEAT.in, BEAT.chewEnd, p)
-    const gather = smooth(BEAT.chewEnd - 0.04, BEAT.wetEnd, p)
+    const enter = smooth(0.01, BEAT.in, p)
+    const open = jawOpen(p) / OPEN
+    const split = smooth(0.162,0.199,p)
+    const gather = smooth(0.465,0.588,p)
     const push = smooth(BEAT.wetEnd, BEAT.pushEnd, p)
     const down = smooth(BEAT.pushEnd, 0.98, p)
-    const fade = 1 - smooth(0.96, 1, p)
-
-    const chewAt = CHEW_AT
-    const start = new THREE.Vector3(-1.0, 0.15, 0.12)
-    if (chunk.current) {
-      chunk.current.position.lerpVectors(start, chewAt, enter)
-      const s = Math.max(0, 1 - bites * 1.15)
-      chunk.current.scale.setScalar(s)
-      chunk.current.visible = s > 0.01
-      chunk.current.rotation.z = -0.45 + enter * 0.25
-      chunk.current.rotation.y = 0.35
-    }
-    crumbs.current.forEach((m, i) => {
-      if (!m) return
-      const born = smooth(BEAT.in + 0.04 + i * 0.035, BEAT.in + 0.1 + i * 0.035, p)
-      const show = born * (1 - gather)
-      m.visible = show > 0.35
-      const h = crumbHome[i]
-      const jig = Math.sin(p * 80 + i * 2) * 0.014 * (1 - gather)
-      m.position.set(chewAt.x + h[0] * (1 + bites * 0.6), chewAt.y + h[1] + jig, chewAt.z + h[2] + 0.04)
-      m.scale.setScalar(0.58)
-      m.rotation.set(0.15 * i, 0.15, i * 0.9 + bites * 0.5)
+    const fade = 1 - smooth(0.954,1,p)
+    const x = -0.88 + enter * 0.601
+    const y = 0.134 - 0.084*open
+    const size = (isBean ? 0.112 : 0.151) * (1-split)
+    const bite = fresh.current
+    bite.visible = size > 0.001
+    bite.position.set(x,y,0.145)
+    bite.rotation.z = 0.16-0.21*enter
+    bite.scale.set(size,size*(0.35+0.65*open),size)
+    const groups = crumbs.current
+    groups.visible = split > 0 && gather < 1
+    const sway = Math.sin((p-0.19)*Math.PI*16) * 0.042
+    groups.children.forEach((m,i) => {
+      const [dx,dy,r,twist] = fragments[i]
+      const spread = (1-gather)*(0.74+open*0.39)
+      m.position.set(-0.245 + spread*(dx + sway),y + dy*spread - 0.012,0.164 + i*0.004)
+      m.rotation.z = twist + sway*4
+      const scale = split*r*(1-gather)
+      m.scale.set(scale,scale*(0.63+open*0.36),scale)
     })
-    if (ball.current) {
-      const b = ball.current
-      b.visible = gather > 0.01 && fade > 0.01
-      b.scale.setScalar(gather * fade)
-      if (down <= 0) {
-        b.position.lerpVectors(chewAt, THROAT_START, push)
-        b.position.y += Math.sin(push * Math.PI) * 0.05
-        b.position.z = 0.1
-      } else {
-        throat.getPointAt(Math.min(0.999, down), b.position)
-        b.position.z = 0.073
-      }
+    const b = soft.current
+    b.visible = gather > 0.001 && fade > 0.001
+    if (down <= 0) {
+      b.position.lerpVectors(CHEW_AT, THROAT_START, push)
+      b.position.y += 0.043*Math.sin(push*Math.PI)
+    } else {
+      throat.getPointAt(down,b.position)
+      b.position.z += 0.056
     }
-    if (ring.current) {
-      ring.current.visible = down > 0.02 && down < 0.98
-      const u = Math.max(0, down - 0.09)
-      throat.getPointAt(Math.min(0.999, u), ring.current.position)
-      throat.getTangentAt(Math.min(0.999, u), tan)
-      ring.current.quaternion.setFromUnitVectors(up, tan)
+    const radius = gather*fade*0.078
+    b.rotation.z = -Math.PI*0.5*smooth(0.715,0.81,p)
+    b.scale.set(radius,radius*(0.82+0.19*push),radius)
+    ring.current.visible = down > 0.025 && down < 0.99
+    if (ring.current.visible) {
+      const u = Math.max(0,down-0.108)
+      throat.getPointAt(u,ring.current.position)
+      ring.current.quaternion.setFromUnitVectors(front,throat.getTangentAt(u,tangent))
     }
   })
-  return (
-    <group>
-      <group ref={chunk}>
-        <AppleChunk flesh={flesh} peel={peel} seed />
-      </group>
-      {crumbHome.map((_, i) => (
-        <group key={i} ref={(g) => (crumbs.current[i] = g)}>
-          <AppleChunk flesh={flesh} peel={peel} />
-        </group>
-      ))}
-      <group ref={ball}>
-        {[
-          [0.0, 0.0, 0.0, 0.2, 0.32],
-          [0.028, 0.012, 0.012, -0.7, 0.28],
-          [-0.026, 0.01, 0.01, 0.9, 0.27],
-          [0.01, -0.022, 0.014, 1.4, 0.26],
-          [-0.012, 0.024, -0.008, -1.2, 0.25],
-        ].map(([x, y, z, r, s], i) => (
-          <group key={i} position={[x, y, z]} rotation={[0.3 * i, 0.2, r]} scale={s}>
-            <AppleChunk flesh={flesh} peel={peel} />
-          </group>
-        ))}
-        <mesh position={[0.006, -0.004, 0.01]} scale={[0.042, 0.03, 0.032]} rotation={[0.2, 0.4, 0.3]} material={toon('#f0c878', { roughness: 0.5 })}>
-          <sphereGeometry args={[1, 8, 6]} />
-        </mesh>
-      </group>
-      <mesh ref={ring} material={toon('#e0607f', { roughness: 0.3 })}>
-        <torusGeometry args={[0.085, 0.022, 10, 28]} />
-      </mesh>
-    </group>
-  )
+  return <group>
+    <group ref={fresh}><FreshBite isBean={isBean}/></group>
+    <group ref={crumbs}>{fragments.map((_,i) => <group key={i}>
+      <Crumb isBean={isBean} skin={i === 4 || i === 5}/>
+    </group>)}</group>
+    <group ref={soft}><SoftBite isBean={isBean}/></group>
+    <mesh ref={ring} material={toon('#d65673')}><torusGeometry args={[0.091,0.011,8,28]}/></mesh>
+  </group>
 }
 
 function Lip({ lower }: { lower?: boolean }) {
@@ -327,13 +244,14 @@ function MouthCut({ onPart, part }: { onPart?: (s: Stage) => void; part?: Stage 
   const spitOn = useRef(0)
   const drops = useRef<THREE.Group>(null!)
   useFrame(({ clock }) => {
-    // Start each close-up just before its action. The child sees the swallow
-    // before the tour moves on, even with a short clip.
-    const start = part === 'tongue' ? 0.34 : 0
-    const p = part === 'swallow'
-      ? 0.68 + (clock.elapsedTime % 3.2) * 0.1
-      : part === 'spit' ? 0.46 + (clock.elapsedTime % 3.2) * 0.044
-      : (start + clock.elapsedTime / LOOP) % 1
+    // A close-up repeats its own action. Stay on the selected part until
+    // the child or the story moves forward.
+    const t = clock.elapsedTime
+    const p = part === 'swallow' ? 0.59 + (t % 4.4)/4.4*0.41
+      : part === 'spit' ? 0.405 + (t % 4.8)/4.8*0.19
+      : part === 'tongue' ? 0.22 + (t % 4.8)/4.8*0.24
+      : part === 'teeth' ? (t % 5.4)/5.4*0.46
+      : (t / LOOP) % 1
     phase.current = p
     if (drops.current) {
       drops.current.children.forEach((drop, i) => {
@@ -347,6 +265,11 @@ function MouthCut({ onPart, part }: { onPart?: (s: Stage) => void; part?: Stage 
   })
   return (
     <group>
+      {part === 'teeth' && <>
+        <Pin at={[-0.58,0.209,0.047]} side="left" label="Front teeth" railY={0.16}/>
+        <Pin at={[-0.035,0.209,0.07]} side="right" label="Molars" railY={0.19}/>
+      </>}
+      {part === 'swallow' && <Pin at={[0.578,-0.362,0.076]} side="right" label="Food pipe" railY={0.74}/>}
       <mesh position={[-0.2, 0.12, -0.24]} scale={[0.66, 0.32, 1]} material={CAVITY}>
         <circleGeometry args={[1, 48]} />
       </mesh>
@@ -360,6 +283,12 @@ function MouthCut({ onPart, part }: { onPart?: (s: Stage) => void; part?: Stage 
           <Gum pts={[[-0.62, 0.0, 0], [-0.25, -0.03, 0], [0.2, 0.0, 0]]} r={0.07} />
           <ToothRow y={0.075} flip={false} onTap={() => go('teeth')} />
           <Lip lower />
+          {!part && <>
+            <Pin at={[0.08,0.013,0.226]} label="Tongue" side="right" railY={0.34} tone="orange" onTap={() => go('tongue')}/>
+            <Pin at={[-0.4,-0.06,0.23]} label="Saliva" side="left" railY={0.63} tone="blue" onTap={() => go('spit')}/>
+          </>}
+          {part === 'tongue' && <Pin at={[-0.215,0.008,0.234]} side="right" label="Tongue" railY={0.81} tone="red"/>}
+          {part === 'spit' && <Pin at={[-0.4,-0.06,0.23]} label="Saliva" side="left" railY={0.78} tone="blue"/>}
           <Tongue phase={phase} onTap={() => go('tongue')} />
           <Clickable onTap={() => go('spit')}>
             <mesh position={SPIT_PTS[0]} scale={[0.035, 0.025, 0.03]} material={toon('#8fd8ff', { roughness: 0.1 })}>
@@ -399,10 +328,8 @@ export function ChewStage({ onPart }: { onPart: (s: Stage) => void }) {
   return (
     <group>
       <MouthCut onPart={onPart} />
-      <Pin at={[-0.34, 0.25, 0.06]} label="The teeth" side="left" tone="orange" len={60} onTap={() => onPart('teeth')} />
-      <Pin at={[0.08, 0.04, 0.2]} label="The tongue" side="right" tone="orange" len={30} onTap={() => onPart('tongue')} />
-      <Pin at={[-0.4, -0.06, 0.2]} label="Spit" side="left" tone="orange" len={40} onTap={() => onPart('spit')} />
-      <Pin at={[0.55, -0.45, 0.1]} label="Swallow" side="right" tone="orange" len={22} onTap={() => onPart('swallow')} />
+      <Pin at={[-0.34, 0.25, 0.06]} label="Teeth" side="left" tone="orange" railY={0.19} onTap={() => onPart('teeth')} />
+      <Pin at={[0.55, -0.45, 0.1]} label="Swallow" side="right" tone="orange" railY={0.88} onTap={() => onPart('swallow')} />
     </group>
   )
 }

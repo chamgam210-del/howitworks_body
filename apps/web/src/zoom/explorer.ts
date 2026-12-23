@@ -79,7 +79,7 @@ export const STAGES: Record<Stage, StageInfo> = {
   chew: layer('mouth', 'feed', 'mouth')('Time to chew', 'Inside', 'Tap the teeth or tongue.'),
   teeth: mouth('Teeth', 'Teeth', 'Watch the bite get smaller.'),
   tongue: mouth('Tongue', 'Tongue', 'Where does the bite go?'),
-  spit: mouth('Spit', 'Spit', 'Spot the droplets.'),
+  spit: mouth('Saliva', 'Saliva', 'Spot the droplets.'),
   swallow: mouth('Swallowing', 'Swallow', 'Watch the bite slide down.'),
   ear: layer('ears', 'hear', 'head')('How we hear', 'Ear', 'Ring the bell and follow each step.'),
   canal: ear('The ear canal', 'Canal', 'Follow the blue waves to the eardrum.'),

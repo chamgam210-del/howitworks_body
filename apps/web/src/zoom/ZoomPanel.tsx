@@ -25,7 +25,7 @@ export function ZoomHeader({ path }: { path: Stage[] }) {
       </button>
       <nav className="ztrail" ref={nav} aria-label="Zoom steps">
         {path.map((s, i) => (
-          <span key={s} className="ztrail-pair">
+          <span key={i + '-' + s} className="ztrail-pair">
             {i > 0 && <Icon name="forward" size={18} />}
             {i === path.length - 1
               ? <b aria-current="step">{STAGES[s].crumb}</b>
