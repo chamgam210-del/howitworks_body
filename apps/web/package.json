@@ -10,6 +10,8 @@
     "test:explorer": "node scripts/explorer-qa.mjs",
     "test:tours": "node scripts/explorer-qa.mjs --tours",
     "test:experiments": "node scripts/explorer-qa.mjs --experiments",
+    "test:lessons": "node scripts/lesson-layout-qa.mjs",
+    "test:systems": "node scripts/explorer-qa.mjs --systems",
     "test:hearing": "node scripts/explorer-qa.mjs --hearing",
     "test:feed": "node scripts/explorer-qa.mjs --feed"
   },

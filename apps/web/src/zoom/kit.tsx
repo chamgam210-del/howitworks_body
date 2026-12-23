@@ -201,7 +201,8 @@ export function PinProjector() {
     }
     for (const left of [true, false]) {
       const rail = rows.filter(r => r.left === left).sort((a, b) => a.ty - b.ty)
-      const gap = Math.min(width < 520 ? 52 : 62, (height - 12) / rail.length)
+      const step = height < 200 ? 34 : height < 246 ? 39 : width < 520 ? 52 : 62
+      const gap = Math.min(step, (height - 12) / rail.length)
       let min = 0.55 * gap
       for (const r of rail) {
         r.ty = Math.max(r.ty, min)

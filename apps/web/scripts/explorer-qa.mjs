@@ -406,6 +406,58 @@ async function blood() {
   await home()
 }
 
+async function systems() {
+  await click('Inside')
+  await stage('insideBody')
+  const choose = async (label, id) => {
+    await page.getByRole('group', { name: 'Body systems' }).getByRole('button', { name: label }).click()
+    await stage(id)
+    assert.equal(await page.locator('.body-maps [aria-pressed=true]').innerText(), label)
+  }
+  await choose('Skeleton','skeleton')
+  for (const [pin, id, start, end] of [
+    ['Skull','skull','Open jaw','Close jaw'], ['Pelvis','pelvis','Swing leg','Lower leg'],
+  ]) {
+    await click(pin)
+    await stage(id)
+    await click(start)
+    await settled()
+    await click(end)
+    await click('Back one step')
+    await stage('skeleton')
+  }
+  await choose('Blood flow','circulation')
+  await click('Slow down')
+  await click('Speed up')
+  for (const [pin, id] of [['Artery','artery'],['To capillaries','bodyCaps'],['To vein','vein']]) {
+    await click(pin)
+    await stage(id)
+    await click('Slow down')
+    await settled()
+    await click('Speed up')
+  }
+  await click('To heart')
+  await stage('heart')
+  await click('Blood flow')
+  await stage('circulation')
+  await choose('Organs','insideBody')
+  for (const [label, guide] of [['Blood flow','circulate'],['Skeleton','bonesTour']]) {
+    const keys = Object.keys(stories[guide])
+    await choose(label,keys[0])
+    await click('How it works')
+    for (const id of keys) {
+      await stage(id,guide)
+      console.log(guide, '→', id)
+    }
+    await settled()
+    for (const id of keys) assert.ok(clips.has(guide+'-'+id+'.mp3'), id)
+    await click('Done')
+    await stage(keys[0])
+  }
+  await click('Whole body')
+  await home()
+}
+
 async function hearing() {
   await click('Head')
   await stage('head')
@@ -468,6 +520,7 @@ try {
   await page.goto(url)
   await home()
   if (process.argv.includes('--feed')) await feed()
+  else if (process.argv.includes('--systems')) await systems()
   else if (process.argv.includes('--hearing')) await hearing()
   else if (process.argv.includes('--features')) await features()
   else if (process.argv.includes('--shirt')) await shirt()

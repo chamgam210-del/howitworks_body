@@ -32,8 +32,8 @@ export function ListeningGame() {
     <div>
       <button onClick={listen}><Icon name="sound" size={19}/>{muted ? 'Unmute & play' : solved ? 'Play again' : sound ? 'Replay' : 'Play a sound'}</button>
       {sound && !solved && !muted && <>
-        <button onClick={() => setGuess('bell')}>Bell</button>
-        <button onClick={() => setGuess('drum')}>Drum</button>
+        <button onClick={() => setGuess('bell')}> <Icon name="bell" size={23}/>Bell</button>
+        <button onClick={() => setGuess('drum')}> <Icon name="drum" size={23}/>Drum</button>
       </>}
     </div>
   </div>

@@ -137,6 +137,10 @@ export function speakLine(line: Line, onEnd?: () => void, onError?: () => void, 
   start(clip + '.mp3', onEnd, onError)
 }
 
+export function narrationTime() {
+  return audio?.currentTime ?? null
+}
+
 export function pauseSpeaking(pause: boolean) {
   paused = pause
   if (!audio) return

@@ -7,7 +7,7 @@ import { Icon } from './Icon'
 const family: Partial<Record<TourId, 'senses' | 'food' | 'heart' | 'move'>> = {
   head: 'senses', smell: 'senses', hear: 'senses', see: 'senses', signals: 'senses',
   feed: 'food', digestion: 'food', heart: 'heart', bloodTour: 'heart',
-  hands: 'move', stride: 'move', move: 'move',
+  bonesTour: 'move', circulate: 'heart', hands: 'move', stride: 'move', move: 'move',
 }
 
 export function TourPicker({ feed = false, onClose }: { feed?: boolean; onClose: () => void }) {

@@ -5,6 +5,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { updateLife } from '../life'
+import { SkeletonStage, SkullStage, PelvisStage } from './SkeletonStage'
+import { CirculationStage, ExchangeStage, VesselStage } from './CirculationStage'
+import { SystemSwitcher, isMap } from './SystemSwitcher'
 import { InsideBody } from './InsideBody'
 import { HeadStage, FaceDetail } from './HeadStage'
 import { EyeFocus, SightStage } from './EyeStage'
@@ -37,7 +40,14 @@ const CAMS: Record<Stage, Cam> = {
   kidneys: { pos: [0, 0.57, 2.32], target: [0, 0.57, 0] },
   ureters: { pos: [0.12, 0.09, 2.57], target: [0, 0, 0] },
   bladder: { pos: [0.12, -0.65, 2.28], target: [0, -0.78, 0] },
-  insideBody: { pos: [0.02, 1.73, 3.98], target: [0, 1.725, 0] },
+  skeleton: { pos: [0,1.379,5.03], target: [0,1.379,0] },
+  skull: { pos: [0.21,0.06,1.27], target: [0,0,0] },
+  pelvis: { pos: [0,0.062,1.405], target: [0,-0.095,0] },
+  circulation: { pos: [0,1.379,5.03], target: [0,1.379,0] },
+  artery: { pos: [0,0.08,3.26], target: [0,0,0] },
+  bodyCaps: { pos: [0,0.08,3.26], target: [0,0,0] },
+  vein: { pos: [0,0.08,3.26], target: [0,0,0] },
+  insideBody: { pos: [0, 1.379, 5.03], target: [0, 1.379, 0] },
   chest: { pos: [0.06, 1.91, 3.24], target: [0, 1.91, 0.08] },
   breathe: { pos: [0.1, 0.12, 3.45], target: [0.0, 0.05, 0] },
   airway: { pos: [0.1, 0.36, 2.91], target: [0, 0.36, 0] },
@@ -145,8 +155,9 @@ const PULL = 1.2
 // Each camera fits its own drawing area. Wide paths need extra horizontal
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
+  skeleton: 0.715, circulation: 0.78, skull: 1.06, pelvis: 1.08, artery: 1.38, vein: 1.38, bodyCaps: 1.38,
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
-  ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 1.07, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.41, canal: 1.22, eardrum: 1.42, ossicles: 1.32, cochlea: 1.11,
+  ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 0.78, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.41, canal: 1.22, eardrum: 1.42, ossicles: 1.32, cochlea: 1.11,
   hairCells: 1.17, nerve: 1.4, soundBrain: 1.08, chew: 1.19, teeth: 1.16, tongue: 1.18, spit: 1.16, swallow: 1.01,
   stomach: 1.02, gut: 1.23, colon: 1.16, pipe: 0.77, poop: 0.92,
   liver: 1.37, pancreas: 1.43, villi: 1.45, gallbladder: 1.24, bile: 1.21,
@@ -249,12 +260,13 @@ function LifeClock({ stage, onSlow }: { stage: Stage; onSlow: () => void }) {
   useFrame(({ clock }, dt) => {
     const step = Math.min(dt, 0.2)
     const action = useZoom.getState().action
+    const canSlow = stage === 'capillary' || stage === 'circulation' || stage === 'bodyCaps' || stage === 'artery' || stage === 'vein'
     if (action !== last.current) {
       last.current = action
-      if (stage !== 'capillary' && stage !== 'airSacs') t.current = 0
+      if (!canSlow && stage !== 'airSacs') t.current = 0
     }
-    // Keep gas exchange continuous when switching between normal and slow motion.
-    t.current += step * (stage === 'capillary' && action % 2 ? 0.37 : 1)
+    // Keep the flow continuous when switching speeds.
+    t.current += step * (canSlow && action % 2 ? 0.37 : 1)
     clock.elapsedTime = t.current
     updateLife(step, false)
     const s = samples.current
@@ -293,6 +305,13 @@ function FirstPaint() {
 function StageModel({ stage }: { stage: Stage }) {
   const into = useZoom((s) => s.into)
   switch (stage) {
+    case 'skeleton': return <SkeletonStage/>
+    case 'skull': return <SkullStage/>
+    case 'pelvis': return <PelvisStage/>
+    case 'circulation': return <CirculationStage/>
+    case 'artery':
+    case 'vein': return <VesselStage vein={stage === 'vein'}/>
+    case 'bodyCaps': return <ExchangeStage/>
     case 'insideBody':
       return <InsideBody />
     case 'chest':
@@ -461,35 +480,38 @@ export function ZoomView() {
     <div className={'zoom' + (!stage ? ' zoom-out' : painted ? '' : ' zoom-wait')}
       data-stage={shown} data-paused={paused} data-reduced={reduced} data-theme={themeOf(shown)}>
       <ZoomHeader path={path} />
-      <div className="zoom-area">
-        <Canvas
-          className="zoom-canvas"
-          dpr={dpr}
-          frameloop={paused && painted ? 'never' : 'always'}
-          camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
-          gl={{ antialias: true, alpha: true }}
-          onCreated={({ gl, scene, camera }) => {
-            if (import.meta.env.DEV) Object.assign(window, { __zscene: scene, __zcam: camera, __zgl: gl })
-            gl.localClippingEnabled = true
-            gl.toneMapping = THREE.ACESFilmicToneMapping
-            gl.toneMappingExposure = 1
-          }}
-        >
-          <hemisphereLight args={['#fff6ea', '#cbd7ff', 1.68]} />
-          <directionalLight position={[3, 5, 6]} intensity={2.2} color="#fff1e0" />
-          <directionalLight position={[-4, 2.4, 3]} intensity={0.9} color="#d6e2ff" />
-          <LifeClock key={shown} stage={shown} onSlow={() => setDpr(d => Math.max(0.83, d * 0.77))} />
-          <Inker stage={shown} />
-          <Rig stage={shown} leaving={!stage} />
-          <Suspense fallback={null}>
-            <Enter key={shown} leaving={!stage}>
-              <StageModel stage={shown} />
-            </Enter>
-            <FirstPaint />
-          </Suspense>
-          <PinProjector />
-        </Canvas>
-        <PinLabels />
+      <div className="zoom-viewport">
+        {isMap(shown) && <SystemSwitcher stage={shown}/>}
+        <div className="zoom-area">
+          <Canvas
+            className="zoom-canvas"
+            dpr={dpr}
+            frameloop={paused && painted ? 'never' : 'always'}
+            camera={{ fov: 34, near: 0.05, far: 50, position: CAMS[shown].pos }}
+            gl={{ antialias: true, alpha: true }}
+            onCreated={({ gl, scene, camera }) => {
+              if (import.meta.env.DEV) Object.assign(window, { __zscene: scene, __zcam: camera, __zgl: gl })
+              gl.localClippingEnabled = true
+              gl.toneMapping = THREE.ACESFilmicToneMapping
+              gl.toneMappingExposure = 1
+            }}
+          >
+            <hemisphereLight args={['#fff6ea', '#cbd7ff', 1.68]} />
+            <directionalLight position={[3, 5, 6]} intensity={2.2} color="#fff1e0" />
+            <directionalLight position={[-4, 2.4, 3]} intensity={0.9} color="#d6e2ff" />
+            <LifeClock key={shown} stage={shown} onSlow={() => setDpr(d => Math.max(0.83, d * 0.77))} />
+            <Inker stage={shown} />
+            <Rig stage={shown} leaving={!stage} />
+            <Suspense fallback={null}>
+              <Enter key={shown} leaving={!stage}>
+                <StageModel stage={shown} />
+              </Enter>
+              <FirstPaint />
+            </Suspense>
+            <PinProjector />
+          </Canvas>
+          <PinLabels />
+        </div>
         {shown === 'ear' && <HearingCaption />}
         {shown === 'soundBrain' && <ListeningGame />}
       </div>

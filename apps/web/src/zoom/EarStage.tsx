@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { create } from 'zustand'
+import { narrationTime } from '../narration'
 import { Clickable, Pin, Rod, Tube, brainGeo, curve, toon } from './kit'
 import { useZoom, type Stage } from './zoomStore'
 
@@ -17,6 +18,13 @@ const tryIt = () => useZoom.getState().tryIt()
 const open = (stage: Stage) => () => useZoom.getState().into(stage)
 const smooth = THREE.MathUtils.smoothstep
 const cycle = 7.8
+// During the first chapter, give the listener time to hear the bell
+// before showing the waves reaching the outer ear. Later chapters zoom in.
+function overviewTime(elapsed: number) {
+  if (useZoom.getState().tour?.id !== 'hear') return elapsed % cycle
+  const seconds = narrationTime() ?? elapsed
+  return Math.min(1.46, Math.max(0, seconds - 1.12) * 0.207)
+}
 const phases = [
   [0, 'The bell shakes the air'],
   [0.95, 'Sound travels down the canal'],
@@ -30,6 +38,8 @@ const useMoment = create(() => ({ index: 0 }))
 
 export function HearingCaption() {
   const index = useMoment(s => s.index)
+  const guided = useZoom(s => s.tour?.id === 'hear')
+  if (guided) return null
   return <div className="hearing-caption" aria-hidden="true">
     <b>{index + 1}</b> {phases[index][1]}
   </div>
@@ -42,7 +52,7 @@ function Bell({ overview = false }: { overview?: boolean }) {
     [0.56,-0.24],[0.56,-0.33],[0.46,-0.33],[0.33,-0.19],[0.21,0.31],[0.01,0.43],
   ].map(([x,y]) => new THREE.Vector2(x,y)),24),[])
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 2.6)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 2.6
     bell.current.rotation.z = -0.18 + 0.35 * Math.exp(-t*2) * Math.sin(t*20)
   })
   return <group ref={bell}>
@@ -87,7 +97,7 @@ function Canal({ length, r }: { length: number; r: number }) {
 function AirWaves({ from, to, radius, overview=false }: { from: number; to: number; radius: number; overview?: boolean }) {
   const crests = useRef<THREE.Group>(null!)
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 2.65)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 2.65
     crests.current.children.forEach((wave,i) => {
       const p = (t - (overview ? 0.18 : 0.29)*i) / (overview ? 2.05 : 1.45)
       wave.visible = p > 0 && p < 1
@@ -105,7 +115,7 @@ function AirWaves({ from, to, radius, overview=false }: { from: number; to: numb
 function Drum({ named=false, overview=false }: { named?: boolean; overview?: boolean }) {
   const membrane = useRef<THREE.Mesh>(null!)
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 2.65)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 2.65
     const delay = overview ? 2.05 : 1.45
     const energy = t > delay ? Math.exp(-(t-delay)*1.58) : 0
     // Fixed rim, flexible center. The displacement is enlarged for children.
@@ -127,7 +137,7 @@ function Drum({ named=false, overview=false }: { named?: boolean; overview?: boo
 function Bones({ named=false, overview=false, withDrum=false }: { named?: boolean; overview?: boolean; withDrum?: boolean }) {
   const linkage = useRef<THREE.Group>(null!)
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 2.65)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 2.65
     const delay = overview ? 2.1 : withDrum ? 1.45 : 0
     const energy = t < delay ? 0 : Math.exp(-(t-delay)*(overview ? 0.54 : 0.86))
     const rock = energy * Math.sin(t*21)
@@ -167,7 +177,7 @@ function Cochlea({ overview=false, pitch=false }: { overview?: boolean; pitch?: 
   const high = action % 2 === 1
   const peak = high ? 0.12 : 0.78
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 3.5)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 3.5
     const p = overview ? (t-3.95)/1.6 : t/2.7
     ripple.current.children.forEach((dot,i) => {
       const u = p - i*0.024
@@ -202,7 +212,7 @@ function Nerve({ overview = false }: { overview?: boolean }) {
   const brain = useMemo(brainGeo, [])
   const brainGroup = useRef<THREE.Group>(null!)
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % (overview ? cycle : 3.2)
+    const t = overview ? overviewTime(clock.elapsedTime) : clock.elapsedTime % 3.2
     const p = overview ? (t-5.55)/1.28 : (t-0.15)/1.9
     pulses.current.children.forEach((dot,i) => {
       const u = p - i*0.16
@@ -228,7 +238,7 @@ function Nerve({ overview = false }: { overview?: boolean }) {
 
 export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
   useFrame(({clock}) => {
-    const t = clock.elapsedTime % cycle
+    const t = overviewTime(clock.elapsedTime)
     let index = 0
     while (index+1 < phases.length && t >= phases[index+1][0]) index++
     if (index !== useMoment.getState().index) useMoment.setState({index})
@@ -254,14 +264,14 @@ export function EarStage({ onPart }: { onPart: (s: Stage) => void }) {
     <Clickable onTap={() => onPart('nerve')}>
       <group position={[0.74,0,0.24]} scale={0.63}><Nerve overview/></group>
     </Clickable>
-    <Pin at={[-1.38,0.18,0.27]} label="Bell" side="left" railY={0.16} tone="orange" onTap={tryIt}/>
-    <Pin at={[-0.96,0.25,0.13]} label="Outer ear" side="left" railY={0.31} onTap={open('canal')}/>
-    <Pin at={[-0.54,-0.077,0.13]} label="Ear canal" side="left" railY={0.64} tone="blue" onTap={open('canal')}/>
-    <Pin at={[-0.2,-0.09,0.16]} label="Eardrum" side="left" railY={0.78} tone="red" onTap={open('eardrum')}/>
-    <Pin at={[0.06,0.18,0.17]} label="Three bones" side="right" railY={0.13} tone="orange" onTap={open('ossicles')}/>
-    <Pin at={[1.46,0.28,0.34]} label="Brain" side="right" railY={0.29} tone="red" onTap={open('soundBrain')}/>
-    <Pin at={[1.12,0.09,0.28]} label="Hearing nerve" side="right" railY={0.61} tone="orange" onTap={open('nerve')}/>
-    <Pin at={[0.76,-0.244,0.19]} label="Cochlea" side="right" railY={0.76} onTap={open('cochlea')}/>
+    <Pin at={[-1.38,0.18,0.27]} label="Bell" side="left" railY={0.1} tone="orange" onTap={tryIt}/>
+    <Pin at={[-0.96,0.25,0.13]} label="Outer ear" side="left" railY={0.25} onTap={open('canal')}/>
+    <Pin at={[-0.54,-0.077,0.13]} label="Ear canal" side="left" railY={0.69} tone="blue" onTap={open('canal')}/>
+    <Pin at={[-0.2,-0.09,0.16]} label="Eardrum" side="left" railY={0.87} tone="red" onTap={open('eardrum')}/>
+    <Pin at={[0.06,0.18,0.17]} label="Three bones" side="right" railY={0.1} tone="orange" onTap={open('ossicles')}/>
+    <Pin at={[1.46,0.28,0.34]} label="Brain" side="right" railY={0.25} tone="red" onTap={open('soundBrain')}/>
+    <Pin at={[1.12,0.09,0.28]} label="Hearing nerve" side="right" railY={0.67} tone="orange" onTap={open('nerve')}/>
+    <Pin at={[0.76,-0.244,0.19]} label="Cochlea" side="right" railY={0.86} onTap={open('cochlea')}/>
   </group>
 }
 

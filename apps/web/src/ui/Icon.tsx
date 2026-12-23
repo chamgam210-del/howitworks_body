@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react'
 
 const symbols = {
+  bell: <><path d="M4 23h24c-5-4-3-8-5-13C20 3 12 3 9 10 7 15 9 19 4 23Z" fill="#ffc133" stroke="#95541d" strokeWidth="2"/>
+    <path d="M13 25q3 6 6 0m-3-22v2" stroke="#95541d" strokeWidth="2.8"/></>,
+  drum: <><path d="M3 10v13c0 6 26 6 26 0V10" fill="#ed4665" stroke="#a32445" strokeWidth="2"/>
+    <path d="m5 15 5 10 6-10 6 10 5-10" stroke="#fff4a7" strokeWidth="2"/>
+    <ellipse cx="16" cy="10" rx="13" ry="5" fill="#fff3ba" stroke="#9b6529" strokeWidth="2"/><path d="m11 10-7-8m17 8 7-8" stroke="#87482d"/></>,
+  skeleton: <path d="M10 6a4 4 0 1 0-4 6l1 1 12 12 1 1a4 4 0 1 0 6-4 4 4 0 1 0-4-6L16 10a4 4 0 1 0-6-4Z" fill="#fff1c6" stroke="#98703b" strokeWidth="2" />,
+  circulation: <><path d="M24 8a11 11 0 0 0-18 12m0 0-3-5m3 5 5-2" stroke="#ef3458" strokeWidth="3.4"/>
+    <path d="M8 24a11 11 0 0 0 18-12m0 0 3 5m-3-5-5 2" stroke="#356ee3" strokeWidth="3.4"/></>,
   nose: <><path d="M16 4C16 15 6 17 6 23c0 6 10 2 13 4 8 3 12-8 4-9l-2-9" stroke="#cc6f43" fill="#ffbf92" strokeWidth="2" /><path d="M15 25q4-5 7-2" stroke="#9d5039" strokeWidth="2" /><path d="M2 11q6-4 8 0M2 16h4" stroke="#42aacf" strokeWidth="2" /></>,
   blood: <><ellipse cx="12" cy="13" rx="10" ry="8" fill="#fc5368" stroke="#ba233f" strokeWidth="2"/><ellipse cx="12" cy="13" rx="5" ry="3" fill="#b61b3c" stroke="none"/><circle cx="22" cy="21" r="8" fill="white" stroke="#9866d8" strokeWidth="2"/><path d="M19 19q1 8 6 2" stroke="#9866d8" strokeWidth="4"/></>,
   brain: <><path d="M16 5Q8 1 7 9 1 11 4 17 0 24 8 25 11 31 16 27 22 31 24 25 32 24 28 17 31 11 25 9 23 1 16 5Z" fill="#ff99bb" stroke="#cf507e" strokeWidth="2"/><path d="M16 5v22M8 10q5 1 3 5m-7 2q4-2 5 2m16-9q-5 1-4 5m7 2q-5-2-6 3" stroke="#cf507e" strokeWidth="2"/></>,

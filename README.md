@@ -19,6 +19,8 @@ Open [the local explorer](http://127.0.0.1:5184/). The current version starts wi
 - Drag sideways to rotate Milo or press **Turn around**. Hover to see a part's name. Tap the painted part or its label.
 - Tap the face to open the head. Try the eyes, eyebrows, nose, mouth, ear, hair or brain. In a close-up, tap another facial feature to switch to it.
 - Tap the lower shirt to visit the stomach. The **Tummy** label opens the whole digestive system. Choose **Liver** and follow the green drops.
+- Choose **Inside** to switch between **Organs**, **Skeleton** and **Blood flow**. Try the jaw, hip socket, pulse and one-way valve. **Blood on the move** follows one red blood cell with a gold ring. Vessel colors show relative oxygen levels. Blood remains red.
+- Choose **Head** and **Ear**. Ring the bell or play **Follow a sound**. In free exploration the cochlea has a high and low note experiment. The last hearing step includes a bell and drum listening game.
 - **How it works** plays a guided story. Use Previous, Next, Pause or Stop. **Feed** follows a snack all the way through digestion.
 - Right-click, press Backspace or Escape, or choose Back to go up one layer. The home icon returns to the whole body.
 - Settings include three synthetic voices, body labels, reduced motion and the classic peel view.
@@ -37,12 +39,19 @@ node scripts/explorer-qa.mjs --helpers
 node scripts/tour-picker-qa.mjs
 npm run test:tours
 npm run test:feed
+npm run test:hearing
+npm run test:systems
+npm run test:lessons
 ```
 
-The story check steps through every chapter, then opens the remaining free exploration views. The Feed check waits for actual playback to advance. Set `SHOTS` to an output directory for screenshots.
+The story check steps through every chapter, then opens the remaining free exploration views. The Feed, hearing and systems checks wait for actual playback to advance. Set `SHOTS` to an output directory for screenshots.
 
 ## Narration
 
 `src/zoom/lines.json` contains the free exploration captions. `src/zoom/stories.json` contains the guided captions in the order defined in `src/zoom/explorer.ts`. Keep the text and recorded audio together. The browser plays the checked-in files under `public/audio/zoom`.
 
-To regenerate audio locally, install `kokoro-onnx`, `onnxruntime`, `numpy` and `soundfile` with MP3 support in a Python environment. Place `kokoro-v1.0.onnx` and `voices-v1.0.bin` under `apps/web/tools/kokoro-models`. From `apps/web`, run `python scripts/voice-zoom.py liver` for one free exploration line or `python scripts/voice-stories.py hear` for a story. Omitting the IDs renders the full set. Listen to the new clips and include any updated mouth cues with the audio.
+To regenerate audio locally, install `kokoro-onnx`, `onnxruntime`, `numpy` and `soundfile` with MP3 support in a Python environment. Place `kokoro-v1.0.onnx` and `voices-v1.0.bin` under `apps/web/tools/kokoro-models`. From `apps/web`, run `python scripts/voice-zoom.py liver` for one free exploration line or `python scripts/voice-stories.py hear` for a story. Omitting the IDs renders the full set. Use `--kid` to render just Milo. Listen to the new clips and include any updated mouth cues with the audio. Run `python scripts/check-voice.py` to decode every explorer recording and check the 20 Hz mouth envelopes. This check only needs NumPy and SoundFile.
+
+## Teaching references
+
+The animated models simplify shape, scale and timing to make each motion visible. The lessons draw on [how we hear](https://www.nidcd.nih.gov/health/how-do-we-hear), [digestion](https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works), [blood flow](https://www.nhlbi.nih.gov/health/heart/blood-flow) and [the skeletal system](https://my.clevelandclinic.org/health/body/21048-skeletal-system).

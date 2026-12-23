@@ -12,8 +12,9 @@ const profile = [[0,-0.18],[0.36,-0.23],[0.7,-0.39],[0.88,-0.35],[1,-0.15],
 const disc = new THREE.LatheGeometry(profile, 24)
 const smooth = THREE.MathUtils.smoothstep
 
-function Red() {
-  return <mesh rotation={[0.95,0,-0.3]} geometry={disc} material={toon('#e62247')} />
+export function Red({ highlighted=false }: { highlighted?: boolean }) {
+  return <mesh rotation={[0.95,0,-0.3]} geometry={disc} renderOrder={highlighted ? 11 : 0}
+    material={highlighted ? toon('#e62247',{transparent:true,depthTest:false,depthWrite:false}) : toon('#e62247')} />
 }
 
 function White() {

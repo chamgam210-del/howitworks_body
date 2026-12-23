@@ -7,7 +7,7 @@
     "cochlea": "The stirrup presses on a little window. Behind it is a spiral called the cochlea. Each push makes a wave in the liquid inside.",
     "hairCells": "Look closer. The wave lifts tiny sensors called hair cells. The bristles on top bend, and the cells send a message to a nerve.",
     "nerve": "The hearing nerve carries the message to your brain as a pattern of electrical signals. A drum would make a different pattern.",
-    "soundBrain": "Your brain compares the pattern with sounds you remember. Now you know what you heard. It was the bell!"
+    "soundBrain": "Your brain matches the signals to a sound you know. You heard a bell. Now try a mystery sound. Is it a bell or a drum?"
   },
   "see": {
     "eye": "Imagine a red apple in the sunshine. Light bounces off the apple and reaches your eyes.",
@@ -40,7 +40,7 @@
     "teeth": "The front teeth cut the bite. The wide teeth at the back grind it into smaller pieces.",
     "tongue": "Your tongue rolls the pieces around, moving them back between your teeth.",
     "spit": "Saliva mixes with the pieces. It softens them and starts breaking down the starch in your food.",
-    "swallow": "Now your tongue pushes the soft lump back. As you swallow, a flap helps cover your airway.",
+    "swallow": "Your tongue pushes the soft bite to the back of your mouth. As you swallow, the bite slips down your throat and into your food pipe.",
     "tummy": "The bite is on its way to your stomach. Follow it down through your chest.",
     "pipe": "Muscles in the food pipe squeeze in a wave. They push the bite all the way down.",
     "stomach": "In the stomach, strong muscles stir the food with digestive juices. Slowly, it becomes a thick soup.",
@@ -129,5 +129,22 @@
     "legs": "Your legs work in much the same way. To jump, several muscles must pull together.",
     "knee": "First your knees bend. Then your thigh muscles pull, straightening your legs to push you up.",
     "foot": "Your feet push off the ground. When you land, your ankles and knees bend to soften the landing."
+  },
+  "circulate": {
+    "circulation": "Follow the red blood cell with a gold ring around it. It has just returned to the right side of your heart, carrying very little oxygen.",
+    "heart": "The right side of your heart squeezes. It sends the blood cell along a short path to your lungs.",
+    "lungs": "In your lungs, the cell picks up oxygen from the air you breathed in. It travels back to the left side of your heart.",
+    "artery": "Another squeeze sends the cell out through an artery. The artery branches into smaller tubes that lead to your muscles.",
+    "bodyCaps": "Now the cell squeezes through a tiny capillary. Oxygen slips through the thin wall to a muscle cell, helping it use energy from food.",
+    "vein": "With less oxygen on board, the blood cell travels back through a vein. It arrives at the right side of your heart, ready for another trip."
+  },
+  "bonesTour": {
+    "skeleton": "Stand up tall if you can. What holds you up? Under your skin and muscles, hundreds of bones fit together to make your skeleton.",
+    "skull": "Your skull protects your brain. Open your mouth with me. Which bone just moved? It was your lower jaw.",
+    "back": "Your skull rests on your spine. Its small bones stack up to support you. The soft discs between them let you bend.",
+    "ribs": "At your chest, curved ribs reach around from your spine. They protect your heart and lungs, and lift as you breathe in.",
+    "pelvis": "At the bottom of your spine is a strong ring of bones, the pelvis. When you stand up, it passes your weight to your legs.",
+    "thigh": "Each hip holds the round end of a thigh bone. It's the longest bone in your body. Follow it down to your knee.",
+    "knee": "Here two long bones meet at a joint. Muscles pull on the bones to bend and straighten your leg. That's how you take a step."
   }
 }

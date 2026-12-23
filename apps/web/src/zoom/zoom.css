@@ -34,8 +34,10 @@
   padding: clamp(18px, 2.2vw, 32px); align-self: center; margin-bottom: min(9vh, 64px);
   box-shadow: 0 7px 0 #495d7c19, 0 15px 36px #34396018;
   max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y;
-  display: grid; gap: 20px; font-size: clamp(18px, 1.5vw, 22px);
+  display: flex; flex-direction: column; gap: 20px; font-size: clamp(18px, 1.5vw, 22px);
 }
+.zcard > :not(.stage-copy) { flex-shrink: 0; }
+.stage-copy { overflow-y: auto; min-height: 0; scrollbar-width: thin; }
 .stage-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .zcard h2 { font-size: clamp(25px, 2.25vw, 36px); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
 .zcard .round-tool { background: #ebf4ff; width: 44px; height: 44px; color: #205bcf; box-shadow: none; }
@@ -82,7 +84,7 @@
 .zpin-tap:hover .zpin-dot::before { scale: 1.2; }
 .zpin-line { position: absolute; left: 0; top: -1px; height: 2px; width: 1px; transform-origin: left center; background: var(--zc); pointer-events: none; }
 .zoom .zpin-tag {
-  transition: background .14s;
+  z-index: 2; transition: background .14s;
   position: absolute; top: 0; left: 0; padding: 0 18px; min-height: 46px;
   white-space: nowrap; box-shadow: 0 3px 0 #789cb433, 0 5px 15px #14396a1c; transform: translateY(-50%); cursor: default;
 }
@@ -149,7 +151,7 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
 }
 
 .hearing-caption, .listening-game {
-  position: absolute; z-index: 3; bottom: 4%; left: 50%; translate: -50%;
+  align-self: center; margin: 4px 0 12px; flex: none;
   background: #ffffffef; color: #193e69; border-radius: 24px; font-size: clamp(15px,1.4vw,21px);
   width: max-content; max-width: 95%; text-align: center; font-weight: 600;
   box-shadow: 0 4px 0 #184c771c, 0 8px 22px #2e598717;
@@ -165,10 +167,57 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
 .listening-game button:first-child { color: white; background: #205bcf; }
 .zoom[data-stage="soundBrain"] [data-pin="Signals"] { pointer-events: none; }
 @media (max-width: 480px), (max-height: 475px) {
-  .hearing-caption, .listening-game { bottom: 2.5%; font-size: 14px; }
+  .hearing-caption, .listening-game { margin-block: 2px 8px; font-size: 14px; }
   .hearing-caption { padding: 5px 12px 5px 6px; gap: 6px; }
   .hearing-caption b { width: 24px; height: 24px; }
   .listening-game { padding: 6px 10px; border-radius: 19px; }
   .listening-game > div:last-child { margin-top: 4px; }
   .listening-game button { min-height: 40px; font-size: 14px; padding: 0 10px; }
+}
+
+.zoom-viewport { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.zoom-viewport > .zoom-area { flex: 1; container-type: size; }
+@container (max-height: 245px) {
+  .zoom .zpin-tap .zpin-tag { min-height: 35px; padding: 0 9px; font-size: 14px; }
+}
+@container (max-height: 200px) {
+  .zoom .zpin-tap .zpin-tag { min-height: 30px; font-size: 13px; }
+}
+@media (max-height: 625px) and (orientation: portrait) {
+  .zcard { padding: 9px 12px 12px; gap: 6px; font-size: 15px; max-height: 50dvh; }
+  .zcard-fact, .zcard-prompt { line-height: 1.23; }
+  .zoom .zbtn { min-height: 40px; }
+  .tour-controls { gap: 6px; }
+  .zoom .stage-heading .round-tool { height: 36px; width: 36px; }
+  .zoom .oxygen-key { margin-top: 3px; }
+  .zoom[data-stage="circulation"] .zcard { max-height: 52dvh; }
+}
+@media (max-height: 440px) and (max-width: 730px) and (orientation: landscape) {
+  .zcard-actions .zbtn { font-size: 14px; padding: 0 6px; }
+  .zcard-actions .zbtn svg { display: none; }
+  .zcard-fact, .zcard-prompt { line-height: 1.24; }
+}
+.body-maps {
+  display: flex; gap: 3px; align-self: center; padding: 4px; margin: 2px 4px 6px;
+  background: #ffffffd9; border-radius: 30px; box-shadow: 0 4px 16px #1945761a;
+}
+.zoom .body-maps button { background: transparent; min-height: 44px; padding: 0 18px; color: #174277; white-space: nowrap; }
+.zoom .body-maps button:hover { background: #e3f0ff; }
+.zoom .body-maps button[aria-pressed=true] { background: #2259c8; color: white; box-shadow: 0 2px 0 #113b97; }
+.zoom .body-maps button[aria-pressed=true] svg { background: white; border-radius: 50%; color: #2259c8; padding: 2px; }
+@media (max-width: 840px) {
+  .zoom .body-maps button { padding: 0 9px; font-size: 15px; gap: 4px; }
+}
+@media (max-width: 370px), (max-height: 470px) {
+  .zoom .body-maps button { font-size: 14px; padding: 0 8px; min-height: 39px; }
+  .body-maps { margin-block: 0 2px; }
+  .zoom .body-maps svg { width: 17px; height: 17px; }
+}
+.oxygen-key { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; margin-top: 8px; font-weight: 600; font-size: .86em; }
+.oxygen-key span { display: inline-flex; align-items: center; gap: 5px; color: #214267; }
+.oxygen-key span::before { content: ""; width: 15px; height: 10px; border-radius: 6px; background: #ed2046; }
+.oxygen-key span + span::before { background: #2664ec; }
+@media (max-width: 380px) {
+  .listening-game button { padding-inline: 7px; gap: 3px; }
+  .listening-game button svg { width: 17px; }
 }

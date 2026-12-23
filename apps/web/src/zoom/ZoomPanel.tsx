@@ -43,6 +43,9 @@ const inside: Partial<Record<Stage, Stage>> = {
 }
 
 const tryLabels: Partial<Record<Stage, [string, string?]>> = {
+  skull: ['Open jaw', 'Close jaw'], pelvis: ['Swing leg', 'Lower leg'],
+  circulation: ['Slow down', 'Speed up'], artery: ['Slow down', 'Speed up'],
+  bodyCaps: ['Slow down', 'Speed up'], vein: ['Slow down', 'Speed up'],
   redCell: ['Deliver!'], whiteCell: ['Catch!'], platelet: ['Patch!'], plasma: ['Slow down', 'Speed up'], marrow: ['Make cells'],
   liver: ['Follow bile'], gallbladder: ['Squeeze!'], pancreas: ['Send juice'], villi: ['Absorb!'], bile: ['Split!'],
   neck: ['Nod', 'Look up'], back: ['Bend', 'Straighten'], shoulder: ['Raise', 'Lower'],
@@ -133,6 +136,10 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
   const [replay, repeat] = useState(0)
   const [finished, setFinished] = useState(false)
   const info = STAGES[stage]
+  const pitch = useZoom(s => stage === 'cochlea' && !s.tour ? s.action : 0)
+  const prompt = !pitch ? info.prompt : pitch % 2
+    ? 'High notes make the biggest waves near the entrance. Try a low note.'
+    : 'Low notes make the biggest waves deeper in the spiral. Try a high note.'
   const guide = tour && TOURS[tour.id]
   const story = tour?.id
   const chapters: Partial<Record<Stage, string>> | undefined = story && stories[story]
@@ -189,7 +196,10 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
           </button>
         </div>
         <p className="zcard-fact">{chapters?.[stage] ?? lines[stage]}</p>
-        {!tour && <p className="zcard-prompt">{info.prompt}</p>}
+        {stage === 'circulation' && <div className="oxygen-key">
+          <span>More oxygen</span><span>Less oxygen</span>
+        </div>}
+        {!tour && <p className="zcard-prompt">{prompt}</p>}
       </div>
       {tour && !paused && (stage === 'head' || stage === 'hand') && <Experiment stage={stage} />}
       {tour ? <TourControls /> : <ExploreButtons stage={stage} />}

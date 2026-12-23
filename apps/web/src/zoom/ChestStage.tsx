@@ -1,3 +1,4 @@
+import { Traveler } from './BloodTraveler'
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
@@ -311,6 +312,9 @@ export function ChestFocus({ part }: { part: Extract<Stage, 'ribs' | 'lungs' | '
   if (part === 'lungs') return (
     <group>
       <ChestCut focus="lungs" onPart={into} />
+      <Traveler points={[[-0.04,0.06,0.31],[-0.24,0.2,0.32],[-0.45,0.283,0.36],
+        [-0.601,0.104,0.35],[-0.52,-0.139,0.36],[-0.3,-0.259,0.36],[0.02,-0.136,0.411]]}
+        radius={0.084} duration={5.1}/>
       <Pin at={[0, 0.68, 0.08]} label="Windpipe" side="left" railY={0.2} onTap={() => into('airway')} />
       <Pin at={[0.45, -0.19, 0.28]} label="Air sacs" side="right" railY={0.72} tone="orange" onTap={() => into('airSacs')} />
       <Pin at={[0, -0.52, 0.21]} label="Diaphragm" side="left" railY={0.84} onTap={() => into('diaphragm')} />

@@ -1,3 +1,4 @@
+import { Traveler } from './BloodTraveler'
 import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
@@ -373,6 +374,7 @@ export function HeartStage({ focus }: { focus: 'heart' | Chamber }) {
           ))}
           <Valve at={[-0.38, 0.12]} rot={0.2} open={open} />
           <Valve at={[0.39, 0.1]} rot={-0.2} open={open} />
+          <Traveler points={BLUE_PATH} radius={0.122} duration={4.7}/>
           <Trail pts={BLUE_PATH} r={0.072} seg={80} color="#1560d8" core="#e8f6ff" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} />
           <Trail pts={BLUE_ARCH} r={0.1} seg={40} color="#1560d8" core="#e8f6ff" speed={0.38} count={3} tail={1.2} base={1} on={pump} fadeEnds={false} />
           <Trail pts={RED_PATH} r={0.072} seg={80} color="#e01838" core="#ffe8ec" speed={0.38} count={3} tail={1.35} base={0.78} on={pump} phase={1.1} />

@@ -39,6 +39,22 @@ def ring_after_prompt(audio, rate):
     return np.concatenate((audio[:at], chime, audio[at:]))
 
 
+def thinking_pause(audio, rate):
+    """Give children a moment after the jaw question, before the answer."""
+    step = rate // 100
+    windows = audio[:len(audio)//step*step].reshape(-1,step)
+    rms = np.sqrt(np.mean(windows**2, axis=1))
+    quiet = (rms < 0.009).astype(int)
+    # The last full sentence break precedes "It was your lower jaw."
+    # Ignore brief stops within words and trailing room tone.
+    midpoints = np.flatnonzero(np.convolve(quiet, np.ones(18), mode='same') == 18)
+    gaps = midpoints[(midpoints > len(quiet)*0.66) & (midpoints < len(quiet)*0.84)]
+    if len(gaps):
+        at = int(gaps[len(gaps)//2]) * step
+        return np.concatenate((audio[:at], np.zeros(int(rate * 1.35)), audio[at:]))
+    return audio
+
+
 class Renderer:
     def __init__(self):
         options = rt.SessionOptions()
@@ -74,6 +90,8 @@ class Renderer:
                 audio = np.interp(np.arange(0, len(audio), pitch), np.arange(len(audio)), audio)
             if story == "hear" and stage == "ear":
                 audio = ring_after_prompt(audio, rate)
+            if story == "bonesTour" and stage == "skull":
+                audio = thinking_pause(audio, rate)
             sf.write(audio_file, audio, rate, bitrate_mode="AVERAGE", compression_level=0.55)
             if stage in VISIBLE_FACE:
                 envelope = mouth_cues(audio, rate)
