@@ -40,22 +40,8 @@ if not exist "apps\web\node_modules\vite\" (
   popd
 )
 
-node -e "const net=require('net');(async()=>{for(let p=5173;p<5400;p++){const ok=await new Promise(r=>{const s=net.createServer();s.once('error',()=>r(false));s.listen(p,()=>s.close(()=>r(true)));});if(ok){console.log(p);return;}}process.exit(1);})();" > "%TEMP%\how-it-works-body-port.txt"
-if errorlevel 1 (
-  echo Could not find a free port.
-  pause
-  exit /b 1
-)
-set /p PORT=<"%TEMP%\how-it-works-body-port.txt"
-del "%TEMP%\how-it-works-body-port.txt" >nul 2>&1
-
-echo How It Works Body
-echo http://127.0.0.1:%PORT%/
-
-start "" /b node -e "const http=require('http');const u='http://127.0.0.1:%PORT%/';function ping(){http.get(u,function(){require('child_process').exec('cmd /c start '+u);}).on('error',function(){setTimeout(ping,400);});}ping();"
-
 cd apps\web
-call npm run dev -- --port %PORT% --strictPort
+node scripts\launch.mjs
 exit /b %errorlevel%
 
 :missing

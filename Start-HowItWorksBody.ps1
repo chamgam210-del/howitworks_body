@@ -20,7 +20,6 @@ $ShortcutName = 'How It Works Body.lnk'
 $ExteriorBranch = 'cursor/exterior-v8-vision-ux-1901'
 $LivingBranch = 'cursor/web-living-body-c2b5'
 $WebBranches = @($ExteriorBranch, $LivingBranch)
-$PreviewPort = 5173
 $MinimumNodeMajor = 18
 
 function Write-LauncherError([string]$Message) {
@@ -245,35 +244,6 @@ Then: git fetch origin +refs/heads/$ExteriorBranch:refs/remotes/origin/$Exterior
 "@
 }
 
-function Stop-ListenerOnPort([int]$Port) {
-  try {
-    $listeners = @(Get-NetTCPConnection -LocalPort $Port -ErrorAction Stop |
-      Where-Object { $_.State -eq 'Listen' })
-    foreach ($c in $listeners) {
-      $procId = $c.OwningProcess
-      if ($procId -and $procId -ne $PID) {
-        Write-Host "Stopping process on port ${Port}: PID $procId" -ForegroundColor Yellow
-        Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
-      }
-    }
-    if ($listeners.Count -gt 0) { Start-Sleep -Milliseconds 500 }
-  } catch {
-    try {
-      $lines = @(netstat -ano | Select-String ":$Port\s+.*LISTENING")
-      foreach ($line in $lines) {
-        $parts = ($line.ToString() -split '\s+') | Where-Object { $_ }
-        $procId = [int]$parts[-1]
-        if ($procId -and $procId -ne $PID) {
-          Write-Host "Stopping process on port ${Port}: PID $procId" -ForegroundColor Yellow
-          Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
-        }
-      }
-    } catch {
-      Write-Host "Could not free port $Port (continuing): $_" -ForegroundColor DarkYellow
-    }
-  }
-}
-
 function Install-DesktopShortcut {
   if (-not (Test-Path $LauncherCmd)) {
     throw "Missing launcher wrapper: $LauncherCmd"
@@ -340,20 +310,7 @@ function Main {
   Write-Host "npm run build..." -ForegroundColor Cyan
   Invoke-External -Label 'npm run build' -Exe 'npm' -ToolArgs @('run', 'build')
 
-  Stop-ListenerOnPort -Port $PreviewPort
-
-  $url = "http://127.0.0.1:${PreviewPort}/"
-  Write-Host "Starting preview at $url (branch $best)" -ForegroundColor Green
-  Write-Host "Leave this window open while you use the app. Ctrl+C to stop." -ForegroundColor DarkGray
-  Start-Process $url
-
-  Invoke-External -Label 'vite preview' -Exe 'npx' -ToolArgs @(
-    '--yes', 'vite', 'preview',
-    '--host', '127.0.0.1',
-    '--port', "$PreviewPort",
-    '--strictPort',
-    '--bypass-lock'
-  )
+  Invoke-External -Label 'Open Milo' -Exe 'node' -ToolArgs @('scripts/launch.mjs', '--preview')
 }
 
 try {

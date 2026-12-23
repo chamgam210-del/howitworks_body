@@ -12,7 +12,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5184 --strictPort
 ```
 
-Open [the local explorer](http://127.0.0.1:5184/). The current version starts with a waving Milo, a **Turn around** button and **How it works** in the activity bar. If port 5184 is busy, check the existing server before starting another copy.
+Open [the local explorer](http://127.0.0.1:5184/). The current version starts with a waving Milo, a **Turn around** button and **How it works** in the activity bar. The desktop launchers reuse the running development server for this checkout. If another app occupies port 5184, the launcher leaves it alone and prints the new address. Run `node scripts/launch.mjs --check` in `apps/web` to find the development server without opening a new tab.
 
 ## Explore
 

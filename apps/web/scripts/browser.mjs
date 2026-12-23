@@ -1,7 +1,9 @@
 import { chromium } from 'playwright-core'
 import { existsSync } from 'node:fs'
 
-export const url = process.env.URL ?? 'http://localhost:5173/'
+import { host, port, runningApp } from './milo-server.mjs'
+
+export const url = process.env.URL ?? await runningApp() ?? `http://${host}:${port}/`
 export function launchBrowser() {
   const executablePath = process.env.CHROME_PATH || [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',

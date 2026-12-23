@@ -1,16 +1,15 @@
 // Shots + fps of every zoom screen: node scripts/gfx-shots.mjs <outDir> [prefix]
 // PATHS env overrides the screen list ("head;head,ear"). FPS=0 skips the fps sample.
-import { chromium } from 'playwright-core'
+import { launchBrowser, url } from './browser.mjs'
 import fs from 'node:fs'
 
 const out = process.argv[2] ?? '/tmp/gfx'
 const prefix = process.argv[3] ?? ''
-const url = process.env.URL ?? 'http://localhost:5173/'
-const all = 'body;head;head,ear;head,ear,canal;head,ear,eardrum;head,ear,ossicles;head,ear,cochlea;head,ear,nerve;head,eye;head,eye,sight;head,nose;head,nose,sniff;head,mouth;head,mouth,chew;head,mouth,chew,teeth;chest;chest,breathe;chest,breathe,ribs;chest,heart;tummy;arm'
+const all = 'body;insideBody;insideBody,skeleton;insideBody,circulation;head;head,ear;head,ear,canal;head,ear,eardrum;head,ear,ossicles;head,ear,cochlea;head,ear,hairCells;head,ear,nerve;head,ear,soundBrain;head,eye;head,eye,sight;head,nose;head,nose,sniff;head,mouth;head,mouth,chew;head,mouth,chew,teeth;chest;chest,breathe;chest,breathe,ribs;chest,heart;tummy;arm'
 const paths = (process.env.PATHS ?? all).split(';').map((p) => p.split(','))
 fs.mkdirSync(out, { recursive: true })
 
-const browser = await chromium.launch({ executablePath: '/usr/local/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] })
+const browser = await launchBrowser()
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 page.on('pageerror', (e) => console.log('pageerror', e.message))
 await page.goto(url)
