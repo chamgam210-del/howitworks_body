@@ -223,10 +223,20 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
   .listening-game button { padding-inline: 7px; gap: 3px; }
   .listening-game button svg { width: 17px; }
 }
-@media (max-width: 700px) {
-  .zoom .body-maps button { flex-direction: column; justify-content: center; padding: 4px 6px; font-size: clamp(11px, 3.25vw, 14px); gap: 2px; min-height: 45px; }
-  .body-maps { gap: 0; padding: 3px; }
+.zoom-viewport { container: stage / inline-size; }
+.body-maps { max-width: calc(100% - 10px); }
+@container stage (max-width: 720px) {
+  .zoom .body-maps button { padding: 0 7px; font-size: 14px; gap: 3px; }
 }
-@media (max-height: 470px) and (min-width: 520px) {
-  .zoom .body-maps button { flex-direction: row; padding: 0 6px; font-size: 13px; min-height: 34px; }
+@container stage (max-width: 520px) {
+  .body-maps { gap: 0; padding: 3px; }
+  .zoom .body-maps button {
+    flex-direction: column; justify-content: center; padding: 4px clamp(3px, 1.7cqw, 8px);
+    font-size: clamp(11px, 3.4cqw, 14px); gap: 2px; min-height: 45px;
+  }
+}
+@media (max-height: 470px) {
+  @container stage (max-width: 520px) {
+    .zoom .body-maps button { min-height: 35px; padding-block: 1px; font-size: clamp(11px, 3.2cqw, 13px); }
+  }
 }

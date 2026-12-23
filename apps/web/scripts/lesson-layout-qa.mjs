@@ -56,6 +56,23 @@ try {
     await btn('Blood flow').tap()
     await settle('circulation')
     await inspect(width,'circulation')
+    for (const [label,id] of [['Muscles','muscular'],['Nerves','nervous']]) {
+      await page.locator('.body-maps').getByRole('button',{name:label}).tap()
+      await settle(id)
+      await inspect(width,id)
+    }
+    for (const [id,action] of [['pair','Bend'],['core','Curl up'],['fibers','Tighten'],['synapse','Send'],['relay','Send']]) {
+      await open(id)
+      await btn(action).tap()
+      await page.waitForTimeout(880)
+      await inspect(width,id)
+    }
+    for (const [id,guide] of [['pair','pull'],['relay','message']]) {
+      await open(id,guide)
+      await btn('Pause').tap()
+      await inspect(width,id+'-guide')
+      await btn('Resume').tap()
+    }
     await open('circulation','circulate')
     await inspect(width,'circulate-guide')
     await open('ear')

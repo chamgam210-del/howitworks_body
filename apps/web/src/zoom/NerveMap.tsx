@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Clickable, Pin, Tube, ballGeo, brainGeo, curve, toon } from './kit'
 import { useZoom, type Stage } from './zoomStore'
+import { narrationProgress } from '../narration'
 import { BodyOutline } from './SkeletonStage'
 
 type P=[number,number,number]
@@ -28,13 +29,16 @@ export function NerveMap({detail}:{detail:boolean}) {
   const hand=useRef<THREE.Group>(null!), fingers=useRef<THREE.Group>(null!), forearm=useRef<THREE.Mesh>(null!)
   const action=useZoom(s=>s.action)
   useFrame(({clock})=>{
-    const t=action ? Math.min(6.3,clock.elapsedTime) : clock.elapsedTime%6.4
+    const guided = useZoom.getState().tour?.id === 'message'
+    const progress = narrationProgress(detail ? 'relay' : 'nervous') ?? (clock.elapsedTime < 0.5 ? 0 : 1)
+    const t = guided ? (detail ? 5.94*progress : 2.83*progress)
+      : action ? Math.min(6.3,clock.elapsedTime) : clock.elapsedTime%6.4
     up.current.visible=t<2.96
     down.current.visible=t>=2.96 && t<5.67
     inward.getPointAt(Math.min(1,t/2.56),up.current.position)
     outward.getPointAt(1-0.815*THREE.MathUtils.smoothstep(t,3,5.54),down.current.position)
     hand.current.position.y=1.12+0.065*THREE.MathUtils.smoothstep(t,0,0.36)-0.065*THREE.MathUtils.smoothstep(t,0.4,0.88)
-    const grip=THREE.MathUtils.smoothstep(t,5.17,5.73)*(action?1:1-THREE.MathUtils.smoothstep(t,6,6.4))
+    const grip=THREE.MathUtils.smoothstep(t,5.17,5.73)*(action||guided?1:1-THREE.MathUtils.smoothstep(t,6,6.4))
     fingers.current.rotation.y=-2.95*grip
     forearm.current.scale.set(0.052+0.026*grip,0.153-0.04*grip,0.057)
     hand.current.scale.setScalar(1-0.09*grip)
@@ -101,7 +105,9 @@ export function Synapse(){
   const incoming=useRef<THREE.Group>(null!), outgoing=useRef<THREE.Group>(null!), dots=useRef<THREE.Group>(null!)
   const action=useZoom(s=>s.action)
   useFrame(({clock})=>{
-    const t=action?Math.min(5.35,clock.elapsedTime):clock.elapsedTime%5.4
+    const p=narrationProgress('synapse') ?? (clock.elapsedTime < 0.5 ? 0 : 1)
+    const t=useZoom.getState().tour?.id === 'message' ? p*5.23
+      : action?Math.min(5.35,clock.elapsedTime):clock.elapsedTime%5.4
     incoming.current.visible=t<1.52
     incoming.current.position.set(-0.98+0.69*Math.min(1,t/1.42),0,0.27)
     outgoing.current.visible=t>3.39 && t<5.2
@@ -128,6 +134,5 @@ export function Synapse(){
     <Pin at={[-0.476,0.23,0.196]} label="First cell" side="left" railY={0.17} onTap={go('neuron')}/>
     <Pin at={[0,0.357,0.1]} label="Gap" railY={0.12} onTap={send}/>
     <Pin at={[0.46,-0.232,0.192]} label="Next cell" railY={0.81} onTap={go('neuron')}/>
-    
   </>
 }

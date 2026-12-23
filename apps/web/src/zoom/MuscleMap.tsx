@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Clickable, Pin, Tube, ballGeo, mergeParts, toon, tubeGeo } from './kit'
+import { narrationProgress } from '../narration'
+import { LivingFace } from './LivingFace'
 import { BodyOutline } from './SkeletonStage'
 import { useZoom, type Stage } from './zoomStore'
 
@@ -40,19 +42,10 @@ export function MuscleMap() {
   })
   return <>
     <BodyOutline/>
-    <Clickable onTap={go('skull')}>
-      {sides.map(s=><group key={s} scale-x={s}>
-        <Oval at={[0.228,2.26,0]} size={[0.053,0.097,0.042]} turn={-0.29} color={rose}/>
-        <Oval at={[0.124,2.565,0]} size={[0.119,0.058,0.04]} color={rose}/>
-        <Oval at={[0.124,2.416,0]} size={[0.082,0.057,0.027]} color="#fff8eb"/>
-        <Oval at={[0.12,2.414,0.022]} size={[0.039,0.049,0.017]} color="#553536"/>
-        <Oval at={[0.11,2.432,0.04]} size={[0.012,0.012,0.008]} color="#ffffff"/>
-        <mesh position={[0.124,2.416,0]} scale={[0.086,0.056,0.046]} material={toon(red)}><torusGeometry args={[1,0.29,10,36]}/></mesh>
-        <Oval at={[0.078,2.02,0]} size={[0.037,0.154,0.034]} turn={-0.36} color={red}/>
-      </group>)}
-      <Tube pts={[[-0.103,2.268,0.05],[0,2.232,0.05],[0.103,2.268,0.05]]} r={0.019} color={red}/>
-      <Oval at={[0,2.337,0.05]} size={[0.039,0.027,0.019]} color={rose}/>
-    </Clickable>
+    <group position={[0,2.351,0.024]} scale={0.949}>
+      <LivingFace onPick={go('skull')}/>
+    </group>
+    {sides.map(s=><Oval key={s} at={[0.078*s,2.02,0]} size={[0.037,0.154,0.034]} turn={-0.36*s} color={red}/>)}
     <group ref={chest} position-y={1.7}>
       {sides.map(s=><Clickable key={s} onTap={go('core')}>
         <Oval at={[0.138*s,0.108,0.02]} size={[0.15,0.122,0.07]} turn={0.19*s} color={red}/>
@@ -88,7 +81,7 @@ export function MuscleMap() {
         <group scale={[0.064,0.15,0.062]}><Belly/></group>
       </group>)}</group>
     </Clickable>
-    <Pin at={[-0.23,2.24,0]} label="Jaw" side="left" railY={0.14} onTap={go('skull')}/>
+    <Pin at={[-0.208,2.214,0.186]} label="Jaw" side="left" railY={0.14} onTap={go('skull')}/>
     <Pin at={[0.302,1.833,0.06]} label="Shoulder" railY={0.24} onTap={go('shoulder')}/>
     <Pin at={[-0.365,1.667,0.09]} label="Biceps" side="left" railY={0.36} onTap={go('pair')}/>
     <Pin at={[0.067,1.5,0.08]} label="Belly" railY={0.45} onTap={go('core')}/>
@@ -100,11 +93,18 @@ export function MuscleMap() {
 
 // Shorten the active muscle without changing its approximate volume.
 // A button holds the chosen pose until the child chooses the other one.
-function usePose(speed:number, animate:(amount:number)=>void) {
+function usePose(stage: 'pair' | 'core' | 'fibers', speed:number, animate:(amount:number)=>void) {
   const current=useRef(0)
   useFrame(({clock},dt)=>{
     const { action, tour }=useZoom.getState()
-    current.current=!tour ? THREE.MathUtils.damp(current.current,action%2,6,dt) : 0.5-0.5*Math.cos(clock.elapsedTime*speed)
+    if (tour?.id === 'pull') {
+      const p = narrationProgress(stage) ?? (clock.elapsedTime < 0.5 ? 0 : 1)
+      const start = stage === 'fibers' ? 0.51 : 0.23
+      const end = stage === 'pair' ? 0.63 : 0.76
+      current.current = THREE.MathUtils.smoothstep(p,start,end)
+      if (stage === 'pair') current.current *= 1-THREE.MathUtils.smoothstep(p,0.74,0.98)
+    } else if (tour) current.current = 0.5-0.5*Math.cos(clock.elapsedTime*speed)
+    else current.current = THREE.MathUtils.damp(current.current,action%2,6,dt)
     animate(current.current)
   })
 }
@@ -113,7 +113,7 @@ export function ElbowPair() {
   const forearm=useRef<THREE.Group>(null!)
   const flexor=useRef<THREE.Group>(null!)
   const extensor=useRef<THREE.Group>(null!)
-  usePose(1.3,v=>{
+  usePose('pair',1.3,v=>{
     const angle=0.25+1.57*v
     forearm.current.rotation.z=angle
     const x=0.24*Math.sin(angle)+0.048*Math.cos(angle), y=0.24*Math.cos(angle)-0.048*Math.sin(angle)
@@ -157,7 +157,7 @@ export function ElbowPair() {
 
 export function FiberBundle() {
   const bundle=useRef<THREE.Group>(null!)
-  usePose(1.9,v=>{
+  usePose('fibers',1.9,v=>{
     const length=1-0.36*v
     bundle.current.scale.set(length,1/Math.sqrt(length),1/Math.sqrt(length))
   })
@@ -180,7 +180,7 @@ export function FiberBundle() {
 
 export function CurlUp() {
   const chest=useRef<THREE.Group>(null!), belly=useRef<THREE.Group>(null!)
-  usePose(1.4,v=>{
+  usePose('core',1.4,v=>{
     const a=0.69*v
     chest.current.rotation.z=a
     const x=0.26*Math.cos(a)-0.19*Math.sin(a), y=0.26*Math.sin(a)+0.19*Math.cos(a)

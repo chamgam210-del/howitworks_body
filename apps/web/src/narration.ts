@@ -141,6 +141,14 @@ export function narrationTime() {
   return audio?.currentTime ?? null
 }
 
+// Match demonstrations to the recording, including alternate voices and replay.
+// Hold the last pose during the short gap before the next chapter.
+export function narrationProgress(line: Line) {
+  if (currentLine !== line || !audio) return null
+  return Number.isFinite(audio.duration) && audio.duration > 0
+    ? Math.min(1, audio.currentTime / audio.duration) : 0
+}
+
 export function pauseSpeaking(pause: boolean) {
   paused = pause
   if (!audio) return
