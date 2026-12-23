@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isMap } from './SystemSwitcher'
 import { Icon, type IconName } from '../ui/Icon'
 import { SoundButton } from '../ui/BodyExplorer'
 import { speakLine, stopSpeaking, useVoice } from '../narration'
@@ -97,6 +98,9 @@ function ExploreButtons({ stage }: { stage: Stage }) {
   return (
     <div className="zcard-actions">
       <Experiment stage={stage} />
+      {isMap(stage) && <button className="zbtn clue-start" onClick={()=>useZoom.getState().find(stage)}>
+        <Icon name="inside" size={19}/> Find it
+      </button>}
       {(stage === 'armBlood' || stage === 'capillary') && <button className="zbtn" onClick={() => into('bloodstream')}>Blood cells</button>}
       {(stage === 'bone' || stage === 'bloodstream') && <button className="zbtn" onClick={() => into('marrow')}>Bone marrow</button>}
       {directStomach && <button className="zbtn" onClick={() => useZoom.getState().open(['tummy'])}>Tummy</button>}

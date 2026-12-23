@@ -18,6 +18,7 @@ import { ChewStage, MouthFocus } from './MouthStage'
 import { EarFocus, EarLabels, EarStage, HearingCaption } from './EarStage'
 import { ListeningGame } from './ListeningGame'
 import { useStore } from '../store'
+import { FindIt, highlightedAnswer } from './FindIt'
 import { ZoomHeader, ZoomPanel } from './ZoomPanel'
 import { BreatheStage, ChestFocus, ChestStage } from './ChestStage'
 import { HeartStage } from './HeartStage'
@@ -476,6 +477,7 @@ function themeOf(s: Stage) {
 }
 
 export function ZoomView() {
+  const round = useZoom(s => s.round)
   const path = useZoom(s => s.path)
   const painted = useZoom(s => s.painted)
   const paused = useZoom(s => !!s.tour?.paused)
@@ -528,12 +530,12 @@ export function ZoomView() {
             </Suspense>
             <PinProjector />
           </Canvas>
-          {shown === 'ear' ? <EarLabels/> : <PinLabels />}
+          {shown === 'ear' ? <EarLabels/> : <PinLabels active={highlightedAnswer(round)} />}
         </div>
         {shown === 'ear' && <HearingCaption />}
         {shown === 'soundBrain' && <ListeningGame />}
       </div>
-      <ZoomPanel key={shown} stage={shown} />
+      {round ? <FindIt round={round}/> : <ZoomPanel key={shown} stage={shown} />}
     </div>
   )
 }

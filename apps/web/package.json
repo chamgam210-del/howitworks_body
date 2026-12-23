@@ -11,6 +11,8 @@
     "test:tours": "node scripts/explorer-qa.mjs --tours",
     "test:experiments": "node scripts/explorer-qa.mjs --experiments",
     "test:lessons": "node scripts/lesson-layout-qa.mjs",
+    "test:playback": "node scripts/playback-qa.mjs",
+    "test:clues": "node scripts/find-it-qa.mjs",
     "test:movement": "node scripts/explorer-qa.mjs --movement",
     "test:systems": "node scripts/explorer-qa.mjs --systems",
     "test:hearing": "node scripts/explorer-qa.mjs --hearing",

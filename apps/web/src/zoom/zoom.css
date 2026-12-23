@@ -240,3 +240,7 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
     .zoom .body-maps button { min-height: 35px; padding-block: 1px; font-size: clamp(11px, 3.2cqw, 13px); }
   }
 }
+.zoom .clue-start { color: #63358e; background: #efe5ff; box-shadow: 0 3px 0 #c9afe9; }
+.clue-track { display: flex; gap: 6px; margin: 8px 0; }
+.clue-track span { flex: 1; height: 7px; border-radius: 9px; background: #d6e7f6; }
+.clue-track [data-filled=true] { background: #00a982; }

@@ -1,3 +1,4 @@
+import clues from './clues.json'
 import { create } from 'zustand'
 import { useStore, type FeedFood, type Part } from '../store'
 import { breathSound, lubDub, playExample } from '../audio'
@@ -8,7 +9,13 @@ export { STAGES, type Stage } from './explorer'
 
 type Tour = { id: TourId; index: number; paused: boolean; origin: Stage[] }
 
+export type MapRound = { system: keyof typeof clues; index: number; attempts: number; solved: boolean }
+
 interface ZoomState {
+  round: MapRound | null
+  find: (system: keyof typeof clues, index?: number) => void
+  hint: () => void
+  finish: () => void
   path: Stage[]
   painted: boolean
   tour: Tour | null
@@ -38,10 +45,20 @@ export const useZoom = create<ZoomState>((set, get) => {
     document.body.style.cursor = ''
     delete document.body.dataset.pointing
     if (path.length) markVisited(path[path.length - 1])
-    set({ path, tour, action: 0, painted: get().path.length > 0 && get().painted })
+    set({ path, tour, round: null, action: 0, painted: get().path.length > 0 && get().painted })
   }
   const showStep = (tour: Tour) => show(pathTo(TOURS[tour.id].steps[tour.index]), tour)
   return {
+    round: null,
+    find(system, index=0) {
+      if (get().path.at(-1) !== system || get().tour || !clues[system][index]) return
+      set({round: {system,index,attempts:0,solved:false}})
+    },
+    hint() {
+      const round=get().round
+      if (round && !round.solved) set({round:{...round,attempts:round.attempts+1}})
+    },
+    finish: () => set({round:null}),
     path: [],
     painted: false,
     tour: null,
@@ -60,9 +77,17 @@ export const useZoom = create<ZoomState>((set, get) => {
     },
     open: path => show(path),
     into: s => {
+      const round=get().round
+      if (round) {
+        if (round.solved) return
+        const correct = clues[round.system][round.index].target === s
+        if (correct) set({round:{...round,solved:true}})
+        else get().hint()
+        return
+      }
       if (get().path.at(-1) !== s) show([...get().path, s])
     },
-    back: () => show(get().path.slice(0, -1)),
+    back: () => get().round ? get().finish() : show(get().path.slice(0, -1)),
     jump: depth => show(get().path.slice(0, depth)),
     startTour: (id, food = get().food) => {
       const origin = get().tour?.origin ?? get().path

@@ -18,14 +18,19 @@ def main():
     stories = read(ROOT / 'src/zoom/stories.json')
     clips = [(None, key) for key in lines]
     clips += [(story, key) for story, steps in stories.items() for key in steps]
+    groups = read(ROOT / 'src/zoom/clues.json')
+    clues = [f"{system}-{item['target']}-{kind}" for system, items in groups.items()
+             for item in items for kind in ('ask','hint','answer')]
     errors = []
     for voice in ('kid', 'kokoro', 'warm'):
         durations = []
         mouths = read(OUT / voice / 'mouth.json')
         checked = 0
-        for story, key in clips:
+        for story, key in clips + [('clues', name) for name in clues]:
             path = (OUT / 'stories' / voice / f'{story}-{key}.mp3' if story
                     else OUT / voice / f'{key}.mp3')
+            if story == 'clues':
+                path = OUT / 'clues' / voice / f'{key}.mp3'
             try:
                 samples, rate = sf.read(path, dtype='float32')
                 duration = len(samples) / rate
@@ -42,7 +47,7 @@ def main():
         print(f'{voice} | {len(durations)} recordings | {checked} mouth cues | {sum(durations)/60:.1f} minutes')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Passed {len(clips)*3} recordings in {len(stories)} stories and free exploration.')
+    print(f'Passed {(len(clips)+len(clues))*3} recordings in {len(stories)} stories, free exploration and Find it.')
 
 
 if __name__ == '__main__':

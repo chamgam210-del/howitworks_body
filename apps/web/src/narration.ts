@@ -137,6 +137,11 @@ export function speakLine(line: Line, onEnd?: () => void, onError?: () => void, 
   start(clip + '.mp3', onEnd, onError)
 }
 
+export function speakClue(key: string) {
+  stopSpeaking()
+  start(`/audio/zoom/clues/${getVoice()}/${key}.mp3`)
+}
+
 export function narrationTime() {
   return audio?.currentTime ?? null
 }
