@@ -227,7 +227,7 @@ export function PinProjector() {
   return null
 }
 
-export function PinLabels() {
+export function PinLabels({ active }: { active?: string }) {
   const keys = usePinList((s) => s.keys)
   return (
     <div className="zpins">
@@ -239,6 +239,7 @@ export function PinLabels() {
           <div
             key={key}
             data-pin={label}
+            data-active={active === label || undefined}
             ref={(el) => {
               if (el) pinEls.set(key, el)
               else pinEls.delete(key)

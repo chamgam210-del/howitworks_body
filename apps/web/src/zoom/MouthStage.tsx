@@ -4,6 +4,8 @@ import { useFrame } from '@react-three/fiber'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { Clickable, Pin, Trail, Tube, ballGeo, curve, mergeParts, toon } from './kit'
 import { Crumb, FreshBite, SoftBite } from './Food'
+import { playAppleBite } from '../audio'
+import { useVoice } from '../narration'
 import { useZoom, type Stage } from './zoomStore'
 
 const GUM = '#ff8fab'
@@ -164,6 +166,7 @@ const fragments: [number,number,number,number][] = [
 ]
 function Bite({ phase }: { phase: { current: number } }) {
   const isBean = useZoom(s => s.food === 'bean')
+  const lastBite = useRef(0)
   const fresh = useRef<THREE.Group>(null!)
   const crumbs = useRef<THREE.Group>(null!)
   const soft = useRef<THREE.Group>(null!)
@@ -176,6 +179,13 @@ function Bite({ phase }: { phase: { current: number } }) {
     const enter = smooth(0.01, BEAT.in, p)
     const open = jawOpen(p) / OPEN
     const split = smooth(0.162,0.199,p)
+    const { action, path, tour } = useZoom.getState()
+    // Play just once at the point of contact, even if the animation loops.
+    if (path.at(-1) === 'chew' && action !== lastBite.current && p >= 0.162 && p < 0.22) {
+      lastBite.current = action
+      const { muted, playing } = useVoice.getState()
+      if (!tour && !isBean && !muted && !playing) playAppleBite()
+    }
     const gather = smooth(0.465,0.588,p)
     const push = smooth(BEAT.wetEnd, BEAT.pushEnd, p)
     const down = smooth(BEAT.pushEnd, 0.98, p)

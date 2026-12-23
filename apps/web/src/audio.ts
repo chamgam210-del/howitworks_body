@@ -114,3 +114,47 @@ export function playExample(kind: 'bell' | 'drum' | 'high' | 'low') {
     note(f,f,kind === 'high' ? 0.14 : 0.25,1.13)
   }
 }
+
+// A very short crackle for the apple skin, followed by softer bursts
+// as the teeth close. The bean stays quiet. No spoken sound effects.
+let biteBuffer: AudioBuffer | undefined
+function renderBite(c: AudioContext) {
+  const rate = c.sampleRate
+  const buffer = c.createBuffer(1, Math.ceil(rate * 0.4), rate)
+  const samples = buffer.getChannelData(0)
+  let seed = 911
+  const random = () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  const bursts = [[0.006,0.82,0.02],[0.034,0.58,0.05],[0.123,0.49,0.038],[0.165,0.37,0.05],[0.264,0.2,0.029]]
+  for (const [start,level,spread] of bursts) {
+    for (let i=0; i<85; i++) {
+      const time = start+random()**1.65*spread*1.65
+      const offset = Math.floor(time*rate)
+      const volume = level * (0.25+random()) / 9
+      const freq = 250 + 3400*random()**2.4
+      const decay = 0.0008+0.0019*random()
+      for (let j=0; j<rate*decay*6; j++) {
+        const t = j/rate
+        const body = Math.sin(2*Math.PI*freq*t)
+        const snap = random()*2-1
+        samples[offset+j] += volume*(0.69*body + 0.5*snap)*Math.exp(-t/decay)
+      }
+    }
+  }
+  return buffer
+}
+
+export function playAppleBite() {
+  silenceExample()
+  const c = ac()
+  biteBuffer ??= renderBite(c)
+  const sound = c.createBufferSource()
+  sound.buffer = biteBuffer
+  const output = c.createGain()
+  output.gain.value = 0.7
+  sound.connect(output).connect(c.destination)
+  example = output
+  sound.start()
+}

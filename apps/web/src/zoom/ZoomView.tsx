@@ -13,7 +13,7 @@ import { HeadStage, FaceDetail } from './HeadStage'
 import { EyeFocus, SightStage } from './EyeStage'
 import { NoseFocus, SniffStage } from './NoseStage'
 import { ChewStage, MouthFocus } from './MouthStage'
-import { EarFocus, EarStage, HearingCaption } from './EarStage'
+import { EarFocus, EarLabels, EarStage, HearingCaption } from './EarStage'
 import { ListeningGame } from './ListeningGame'
 import { useStore } from '../store'
 import { ZoomHeader, ZoomPanel } from './ZoomPanel'
@@ -510,7 +510,7 @@ export function ZoomView() {
             </Suspense>
             <PinProjector />
           </Canvas>
-          <PinLabels />
+          {shown === 'ear' ? <EarLabels/> : <PinLabels />}
         </div>
         {shown === 'ear' && <HearingCaption />}
         {shown === 'soundBrain' && <ListeningGame />}

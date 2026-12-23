@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { create } from 'zustand'
 import { narrationTime } from '../narration'
-import { Clickable, Pin, Rod, Tube, brainGeo, curve, toon } from './kit'
+import { Clickable, Pin, PinLabels, Rod, Tube, brainGeo, curve, toon } from './kit'
 import { useZoom, type Stage } from './zoomStore'
 
 type Point = [number, number, number]
@@ -35,6 +35,14 @@ const phases = [
   [6.85, 'The brain hears a bell'],
 ] as const
 const useMoment = create(() => ({ index: 0 }))
+
+const activePins = ['Bell','Ear canal','Eardrum','Three bones','Cochlea','Hearing nerve','Brain']
+
+export function EarLabels() {
+  const index = useMoment(s => s.index)
+  const guided = useZoom(s => s.tour?.id === 'hear')
+  return <PinLabels active={guided && index === 1 ? 'Outer ear' : activePins[index]}/>
+}
 
 export function HearingCaption() {
   const index = useMoment(s => s.index)
@@ -376,8 +384,16 @@ export function EarFocus({ part }: { part: HearingPart }) {
           <mesh position={[-0.804,0,0]} scale={[0.062,0.18,0.128]} material={toon(gold)}><sphereGeometry args={[1,20,10]}/></mesh>
         </Clickable>
         <Pin at={[-0.8,0,0.12]} label="Window" side="left" railY={0.28} tone="orange" onTap={tryIt}/>
-        <Pin at={[-0.21,-0.6,0.15]} label="Liquid" side="left" railY={0.82} tone="blue" onTap={tryIt}/>
-        <Pin at={[0.39,0.32,0.17]} label="Hair cells" side="right" railY={0.22} onTap={open('hairCells')}/>
+        <Pin at={[0.67,-0.085,0.135]} label="Liquid" side="right" railY={0.78} tone="blue" onTap={tryIt}/>
+        <Clickable onTap={open('hairCells')}>
+          <group position={[0.41,0.368,0.167]} rotation-z={-0.48}>
+            {[-1,0,1].map(i => <group key={i} position-x={i*0.077}>
+              <mesh scale={[0.034,0.062,0.033]} material={toon('#e45686')}><sphereGeometry args={[1,12,8]}/></mesh>
+              {[-1,0,1].map(j => <Rod key={j} a={[0.015*j,0.038,0]} b={[0.015*j,0.122+0.013*j,0]} r={0.007} color="#138798"/>)}
+            </group>)}
+            <Pin at={[0,0.013,0.04]} label="Hair cells" side="right" railY={0.22} onTap={open('hairCells')}/>
+          </group>
+        </Clickable>
       </group>
     case 'hairCells':
       return <Clickable onTap={tryIt}><HairCells/></Clickable>

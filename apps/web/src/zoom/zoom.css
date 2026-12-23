@@ -82,6 +82,8 @@
   box-shadow: 0 0 0 2px var(--zc);
 }
 .zpin-tap:hover .zpin-dot::before { scale: 1.2; }
+.zoom .zpin[data-active] .zpin-tag { background: #ffeda3; outline: 3px solid #ee9b19; }
+.zoom .zpin[data-active] .zpin-line { height: 3px; background: #e78500; }
 .zpin-line { position: absolute; left: 0; top: -1px; height: 2px; width: 1px; transform-origin: left center; background: var(--zc); pointer-events: none; }
 .zoom .zpin-tag {
   z-index: 2; transition: background .14s;
