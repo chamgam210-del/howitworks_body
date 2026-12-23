@@ -5,6 +5,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { STAGES, useZoom, type Stage } from './zoomStore'
 import { updateLife } from '../life'
+import { MuscleMap, ElbowPair, FiberBundle, CurlUp } from './MuscleMap'
+import { NerveMap, Synapse } from './NerveMap'
 import { SkeletonStage, SkullStage, PelvisStage } from './SkeletonStage'
 import { CirculationStage, ExchangeStage, VesselStage } from './CirculationStage'
 import { SystemSwitcher, isMap } from './SystemSwitcher'
@@ -40,6 +42,13 @@ const CAMS: Record<Stage, Cam> = {
   kidneys: { pos: [0, 0.57, 2.32], target: [0, 0.57, 0] },
   ureters: { pos: [0.12, 0.09, 2.57], target: [0, 0, 0] },
   bladder: { pos: [0.12, -0.65, 2.28], target: [0, -0.78, 0] },
+  muscular: { pos: [0,1.379,5.03], target: [0,1.379,0] },
+  nervous: { pos: [0,1.379,5.03], target: [0,1.379,0] },
+  relay: { pos: [0,1.92,3.24], target: [0,1.92,0] },
+  pair: { pos: [0,0,3.1], target: [0,0,0] },
+  fibers: { pos: [0,0,2.65], target: [0,0,0] },
+  core: { pos: [0,0,3.25], target: [0,0,0] },
+  synapse: { pos: [0,0,2.75], target: [0,0,0] },
   skeleton: { pos: [0,1.379,5.03], target: [0,1.379,0] },
   skull: { pos: [0.21,0.06,1.27], target: [0,0,0] },
   pelvis: { pos: [0,0.062,1.405], target: [0,-0.095,0] },
@@ -155,6 +164,7 @@ const PULL = 1.2
 // Each camera fits its own drawing area. Wide paths need extra horizontal
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
+  muscular: 0.74, nervous: 0.78, relay: 1.06, pair: 1.18, fibers: 1.52, core: 1.25, synapse: 1.38,
   skeleton: 0.715, circulation: 0.78, skull: 1.06, pelvis: 1.08, artery: 1.38, vein: 1.38, bodyCaps: 1.38,
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
   ankle: 1.31, toes: 1.22, arch: 1.34, heel: 1.3, skin: 1.24, barrier: 1.28, fat: 1.28, insideBody: 0.78, brain: 1.2, neuron: 1.18, cerebrum: 1.19, airSacs: 1.18, capillary: 1.29, lungs: 1.14, diaphragm: 1.14, touch: 1.32, hand: 1.09, kidneys: 1.49, head: 1.04, eye: 1.08, mouth: 1.03, nose: 1.08, sight: 1.48, ear: 1.41, canal: 1.22, eardrum: 1.42, ossicles: 1.32, cochlea: 1.11,
@@ -305,6 +315,12 @@ function FirstPaint() {
 function StageModel({ stage }: { stage: Stage }) {
   const into = useZoom((s) => s.into)
   switch (stage) {
+    case 'muscular': return <MuscleMap/>
+    case 'pair': return <ElbowPair/>
+    case 'fibers': return <FiberBundle/>
+    case 'core': return <CurlUp/>
+    case 'nervous': case 'relay': return <NerveMap detail={stage === 'relay'}/>
+    case 'synapse': return <Synapse/>
     case 'skeleton': return <SkeletonStage/>
     case 'skull': return <SkullStage/>
     case 'pelvis': return <PelvisStage/>
@@ -452,6 +468,8 @@ function themeOf(s: Stage) {
   const p = STAGES[s].part
   if (p === 'blood' || p === 'heart' || p === 'lungs') return 'rose'
   if (p === 'tummy') return 'lemon'
+  if (p === 'muscles') return 'peach'
+  if (p === 'nerves') return 'lilac'
   if (p === 'arm') return 'lilac'
   if (s === 'legs') return 'sky'
   return 'sky'

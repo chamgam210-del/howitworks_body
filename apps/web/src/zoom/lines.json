@@ -104,5 +104,12 @@
   "circulation": "My heart pumps blood to my lungs and around my body. The red paths show blood with more oxygen. The blue paths show blood with less. My blood is always red.",
   "artery": "Arteries are tubes that carry blood away from my heart. With every heartbeat, their stretchy walls expand a little. That's the pulse you can feel at your wrist.",
   "bodyCaps": "These tiny blood vessels are called capillaries. Oxygen leaves my blood and enters my muscles. A waste gas called carbon dioxide moves the other way.",
-  "vein": "Veins carry blood back to my heart. Many veins in my legs have little flaps called valves. They close to stop blood from slipping backwards."
+  "vein": "Veins carry blood back to my heart. Many veins in my legs have little flaps called valves. They close to stop blood from slipping backwards.",
+  "muscular": "Try bending your elbow. Can you feel the front of your arm get firm? That's a muscle pulling on a bone. Find another muscle that helps you move.",
+  "pair": "Two muscles take turns pulling. The biceps bends my elbow. The triceps, on the other side, pulls it straight again.",
+  "fibers": "Look inside a muscle. Each of these long strands is a muscle cell, called a fiber. When lots of fibers shorten together, the whole muscle pulls.",
+  "core": "My belly muscles wrap around my middle. They hold me steady when I balance. Watch the front muscles pull my ribs toward my hips as I curl up.",
+  "nervous": "Your brain, spinal cord and nerves work together. Follow the blue light from my hand to my brain. Then watch the orange message travel back to my arm.",
+  "relay": "A touch sends a message up to my brain. To move my arm, my brain sends a different message back down. Follow the lights to see which way they go.",
+  "synapse": "There's a tiny gap between these nerve cells. When a signal arrives, the first cell releases little messengers. They cross the gap and fit into spots on the next cell."
 }

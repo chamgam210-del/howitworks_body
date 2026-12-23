@@ -44,6 +44,8 @@ const inside: Partial<Record<Stage, Stage>> = {
 
 const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   skull: ['Open jaw', 'Close jaw'], pelvis: ['Swing leg', 'Lower leg'],
+  muscular: ['Flex', 'Relax'], pair: ['Bend', 'Straighten'], fibers: ['Tighten', 'Relax'], core: ['Curl up', 'Lie back'],
+  nervous: ['Send'], relay: ['Send'], synapse: ['Send'],
   circulation: ['Slow down', 'Speed up'], artery: ['Slow down', 'Speed up'],
   bodyCaps: ['Slow down', 'Speed up'], vein: ['Slow down', 'Speed up'],
   redCell: ['Deliver!'], whiteCell: ['Catch!'], platelet: ['Patch!'], plasma: ['Slow down', 'Speed up'], marrow: ['Make cells'],
@@ -137,9 +139,17 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
   const [finished, setFinished] = useState(false)
   const info = STAGES[stage]
   const pitch = useZoom(s => stage === 'cochlea' && !s.tour ? s.action : 0)
-  const prompt = !pitch ? info.prompt : pitch % 2
+  const action = useZoom(s => s.action)
+  const reactions: Partial<Record<Stage, [string, string]>> = {
+    pair: ['The red biceps pulled. Now try the other side.', 'The teal triceps straightened my elbow.'],
+    fibers: ['Shorter and thicker! Try relaxing the bundle.', 'Long and thin again. Try tightening it.'],
+    core: ['My ribs moved closer to my hips.', 'My ribs and hips are farther apart.'],
+    muscular: ['Find the short, thick muscles in my arms.', 'Now try the Biceps label.'],
+  }
+  const reaction = action && reactions[stage]?.[(action+1)%2]
+  const prompt = reaction || (!pitch ? info.prompt : pitch % 2
     ? 'High notes make the biggest waves near the entrance. Try a low note.'
-    : 'Low notes make the biggest waves deeper in the spiral. Try a high note.'
+    : 'Low notes make the biggest waves deeper in the spiral. Try a high note.')
   const guide = tour && TOURS[tour.id]
   const story = tour?.id
   const chapters: Partial<Record<Stage, string>> | undefined = story && stories[story]

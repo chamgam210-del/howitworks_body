@@ -5,6 +5,8 @@ const systems = [
   ['insideBody', 'inside', 'Organs'],
   ['skeleton', 'skeleton', 'Skeleton'],
   ['circulation', 'circulation', 'Blood flow'],
+  ['muscular', 'arm', 'Muscles'],
+  ['nervous', 'brain', 'Nerves'],
 ] as const
 type BodyMap = typeof systems[number][0]
 export const isMap = (s: Stage): s is BodyMap => systems.some(([id]) => id === s)

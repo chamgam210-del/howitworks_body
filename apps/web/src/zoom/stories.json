@@ -146,5 +146,21 @@
     "pelvis": "At the bottom of your spine is a strong ring of bones, the pelvis. When you stand up, it passes your weight to your legs.",
     "thigh": "Each hip holds the round end of a thigh bone. It's the longest bone in your body. Follow it down to your knee.",
     "knee": "Here two long bones meet at a joint. Muscles pull on the bones to bend and straighten your leg. That's how you take a step."
+  },
+  "pull": {
+    "muscular": "Can you bring your hand up to your shoulder? Let's look under the skin to see how your muscles do that.",
+    "armNerve": "First, your brain sends a signal. It travels down your spinal cord and along a nerve in your arm. Watch it reach the muscle.",
+    "fibers": "Inside the muscle, long fibers lie side by side. The signal tells them to tighten. See how they get shorter and thicker?",
+    "pair": "Now look at the whole arm. The biceps pulls on a strong cord called a tendon. The tendon pulls the forearm up. To straighten your elbow, the triceps takes a turn.",
+    "core": "Try curling forward a little. This time, muscles across your belly pull your ribs closer to your hips.",
+    "thigh": "Now straighten one knee. The muscles on the front of your thigh pull your lower leg up. Different muscles, same trick. They move bones by pulling."
+  },
+  "message": {
+    "nervous": "Imagine a soft ball pressing on your hand. How do you know it's there? Let's follow a message all the way to your brain.",
+    "touch": "The ball presses your skin. A tiny sensor underneath changes that pressure into an electrical signal.",
+    "neuron": "Here comes the signal. It travels along the long part of a nerve cell, called the axon. What happens when it reaches the end?",
+    "synapse": "There's a tiny gap here, called a synapse. Chemical messengers float across and fit into the next cell. That can start a new electrical signal.",
+    "relay": "Follow the blue light. The message travels through your spinal cord to your brain. Now you can feel the ball. The orange light shows a new message going back to your muscles.",
+    "hand": "The muscles pull on tendons that curl your fingers. Try closing your hand. In the time it took to do that, messages raced all the way there and back."
   }
 }

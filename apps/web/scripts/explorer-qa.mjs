@@ -406,6 +406,48 @@ async function blood() {
   await home()
 }
 
+async function movement() {
+  await click('Inside')
+  await stage('insideBody')
+  for (const [label, guide] of [['Muscles','pull'],['Nerves','message']]) {
+    const keys = Object.keys(stories[guide])
+    await page.locator('.body-maps').getByRole('button',{name:label}).click()
+    await stage(keys[0])
+    const exercises = guide === 'pull'
+      ? [['Biceps','pair','Bend','Straighten'],['Belly','core','Curl up','Lie back']]
+      : [['Hand','relay','Send'],['Synapse','synapse','Send']]
+    for (const [pin,id,start,end] of exercises) {
+      await click(pin)
+      await stage(id)
+      await click(start)
+      await settled()
+      if (end) await click(end)
+      if (id === 'pair') {
+        await click('Biceps')
+        await stage('fibers')
+        await click('Tighten')
+        await settled()
+        await click('Relax')
+        await page.keyboard.press('Escape')
+        await stage('pair')
+      }
+      await click('Back one step')
+      await stage(keys[0])
+    }
+    await click('How it works')
+    for (const id of keys) {
+      await stage(id,guide)
+      console.log(guide, '→', id)
+    }
+    await settled()
+    for (const id of keys) assert.ok(clips.has(guide+'-'+id+'.mp3'),id)
+    await click('Done')
+    await stage(keys[0])
+  }
+  await click('Whole body')
+  await home()
+}
+
 async function systems() {
   await click('Inside')
   await stage('insideBody')
@@ -568,6 +610,7 @@ try {
   await home()
   if (process.argv.includes('--feed')) await feed()
   else if (process.argv.includes('--bites')) await bites()
+  else if (process.argv.includes('--movement')) await movement()
   else if (process.argv.includes('--systems')) await systems()
   else if (process.argv.includes('--hearing')) await hearing()
   else if (process.argv.includes('--features')) await features()
