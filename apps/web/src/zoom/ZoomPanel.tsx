@@ -52,7 +52,7 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   liver: ['Follow bile'], gallbladder: ['Squeeze!'], pancreas: ['Send juice'], villi: ['Absorb!'], bile: ['Split!'],
   neck: ['Nod', 'Look up'], back: ['Bend', 'Straighten'], shoulder: ['Raise', 'Lower'],
   calf: ['Tiptoe', 'Relax'], thigh: ['Straighten', 'Bend'], eyebrow: ['Raise', 'Lower'],
-  balance: ['Wobble!'], neuron: ['Send spark'], spine: ['Send signal'],
+  armNerve: ['Send signal'], balance: ['Wobble!'], neuron: ['Send spark'], spine: ['Send signal'],
   goosebumps: ['Cold', 'Warm'], sweat: ['Sweat!'], hair: ['Grow!'], nail: ['Grow!'], fat: ['Squish!'],
   hand: ['Grip', 'Open'], finger: ['Curl', 'Stretch'], thumb: ['Pinch', 'Open'], touch: ['Press', 'Release'],
   bladder: ['Fill', 'Empty'], ureters: ['Send drops'],

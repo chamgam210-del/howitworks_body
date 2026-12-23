@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Clickable, NerveZap, Pin, Trail, Tube, toon } from './kit'
+import { narrationProgress } from '../narration'
+import { Clickable, NerveZap, Pin, Trail, Tube, toon, curve } from './kit'
 import { useZoom, type Stage } from './zoomStore'
 
 type ArmPart = Extract<Stage, 'arm' | 'muscle' | 'bone' | 'armNerve' | 'armBlood'>
@@ -45,7 +46,37 @@ function Hand() {
   )
 }
 
-function Elbow({ explore }: { explore: boolean }) {
+// Carry one impulse into the biceps before it shortens.
+const motorBranch: Point[] = [[-0.49,0.93,0.14],[-0.61,0.67,0.14],[-0.591,0.45,0.155],[-0.47,0.383,0.195],[-0.295,0.387,0.21]]
+const motorPath = curve(motorBranch)
+function impulse(t: number) {
+  const state = useZoom.getState()
+  if (state.tour?.id === 'pull') {
+    const p = narrationProgress('armNerve') ?? (t < 0.5 ? 0 : 1)
+    return THREE.MathUtils.smoothstep(p,0.28,0.86)*0.67 + THREE.MathUtils.smoothstep(p,0.86,1)*0.33
+  }
+  return (t%4.2)/4.2
+}
+function MotorEnding() {
+  const light = useRef<THREE.Group>(null!)
+  useFrame(({clock})=>{
+    const phase=impulse(clock.elapsedTime)
+    motorPath.getPointAt(Math.min(1,phase/0.64),light.current.position)
+    light.current.position.z+=0.051
+    light.current.scale.setScalar(phase<0.64?1:Math.max(0,1.7-(phase-0.64)*8))
+  })
+  return <>
+    <Tube pts={motorBranch} r={0.032} color="#ff9f21"/>
+    <group ref={light}>
+      <mesh><sphereGeometry args={[0.05,18,12]}/><meshBasicMaterial color="#fffdea"/></mesh>
+      <mesh><sphereGeometry args={[0.087,18,12]}/><meshBasicMaterial color="#ffc41b" transparent opacity={0.55}/></mesh>
+    </group>
+    <Pin at={[-0.601,0.591,0.176]} label="Nerve" side="left" railY={0.24} onTap={()=>useZoom.getState().tryIt()}/>
+    <Pin at={[-0.294,0.39,0.237]} label="Muscle" side="right" railY={0.49} onTap={()=>useZoom.getState().into('fibers')}/>
+  </>
+}
+
+function Elbow({ explore, motor }: { explore: boolean; motor: boolean }) {
   const lower = useRef<THREE.Group>(null!)
   const biceps = useRef<THREE.Group>(null!)
   const flesh = useRef<THREE.Mesh>(null!)
@@ -55,7 +86,9 @@ function Elbow({ explore }: { explore: boolean }) {
     // to the forearm, so the muscle really shortens as the wrist rises.
     const phase = (clock.elapsedTime % 3.6) / 3.6
     const action = useZoom.getState().action
-    const flex = action ? THREE.MathUtils.damp(amount.current, action % 2, 6, dt) : 0.5 - 0.5 * Math.cos(2 * Math.PI * phase)
+    const signal = motor ? impulse(clock.elapsedTime) : 0
+    const flex = motor ? THREE.MathUtils.smoothstep(signal,0.64,0.82)*(useZoom.getState().tour?.id==='pull'?1:1-THREE.MathUtils.smoothstep(signal,0.86,1))
+      : action ? THREE.MathUtils.damp(amount.current, action % 2, 6, dt) : 0.5 - 0.5 * Math.cos(2 * Math.PI * phase)
     amount.current = flex
     const angle = -0.85 + flex * 1.77
     lower.current.rotation.z = angle - Math.PI / 2
@@ -103,7 +136,7 @@ export function ArmStage({ focus }: { focus: ArmPart }) {
   return (
     <group>
       <Clickable onTap={go('bone')}>
-        <Elbow explore={all} />
+        <Elbow explore={all} motor={focus==='armNerve'} />
       </Clickable>
       {all && (
         <Clickable onTap={go('muscle')}>
@@ -113,7 +146,8 @@ export function ArmStage({ focus }: { focus: ArmPart }) {
           </mesh>
         </Clickable>
       )}
-      {(all || focus === 'armNerve') && (
+      {focus === 'armNerve' && <Clickable onTap={go('armNerve')}><MotorEnding/></Clickable>}
+      {all && (
         <Clickable onTap={go('armNerve')}>
           <Tube pts={nerve} r={0.038} color="#ffad14" />
           <NerveZap pts={nerve} r={0.042} speed={0.47} count={2} />

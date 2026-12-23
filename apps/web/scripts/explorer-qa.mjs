@@ -434,10 +434,33 @@ async function movement() {
       await click('Back one step')
       await stage(keys[0])
     }
+    if (guide === 'message') {
+      await click('Arm nerve')
+      await stage('armNerve')
+      await click('Send signal')
+      await settled()
+      await click('Muscle')
+      await stage('fibers')
+      await click('Nerves')
+      await stage('nervous')
+      await click('Nerve cell')
+      await stage('neuron')
+      await click('Axon')
+      await click('Nerve ending')
+      await stage('synapse')
+      await click('Nerves')
+      await stage('nervous')
+    }
     await click('How it works')
     for (const id of keys) {
       await stage(id,guide)
       console.log(guide, '→', id)
+      if (process.env.SHOTS) {
+        await settled()
+        await page.screenshot({path:process.env.SHOTS+'/'+id+'-early.png'})
+        await page.waitForTimeout(2600)
+        await page.screenshot({path:process.env.SHOTS+'/'+id+'-late.png'})
+      }
     }
     await settled()
     for (const id of keys) assert.ok(clips.has(guide+'-'+id+'.mp3'),id)

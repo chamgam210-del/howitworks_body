@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useZoom } from './zoomStore'
 import { Clickable, NerveZap, Pin, Tube, toon } from './kit'
+import { narrationProgress } from '../narration'
 import { LongBone } from './ArmStage'
 
 type Part = 'hand' | 'thumb' | 'finger' | 'touch'
@@ -13,7 +14,12 @@ const lengths = [0.335, 0.225, 0.18]
 function useCurl() {
   const curl = useRef(0)
   useFrame(({ clock }, dt) => {
-    const n = useZoom.getState().action
+    const {action:n, tour, path} = useZoom.getState()
+    if (!n && tour?.id === 'message' && path.at(-1)==='touch') {
+      const p=narrationProgress('touch') ?? (clock.elapsedTime < 0.5 ? 0 : 1)
+      curl.current=THREE.MathUtils.smoothstep(p,0.06,0.33)
+      return
+    }
     const goal = n ? n % 2 : THREE.MathUtils.smoothstep(0.5 - 0.5 * Math.cos(clock.elapsedTime * 1.92), 0.08, 0.9)
     curl.current = THREE.MathUtils.damp(curl.current, goal, 7, dt)
   })
@@ -65,6 +71,7 @@ function Palm({ focus }: { focus: 'hand' | 'thumb' }) {
   const curl = useCurl()
   const thumb = useRef<THREE.Group>(null!)
   const tip = useRef<THREE.Group>(null!)
+  const holding = useZoom(s => s.tour?.id === 'message')
   const all = focus === 'hand'
   const { into, tryIt } = useZoom.getState()
   const tap = (part: Part) => () => all ? into(part) : tryIt()
@@ -75,6 +82,9 @@ function Palm({ focus }: { focus: 'hand' | 'thumb' }) {
   })
   return (
     <group position-y={-0.13}>
+      {holding && <mesh position={[-0.025,0.177,0.29]} material={toon('#3ac4bb',{flatShading:true})}>
+        <icosahedronGeometry args={[0.179,2]}/>
+      </mesh>}
       <Clickable onTap={tap('touch')}>
         <mesh position={[0, -0.08, 0]} scale={[0.436, 0.519, 0.173]} material={toon(skin, { flatShading: true })}>
           <sphereGeometry args={[1, 24, 18]} />
@@ -123,7 +133,7 @@ function Touch() {
   })
   return (
     <group>
-      <mesh ref={ball} material={toon('#397cea', { flatShading: true })}>
+      <mesh ref={ball} material={toon('#3ac4bb', { flatShading: true })}>
         <icosahedronGeometry args={[0.231, 1]} />
       </mesh>
       <group ref={layers} position-y={-0.5}>

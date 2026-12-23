@@ -71,6 +71,9 @@ function Neuron() {
           <mesh position={[0.81, y, 0.06]} material={toon('#fb906d')}><icosahedronGeometry args={[0.065, 2]} /></mesh>
         </group>
       ))}
+      <Pin at={[-0.55,0.1,0.182]} label="Cell body" side="left" railY={0.18} onTap={()=>useZoom.getState().tryIt()}/>
+      <Pin at={[-0.096,0.046,0.108]} label="Axon" side="left" railY={0.79} onTap={()=>useZoom.getState().tryIt()}/>
+      <Pin at={[0.81,0.18,0.109]} label="Nerve ending" railY={0.21} onTap={()=>useZoom.getState().into('synapse')}/>
       <NerveZap pts={axon} r={0.057} speed={0.5} count={1} />
     </group>
   )
