@@ -1,0 +1,4 @@
+node_modules
+dist
+tools/kokoro-models/
+scripts/__pycache__/

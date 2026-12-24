@@ -1,0 +1,43 @@
+{
+  "name": "howitworks-body-web",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test:body": "node scripts/body-qa.mjs",
+    "test:explorer": "node scripts/explorer-qa.mjs",
+    "test:tours": "node scripts/explorer-qa.mjs --tours",
+    "test:experiments": "node scripts/explorer-qa.mjs --experiments",
+    "test:lessons": "node scripts/lesson-layout-qa.mjs",
+    "test:playback": "node scripts/playback-qa.mjs",
+    "test:clues": "node scripts/find-it-qa.mjs",
+    "test:movement": "node scripts/explorer-qa.mjs --movement",
+    "test:systems": "node scripts/explorer-qa.mjs --systems",
+    "test:hearing": "node scripts/explorer-qa.mjs --hearing",
+    "test:bites": "node scripts/explorer-qa.mjs --bites",
+    "test:feed": "node scripts/explorer-qa.mjs --feed"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

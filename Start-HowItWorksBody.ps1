@@ -1,0 +1,327 @@
+#Requires -Version 5.1
+# Fetch latest web app, build, and open in browser (Windows desktop launcher).
+# Use Install-DesktopShortcut.cmd for the Desktop icon.
+# ASCII-only file for Windows PowerShell 5.1.
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$InstallShortcut = $false
+foreach ($arg in $args) {
+  if ("$arg" -eq '-InstallShortcut' -or "$arg" -eq '--InstallShortcut') {
+    $InstallShortcut = $true
+  }
+}
+
+$RepoRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+$LauncherCmd = Join-Path $RepoRoot 'Start-HowItWorksBody.cmd'
+$ShortcutName = 'How It Works Body.lnk'
+
+$ExteriorBranch = 'cursor/exterior-v8-vision-ux-1901'
+$LivingBranch = 'cursor/web-living-body-c2b5'
+$WebBranches = @($ExteriorBranch, $LivingBranch)
+$MinimumNodeMajor = 18
+
+function Write-LauncherError([string]$Message) {
+  Write-Host $Message -ForegroundColor Red
+}
+
+function Write-LauncherHint([string]$Message) {
+  Write-Host "  -> $Message" -ForegroundColor DarkYellow
+}
+
+function Invoke-External {
+  param(
+    [string]$Label,
+    [string]$Exe,
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [string[]]$ToolArgs
+  )
+  $display = if ($ToolArgs.Count -gt 0) { "$Exe $($ToolArgs -join ' ')" } else { $Exe }
+  & $Exe @ToolArgs
+  $code = $LASTEXITCODE
+  if ($code -ne 0) {
+    throw "${Label}: $display failed (exit $code)."
+  }
+}
+
+function Test-CommandOnPath([string]$Name, [string]$InstallHint) {
+  $cmd = Get-Command $Name -ErrorAction SilentlyContinue
+  if (-not $cmd) {
+    throw "$Name was not found on PATH.`n$InstallHint"
+  }
+  return $cmd.Source
+}
+
+function Get-NodeMajorVersion {
+  $raw = & node -v 2>&1
+  if ($LASTEXITCODE -ne 0) { return $null }
+  $text = "$raw".Trim()
+  if ($text -match '^v?(\d+)') { return [int]$Matches[1] }
+  return $null
+}
+
+function Assert-LauncherPrerequisites {
+  Write-Host "Checking prerequisites..." -ForegroundColor Cyan
+
+  Test-CommandOnPath -Name 'git' -InstallHint @"
+Install Git for Windows: https://git-scm.com/download/win
+Then reopen this window (or sign out/in) so git is on PATH.
+"@ | Out-Null
+
+  Test-CommandOnPath -Name 'node' -InstallHint @"
+Install Node.js $MinimumNodeMajor LTS or newer: https://nodejs.org/
+npm is bundled with Node. Reopen the terminal after installing.
+"@ | Out-Null
+
+  $nodeMajor = Get-NodeMajorVersion
+  if ($null -eq $nodeMajor) {
+    throw 'Could not read Node version (node -v failed). Reinstall Node.js from https://nodejs.org/'
+  }
+  if ($nodeMajor -lt $MinimumNodeMajor) {
+    throw "Node.js v$nodeMajor is too old; need v$MinimumNodeMajor or newer.`nUpgrade: https://nodejs.org/"
+  }
+  Write-Host "  Node $( (& node -v 2>&1 | ForEach-Object { "$_" }).Trim() )" -ForegroundColor DarkGray
+
+  Test-CommandOnPath -Name 'npm' -InstallHint 'npm should ship with Node.js. Reinstall Node LTS from https://nodejs.org/' | Out-Null
+  $npmVer = & npm -v 2>&1
+  Write-Host "  npm $npmVer" -ForegroundColor DarkGray
+}
+
+function Invoke-Git {
+  param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $out = & git -C $RepoRoot @GitArgs 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) {
+    $text = ($out | Out-String).Trim()
+    $hint = ''
+    if ($GitArgs -contains 'fetch' -or ($GitArgs -join ' ') -match 'pull') {
+      $hint = "`nCheck network/VPN and that origin is reachable: git -C `"$RepoRoot`" fetch origin"
+    }
+    throw "git $($GitArgs -join ' ') failed (exit $code): $text$hint"
+  }
+  if ($null -eq $out) { return '' }
+  if ($out -is [System.Array]) { return ($out | ForEach-Object { "$_" }) -join "`n" }
+  return "$out"
+}
+
+function Test-RefExists([string]$Ref) {
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  & git -C $RepoRoot show-ref --verify --quiet $Ref 2>$null | Out-Null
+  $ok = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+  return $ok
+}
+
+function Test-IsShallowRepo {
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $raw = & git -C $RepoRoot rev-parse --is-shallow-repository 2>$null
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) { return $false }
+  return ("$raw".Trim() -eq 'true')
+}
+
+function Ensure-OriginDepth {
+  if (-not (Test-IsShallowRepo)) { return }
+  Write-Host '  Shallow clone detected; deepening history...' -ForegroundColor DarkYellow
+  try {
+    $null = Invoke-Git fetch --unshallow origin
+  } catch {
+    Write-LauncherHint 'Unshallow failed; trying fetch --depth 200 instead.'
+    $null = Invoke-Git fetch --depth 200 origin
+  }
+}
+
+function Update-OriginRemoteBranch([string]$Branch) {
+  # Explicit refspec so remote-tracking refs are created (plain "git fetch origin br"
+  # only updates FETCH_HEAD and can leave origin/br missing).
+  $refspec = "+refs/heads/${Branch}:refs/remotes/origin/${Branch}"
+  $null = Invoke-Git fetch --prune origin $refspec
+  if (-not (Test-RefExists "refs/remotes/origin/$Branch")) {
+    throw @"
+Remote-tracking ref origin/$Branch is still missing after fetch.
+Tried: git fetch origin $refspec
+Check: git -C "$RepoRoot" remote -v
+       git -C "$RepoRoot" ls-remote --heads origin $Branch
+       git -C "$RepoRoot" show-ref
+"@
+  }
+}
+
+function Get-OriginBranchShortSha([string]$Branch) {
+  $ref = "refs/remotes/origin/$Branch"
+  if (-not (Test-RefExists $ref)) {
+    throw "Missing $ref. Run: git fetch origin +refs/heads/${Branch}:refs/remotes/origin/${Branch}"
+  }
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $short = & git -C $RepoRoot rev-parse --short "origin/${Branch}^{commit}" 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  if ($code -ne 0) {
+    $text = ($short | Out-String).Trim()
+    throw @"
+git rev-parse --short origin/${Branch}^{commit} failed (exit $code): $text
+Ref exists check: git show-ref --verify $ref
+"@
+  }
+  return ("$short").Trim()
+}
+
+function Ensure-LocalBranchFromOrigin([string]$Branch) {
+  if (-not (Test-RefExists "refs/remotes/origin/$Branch")) {
+    Update-OriginRemoteBranch $Branch
+  }
+
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  & git -C $RepoRoot show-ref --verify --quiet "refs/heads/$Branch" 2>$null | Out-Null
+  $haveLocal = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+
+  if (-not $haveLocal) {
+    Write-Host "  Creating local branch $Branch from origin/$Branch..." -ForegroundColor DarkGray
+    $null = Invoke-Git fetch origin "${Branch}:${Branch}"
+    $null = Invoke-Git checkout $Branch
+  } else {
+    $null = Invoke-Git checkout $Branch
+  }
+
+  $null = Invoke-Git pull --ff-only origin $Branch
+}
+
+function Test-IsAncestor([string]$MaybeAncestor, [string]$Descendant) {
+  if (-not (Test-RefExists "refs/remotes/origin/$MaybeAncestor")) { return $false }
+  if (-not (Test-RefExists "refs/remotes/origin/$Descendant")) { return $false }
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  & git -C $RepoRoot merge-base --is-ancestor "origin/$MaybeAncestor" "origin/$Descendant" 2>$null | Out-Null
+  $ok = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $prev
+  return $ok
+}
+
+function Select-NewestWebBranch {
+  Write-Host "Fetching origin ($($WebBranches -join ', '))..." -ForegroundColor Cyan
+  Ensure-OriginDepth
+  Update-OriginRemoteBranch $ExteriorBranch
+  try {
+    Update-OriginRemoteBranch $LivingBranch
+  } catch {
+    Write-LauncherHint "Living-body branch fetch skipped: $($_.Exception.Message)"
+  }
+
+  $haveExterior = Test-RefExists "refs/remotes/origin/$ExteriorBranch"
+  $haveLiving = Test-RefExists "refs/remotes/origin/$LivingBranch"
+
+  # Important: discard any pipeline output from helpers so caller gets ONLY the branch name.
+  if ($haveExterior) {
+    if ($haveLiving -and -not (Test-IsAncestor $LivingBranch $ExteriorBranch)) {
+      Write-Host "  Note: living-body tip is ahead of exterior; still using $ExteriorBranch for full UX. Merge living into PR #7 later if needed." -ForegroundColor DarkYellow
+    } else {
+      Write-Host "  Using $ExteriorBranch (desktop product tip)." -ForegroundColor DarkGray
+    }
+    Write-Output $ExteriorBranch
+    return
+  }
+
+  if ($haveLiving) {
+    Write-Host "  Using $LivingBranch (exterior branch missing on origin)." -ForegroundColor DarkGray
+    Write-Output $LivingBranch
+    return
+  }
+
+  throw @"
+No known web branch on origin. Expected: $($WebBranches -join ', ')
+From repo root run: git remote -v
+Then: git fetch origin +refs/heads/$ExteriorBranch:refs/remotes/origin/$ExteriorBranch
+"@
+}
+
+function Install-DesktopShortcut {
+  if (-not (Test-Path $LauncherCmd)) {
+    throw "Missing launcher wrapper: $LauncherCmd"
+  }
+  $desktop = [Environment]::GetFolderPath('Desktop')
+  $lnkPath = Join-Path $desktop $ShortcutName
+  $shell = New-Object -ComObject WScript.Shell
+  $shortcut = $shell.CreateShortcut($lnkPath)
+  $shortcut.TargetPath = $LauncherCmd
+  $shortcut.Arguments = ''
+  $shortcut.WorkingDirectory = $RepoRoot
+  $shortcut.WindowStyle = 1
+  $shortcut.Description = 'Fetch newest How It Works Body web app and open in browser'
+  $shortcut.Save()
+  [System.Runtime.Interopservices.Marshal]::ReleaseComObject($shell) | Out-Null
+  Write-Host "Desktop shortcut written:" -ForegroundColor Green
+  Write-Host "  $lnkPath" -ForegroundColor DarkGray
+  Write-Host "Target: $LauncherCmd" -ForegroundColor DarkGray
+  Write-Host "Start in: $RepoRoot" -ForegroundColor DarkGray
+}
+
+function Main {
+  if (-not (Test-Path (Join-Path $RepoRoot '.git'))) {
+    throw "Not a git repo: $RepoRoot`nClone or open the howitworks_body folder that contains .git"
+  }
+
+  if ($InstallShortcut) {
+    Install-DesktopShortcut
+    return
+  }
+
+  Set-Location $RepoRoot
+  Assert-LauncherPrerequisites
+
+  # Preview local work in place. Never stash edits or switch branches over them.
+  $dirty = Invoke-Git status --porcelain
+  if (("$dirty").Trim().Length -gt 0 -or (Test-Path (Join-Path $RepoRoot 'apps\web\package.json'))) {
+    $best = @(Invoke-Git rev-parse --abbrev-ref HEAD)[-1]
+    Write-Host "Building this checkout on $best in $RepoRoot" -ForegroundColor Green
+  } else {
+    $best = @(Select-NewestWebBranch)[-1]
+    if ([string]::IsNullOrWhiteSpace("$best") -or ("$best" -match '\s')) {
+      throw "Select-NewestWebBranch returned an invalid branch name: '$best'"
+    }
+    $short = Get-OriginBranchShortSha $best
+    Write-Host "Checking out $best @ $short (origin/$best)" -ForegroundColor Green
+    Ensure-LocalBranchFromOrigin $best
+  }
+
+  $WebDir = Join-Path $RepoRoot 'apps\web'
+  if (-not (Test-Path $WebDir)) {
+    throw "Missing apps\web under $RepoRoot - branch '$best' may not include the web app."
+  }
+  Set-Location $WebDir
+
+  Write-Host "npm install (apps\web)..." -ForegroundColor Cyan
+  try {
+    Invoke-External -Label 'npm install' -Exe 'npm' -ToolArgs @('install')
+  } catch {
+    Write-LauncherHint 'Delete apps\web\node_modules and apps\web\package-lock.json, then run this launcher again.'
+    throw
+  }
+
+  Write-Host "npm run build..." -ForegroundColor Cyan
+  Invoke-External -Label 'npm run build' -Exe 'npm' -ToolArgs @('run', 'build')
+
+  Invoke-External -Label 'Open Milo' -Exe 'node' -ToolArgs @('scripts/launch.mjs', '--preview')
+}
+
+try {
+  Main
+} catch {
+  Write-LauncherError $_.Exception.Message
+  if ($_.ScriptStackTrace) {
+    Write-Host $_.ScriptStackTrace -ForegroundColor DarkGray
+  }
+  Write-Host ''
+  Write-Host 'Press Enter to close...' -ForegroundColor Yellow
+  Read-Host | Out-Null
+  exit 1
+}

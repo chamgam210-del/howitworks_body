@@ -1,0 +1,166 @@
+{
+  "hear": {
+    "ear": "Listen to the bell. Its metal shakes, making waves in the air. The curved part of your outer ear catches those sound waves.",
+    "canal": "Now the waves travel down your ear canal. It's a short tunnel with a thin sheet stretched across the far end.",
+    "eardrum": "That sheet is your eardrum. Each wave pushes it in, then it springs back. This quick back and forth movement is called a vibration.",
+    "ossicles": "On the other side, the eardrum moves three tiny bones. The hammer rocks the anvil. The anvil pushes the stirrup.",
+    "cochlea": "The stirrup presses on a little window. Behind it is a spiral called the cochlea. Each push makes a wave in the liquid inside.",
+    "hairCells": "Look closer. The wave lifts tiny sensors called hair cells. The bristles on top bend, and the cells send a message to a nerve.",
+    "nerve": "The hearing nerve carries the message to your brain as a pattern of electrical signals. A drum would make a different pattern.",
+    "soundBrain": "Your brain matches the signals to a sound you know. You heard a bell. Now try a mystery sound. Is it a bell or a drum?"
+  },
+  "see": {
+    "eye": "Imagine a red apple in the sunshine. Light bounces off the apple and reaches your eyes.",
+    "sight": "To see the apple clearly, your eye must bring the light to a focus. Follow the rays.",
+    "cornea": "First, light meets the clear front of your eye. This curved window bends the rays inward.",
+    "iris": "Light slips through a dark opening called the pupil. The colored iris makes that opening smaller in bright light.",
+    "lens": "Behind the pupil, the lens changes shape. It bends the light a little more.",
+    "retina": "The light comes together on the retina. Here, tiny cells turn light into signals.",
+    "optic": "The optic nerve carries the signals to your brain. And there it is, a bright red apple."
+  },
+  "smell": {
+    "nose": "Somewhere nearby, a flower is blooming. How can you tell, even with your eyes closed?",
+    "sniff": "Tiny bits of scent drift away from the flower. A sniff draws them in with the air.",
+    "holes": "The air enters through two openings called nostrils. Little hairs here catch dust.",
+    "passage": "The air travels along a warm, damp passage. Some of the scent reaches the very top.",
+    "smell": "Here, the scent meets special cells. Different scents wake up different groups of cells.",
+    "scent": "These cells send signals to your brain. You recognize the smell of the flower."
+  },
+  "head": {
+    "head": "Think of a picnic in the park. All around you, there are clues. How do you find them?",
+    "eye": "First, your eyes catch light from a bright red apple. They send signals to your brain.",
+    "ear": "You hear someone bite into an apple. Sound waves reach your ears and make your eardrums vibrate.",
+    "nose": "As you breathe in, tiny bits of scent reach the smell sensors in your nose.",
+    "mouth": "Now you take a bite. Taste buds on your tongue sense how sweet or sour the apple is.",
+    "brain": "Your brain puts the clues together. The color, sound, smell and taste all belong to one apple."
+  },
+  "feed": {
+    "mouth": "A bite of food begins a long journey. It starts here, inside your mouth.",
+    "chew": "Your jaw moves up and down. Each time it closes, your teeth press on the food.",
+    "teeth": "The front teeth cut the bite. The wide teeth at the back grind it into smaller pieces.",
+    "tongue": "Your tongue rolls the pieces around, moving them back between your teeth.",
+    "spit": "Saliva mixes with the pieces. It softens them and starts breaking down the starch in your food.",
+    "swallow": "Your tongue pushes the soft bite to the back of your mouth. As you swallow, the bite slips down your throat and into your food pipe.",
+    "tummy": "The bite is on its way to your stomach. Follow it down through your chest.",
+    "pipe": "Muscles in the food pipe squeeze in a wave. They push the bite all the way down.",
+    "stomach": "In the stomach, strong muscles stir the food with digestive juices. Slowly, it becomes a thick soup.",
+    "gut": "The soup moves into the small intestine. Here, nutrients pass through the wall to help your body grow.",
+    "colon": "What remains enters the large intestine. As water leaves, the leftovers become firmer. This is poop.",
+    "poop": "The poop waits in the rectum. When you go to the toilet, it leaves through the anus. Journey complete."
+  },
+  "water": {
+    "water": "After a drink, water moves from your gut into your blood. What happens to the water you don't need?",
+    "kidneys": "Blood flows through your kidneys. Tiny filters help remove waste and extra water. Together, they make pee.",
+    "ureters": "Two thin tubes carry the pee down. Their muscles squeeze in gentle waves.",
+    "bladder": "Pee collects in the bladder. As it stretches, it tells your brain it's time to find a toilet."
+  },
+  "breathe": {
+    "chest": "Watch the shirt rise and fall. With every breath, air travels deep inside your chest.",
+    "breathe": "To draw air in, your body first makes more room inside your chest.",
+    "ribs": "Muscles lift your ribs up and out. This gives your lungs room to expand.",
+    "diaphragm": "At the same time, a wide muscle below your lungs pulls down. This is the diaphragm.",
+    "lungs": "Your lungs expand to fill the space. Air flows in through your nose or mouth.",
+    "airway": "The air travels down your windpipe. Two branches lead into the lungs, then divide again and again.",
+    "airSacs": "At the ends of the smallest branches are tiny air sacs. Their walls are thinner than paper.",
+    "capillary": "Oxygen crosses into the blood. Carbon dioxide goes the other way, ready to leave when you breathe out."
+  },
+  "heart": {
+    "heart": "Follow one drop of blood around your heart. Blue shows where it carries less oxygen. The blood itself is always red.",
+    "rightAtrium": "Our drop returns from the body. It enters the top room on the right side of the heart.",
+    "rightVentricle": "A little door opens. Blood flows into the room below. One squeeze sends it to the lungs.",
+    "lungs": "In the lungs, the blood lets go of carbon dioxide and picks up fresh oxygen.",
+    "leftAtrium": "Now the drop returns to the heart. This time it enters the upper room on the left.",
+    "leftVentricle": "Our drop flows down into the strongest chamber. One powerful squeeze sends it back around the body."
+  },
+  "bloodTour": {
+    "marrow": "Our journey begins inside a bone. Here, soft red marrow makes new blood cells.",
+    "bloodstream": "The new cells slip into tiny blood vessels. Soon they join a busy stream.",
+    "plasma": "A pale yellow liquid carries the cells along. This liquid, called plasma, also carries nutrients from food.",
+    "redCell": "One red cell collects oxygen in the lungs. It carries that oxygen to a working muscle.",
+    "whiteCell": "Nearby, a white blood cell finds a germ. Watch it reach around the germ and swallow it.",
+    "platelet": "A little gap opens in a vessel. Tiny platelets stick together to plug the leak and keep the blood flowing inside."
+  },
+  "skinTour": {
+    "skin": "Look closely at your arm. From the outside, the skin looks smooth. Underneath, it is busy.",
+    "barrier": "At the surface, cells fit together like tiles. New ones rise from below to replace those that flake away.",
+    "hair": "A hair pokes through the surface. Follow it down to a little pocket where new cells help it grow.",
+    "goosebumps": "When you get cold, a tiny muscle pulls the hair upright. The skin rises into a goosebump.",
+    "sweat": "When you get hot, a coiled gland sends sweat to the surface. As it dries, your skin cools.",
+    "fat": "Deeper down, a soft layer of fat slows the loss of heat. It also cushions bumps.",
+    "touch": "Now press a fingertip against your skin. Tiny sensors notice the pressure and send a message to your brain.",
+    "nail": "On the other side of that fingertip, a hard nail protects the tip. It grows slowly from the base."
+  },
+  "hands": {
+    "hand": "Think of picking up a pencil. A whole team of tiny bones and muscles gets ready.",
+    "finger": "First, muscles pull on strong cords inside your fingers. The joints bend, curling your fingers around the pencil.",
+    "thumb": "Your thumb swings across to meet your fingers. Together they hold the pencil in a pinch.",
+    "touch": "Sensors in your skin tell your brain how hard you are pressing. Now you can hold the pencil just firmly enough."
+  },
+  "signals": {
+    "brain": "Before you take a step, a message begins inside your brain. Where will it go?",
+    "cerebrum": "The large folded part is the cerebrum. An area here helps plan your movement and sends the command.",
+    "neuron": "A signal travels along a nerve cell. At the end, tiny chemical messengers pass the news to another cell.",
+    "spine": "The message travels down the spinal cord. Nerves carry it out to the muscles that move your leg.",
+    "balance": "As your weight shifts, the cerebellum helps adjust those movements. That helps you stay balanced."
+  },
+  "digestion": {
+    "liver": "A bite of food contains fat. To help digest it, your liver makes a greenish liquid called bile.",
+    "gallbladder": "A small bag stores the bile. When food arrives in your small intestine, the bag squeezes bile down a tube.",
+    "bile": "Watch the large yellow drop of fat. Bile helps split it into smaller drops.",
+    "pancreas": "Now juices from the pancreas can reach more of the fat. They break it down into pieces your body can use.",
+    "gut": "Here in the small intestine, many kinds of food have become tiny nutrients. How do they get inside you?",
+    "villi": "Little fingers called villi cover the inside wall. They take in nutrients. Follow the sugar into the blood."
+  },
+  "stride": {
+    "knee": "A step begins as your knee bends. This helps your foot clear the ground.",
+    "kneecap": "The small bone at the front slides as your knee moves. It helps your thigh muscles straighten your leg.",
+    "foot": "Your foot swings forward. Watch how it rolls from the heel toward the toes.",
+    "ankle": "The ankle lets your foot tilt. As you reach forward, your toes lift slightly.",
+    "heel": "The heel touches down first. A soft pad beneath the bone cushions the landing.",
+    "arch": "Your weight rolls forward. The arch lowers a little, then springs back.",
+    "toes": "Finally, your big toe presses against the ground. Your foot pushes off, ready for another step."
+  },
+  "move": {
+    "arm": "How does an arm bend? The movement begins before you can see anything happen.",
+    "armNerve": "First, a signal travels from your brain along a nerve to a muscle in your arm.",
+    "muscle": "The muscle shortens and thickens. A strong cord called a tendon pulls on a bone in your forearm.",
+    "bone": "The bones turn at the elbow, like a door on a hinge. Your hand rises.",
+    "armBlood": "Working muscles need oxygen. Blood flowing through tiny vessels brings a fresh supply.",
+    "legs": "Your legs work in much the same way. To jump, several muscles must pull together.",
+    "knee": "First your knees bend. Then your thigh muscles pull, straightening your legs to push you up.",
+    "foot": "Your feet push off the ground. When you land, your ankles and knees bend to soften the landing."
+  },
+  "circulate": {
+    "circulation": "Follow the red blood cell with a gold ring around it. It has just returned to the right side of your heart, carrying very little oxygen.",
+    "heart": "The right side of your heart squeezes. It sends the blood cell along a short path to your lungs.",
+    "lungs": "In your lungs, the cell picks up oxygen from the air you breathed in. It travels back to the left side of your heart.",
+    "artery": "Another squeeze sends the cell out through an artery. The artery branches into smaller tubes that lead to your muscles.",
+    "bodyCaps": "Now the cell squeezes through a tiny capillary. Oxygen slips through the thin wall to a muscle cell, helping it use energy from food.",
+    "vein": "With less oxygen on board, the blood cell travels back through a vein. It arrives at the right side of your heart, ready for another trip."
+  },
+  "bonesTour": {
+    "skeleton": "Stand up tall if you can. What holds you up? Under your skin and muscles, hundreds of bones fit together to make your skeleton.",
+    "skull": "Your skull protects your brain. Open your mouth with me. Which bone just moved? It was your lower jaw.",
+    "back": "Your skull rests on your spine. Its small bones stack up to support you. The soft discs between them let you bend.",
+    "ribs": "At your chest, curved ribs reach around from your spine. They protect your heart and lungs, and lift as you breathe in.",
+    "pelvis": "At the bottom of your spine is a strong ring of bones, the pelvis. When you stand up, it passes your weight to your legs.",
+    "thigh": "Each hip holds the round end of a thigh bone. It's the longest bone in your body. Follow it down to your knee.",
+    "knee": "Here two long bones meet at a joint. Muscles pull on the bones to bend and straighten your leg. That's how you take a step."
+  },
+  "pull": {
+    "muscular": "Can you bring your hand up to your shoulder? Let's look under the skin to see how your muscles do that.",
+    "armNerve": "First, your brain sends a signal. It travels down your spinal cord and along a nerve in your arm. Watch it reach the muscle.",
+    "fibers": "Inside the muscle, long fibers lie side by side. The signal tells them to tighten. See how they get shorter and thicker?",
+    "pair": "Now look at the whole arm. The biceps pulls on a strong cord called a tendon. The tendon pulls the forearm up. To straighten your elbow, the triceps takes a turn.",
+    "core": "Try curling forward a little. This time, muscles across your belly pull your ribs closer to your hips.",
+    "thigh": "Now straighten one knee. The muscles on the front of your thigh pull your lower leg up. Different muscles, same trick. They move bones by pulling."
+  },
+  "message": {
+    "nervous": "Imagine a soft ball pressing on your hand. How do you know it's there? Let's follow a message all the way to your brain.",
+    "touch": "The ball presses your skin. A tiny sensor underneath changes that pressure into an electrical signal.",
+    "neuron": "Here comes the signal. It travels along the long part of a nerve cell, called the axon. What happens when it reaches the end?",
+    "synapse": "There's a tiny gap here, called a synapse. Chemical messengers float across and fit into the next cell. That can start a new electrical signal.",
+    "relay": "Follow the blue light. The message travels through your spinal cord to your brain. Now you can feel the ball. The orange light shows a new message going back to your muscles.",
+    "hand": "The muscles pull on tendons that curl your fingers. Try closing your hand. In the time it took to do that, messages raced all the way there and back."
+  }
+}

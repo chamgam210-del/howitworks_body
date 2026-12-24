@@ -1,0 +1,117 @@
+{
+  "insideBody": [
+    {
+      "target": "heart",
+      "label": "Heart",
+      "ask": "Which organ squeezes to send blood around your body?",
+      "hint": "Look between the lungs for a beat.",
+      "answer": "You found the heart! Each squeeze pushes blood out."
+    },
+    {
+      "target": "lungs",
+      "label": "Lungs",
+      "ask": "Take a breath. Which two organs just filled with air?",
+      "hint": "Look on both sides of the heart.",
+      "answer": "Your lungs! This is where oxygen gets into your blood."
+    },
+    {
+      "target": "stomach",
+      "label": "Stomach",
+      "ask": "After you swallow, which organ stirs your food into a thick soup?",
+      "hint": "Look for a curved bag just below the lungs.",
+      "answer": "Your stomach mixes the food with digestive juices."
+    }
+  ],
+  "skeleton": [
+    {
+      "target": "skull",
+      "label": "Skull",
+      "ask": "Which bones make a hard helmet around your brain?",
+      "hint": "Look at the very top of my skeleton.",
+      "answer": "You found the skull! It protects your brain."
+    },
+    {
+      "target": "ribs",
+      "label": "Ribs",
+      "ask": "Which curved bones wrap around your heart and lungs?",
+      "hint": "Look at the cage in my chest.",
+      "answer": "Those are ribs. They move when you breathe."
+    },
+    {
+      "target": "knee",
+      "label": "Knee",
+      "ask": "When you sit down, which joint bends in the middle of your leg?",
+      "hint": "Look between my thigh and my foot.",
+      "answer": "You found my knee! It bends as I sit and straightens as I stand."
+    }
+  ],
+  "circulation": [
+    {
+      "target": "lungs",
+      "label": "Lungs",
+      "ask": "Where do red blood cells pick up fresh oxygen?",
+      "hint": "Look for the pair of organs that fill with air.",
+      "answer": "In the lungs! Now the blood can carry oxygen around your body."
+    },
+    {
+      "target": "artery",
+      "label": "Artery",
+      "ask": "Find a blood vessel that carries blood away from the heart.",
+      "hint": "Follow a red path down my thigh.",
+      "answer": "An artery carries blood away from the heart."
+    },
+    {
+      "target": "vein",
+      "label": "Vein",
+      "ask": "Which vessel brings blood back up from your leg to your heart?",
+      "hint": "Follow a blue path in my lower leg.",
+      "answer": "A vein! Little flaps inside help stop the blood flowing backward."
+    }
+  ],
+  "muscular": [
+    {
+      "target": "pair",
+      "label": "Biceps",
+      "ask": "Bend your elbow. Can you find the muscle pulling your hand up?",
+      "hint": "Look at the front of my upper arm.",
+      "answer": "You found the biceps! It gets shorter as it pulls."
+    },
+    {
+      "target": "core",
+      "label": "Belly",
+      "ask": "Find the muscles that help you curl forward.",
+      "hint": "Look between my chest and my hips.",
+      "answer": "My belly muscles pull my ribs toward my hips."
+    },
+    {
+      "target": "calf",
+      "label": "Calf",
+      "ask": "Which muscles pull your heels up when you stand on tiptoe?",
+      "hint": "Look below my knees, just above my ankles.",
+      "answer": "Your calf muscles pull on strong tendons that lift your heels."
+    }
+  ],
+  "nervous": [
+    {
+      "target": "brain",
+      "label": "Brain",
+      "ask": "Which part of you makes sense of what you see, hear and feel?",
+      "hint": "Look inside my head.",
+      "answer": "The brain! It brings all those clues together."
+    },
+    {
+      "target": "spine",
+      "label": "Spinal cord",
+      "ask": "Find the thick bundle that carries messages along your back.",
+      "hint": "Look down the middle, just below my brain.",
+      "answer": "You found the spinal cord. Bones in your back protect it."
+    },
+    {
+      "target": "synapse",
+      "label": "Synapse",
+      "ask": "Where can a message cross a tiny gap between nerve cells?",
+      "hint": "Look for the little purple ring near my neck.",
+      "answer": "A synapse! Tiny chemical messengers can carry the signal across."
+    }
+  ]
+}
