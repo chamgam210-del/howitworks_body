@@ -25,7 +25,7 @@ export function FindIt({ round }: { round: MapRound }) {
   return <aside className="zcard find-it" aria-label="Find it">
     <div className="stage-copy" aria-live="polite">
       <div className="stage-heading">
-        <h2>{solved ? (last ? 'All found!' : 'You found it!') : attempts ? 'Here’s a hint' : 'Find it'}</h2>
+        <h2>{solved && <Icon name="check" size={21}/>}{solved ? (last ? 'All found!' : 'You found it!') : attempts ? 'Here’s a hint' : 'Find it'}</h2>
         <button className="round-tool" aria-label={playing?'Stop voice':'Replay clue'}
           onClick={()=>playing ? stopSpeaking() : speakClue(key)}>
           <Icon name={playing?'stop':'replay'} size={20}/>

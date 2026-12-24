@@ -498,7 +498,7 @@ export function ZoomView() {
   if (!shown) return null
   return (
     <div className={'zoom' + (!stage ? ' zoom-out' : painted ? '' : ' zoom-wait')}
-      data-stage={shown} data-paused={paused} data-reduced={reduced} data-theme={themeOf(shown)}>
+      data-stage={shown} data-clue={round ? (round.solved ? 'solved' : 'asking') : undefined} data-paused={paused} data-reduced={reduced} data-theme={themeOf(shown)}>
       <ZoomHeader path={path} />
       <div className="zoom-viewport">
         {isMap(shown) && <SystemSwitcher stage={shown}/>}

@@ -244,3 +244,23 @@ body[data-pointing="ear"] .zoom[data-stage="head"] [data-pin="Ear"] .zpin-tag,
 .clue-track { display: flex; gap: 6px; margin: 8px 0; }
 .clue-track span { flex: 1; height: 7px; border-radius: 9px; background: #d6e7f6; }
 .clue-track [data-filled=true] { background: #00a982; }
+.zoom[data-clue] .zpin[data-active] {
+  --answer: #a45a00;
+  --answer-fill: #ffed9b;
+}
+.zoom[data-clue=solved] .zpin[data-active] {
+  --answer: #00685a;
+  --answer-fill: #b2f7de;
+}
+.zoom[data-clue] .zpin[data-active] .zpin-tag {
+  background: var(--answer-fill); outline: 3px solid var(--answer); color: var(--answer);
+}
+.zoom[data-clue] .zpin[data-active] .zpin-line { background: var(--answer); }
+.zoom[data-clue] .zpin[data-active] .zpin-dot::before {
+  background: var(--answer); box-shadow: 0 0 0 5px var(--answer-fill);
+}
+.zoom[data-clue=solved] .stage-heading h2 { display: flex; align-items: center; gap: 5px; color: #00685a; }
+.zoom[data-clue=solved][data-reduced=false] .zpin[data-active] .zpin-dot::before {
+  animation: found-part .5s ease-out 2;
+}
+@keyframes found-part { 50% { box-shadow: 0 0 0 11px #36d69866; } }

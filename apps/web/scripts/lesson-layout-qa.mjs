@@ -37,6 +37,22 @@ async function inspect(width, id) {
       const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
       if (!el.contains(hit)) issues.push(name+' covered by '+(hit?.className || hit?.tagName))
     }
+    // Anchors move with the 3D model. Keep the middle of each marker tappable.
+    const stage = document.querySelector('.zoom').dataset.stage
+    const pair = stage === 'synapse' ? ['Gap','Messengers']
+      : stage === 'nervous' || stage === 'relay' ? ['Synapse','Spinal cord'] : null
+    if (pair) {
+      const ys = pair.map(label => {
+        const node = document.querySelector('[data-pin="'+label+'"] .zpin-dot')
+        const rect = node.getBoundingClientRect()
+        const y = rect.y + rect.height / 2
+        if (document.elementFromPoint(rect.x+rect.width/2,y)?.closest('[data-pin]')?.dataset.pin !== label) {
+          issues.push(label+' marker is covered')
+        }
+        return y
+      })
+      if (ys[1]-ys[0] < 24) issues.push('Marker centers too close: '+pair.join(', '))
+    }
     return issues
   })
   if (process.env.SHOTS) await page.screenshot({path:process.env.SHOTS+'/'+width+'-'+id+'.png'})

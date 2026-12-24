@@ -34,7 +34,8 @@ try {
   await page.goto(url)
   await page.waitForSelector('.play-space canvas[data-ready]')
   await tap('Inside')
-  for (const [width,height] of [[1000,680],[320,568],[667,375]]) {
+  const sizes = process.argv.includes('--desktop') ? [[1000,680]] : [[1000,680],[320,568],[667,375]]
+  for (const [width,height] of sizes) {
     await page.setViewportSize({width,height})
     for (const [system,items] of Object.entries(clues)) {
       await page.locator('.body-maps').getByRole('button',{name:labels[system]}).tap()
@@ -50,7 +51,11 @@ try {
         await verify(system,item,'hint')
         await tap('Show me')
         await page.locator('[data-active=true][data-pin="'+item.label+'"] button').waitFor()
-        if (i===0) await shot(width+system+'-hint')
+        if (i===0) {
+          await shot(width+system+'-hint')
+          await tap('Ask again')
+          await page.locator('.find-it').getByText(item.ask,{exact:true}).waitFor()
+        }
         await pin(item.label).tap()
         await verify(system,item,'answer')
         if (i===0) await shot(width+system+'-answer')
@@ -62,6 +67,19 @@ try {
       await page.locator('.find-it').waitFor({state:'detached'})
       await page.waitForSelector('.zoom[data-stage="'+system+'"]')
       await tap('Find it')
+      if (width === 1000 && (system === 'muscular' || system === 'nervous')) {
+        // Hit the opposite arm or hemisphere, well clear of the pin overlay.
+        await page.waitForTimeout(800)
+        const area=await page.locator('.zoom-area').boundingBox()
+        const dot=await page.locator('[data-pin="'+items[0].label+'"] .zpin-dot').boundingBox()
+        const x=2*area.x+area.width-dot.x-dot.width/2
+        const y=dot.y+dot.height/2
+        assert.equal(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.tagName,[x,y]),'CANVAS')
+        await page.touchscreen.tap(x,y)
+        await page.locator('.zoom[data-clue=solved]').waitFor()
+        await page.waitForTimeout(850)
+        await shot(width+system+'-mesh')
+      }
       await tap('Explore')
       await pin(items[0].label).tap()
       await page.waitForSelector('.zoom[data-stage="'+items[0].target+'"]')

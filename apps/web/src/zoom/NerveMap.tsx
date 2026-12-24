@@ -94,7 +94,7 @@ export function NerveMap({detail}:{detail:boolean}) {
       </group>
     </Clickable>
     <Pin at={[-0.162,2.493,0.122]} label="Brain" side="left" railY={0.11} onTap={go('brain')}/>
-    <Pin at={[0,1.813,0.045]} label="Spinal cord" side="left" railY={detail?0.53:0.29} onTap={go('spine')}/>
+    <Pin at={[0,1.415,0.045]} label="Spinal cord" side="left" railY={detail?0.74:0.56} onTap={go('spine')}/>
     <Pin at={[0.537,1.208,0.074]} label={detail?'Touch':'Hand'} railY={detail?0.87:0.6} onTap={go(detail?'touch':'relay')}/>
     <Pin at={[0,1.959,0.129]} label="Synapse" railY={detail?0.35:0.25} onTap={go('synapse')}/>
     {detail && <Pin at={[0.454,1.402,0.07]} label="To muscle" railY={0.63} onTap={go('finger')}/>}
@@ -127,7 +127,7 @@ export function Synapse(){
     </Clickable>)}
     <Clickable onTap={send}>
       {[-2,-1,0,1,2].map(i=><Tube key={i} pts={[[0.164,i*0.145+0.047,0.15],[0.232,i*0.145,0.15],[0.164,i*0.145-0.047,0.15]]} color="#214897" r={0.014}/>)}
-      <group ref={dots}>{[-2,-1,0,1,2].map(i=><group key={i}><mesh geometry={ball} material={toon('#ffbd16')}/>{i===2 && <Pin at={[0,0,0]} label="Messengers" side="left" railY={0.84} onTap={send}/>}</group>)}</group>
+      <group ref={dots}>{[-2,-1,0,1,2].map(i=><group key={i}><mesh geometry={ball} material={toon('#ffbd16')}/>{i===-2 && <Pin at={[0,0,0]} label="Messengers" side="left" railY={0.84} onTap={send}/>}</group>)}</group>
       <group ref={incoming}><Flash color={blue}/></group>
       <group ref={outgoing}><Flash color={blue}/></group>
     </Clickable>

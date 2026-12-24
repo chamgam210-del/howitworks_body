@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Clickable, Pin, Tube, ballGeo, mergeParts, toon, tubeGeo } from './kit'
 import { narrationProgress } from '../narration'
+import clues from './clues.json'
 import { LivingFace } from './LivingFace'
 import { BodyOutline } from './SkeletonStage'
 import { useZoom, type Stage } from './zoomStore'
@@ -32,11 +33,14 @@ function Belly({color=red}:{color?:string}) {
 
 export function MuscleMap() {
   const arms = useRef<THREE.Group>(null!)
+  const contraction = useRef(0)
   const chest = useRef<THREE.Group>(null!)
-  useFrame(({clock})=>{
+  useFrame(({clock},dt)=>{
     const t=clock.elapsedTime
-    const {action,tour}=useZoom.getState()
-    const flex=tour?0.5-0.5*Math.cos(t*3.1):action%2 ? 1-Math.exp(-6*t) : action ? Math.exp(-6*t) : 0
+    const {action,tour,round}=useZoom.getState()
+    const goal = round ? Number(round.solved && clues[round.system][round.index].target === 'pair') : action%2
+    contraction.current=THREE.MathUtils.damp(contraction.current,goal,6,dt)
+    const flex=tour ? 0.5-0.5*Math.cos(t*3.1) : contraction.current
     for(const g of arms.current.children) g.scale.set(1+0.22*flex,1-0.17*flex,1+0.22*flex)
     chest.current.scale.y=1+0.035*Math.sin(2*t)
   })
