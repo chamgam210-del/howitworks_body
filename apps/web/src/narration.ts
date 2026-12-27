@@ -25,11 +25,11 @@ export const useVoice = create<{
   playing: boolean
   toggle: () => void
 }>((set, get) => ({
-  muted: localStorage.getItem('milo-muted') === 'true',
+  muted: import.meta.env.MODE !== 'sample' && localStorage.getItem('milo-muted') === 'true',
   playing: false,
   toggle() {
     const muted = !get().muted
-    localStorage.setItem('milo-muted', String(muted))
+    if (import.meta.env.MODE !== 'sample') localStorage.setItem('milo-muted', String(muted))
     if (muted) silenceExample()
     if (audio) audio.muted = muted
     set({ muted })
@@ -55,6 +55,7 @@ export async function listVoices(): Promise<{ id: VoiceId; label: string }[]> {
 }
 
 export function getVoice(): VoiceId {
+  if (import.meta.env.MODE === 'sample') return 'kid'
   const saved = localStorage.getItem(LS_VOICE)
   return saved === 'warm' || saved === 'kokoro' ? saved : 'kid'
 }

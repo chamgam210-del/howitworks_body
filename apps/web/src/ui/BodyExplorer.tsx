@@ -34,7 +34,8 @@ function open(stage: Stage) {
 
 type Facing = 'front' | 'side' | 'rear'
 type Rotation = { yaw: number; target: number; dragging: boolean }
-function RestingKid({ turn, setFacing, highlight, onHighlight }: {
+function RestingKid({ turn, setFacing, highlight, onHighlight, onReady }: {
+  onReady?: () => void
   turn: React.RefObject<Rotation>
   setFacing: (view: Facing) => void
   highlight?: Stage
@@ -92,6 +93,7 @@ function RestingKid({ turn, setFacing, highlight, onHighlight }: {
     if (first.current) {
       first.current = false
       state.gl.domElement.dataset.ready = 'true'
+      onReady?.()
     }
   })
   return (
@@ -196,11 +198,12 @@ function JumpMeter() {
   )
 }
 
-export function BodyExplorer({ paused }: { paused: boolean }) {
+export function BodyExplorer({ paused, onReady, onTurn }: { paused: boolean; onReady?: () => void; onTurn?: () => void }) {
   const [panel, setPanel] = useState<'settings' | 'tours' | 'feed' | null>(null)
   const [labels, showLabels] = useState(true)
   const turn = useRef<Rotation>({ yaw: 0, target: 0, dragging: false })
   const [facing, setFacing] = useState<Facing>('front')
+  useEffect(() => { if (facing !== 'front') onTurn?.() }, [facing, onTurn])
   const [highlight, setHighlight] = useState<Stage>()
   const flip = () => {
     setHighlight(undefined)
@@ -232,12 +235,12 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
     <main className="body-explorer" data-reduced={reduced}>
       <div className="sky-art" aria-hidden="true" />
       <header className="explorer-header">
-        <h1><small>How It Works:</small>My <span>Body</span></h1>
+        {import.meta.env.MODE !== 'sample' && <h1><small>How It Works:</small>My <span>Body</span></h1>}
         <div className="header-tools">
           <SoundButton />
-          <button type="button" className="round-tool" onClick={() => setPanel('settings')} aria-label="Settings">
+          {import.meta.env.MODE !== 'sample' && <button type="button" className="round-tool" onClick={() => setPanel('settings')} aria-label="Settings">
             <Icon name="settings" />
-          </button>
+          </button>}
         </div>
       </header>
       <div className="play-space" onPointerMove={e => {
@@ -254,7 +257,7 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
           <directionalLight position={[3, 5, 6]} intensity={2.15} color="#fff1e0" />
           <directionalLight position={[-4, 2.4, 3]} intensity={0.85} color="#d6e2ff" />
           <directionalLight position={[-3, 4, -4]} intensity={2.1} color="#ffecbf" />
-          <RestingKid turn={turn} setFacing={setFacing} highlight={turning ? undefined : highlight} onHighlight={setHighlight} />
+          <RestingKid onReady={onReady} turn={turn} setFacing={setFacing} highlight={turning ? undefined : highlight} onHighlight={setHighlight} />
         </Canvas>
         {labels && !turning && !jumping && facing !== 'side' &&
           <PartLabels rear={facing === 'rear'} highlight={highlight} onHighlight={setHighlight} />}
@@ -265,7 +268,7 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
       {highlight && !turning && !paused && <div className="part-name">
         {highlight === 'head' ? 'Face' : STAGES[highlight].crumb}
       </div>}
-      {jumping ? <JumpMeter /> : (
+      {import.meta.env.MODE !== 'sample' && <>{jumping ? <JumpMeter /> : (
         <button className="milo-hello" onClick={() => {
           if (talking) stopSpeaking()
           else {
@@ -290,6 +293,7 @@ export function BodyExplorer({ paused }: { paused: boolean }) {
             <TourPicker feed={panel === 'feed'} onClose={close} />}
         </ExplorerDialog>
       )}
+      </>}
     </main>
   )
 }

@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:sample": "node scripts/build-sample.mjs",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test:body": "node scripts/body-qa.mjs",

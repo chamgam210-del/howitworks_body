@@ -98,7 +98,7 @@ function ExploreButtons({ stage }: { stage: Stage }) {
   return (
     <div className="zcard-actions">
       <Experiment stage={stage} />
-      {isMap(stage) && <button className="zbtn clue-start" onClick={()=>useZoom.getState().find(stage)}>
+      {import.meta.env.MODE !== 'sample' && isMap(stage) && <button className="zbtn clue-start" onClick={()=>useZoom.getState().find(stage)}>
         <Icon name="inside" size={19}/> Find it
       </button>}
       {(stage === 'armBlood' || stage === 'capillary') && <button className="zbtn" onClick={() => into('bloodstream')}>Blood cells</button>}
@@ -108,9 +108,9 @@ function ExploreButtons({ stage }: { stage: Stage }) {
       {stage === 'hand' && <button className="zbtn" onClick={() => into('nail')}>Fingernail</button>}
       {stage === 'tummy' && <button className="zbtn" onClick={() => into('water')}><Icon name="water" size={19} /> Pee trail</button>}
       {child && <button className="zbtn" onClick={() => into(child)}><Icon name="inside" size={21} /> Look inside</button>}
-      <button className="zbtn zprimary" onClick={() => startTour(tourId)}>
+      {import.meta.env.MODE !== 'sample' && <button className="zbtn zprimary" onClick={() => startTour(tourId)}>
         <Icon name="tour" size={23} /> How it works
-      </button>
+      </button>}
     </div>
   )
 }

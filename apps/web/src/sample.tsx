@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './ui/styles.css'
+import { BodyExplorer } from './ui/BodyExplorer'
+import { ZoomView } from './zoom/ZoomView'
+import { useZoom } from './zoom/zoomStore'
+import { stopSpeaking } from './narration'
+import './sample.css'
+
+function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'exit' | 'failed') {
+  window.parent.postMessage({ milo: action }, window.origin)
+}
+const ready = () => notify('ready')
+const turn = () => notify('turn')
+
+function Sample() {
+  const zoomed = useZoom(s => s.path.length > 0 && s.painted)
+  const [offscreen, setOffscreen] = useState(false)
+  useEffect(() => {
+    const unsubscribe = useZoom.subscribe((s, prev) => {
+      if (s.path.length > 0 && !prev.path.length) notify('part')
+      if (s.path.length > 1 && prev.path.length === 1) notify('deeper')
+    })
+    const back = () => {
+      const z = useZoom.getState()
+      if (z.path.length) z.back()
+      else notify('exit')
+    }
+    const key = (event: KeyboardEvent) => {
+      if (event.repeat || !['Escape', 'Backspace'].includes(event.key)) return
+      event.preventDefault()
+      back()
+    }
+    const menu = (event: MouseEvent) => { event.preventDefault(); back() }
+    const message = (event: MessageEvent) => {
+      if (event.origin !== window.origin || event.source !== window.parent) return
+      switch (event.data?.milo) {
+        case 'reset':
+          useZoom.getState().jump(0)
+          stopSpeaking()
+          break
+        case 'idle': setOffscreen(true); stopSpeaking(); break
+        case 'resume': setOffscreen(false); break
+      }
+    }
+    const visibility = () => { if (document.hidden) stopSpeaking() }
+    const failed = () => notify('failed')
+    window.addEventListener('message', message)
+    window.addEventListener('contextmenu', menu)
+    window.addEventListener('keydown', key)
+    document.addEventListener('visibilitychange', visibility)
+    document.addEventListener('webglcontextlost', failed, true)
+    return () => {
+      unsubscribe()
+      window.removeEventListener('message', message)
+      window.removeEventListener('contextmenu', menu)
+      window.removeEventListener('keydown', key)
+      document.removeEventListener('visibilitychange', visibility)
+      document.removeEventListener('webglcontextlost', failed, true)
+    }
+  }, [])
+  return <div className="app">
+    <div inert={zoomed} style={zoomed ? { visibility:'hidden' } : undefined}>
+      <BodyExplorer paused={zoomed || offscreen} onReady={ready} onTurn={turn} />
+    </div>
+    <ZoomView/>
+  </div>
+}
+
+createRoot(document.getElementById('root')!, {
+  onUncaughtError: () => notify('failed'),
+}).render(<Sample/>)
