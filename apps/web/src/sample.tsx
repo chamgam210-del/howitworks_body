@@ -7,7 +7,7 @@ import { useZoom } from './zoom/zoomStore'
 import { stopSpeaking } from './narration'
 import './sample.css'
 
-function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'bend' | 'exit' | 'failed') {
+function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'bend' | 'blink' | 'grip' | 'exit' | 'failed') {
   window.parent.postMessage({ milo: action }, window.origin)
 }
 const ready = () => notify('ready')
@@ -20,7 +20,12 @@ function Sample() {
     const unsubscribe = useZoom.subscribe((s, prev) => {
       if (s.path.length > 0 && !prev.path.length) notify('part')
       if (s.path.length > 1 && prev.path.length === 1) notify('deeper')
-      if (s.path.at(-1) === 'back' && s.action === 1 && prev.action === 0) notify('bend')
+      if (s.action === 1 && prev.action === 0) {
+        const stage = s.path.at(-1)
+        if (stage === 'back') notify('bend')
+        if (stage === 'head') notify('blink')
+        if (stage === 'hand') notify('grip')
+      }
     })
     const back = () => {
       const z = useZoom.getState()
@@ -40,6 +45,7 @@ function Sample() {
           useZoom.getState().jump(0)
           stopSpeaking()
           break
+        case 'hush': stopSpeaking(); break
         case 'idle': setOffscreen(true); stopSpeaking(); break
         case 'resume': setOffscreen(false); break
       }

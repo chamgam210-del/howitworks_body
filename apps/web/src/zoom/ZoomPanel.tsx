@@ -85,7 +85,10 @@ function Experiment({ stage }: { stage: Stage }) {
   const button = stage === 'head' ? 'Blink!' : labels && (labels[action % 2] ?? labels[0])
   if (!button) return null
   return (
-    <button className="zbtn experiment" onClick={stage === 'head' ? triggerTeachBlink : useZoom.getState().tryIt}>
+    <button className="zbtn experiment" onClick={() => {
+      if (stage === 'head') triggerTeachBlink()
+      useZoom.getState().tryIt()
+    }}>
       <Icon name={experimentIcons[stage] ?? 'replay'} size={21} /> {button}
     </button>
   )
