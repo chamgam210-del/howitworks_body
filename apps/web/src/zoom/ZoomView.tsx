@@ -32,6 +32,7 @@ import { HandStage } from './HandStage'
 import { AirSacs } from './AirSacs'
 import { ArmStage } from './ArmStage'
 import { MovementStage } from './MovementStage'
+import { SpineDetail } from './SpineDetail'
 import { LegsStage } from './LegsStage'
 import { BrainStage } from './BrainStage'
 import { inkTree, PinLabels, PinProjector } from './kit'
@@ -70,6 +71,8 @@ const CAMS: Record<Stage, Cam> = {
   eyebrow: { pos: [0.01, 0.12, 1.22], target: [0, 0.064, 0.246] },
   shoulder: { pos: [0.1, 0, 3.55], target: [0, 0, 0] },
   back: { pos: [0, 0.06, 3.74], target: [0, 0.06, 0] },
+  vertebra: { pos: [0, 0, 3.78], target: [0, 0, 0] },
+  disc: { pos: [0, 0.56, 3.53], target: [0, 0, 0] },
   neck: { pos: [0.47, 0.08, 3.83], target: [0, 0.04, 0] },
   thigh: { pos: [0, 0, 3.81], target: [0, 0, 0] },
   calf: { pos: [-0.1, 0, 3.31], target: [-0.1, -0.15, 0] },
@@ -165,6 +168,7 @@ const PULL = 1.2
 // Each camera fits its own drawing area. Wide paths need extra horizontal
 // room on phones, while the cards and navigation live outside this viewport.
 const ASPECT: Partial<Record<Stage, number>> = {
+  disc: 1.23, vertebra: 1.16,
   muscular: 0.74, nervous: 0.78, relay: 1.06, pair: 1.18, fibers: 1.52, core: 1.25, synapse: 1.38,
   skeleton: 0.715, circulation: 0.78, skull: 1.06, pelvis: 1.08, artery: 1.38, vein: 1.38, bodyCaps: 1.38,
   bloodstream: 1.48, plasma: 1.48, platelet: 1.44, redCell: 1.3, whiteCell: 1.25,
@@ -349,6 +353,9 @@ function StageModel({ stage }: { stage: Stage }) {
     case 'leftVentricle':
     case 'heart':
       return <HeartStage focus={stage} />
+    case 'vertebra':
+    case 'disc':
+      return <SpineDetail stage={stage} />
     case 'shoulder':
     case 'neck':
     case 'back':

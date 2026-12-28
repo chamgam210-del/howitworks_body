@@ -7,7 +7,7 @@ import { useZoom } from './zoom/zoomStore'
 import { stopSpeaking } from './narration'
 import './sample.css'
 
-function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'exit' | 'failed') {
+function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'bend' | 'exit' | 'failed') {
   window.parent.postMessage({ milo: action }, window.origin)
 }
 const ready = () => notify('ready')
@@ -20,6 +20,7 @@ function Sample() {
     const unsubscribe = useZoom.subscribe((s, prev) => {
       if (s.path.length > 0 && !prev.path.length) notify('part')
       if (s.path.length > 1 && prev.path.length === 1) notify('deeper')
+      if (s.path.at(-1) === 'back' && s.action === 1 && prev.action === 0) notify('bend')
     })
     const back = () => {
       const z = useZoom.getState()

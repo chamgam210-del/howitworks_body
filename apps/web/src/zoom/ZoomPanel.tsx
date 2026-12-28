@@ -52,6 +52,7 @@ const tryLabels: Partial<Record<Stage, [string, string?]>> = {
   redCell: ['Deliver!'], whiteCell: ['Catch!'], platelet: ['Patch!'], plasma: ['Slow down', 'Speed up'], marrow: ['Make cells'],
   liver: ['Follow bile'], gallbladder: ['Squeeze!'], pancreas: ['Send juice'], villi: ['Absorb!'], bile: ['Split!'],
   neck: ['Nod', 'Look up'], back: ['Bend', 'Straighten'], shoulder: ['Raise', 'Lower'],
+  vertebra: ['Stack bones', 'One bone'], disc: ['Press', 'Release'],
   calf: ['Tiptoe', 'Relax'], thigh: ['Straighten', 'Bend'], eyebrow: ['Raise', 'Lower'],
   armNerve: ['Send signal'], balance: ['Wobble!'], neuron: ['Send spark'], spine: ['Send signal'],
   goosebumps: ['Cold', 'Warm'], sweat: ['Sweat!'], hair: ['Grow!'], nail: ['Grow!'], fat: ['Squish!'],
@@ -145,6 +146,8 @@ export function ZoomPanel({ stage }: { stage: Stage }) {
   const pitch = useZoom(s => stage === 'cochlea' && !s.tour ? s.action : 0)
   const action = useZoom(s => s.action)
   const reactions: Partial<Record<Stage, [string, string]>> = {
+    disc: ['The cushion flattens and spreads a little.', 'The disc springs back into shape.'],
+    vertebra: ['The openings line up to form a tunnel.', 'Find the hole in the middle.'],
     pair: ['The red biceps pulled. Now try the other side.', 'The teal triceps straightened my elbow.'],
     fibers: ['Shorter and thicker! Try relaxing the bundle.', 'Long and thin again. Try tightening it.'],
     core: ['My ribs moved closer to my hips.', 'My ribs and hips are farther apart.'],

@@ -15,6 +15,8 @@ function motion(t: number) {
 }
 
 function Column({ neck }: { neck: boolean }) {
+  const boneView = () => useZoom.getState().into('vertebra')
+  const discView = () => useZoom.getState().into('disc')
   const chain = useRef<THREE.Group>(null!)
   const count = neck ? 7 : 17
   const length = neck ? 1.12 : 1.68
@@ -33,15 +35,19 @@ function Column({ neck }: { neck: boolean }) {
     <group ref={chain} position={[-0.19, -0.79, 0]}>
       {Array.from({length:count}, (_, i) => (
         <group key={i}>
-          <mesh scale={[0.21 - i/count*0.07, gap*0.37, 0.13]} material={toon(bone)}><icosahedronGeometry args={[1,2]}/></mesh>
-          <mesh position-y={gap*0.5} scale={[0.12,gap*0.24,0.096]} material={toon('#51cec7')}><sphereGeometry args={[1,16,10]}/></mesh>
+          <Clickable onTap={boneView}>
+            <mesh scale={[0.21 - i/count*0.07, gap*0.37, 0.13]} material={toon(bone)}><icosahedronGeometry args={[1,2]}/></mesh>
+          </Clickable>
+          {i < count - (neck ? 2 : 1) && <Clickable onTap={discView}>
+            <mesh position-y={gap*0.5} scale={[0.12,gap*0.24,0.096]} material={toon('#51cec7')}><sphereGeometry args={[1,16,10]}/></mesh>
+          </Clickable>}
           <Clickable onTap={() => useZoom.getState().into('spine')}>
             <mesh position-z={0.115} material={toon('#ffad2d')}><capsuleGeometry args={[0.027,gap,4,8]}/></mesh>
             <mesh position-z={0.115} visible={false}><boxGeometry args={[0.1,gap,0.07]}/></mesh>
           </Clickable>
-          {i === 2 && <Pin at={[-0.08,0,0.1]} label="Bone" side="left" railY={0.77}/>}
+          {i === 2 && <Pin at={[-0.08,0,0.1]} label="Bone" side="left" railY={0.77} onTap={boneView}/>}
           {i === 4 && <Pin at={[0,0,0.14]} label="Spinal cord" side="right" railY={0.58} onTap={() => useZoom.getState().into('spine')}/>}
-          {!neck && i === 11 && <Pin at={[-0.08,gap*0.5,0.08]} label="Disc" side="left" railY={0.27}/>}
+          {i === (neck ? 4 : 11) && <Pin at={[-0.08,gap*0.5,0.08]} label="Disc" side="left" railY={0.27} onTap={discView}/>}
         </group>
       ))}
       {neck && <group>
