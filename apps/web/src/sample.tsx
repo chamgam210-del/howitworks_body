@@ -7,18 +7,29 @@ import { useZoom } from './zoom/zoomStore'
 import { stopSpeaking } from './narration'
 import './sample.css'
 
-function notify(action: 'ready' | 'turn' | 'part' | 'deeper' | 'bend' | 'blink' | 'grip' | 'exit' | 'failed') {
+function notify(action: 'ready' | 'turn' | 'rear' | 'backbone' | 'part' | 'deeper' | 'bend' | 'blink' | 'grip' | 'exit' | 'failed') {
   window.parent.postMessage({ milo: action }, window.origin)
 }
 const ready = () => notify('ready')
 const turn = () => notify('turn')
+const rear = () => notify('rear')
 
 function Sample() {
   const zoomed = useZoom(s => s.path.length > 0 && s.painted)
   const [offscreen, setOffscreen] = useState(false)
+  const [spineCue, showSpineCue] = useState(false)
+  useEffect(() => {
+    if (!spineCue) return
+    const timer = window.setTimeout(() => showSpineCue(false), 4600)
+    return () => window.clearTimeout(timer)
+  }, [spineCue])
   useEffect(() => {
     const unsubscribe = useZoom.subscribe((s, prev) => {
-      if (s.path.length > 0 && !prev.path.length) notify('part')
+      if (s.path.length > 0 && !prev.path.length) {
+        showSpineCue(false)
+        notify('part')
+      }
+      if (s.path.at(-1) === 'back' && prev.path.at(-1) !== 'back') notify('backbone')
       if (s.path.length > 1 && prev.path.length === 1) notify('deeper')
       if (s.action === 1 && prev.action === 0) {
         const stage = s.path.at(-1)
@@ -41,6 +52,9 @@ function Sample() {
     const message = (event: MessageEvent) => {
       if (event.origin !== window.origin || event.source !== window.parent) return
       switch (event.data?.milo) {
+        case 'spineCue':
+          if (!useZoom.getState().path.length) showSpineCue(true)
+          break
         case 'reset':
           useZoom.getState().jump(0)
           stopSpeaking()
@@ -66,9 +80,9 @@ function Sample() {
       document.removeEventListener('webglcontextlost', failed, true)
     }
   }, [])
-  return <div className="app">
+  return <div className="app" data-spine-cue={spineCue || undefined}>
     <div inert={zoomed} style={zoomed ? { visibility:'hidden' } : undefined}>
-      <BodyExplorer paused={zoomed || offscreen} onReady={ready} onTurn={turn} />
+      <BodyExplorer paused={zoomed || offscreen} onReady={ready} onTurn={turn} onRearShown={rear} />
     </div>
     <ZoomView/>
   </div>

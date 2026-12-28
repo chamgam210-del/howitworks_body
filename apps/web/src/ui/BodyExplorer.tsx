@@ -198,7 +198,12 @@ function JumpMeter() {
   )
 }
 
-export function BodyExplorer({ paused, onReady, onTurn }: { paused: boolean; onReady?: () => void; onTurn?: () => void }) {
+export function BodyExplorer({ paused, onReady, onTurn, onRearShown }: {
+  paused: boolean
+  onReady?: () => void
+  onTurn?: () => void
+  onRearShown?: () => void
+}) {
   const [panel, setPanel] = useState<'settings' | 'tours' | 'feed' | null>(null)
   const [labels, showLabels] = useState(true)
   const turn = useRef<Rotation>({ yaw: 0, target: 0, dragging: false })
@@ -216,6 +221,10 @@ export function BodyExplorer({ paused, onReady, onTurn }: { paused: boolean; onR
   const release = useRef(0)
   useEffect(() => () => window.clearTimeout(release.current), [])
   const jumping = useStore(s => s.excite)
+  // A side-on drag counts as a turn, but there are no labels at that angle.
+  useEffect(() => {
+    if (!paused && !turning && !jumping && labels && facing === 'rear') onRearShown?.()
+  }, [paused, turning, jumping, labels, facing, onRearShown])
   const toggleJump = useStore(s => s.toggleExcite)
   const reduced = useStore(s => s.reducedMotion)
   const talking = useVoice(s => s.playing)
