@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './ui/styles.css'
 import { BodyExplorer } from './ui/BodyExplorer'
 import { ZoomView } from './zoom/ZoomView'
-import { useZoom } from './zoom/zoomStore'
+import { useZoom, STAGES, type Stage } from './zoom/zoomStore'
 import { stopSpeaking } from './narration'
 import './sample.css'
 
@@ -13,6 +13,38 @@ function notify(action: 'ready' | 'turn' | 'rear' | 'backbone' | 'part' | 'deepe
 const ready = () => notify('ready')
 const turn = () => notify('turn')
 const rear = () => notify('rear')
+
+// Short hints fit the shared activity bar on narrow phones. Keep them local
+// to the player. The host records no stage identifiers or hint contents.
+const hints: Partial<Record<Stage, string>> = {
+  head: 'Tap a face part or label.',
+  chest: 'Pick a label or tap my shirt.',
+  ear: 'Ring the bell. Follow the sound.',
+  back: 'Try Bend or tap a bone.',
+  hand: 'Try Grip or tap a finger.',
+  heart: 'Tap a room in my heart.',
+  tummy: 'Tap the food trail.',
+  disc: 'Press and watch the cushion.',
+  vertebra: 'Try stacking the bones.',
+  thigh: 'Watch my leg straighten.',
+  muscular: 'Tap my upper arm.',
+  synapse: 'Watch the dots cross the gap.',
+  skeleton: 'Can you find a joint that bends?',
+  skull: 'Which bone moves when I chew?',
+  pelvis: 'Watch the ball in the hip socket.',
+  circulation: 'Trace the arrows.',
+  artery: 'Watch the walls stretch.',
+  bodyCaps: 'Follow the yellow oxygen.',
+  cochlea: 'Try a high note, then a low one.',
+  hairCells: 'Watch the bristles bend.',
+  capillary: 'Watch the red cells brighten.',
+  liver: 'Follow the bile to the intestine.',
+  villi: 'Follow the gold dots.',
+}
+function showHint(stage?: Stage) {
+  const hint = stage ? hints[stage] ?? STAGES[stage].prompt : ''
+  window.parent.postMessage({ milo: 'tip', hint: hint.length > 38 ? 'Back takes you out one step.' : hint }, window.origin)
+}
 
 function Sample() {
   const zoomed = useZoom(s => s.path.length > 0 && s.painted)
@@ -25,6 +57,7 @@ function Sample() {
   }, [spineCue])
   useEffect(() => {
     const unsubscribe = useZoom.subscribe((s, prev) => {
+      if (s.path.at(-1) !== prev.path.at(-1)) showHint(s.path.at(-1))
       if (s.path.length > 0 && !prev.path.length) {
         showSpineCue(false)
         notify('part')
