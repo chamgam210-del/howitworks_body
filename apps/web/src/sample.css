@@ -1,0 +1,43 @@
+@font-face{font-family:Fredoka;font-weight:400;src:url(/400.woff2);font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(/600.woff2);font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(/700.woff2);font-display:swap}
+.explorer-header { justify-content: flex-end; top: 14px; right: 14px; }
+.body-explorer .play-space { height:min(calc(100% - 46px),132vw); top:calc(50% - 27px); }
+.body-explorer .turn-milo { left:50%; translate:-50% 0; right:auto; bottom:9px; white-space:nowrap; min-height:44px; background:#1746c2; color:#fff; }
+.body-explorer .part-name { left:12px; top:68px; bottom:auto; transform:none; padding:8px 13px; }
+.zcard-actions:empty {display:none}
+/* A single visual clue, with the same click target and no layout shift. */
+[data-spine-cue] [data-part="back"] .part-chip {
+  background:#ffe26b;
+  border-color:#fff;
+  color:#103371;
+  box-shadow:0 4px 0 #ec9d27,0 6px 15px #17589e38;
+}
+[data-spine-cue] [data-part="back"] .hot-dot::before {
+  background:#ffcf26;
+  box-shadow:0 0 0 4px #1549aa;
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-spine-cue] [data-reduced="false"] [data-part="back"] .hot-dot::after {
+    content:"";position:absolute;inset:7px;border-radius:50%;
+    pointer-events:none;border:3px solid #ffed8d;
+    animation:backbone-ring 1.6s ease-out 2 both;
+  }
+}
+@keyframes backbone-ring {
+  from { transform:scale(.75);opacity:1 }
+  to { transform:scale(2.05);opacity:0 }
+}
+@media (max-width:540px) {
+  .body-label .part-chip { min-height:42px; font-size:15px; padding-inline:8px; gap:4px; }
+  .body-label .part-chip svg { width:19px; }
+  .part-name {font-size:14px}
+}
+@media (max-width:380px) {
+  .body-label .part-chip svg { display:none; }
+  .body-label .part-chip { font-size:14px; padding-inline:6px; }
+}
+@media (max-height:430px) and (orientation:landscape) {
+  .body-explorer .play-space {height:100%;top:48%}
+  .body-explorer .turn-milo {left:auto;right:12px;translate:0}
+}

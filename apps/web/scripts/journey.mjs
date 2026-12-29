@@ -1,0 +1,21 @@
+import { chromium } from 'playwright-core'
+import fs from 'node:fs'
+const [out, mobile] = process.argv.slice(2)
+const m = mobile === 'mobile'
+fs.mkdirSync(out, { recursive: true })
+const b = await chromium.launch({ executablePath: '/usr/local/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] })
+const ctx = await b.newContext({ viewport: m ? { width: 390, height: 780 } : { width: 1280, height: 800 }, deviceScaleFactor: m ? 2 : 1, isMobile: m, hasTouch: m })
+const p = await ctx.newPage()
+const shot = async (n) => p.screenshot({ path: `${out}/${n}.png`, timeout: 90000 })
+const wait = (ms) => p.waitForTimeout(ms)
+await p.goto('http://localhost:4173/?fx=0&welcome=1')
+await wait(2200); await shot('01-welcome')
+await p.locator('.welcome .go').click({ force: true }); await wait(1000); await shot('02-start')
+await p.locator('.btn.inside').click({ force: true }); await wait(3500); await shot('03-inside')
+await p.evaluate(() => window.__store.getState().focusPart('heart')); await wait(4000); await shot('04-heart')
+await p.evaluate(() => window.__store.getState().setSub('ventricles')); await wait(2000); await shot('05-heart-pumps')
+await p.locator('.btn.next').click({ force: true }); await wait(4000); await shot('06-next-lungs')
+await p.evaluate(() => { const s=window.__store.getState(); s.focusPart('brain'); s.focusPart('body') }); await wait(2500)
+await p.evaluate(() => window.__store.setState({ ending: true })); await wait(600); await shot('07-ending')
+await p.locator('.overlay .go').click({ force: true }); await wait(2500); await shot('08-rest-covered')
+await b.close(); console.log('JOURNEY-DONE')
