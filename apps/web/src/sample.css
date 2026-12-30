@@ -41,3 +41,21 @@
   .body-explorer .play-space {height:100%;top:48%}
   .body-explorer .turn-milo {left:auto;right:12px;translate:0}
 }
+
+/* An example uses the real tap target. The ring cannot cover nearby parts. */
+.zpin-tap[data-example] .zpin-tag {
+  background:#ffe478;
+  color:#12376c;
+  outline:3px solid #1b4cc6;
+  outline-offset:2px;
+}
+.zpin-tap[data-example] .zpin-dot::before { background:#ffd946; border-color:#1643bd; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-reduced="false"] .zpin-tap[data-example] .zpin-tag {
+    animation:example-ring 1.75s ease-out 3;
+  }
+}
+@keyframes example-ring {
+  from { box-shadow:0 0 0 4px #1350df75; }
+  to { box-shadow:0 0 0 17px #1350df00; }
+}
