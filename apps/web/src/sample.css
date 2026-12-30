@@ -3,7 +3,8 @@
 @font-face{font-family:Fredoka;font-weight:700;src:url(/700.woff2);font-display:swap}
 .explorer-header { justify-content: flex-end; top: 14px; right: 14px; }
 .body-explorer .play-space { height:min(calc(100% - 46px),132vw); top:calc(50% - 27px); }
-.body-explorer .turn-milo { left:50%; translate:-50% 0; right:auto; bottom:9px; white-space:nowrap; min-height:44px; background:#1746c2; color:#fff; }
+.body-explorer .turn-options { left:50%; translate:-50% 0; right:auto; bottom:9px; }
+.body-explorer .turn-options .turn-milo { min-height:44px; background:#1746c2; color:#fff; }
 .body-explorer .part-name { left:12px; top:68px; bottom:auto; transform:none; padding:8px 13px; }
 .zcard-actions:empty {display:none}
 /* A single visual clue, with the same click target and no layout shift. */
@@ -39,7 +40,8 @@
 }
 @media (max-height:430px) and (orientation:landscape) {
   .body-explorer .play-space {height:100%;top:48%}
-  .body-explorer .turn-milo {left:auto;right:12px;translate:0}
+  .body-explorer .turn-options {left:auto;right:12px;translate:0}
+  .body-explorer .turn-options:has(button + button) {flex-direction:column-reverse;align-items:flex-end}
 }
 
 /* An example uses the real tap target. The ring cannot cover nearby parts. */
@@ -58,4 +60,15 @@
 @keyframes example-ring {
   from { box-shadow:0 0 0 4px #1350df75; }
   to { box-shadow:0 0 0 17px #1350df00; }
+}
+
+/* Only for a clue the child has deliberately chosen. Match the live controls. */
+[data-help="turn"] .turn-milo:first-child,
+[data-help="face"] .turn-milo:last-child,
+[data-help="head"] [data-part="head"] .part-chip,
+[data-help="hand"] [data-part="hand"] .part-chip,
+[data-help="back"] [data-part="back"] .part-chip,
+[data-help="home"] [aria-label="Whole body"],
+[data-help="move"] .zcard-actions .zbtn:first-child {
+  box-shadow:0 0 0 3px #1745b7,0 0 0 7px #ffe64a,0 8px 12px #11377050;
 }

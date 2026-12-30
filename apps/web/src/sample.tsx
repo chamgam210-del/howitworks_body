@@ -13,6 +13,10 @@ function notify(action: 'ready' | 'turn' | 'rear' | 'backbone' | 'part' | 'deepe
 const ready = () => notify('ready')
 const turn = () => notify('turn')
 const rear = () => notify('rear')
+// Coarse navigation state stays inside this page and only drives the clue bar.
+function reportPlace(place: 'front' | 'rear' | 'side' | 'head' | 'hand' | 'back' | 'inside') {
+  window.parent.postMessage({ milo: 'place', place }, window.origin)
+}
 
 // Short hints fit the shared activity bar on narrow phones. Keep them local
 // to the player. The host records no stage identifiers or hint contents.
@@ -53,14 +57,16 @@ const examples: Partial<Record<Stage, string>> = {
   hand: 'Thumb', back: 'Disc', neck: 'Disc', legs: 'Knee', foot: 'Toes',
 }
 function runExample(withHint: boolean) {
-  let started = false
+  let firstPath: Stage[] | undefined
+  let covered = false
+  let updateVisibility = () => {}
   let cleanup = () => {}
   const watch = useZoom.subscribe(s => {
-    if (!started && s.path.length === 1 && s.painted && !s.tour && !s.round) {
+    if (!firstPath && s.path.length === 1 && s.painted && !s.tour && !s.round) {
       const part = s.path[0]
       const label = examples[part]
       if (!label) return
-      started = true
+      firstPath = s.path
       notify('eligible')
       let timer: number | undefined
       let pin: Element | null = null
@@ -72,7 +78,7 @@ function runExample(withHint: boolean) {
       }
       const schedule = () => {
         hide()
-        if (document.hidden || !withHint || shown) return
+        if (covered || document.hidden || !withHint || shown) return
         timer = window.setTimeout(() => {
           pin = document.querySelector(`[data-stage="${part}"] .zpin-tap[data-pin="${label}"]`)
           if (!pin || !pin.getClientRects().length) return
@@ -82,26 +88,33 @@ function runExample(withHint: boolean) {
           timer = window.setTimeout(hide, 5500)
         }, 5200)
       }
+      updateVisibility = schedule
       document.addEventListener('visibilitychange', schedule)
       schedule()
       cleanup = () => {
         hide()
         document.removeEventListener('visibilitychange', schedule)
       }
-    } else if (started) {
+    } else if (firstPath) {
       if (s.path.length === 1 && !s.tour && !s.round && s.path === firstPath) return
       if (s.path.length === 2 && s.path[0] === firstPath[0] && !s.tour && !s.round) notify('explored')
       cleanup()
+      updateVisibility = () => {}
       watch()
     }
-    firstPath = s.path
   })
-  let firstPath = useZoom.getState().path
-  return () => { cleanup(); watch() }
+  return {
+    stop() { cleanup(); updateVisibility = () => {}; watch() },
+    cover(next: boolean) {
+      covered = next
+      updateVisibility()
+    },
+  }
 }
 
 function Sample() {
   const zoomed = useZoom(s => s.path.length > 0 && s.painted)
+  const [goal, setGoal] = useState('none')
   const [offscreen, setOffscreen] = useState(false)
   const [spineCue, showSpineCue] = useState(false)
   useEffect(() => {
@@ -111,18 +124,22 @@ function Sample() {
   }, [spineCue])
   useEffect(() => {
     const unsubscribe = useZoom.subscribe((s, prev) => {
-      if (s.path.at(-1) !== prev.path.at(-1)) showHint(s.path.at(-1))
+      const stage = s.path.at(-1)
+      if (stage !== prev.path.at(-1)) {
+        showHint(stage)
+        if (stage) reportPlace(stage === 'head' || stage === 'hand' || stage === 'back' ? stage : 'inside')
+      }
       if (s.path.length > 0 && !prev.path.length) {
         showSpineCue(false)
         notify('part')
       }
       if (s.path.at(-1) === 'back' && prev.path.at(-1) !== 'back') notify('backbone')
       if (s.path.length > 1 && prev.path.length === 1) notify('deeper')
-      if (s.action === 1 && prev.action === 0) {
+      if (s.action !== prev.action && s.action > 0 && !s.tour) {
         const stage = s.path.at(-1)
-        if (stage === 'back') notify('bend')
+        if (stage === 'back' && s.action % 2) notify('bend')
         if (stage === 'head') notify('blink')
-        if (stage === 'hand') notify('grip')
+        if (stage === 'hand' && s.action % 2) notify('grip')
       }
     })
     const back = () => {
@@ -136,13 +153,35 @@ function Sample() {
       back()
     }
     const menu = (event: MouseEvent) => { event.preventDefault(); back() }
-    let stopExample: (() => void) | undefined
+    let example: ReturnType<typeof runExample> | undefined
+    let covered = false
+    let requestedClue = false
     const message = (event: MessageEvent) => {
       if (event.origin !== window.origin || event.source !== window.parent) return
-      switch (event.data?.milo) {
+      const value = event.data?.milo
+      if (typeof value === 'string' && /^help-(none|move|head|turn|face|hand|back|home)$/.test(value)) {
+        setGoal(value.slice(5))
+        // Explicit help ends the unaided attempt. Opening the guide alone
+        // just pauses the timer and never consumes the example while covered.
+        if (value !== 'help-none') {
+          requestedClue = true
+          example?.stop()
+        }
+        return
+      }
+      switch (value) {
         case 'example':
         case 'usual':
-          stopExample ??= runExample(event.data.milo === 'example')
+          if (!requestedClue) {
+            example ??= runExample(value === 'example')
+            example.cover(covered)
+          }
+          break
+        case 'guideOpen':
+        case 'guideClosed':
+          covered = event.data.milo === 'guideOpen'
+          if (covered) stopSpeaking()
+          if (!requestedClue) example?.cover(covered)
           break
         case 'spineCue':
           if (!useZoom.getState().path.length) showSpineCue(true)
@@ -164,7 +203,7 @@ function Sample() {
     document.addEventListener('visibilitychange', visibility)
     document.addEventListener('webglcontextlost', failed, true)
     return () => {
-      stopExample?.()
+      example?.stop()
       unsubscribe()
       window.removeEventListener('message', message)
       window.removeEventListener('contextmenu', menu)
@@ -173,9 +212,9 @@ function Sample() {
       document.removeEventListener('webglcontextlost', failed, true)
     }
   }, [])
-  return <div className="app" data-spine-cue={spineCue || undefined}>
+  return <div className="app" data-help={goal} data-spine-cue={spineCue || undefined}>
     <div inert={zoomed} style={zoomed ? { visibility:'hidden' } : undefined}>
-      <BodyExplorer paused={zoomed || offscreen} onReady={ready} onTurn={turn} onRearShown={rear} />
+      <BodyExplorer paused={zoomed || offscreen} onReady={ready} onTurn={turn} onRearShown={rear} onFacing={reportPlace} />
     </div>
     <ZoomView/>
   </div>

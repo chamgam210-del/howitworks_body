@@ -32,7 +32,7 @@ function open(stage: Stage) {
   useZoom.getState().open([stage])
 }
 
-type Facing = 'front' | 'side' | 'rear'
+type Facing = 'front' | 'side' | 'rear' | 'turning'
 type Rotation = { yaw: number; target: number; dragging: boolean }
 function RestingKid({ turn, setFacing, highlight, onHighlight, onReady }: {
   onReady?: () => void
@@ -84,7 +84,7 @@ function RestingKid({ turn, setFacing, highlight, onHighlight, onReady }: {
     const drag = turn.current
     drag.yaw = drag.dragging || st.reducedMotion ? drag.target : THREE.MathUtils.damp(drag.yaw, drag.target, 9, delta)
     const z = Math.cos(drag.yaw)
-    const view = z > 0.95 ? 'front' : z < -0.95 ? 'rear' : 'side'
+    const view = z > 0.95 ? 'front' : z < -0.95 ? 'rear' : Math.abs(Math.cos(drag.target)) > 0.95 ? 'turning' : 'side'
     if (view !== facing.current) {
       facing.current = view
       setFacing(view)
@@ -198,11 +198,12 @@ function JumpMeter() {
   )
 }
 
-export function BodyExplorer({ paused, onReady, onTurn, onRearShown }: {
+export function BodyExplorer({ paused, onReady, onTurn, onRearShown, onFacing }: {
   paused: boolean
   onReady?: () => void
   onTurn?: () => void
   onRearShown?: () => void
+  onFacing?: (facing: Exclude<Facing, 'turning'>) => void
 }) {
   const [panel, setPanel] = useState<'settings' | 'tours' | 'feed' | null>(null)
   const [labels, showLabels] = useState(true)
@@ -210,13 +211,18 @@ export function BodyExplorer({ paused, onReady, onTurn, onRearShown }: {
   const [facing, setFacing] = useState<Facing>('front')
   useEffect(() => { if (facing !== 'front') onTurn?.() }, [facing, onTurn])
   const [highlight, setHighlight] = useState<Stage>()
-  const flip = () => {
+  useEffect(() => {
+    if (!paused && facing !== 'turning') onFacing?.(facing)
+  }, [paused, facing, onFacing])
+  const aim = (goal: number) => {
     setHighlight(undefined)
     const t = turn.current
-    const goal = facing === 'front' ? Math.PI : 0
     t.target = goal + 2 * Math.PI * Math.round((t.yaw - goal) / (2 * Math.PI))
   }
   useEffect(() => { if (paused) setHighlight(undefined) }, [paused])
+  // A stopped drag between the two labelled views needs both destinations.
+  // Keep the control still while a single click is turning Milo automatically.
+  const sideways = facing === 'side'
   const [turning, setTurning] = useState(false)
   const release = useRef(0)
   useEffect(() => () => window.clearTimeout(release.current), [])
@@ -268,12 +274,20 @@ export function BodyExplorer({ paused, onReady, onTurn, onRearShown }: {
           <directionalLight position={[-3, 4, -4]} intensity={2.1} color="#ffecbf" />
           <RestingKid onReady={onReady} turn={turn} setFacing={setFacing} highlight={turning ? undefined : highlight} onHighlight={setHighlight} />
         </Canvas>
-        {labels && !turning && !jumping && facing !== 'side' &&
+        {labels && !turning && !jumping && (facing === 'front' || facing === 'rear') &&
           <PartLabels rear={facing === 'rear'} highlight={highlight} onHighlight={setHighlight} />}
       </div>
-      <button className="turn-milo" onClick={flip}>
-        <Icon name="replay" size={21} /> {facing === 'front' ? 'Turn around' : 'Face front'}
-      </button>
+      <div className="turn-options" role="group" aria-label="Turn Milo" onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        e.preventDefault()
+        const step = Math.PI / 2
+        aim((Math.round(turn.current.target / step) + (e.key === 'ArrowRight' ? 1 : -1)) * step)
+      }}>
+        <button className="turn-milo" aria-keyshortcuts="ArrowLeft ArrowRight" onClick={() => aim(sideways || facing === 'front' ? Math.PI : 0)}>
+          <Icon name="replay" size={21} /> {sideways ? 'See back' : facing === 'front' ? 'Turn around' : 'Face front'}
+        </button>
+        {sideways && <button className="turn-milo" onClick={() => aim(0)}>Face front</button>}
+      </div>
       {highlight && !turning && !paused && <div className="part-name">
         {highlight === 'head' ? 'Face' : STAGES[highlight].crumb}
       </div>}
